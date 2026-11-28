@@ -1,0 +1,76 @@
+{
+  "id": "run-contract.kp.discoverable-authoring-20261128-v2",
+  "kind": "run-contract",
+  "title": "Discoverable mathematical authoring: loops 1–3",
+  "status": "deferred",
+  "summary": "HUMAN_CHECKPOINT: canonical matrix library and insertion candidate checked; first interaction review required before quadratic generalization. One of five packages complete; no model calls authorized.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.discoverable-authoring-20261128.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-11-27-second-twelve-loop-horizon.md",
+      "summary": "Approved loops 1–3. Replaces the initial control record solely to populate typed run-mode, cadence, verification and stop fields after locating CLI flags omitted by scoped help. Same scope, gates and start time."
+    }
+  ],
+  "verification": [
+    "npm run test:math-library",
+    "npm run test:notebook-mathematics",
+    "npm run typecheck",
+    "npm run check:architecture",
+    "npm run visual:math-library"
+  ],
+  "revisitWhen": [
+    "User accepts or provides feedback on docs/project/reviews/2026-11-28-mathematical-library-insertion.md"
+  ],
+  "allowedWork": [
+    "Approved interactive loops 1–3 only. Preserve domain constructors, native rendering, UUIDs, history and existing notebooks; routine engineering budget repairs included."
+  ],
+  "disallowedWork": [
+    "No new families, mixed schemas, arbitrary patch execution, delegation, publication or unapproved model calls. Keep first-exemplar visual gates."
+  ],
+  "goal": "Search accepted references, insert supported matrix and quadratic examples, and review one checked substantive matrix revision",
+  "target": "task.kp.discoverable-authoring-20261128",
+  "runMode": "run",
+  "maxSlices": 5,
+  "commitCadence": "Commit coherent checked packages; normal branch backup hourly and before every handoff",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Interactive: matrix search and insertion require human judgment before second-caller generalization",
+    "Actual numerical chat revision requires separate approval of the concrete model request and review of its response",
+    "Six-hour ceiling from 2026-11-28T21:15:00Z; stop new implementation at 2026-11-29T02:15:00Z for one-hour closeout reserve",
+    "Stop for completed approved scope, user pause, or unresolved scope, safety or external blocker"
+  ],
+  "slices": [
+    {
+      "id": "catalog",
+      "title": "Search seven references and nine capabilities",
+      "summary": "Seven reference questions and nine capability descriptors are searchable before selection through existing rows. Requirements and exact host/source links remain inspect-only; constructor/player imports are excluded. Canonical Chromium flow passes.",
+      "status": "complete"
+    },
+    {
+      "id": "matrix-insertion",
+      "title": "Guided matrix exemplar and first visual checkpoint",
+      "summary": "Matrix exemplar implemented and checked: typed slots, native linked views, atomic undo/redo/export and reload. Awaiting required first visual judgment before quadratic generalization.",
+      "status": "in-progress"
+    },
+    {
+      "id": "quadratic-insertion",
+      "title": "Second supported insertion caller after approval",
+      "status": "planned"
+    },
+    {
+      "id": "mathematical-revision",
+      "title": "Finite checked matrix operand and view proposals",
+      "status": "planned"
+    },
+    {
+      "id": "actual-response",
+      "title": "Separately authorized real response and integrated proof",
+      "status": "planned"
+    }
+  ]
+}

@@ -5,22 +5,22 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-studio-finish",
-    title: "Finish deliberate reuse and the integrated studio proof",
+    id: "kp-discoverable-authoring",
+    title: "Find, insert and substantively revise mathematical objects",
     approval: "approved",
-    contractId: "run-contract.kp.studio-finish-20261127",
-    finish: "One matrix family supports deliberate cross-notebook Copy, Derive and Transclude, and one fresh artifact completes the conversational authoring and reuse journey with evidence and human review.",
-    source: { label: "Approved finish scope", href: "docs/project/reviews/2026-11-27-studio-finish.md" }
+    contractId: "run-contract.kp.discoverable-authoring-20261128-v2",
+    finish: "Search accepted references, insert fresh matrix/quadratic objects through typed slots, and review one checked substantive matrix revision through chat. Preserve native history and explicit visual and model-call gates.",
+    source: { label: "Approved first tranche", href: "docs/project/reviews/2026-11-27-second-twelve-loop-horizon.md" }
   },
   uncertainty: "The first twelve bounded outcomes are accepted. Discovery before object insertion, substantive mathematical chat revision and reuse outside the matrix family remain unproved; two prose responses do not establish general generation reliability or learner transfer.",
-  nextJudgment: "Review the proposed second twelve-loop horizon, starting with library search, guided insertion and one checked mathematical chat revision; no new implementation is authorized yet.",
+  nextJudgment: "Review the first matrix search → guided insertion → native-view exemplar before generalizing its interaction. Loops 1–3 are approved; actual model calls remain separately authorized.",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
     { title: "Practice and retrieve", outcome: "Connected problems, feedback and flashcards develop the same instructional distinctions." },
     { title: "Grow the library", outcome: "Curated adaptive material becomes easier to reuse, embed and maintain across domains." }
   ],
-  reviewedOn: "2026-11-27",
+  reviewedOn: "2026-11-28",
   northStar: "Help authors create extraordinary explanations that teach people what to notice.",
   productProof: "Learners can question, adapt, practice and revisit that material while preserving its important reasoning and relationships. Exceptional featured content demonstrates the medium; authoring is the first product center.",
   productSource: { label: "Product charter", href: "docs/project/strategy.md" },
@@ -44,11 +44,11 @@ export const projectVision: ProjectVision = {
       established: "The first twelve bounded outcomes are accepted: seven references, selected-object discovery, deliberate matrix reuse and one actual revised artifact traversing export/reopen/return. Existing chat proposals revise prose; broader authoring and other-family reuse remain separate work.",
       evidence: { label: "Accepted studio finish and preserved limits", href: "docs/project/reviews/2026-11-27-studio-finish-review.md" },
       outcome: {
-        authority: "proposed",
+        authority: "approved",
         id: "discoverable-mathematical-authoring", title: "Find, insert and substantively revise mathematical objects",
         finish: "Search accepted references and capabilities, insert fresh matrix/quadratic objects through typed slots, and explicitly preview/accept one checked matrix operand/view revision from chat. Preserve native history, source pins and a real-response review gate.",
-        excludes: "Implicit implementation or model-call approval, universal schemas, arbitrary patches/code, mixed-book migration, new mathematical families in the first tranche, and deployment.",
-        source: { label: "Proposed first tranche and twelve-loop horizon", href: "docs/project/reviews/2026-11-27-second-twelve-loop-horizon.md" }
+        excludes: "Implicit model-call approval, universal schemas, arbitrary patches/code, mixed-book migration, new mathematical families in the first tranche, and deployment.",
+        source: { label: "Approved first tranche and proposed later horizon", href: "docs/project/reviews/2026-11-27-second-twelve-loop-horizon.md" }
       }
     },
     {
@@ -903,6 +903,13 @@ export const projectVision: ProjectVision = {
       after: "The user accepts it and requests the next twelve loops. Close the original finite horizon; propose discoverable authoring, a second reuse family, meaningful-part links, concept recipes and richer linear-map explanations.",
       reason: "Make supported examples cheaper to author and connect before widening mathematical coverage. The charter and original boundaries remain; this request authorizes planning, not a new delivery run.",
       source: { label: "Successor horizon and first-tranche recommendation", href: "docs/project/reviews/2026-11-27-second-twelve-loop-horizon.md" }
+    },
+    {
+      id: "approve-discoverable-authoring-first-tranche", on: "2026-11-28",
+      before: "The accepted studio finish had a proposed twelve-loop successor.",
+      after: "The user approves the recommended first tranche: metadata search, guided matrix/quadratic insertion and checked substantive matrix revision. The matrix interaction is reviewed before generalization; actual model calls remain separately authorized.",
+      reason: "Make existing mathematical capability accessible before adding families, keeping the source constructors, native renderers, history and the finite first-horizon closure intact.",
+      source: { label: "First-tranche approval and boundaries", href: "docs/project/reviews/2026-11-27-second-twelve-loop-horizon.md" }
     }
   ]
 };

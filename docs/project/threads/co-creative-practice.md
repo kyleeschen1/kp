@@ -1,7 +1,7 @@
 # Authoring, adaptation and co-creative practice
 
 Status: active; execution in Theseus
-Last Updated: 2026-11-27
+Last Updated: 2026-11-28
 
 ## Current boundary
 
@@ -26,8 +26,9 @@ Accepted: [context return](../reviews/2026-11-27-section-context-return.md).
 Accepted: [reference collection](../reviews/2026-11-27-studio-reference-collection.md).
 Accepted: [actual-response trial](../reviews/2026-11-27-contextual-revision-trial.md).
 Accepted: [studio finish](../reviews/2026-11-27-studio-finish-review.md).
-Proposed: [next twelve loops](../reviews/2026-11-27-second-twelve-loop-horizon.md).
-Execution: `run-contract.kp.studio-finish-20261127`.
+Approved loops 1–3: [next horizon](../reviews/2026-11-27-second-twelve-loop-horizon.md).
+Gate: matrix insertion. Later loops proposed.
+Execution: `run-contract.kp.discoverable-authoring-20261128-v2`.
 Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.md),
 [saved evidence](../reviews/2026-11-08-saved-reading-and-motion.md) and
 [reading defaults](../principles/document-theater-reading.md).
@@ -78,8 +79,7 @@ Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.m
 - **Accepted reading/attention:** [reader evidence](../reviews/2026-11-08-reader-attention.md).
   Preserve the existing document reader, rich prose and separate annotation moments.
 - **What was actually gained:** [explanation-first evidence](../reviews/2026-11-08-explanation-first.md).
-  Two readings and scripted return are bounded host integration. Physics reused
-  an existing path. Live generation, broad responsiveness and learning remain unproved.
+  Readings and scripted return are bounded integration. Learning remains unproved.
 - **Authoring a supported artifact:** [generation entrypoint](../authoring/llm-generation-entrypoint.md).
   Inspect the exact domain packet and existing owner before inventing a workflow.
 - **Next teaching source:** [fractional-equation brief](../authoring/fractional-equation-teaching-brief.md).

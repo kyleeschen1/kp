@@ -1,12 +1,12 @@
 # KP roadmap
 
-Last Updated: 2026-11-27
+Last Updated: 2026-11-28
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
-Current Commitment: `kp-studio-finish`
-Execution Contract: `run-contract.kp.studio-finish-20261127`
+Current Commitment: `kp-discoverable-authoring`
+Execution Contract: `run-contract.kp.discoverable-authoring-20261128-v2`
 Next Product Milestone: `discoverable-mathematical-authoring`
-Milestone Authority: proposed
+Milestone Authority: approved
 
 ## Where we are going
 
@@ -39,8 +39,9 @@ and shared defaults; discovery and actual-model revision are accepted.
 **Complete, accepted:** [actual-response trial](reviews/2026-11-27-contextual-revision-trial.md).
 [Twelve outcomes complete](reviews/2026-11-27-twelve-loop-review.md).
 **Accepted:** [studio finish](reviews/2026-11-27-studio-finish-review.md).
-**Proposed next:** [reusable mathematical vocabulary](reviews/2026-11-27-second-twelve-loop-horizon.md),
-starting with search, guided insertion and substantive chat revision. No new run approved.
+**Approved first tranche:** [reusable mathematical vocabulary](reviews/2026-11-27-second-twelve-loop-horizon.md):
+search, insertion and mathematical chat revision. Review matrix insertion first;
+later loops and model calls remain separate.
 [Three library lanes](reviews/2026-11-27-parallel-library-lanes.md) are complete;
 broader promotion remains separate.
 
@@ -74,7 +75,7 @@ The [independent object adapter](reviews/2026-11-25-workbench-kp-object-boundary
 remains a foundation. The [contextual revision proposal](reviews/2026-11-25-llm-authoring-next-step.md)
 now informs the bounded approved revision tranche; automatic document edits remain excluded.
 Exclude publication and general editor promotion. Custom motions and general
-content transclusion remain parked; matrix reuse is accepted, library search proposed.
+content transclusion remain parked; matrix reuse is accepted, library search approved.
 MathML declined.
 The [two-notebook proof](reviews/2026-11-24-notebook-proof.md) retains composition
 evidence; its inspector was unaccepted. Fractional editorial review remains parked.
@@ -112,8 +113,7 @@ Physics migration remains **deferred** unless it removes an authoring blocker.
 - Integration checkout: `.worktrees/kp-product`; lane ownership is in the approved plan.
 - Read this page, [the active thread](threads/co-creative-practice.md), and the
   charter for rationale. Retrieve only the selected task's sources afterward.
-- At handoff, state capability, uncertainty and direction changes. Reconcile strategy
-  at milestones; Theseus owns execution.
+- At handoff, state capability and uncertainty; Theseus owns execution.
 
 ## Preserved boundaries and history
 

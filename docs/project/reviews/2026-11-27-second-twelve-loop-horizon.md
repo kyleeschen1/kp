@@ -135,6 +135,20 @@ is retained; this successor selects a finite route through part of it.
 
 ## Closure and provenance
 
+### First-tranche approval — 2026-11-28
+
+The user approved the recommendation: “excellent -- ggo as long as possible”.
+Execute loops 1–3 under `run-contract.kp.discoverable-authoring-20261128-v2` in
+interactive mode. The six-hour ceiling starts at 21:15 UTC; reserve the last hour
+for verification and closeout. Commit coherent checked slices and back up hourly
+and before handoff. The first matrix search/insertion review precedes interaction
+generalization; the actual-response gate still requires separate model-call
+authorization. Later loops remain proposed. No delegation is launched.
+The original proposal-only statement above records its initial authority.
+The initial control record is superseded only to populate typed cadence/mode/stop
+fields using installed CLI flags omitted by scoped help; scope and start time
+are unchanged.
+
 The user says “it is great! Propose the next 12 loops,” accepting the
 [studio finish](2026-11-27-studio-finish-review.md). Its five execution packages
 and the original twelve bounded outcomes are complete. That is not acceptance

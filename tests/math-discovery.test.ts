@@ -164,7 +164,7 @@ test('the operation noun outranks an incidental mention in another command requi
 
 test('discovery transitive imports contain no evaluator, host, DOM renderer or generated catalogue', () => {
   const graph = collectKpTypescriptImportGraph(resolve(import.meta.dirname, '..'));
-  const seen = new Set<string>(), pending = ['src/math-discovery/public-api.ts'];
+  const seen = new Set<string>(), pending = ['src/math-discovery/public-api.ts', 'src/math-discovery/library.ts'];
   while (pending.length) {
     const path = pending.pop()!; if (seen.has(path)) continue; seen.add(path);
     assert.doesNotMatch(path, /src\/(?:fraction-notebook|editor-chat|rendering|semantic-state|math|math-resources|animation-player)\//, path);

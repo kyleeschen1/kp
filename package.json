@@ -29,6 +29,8 @@
     "test:matrix-reference": "node --disable-warning=ExperimentalWarning --test tests/matrix-reference.test.ts tests/matrix-column-geometry.test.ts",
     "test:studio-foundations": "node --disable-warning=ExperimentalWarning --test tests/math-discovery.test.ts tests/contextual-revision.test.ts tests/theme-colors.test.ts",
     "test:matrix-reuse": "node --disable-warning=ExperimentalWarning --test tests/matrix-reuse.test.ts",
+    "test:math-library": "node --disable-warning=ExperimentalWarning --test tests/math-library.test.ts",
+    "visual:math-library": "playwright test --config config/playwright/playwright.notebook-mathematics.config.ts --project=chromium --workers=1 --grep 'mathematical library'",
     "visual:matrix-reuse": "playwright test --config config/playwright/playwright.notebook-mathematics.config.ts --project=chromium --workers=1 --grep 'matrix reuse'",
     "visual:matrix-studio-trial": "node --disable-warning=ExperimentalWarning scripts/trial-matrix-studio.ts",
     "author:polynomial-accumulation": "node --disable-warning=ExperimentalWarning scripts/author-polynomial-accumulation.ts",

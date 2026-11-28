@@ -1,0 +1,62 @@
+{
+  "id": "run-contract.kp.discoverable-authoring-20261128",
+  "kind": "run-contract",
+  "title": "Discoverable mathematical authoring: loops 1–3",
+  "status": "superseded",
+  "summary": "Control-record correction only: v2 retains identical approved scope and start time, now with typed run mode, slice ceiling, cadence, verification and stop conditions. No implementation outcome was discarded.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.discoverable-authoring-20261128.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-11-27-second-twelve-loop-horizon.md",
+      "summary": "User approved recommended loops 1–3; remaining horizon retained as proposal. Explicit gates and preservation boundaries apply."
+    }
+  ],
+  "verification": [
+    "npm run test:notebook-mathematics",
+    "npm run typecheck:fraction-notebook",
+    "npm run check:architecture"
+  ],
+  "allowedWork": [
+    "Interactive first tranche only; approved 2026-11-28. Six-hour ceiling from 21:15 UTC; verification reserve starts 02:15 UTC. Commit coherent checked slices, push hourly and at every handoff.",
+    "Preserve source constructors, native rendering, UUIDs, undo and existing notebooks. Routine engineering budget repairs are authorized."
+  ],
+  "disallowedWork": [
+    "Stop for first matrix search/insertion visual judgment before generalization. No model calls without a separately approved concrete request. No new families, generic schemas, delegation or deployment."
+  ],
+  "goal": "Search accepted references, insert supported matrix and quadratic examples, and review one checked substantive matrix revision",
+  "target": "task.kp.discoverable-authoring-20261128",
+  "slices": [
+    {
+      "id": "catalog",
+      "title": "Search seven references and nine capabilities",
+      "summary": "Approved first tranche; building metadata search and the first matrix insertion exemplar before visual generalization.",
+      "status": "in-progress"
+    },
+    {
+      "id": "matrix-insertion",
+      "title": "Guided matrix exemplar and first visual checkpoint",
+      "summary": "Implementing first matrix source plus chosen native views as one guarded history transaction; review remains pending.",
+      "status": "in-progress"
+    },
+    {
+      "id": "quadratic-insertion",
+      "title": "Second supported insertion caller after approval",
+      "status": "planned"
+    },
+    {
+      "id": "mathematical-revision",
+      "title": "Finite checked matrix operand and view proposals",
+      "status": "planned"
+    },
+    {
+      "id": "actual-response",
+      "title": "Separately authorized real response and integrated proof",
+      "status": "planned"
+    }
+  ]
+}

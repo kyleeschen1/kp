@@ -1,0 +1,21 @@
+.fn-math-library-dialog {
+  box-sizing: border-box; color: var(--fn-text); background: var(--fn-background); font: inherit;
+  width: min(36em, calc(100vw - 2rem)); max-height: calc(100dvh - 3rem); overflow: auto;
+  padding: 1.5em; border: 1px solid var(--fn-muted);
+}
+.fn-math-library-dialog::backdrop { background: color-mix(in srgb, var(--fn-text) 25%, transparent); }
+.fn-math-library-dialog h2 { font-size: 1.2em; font-weight: inherit; margin: 0 0 1em; }
+.fn-math-library-dialog p { margin: .8em 0; }
+.fn-library-detail { color: var(--fn-muted); font-size: .9em; }
+.fn-library-actions { display: flex; flex-wrap: wrap; gap: .75em 1em; align-items: center; margin-top: 1em; }
+.fn-math-library-dialog button, .fn-math-library-dialog input { font: inherit; color: inherit; background: inherit; }
+.fn-math-library-dialog fieldset { border: 1px solid var(--fn-border); padding: .75em; min-width: 0; }
+.fn-math-library-dialog fieldset > label { display: block; }
+.fn-matrix-insertion-values { display: grid; grid-template-columns: 2fr 1fr; gap: .75em; }
+.fn-insertion-matrix { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; }
+.fn-insertion-vector { display: grid; gap: .5em; }
+.fn-matrix-insertion-values label { font-size: .85em; }
+.fn-matrix-insertion-values input { display: block; box-sizing: border-box; width: 100%; min-width: 0; border: 1px solid var(--fn-border); padding: .3em; }
+/* Questions need their full wording; other pickers keep their compact rows. */
+#kp-math-library .kp-result-row { display: flex; flex-wrap: wrap; }
+#kp-math-library .kp-row-primary { flex-basis: 100%; font: inherit; white-space: normal; overflow: visible; text-overflow: clip; }

@@ -1,0 +1,78 @@
+{
+  "id": "task.kp.discoverable-authoring-20261128",
+  "kind": "task",
+  "title": "Find and instantiate supported mathematics, then revise through checked chat",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-11-28-mathematical-library-insertion.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:project-vision",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-11-28T21:27:15.321Z",
+      "notes": "Initial reconciliation exposed duplicate commitment/outcome IDs and startup word-budget overflow. Corrected IDs and shortened entrypoints; subsequent full suite passed 75 tests."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "failed",
+      "scope": "standard",
+      "checkedAt": "2026-11-28T21:27:15.974Z",
+      "notes": "Initial new test inferred string-or-undefined tuples; repaired with literal tuples. Full typecheck subsequently passed including Svelte and domains."
+    },
+    {
+      "command": "npm run test:math-library",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-11-28T21:27:16.631Z",
+      "notes": "Five semantic and metadata tests pass; source/views atomic through history and export, stale/invalid/wrong-host/capacity guards."
+    },
+    {
+      "command": "npm run test:notebook-mathematics",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-11-28T21:27:17.279Z",
+      "notes": "All 43 tests pass."
+    },
+    {
+      "command": "npm run test:studio-foundations",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-11-28T21:27:17.921Z",
+      "notes": "All 38 tests pass; library metadata entrypoint included in no-evaluator import closure."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-11-28T21:27:18.582Z",
+      "notes": "All 75 tests pass after approval reconciliation and startup budget repairs."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-11-28T21:27:19.210Z",
+      "notes": "Full app, node, tests, Svelte and domains pass; final focus-return change additionally passes fraction-notebook typecheck."
+    },
+    {
+      "command": "npm run check:architecture",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-11-28T21:27:19.838Z",
+      "notes": "All dependency, framework-neutral, semantic, compiler and conformance gates pass."
+    },
+    {
+      "command": "npm run visual:math-library",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-11-28T21:27:20.478Z",
+      "notes": "Canonical Chromium smoke passes search/details/insertion, native result, history/reload, cancellation/focus and 390px form. No unrelated renderer requests. Visual quality unreviewed."
+    }
+  ]
+}

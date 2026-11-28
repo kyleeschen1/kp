@@ -227,6 +227,12 @@ const captureReturn = () => {
 const picker = mountFruitPicker(root, actions, () => captureReturn().restore, registry, message => reportStatus(message));
 const commandPicker = mountCommandPicker(root, actions, registry, captureReturn);
 const mathDiscovery = mathModule ? (await import('./math-discovery.ts')).mountMathematicalDiscovery(root, editor.view, registry, message => reportStatus(message)) : undefined;
+const matrixInsertion = notebookKind === 'matrix'
+  ? (await import('./matrix-insertion-dialog.ts')).mountMatrixInsertion(root, editor.view, registry, message => reportStatus(message)) : undefined;
+const mathLibrary = (await import('./math-library.ts')).mountMathLibrary(root, registry, {
+  ...(matrixInsertion ? { insertMatrix: () => { setEditing(true); matrixInsertion.open(); } } : {}), report: message => reportStatus(message)
+});
+workspace.dataset['mathLibrary'] = 'ready';
 const vimCoverage = mountVimCoverage(root, registry, captureReturn);
 actions.append(button('Styles', () => styles.toggle(), 'workspace.open-styles', 'workspace'));
 const numbers = mountLineNumbers(editorHost, editor.view);
@@ -389,7 +395,8 @@ if (notebookKind === 'matrix') void import('./matrix-reuse.ts').then(async ({ mo
 }).catch(error => { if (!disposed) reportStatus(String(error), 'invalid'); });
 // Retire target resolution before child owners remove commands or editor nodes.
 function dispose() { if (disposed) return; disposed = true; registry.dispose(); clearTimeout(timer); request?.abort(); revision?.dispose(); matrixReuse?.dispose(); window.removeEventListener('message', onMessage); document.removeEventListener('focusin', rememberFocus); document.removeEventListener('pointerdown', dismissMenus); document.removeEventListener('keydown', dismissMenus); mathDiscovery?.dispose(); vimCoverage.dispose(); commandPicker.dispose(); picker.dispose(); modeline.dispose(); chat.dispose(); windows.dispose(); structure?.dispose(); inspector?.dispose(); numbers.dispose(); commands.dispose(); editor.dispose(); mathematics?.dispose(); layout.dispose(); styles.dispose(); registry.dispose(); void saving.finally(() => store?.close()); }
-window.addEventListener('pagehide', event => { if (!event.persisted) dispose(); });
+const disposeLibrary = () => { mathLibrary.dispose(); matrixInsertion?.dispose(); };
+window.addEventListener('pagehide', event => { if (!event.persisted) { dispose(); disposeLibrary(); } });
 window.addEventListener('pagehide', event => { if (!event.persisted) { matrixReuseAbort.abort(); matrixRevision?.dispose(); matrixImport?.dispose(); } });
-if (import.meta.hot) import.meta.hot.dispose(dispose);
+if (import.meta.hot) import.meta.hot.dispose(() => { dispose(); disposeLibrary(); });
 if (import.meta.hot) import.meta.hot.dispose(() => { matrixReuseAbort.abort(); matrixRevision?.dispose(); matrixImport?.dispose(); });
