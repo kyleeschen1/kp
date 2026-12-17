@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
-import { resolveConfig } from "vite";
+import { build, resolveConfig } from "vite";
+import postcss from "postcss";
 import { kpDevelopmentBuildEntries, kpProductionCompatibilityBuildEntries } from "../src/dev-toolbar/development-page-build-entries.ts";
 import { notebookThemeBootstrap } from "../scripts/notebook-theme-bootstrap.ts";
 
@@ -91,4 +92,30 @@ test("generated brainstorming sessions and disposable agent tools stay local", (
   const ignored = readFileSync(resolve(root, ".gitignore"), "utf8").split("\n");
   for (const path of ["/tmp/codex/", "/.tmp/codex/", "/.superpowers/brainstorm/"])
     assert.ok(ignored.includes(path), path);
+});
+
+test("math reference hosts receive one shared document style and keep local dimensions", async () => {
+  for (const [name, width] of Object.entries({
+    "circle-trig": "900px", "polynomial-accumulation": "900px",
+    "composition-area": "960px", "inner-product-projection": "960px"
+  })) {
+    const input = resolve(root, "src/experiments", name, "style.css");
+    const result = await build({ configFile: false, logLevel: "silent",
+      build: { write: false, cssMinify: false, rolldownOptions: { input } } });
+    assert.ok(!Array.isArray(result) && "output" in result);
+    const asset = result.output.find(part => part.fileName.endsWith(".css"));
+    assert.ok(asset?.type === "asset" && typeof asset.source === "string", name);
+    const sheet = postcss.parse(asset.source);
+    const values = (selector: string, property: string) => {
+      const found: string[] = [];
+      sheet.walkRules(selector, rule => {
+        rule.walkDecls(property, decl => { found.push(decl.value); });
+      });
+      return found;
+    };
+    assert.deepEqual(values("main", "max-inline-size"), [width], name);
+    assert.deepEqual(values("h1", "font-size"), ["var(--kp-document-title-size)"], name);
+    assert.deepEqual(values("h2", "font-size"), ["var(--kp-document-heading-size)"], name);
+    assert.equal(values("body", "font").length, 1, name);
+  }
 });

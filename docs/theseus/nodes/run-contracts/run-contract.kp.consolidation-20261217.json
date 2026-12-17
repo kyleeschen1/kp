@@ -54,7 +54,8 @@
     {
       "id": "styles",
       "title": "Consolidate equivalent styles with preservation evidence",
-      "status": "planned"
+      "summary": "Compared 4 stylesheet-only Vite outputs against 6d022f875, matching 3834 emitted selector declarations by property and order. Expanded local CSS imports and declaration groups match. 9 tooling and 32 mathematics checks pass. Isolated CSS output only, no new browser or full build evidence.",
+      "status": "complete"
     },
     {
       "id": "checks",
