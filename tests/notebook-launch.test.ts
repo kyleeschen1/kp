@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import test from 'node:test';
+import ts from 'typescript';
+import { chatAccess, type ChatAuthoringSnapshot } from '../src/editor-chat/launcher.ts';
+
+// Follow runtime imports and re-exports. Type references describe ports without
+// fetching a tool. Browser tests separately cover dynamic imports at startup.
+function staticImports(entry: string) {
+  const found = new Set<string>();
+  function visit(file: string) {
+    if (found.has(file)) return;
+    found.add(file);
+    if (!file.endsWith('.ts')) return;
+    const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest);
+    for (const statement of source.statements) {
+      if (ts.isImportDeclaration(statement)) {
+        if (statement.importClause?.isTypeOnly) continue;
+      } else if (!ts.isExportDeclaration(statement) || statement.isTypeOnly) continue;
+      const specifier = statement.moduleSpecifier;
+      if (!specifier || !ts.isStringLiteral(specifier)) continue;
+      const name = specifier.text;
+      if (name.startsWith('.')) visit(join(dirname(file), name));
+      else found.add(name);
+    }
+  }
+  visit(entry);
+  return found;
+}
+
+test('the notebook can offer chat without importing the panel or Markdown editors', () => {
+  const imports = staticImports('src/fraction-notebook/app.ts');
+  assert.ok(imports.has('src/editor-chat/launcher.ts'));
+  for (const file of imports) assert.doesNotMatch(file, /^(src\/editor-chat\/(?!launcher\.ts$)|markdown-it|prosemirror-markdown)/);
+  assert.ok(staticImports('src/editor-chat/panel.ts').has('markdown-it'));
+});
+
+const snapshot: ChatAuthoringSnapshot = { phase: 'ready', branchId: 'main', threadId: 't', messages: [] };
+function fixture() {
+  const log: string[] = [];
+  const access = chatAccess(async () => {
+    log.push('import');
+    return publish => {
+      log.push('mount');
+      return {
+        open() { log.push('open'); publish(snapshot); },
+        snapshot: () => snapshot,
+        stageDraft(text) { log.push(text); },
+        capture: () => ({ valid: () => undefined, restore() { log.push('restore'); } }),
+        dispose() { log.push('dispose'); }
+      };
+    };
+  });
+  return { access, log };
+}
+
+test('cold opens coalesce, early subscriptions work and reopening retains the same panel', async () => {
+  const { access, log } = fixture();
+  const unsubscribe = access.subscribe(value => log.push(value.branchId));
+  assert.equal(access.snapshot(), undefined);
+  assert.equal(access.capture(), undefined);
+  const expected = { branchId: 'main', threadId: 't' };
+  assert.throws(() => access.stageDraft('premature', expected), /connect/);
+  assert.deepEqual(log, []);
+  const first = access.open();
+  assert.ok(first);
+  assert.equal(access.open(), first);
+  await first;
+  assert.equal(access.snapshot(), snapshot);
+  unsubscribe();
+  access.open();
+  access.stageDraft('request', expected);
+  access.capture()?.restore();
+  access.dispose(); access.dispose();
+  assert.deepEqual(log, ['import', 'mount', 'open', 'main', 'open', 'request', 'restore', 'dispose']);
+  assert.throws(() => access.open(), /closed/);
+  assert.equal(access.snapshot(), undefined);
+});
+
+test('disposal before chat finishes loading prevents a detached mount', async () => {
+  const { access, log } = fixture();
+  const first = access.open();
+  access.dispose(); await first;
+  assert.deepEqual(log, ['import']);
+});
+
+test('a failed import does not lock the launcher', async () => {
+  let attempts = 0;
+  const access = chatAccess(async () => { throw new Error('unavailable ' + ++attempts); });
+  for (const i of [1, 2]) {
+    const opening = access.open();
+    assert.ok(opening);
+    await assert.rejects(opening, new RegExp('unavailable ' + i));
+  }
+  access.dispose();
+});

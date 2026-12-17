@@ -183,3 +183,27 @@ evidence. No additional outcomes to fill time. Stop at completion, user
 pause, hard blocker or 06:56 UTC on December 17, 2026. Reserve the last
 45 minutes for verification and handoff. Normal verified branch backups
 at coherent checkpoints and at least hourly during work.
+
+## Overnight follow-up to the review
+
+The approved December 16 follow-up starts at `a90c410ca`. Through 05:30
+Pacific on December 17, reserve the final 45 minutes for validation and
+backup. Finish early if the eligible work runs out. Use the stewardship
+checkout, one process at a time, with no broad checks or browsers under
+memory pressure. Preserve the product server and the open matrix review.
+
+In order of benefit, the authorized outcomes are the following.
+
+- **chat** · Keep a lightweight launcher and load the existing chat panel on first use or restored intent. Check single mounting, retry, focus restoration, dismissal and static imports. Keep session services and layout unchanged.
+- **source** · Keep JSON editing available without making every reader load CodeMirror. Check editing, delayed opening, command routing, close and disposal. Preserve the ProseMirror draft and native history.
+- **players** · Consolidate repeated lifecycle work for projection and composition. Test replacement, hidden views, reverse updates, resume, failures and teardown. Keep preparation, renderers and cues in their current families.
+- **recovery** · Test recovery with unavailable storage, conflicting or damaged snapshots and interrupted writes. Fix demonstrated risks without migrating stored formats or resolving conflicts for the author.
+- **verification** · Refresh dependency and verification evidence, reconcile stale checks where the correct owner is established and identify remaining release gates. No dependency upgrade without verification.
+
+Each package is independently reversible in Git and requires focused evidence.
+If a package is blocked, record its resumption condition and continue with
+the independent ones. Recheck the combined import boundary after chat and
+source. Additional production measurements and browser verification depend
+on normal memory pressure and isolated fixtures. Keep all visual changes,
+merges, branch retirement, live agent turns and changes to other projects out
+of scope. Theseus owns progress. The earlier audit is the baseline.

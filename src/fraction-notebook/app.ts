@@ -20,7 +20,7 @@ import { mountWorkspace } from './workspace.ts';
 import { mountStyles } from './styles.ts';
 import { mountCommands } from './commands.ts';
 import { mountLineNumbers } from './numbers.ts';
-import { mountChat } from '../editor-chat/panel.ts';
+import { mountChat } from '../editor-chat/launcher.ts';
 import { mountWindows } from './windows.ts';
 import { mountModeline } from './modeline.ts';
 import { mountFruitPicker } from './fruit-picker.ts';
@@ -295,7 +295,9 @@ function setEditing(enabled: boolean) {
   else pageWindow.focus({ preventScroll: true });
 }
 setEditing(new URL(location.href).searchParams.get('reading') === '1' ? false : sessionStorage.getItem('kp.fraction-editing') !== 'false');
-windows.restore();
+// Only an explicitly reopened chat participates in initial pane selection.
+if (chat.restoring) void chat.restoring.then(() => { if (!disposed) windows.restore(); });
+else windows.restore();
 function send(data: Record<string, unknown>) { frame.contentWindow?.postMessage({ protocol: 'kp.fraction-notebook.v1', ...data }, location.origin); }
 const sourceOf = (value: FractionNotebook) => value.cells.find(cell => cell.type === 'story')?.source;
 function pendingSource() { return sourceOf(notebook) !== sourceOf(lastValid); }

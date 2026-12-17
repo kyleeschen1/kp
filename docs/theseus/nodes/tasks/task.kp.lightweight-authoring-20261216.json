@@ -1,0 +1,26 @@
+{
+  "id": "task.kp.lightweight-authoring-20261216",
+  "kind": "task",
+  "title": "Keep notebook launch light and preserve reliable return",
+  "status": "ready",
+  "domain": "kp",
+  "summary": "Approved overnight follow-up to KP stewardship in the isolated worktree.",
+  "verification": [
+    "theseus workspace validate",
+    "npm run git:hygiene"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:editor-chat",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T05:34:02.393Z"
+    },
+    {
+      "command": "npm run test:fraction-notebook",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T05:34:05.229Z"
+    }
+  ]
+}

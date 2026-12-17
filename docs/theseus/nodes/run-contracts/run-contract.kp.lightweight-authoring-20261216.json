@@ -1,0 +1,64 @@
+{
+  "id": "run-contract.kp.lightweight-authoring-20261216",
+  "kind": "run-contract",
+  "title": "Lightweight authoring overnight",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.lightweight-authoring-20261216.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-16-kp-stewardship.md"
+    }
+  ],
+  "verification": [
+    "theseus workspace validate",
+    "npm run git:hygiene"
+  ],
+  "allowedWork": [
+    "Five independent nonvisual outcomes in the stewardship review, focused serial checks and evidence"
+  ],
+  "disallowedWork": [
+    "No design changes, merges, deployment, sibling work, paid turns or heavy jobs under pressure"
+  ],
+  "goal": "Make optional tools pay their cost on use, share player lifecycle and protect recovery",
+  "target": "task.kp.lightweight-authoring-20261216",
+  "runMode": "run",
+  "maxSlices": 5,
+  "commitCadence": "One checkpoint per outcome, hourly backups and at handoff",
+  "verificationLevel": "focused",
+  "stopConditions": [
+    "Finish outcomes or stop at sustained resource blocker or 2026-12-17T13:30Z with 45 minute reserve"
+  ],
+  "slices": [
+    {
+      "id": "chat",
+      "title": "Load chat on demand and preserve session restoration",
+      "summary": "Checked optional chat startup, retry, early subscription and disposal. 41 notebook and 25 chat cases passed. Changed-file diagnostics passed. Browser focus case awaits normal pressure.",
+      "status": "complete"
+    },
+    {
+      "id": "source",
+      "title": "Load the animation source editor on demand",
+      "status": "planned"
+    },
+    {
+      "id": "players",
+      "title": "Share cancellable projection and composition lifecycles",
+      "status": "planned"
+    },
+    {
+      "id": "recovery",
+      "title": "Protect recovered notebook drafts across storage failures",
+      "status": "planned"
+    },
+    {
+      "id": "verification",
+      "title": "Reconcile dependency and verification evidence",
+      "status": "planned"
+    }
+  ]
+}

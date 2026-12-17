@@ -9,39 +9,12 @@ import { chatViewState } from './reading-state.ts';
 import './style.css';
 import { CommandRegistry, available, unavailable } from '../editor-commands/registry.ts';
 
+import type { ChatWindowHost, ChatAuthoringSnapshot } from './launcher.ts';
 const recoveryKey = 'kp.editor-chat.unsaved.v1';
-export interface ChatWindowHost {
-  attach(element: HTMLElement, focus: () => void): () => void;
-  active(): boolean;
-  activate(): void; cycle(): void; closed(): void;
-}
 const node = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text?: string) => {
   const value = document.createElement(tag); value.className = className; if (text) value.textContent = text; return value;
 };
-/** Closing the presentation never disconnects, resends, or destroys native history. */
-export function mountChat(body: HTMLElement, actions: HTMLElement, layout: () => void, windowHost: ChatWindowHost, registry: CommandRegistry) {
-  const launcher = node('button', '', 'Chat'); launcher.type = 'button'; launcher.setAttribute('aria-expanded', 'false'); launcher.setAttribute('aria-controls', 'kp-chat'); actions.append(launcher);
-  let panel: ReturnType<typeof mountChatPanel> | undefined;
-  let closed = false;
-  const listeners = new Set<(snapshot: ChatAuthoringSnapshot) => void>();
-  const publish = (snapshot: ChatAuthoringSnapshot) => { for (const listener of listeners) listener(snapshot); };
-  const open = () => { if (closed) throw new Error('The chat has closed.'); launcher.remove(); panel ??= mountChatPanel(body, actions, layout, windowHost, registry, publish); panel.open(); };
-  const command = registry.add({ id: 'workspace.open-chat', title: 'Open chat', category: 'Workspace', scope: 'workspace', run: open }); command.bind(launcher);
-  try { if (sessionStorage.getItem('kp.editor-chat.open') === 'true') open(); } catch { /* Optional preference. */ }
-  return { open, snapshot: () => panel?.snapshot(),
-    stageDraft(text: string, expected: { branchId: string; threadId: string }) {
-      if (closed || !panel) throw new Error('Open chat and connect before staging a revision request.');
-      panel.stageDraft(text, expected);
-    },
-    subscribe(listener: (snapshot: ChatAuthoringSnapshot) => void) {
-      if (closed) throw new Error('The chat has closed.'); listeners.add(listener);
-      return () => { listeners.delete(listener); };
-    },
-    capture: (element?: HTMLElement | null) => panel?.capture(element),
-    dispose() { closed = true; listeners.clear(); command.dispose(); panel?.dispose(); launcher.remove(); } };
-}
-export type ChatAuthoringSnapshot = Readonly<Pick<ChatSnapshot, 'branchId' | 'threadId' | 'phase' | 'messages'>>;
-function mountChatPanel(body: HTMLElement, actions: HTMLElement, layout: () => void, windowHost: ChatWindowHost, registry: CommandRegistry,
+export function mountChatPanel(body: HTMLElement, actions: HTMLElement, layout: () => void, windowHost: ChatWindowHost, registry: CommandRegistry,
   notifyAuthoring: (snapshot: ChatAuthoringSnapshot) => void) {
   const toggle = node('button', '', 'Chat'); toggle.type = 'button'; toggle.setAttribute('aria-expanded', 'false');
   const panel = node('aside', 'kp-chat'); panel.id = 'kp-chat'; panel.hidden = true; panel.setAttribute('aria-label', 'Persistent chat');

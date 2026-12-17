@@ -66,6 +66,30 @@ async function write(page: Page, text: string) {
 }
 async function send(page: Page) { await input(page).press('ControlOrMeta+Enter'); }
 
+test('cold notebooks request chat only on open and restore one panel on reload', async ({ page, context }) => {
+  const backend = await fixture(context);
+  try {
+    const requests: string[] = [];
+    page.on('request', request => {
+      const path = new URL(request.url()).pathname;
+      if (path.endsWith('/editor-chat/panel.ts') || path === '/api/dev/chat') requests.push(path);
+    });
+    await page.goto(url);
+    await expect(page.locator('.fn-status')).toContainText('preview up to date', { timeout: 45000 });
+    expect(requests).toEqual([]);
+    await page.getByRole('button', { name: 'Chat', exact: true }).click();
+    await expect(page.locator('.kp-chat')).toBeVisible();
+    await expect.poll(() => requests.includes('/api/dev/chat')).toBe(true);
+    await page.locator('.fn-editor .ProseMirror').focus();
+    await expect(page.locator('.kp-editor-body')).toHaveAttribute('data-active-window', 'page');
+    await page.reload();
+    await expect(page.locator('.kp-chat')).toHaveCount(1);
+    await expect(page.locator('.kp-chat')).toBeVisible();
+    await expect(page.locator('.fn-editor .ProseMirror')).toBeFocused();
+    await expect(page.locator('.kp-editor-body')).toHaveAttribute('data-active-window', 'page');
+  } finally { await page.close(); await backend.close(); }
+});
+
 test('contextual revision stages without sending, previews a native chat response and accepts one undoable annotation', async ({ page, context }, info) => {
   const f = await fixture(context), errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   try {
