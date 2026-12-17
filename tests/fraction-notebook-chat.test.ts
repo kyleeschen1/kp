@@ -338,6 +338,14 @@ test('HTTP requires local host, same origin and process token; GET supports unch
     });
     assert.equal(forged, 403);
     assert.equal((await fetch(url, { headers: { 'Sec-Fetch-Site': 'cross-site' } })).status, 403);
+    assert.equal((await fetch(url, { headers: { Origin: url, 'Sec-Fetch-Site': 'same-origin' } })).status, 200);
+    for (const headers of [{ Origin: 'null' }, { Origin: 'http://127.0.0.1:1' }, { 'Sec-Fetch-Site': 'same-site' }]) {
+      const response = await fetch(url, { headers: { ...headers, 'If-None-Match': first.headers.get('etag') ?? '' } });
+      assert.equal(response.status, 403);
+      assert.equal(response.headers.has('etag'), false);
+      assert.equal((await response.text()).includes(state.token), false);
+    }
+    assert.equal((await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-KP-Chat-Token': state.token } })).status, 403);
     const post = (origin: string, token: string, body = '{}') => fetch(url, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'X-KP-Chat-Token': token }, body });
     assert.equal((await post('https://evil.example', state.token)).status, 403);
     assert.equal((await post(url, 'old-token')).status, 403);

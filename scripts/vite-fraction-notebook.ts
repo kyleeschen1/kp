@@ -40,7 +40,7 @@ export function kpViteFractionNotebook(): Plugin {
           const module = await server.ssrLoadModule('/src/fraction-notebook/compile.ts') as {
             compileFractionNotebook: typeof compileFractionNotebook; fractionPreviewPage: typeof fractionPreviewPage };
           if (preview) {
-            const html = await server.transformIndexHtml(request.url!, module.fractionPreviewPage(canonical));
+            const html = await server.transformIndexHtml(path, module.fractionPreviewPage(canonical));
             response.writeHead(200, { 'content-type': 'text/html', 'cache-control': 'no-store' }).end(html); return;
           }
           let bytes = 0; const chunks: Buffer[] = [];

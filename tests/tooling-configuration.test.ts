@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
-import { resolveConfig } from "vite";
+import { isFileServingAllowed, resolveConfig } from "vite";
 
 const root = resolve(import.meta.dirname, "..");
 
@@ -13,6 +13,25 @@ test("independent dev servers cannot rewrite each other's optimized module graph
   assert.equal(shared.cacheDir, restart.cacheDir);
   assert.ok(shared.cacheDir.startsWith(root + '/'));
   assert.ok(browserCheck.cacheDir.startsWith(root + '/'));
+});
+
+test("the preview and labs keep private storage out of Vite's resolved file matcher", async () => {
+  const defaults = await resolveConfig({ configFile: false, envDir: false }, "serve");
+  const configs = ["vite.config.ts", ...["interaction", "mathematics", "player"].map(lab => `apps/${lab}-lab/vite.config.ts`)];
+  for (const file of configs) {
+    const config = await resolveConfig({ root, envDir: false, configFile: resolve(root, file) }, "serve");
+    for (const pattern of defaults.server.fs.deny) {
+      assert.ok(config.server.fs.deny.includes(pattern), `Missing Vite protection ${pattern} in ${file}`);
+    }
+    const allowed = (name: string) => isFileServingAllowed(config, resolve(root, name).replaceAll("\\", "/"));
+    assert.equal(allowed("src/rendering/katex-adapter.ts"), true, file);
+    for (const name of [
+      ".env.local", ".git/config", ".kp/chat/state.json", ".kp/authoring/note.md",
+      ".KP/services/owner.json", ".kp/review-logs/index.json", "logs/dev-service/web.log",
+      "tmp/codex/capture.png", ".tmp/codex/draft.ts", ".worktrees/other/src/main.ts",
+      "docs/project/reviews/example.local/index.html"
+    ]) assert.equal(allowed(name), false, `${file} served ${name}`);
+  }
 });
 
 test("specialized Playwright configurations have one owner below config", () => {
