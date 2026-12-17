@@ -1,0 +1,20 @@
+{
+  "id": "task.kp.kp-day-20261217",
+  "kind": "task",
+  "title": "Reduce the cost and risk of authoring another tutorial",
+  "status": "ready",
+  "domain": "kp",
+  "summary": "One-day consolidation trial in the stewardship review.",
+  "verification": [
+    "theseus workspace validate",
+    "npm run git:hygiene"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:tooling-configs",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T22:18:06.394Z"
+    }
+  ]
+}

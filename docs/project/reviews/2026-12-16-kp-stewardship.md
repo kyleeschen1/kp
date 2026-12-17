@@ -1,6 +1,15 @@
 # KP stewardship and asset review
 
-## December 17 maintenance handoff
+## December 17 product security update
+
+The working product now has the development security patch in `ac638a2f2`.
+Its lockfile matched the earlier tested patch at `9291bd793`. Vite 8.1.7
+started on localhost port 8000. Both the matrix page and API health endpoint
+returned HTTP 200. The five existing product tooling tests passed. The
+original seven uncommitted items were unchanged. The full npm audit then
+reported only KaTeX. Both branches retain their other differences.
+
+## December 17 maintenance handoff (earlier snapshot)
 
 **Use `.worktrees/stewardship-20261216` for the checked changes.** It is a
 descendant of the working product at `a73eb5ab7`. The working preview at
@@ -59,7 +68,7 @@ Generated sessions and disposable agent tools are ignored.
 
 ### Remaining risks
 
-1. **The live product still uses Vite 8.1.3.** The initial full npm audit reported one critical, four high and one low package finding. The critical [Vite advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) concerns a network-exposed development server. The observed listener was `127.0.0.1:8000`. Keep it local, including through proxies and tunnels. Commit `9291bd793` locks Vite 8.1.7, Rolldown 1.1.8, PostCSS 8.5.35, devalue 5.9.4, nanoid 3.3.20 and source-map-js 1.3.0. On the maintenance checkout both `npm audit` and `npm audit --omit=dev` reported only the low KaTeX finding. All 18 Vite configurations matched in serve and build modes. No compromise or penetration test is implied.
+1. **The live product used Vite 8.1.3 before the product security update.** The initial full npm audit reported one critical, four high and one low package finding. The critical [Vite advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) concerns a network-exposed development server. The observed listener was `127.0.0.1:8000`. Keep it local, including through proxies and tunnels. Commit `9291bd793` locks Vite 8.1.7, Rolldown 1.1.8, PostCSS 8.5.35, devalue 5.9.4, nanoid 3.3.20 and source-map-js 1.3.0. On the maintenance checkout both `npm audit` and `npm audit --omit=dev` reported only the low KaTeX finding. All 18 Vite configurations matched in serve and build modes. No compromise or penetration test is implied.
 2. **KaTeX 0.17.0 remains flagged.** The [advisory](https://github.com/advisories/GHSA-238p-pmpm-9mq7) describes inherited settings when a prototype or renderer options are compromised. The npm proposal changes the allowed version range. Review the uses of explicit trust in generated math separately from untrusted input, then check native endpoints, annotation identity and layout against the replacement before promotion. Keep chat, authoring and filesystem access out of public builds.
 3. **Local tooling has a path assumption.** `file:../theseus` resolves differently under a nested worktree. In this checkout `npm ls theseus --depth=0` reports an invalid local link. The Theseus executable on PATH worked, including `npm run theseus -- workspace validate`. Production dependencies resolved. Settle a supported CLI installation convention before advertising one-command onboarding. No sibling repository was modified.
 4. **Browser and release confidence is partial.** System memory pressure stayed elevated. The original interrupted run, thirteen browser failures and outstanding gates are documented [below](#open-verification). Focused tests do not close those failures. No live Codex turn, visual approval, full typecheck or full application build was performed in the consolidation. The effects on first edit, initial bytes, first chat open and retained memory still need measurement.
@@ -351,3 +360,46 @@ from the original repository root. Reinstall local dependencies as needed.
 | studio-matrix-reuse | `9d81653f555a104375959b44eea179e372b7512d` |
 | studio-quadratic-forms | `ed9bb2cfbb0dc409ea42173a42e4e6c1fe4f7a04` |
 | studio-revision | `7f183f997f54d9f6bd13c36fd5485108afc79fd6` |
+
+## December 17–18 · one-day consolidation trial
+
+Authorized from 22:13 UTC December 17 until 22:13 UTC December 18. Reserve
+the final hour for verification and handoff. Theseus owns execution. Keep
+the current matrix review open, use one local job at a time and avoid heavy
+builds, full checks and browsers when memory pressure is elevated. No merges,
+remote hosting, purchases, external messages, live model calls, new product
+features, visual redesigns or changes to other projects.
+
+The organizing principle remains the time to a useful new explanation. A
+notebook can be authored and published independently. Extract reusable material
+when real callers demonstrate the need. Compose notebooks into larger guided
+journeys. Preserve authored questions and intended returns when adapting to
+the learner. Narrative structure can be progressively enriched as an author
+finds value in it. This is a design bookmark, with no new schema implied.
+
+- **host** · In the active product apply only the verified development security
+  update. Preserve dirty files and services. Check exact installed versions,
+  advisories, local listener and HTTP behavior. Checkpoint the product separately.
+- **math** · Evaluate patched KaTeX against existing notation, annotation, font
+  and trust requirements. Test reversible changes independently. Record any
+  outstanding compositor or visual gate before promotion.
+- **private** · Review local preview, file and chat boundaries. Harden confirmed
+  gaps with focused positive and negative tests. Keep local behavior intact.
+- **portable** · Investigate the broken sibling CLI dependency, remove unnecessary
+  machine assumptions and verify nested-checkout installation and CLI behavior.
+- **reuse** · Trace existing notebook and publication dependencies. Consolidate
+  demonstrated duplicates and guard against introducing editor code in readers.
+- **cost** · Measure import and check costs. Profile browser and build workloads
+  only when safe. Preserve all release gates and distinguish estimates from data.
+- **parallel** · Use repository history, independent lab contracts and observed
+  memory pressure to evaluate parallel ownership and local versus remote compute.
+- **preserve** · Classify unique work and redundant files. Protect the seven local
+  items, document exact reconciliations and leave ambiguous work in place.
+- **report** · Recheck the integrated candidate, update this review and return
+  a concise decision packet at the deadline.
+
+Each independent package is eligible even when an earlier one is blocked.
+Continue across completed packages. A tested change or a bounded investigation
+with a concrete disposition is the unit of rollback. Revisit resource-limited
+checks if conditions improve. Leave unsafe changes and unverified releases
+parked. Keep branch backups current and recover from the named contract.
