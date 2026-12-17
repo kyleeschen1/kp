@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import { createServer, request } from 'node:http';
 import { ChatService } from '../server/chat/service.ts';
 import { FileChatStore } from '../server/chat/store.ts';
+import { isolatedBrowserChat } from '../scripts/vite-chat.ts';
 import { chatHttp } from '../server/chat/http.ts';
 import { CodexTransport, RpcRejection } from '../server/chat/transport.ts';
 import { emptyChat, readChatAction, readChatRecord } from '../src/editor-chat/protocol.ts';
@@ -363,4 +364,16 @@ test('malformed transport frames reject pending requests and report connection l
   let reason = '';
   const rpc = new CodexTransport(process.execPath, process.cwd(), { event() {}, lost: text => { reason = text; } }, ['-e', "process.stdin.once('data',()=>process.stdout.write('not json\\n'))"]);
   try { await assert.rejects(rpc.request('initialize', {}), /disconnected/); assert.match(reason, /Invalid Codex protocol/); } finally { rpc.close(); }
+});
+
+test('the managed browser server cannot persist drafts or reach a native peer', async () => {
+  const service = isolatedBrowserChat(process.cwd());
+  try {
+    const initial = await service.snapshot();
+    assert.equal(initial.draft, '');
+    assert.equal(initial.messages.length, 0);
+    await assert.rejects(service.action({ kind: 'draft', revision: initial.draftRevision, text: 'test only' }), /test fixture/);
+    await assert.rejects(service.action({ kind: 'connect' }), /test fixture/);
+    assert.equal((await service.snapshot()).draft, '');
+  } finally { await service.close(); }
 });

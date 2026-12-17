@@ -39,6 +39,18 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T22:30:06.478Z"
+    },
+    {
+      "command": "node --max-old-space-size=650 --max-semi-space-size=8 node_modules/typescript/bin/tsc -p config/typescript/tsconfig.fraction-notebook.json --extendedDiagnostics --pretty false",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T22:33:36.056Z"
+    },
+    {
+      "command": "npm run test:editor-chat",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T22:33:38.396Z"
     }
   ]
 }

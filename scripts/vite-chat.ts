@@ -1,5 +1,6 @@
 import type { Plugin } from 'vite';
 import { resolve, posix } from 'node:path';
+import { emptyChat } from '../src/editor-chat/protocol.ts';
 import { ChatService } from '../server/chat/service.ts';
 import { FileChatStore } from '../server/chat/store.ts';
 import { CodexTransport } from '../server/chat/transport.ts';
@@ -14,7 +15,11 @@ export function kpViteChat(root: string): Plugin {
     // reload the editor or appear through Vite's static file server.
     const directory = resolve(root, '.kp/chat'); server.watcher.unwatch([directory, `${directory}/**`]);
     const executable = process.env['KP_CODEX_EXECUTABLE'] ?? '/opt/homebrew/bin/codex';
-    const owner = new ChatService(new FileChatStore(directory), callbacks => new CodexTransport(executable, root, callbacks), root);
+    // The managed test server can exercise real HTTP reads against an empty
+    // session. Writes and native calls require an explicit mock peer.
+    const owner = process.env['KP_ISOLATED_BROWSER_TEST'] === '1'
+      ? isolatedBrowserChat(root)
+      : new ChatService(new FileChatStore(directory), callbacks => new CodexTransport(executable, root, callbacks), root);
     service = owner;
     const handle = chatHttp(owner);
     server.middlewares.use((request, response, next) => {
@@ -29,4 +34,9 @@ export function kpViteChat(root: string): Plugin {
     server.httpServer?.once('close', close);
     server.watcher.on('close', close);
   } };
+}
+
+export function isolatedBrowserChat(root: string) {
+  const unavailable = (): never => { throw new Error('Chat interaction requires a test fixture.'); };
+  return new ChatService({ load: async () => emptyChat(), save: unavailable, close: async () => {} }, unavailable, root);
 }

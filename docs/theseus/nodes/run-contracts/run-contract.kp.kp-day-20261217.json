@@ -60,7 +60,8 @@
     {
       "id": "cost",
       "title": "Measure startup, verification costs and lightweight reader boundaries",
-      "status": "planned"
+      "summary": "Serial maintenance passed 294 checks in 24.35s. Static notebook TS still 52 files and 286366 bytes. Isolated Playwright target lists 76 checks. 26 mock tests passed including isolated read-only chat. Browser and complete production cost comparisons await normal pressure.",
+      "status": "complete"
     },
     {
       "id": "parallel",

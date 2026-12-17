@@ -33,6 +33,11 @@ release check, put the trusted Theseus CLI on your PATH and run
 `npm run theseus -- workspace validate`. You can also read a stored run offline with
 `npm run --silent loop:status -- --contract <run-contract-id>`.
 
+To check the current checkout while the persistent product stays open, run
+`npm run visual:notebook-isolated`. Playwright starts temporary servers on
+4173 and 4174 and runs one Chromium worker. Chat uses empty, read-only state
+or an explicit mock peer. The regular preview on port 8000 is independent.
+
 ## Follow an explanation
 
 | Question | Start here |

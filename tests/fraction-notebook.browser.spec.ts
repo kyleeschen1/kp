@@ -237,10 +237,11 @@ test('phone stacks usable panes; ordinary fractional readers exclude authoring m
   expect(requests.filter(url => /fraction-notebook|prosemirror|codemirror/i.test(url))).toEqual([]);
   await expect(page.locator('.kp-lesson')).toContainText('The tempting wrong move');
 });
-test('preview boundary rejects foreign requests and changed mathematical authority', async ({ request }) => {
+test('preview boundary rejects foreign requests and changed mathematical authority', async ({ request, baseURL }) => {
+  if (!baseURL) throw new Error('Configure the notebook preview URL.');
   const denied = await request.post('/api/dev/fraction-notebook', { data: seed }); expect(denied.status()).toBe(403);
   const foreign = await request.post('/api/dev/fraction-notebook', { headers: { origin: 'https://127.0.0.1:8000' }, data: seed }); expect(foreign.status()).toBe(403);
-  const invalid = await request.post('/api/dev/fraction-notebook', { headers: { origin: 'http://127.0.0.1:8000' }, data: { ...seed, execute: 'code' } }); expect(invalid.status()).toBe(422);
+  const invalid = await request.post('/api/dev/fraction-notebook', { headers: { origin: new URL(baseURL).origin }, data: { ...seed, execute: 'code' } }); expect(invalid.status()).toBe(422);
 });
 test('new paragraphs get new UUIDs and concurrent tabs preserve the losing draft', async ({ page, context }) => {
   await ready(page);

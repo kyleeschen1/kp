@@ -47,6 +47,7 @@ const processes: readonly DevProcess[] = [
     env: isolatedTestMode
       ? {
           ...process.env,
+          KP_ISOLATED_BROWSER_TEST: "1",
           API_TARGET: `http://127.0.0.1:${testApiPort}`
         }
       : process.env
