@@ -54,7 +54,8 @@
     {
       "id": "reuse",
       "title": "Decouple reusable explanation data and lifecycle from notebook hosts",
-      "status": "planned"
+      "summary": "Shared value-based coordinate calculation and disposal between projection and composition. Guarded static imports for the published notebook and both math models. Five focused TypeScript targets and 27 tests passed including invalidation, undo and isolation.",
+      "status": "complete"
     },
     {
       "id": "cost",

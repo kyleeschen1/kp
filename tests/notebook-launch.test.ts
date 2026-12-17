@@ -181,3 +181,16 @@ test('a synchronous refresh replaces a pending frame, even for frame id zero', (
   frames.dispose(); frames.refresh(); frames.schedule(); pending(0);
   assert.equal(callbacks.size, 0); assert.equal(paints, 1);
 });
+
+test('published notebook and reusable geometry can load without authoring tools', () => {
+  for (const entry of [
+    'src/notebook/reader-entry.ts', 'src/projection-explanation/model.ts',
+    'src/composition-explanation/model.ts', 'src/fraction-notebook/admitted-runtime.ts'
+  ]) {
+    const graph = staticImports(entry);
+    for (const file of graph) {
+      assert.doesNotMatch(file, /^(?:src\/(?:editor-chat\/|notebook\/editor|fraction-notebook\/(?:app|editor|schema|workspace)\.ts)|prosemirror-|@(?:codemirror|replit|lezer)\/|server\/)/,
+        `${entry} imports authoring code through ${file}`);
+    }
+  }
+});

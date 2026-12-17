@@ -90,3 +90,22 @@ test('zero direction stays a defined saved input with an explicitly undefined pr
   const zero = createProjectionResource(['4', '2', '0', '0']), runtime = createProjectionRuntime([zero]);
   const state = runtime.read(zero.id); assert.equal(state.valid, true); assert.equal(state.source.status, 'undefined'); runtime.dispose();
 });
+
+test('equal inputs stay isolated by identity and failed updates preserve both samples', () => {
+  const a = createProjectionResource(), b = { ...a, id: newId() };
+  const runtime = createProjectionRuntime([a, b]);
+  const left = runtime.read(a.id).source, right = runtime.read(b.id).source;
+  assert.notEqual(left, right);
+  assert.throws(() => runtime.update([b, b]), /unique/);
+  assert.equal(runtime.read(a.id).source, left);
+  runtime.update([b]);
+  assert.throws(() => runtime.read(a.id), /Restore/);
+  runtime.update([b, a]);
+  assert.equal(runtime.read(b.id).source, right);
+  assert.notEqual(runtime.read(a.id).source, left);
+  assert.deepEqual(runtime.inspect(), { compilations: 3, cached: 2, disposed: false });
+  runtime.dispose(); runtime.dispose();
+  assert.throws(() => runtime.update([a]), /closed/);
+  assert.throws(() => runtime.read(b.id), /closed/);
+  assert.equal(runtime.inspect().cached, 0);
+});

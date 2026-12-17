@@ -33,6 +33,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T22:28:43.518Z"
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/projection-notebook.test.ts tests/composition-notebook.test.ts tests/fraction-notebook-playback.test.ts tests/notebook-launch.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T22:30:06.478Z"
     }
   ]
 }
