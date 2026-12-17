@@ -1,0 +1,62 @@
+{
+  "id": "task.kp.stewardship-20261216",
+  "kind": "task",
+  "title": "Identify reusable KP assets and reduce verified maintenance costs",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "December 16 approved parallel census, repository maintenance and architecture assessment. Validate through references, focused tests and authoring paths.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-16-kp-stewardship.md"
+    }
+  ],
+  "verification": [
+    "theseus workspace validate",
+    "npm run git:hygiene"
+  ],
+  "verificationRecords": [
+    {
+      "command": "git worktree list --porcelain",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T01:10:56.840Z"
+    },
+    {
+      "command": "npm test",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T01:20:46.586Z"
+    },
+    {
+      "command": "npm run check:tooling-configs",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T01:20:50.240Z"
+    },
+    {
+      "command": "npm run git:hygiene",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T01:28:45.260Z"
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/canonical-equation-renderer-convergence.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T01:28:47.014Z"
+    },
+    {
+      "command": "node --max-old-space-size=144 node_modules/typescript/bin/tsc --ignoreConfig --strict --noUncheckedIndexedAccess --noUnusedLocals --noUnusedParameters --exactOptionalPropertyTypes --noEmit --module nodenext --target es2022 --allowImportingTsExtensions --types node --skipLibCheck scripts/git-hygiene.ts tests/git-hygiene.test.ts tests/tooling-configuration.test.ts config/playwright/playwright.circle-trig.config.ts config/playwright/playwright.composition-area.config.ts config/playwright/playwright.composition-notebook.config.ts config/playwright/playwright.editor-chat.config.ts config/playwright/playwright.fraction-notebook.config.ts config/playwright/playwright.fraction-object-comment.config.ts config/playwright/playwright.inner-product-projection.config.ts config/playwright/playwright.math-reference.config.ts config/playwright/playwright.matrix-authoring.config.ts config/playwright/playwright.matrix-interpretations.config.ts config/playwright/playwright.matrix-reference.config.ts config/playwright/playwright.notebook-mathematics.config.ts config/playwright/playwright.notebook.config.ts config/playwright/playwright.polynomial-accumulation.config.ts config/playwright/playwright.projection-notebook.config.ts config/playwright/playwright.recessed-rail.config.ts config/playwright/playwright.workbench-object.config.ts config/playwright/local-review.ts config/vite/reference-build.ts config/vite/vite.circle-trig.config.ts config/vite/vite.composition-area.config.ts config/vite/vite.inner-product-projection.config.ts config/vite/vite.polynomial-accumulation.config.ts --diagnostics",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T01:28:47.748Z"
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T01:28:50.104Z"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "run-contract.kp.stewardship-20261216",
+  "kind": "run-contract",
+  "title": "KP stewardship and inventory",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.stewardship-20261216.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-16-kp-stewardship.md"
+    }
+  ],
+  "verification": [
+    "theseus workspace validate",
+    "npm run git:hygiene"
+  ],
+  "allowedWork": [
+    "Read-only sibling inventory and parallel evidence collection, deterministic isolated KP maintenance, scoped tests and review"
+  ],
+  "disallowedWork": [
+    "No sibling edits, destructive cleanup, unrelated work, merges, publication or paid model calls"
+  ],
+  "goal": "Deliver verified bounded KP cleanup and an evidence-led asset and architectural assessment",
+  "target": "task.kp.stewardship-20261216",
+  "runMode": "run",
+  "maxSlices": 3,
+  "commitCadence": "Coherent checked outcomes with hourly backups",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Finish approved outcomes or stop on pause, hard blocker or 2026-12-17T06:56Z with 45 minute reserve"
+  ],
+  "slices": [
+    {
+      "id": "inventory",
+      "title": "Reconcile checkout and project evidence",
+      "summary": "Reviewed live branch tips, ancestry and patch evidence, dirty state and the local portfolio census. No branch retirement or changes to sibling projects.",
+      "status": "complete"
+    },
+    {
+      "id": "maintenance",
+      "title": "Reduce proven KP maintenance costs",
+      "summary": "Verified Git results across 19 branches, seven Git tests, configuration checks and byte identity across four builds. Full test and typecheck gates remain open.",
+      "status": "complete"
+    },
+    {
+      "id": "synthesis",
+      "title": "Reconcile tested assets and recommend priorities",
+      "summary": "Assessed reuse and remaining gaps. Verified report references, preserved selected captures privately and documented incomplete promotion checks. No product promotion.",
+      "status": "complete"
+    }
+  ]
+}
