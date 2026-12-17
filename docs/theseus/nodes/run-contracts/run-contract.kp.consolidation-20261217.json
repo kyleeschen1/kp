@@ -1,0 +1,67 @@
+{
+  "id": "run-contract.kp.consolidation-20261217",
+  "kind": "run-contract",
+  "title": "KP overnight consolidation",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.consolidation-20261217.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-16-kp-stewardship.md"
+    }
+  ],
+  "verification": [
+    "theseus workspace validate",
+    "npm run git:hygiene"
+  ],
+  "allowedWork": [
+    "Approved consolidation in the isolated checkout and retirement of verified finished redundant worktrees"
+  ],
+  "disallowedWork": [
+    "No branch deletion, merges, product restart, unrelated edits, visual changes, paid turns or heavy jobs under memory pressure"
+  ],
+  "goal": "Recover a clean checkout, verify the toolchain and simplify notebook maintenance",
+  "target": "task.kp.consolidation-20261217",
+  "slices": [
+    {
+      "id": "worktrees",
+      "title": "Verify remote backups and retire finished integrated copies",
+      "summary": "Retired 12 verified completed worktrees using ordinary removal. Four remain and all 19 branches preserved. Checked live backups, patch or exact path equivalence, ignored outputs, installed file hashes, open files and final refs. Seven Git fixtures passed.",
+      "status": "complete"
+    },
+    {
+      "id": "security",
+      "title": "Reduce development advisories and verify the patched toolchain",
+      "status": "planned"
+    },
+    {
+      "id": "layout",
+      "title": "Organize the maintained root and protect public entry points",
+      "status": "planned"
+    },
+    {
+      "id": "ownership",
+      "title": "Unify notebook disposal and preserve the import boundaries",
+      "status": "planned"
+    },
+    {
+      "id": "styles",
+      "title": "Consolidate equivalent styles with preservation evidence",
+      "status": "planned"
+    },
+    {
+      "id": "checks",
+      "title": "Establish an affordable serial maintenance check",
+      "status": "planned"
+    },
+    {
+      "id": "handoff",
+      "title": "Verify the combined result and publish the checkout and architecture guide in the repository",
+      "status": "planned"
+    }
+  ]
+}

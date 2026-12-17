@@ -4,7 +4,7 @@
 
 ## Five decisions in order
 
-1. **Make the product checkout easy to find.** Start in `.worktrees/kp-product`. The September checkout has 118 tracked entries at its top level. The product has 36. Preserve the seven uncommitted items in those checkouts before any reconciliation. Review two low-risk worktrees first.
+1. **Make the product checkout easy to find.** Start in `.worktrees/kp-product`. The September checkout has 118 tracked entries at its top level. The product has 36. Preserve the seven uncommitted items in those checkouts before any reconciliation. The [December 17 cleanup](#retired-worker-checkouts) retained four checkouts.
 2. **Make the displayed edit trustworthy.** Close the save and recovery gaps below. Independently refresh the dependency review before sharing the local host. Pause broad feature expansion until a user can edit, export and return reliably.
 3. **Finish one ordinary notebook journey.** Show insertion where the author works. Keep the current command registry behind it. Load specialized tools on first use. Keep the result and the terms that explain it together at phone width.
 4. **Extract only the repeated parts of authoring.** Share mounting, cancellation, cleanup and return behavior across two existing families. Keep domain validation and choreography local. Use existing reference and notebook hosts for the next explanation.
@@ -107,7 +107,7 @@ The read-only inventory found 15 KP worktrees before this run, 16 with the isola
 | July picker `e2e5c3db1` | Four distinct commits. The adapter and conformance test are absent from product. | Decide whether to keep as a historical proof or reuse its protocol. |
 | Two unattached ancestor branches | Product mount `a4978530b` and anchored algebra `62f82746b` are contained in product. | Confirm owner release and fresh backup. Keep protected main and the two nested non-KP worktrees untouched. |
 
-No worktree was removed, no existing checkout was switched and no branch was merged. The detailed sibling census and screenshots stay local. Their useful lesson for KP is to keep separate repositories interoperating through narrow, revisioned messages. Adjacent project names and shared ancestry do not establish a combined implementation.
+In the initial read-only review no worktree was removed, no existing checkout was switched and no branch was merged. The detailed sibling census and screenshots stay local. Their useful lesson for KP is to keep separate repositories interoperating through narrow, revisioned messages. Adjacent project names and shared ancestry do not establish a combined implementation.
 
 ## Changes and verification
 
@@ -207,3 +207,64 @@ source. Additional production measurements and browser verification depend
 on normal memory pressure and isolated fixtures. Keep all visual changes,
 merges, branch retirement, live agent turns and changes to other projects out
 of scope. Theseus owns progress. The earlier audit is the baseline.
+
+## Approved continuation · December 17
+
+The first five outcomes concluded at `82aa3eb95`. The overnight expansion uses
+the same time and resource limits and covers the following independent changes.
+
+- Recheck all worktrees against live remote backups, inspect ignored files,
+  integration and open resources, and remove only confirmed redundant worker
+  checkouts. Preserve branches, the active preview, all private and unique
+  work, and the original and product working directories.
+- Recheck development dependencies with targeted patches, verify the tools
+  and report remaining advisories. Preserve rendering versions pending proof.
+- Consolidate root clutter in the maintained checkout, preserving existing
+  routes and commands. Keep generated material separate from source.
+- Consolidate notebook teardown, cancellation and import boundaries, retaining
+  independent family renderers. Verify idempotence, navigation and stale work.
+- Share demonstrably equivalent styles, with checks on existing consumers.
+- Make focused architecture, performance and regression checks runnable
+  sequentially on a constrained machine. Retain all promotion requirements.
+- Verify the integrated checkout and provide a concise entry point, maintenance
+  report, current architecture, open vulnerabilities and next decisions.
+
+Use one reversible checkpoint per package. Worktree retirement is reversible
+from retained refs. No merges, branch deletion, history rewrites, deployment,
+changes to sibling projects or unreviewed changes to appearance. Any ambiguous
+work stays in place. Evidence and exclusions belong in this review.
+
+### Retired worker checkouts
+
+On December 17 the KP checkout count fell from **16 to 4**. All 19 local
+branches remain. The September root, July picker, working product and this
+maintenance checkout remain separate. The intake inventory above is historical.
+The November work was incorporated through `a73eb5ab7`. The twelve finished
+worker directories were clean, unlocked and unused. Their tips matched live
+same-name origin branches after refresh. Nine had equivalent patches per
+`git cherry`. For the three combined changes, all ten touched paths matched
+`6a5c1eae0`. For each populated dependency directory, the files differing
+from the pre-upgrade maintenance install were generated Vite cache files.
+Other ignored outputs were lab builds, lab caches and a passing test status.
+Ordinary `git worktree remove` succeeded without force. Recheck with
+`git worktree list` and `npm run git:hygiene`.
+
+Each checkout name below is the suffix of `feature/20261127-`. Recreate a
+working copy from an existing branch with, for example,
+`git worktree add .worktrees/studio-discovery feature/20261127-studio-discovery`
+from the original repository root. Reinstall local dependencies as needed.
+
+| Retained branch suffix | Verified commit |
+|---|---|
+| interaction-lane | `7e538c18fbc0d62b69b1ed8de061f4f9ff253a95` |
+| mathematics-lane | `c59587d6d7e22600dccf6e7958c0c424379a807f` |
+| matrix-explain-commands | `7bf5d63b04ef7f9b6f716b51c14366c9ea4feeea` |
+| matrix-explain-math | `33376f17907ce8367fc19432c2f82cfdfad30843` |
+| matrix-explain-playback | `d28fd77837457a8086e4bb17e91c775fbe4c93e3` |
+| player-lane | `c21c006a8d44a0b1101cdb80dbcd3d18c59eee10` |
+| studio-discovery | `b35c1891b81f3e191a9df84094a64ca70695d487` |
+| studio-geometry | `89757721b075d286227bfb41cf6bb2688b63f426` |
+| studio-matrix-occurrences | `49a2fdfa782da22e60a29512276d2e133f390bdd` |
+| studio-matrix-reuse | `9d81653f555a104375959b44eea179e372b7512d` |
+| studio-quadratic-forms | `ed9bb2cfbb0dc409ea42173a42e4e6c1fe4f7a04` |
+| studio-revision | `7f183f997f54d9f6bd13c36fd5485108afc79fd6` |

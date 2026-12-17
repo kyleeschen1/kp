@@ -1,0 +1,20 @@
+{
+  "id": "task.kp.consolidation-20261217",
+  "kind": "task",
+  "title": "Consolidate KP and make overnight maintenance recoverable",
+  "status": "ready",
+  "domain": "kp",
+  "summary": "Approved continuation of the stewardship review in the isolated product descendant.",
+  "verification": [
+    "theseus workspace validate",
+    "npm run git:hygiene"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:git-hygiene",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T05:58:56.665Z"
+    }
+  ]
+}
