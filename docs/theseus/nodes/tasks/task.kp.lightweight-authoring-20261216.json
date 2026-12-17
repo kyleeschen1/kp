@@ -27,6 +27,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T05:39:15.137Z"
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fraction-notebook-playback.test.ts tests/projection-notebook.test.ts tests/composition-notebook.test.ts tests/inner-product-projection.test.ts tests/composition-area.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T05:48:22.287Z"
     }
   ]
 }

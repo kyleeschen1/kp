@@ -1,3 +1,4 @@
+import { explanationPlayback, observeExplanation } from './explanation-playback.ts';
 import type { Node as ProseNode } from 'prosemirror-model';
 import type { NodeView } from 'prosemirror-view';
 import { uuid } from '../notebook/model.ts';
@@ -20,9 +21,8 @@ export function readProjectionCell(node: ProseNode): ProjectionObjectCell {
   return { type: 'projectionObject', id: uuid(node.attrs['id']), resource: uuid(node.attrs['resource']),
     metadata: node.attrs['metadata'], view, folded: node.attrs['folded'] === true };
 }
-type Player = ReturnType<typeof import('../projection-explanation/player.ts').mountProjectionPlayer>;
 export function createProjectionNodeView(initial: ProseNode, owner: ProjectionViewOwner, editable = true): NodeView {
-  let cell = readProjectionCell(initial), disposed = false, generation = 0;
+  let cell = readProjectionCell(initial);
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '') => { const e = document.createElement(tag); e.className = cls; return e; };
   const dom = el('section', 'fn-math-object fn-projection-object'), heading = el('div', 'fn-math-heading');
   const title = el('span'), body = el('div', 'fn-math-body'), controls = el('div', 'fn-math-controls');
@@ -41,15 +41,13 @@ export function createProjectionNodeView(initial: ProseNode, owner: ProjectionVi
     input.oninput = () => owner.edit(cell.resource, field, input.value); return input;
   }) : [];
   if (editable) { button('Explain projection', 'projection.explain'); button('Linked view', 'projection.linked'); if (cell.view === 'explanation') button('Return to inputs', 'projection.return'); }
-  let player: Player | undefined, visibilityOwner: Element | null = null, observer: MutationObserver | undefined;
-  let lastSource: ReturnType<ProjectionRuntime['read']>['source'] | undefined, lastValid: boolean | undefined;
-  let pin = '', progress = 0;
   const positionKey = `kp-projection-position-v1:${editable ? 'editor' : 'reader'}:${cell.id}`;
-  const save = () => { try { localStorage.setItem(positionKey, JSON.stringify({ pin, progress })); } catch { /* Optional UI state cannot invalidate source. */ } };
-  const stop = () => { generation++; if (player) { progress = player.progress(); save(); player.dispose(); player = undefined; } lastSource = undefined; };
-  const hidden = () => cell.folded || visibilityOwner?.getAttribute('aria-hidden') === 'true';
-  const render = async () => {
-    if (disposed) return;
+  const playback = explanationPlayback<ReturnType<ProjectionRuntime['read']>['source']>(positionKey, async () => {
+    const { mountProjectionPlayer } = await import('../projection-explanation/player.ts');
+    return (initial, settled) => mountProjectionPlayer(host, cell.id, initial, settled);
+  }, () => !cell.folded && cell.view === 'explanation' && dom.isConnected && !dom.closest('[aria-hidden="true"]'),
+  message => { diagnostic.textContent = message; });
+  const render = () => {
     const state = owner.runtime.read(cell.resource), resource = state.resource;
     dom.dataset['cellId'] = cell.id; dom.dataset['projectionResource'] = cell.resource; dom.dataset['projectionView'] = cell.view;
     title.textContent = cell.view === 'inputs' ? 'Vector pair · a and b' : 'Projection · parallel part and remainder'; body.hidden = cell.folded;
@@ -57,39 +55,13 @@ export function createProjectionNodeView(initial: ProseNode, owner: ProjectionVi
     summary.textContent = `a = (${resource.admitted.slice(0, 2).join(', ')}), b = (${resource.admitted.slice(2).join(', ')})`;
     diagnostic.textContent = state.valid ? '' : 'Use integer coordinates from −1000 to 1000. Showing the last valid vector pair.';
     host.hidden = cell.view !== 'explanation';
-    if (hidden() || cell.view !== 'explanation') { stop(); return; }
-    if (player && lastSource === state.source && lastValid === state.valid) return;
-    const attempt = ++generation;
-    try {
-      const module = await import('../projection-explanation/player.ts');
-      if (disposed || attempt !== generation || hidden() || !dom.isConnected) return;
-      const nextPin = JSON.stringify(resource.admitted);
-      if (!player) {
-        try { const stored: unknown = JSON.parse(localStorage.getItem(positionKey) ?? 'null');
-          if (stored && typeof stored === 'object' && 'pin' in stored && stored.pin === nextPin && 'progress' in stored
-            && typeof stored.progress === 'number' && Number.isFinite(stored.progress) && stored.progress >= 0 && stored.progress <= 1) progress = stored.progress;
-        } catch { /* Invalid optional UI preferences start at the current/default position. */ }
-        player = module.mountProjectionPlayer(host, cell.id, progress, value => { progress = value; save(); });
-      }
-      pin = nextPin; lastSource = state.source; lastValid = state.valid; player.update(state.source, state.valid);
-    } catch (error) { if (!disposed && attempt === generation) { stop(); diagnostic.textContent = String(error); } }
+    void playback.show(state);
   };
-  dom.onpointerdown = () => owner.select(cell.id); dom.addEventListener('focusin', () => owner.select(cell.id));
-  dom.onkeydown = event => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); owner.undo(event.shiftKey); }
-    if (event.key === 'Escape') { event.preventDefault(); dom.focus(); }
-  };
-  const unsubscribe = owner.subscribe(() => { void render(); });
-  queueMicrotask(() => {
-    if (disposed) return; visibilityOwner = dom.closest('[aria-hidden]');
-    if (visibilityOwner) { observer = new MutationObserver(() => { void render(); }); observer.observe(visibilityOwner, { attributes: true, attributeFilter: ['aria-hidden'] }); }
-    void render();
-  });
-  void render();
+  const unsubscribe = observeExplanation(dom, cell.id, owner, render);
   return { dom, update(node) {
     if (node.type !== initial.type || node.attrs['id'] !== cell.id || node.attrs['resource'] !== cell.resource || node.attrs['view'] !== cell.view) return false;
-    cell = readProjectionCell(node); void render(); return true;
+    cell = readProjectionCell(node); render(); return true;
   }, stopEvent: () => true, ignoreMutation: () => true,
   selectNode() { dom.classList.add('ProseMirror-selectednode'); }, deselectNode() { dom.classList.remove('ProseMirror-selectednode'); },
-  destroy() { disposed = true; stop(); observer?.disconnect(); unsubscribe(); dom.remove(); } };
+  destroy() { unsubscribe(); playback.dispose(); dom.remove(); } };
 }

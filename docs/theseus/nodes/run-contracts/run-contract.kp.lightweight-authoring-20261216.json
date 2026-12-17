@@ -49,7 +49,8 @@
     {
       "id": "players",
       "title": "Share cancellable projection and composition lifecycles",
-      "status": "planned"
+      "summary": "24 focused tests pass across projection, composition and shared playback. Targeted diagnostics clean on four files. Tested delayed load, fold, edit reversal, retry, detached callbacks, per-pane and per-input position and disposal. Browser promotion pending normal memory.",
+      "status": "complete"
     },
     {
       "id": "recovery",
