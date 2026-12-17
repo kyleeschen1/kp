@@ -1,0 +1,45 @@
+{
+  "id": "run-contract.kp.notebook-integrity-20261216",
+  "kind": "run-contract",
+  "title": "Notebook save integrity",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.notebook-integrity-20261216.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-16-kp-stewardship.md"
+    }
+  ],
+  "verification": [
+    "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fraction-notebook-integrity.test.ts",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Focused notebook integrity fixes, regression tests and evidence"
+  ],
+  "disallowedWork": [
+    "No new UX, schema migration, broad verification under memory pressure or production rollout"
+  ],
+  "goal": "Keep displayed content and exported drafts aligned and prevent premature save success",
+  "target": "task.kp.notebook-integrity-20261216",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "Commit the coherent repair after focused verification",
+  "verificationLevel": "focused",
+  "stopConditions": [
+    "Stop after focused verification or if local memory pressure prevents safe work"
+  ],
+  "slices": [
+    {
+      "id": "integrity",
+      "title": "Validate notebook edits and wait for the latest saved revision",
+      "summary": "Validated the final editor transaction, preserved the 200-cell budget and tested latest-save recovery. Eight focused cases and 77 adjacent cases passed. Browser and release gates remain open.",
+      "status": "complete"
+    }
+  ]
+}

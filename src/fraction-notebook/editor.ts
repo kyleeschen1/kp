@@ -1,5 +1,5 @@
 import { type Node as ProseNode } from 'prosemirror-model';
-import { EditorState, Plugin, TextSelection, NodeSelection, Selection, type Command, type SelectionBookmark } from 'prosemirror-state';
+import { EditorState, Plugin, TextSelection, NodeSelection, Selection, type Command, type SelectionBookmark, type Transaction } from 'prosemirror-state';
 import { EditorView, type NodeView, type DirectEditorProps } from 'prosemirror-view';
 import { baseKeymap, toggleMark } from 'prosemirror-commands';
 import { history, undo, redo } from 'prosemirror-history';
@@ -16,7 +16,7 @@ import { type FractionNotebook, type Mark } from './model.ts';
 import { activeLine } from './active-line.ts';
 
 export { schema, toProse, fromProse } from './schema.ts';
-import { schema, toProse } from './schema.ts';
+import { fromProse, schema, toProse } from './schema.ts';
 import { selectedObject } from './inspector.ts';
 import { createInlinePlugin, enterInline } from './inline-plugin.ts';
 import { InlineSourceView } from './inline-view.ts';
@@ -28,7 +28,7 @@ import { proseVim, setVimMode, vimKey } from './vim.ts';
 
 /** A split/paste keeps one original identity and gives new cells fresh UUIDs.
  * Positions are editor addresses, never persistent notebook identity. */
-const identities = new Plugin({ filterTransaction: tr => !tr.docChanged || withinStructureLimits(tr.doc), appendTransaction(transactions, _old, state) {
+export const notebookIdentities = new Plugin({ filterTransaction: tr => !tr.docChanged || withinStructureLimits(tr.doc), appendTransaction(transactions, _old, state) {
   if (!transactions.some(tr => tr.docChanged)) return null;
   const seen = new Set<string>(), tr = state.tr;
   state.doc.descendants((node, position) => {
@@ -69,7 +69,30 @@ export interface NotebookEditorExtension {
   readonly paste?: (view: EditorView, slice: import('prosemirror-model').Slice) => boolean;
   readonly beforeRender?: (doc: ProseNode, previous: ProseNode) => void;
 }
-export function mountFractionEditor(root: HTMLElement, doc: FractionNotebook, onChange: (node: ProseNode) => void, onSelect: (id: string) => void, onMode: (mode: string) => void = () => {}, workspace?: SourceWorkspace, registry?: CommandRegistry, fold?: (id: string) => void, extension?: NotebookEditorExtension) {
+interface DraftOwner {
+  current(): FractionNotebook;
+  commit(draft: FractionNotebook): void;
+  reject(message: string): void;
+}
+
+// Validate once after all appended identity repairs, before publishing either
+// the new view or its history. Draft validity is independent of preview success.
+export function applyNotebookEdit(state: EditorState, transaction: Transaction, basis: FractionNotebook) {
+  const next = state.applyTransaction(transaction);
+  if (!next.transactions.some(tr => tr.docChanged)) {
+    if (transaction.docChanged && !withinStructureLimits(transaction.doc))
+      return { kind: 'rejected', message: 'This edit exceeds the notebook structure limits. Try a smaller change.' } as const;
+    return { kind: 'unchanged', ...next } as const;
+  }
+  try {
+    return { kind: 'edited', ...next, draft: fromProse(next.state.doc, basis) } as const;
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    return { kind: 'rejected', message: `Edit not applied. ${reason} The previous draft is unchanged.` } as const;
+  }
+}
+
+export function mountFractionEditor(root: HTMLElement, drafts: DraftOwner, onSelect: (id: string) => void, onMode: (mode: string) => void = () => {}, workspace?: SourceWorkspace, registry?: CommandRegistry, fold?: (id: string) => void, extension?: NotebookEditorExtension) {
   let source: SpecificationView | undefined, bookmark: SelectionBookmark | undefined, scrollTop = 0;
   const closeSource = () => { source?.close(); };
   const sourceWorkspace = workspace && { ...workspace,
@@ -81,7 +104,7 @@ export function mountFractionEditor(root: HTMLElement, doc: FractionNotebook, on
     void registry.invoke(id, { scope: 'notebook', element: view.dom }); return true;
   };
   const view = new EditorView(root, {
-    state: EditorState.create({ doc: toProse(doc), plugins: [identities, history(), ...(extension?.plugins ?? []), proseVim(), activeLine(), createInlinePlugin(), keymap({ 'Mod-z': registered('notebook.undo', undo), 'Mod-Shift-z': registered('notebook.redo', redo), 'Mod-y': registered('notebook.redo', redo),
+    state: EditorState.create({ doc: toProse(drafts.current()), plugins: [notebookIdentities, history(), ...(extension?.plugins ?? []), proseVim(), activeLine(), createInlinePlugin(), keymap({ 'Mod-z': registered('notebook.undo', undo), 'Mod-Shift-z': registered('notebook.redo', redo), 'Mod-y': registered('notebook.redo', redo),
       'Mod-b': registered('notebook.bold', toggleMark(schema.marks['strong']!)), 'Mod-i': registered('notebook.italic', toggleMark(schema.marks['em']!)), Enter: enterField,
       Tab: registered('notebook.block.nest', nestBlock), 'Shift-Tab': registered('notebook.block.outdent', outdentBlock), 'Alt-ArrowUp': registered('notebook.block.move-up', moveBlock(-1)), 'Alt-ArrowDown': registered('notebook.block.move-down', moveBlock(1)),
       ArrowLeft: enterInline(-1), ArrowRight: enterInline(1), Backspace: enterInline(-1) }), keymap(baseKeymap)] }),
@@ -95,13 +118,19 @@ export function mountFractionEditor(root: HTMLElement, doc: FractionNotebook, on
     },
     handleDOMEvents: { focus: view => { onMode(vimKey.getState(view.state) ?? 'normal'); return false; } },
     dispatchTransaction(transaction) {
-      const next = view.state.applyTransaction(transaction);
+      const next = applyNotebookEdit(view.state, transaction, drafts.current());
+      if (next.kind === 'rejected') {
+        // A native input event may already have mutated the editable DOM.
+        view.updateState(view.state);
+        drafts.reject(next.message);
+        return;
+      }
       // Resource projections must see the new document before its NodeViews
       // render. The editor document still owns persistent state and history.
       extension?.beforeRender?.(next.state.doc, view.state.doc); view.updateState(next.state);
       for (const tr of next.transactions) bookmark = bookmark?.map(tr.mapping);
       onMode(vimKey.getState(next.state) ?? 'normal');
-      if (next.transactions.some(tr => tr.docChanged)) onChange(next.state.doc);
+      if (next.kind === 'edited') drafts.commit(next.draft);
       const node = selectedObject(view.state)?.node;
       const id: unknown = node?.attrs['id'];
       if (typeof id === 'string') onSelect(id);
@@ -185,7 +214,13 @@ class SpecificationView implements NodeView {
         const pos = getPos(); if (pos === undefined) return;
         const text = update.state.doc.toString(), tr = outer.state.tr.replaceWith(pos + 1, pos + this.node.nodeSize - 1, text ? schema.text(text) : []);
         tr.setSelection(TextSelection.create(tr.doc, pos + 1 + update.state.selection.main.anchor, pos + 1 + update.state.selection.main.head));
-        outer.dispatch(tr); reportMode();
+        outer.dispatch(tr);
+        // CodeMirror cannot dispatch while its update listener is running.
+        // Restore the current outer value if the inner edit was refused.
+        if (this.node.textContent !== text) queueMicrotask(() => {
+          if (!this.disposed) this.update(this.node);
+        });
+        reportMode();
       }), CodeView.theme({ '&': { backgroundColor: 'transparent', color: 'var(--fn-text)', fontSize: 'var(--fn-code-size)' }, '.cm-content': { fontFamily: 'ui-monospace, monospace' }, '.cm-gutters': { backgroundColor: 'transparent', color: 'var(--fn-gutter)', border: 'none' }, '.cm-scroller': { overflow: 'auto', maxHeight: '540px' }, '&.cm-focused .cm-cursor': { borderLeftColor: 'var(--kp-editor-cursor)' }, '&.cm-focused .cm-selectionBackground, .cm-selectionBackground': { backgroundColor: 'var(--fn-selection)' } })
     ] });
     // Extension facets must share the same CodeMirror instance. Fail visibly

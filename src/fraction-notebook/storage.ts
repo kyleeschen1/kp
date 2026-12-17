@@ -38,3 +38,33 @@ export async function openFractionDraft(seed: FractionNotebook, name = 'kp-fract
     accept: (revision: number) => record.change(current => current.draft.revision === revision ? { ...current, lastValid: current.draft } : current)
   };
 }
+
+/** Every edit queues one revision. Saving, closing and changing notebooks
+ * must follow edits made while an earlier write is still in flight. */
+export function createDraftWriter(
+  store: Pick<Awaited<ReturnType<typeof openFractionDraft>>, 'save'> | undefined,
+  recovery: { retain(draft: FractionNotebook): void; clear(): void },
+  initialError: string | undefined,
+  report: (message: string) => void
+) {
+  let pending = Promise.resolve();
+  let failure = initialError ?? (store ? undefined : 'Persistent storage is unavailable. Download JSON to retain this draft.');
+  function enqueue(basis: number, draft: FractionNotebook) {
+    try { recovery.retain(draft); } catch { /* IndexedDB can still succeed when session storage is full. */ }
+    const write: Promise<void> = pending.then(async () => {
+      if (!store || failure) return;
+      await store.save(basis, draft);
+      if (pending === write) recovery.clear();
+    }).catch(error => {
+      failure = String(error) || 'Save failed. Download JSON to retain this draft.';
+      report(failure);
+    });
+    pending = write;
+  }
+  async function requireSaved() {
+    let observed: Promise<void>;
+    do { observed = pending; await observed; } while (pending !== observed);
+    if (failure) throw new Error(failure);
+  }
+  return { enqueue, requireSaved, get pending() { return pending; }, get error() { return failure; } };
+}

@@ -12,6 +12,36 @@
 
 These are recommendations. The [roadmap](../roadmap.md) and [active thread](../threads/co-creative-practice.md) still own direction. No additional project or backlog was created.
 
+### Follow-up on notebook integrity
+
+The stewardship branch now contains a focused repair for decision 2. It
+leaves the product checkout, file format and animation renderers alone.
+The [editor](../../../src/fraction-notebook/editor.ts) checks the final
+transaction including identity repairs before installing document state
+or history. It rejects edits outside the JSON limits with a modeline
+message. [Structural checks](../../../src/fraction-notebook/structure.ts)
+exclude the hidden resource store. All five notebook cases can edit a
+200th cell. A broken animation specification can still be saved and
+corrected. A [save request](../../../src/fraction-notebook/storage.ts)
+waits for newer queued writes and preserves the latest recovery copy when
+a write fails.
+
+Run `npm run test:fraction-notebook` in the stewardship checkout. All 37
+tests passed, including [eight new regression cases](../../../tests/fraction-notebook-integrity.test.ts).
+Another 48 mathematics and reuse tests passed. Focused TypeScript
+diagnostics on the ten changed TypeScript files passed in three batches
+using the notebook project options after a combined 208 MB heap trial
+failed. Full project typechecking, a release build and browser validation
+remain open under elevated memory pressure. The tests simulate storage
+failures and delayed writes. They do not establish browser behavior.
+
+Once the candidate checkout is serving port 8000, run
+`npm run visual:fraction-notebook -- --grep "rejected text"`. The
+[case](../../../tests/fraction-notebook.browser.spec.ts) expects an oversized
+title edit to leave the original text intact. A subsequent valid edit must
+appear in the downloaded JSON and survive save-close and reopening. The
+standing product server still serves the earlier revision.
+
 ## What is already reusable
 
 Browser results below are sampled checks on the unchanged product commit `a73eb5ab7`. A successful check establishes a behavior on that route. It cannot certify a whole family, judge motion quality or demonstrate teaching effectiveness.

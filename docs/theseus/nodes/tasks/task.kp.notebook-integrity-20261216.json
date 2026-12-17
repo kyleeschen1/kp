@@ -1,0 +1,38 @@
+{
+  "id": "task.kp.notebook-integrity-20261216",
+  "kind": "task",
+  "title": "Preserve notebook edits through save, close and export",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Follow up the stewardship review. Validate final transactions before display, count persisted cells and wait for the newest durable draft.",
+  "verification": [
+    "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fraction-notebook-integrity.test.ts",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "node --max-old-space-size=208 node_modules/typescript/bin/tsc --ignoreConfig --noEmit --module ESNext --target es2022 --moduleResolution Bundler --allowImportingTsExtensions --resolveJsonModule --types vite/client,node --lib ES2022,DOM,DOM.Iterable --skipLibCheck --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --noImplicitOverride --noPropertyAccessFromIndexSignature --noImplicitReturns --noUnusedLocals --noUnusedParameters --verbatimModuleSyntax --erasableSyntaxOnly --diagnostics src/fraction-notebook/app.ts tests/fraction-notebook-integrity.test.ts tests/fraction-notebook.browser.spec.ts",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T01:46:12.466Z"
+    },
+    {
+      "command": "npm run test:fraction-notebook",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T01:46:13.391Z"
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/notebook-mathematics.test.ts tests/notebook-mathematics-matrix.test.ts tests/matrix-reuse.test.ts tests/math-resource-explanation.test.ts tests/matrix-column-vector.test.ts tests/quadratic-forms.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T01:46:14.018Z"
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fraction-notebook-integrity.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T01:46:17.672Z"
+    }
+  ]
+}

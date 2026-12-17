@@ -78,6 +78,7 @@ export class InlineSourceView implements NodeView {
     while (end < old.length - start && end < next.length - start && old[old.length - end - 1] === next[next.length - end - 1]) end++;
     let tr = this.outer.state.tr; if (this.fresh) { tr = closeHistory(tr); this.fresh = false; }
     this.outer.dispatch(tr.insertText(next.slice(start, next.length - end), pos + 1 + start, pos + 1 + old.length - end));
+    if (!this.disposed && this.node.textContent !== next) this.paint();
   }
   private paint() {
     this.dom.dataset['cellId'] = this.node.attrs['id']; this.dom.dataset['kpMeta'] = JSON.stringify(this.node.attrs['metadata']);

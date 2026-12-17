@@ -9,12 +9,11 @@ import './focused.css';
 import './theme.css';
 import canonical from '../../content/authoring/algebra/fractional-linear-reasoning.article.md?raw';
 import { importFractionReading, readNotebook, object, type FractionNotebook } from './model.ts';
-import { fromProse, mountFractionEditor } from './editor.ts';
-import { openFractionDraft } from './storage.ts';
+import { mountFractionEditor } from './editor.ts';
+import { createDraftWriter, openFractionDraft } from './storage.ts';
 import { downloadJson } from '../notebook/download.ts';
 import { newId, uuid } from '../notebook/model.ts';
 import { addAuthor, annotateSelection, mountInspector } from './inspector.ts';
-import type { Node as ProseNode } from 'prosemirror-model';
 import { mountStructureControls } from './structure-controls.ts';
 import { setVimMode } from './vim.ts';
 import { mountWorkspace } from './workspace.ts';
@@ -67,7 +66,10 @@ try {
     } else sessionStorage.removeItem(storageKey);
   }
 } catch (error) { storedError = `Saved content has not been overwritten. ${String(error)}`; }
-let saving = Promise.resolve();
+const writes = createDraftWriter(store, {
+  retain: draft => sessionStorage.setItem(storageKey, JSON.stringify(draft)),
+  clear: () => sessionStorage.removeItem(storageKey)
+}, storedError, message => reportStatus(message, 'invalid'));
 let generation = 0, disposed = false, frameReady = false, latest: { value: unknown; revision: number } | undefined, request: AbortController | undefined;
 let timer: ReturnType<typeof setTimeout> | undefined, selected: string | undefined;
 let inspector: ReturnType<typeof mountInspector> | undefined;
@@ -78,36 +80,38 @@ let matrixRevision: ReturnType<typeof import('./matrix-revision.ts').mountMatrix
 let matrixImport: ReturnType<typeof import('./matrix-notebook-import.ts').mountMatrixImport> | undefined;
 const matrixReuseAbort = new AbortController();
 registry.add({ id: 'notebook.new-matrix', title: 'New independent matrix notebook', category: 'Notebook', scope: 'notebook',
-  run: async () => { await saving; if (storedError) throw new Error(storedError); location.assign(`/experiments/fraction-notebook/?notebook=matrix&document=${newId()}`); } });
+  run: async () => { await writes.requireSaved(); location.assign(`/experiments/fraction-notebook/?notebook=matrix&document=${newId()}`); } });
 if (notebookKind === 'matrix' && new URLSearchParams(location.search).has('returnNotebook')) registry.add({
   id: 'matrix.return-to-notebook', title: 'Return to linked matrix occurrence', category: 'Mathematics', scope: 'notebook',
   run: async () => { const params = new URLSearchParams(location.search), returning = uuid(params.get('returnNotebook')), cell = uuid(params.get('returnCell'));
-    await saving; if (storedError) throw new Error(storedError);
+    await writes.requireSaved();
     location.assign(`/experiments/fraction-notebook/?notebook=matrix&document=${returning}&cell=${cell}`); } });
 const header = el('header', 'fn-header'), branding = el('div', 'fn-branding');
 registry.add({ id: 'notebook.open-mathematics', title: mathModule ? 'Open fraction notebook' : 'Open mathematical notebook', category: 'Notebook', scope: 'notebook', keywords: ['quadratic', 'polynomial', 'graph'],
-  run: async () => { await saving; if (storedError) throw new Error(storedError); location.assign(mathModule ? '/experiments/fraction-notebook/' : '/experiments/fraction-notebook/?notebook=quadratic'); } });
+  run: async () => { await writes.requireSaved(); location.assign(mathModule ? '/experiments/fraction-notebook/' : '/experiments/fraction-notebook/?notebook=quadratic'); } });
 registry.add({ id: 'notebook.open-matrix', title: 'Open matrix notebook', category: 'Notebook', scope: 'notebook', keywords: ['linear algebra', 'vector', 'product'],
   state: () => notebookKind === 'matrix' ? unavailable('This notebook is already open') : available(),
-  run: async () => { await saving; if (storedError) throw new Error(storedError); location.assign('/experiments/fraction-notebook/?notebook=matrix'); } });
+  run: async () => { await writes.requireSaved(); location.assign('/experiments/fraction-notebook/?notebook=matrix'); } });
 registry.add({ id: 'notebook.open-projection', title: 'Open projection notebook', category: 'Notebook', scope: 'notebook', keywords: ['vector pair', 'inner product', 'dot product'],
   state: () => notebookKind === 'projection' ? unavailable('This notebook is already open') : available(),
-  run: async () => { await saving; if (storedError) throw new Error(storedError); location.assign('/experiments/fraction-notebook/?notebook=projection'); } });
+  run: async () => { await writes.requireSaved(); location.assign('/experiments/fraction-notebook/?notebook=projection'); } });
 registry.add({ id: 'notebook.open-composition', title: 'Open composition notebook', category: 'Notebook', scope: 'notebook', keywords: ['matrix pair', 'signed area', 'ordered maps'],
   state: () => notebookKind === 'composition' ? unavailable('This notebook is already open') : available(),
-  run: async () => { await saving; if (storedError) throw new Error(storedError); location.assign('/experiments/fraction-notebook/?notebook=composition'); } });
+  run: async () => { await writes.requireSaved(); location.assign('/experiments/fraction-notebook/?notebook=composition'); } });
 if (notebookKind === 'matrix' || notebookKind === 'projection' || notebookKind === 'composition') registry.add({ id: 'notebook.open-quadratic', title: 'Open quadratic notebook', category: 'Notebook', scope: 'notebook', keywords: ['polynomial', 'tangent'],
-  run: async () => { await saving; if (storedError) throw new Error(storedError); location.assign('/experiments/fraction-notebook/?notebook=quadratic'); } });
+  run: async () => { await writes.requireSaved(); location.assign('/experiments/fraction-notebook/?notebook=quadratic'); } });
 header.hidden = sessionStorage.getItem('kp.workspace.header') !== 'true';
 registry.add({ id: 'workspace.toggle-header', title: 'Toggle site header', category: 'Workspace', scope: 'workspace',
   state: () => available(!header.hidden), run: () => { header.hidden = !header.hidden; sessionStorage.setItem('kp.workspace.header', String(!header.hidden)); } });
 const wordmark = el('a', 'fn-wordmark', 'Kinetic Press'); wordmark.href = '/'; branding.append(wordmark);
 const editToggle = button('Edit', () => setEditing(!root.classList.contains('fn-editing')), 'notebook.toggle-editing', 'notebook', () => available(root.classList.contains('fn-editing'))); editToggle.setAttribute('aria-pressed', 'false'); branding.append(editToggle);
 const actions = el('div', 'fn-header-actions'), status = el('p', 'fn-status', storedError ?? 'Opening your local notebook…'); status.setAttribute('role', 'status');
+// A late acknowledgement of the previous preview must not hide a refused edit.
+let editError: string | undefined;
 function reportStatus(message: string, state: 'checking' | 'pending' | 'valid' | 'invalid' | 'notice' = 'notice') {
   // Persistent-save failures remain visible even if a later preview succeeds.
-  status.textContent = storedError ?? message;
-  status.dataset['state'] = storedError ? 'invalid' : state;
+  status.textContent = writes.error ?? editError ?? message;
+  status.dataset['state'] = writes.error || editError ? 'invalid' : state;
   status.title = status.textContent;
 }
 reportStatus('Opening your local notebook…', 'checking');
@@ -157,7 +161,10 @@ const pageWindow = el('section', 'kp-page-window'); pageWindow.setAttribute('ari
 pageWindow.tabIndex = -1;
 workspace.append(left, sourcePane, split, right); pageWindow.append(workspace); editorBody.append(pageWindow); root.append(header, editorBody);
 const mathematics = mathModule?.createMathematicalExtension(notebook, registry, message => reportStatus(message, 'invalid'));
-const editor = mountFractionEditor(editorHost, notebook, changed, id => { const moved = selected !== id; selected = id; inspector?.refresh(); structure?.refresh(); registry.notify(); if (moved && follow.checked) send({ kind: 'reveal', id }); }, undefined, {
+const editor = mountFractionEditor(editorHost, {
+  current: () => notebook, commit: changed,
+  reject(message) { editError = message; reportStatus(message, 'invalid'); }
+}, id => { const moved = selected !== id; selected = id; inspector?.refresh(); structure?.refresh(); registry.notify(); if (moved && follow.checked) send({ kind: 'reveal', id }); }, undefined, {
   host: sourceHost, run: runSource,
   open() { root.classList.add('fn-focus'); split.inert = false; layout.refresh(); registry.notify(); },
   close() { root.classList.remove('fn-focus'); split.inert = true; layout.refresh(); registry.notify(); }
@@ -238,9 +245,10 @@ actions.append(button('Styles', () => styles.toggle(), 'workspace.open-styles', 
 const numbers = mountLineNumbers(editorHost, editor.view);
 const commands = mountCommands(workspace, editor.view, {
   async save() {
-    await saving;
-    if (storedError || !store) throw new Error(storedError ?? 'Persistent storage is unavailable; download JSON to retain this draft.');
-    reportStatus(pendingSource() ? 'Source changes need Run' : 'Saved locally · preview up to date', pendingSource() ? 'pending' : 'valid');
+    await writes.requireSaved();
+    if (pendingSource()) pendingMessage();
+    else if (lastValid.revision === notebook.revision) reportStatus('Saved locally · preview up to date', 'valid');
+    else reportStatus('Draft saved locally. Preview has not been validated.', 'pending');
   },
   close() { if (editor.sourceOpen()) editor.closeSource(); else setEditing(false); }, run: runSource,
   numbers(value) { numbers.set(value); editor.numbers(value); }, message(text) { reportStatus(text); }
@@ -296,27 +304,23 @@ function pendingMessage() {
   resultStatus.textContent = 'Previous result · source changes have not run';
   reportStatus('Draft retained · source changes need Run', 'pending');
 }
-function changed(doc: ProseNode) {
+function changed(draft: FractionNotebook) {
+  editError = undefined;
+  const previous = notebook;
+  notebook = draft;
+  writes.enqueue(previous.revision, draft);
   registry.notify();
   generation++; request?.abort(); clearTimeout(timer);
-  try {
-    const basis = notebook.revision, previousSource = sourceOf(notebook); notebook = fromProse(doc, notebook); const draft = notebook;
-    revision?.changed();
-    try { sessionStorage.setItem(storageKey, JSON.stringify(draft)); } catch { /* The persistent save still runs. */ }
-    saving = saving.then(async () => {
-      if (!store || storedError) return;
-      await store.save(basis, draft);
-      if (draft.revision === notebook.revision) sessionStorage.removeItem(storageKey);
-    }).catch(error => { storedError = String(error); reportStatus(storedError, 'invalid'); });
-    reportStatus('Saving draft · checking preview…', 'checking');
-    if (pendingSource()) {
-      pendingMessage();
-      // Text/caption edits can update against the last admitted source. This
-      // projection is never accepted as the persisted draft's runnable revision.
-      const source = sourceOf(lastValid);
-      if (source !== undefined && previousSource === sourceOf(draft)) timer = setTimeout(() => { void prepare({ ...notebook, cells: notebook.cells.map(cell => cell.type === 'story' ? { ...cell, source } : cell) }, false, false); }, 300);
-    } else timer = setTimeout(() => { void prepare(); }, 300);
-  } catch (error) { reportStatus(`${String(error)} Last valid preview retained. Undo to recover the supported structure.`, 'invalid'); }
+  const previousSource = sourceOf(previous);
+  revision?.changed();
+  reportStatus('Saving draft · checking preview…', 'checking');
+  if (pendingSource()) {
+    pendingMessage();
+    // Text/caption edits can update against the last admitted source. This
+    // projection is never accepted as the persisted draft's runnable revision.
+    const source = sourceOf(lastValid);
+    if (source !== undefined && previousSource === sourceOf(draft)) timer = setTimeout(() => { void prepare({ ...notebook, cells: notebook.cells.map(cell => cell.type === 'story' ? { ...cell, source } : cell) }, false, false); }, 300);
+  } else timer = setTimeout(() => { void prepare(); }, 300);
 }
 async function prepare(value: FractionNotebook = notebook, restoration = false, accept = true) {
   const token = ++generation; request?.abort(); request = new AbortController();
@@ -330,9 +334,9 @@ async function prepare(value: FractionNotebook = notebook, restoration = false, 
       if (!response.ok) throw new Error(String(object(data)['error'] ?? 'Preview could not be prepared.'));
     }
     const valid = object(data), checked = readNotebook(valid['notebook']);
-    await saving;
+    await writes.pending;
     if (disposed || token !== generation) return;
-    if (store && !storedError && !restoration && accept) await store.accept(checked.revision);
+    if (store && !writes.error && !restoration && accept) await store.accept(checked.revision);
     if (disposed || token !== generation) return;
     latest = { value: data, revision: checked.revision };
     if (accept && !restoration) lastValid = checked;
@@ -375,7 +379,7 @@ if (notebookKind === 'matrix') {
 void (async () => { if (lastValid.revision !== notebook.revision) await prepare(lastValid, true); if (!disposed) { if (pendingSource()) pendingMessage(); else await prepare(); } })();
 if (notebookKind === 'matrix') void import('./matrix-reuse.ts').then(async ({ mountMatrixReuse }) => {
   if (disposed) return;
-  const owner = await mountMatrixReuse(workspace, editor.view, notebook, registry, async () => { await saving; if (storedError) throw new Error(storedError); }, message => reportStatus(message, 'valid'), matrixReuseAbort.signal);
+  const owner = await mountMatrixReuse(workspace, editor.view, notebook, registry, writes.requireSaved, message => reportStatus(message, 'valid'), matrixReuseAbort.signal);
   if (disposed) owner.dispose(); else matrixReuse = owner;
   const { mountMatrixRevision } = await import('./matrix-revision.ts');
   if (disposed) return;
@@ -394,7 +398,7 @@ if (notebookKind === 'matrix') void import('./matrix-reuse.ts').then(async ({ mo
   if (!disposed) { matrixImport = mountMatrixImport(workspace, registry, mathModule!.seed.id, message => reportStatus(message, 'invalid')); workspace.dataset['matrixStudio'] = 'ready'; }
 }).catch(error => { if (!disposed) reportStatus(String(error), 'invalid'); });
 // Retire target resolution before child owners remove commands or editor nodes.
-function dispose() { if (disposed) return; disposed = true; registry.dispose(); clearTimeout(timer); request?.abort(); revision?.dispose(); matrixReuse?.dispose(); window.removeEventListener('message', onMessage); document.removeEventListener('focusin', rememberFocus); document.removeEventListener('pointerdown', dismissMenus); document.removeEventListener('keydown', dismissMenus); mathDiscovery?.dispose(); vimCoverage.dispose(); commandPicker.dispose(); picker.dispose(); modeline.dispose(); chat.dispose(); windows.dispose(); structure?.dispose(); inspector?.dispose(); numbers.dispose(); commands.dispose(); editor.dispose(); mathematics?.dispose(); layout.dispose(); styles.dispose(); registry.dispose(); void saving.finally(() => store?.close()); }
+function dispose() { if (disposed) return; disposed = true; registry.dispose(); clearTimeout(timer); request?.abort(); revision?.dispose(); matrixReuse?.dispose(); window.removeEventListener('message', onMessage); document.removeEventListener('focusin', rememberFocus); document.removeEventListener('pointerdown', dismissMenus); document.removeEventListener('keydown', dismissMenus); mathDiscovery?.dispose(); vimCoverage.dispose(); commandPicker.dispose(); picker.dispose(); modeline.dispose(); chat.dispose(); windows.dispose(); structure?.dispose(); inspector?.dispose(); numbers.dispose(); commands.dispose(); editor.dispose(); mathematics?.dispose(); layout.dispose(); styles.dispose(); registry.dispose(); void writes.pending.finally(() => store?.close()); }
 const disposeLibrary = () => { mathLibrary.dispose(); matrixInsertion?.dispose(); };
 window.addEventListener('pagehide', event => { if (!event.persisted) { dispose(); disposeLibrary(); } });
 window.addEventListener('pagehide', event => { if (!event.persisted) { matrixReuseAbort.abort(); matrixRevision?.dispose(); matrixImport?.dispose(); } });

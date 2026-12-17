@@ -154,6 +154,12 @@ export function compositionResourcesIn(doc: ProseNode) {
   if (doc.firstChild?.type.name !== 'compositionResources') throw new Error('The matrix-pair store is missing. Undo to restore it.');
   return readCompositionResources(doc.firstChild.attrs['value']);
 }
+// The optional first node stores resources in undo history, outside cells[].
+export function isResourceStore(node: ProseNode): boolean {
+  return node.type.name === 'mathematics' || node.type.name === 'matrixResources'
+    || node.type.name === 'projectionResources' || node.type.name === 'compositionResources';
+}
+
 export function fromProse(doc: ProseNode, basis: FractionNotebook): FractionNotebook {
   const identified = (n: ProseNode) => ({ id: n.attrs['id'], metadata: n.attrs['metadata'] });
   const content = (n: ProseNode): unknown[] => {
@@ -173,7 +179,7 @@ export function fromProse(doc: ProseNode, basis: FractionNotebook): FractionNote
       content: content(node.child(titled ? 1 : 0)), children };
   };
   doc.forEach(node => {
-    if (node.type.name === 'mathematics' || node.type.name === 'matrixResources' || node.type.name === 'projectionResources' || node.type.name === 'compositionResources') return;
+    if (isResourceStore(node)) return;
     if (node.type.name === 'compositionObject') cells.push({ ...identified(node), type: 'compositionObject', resource: node.attrs['resource'], view: node.attrs['view'], folded: node.attrs['folded'] });
     else if (node.type.name === 'projectionObject') cells.push({ ...identified(node), type: 'projectionObject', resource: node.attrs['resource'], view: node.attrs['view'], folded: node.attrs['folded'] });
     else if (node.type.name === 'matrixObject') cells.push({ ...identified(node), type: 'matrixObject', resource: node.attrs['resource'], occurrence: node.attrs['occurrence'], folded: node.attrs['folded'] });

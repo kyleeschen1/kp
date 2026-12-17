@@ -22,6 +22,8 @@ export function readSteps(source: string, count: number, openingCaption?: string
       focusRefs: array(step['focusRefs'], 24).map(v => text(v, 300)) };
   });
 }
+export const notebookLimits = { cells: 200, blocks: 200, depth: 8 } as const;
+
 export function readNotebook(value: unknown): FractionNotebook {
   const input = object(value), v2 = input['schemaVersion'] === 1 ? object(migrateV1(input)) : input;
   const data = v2['schemaVersion'] === 2 ? object(migrateV2(v2)) : v2;
@@ -74,16 +76,16 @@ export function readNotebook(value: unknown): FractionNotebook {
   };
   let blockCount = 0;
   const block = (raw: unknown, depth: number): ContentBlock => {
-    if (depth > 8 || ++blockCount > 200) return fail('This editing region supports 200 blocks and eight nesting levels.');
+    if (depth > notebookLimits.depth || ++blockCount > notebookLimits.blocks) return fail('This editing region supports 200 blocks and eight nesting levels.');
     const c = object(raw); exact(c, ['type', 'id', 'metadata', 'kind', 'title', 'content', 'children', 'layout', 'folded']);
     if (c['type'] !== 'block' || (c['kind'] !== 'paragraph' && c['kind'] !== 'note')) return fail('Unsupported content block.');
     const layout = c['layout'];
     if (layout !== 'flow' && layout !== 'bullets' && layout !== 'numbered' && layout !== 'outline') return fail('Unsupported child layout.');
     if (typeof c['folded'] !== 'boolean') return fail('Invalid folded state.');
     return { ...identity(c), type: 'block', kind: c['kind'], title: c['title'] === null ? null : readTitle(c['title']),
-      content: content(c['content']), children: array(c['children'], 200).map(child => block(child, depth + 1)), layout, folded: c['folded'] };
+      content: content(c['content']), children: array(c['children'], notebookLimits.blocks).map(child => block(child, depth + 1)), layout, folded: c['folded'] };
   };
-  const cells: Cell[] = array(data['cells'], 200).map(raw => {
+  const cells: Cell[] = array(data['cells'], notebookLimits.cells).map(raw => {
     if (object(raw)['type'] === 'block') return block(raw, 1);
     const c = object(raw), base = identity(c);
     if (c['type'] === 'projectionObject') {

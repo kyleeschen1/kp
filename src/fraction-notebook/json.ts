@@ -10,7 +10,7 @@ export function object(value: unknown): Record<string, unknown> {
 export function exact(value: Record<string, unknown>, keys: readonly string[]) {
   if (Object.keys(value).some(key => !keys.includes(key))) fail('Unsupported field; original source is retained.');
 }
-export const text = (v: unknown, limit = 30000): string => typeof v === 'string' && v.length <= limit ? v : fail('Expected bounded text.');
+export const text = (v: unknown, limit = 30000): string => typeof v === 'string' && v.length <= limit ? v : fail(`Expected bounded text. Use at most ${limit} characters.`);
 export function array(v: unknown, max: number): unknown[] {
   if (!Array.isArray(v) || v.length > max || Object.keys(v).length !== v.length) return fail('Expected a bounded JSON array.');
   for (let i = 0; i < v.length; i++) if (!Object.hasOwn(v, i)) return fail('Sparse arrays are not JSON content.');

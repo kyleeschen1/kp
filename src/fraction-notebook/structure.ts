@@ -1,7 +1,8 @@
 import { Fragment, type Node as ProseNode } from 'prosemirror-model';
 import { NodeSelection, Selection, type Command, type EditorState, type Transaction } from 'prosemirror-state';
 import { closeHistory } from 'prosemirror-history';
-import { schema } from './schema.ts';
+import { isResourceStore, schema } from './schema.ts';
+import { notebookLimits } from './model.ts';
 import type { ContentBlock } from './types.ts';
 
 export function selectedBlock(state: EditorState) {
@@ -18,12 +19,13 @@ export const emptyBlock = () => schema.node('block', { id: crypto.randomUUID() }
 
 export function withinStructureLimits(doc: ProseNode): boolean {
   // Match the persisted cells array as well as the recursive block budget.
-  if (doc.childCount > 200) return false;
+  const cells = doc.childCount - (doc.firstChild && isResourceStore(doc.firstChild) ? 1 : 0);
+  if (cells > notebookLimits.cells) return false;
   let count = 0, stories = 0, valid = true;
   const walk = (node: ProseNode, depth: number) => {
     if (node.type.name === 'block') { count++; depth++; }
     if (node.type.name === 'story') stories++;
-    if (depth > 8 || count > 200 || stories > 1) { valid = false; return; }
+    if (depth > notebookLimits.depth || count > notebookLimits.blocks || stories > 1) { valid = false; return; }
     node.forEach(child => walk(child, depth));
   };
   walk(doc, 0); return valid;

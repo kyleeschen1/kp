@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { importFractionReading } from '../src/fraction-notebook/model.ts';
+import { importFractionReading, readNotebook } from '../src/fraction-notebook/model.ts';
 import { buildLocalReader } from '../scripts/local-reader-build.ts';
 import { gzipSync } from 'node:zlib';
 import { fractionV1Fixture } from './fraction-notebook-fixture.ts';
@@ -122,6 +122,33 @@ async function replaceSpec(page: Page, source: string, run = true) {
   await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.insertText(source);
   if (run) await page.keyboard.press('Shift+Enter');
 }
+test('rejected text leaves one visible draft for export, save-close and reload', async ({ page }) => {
+  await ready(page);
+  const title = page.locator('.fn-article-header h1');
+  const original = await title.innerText();
+  await title.click();
+  await title.evaluate(element => {
+    const range = document.createRange(); range.selectNodeContents(element); range.collapse(false);
+    const selection = window.getSelection()!; selection.removeAllRanges(); selection.addRange(range);
+  });
+  await page.keyboard.insertText('x'.repeat(30_001));
+  await expect(page.locator('.fn-status')).toContainText('Edit not applied');
+  await expect(title).toHaveText(original);
+  await page.keyboard.insertText('!');
+  await expect(title).toHaveText(original + '!');
+  const download = page.waitForEvent('download');
+  await action(page, 'Download JSON');
+  const saved = readNotebook(JSON.parse(readFileSync(await (await download).path(), 'utf8')));
+  const header = saved.cells[0];
+  if (header?.type !== 'articleHeader') throw new Error('Export lost the article header');
+  expect(header.title.content.map(run => run.type === 'text' ? run.text : run.source).join('')).toBe(original + '!');
+  await title.click();
+  await ex(page, 'wq');
+  await expect(page.locator('.fn-editor')).toBeHidden();
+  await ready(page);
+  await expect(title).toHaveText(original + '!');
+});
+
 test('direct prose, formatting and undo update the native reader without remounting', async ({ page }, info) => {
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 960 }); await ready(page);
