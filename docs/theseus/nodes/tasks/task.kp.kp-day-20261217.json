@@ -57,6 +57,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T22:34:41.254Z"
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/legacy-root-route.test.ts tests/kp-editor-animation-picker.test.ts tests/kp-editor-animation-selection-route.test.ts tests/kp-dev-toolbar-internal-studio-route.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T22:36:32.049Z"
     }
   ]
 }

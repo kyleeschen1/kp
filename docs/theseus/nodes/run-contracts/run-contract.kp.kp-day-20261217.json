@@ -72,7 +72,8 @@
     {
       "id": "preserve",
       "title": "Reconcile checkout differences and preserve distinct work without merging",
-      "status": "planned"
+      "summary": "Reconciled four checkouts without merging. Seven local files are byte-distinct from tracked candidate content and retain original fingerprints. Confirmed matrix selection route and kept the original test pending browser playback. 21 route and picker tests passed.",
+      "status": "complete"
     },
     {
       "id": "report",

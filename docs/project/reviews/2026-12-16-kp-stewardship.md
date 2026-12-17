@@ -1,5 +1,28 @@
 # KP stewardship and asset review
 
+## What to keep across the four checkouts
+
+Use the **stewardship checkout** for candidate changes and the **product
+checkout** for the current live preview. Two security commits on the product
+branch share changes with the candidate but have different parents. Reconcile
+their contents once, with an integrator. A wholesale reset or a bidirectional
+merge would put unrelated work at risk.
+
+| Checkout at the audit | Recovery and disposition |
+|---|---|
+| Original root · `235583ce6` | Five commits unique against product. Read the two October 30 decisions using `git show 235583ce6:docs/project/decisions/2026-10-30-editor-workbench-host.md` and the sibling file `2026-10-30-native-codex-workbench.md`. Preserve Codex session ownership and the separate editor experiment as context. The proposal and review also differ. Avoid replaying the older roadmap, dashboard or execution queue over current work. |
+| Original root · local files | Four handoffs under `docs/project/inbox/` concern Codex strategy, its handoff, authoring format and notebook architecture. The modification to `tests/editor-animation-visuals.browser.spec.ts` selects the matrix-matrix case explicitly. The current routing functions confirm that bare `/` resolves to the catalogue and the proposed URL selects the library host and intended descriptor. Review the actual playback assertions once in an isolated browser before carrying this test change across. |
+| July picker · `e2e5c3db1` | Four unique commits. The protocol adapter and conformance suite exist only there. The underlying picker has since changed. Recover with `git show e2e5c3db1:src/editor/animation-picker-protocol.ts` and `git show e2e5c3db1:tests/kp-editor-animation-picker-protocol.test.ts`. Its useful ideas are stable cursor identity on refresh and explicit accept/cancel results. Port these only when a second consumer actually needs that contract. |
+| Product · `e569f06a7` | The existing capture edit and WebGL frontier handoff remain under `docs/project/` and `docs/project/inbox/`. Process them as proposals in their original checkout. The preview runs from this branch. |
+| Stewardship · `feature/20261216-kp-stewardship` | Candidate development, checks, evidence and this review. Use `npm run git:hygiene` here to refresh status and verify which checkout is active. |
+
+I compared the seven local files with the candidate Git tree by content.
+None has an exact committed match. Their original locations and bytes were
+preserved. **These seven files have no backup through these commits.** Do
+not retire their worktrees. The 21 route and picker checks cover selection
+and routing, without establishing visual correctness of the local change.
+No additional branches or worktrees were removed in this trial.
+
 ## Parallel work and infrastructure · December 17
 
 **Give one integrator ownership of the notebook host.** A feature worker can
