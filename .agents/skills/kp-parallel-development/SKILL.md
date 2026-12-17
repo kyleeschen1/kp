@@ -74,6 +74,23 @@ worker's server to free a port. Keep dependency installations worktree-local;
 do not share writable `node_modules` via a symlink. Treat shared review/task
 stores as services with one mutation owner, not uncoordinated writable files.
 
+### Shared memory during parallel work
+
+On the 8 GB development Mac, assign a single coordinator for heavy local
+commands across all worktrees. Let workers read, reason and prepare changes
+in parallel. Queue browser tests, typechecks, broad suites and builds so
+only one runs at a time. Start with one browser worker (`--workers=1`) or
+one Node test worker (`--test-concurrency=1` before test paths). Check the
+actual npm script for existing concurrency options before passing flags.
+
+Check system memory pressure before starting and during long commands.
+On macOS use Activity Monitor or `sysctl kern.memorystatus_vm_pressure_level`
+when available. If pressure is elevated or the machine becomes sluggish,
+pause new heavy work and interrupt the owned job if necessary. Check for
+leftover child processes. Leave user applications and standing servers
+alone. Resume heavy checks individually once pressure is normal. Report
+interrupted checks separately and keep their remaining coverage visible.
+
 ## Iterate and recover
 
 Keep a working fixture preview independent of the KP adapter. Make changes in

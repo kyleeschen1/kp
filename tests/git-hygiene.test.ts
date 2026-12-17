@@ -51,6 +51,21 @@ test("only incorporated, backed-up, unoccupied disposable branches are candidate
   assert.ok(audit.branches.find(b => b.name === "feature/unique")?.reasons.includes("commits outside current HEAD"));
 });
 
+test("a trusted descendant counts as a backup, excluding aliases and other remotes", t => {
+  const { root, git } = fixture(t);
+  git("commit", "--allow-empty", "-m", "work");
+  git("branch", "feature/integrated");
+  git("commit", "--allow-empty", "-m", "descendant");
+  git("update-ref", "refs/remotes/other/feature", "HEAD");
+  git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/other/feature");
+  const integrated = () => auditGit(root).branches.find(b => b.name === "feature/integrated");
+  assert.equal(integrated()?.backup, null);
+  assert.equal(integrated()?.candidate, false);
+  git("update-ref", "refs/remotes/origin/release", "HEAD");
+  assert.equal(integrated()?.backup, "refs/remotes/origin/release");
+  assert.equal(integrated()?.candidate, true);
+});
+
 test("unbacked commits and non-KP push URLs prevent candidate classification", t => {
   const { root, git } = fixture(t);
   git("commit", "--allow-empty", "-m", "unbacked");

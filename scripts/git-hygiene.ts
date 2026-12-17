@@ -53,15 +53,24 @@ export function auditGit(cwd: string) {
   ]);
   const trustedOrigin = pushUrls.length > 0 && pushUrls.every(url => trustedUrls.has(url));
   // A tracking ref is only local evidence. Re-fetch and verify live remote tips before deletion.
-  const backups = trustedOrigin ? lines(git(root, ["for-each-ref", "refs/remotes/origin/",
-    "--format=%(refname)%00%(objectname)%00%(symref)"]))
-    .map(parseGitRefRecord).filter(record => !record.extra) : [];
+  // Ask Git for matching refs once per distinct tip. Pairwise ancestry probes
+  // used to start a process for almost every local/remote branch pair.
+  const backups = new Map<string, string | null>();
+  function backupFor(tip: string) {
+    if (!trustedOrigin) return null;
+    if (!backups.has(tip)) {
+      const refs = lines(git(root, ["for-each-ref", "--contains", tip, "refs/remotes/origin/",
+        "--format=%(refname)%00%(objectname)%00%(symref)"])).map(parseGitRefRecord);
+      backups.set(tip, refs.find(record => !record.extra)?.name ?? null);
+    }
+    return backups.get(tip) ?? null;
+  }
   const branches = lines(git(root, ["for-each-ref", "refs/heads/",
     "--format=%(refname:short)%00%(objectname)%00%(upstream)"])).map(line => {
     const { name, tip, extra: upstreamRef } = parseGitRefRecord(line);
     const heldBy = worktrees.filter(tree => tree.branch === name).map(tree => tree.path);
-    const contained = ancestor(root, tip, head);
-    const backup = backups.find(record => ancestor(root, tip, record.tip))?.name ?? null;
+    const contained = tip === head || ancestor(root, tip, head);
+    const backup = backupFor(tip);
     const reasons: string[] = [];
     if (!/^(feature|spike|codex)\//.test(name)) reasons.push("protected or outside disposable branch namespaces");
     if (name === branch) reasons.push("current checkout");
@@ -71,8 +80,8 @@ export function auditGit(cwd: string) {
     const upstreamTip = upstreamRef ? lines(git(root, ["for-each-ref", upstreamRef,
       "--format=%(refname)%00%(objectname)"])).map(value => value.split("\0"))
       .find(([ref]) => ref === upstreamRef)?.[1] ?? "" : "";
-    if (upstreamRef && (!upstreamTip || !ancestor(root, tip, upstreamTip))) reasons.push("upstream missing or lacks branch tip");
-    const counts = upstreamTip ? git(root, ["rev-list", "--left-right", "--count", `${tip}...${upstreamTip}`]).split(/\s+/).map(Number) : null;
+    if (upstreamRef && (!upstreamTip || (tip !== upstreamTip && !ancestor(root, tip, upstreamTip)))) reasons.push("upstream missing or lacks branch tip");
+    const counts = upstreamTip === tip ? [0, 0] : upstreamTip ? git(root, ["rev-list", "--left-right", "--count", `${tip}...${upstreamTip}`]).split(/\s+/).map(Number) : null;
     return { name, tip, upstream: upstreamRef || null, ahead: counts?.[0] ?? null,
       behind: counts?.[1] ?? null, heldBy, contained, backup, candidate: reasons.length === 0, reasons };
   });
