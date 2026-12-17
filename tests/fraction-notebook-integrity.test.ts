@@ -5,7 +5,7 @@ import { history, redo, undo, undoDepth } from 'prosemirror-history';
 import { EditorState, type Transaction } from 'prosemirror-state';
 import { applyNotebookEdit, notebookIdentities, toProse } from '../src/fraction-notebook/editor.ts';
 import { importFractionReading, readNotebook, type FractionNotebook } from '../src/fraction-notebook/model.ts';
-import { createDraftWriter } from '../src/fraction-notebook/storage.ts';
+import { createDraftWriter, notebookTab, readStoredDraft } from '../src/fraction-notebook/storage.ts';
 import { emptyBlock, withinStructureLimits } from '../src/fraction-notebook/structure.ts';
 
 const read = (name: string) => readFileSync(new URL('../content/' + name, import.meta.url), 'utf8');
@@ -150,4 +150,87 @@ test('session quota still allows durable saving, while a recovered conflict cann
   const conflict = createDraftWriter(store, recovery, 'Recovered a separate unsaved draft', assert.fail);
   conflict.enqueue(1, nextDraft(2)); await assert.rejects(conflict.requireSaved(), /Recovered/);
   assert.equal(saved, 1); assert.deepEqual(recovery.log, [2]);
+});
+
+function recoveryTab() {
+  const values = new Map<string, string>();
+  const tab = notebookTab(() => ({
+    getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => { values.set(key, value); },
+    removeItem: key => { values.delete(key); }
+  }));
+  return { values, tab };
+}
+
+test('opening damaged or foreign recovery never grants permission to replace it', async () => {
+  for (const raw of ['', '{', JSON.stringify(matrix)]) {
+    const { values, tab } = recoveryTab();
+    values.set('draft', raw);
+    const session = tab.recover('draft', fraction);
+    assert.equal(session.draft, fraction);
+    assert.match(session.error!, /Saved content has not been overwritten/);
+    const writer = createDraftWriter({ async save() { assert.fail(); } }, session, session.error, assert.fail);
+    writer.enqueue(0, { ...fraction, revision: 1 });
+    await assert.rejects(writer.requireSaved(), /Recovery preserved/);
+    session.clear();
+    assert.equal(values.get('draft'), raw);
+  }
+});
+
+test('a readable draft survives quota and database failures, including legacy recovery', async () => {
+  const original = { ...fraction, revision: 3 }, raw = JSON.stringify(original);
+  for (const key of ['current', 'legacy']) {
+    let writes = 0;
+    const tab = notebookTab(() => ({
+      getItem: name => name === key ? raw : null,
+      setItem() { writes++; throw new Error('quota'); },
+      removeItem() { assert.fail(); }
+    }));
+    const session = tab.recover('current', fraction, ['legacy'], 'database offline');
+    assert.deepEqual(session.draft, original);
+    assert.match(session.error!, /Recovered a separate unsaved draft.*database offline/);
+    assert.equal(writes, 0);
+    const writer = createDraftWriter(undefined, session, session.error, assert.fail);
+    writer.enqueue(3, { ...fraction, revision: 4 });
+    await assert.rejects(writer.requireSaved(), /database offline/);
+    assert.equal(writes, 1);
+    assert.deepEqual(tab.recover('current', fraction, ['legacy']).draft, original);
+  }
+});
+
+test('unavailable tab preferences or failed cleanup do not disable durable writes', async () => {
+  for (const denied of [true, false]) {
+    const tab = notebookTab(() => {
+      if (denied) throw new Error('blocked');
+      return { getItem: () => JSON.stringify(fraction), setItem() {}, removeItem() { throw new Error('blocked'); } };
+    });
+    tab.remember('header', 'true');
+    if (denied) assert.equal(tab.preference('header'), null);
+    const session = tab.recover('current', fraction);
+    let saved = 0;
+    const writer = createDraftWriter({ async save() { saved++; } }, session, session.error, assert.fail);
+    writer.enqueue(0, { ...fraction, revision: 1 });
+    await writer.requireSaved();
+    assert.equal(saved, 1);
+  }
+});
+
+test('only the observed recovery can be cleared or replaced', () => {
+  const { values, tab } = recoveryTab();
+  values.set('old', JSON.stringify({ ...fraction, revision: 1 }));
+  const session = tab.recover('current', fraction, ['old']);
+  session.retain({ ...fraction, revision: 2 });
+  assert.equal(values.has('old'), false);
+  assert.equal(tab.recover('current', fraction).draft.revision, 2);
+  values.set('current', 'another owner');
+  session.clear();
+  session.retain({ ...fraction, revision: 3 });
+  assert.equal(values.get('current'), 'another owner');
+});
+
+test('the durable record must belong to the selected notebook before seeding or rewriting it', () => {
+  const pair = { draft: matrix, lastValid: matrix };
+  assert.deepEqual(readStoredDraft(pair, matrix.id), pair);
+  assert.throws(() => readStoredDraft(pair, fraction.id), /different notebook/);
+  assert.throws(() => readStoredDraft({ ...pair, lastValid: fraction }, matrix.id), /Stored preview/);
 });

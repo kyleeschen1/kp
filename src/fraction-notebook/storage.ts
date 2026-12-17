@@ -1,9 +1,10 @@
 import { openAtomicRecord } from '../notebook/atomic-record.ts';
 import { object, exact, readNotebook, type FractionNotebook } from './model.ts';
 interface StoredDraft { readonly draft: FractionNotebook; readonly lastValid: FractionNotebook }
-function parse(value: unknown): StoredDraft {
+export function readStoredDraft(value: unknown, expectedId: FractionNotebook['id']): StoredDraft {
   const data = object(value); exact(data, ['draft', 'lastValid']);
   const draft = readNotebook(data['draft']), lastValid = readNotebook(data['lastValid']);
+  if (draft.id !== expectedId) throw new Error('Saved data belongs to a different notebook.');
   if (draft.id !== lastValid.id || lastValid.revision > draft.revision) throw new Error('Stored preview does not belong to this draft revision.');
   return { draft, lastValid };
 }
@@ -25,6 +26,7 @@ async function readExisting(name: string): Promise<unknown> {
   });
 }
 export async function openFractionDraft(seed: FractionNotebook, name = 'kp-fraction-notebook-v3', legacyName: string | null = 'kp-fraction-notebook-v2') {
+  const parse = (value: unknown) => readStoredDraft(value, seed.id);
   const existing = await readExisting(name);
   const source = existing ?? (legacyName === null ? undefined : await readExisting(legacyName) ?? await readExisting('kp-fraction-notebook-v1'));
   const initial = source === undefined ? { draft: seed, lastValid: seed } : parse(source);
@@ -36,6 +38,68 @@ export async function openFractionDraft(seed: FractionNotebook, name = 'kp-fract
       return { ...current, draft };
     }),
     accept: (revision: number) => record.change(current => current.draft.revision === revision ? { ...current, lastValid: current.draft } : current)
+  };
+}
+
+type TabStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+export function notebookTab(access: () => TabStorage = () => sessionStorage) {
+  return {
+    preference(key: string) {
+      try { return access().getItem(key); } catch { return null; }
+    },
+    remember(key: string, value: string) {
+      try { access().setItem(key, value); } catch { /* This tab can keep its current UI state. */ }
+    },
+    recover(key: string, saved: FractionNotebook, legacy: readonly string[] = [], durableError?: string) {
+      // Preserve the original bytes until a valid snapshot is selected.
+      // A failed read cannot grant permission to replace an unknown value.
+      let draft = saved, error = durableError;
+      let active = key, raw: string | null = null, writable = false;
+      try {
+        for (const candidate of [key, ...legacy]) {
+          raw = access().getItem(candidate);
+          if (raw !== null) { active = candidate; break; }
+        }
+        writable = true;
+      } catch { /* Durable writes can still proceed without session storage. */ }
+
+      function clear() {
+        if (!writable || raw === null) return;
+        try {
+          if (access().getItem(active) !== raw) { writable = false; return; }
+          access().removeItem(active);
+          raw = null; active = key;
+        } catch { /* A committed draft stays committed even if cleanup fails. */ }
+      }
+      if (writable && raw !== null) {
+        try {
+          const recovered = readNotebook(JSON.parse(raw));
+          if (recovered.id !== saved.id) throw new Error('Recovery belongs to a different notebook.');
+          if (durableError || JSON.stringify(recovered) !== JSON.stringify(saved)) {
+            draft = recovered;
+            error = 'Recovered a separate unsaved draft. Download it before reloading to reconcile with saved content.' +
+              (durableError ? ' ' + durableError : '');
+          } else clear();
+        } catch (cause) {
+          writable = false;
+          error = 'Saved content has not been overwritten. Recovery preserved. Download edits before reloading. ' + String(cause);
+        }
+      }
+      function retain(next: FractionNotebook) {
+        if (!writable || next.id !== saved.id) return;
+        const encoded = JSON.stringify(next);
+        // Do not overwrite a snapshot another owner installed after opening.
+        if (access().getItem(active) !== raw) { writable = false; return; }
+        if (active !== key && access().getItem(key) !== null) { writable = false; return; }
+        access().setItem(key, encoded);
+        if (active !== key) {
+          try { access().removeItem(active); } catch { /* A newer copy is already safe. */ }
+        }
+        active = key; raw = encoded;
+      }
+      return { draft, error, retain, clear };
+    }
   };
 }
 

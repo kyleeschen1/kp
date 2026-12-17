@@ -55,7 +55,8 @@
     {
       "id": "recovery",
       "title": "Protect recovered notebook drafts across storage failures",
-      "status": "planned"
+      "summary": "52 focused tests passed, targeted diagnostics clean. Protected original bytes on invalid or foreign session recovery, validated durable record identity before writing, tested read-only recovery under quota, stale ownership, blocked storage and interrupted writes. Browser checks pending normal memory.",
+      "status": "complete"
     },
     {
       "id": "verification",

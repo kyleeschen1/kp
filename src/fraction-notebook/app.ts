@@ -10,7 +10,7 @@ import './theme.css';
 import canonical from '../../content/authoring/algebra/fractional-linear-reasoning.article.md?raw';
 import { importFractionReading, readNotebook, object, type FractionNotebook } from './model.ts';
 import { mountFractionEditor } from './editor.ts';
-import { createDraftWriter, openFractionDraft } from './storage.ts';
+import { createDraftWriter, notebookTab, openFractionDraft } from './storage.ts';
 import { downloadJson } from '../notebook/download.ts';
 import { newId, uuid } from '../notebook/model.ts';
 import { addAuthor, annotateSelection, mountInspector } from './inspector.ts';
@@ -52,24 +52,16 @@ let notebook = mathModule?.seed ?? importFractionReading(canonical).notebook;
 if (documentId && mathModule && 'freshMatrixNotebook' in mathModule) notebook = mathModule.freshMatrixNotebook(notebook, documentId);
 let lastValid = notebook;
 let store: Awaited<ReturnType<typeof openFractionDraft>> | undefined;
-let storedError: string | undefined;
+const tab = notebookTab();
+let durableError: string | undefined;
 try {
   store = mathModule ? await openFractionDraft(notebook, (notebookKind === 'composition' ? 'kp-composition-notebook-v1' : notebookKind === 'projection' ? 'kp-projection-notebook-v1' : notebookKind === 'matrix' ? 'kp-matrix-notebook-v1' : 'kp-mathematical-notebook-v1') + (documentId ? `:${documentId}` : ''), null) : await openFractionDraft(notebook);
-  const saved = await store.read(); notebook = saved.draft; lastValid = saved.lastValid;
-  const recovery = sessionStorage.getItem(storageKey) ?? (mathModule ? null : sessionStorage.getItem('kp.fraction-notebook.v2') ?? sessionStorage.getItem('kp.fraction-notebook.v1'));
-  if (recovery) {
-    const draft = readNotebook(JSON.parse(recovery));
-    sessionStorage.setItem(storageKey, JSON.stringify(draft));
-    if (!mathModule) { sessionStorage.removeItem('kp.fraction-notebook.v1'); sessionStorage.removeItem('kp.fraction-notebook.v2'); }
-    if (JSON.stringify(draft) !== JSON.stringify(notebook)) {
-      notebook = draft; storedError = 'Recovered a separate unsaved draft. Download it before reloading to reconcile with saved content.';
-    } else sessionStorage.removeItem(storageKey);
-  }
-} catch (error) { storedError = `Saved content has not been overwritten. ${String(error)}`; }
-const writes = createDraftWriter(store, {
-  retain: draft => sessionStorage.setItem(storageKey, JSON.stringify(draft)),
-  clear: () => sessionStorage.removeItem(storageKey)
-}, storedError, message => reportStatus(message, 'invalid'));
+  const saved = await store.read();
+  notebook = saved.draft; lastValid = saved.lastValid;
+} catch (error) { durableError = `Saved content has not been overwritten. ${String(error)}`; }
+const recovery = tab.recover(storageKey, notebook, mathModule ? [] : ['kp.fraction-notebook.v2', 'kp.fraction-notebook.v1'], durableError);
+notebook = recovery.draft;
+const writes = createDraftWriter(store, recovery, recovery.error, message => reportStatus(message, 'invalid'));
 let generation = 0, disposed = false, frameReady = false, latest: { value: unknown; revision: number } | undefined, request: AbortController | undefined;
 let timer: ReturnType<typeof setTimeout> | undefined, selected: string | undefined;
 let inspector: ReturnType<typeof mountInspector> | undefined;
@@ -100,12 +92,12 @@ registry.add({ id: 'notebook.open-composition', title: 'Open composition noteboo
   run: async () => { await writes.requireSaved(); location.assign('/experiments/fraction-notebook/?notebook=composition'); } });
 if (notebookKind === 'matrix' || notebookKind === 'projection' || notebookKind === 'composition') registry.add({ id: 'notebook.open-quadratic', title: 'Open quadratic notebook', category: 'Notebook', scope: 'notebook', keywords: ['polynomial', 'tangent'],
   run: async () => { await writes.requireSaved(); location.assign('/experiments/fraction-notebook/?notebook=quadratic'); } });
-header.hidden = sessionStorage.getItem('kp.workspace.header') !== 'true';
+header.hidden = tab.preference('kp.workspace.header') !== 'true';
 registry.add({ id: 'workspace.toggle-header', title: 'Toggle site header', category: 'Workspace', scope: 'workspace',
-  state: () => available(!header.hidden), run: () => { header.hidden = !header.hidden; sessionStorage.setItem('kp.workspace.header', String(!header.hidden)); } });
+  state: () => available(!header.hidden), run: () => { header.hidden = !header.hidden; tab.remember('kp.workspace.header', String(!header.hidden)); } });
 const wordmark = el('a', 'fn-wordmark', 'Kinetic Press'); wordmark.href = '/'; branding.append(wordmark);
 const editToggle = button('Edit', () => setEditing(!root.classList.contains('fn-editing')), 'notebook.toggle-editing', 'notebook', () => available(root.classList.contains('fn-editing'))); editToggle.setAttribute('aria-pressed', 'false'); branding.append(editToggle);
-const actions = el('div', 'fn-header-actions'), status = el('p', 'fn-status', storedError ?? 'Opening your local notebook…'); status.setAttribute('role', 'status');
+const actions = el('div', 'fn-header-actions'), status = el('p', 'fn-status', writes.error ?? 'Opening your local notebook…'); status.setAttribute('role', 'status');
 // A late acknowledgement of the previous preview must not hide a refused edit.
 let editError: string | undefined;
 function reportStatus(message: string, state: 'checking' | 'pending' | 'valid' | 'invalid' | 'notice' = 'notice') {
@@ -285,7 +277,7 @@ function setEditing(enabled: boolean) {
   editor.closeSource();
   root.classList.toggle('fn-editing', enabled); editToggle.setAttribute('aria-pressed', String(enabled));
   split.inert = true; left.setAttribute('aria-hidden', String(!enabled));
-  sessionStorage.setItem('kp.fraction-editing', String(enabled));
+  tab.remember('kp.fraction-editing', String(enabled));
   if (!enabled) { details(false); writing.open = false; actions.querySelector('details.fn-structure')?.removeAttribute('open'); }
   // Layout clears the document's inert state before it can receive focus.
   // Requesting focus first leaves keyboard input on the reading container.
@@ -295,7 +287,7 @@ function setEditing(enabled: boolean) {
   else if (frameReady) frame.focus({ preventScroll: true });
   else pageWindow.focus({ preventScroll: true });
 }
-setEditing(new URL(location.href).searchParams.get('reading') === '1' ? false : sessionStorage.getItem('kp.fraction-editing') !== 'false');
+setEditing(new URL(location.href).searchParams.get('reading') === '1' ? false : tab.preference('kp.fraction-editing') !== 'false');
 // Only an explicitly reopened chat participates in initial pane selection.
 if (chat.restoring) void chat.restoring.then(() => { if (!disposed) windows.restore(); });
 else windows.restore();
