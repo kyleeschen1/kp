@@ -27,6 +27,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T22:27:18.001Z"
+    },
+    {
+      "command": "npm run test:loop-reliability",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T22:28:43.518Z"
     }
   ]
 }

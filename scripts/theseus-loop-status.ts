@@ -109,6 +109,12 @@ function readSnapshot(extraArgs: readonly string[]): TheseusSnapshotQuery {
   const result = spawnSync("theseus", ["--format", "json", "plan", "status", ...extraArgs], {
     encoding: "utf8"
   });
+  if (result.error) {
+    if ("code" in result.error && result.error.code === "ENOENT") {
+      throw new Error("Live status requires the Theseus CLI on PATH. Use --contract run-contract.<id> to read a stored run offline.");
+    }
+    throw result.error;
+  }
   if (result.status !== 0) {
     const detail = result.stderr.trim() || result.stdout.trim() || "Theseus status command failed.";
     throw new Error(detail);

@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 import {
   formatTheseusLoopStatus,
@@ -81,4 +84,22 @@ test("falls back when scoped health sees a run but omits its contract", () => {
       health: { activeRunContracts: 0 }
     }]
   }), false);
+});
+
+test("a notebook checkout can install independently of sibling repositories", () => {
+  const lock = JSON.parse(readFileSync(new URL("../package-lock.json", import.meta.url), "utf8"));
+  for (const [name, entry] of Object.entries<{ resolved?: string }>(lock.packages)) {
+    for (const path of [name, entry.resolved ?? ""]) {
+      assert.doesNotMatch(path, /^(?:file:)?\.\.\//, "external checkout in the npm lock");
+    }
+  }
+});
+
+test("live status explains how to recover when Theseus is absent from PATH", () => {
+  const script = fileURLToPath(new URL("theseus-loop-status.ts", import.meta.url));
+  const result = spawnSync(process.execPath, [script], {
+    encoding: "utf8", env: { ...process.env, PATH: "" }
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Theseus CLI on PATH.*--contract/);
 });

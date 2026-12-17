@@ -27,11 +27,11 @@ fixture. It requires no browser, model session or paid call. The last command
 prints the verification plan for an example path. Substitute the file you
 changed. Promotion still requires the selected broader checks.
 
-Use separate dependency installations for linked worktrees. The declared
-Theseus development dependency expects a sibling `../theseus` checkout.
-In a nested worktree, check which `theseus` executable is on your PATH and
-verify it with `npm run theseus -- workspace validate`. See the
-[setup caveat](docs/project/reviews/2026-12-16-kp-stewardship.md#remaining-risks).
+Run `npm ci` in each checkout. Notebook development and the maintenance
+suite work without a Theseus installation. For workflow commands and the
+release check, put the trusted Theseus CLI on your PATH and run
+`npm run theseus -- workspace validate`. You can also read a stored run offline with
+`npm run --silent loop:status -- --contract <run-contract-id>`.
 
 ## Follow an explanation
 

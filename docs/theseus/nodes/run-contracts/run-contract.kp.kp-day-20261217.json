@@ -48,7 +48,8 @@
     {
       "id": "portable",
       "title": "Make development CLI resolution reliable in nested checkouts",
-      "status": "planned"
+      "summary": "Removed sibling dev dependency from candidate. Offline npm install removed one invalid link. npm ls passed. Disposable nested npm ci dry run resolved 145 packages. Workspace validation and 18 loop tests passed with explicit missing-CLI coverage. Live commands use trusted Theseus on PATH.",
+      "status": "complete"
     },
     {
       "id": "reuse",
