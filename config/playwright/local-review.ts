@@ -9,9 +9,9 @@ export function localReview(options: {
   timeout?: number;
   use?: PlaywrightTestConfig["use"];
 }) {
+  const { webServer: _managedServer, ...local } = base;
   return defineConfig({
-    ...base,
-    webServer: undefined,
+    ...local,
     testDir: "../../tests",
     ...options,
     use: { ...base.use, baseURL: "http://127.0.0.1:8000", ...options.use }
