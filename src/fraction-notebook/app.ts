@@ -16,7 +16,7 @@ import { newId, uuid } from '../notebook/model.ts';
 import { addAuthor, annotateSelection, mountInspector } from './inspector.ts';
 import { mountStructureControls } from './structure-controls.ts';
 import { setVimMode } from './vim.ts';
-import { mountWorkspace } from './workspace.ts';
+import { bindNotebookExit, mountWorkspace } from './workspace.ts';
 import { mountStyles } from './styles.ts';
 import { mountCommands } from './commands.ts';
 import { mountLineNumbers } from './numbers.ts';
@@ -67,7 +67,6 @@ let timer: ReturnType<typeof setTimeout> | undefined, selected: string | undefin
 let inspector: ReturnType<typeof mountInspector> | undefined;
 let structure: ReturnType<typeof mountStructureControls> | undefined;
 let revision: ReturnType<typeof import('./contextual-revision.ts').mountContextualRevision> | undefined;
-let matrixReuse: Awaited<ReturnType<typeof import('./matrix-reuse.ts').mountMatrixReuse>> | undefined;
 let matrixRevision: ReturnType<typeof import('./matrix-revision.ts').mountMatrixRevision> | undefined;
 let matrixImport: ReturnType<typeof import('./matrix-notebook-import.ts').mountMatrixImport> | undefined;
 const matrixReuseAbort = new AbortController();
@@ -374,8 +373,8 @@ if (notebookKind === 'matrix') {
 void (async () => { if (lastValid.revision !== notebook.revision) await prepare(lastValid, true); if (!disposed) { if (pendingSource()) pendingMessage(); else await prepare(); } })();
 if (notebookKind === 'matrix') void import('./matrix-reuse.ts').then(async ({ mountMatrixReuse }) => {
   if (disposed) return;
-  const owner = await mountMatrixReuse(workspace, editor.view, notebook, registry, writes.requireSaved, message => reportStatus(message, 'valid'), matrixReuseAbort.signal);
-  if (disposed) owner.dispose(); else matrixReuse = owner;
+  await mountMatrixReuse(workspace, editor.view, notebook, registry, writes.requireSaved, message => reportStatus(message, 'valid'), matrixReuseAbort.signal);
+  if (disposed) return;
   const { mountMatrixRevision } = await import('./matrix-revision.ts');
   if (disposed) return;
   let previewWasEditing: boolean | undefined;
@@ -392,10 +391,22 @@ if (notebookKind === 'matrix') void import('./matrix-reuse.ts').then(async ({ mo
   const { mountMatrixImport } = await import('./matrix-notebook-import.ts');
   if (!disposed) { matrixImport = mountMatrixImport(workspace, registry, mathModule!.seed.id, message => reportStatus(message, 'invalid')); workspace.dataset['matrixStudio'] = 'ready'; }
 }).catch(error => { if (!disposed) reportStatus(String(error), 'invalid'); });
-// Retire target resolution before child owners remove commands or editor nodes.
-function dispose() { if (disposed) return; disposed = true; registry.dispose(); clearTimeout(timer); request?.abort(); revision?.dispose(); matrixReuse?.dispose(); window.removeEventListener('message', onMessage); document.removeEventListener('focusin', rememberFocus); document.removeEventListener('pointerdown', dismissMenus); document.removeEventListener('keydown', dismissMenus); mathDiscovery?.dispose(); vimCoverage.dispose(); commandPicker.dispose(); picker.dispose(); modeline.dispose(); chat.dispose(); windows.dispose(); structure?.dispose(); inspector?.dispose(); numbers.dispose(); commands.dispose(); editor.dispose(); mathematics?.dispose(); layout.dispose(); styles.dispose(); registry.dispose(); void writes.pending.finally(() => store?.close()); }
-const disposeLibrary = () => { mathLibrary.dispose(); matrixInsertion?.dispose(); };
-window.addEventListener('pagehide', event => { if (!event.persisted) { dispose(); disposeLibrary(); } });
-window.addEventListener('pagehide', event => { if (!event.persisted) { matrixReuseAbort.abort(); matrixRevision?.dispose(); matrixImport?.dispose(); } });
-if (import.meta.hot) import.meta.hot.dispose(() => { dispose(); disposeLibrary(); });
-if (import.meta.hot) import.meta.hot.dispose(() => { matrixReuseAbort.abort(); matrixRevision?.dispose(); matrixImport?.dispose(); });
+const exit = bindNotebookExit(window, [
+  // Retire command resolution before child owners remove commands or nodes.
+  () => { disposed = true; registry.dispose(); },
+  () => { clearTimeout(timer); request?.abort(); },
+  // This signal also owns a reuse panel already mounted before shutdown.
+  () => matrixReuseAbort.abort(),
+  () => window.removeEventListener('message', onMessage),
+  () => document.removeEventListener('focusin', rememberFocus),
+  () => document.removeEventListener('pointerdown', dismissMenus),
+  () => document.removeEventListener('keydown', dismissMenus),
+  () => matrixRevision?.dispose(), () => matrixImport?.dispose(), () => revision?.dispose(),
+  () => mathLibrary.dispose(), () => matrixInsertion?.dispose(), () => mathDiscovery?.dispose(),
+  () => vimCoverage.dispose(), () => commandPicker.dispose(), () => picker.dispose(),
+  () => modeline.dispose(), () => chat.dispose(), () => windows.dispose(),
+  () => structure?.dispose(), () => inspector?.dispose(), () => numbers.dispose(), () => commands.dispose(),
+  () => editor.dispose(), () => mathematics?.dispose(), () => layout.dispose(), () => styles.dispose(),
+  () => { void writes.pending.finally(() => store?.close()); }
+]);
+import.meta.hot?.dispose(exit);

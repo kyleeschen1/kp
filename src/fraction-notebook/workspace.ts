@@ -1,9 +1,48 @@
+// Navigation into the back-forward cache suspends the notebook. A real
+// departure and a hot reload release the same owners in the same order.
+export function bindNotebookExit(target: Pick<Window, 'addEventListener' | 'removeEventListener'>,
+  cleanup: readonly (() => void)[]) {
+  let closed = false;
+  function exit() {
+    if (closed) return;
+    closed = true;
+    target.removeEventListener('pagehide', onHide);
+    const errors = [];
+    for (const release of cleanup) {
+      try { release(); } catch (error) { errors.push(error); }
+    }
+    if (errors.length) throw new AggregateError(errors, 'Notebook cleanup failed');
+  }
+  function onHide(event: PageTransitionEvent) { if (!event.persisted) exit(); }
+  target.addEventListener('pagehide', onHide);
+  return exit;
+}
+
+export function workspaceFrames(paint: () => void, clock: AnimationFrameProvider = window) {
+  let pending: number | undefined, disposed = false;
+  function cancel() {
+    if (pending !== undefined) clock.cancelAnimationFrame(pending);
+    pending = undefined;
+  }
+  function refresh() {
+    // An immediate refresh supersedes a previously scheduled measurement.
+    cancel();
+    if (!disposed) paint();
+  }
+  function schedule() {
+    if (disposed || pending !== undefined) return;
+    pending = clock.requestAnimationFrame(() => {
+      pending = undefined;
+      if (!disposed) paint();
+    });
+  }
+  return { refresh, schedule, dispose() { disposed = true; cancel(); } };
+}
+
 /** One iframe remains mounted. Its box follows the document's animation slot,
  * or fills the focused result/reading pane; layout never reparents the player. */
 export function mountWorkspace(root: HTMLElement, workspace: HTMLElement, documentPane: HTMLElement, editor: HTMLElement, result: HTMLElement) {
-  let pending = 0;
   const layout = () => {
-    pending = 0;
     const editing = root.classList.contains('fn-editing'), focused = root.classList.contains('fn-focus');
     const box = workspace.getBoundingClientRect();
     if (!editing) {
@@ -20,10 +59,11 @@ export function mountWorkspace(root: HTMLElement, workspace: HTMLElement, docume
     }
     documentPane.inert = !editing || focused;
   };
-  const schedule = () => { if (!pending) pending = requestAnimationFrame(layout); };
+  const frames = workspaceFrames(layout);
+  const { schedule } = frames;
   const observer = new ResizeObserver(schedule); observer.observe(workspace); observer.observe(editor.firstElementChild ?? editor);
   const mutation = new MutationObserver(schedule); mutation.observe(editor, { childList: true, subtree: true, attributes: true });
   editor.addEventListener('scroll', schedule, { passive: true });
-  layout();
-  return { refresh: layout, dispose() { cancelAnimationFrame(pending); observer.disconnect(); mutation.disconnect(); editor.removeEventListener('scroll', schedule); } };
+  frames.refresh();
+  return { refresh: frames.refresh, dispose() { frames.dispose(); observer.disconnect(); mutation.disconnect(); editor.removeEventListener('scroll', schedule); } };
 }

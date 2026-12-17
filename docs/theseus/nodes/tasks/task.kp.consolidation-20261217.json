@@ -27,6 +27,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T06:03:56.277Z"
+    },
+    {
+      "command": "npm run test:fraction-notebook",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T06:05:50.636Z"
     }
   ]
 }

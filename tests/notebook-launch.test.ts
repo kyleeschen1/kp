@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import ts from 'typescript';
+import { bindNotebookExit, workspaceFrames } from '../src/fraction-notebook/workspace.ts';
 import { sourceBuffer } from '../src/fraction-notebook/editor.ts';
 import { chatAccess, type ChatAuthoringSnapshot } from '../src/editor-chat/launcher.ts';
 
@@ -137,4 +138,46 @@ test('failed source requests are retryable and dismissed failures stay silent', 
   buffer.cancel();
   assert.equal(await retry, undefined);
   buffer.destroy();
+});
+
+test('a cached page can return, and a permanent exit or hot replacement cleans up once', () => {
+  for (const hotFirst of [false, true]) {
+    const target = new EventTarget(), calls: string[] = [];
+    const exit = bindNotebookExit(target, [
+      () => { calls.push('commands'); exit(); },
+      () => calls.push('editor'), () => calls.push('store')
+    ]);
+    const hide = (persisted: boolean) => target.dispatchEvent(Object.assign(new Event('pagehide'), { persisted }));
+    hide(true);
+    assert.deepEqual(calls, []);
+    if (hotFirst) exit();
+    hide(false); exit(); hide(false);
+    assert.deepEqual(calls, ['commands', 'editor', 'store']);
+  }
+});
+
+test('one broken child cannot prevent closing the remaining owners', () => {
+  let closed = 0;
+  const exit = bindNotebookExit(new EventTarget(), [
+    () => { throw new Error('child'); }, () => { closed++; }
+  ]);
+  assert.throws(exit, AggregateError);
+  exit(); assert.equal(closed, 1);
+});
+
+test('a synchronous refresh replaces a pending frame, even for frame id zero', () => {
+  let count = 0, paints = 0;
+  const callbacks = new Map<number, FrameRequestCallback>();
+  const frames = workspaceFrames(() => paints++, {
+    requestAnimationFrame(fn) { callbacks.set(count, fn); return count++; },
+    cancelAnimationFrame(id) { callbacks.delete(id); }
+  });
+  frames.schedule(); frames.schedule();
+  assert.equal(callbacks.size, 1);
+  frames.refresh();
+  assert.equal(callbacks.size, 0); assert.equal(paints, 1);
+  frames.schedule();
+  const pending = callbacks.get(1)!;
+  frames.dispose(); frames.refresh(); frames.schedule(); pending(0);
+  assert.equal(callbacks.size, 0); assert.equal(paints, 1);
 });

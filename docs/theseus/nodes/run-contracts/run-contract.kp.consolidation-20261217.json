@@ -48,7 +48,8 @@
     {
       "id": "ownership",
       "title": "Unify notebook disposal and preserve the import boundaries",
-      "status": "planned"
+      "summary": "56 focused notebook tests and 43 revision, reuse, discovery and color checks passed. Three targeted diagnostics clean. Single notebook shutdown shared by permanent page exit and hot replacement. Tested suspension, reentry, failures, frame cancellation and late callbacks. Browser lifecycle still pending.",
+      "status": "complete"
     },
     {
       "id": "styles",
