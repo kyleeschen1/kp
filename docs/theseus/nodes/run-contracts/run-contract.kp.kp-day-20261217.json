@@ -66,7 +66,8 @@
     {
       "id": "parallel",
       "title": "Measure cross-feature coupling and identify feasible offload targets",
-      "status": "planned"
+      "summary": "Measured 120 non-merge commits and verified 8 ownership and service tests. Retain separate fixture development with one integrator. Prefer disposable remote verification for repeat pressure over persistent hosting. No labs or remote services started.",
+      "status": "complete"
     },
     {
       "id": "preserve",

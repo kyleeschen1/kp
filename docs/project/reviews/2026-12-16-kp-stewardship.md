@@ -1,5 +1,54 @@
 # KP stewardship and asset review
 
+## Parallel work and infrastructure · December 17
+
+**Give one integrator ownership of the notebook host.** A feature worker can
+develop a model, interaction or player against a small fixture. Give that
+worker the library, its test and its own worktree. The integrator owns the
+shared app entry, public API changes, commands, package scripts, generated
+baselines, progress records and final integration. A second author should
+be able to reuse the same explanation from a reader without opening the
+editor. That is a practical test of the boundary.
+
+Evidence comes from the last 120 non-merge commits through `4690fff1d`
+(November 25 to December 16). To reproduce, use
+`git log 4690fff1d --no-merges -120 --format=---%H --name-only` and count
+each path or prefix once per commit. These are co-edits. Intentional integration
+and broad maintenance also produce co-edits, so they cannot predict conflicts
+on their own.
+
+| Changed path | Commits | Also touched src/fraction-notebook |
+|---|---:|---:|
+| src/reader | 19 | 17 |
+| src/editor-chat | 8 | 7 |
+| package.json | 37 | 23 |
+| src/math-resources | 4 | 3 |
+| src/interaction | 2 | 1 |
+| src/animation-player | 2 | 0 |
+
+The notebook changed in 51 commits and its app entry in 28. The vision
+summary changed in 55. The small library samples support a trial only.
+All eight ownership and service tests passed, including checks for hidden
+imports and unintended host dependencies. The interaction, math and player
+labs have independent ports 8011–8013. They stayed stopped.
+
+**Keep interactive development local.** On this 8 GiB Mac even a serial
+maintenance pass reported 948,568,064 bytes maximum resident set size
+(`/usr/bin/time -l npm run check:maintenance`, 24.35 s, 294 tests at
+`4dcfc63f2`). That statistic is neither simultaneous process-tree memory
+nor a browser estimate. Swap use was roughly 7–8 GiB and pressure repeatedly
+returned to warning. Keep one heavy verification process at a time. Stop
+starting new heavy work when pressure rises.
+
+The first offload experiment worth considering is a disposable clean checkout
+running isolated browser and build verification. It needs a supported Node,
+locked dependencies and the relevant Playwright browser, with no personal
+chat, Codex credentials or local review files. Keep live Theseus validation
+on a machine with its trusted CLI. Compare time from commit to a result,
+memory pressure, flakiness and setup cost on the same changes for a week.
+Consider a persistent host only if repeated setup dominates or a shared
+interactive preview becomes necessary. No external compute was provisioned.
+
 ## December 17 product security update
 
 The working product now has the development security patch in `ac638a2f2`.

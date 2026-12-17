@@ -51,6 +51,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T22:33:38.396Z"
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/library-lanes.test.ts tests/library-lanes-service.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T22:34:41.254Z"
     }
   ]
 }
