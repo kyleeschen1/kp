@@ -1,8 +1,91 @@
 # KP stewardship and asset review
 
+## December 17 maintenance handoff
+
+**Use `.worktrees/stewardship-20261216` for the checked changes.** It is a
+descendant of the working product at `a73eb5ab7`. The working preview at
+port 8000 still serves `.worktrees/kp-product` with its earlier dependencies.
+The September checkout you first see at the repository root is a third
+revision. There was no merge, restart or deployment.
+
+**My recommendation is to finish one guided notebook journey.** The greatest
+leverage comes from being able to point at a mathematical object, change
+it, follow the explanation into another context and return to the same
+question. A learner should be able to do that without learning the author's
+command vocabulary. The next engineering priority is integrating and
+checking the patched tools in the product. The next product decision is
+whether the matrix example makes cancellation apparent.
+
+### Where things stand
+
+| Place | What it contains | How to use it |
+|---|---|---|
+| `.worktrees/stewardship-20261216` | The verified maintenance commits on `feature/20261216-kp-stewardship` | Read the [entry guide](../../../README.md), run focused checks here and review against `a73eb5ab7`. |
+| `.worktrees/kp-product` | The running product, a modified capture and an untracked WebGL handoff | Preserve the two local changes before integrating. The server cannot show this branch's improvements yet. |
+| Original September checkout | Five unique commits, one modified visual test and four untracked handoffs | Preserve workbench decisions and review the test separately. Its many root configuration files are historical. |
+| July picker checkout | Four distinct protocol commits | Keep as an independent proof until deciding whether to port the protocol. |
+
+KP went from 16 worktrees to **four**, retaining all 19 local branches.
+[Restoration details and full commit IDs](#retired-worker-checkouts) cover
+the 12 integrated November checkouts. The two older unattached candidates
+and protected branches also remain. The maintained root has 36 tracked
+entries, including a README. The old root still has 118. Two apparent stray
+HTML files in the maintained root are registered development inputs. Moving
+them would break existing links and build declarations. Historical session
+material moved unchanged into [the archive](../../superpowers/brainstorm).
+Generated sessions and disposable agent tools are ignored.
+
+### Current architecture
+
+| Boundary | Responsibility and evidence | Where to extend |
+|---|---|---|
+| Discovery | The [library](../../../src/math-discovery/library.ts) and [catalog](../../../src/math-discovery/catalog.ts) describe questions and operations. The [registry](../../../src/editor-commands/registry.ts) resolves live commands against their originating pane. | Add an entry for an existing capability before creating another demo page. |
+| Authoring | [ProseMirror](../../../src/fraction-notebook/editor.ts) owns selections and undo. The [model](../../../src/fraction-notebook/model.ts) validates the persistent JSON. IDs survive reordering and reload. The [draft writer](../../../src/fraction-notebook/storage.ts) serializes revisions. The current draft and the last valid preview may differ. | Add typed resources and explicit validation. Keep provisional text editable. |
+| Mathematical meaning | [Projection](../../../src/fraction-notebook/projection-runtime.ts) and [composition](../../../src/fraction-notebook/composition-runtime.ts) prepare a source from admitted values. Multiple occurrences can use one calculation. [Matrix bindings](../../../src/fraction-notebook/matrix-reuse-data.ts) distinguish independent copy, a derived result, and another view of a shared source. | Put numerical constraints and interpretation in the family. A new view should not acquire a second source of truth. |
+| Choreography and return | [Occurrence playback](../../../src/fraction-notebook/explanation-playback.ts) manages loading, cancellation and positions for projection and composition. Their players still own cues, notation and rendering. Matrix notebook and reference shelf use the same [linked embed](../../../src/experiments/matrix-column-combinations/linked-embed.ts). | Preserve the distinction between a shared source, a particular use of it and where the reader stopped. |
+| Optional tools | [Chat](../../../src/editor-chat/launcher.ts) and [JSON source editing](../../../src/fraction-notebook/source-editor.ts) load on demand. The [workspace](../../../src/fraction-notebook/workspace.ts) owns frame scheduling and exit. The local [chat service](../../../server/chat/service.ts) owns sessions. | Keep expensive tools optional. The published reader should stay independent of authoring services. |
+| Publication | A [native reader](../../../src/reader/app/exemplar-entry.ts), notebook preview and reference shelf serve different reading situations. [Ownership rules](../../../src/architecture/kp-module-ownership.ts) and executable import checks keep those distinctions visible. | Reuse the existing family renderer across hosts. A new host needs a distinct reading or authoring task. |
+
+### Changes with evidence
+
+| Change | What improved | Verification and limits |
+|---|---|---|
+| Edits and recovery · `a90c410ca`, `1d83e7c09` | Rejected edits stay out of history. Hidden resources no longer consume the 200-cell allowance. Save and close wait for later queued edits. Opening a recovery copy does not require a successful write. Wrong-document or malformed data stays intact. | Cases cover quota, unavailable storage, foreign IDs, stale ownership and interrupted writes. No automatic conflict resolution. Download JSON before leaving an unsaved conflict. |
+| Optional editors · `b8453e4fb`, `0c9f393a1` | Static imports from the notebook entry fell from **66 to 52 local TypeScript modules**. The JSON editor, its Vim implementation and chat Markdown dependencies leave the initial path. Explicitly restored chat still requests its panel. | A syntax-tree scan and launch tests cover retry, late imports and disposal. The count is neither a transfer size nor a timing measurement. |
+| Shared playback and exit · `ab31f1113`, `6d022f875` | A stale import cannot resurrect a folded explanation. A synchronous refresh cancels a queued measurement. Cache suspension, hot reload and permanent exit now have distinct behavior under one cleanup owner. | Tested reversals, retries, pane positions, changed values, disposal, and cleanup despite one failing child. Browser timing remains unverified. |
+| Styles · `cd5e2250e`, `7f3ebd3fd` | Four pages now share theme imports, document typography and focus rules. Circle, accumulation, composition and projection retain their respective widths and controls. | Against `6d022f875`, stylesheet-only Vite builds preserved 970, 978, 911 and 975 selector declarations respectively, including their order per property. This comparison did not test pixels. There are 169 tracked CSS paths, up from 167. Two shared files replaced repeated ownership. |
+| Tools and workflow · `fd08da9d9`, `a414a4f55` | Root HTML inputs and generated-file policy are checked. A single command now covers 17 existing suites without concurrent test workers. Two stale caption edits target the mathematical moment by ID. | **291 tests** across 37 files passed in about 23 seconds on the first serial run. Another 39 verification-selector and release-composition checks passed. The two corrected browser fixtures still require execution. |
+| Architecture | Dependency direction and framework-neutral entry points were checked independently. | Both passed across 2,693 TypeScript modules with 10,532 local references out of 10,761. This establishes the declared import boundaries. It cannot establish that every abstraction is useful. |
+
+### Remaining risks
+
+1. **The live product still uses Vite 8.1.3.** The initial full npm audit reported one critical, four high and one low package finding. The critical [Vite advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) concerns a network-exposed development server. The observed listener was `127.0.0.1:8000`. Keep it local, including through proxies and tunnels. Commit `9291bd793` locks Vite 8.1.7, Rolldown 1.1.8, PostCSS 8.5.35, devalue 5.9.4, nanoid 3.3.20 and source-map-js 1.3.0. On the maintenance checkout both `npm audit` and `npm audit --omit=dev` reported only the low KaTeX finding. All 18 Vite configurations matched in serve and build modes. No compromise or penetration test is implied.
+2. **KaTeX 0.17.0 remains flagged.** The [advisory](https://github.com/advisories/GHSA-238p-pmpm-9mq7) describes inherited settings when a prototype or renderer options are compromised. The npm proposal changes the allowed version range. Review the uses of explicit trust in generated math separately from untrusted input, then check native endpoints, annotation identity and layout against the replacement before promotion. Keep chat, authoring and filesystem access out of public builds.
+3. **Local tooling has a path assumption.** `file:../theseus` resolves differently under a nested worktree. In this checkout `npm ls theseus --depth=0` reports an invalid local link. The Theseus executable on PATH worked, including `npm run theseus -- workspace validate`. Production dependencies resolved. Settle a supported CLI installation convention before advertising one-command onboarding. No sibling repository was modified.
+4. **Browser and release confidence is partial.** System memory pressure stayed elevated. The original interrupted run, thirteen browser failures and outstanding gates are documented [below](#open-verification). Focused tests do not close those failures. No live Codex turn, visual approval, full typecheck or full application build was performed in the consolidation. The effects on first edit, initial bytes, first chat open and retained memory still need measurement.
+
+### The next decision
+
+1. Start in the maintenance checkout. Run `npm run check:maintenance`, then `npm run git:hygiene`. Compare `git diff --stat a73eb5ab7 HEAD`. Keep the existing preview on loopback.
+2. When pressure is normal, run one check at a time. Recheck the fraction source and chat cases with isolated test data, then the earlier mathematics and Firefox failures. Run the complete typecheck, deterministic suite and production build separately. Compare against the pre-launch baseline using `npm run measure:notebook-mathematics -- --baseline a90c410caa0395f25b99cb512ed2b47d12d866bc`. Preserve the work in both dirty checkouts before bringing the validated branch into the product and restarting its services.
+3. Use the [matrix notebook](http://127.0.0.1:8000/experiments/fraction-notebook/?notebook=matrix) for the open product review. Press **Ctrl-X Ctrl-X**, choose **Search mathematical library**, search **How does a matrix**, then **Create matrix here** with **Column explanation**. At 390 px, can you see both horizontal contributions cancel and explain why the result is `(0, 5)`? Change the second vector component from 2 to −2, predict `(4, −3)`, visit a related explanation and return. If the result disappears beyond the card edge or the learner loses their place, fix that before expanding the catalog.
+
+The next learning test is whether someone recognizes the same relationship in
+an unfamiliar example without cues. Compare against the same static worked
+steps with identical wording. That gives the project a reason to add or
+remove choreography beyond personal preference.
+
+---
+
+## Earlier assessment and provenance
+
+The rest of this review preserves the original audit, follow-up scope and
+earlier measurements. The December 17 handoff above supersedes the earlier
+recommendations about unfinished maintenance and the live dependency count.
+
 **Recommendation for the next session** — open the [matrix notebook](http://127.0.0.1:8000/experiments/fraction-notebook/?notebook=matrix). Can someone explain why the vector points straight up, change it, leave for another explanation and come back to precisely what they were considering? That one task tests the notebook, the mathematics, attention, reuse and return. Keep the existing visual decision open.
 
-## Five decisions in order
+### Original five decisions
 
 1. **Make the product checkout easy to find.** Start in `.worktrees/kp-product`. The September checkout has 118 tracked entries at its top level. The product has 36. Preserve the seven uncommitted items in those checkouts before any reconciliation. The [December 17 cleanup](#retired-worker-checkouts) retained four checkouts.
 2. **Make the displayed edit trustworthy.** Close the save and recovery gaps below. Independently refresh the dependency review before sharing the local host. Pause broad feature expansion until a user can edit, export and return reliably.
@@ -80,7 +163,7 @@ Keep the same editor and commands. Put the first optional load boundary around [
 
 1. **Return to my actual work.** The [transaction guard](../../../src/fraction-notebook/structure.ts) counts all top-level children, including hidden metadata. The [reader](../../../src/fraction-notebook/model.ts) allows 200 cells. The [previous audit](2026-12-11-software-health-audit.md) reproduced a valid notebook refusing an edit at 200 and an accepted 30,001-character text run failing conversion. This pass verified that the affected code is unchanged. [Atomic revision checks](../../../src/fraction-notebook/storage.ts) protect writes after conversion. They cannot save an edit that never reached them. A user could download an older revision. Actual data loss was not established. Require the displayed revision to be recoverable or explicitly marked unsaved before save, close or export can claim success. Exercise 199/200/201 cells, 30,000/30,001 characters, incomplete mathematical drafts, stale tabs, undo, quota failure and reopen.
 2. **Return to the same idea.** A link needs the source and version, the occurrence, the relevant beat or question, and the host's return position. Keep the user's live path separate from historical snapshots. When a dependency is withdrawn, retain the last known source and say why. The saddle and matrix cases demonstrate pieces of this. A general cross-domain return system remains unproven.
-3. **Return safely from assistance.** The [object protocol](../../../src/fraction-notebook/object-protocol.ts) already bounds source size, restricts browser origins, names a revision and allows preview and cancellation. It describes a fraction object. Treat it as a precedent for the next host, with no implied filesystem or agent access. Keep the [local chat handler](../../../server/chat/http.ts) and [execution service](../../../server/chat/service.ts) outside published readers. The lockfile has not changed since the December 11 advisory review. Recheck the registry and host exposure before a release. No fresh dependency audit or penetration test was performed.
+3. **Return safely from assistance.** The [object protocol](../../../src/fraction-notebook/object-protocol.ts) already bounds source size, restricts browser origins, names a revision and allows preview and cancellation. It describes a fraction object. Treat it as a precedent for the next host, with no implied filesystem or agent access. Keep the [local chat handler](../../../server/chat/http.ts) and [execution service](../../../server/chat/service.ts) outside published readers. The lockfile has not changed since the December 11 advisory review. Recheck the registry and host exposure before a release. At the time of the original review a fresh audit was still pending. See [remaining risks](#remaining-risks) for the subsequent results.
 4. **Return without a reminder.** Give a reader the cancellation case. Ask them to predict the effect of changing the second vector component from 2 to −2. The expected move is (0, 5) to (4, −3). Have them investigate reinforcement elsewhere and return. Then use a fresh example without cues. Record which terms they point to, the prediction, whether they recover their place and what help they need. Compare with static worked steps with the same words. Alternate presentation order and examples. This would test transfer, navigation and the value of motion separately. The current checks establish none of those learning outcomes.
 
 For the human inspection, open the matrix notebook, press **Ctrl-X Ctrl-X**, run **Search mathematical library**, search **How does a matrix**, choose **Create matrix here** and include **Column explanation**. Inspect at desktop and 390 px. The [stage](../../../src/experiments/matrix-column-combinations/style.css) has a 500 px minimum width and [the embed](../../../src/experiments/matrix-column-combinations/embed.css) scrolls horizontally. At phone width the result can lie beyond the card edge. Judge whether the explanation and outcome can be read together. In [reuse](../../../src/fraction-notebook/matrix-reuse.ts), Copy still presents the update policy although it creates no binding. Only offer that choice where it has an effect.

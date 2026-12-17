@@ -2,7 +2,8 @@
   "id": "run-contract.kp.consolidation-20261217",
   "kind": "run-contract",
   "title": "KP overnight consolidation",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -66,7 +67,8 @@
     {
       "id": "handoff",
       "title": "Verify the combined result and publish the checkout and architecture guide in the repository",
-      "status": "planned"
+      "summary": "Final serial check repeated with 291 passes in 22.18 seconds. Dependency direction and neutral entrypoint audits clean across 2693 modules. Markdown local links resolve. Existing product matrix route HTTP 200. Documented invalid relative Theseus dev link, old preview, remaining KaTeX finding and memory-limited browser and promotion coverage.",
+      "status": "complete"
     }
   ]
 }

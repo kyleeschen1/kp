@@ -2,7 +2,7 @@
   "id": "task.kp.consolidation-20261217",
   "kind": "task",
   "title": "Consolidate KP and make overnight maintenance recoverable",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "summary": "Approved continuation of the stewardship review in the isolated product descendant.",
   "verification": [
@@ -45,6 +45,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T06:10:43.086Z"
+    },
+    {
+      "command": "npm run check:maintenance",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T06:16:08.520Z"
     }
   ]
 }

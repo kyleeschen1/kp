@@ -1,0 +1,44 @@
+# Kinetic Press
+
+Kinetic Press is a notebook for authoring technical explanations. A reader
+can follow a particular transformation, explore another representation and
+come back to the same mathematical question. The [matrix example](docs/project/reviews/2026-12-16-kp-stewardship.md#the-next-decision)
+connects editing, explanation, reuse and return.
+
+## Find your place
+
+- [Roadmap](docs/project/roadmap.md) and [active thread](docs/project/threads/co-creative-practice.md) give the current direction and next review.
+- [Stewardship review](docs/project/reviews/2026-12-16-kp-stewardship.md) explains the code, the December maintenance changes, security findings, checkout layout and outstanding verification.
+- [Project memory](docs/project/README.md) explains where decisions, ideas and executable work belong.
+- [Local development](docs/development-server.md) describes the persistent product server. A linked checkout can have different code and dependencies from that server.
+
+## Check a change
+
+```sh
+git branch --show-current
+npm run git:hygiene
+npm run check:maintenance
+npm run verify:impact -- --path src/fraction-notebook/storage.ts
+```
+
+Run these from the checkout containing the change. The maintenance command
+runs focused Node tests with one worker, including a temporary loopback chat
+fixture. It requires no browser, model session or paid call. The last command
+prints the verification plan for an example path. Substitute the file you
+changed. Promotion still requires the selected broader checks.
+
+Use separate dependency installations for linked worktrees. The declared
+Theseus development dependency expects a sibling `../theseus` checkout.
+In a nested worktree, check which `theseus` executable is on your PATH and
+verify it with `npm run theseus -- workspace validate`. See the
+[setup caveat](docs/project/reviews/2026-12-16-kp-stewardship.md#remaining-risks).
+
+## Follow an explanation
+
+| Question | Start here |
+|---|---|
+| What can an author discover? | [Library](src/math-discovery/library.ts) and [commands](src/editor-commands/registry.ts) |
+| What survives editing and reload? | [Notebook model](src/fraction-notebook/model.ts), [editor](src/fraction-notebook/editor.ts) and [storage](src/fraction-notebook/storage.ts) |
+| What is shared across views? | [Matrix bindings](src/fraction-notebook/matrix-reuse-data.ts) and [projection runtime](src/fraction-notebook/projection-runtime.ts) |
+| Who owns a visible animation? | [Occurrence playback](src/fraction-notebook/explanation-playback.ts), [projection player](src/projection-explanation/player.ts) and [composition player](src/composition-explanation/player.ts) |
+| What reaches a reader? | [Reader](src/reader/app/exemplar-entry.ts), [reference shelf](src/matrix-reference/geometry-view.ts) and [entry ownership](src/architecture/kp-application-entry-ownership.ts) |
