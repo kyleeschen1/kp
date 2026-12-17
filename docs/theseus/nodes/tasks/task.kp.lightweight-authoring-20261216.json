@@ -2,7 +2,7 @@
   "id": "task.kp.lightweight-authoring-20261216",
   "kind": "task",
   "title": "Keep notebook launch light and preserve reliable return",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "summary": "Approved overnight follow-up to KP stewardship in the isolated worktree.",
   "verification": [
@@ -39,6 +39,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T05:50:17.442Z"
+    },
+    {
+      "command": "npm run test:fraction-notebook",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T05:52:59.656Z"
     }
   ]
 }

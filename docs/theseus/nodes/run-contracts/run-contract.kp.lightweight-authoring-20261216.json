@@ -2,7 +2,8 @@
   "id": "run-contract.kp.lightweight-authoring-20261216",
   "kind": "run-contract",
   "title": "Lightweight authoring overnight",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -61,7 +62,8 @@
     {
       "id": "verification",
       "title": "Reconcile dependency and verification evidence",
-      "status": "planned"
+      "summary": "53 focused notebook tests passed and three targeted diagnostics clean. Two broken browser fixtures now use semantic beat identity. Fresh npm audit flags 1 critical Vite, 4 high dev packages and 1 low KaTeX, production only KaTeX. Preview bound to loopback. Follow-up patch tracked separately. Browser, full typecheck and bundle remain promotion gates.",
+      "status": "complete"
     }
   ]
 }

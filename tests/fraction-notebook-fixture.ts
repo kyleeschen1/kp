@@ -1,5 +1,24 @@
 import { readFileSync } from 'node:fs';
 
+import { importFractionReading, readSteps } from '../src/fraction-notebook/model.ts';
+
+// Captions change between readings. Bind edits to the intended mathematical
+// moment, keeping the first caption in its separately editable slot.
+export function fractionAnnotation(canonical: string, content: string, invalidFocus = false) {
+  const { definition, notebook } = importFractionReading(canonical);
+  const story = notebook.cells.find(cell => cell.type === 'story');
+  const index = definition.beats.findIndex(beat => beat.id === 'equation.fractional-linear.right-simplified');
+  if (story?.type !== 'story' || index <= 0) throw new Error('Missing right-simplified moment');
+  const steps = readSteps(story.source, definition.beats.length, story.caption.text);
+  const old = steps[index]!.content;
+  if (old === content) throw new Error('Fixture must change the caption');
+  const source = JSON.stringify({ steps: steps.map((step, i) => {
+    if (i === 0) return { title: step.title, focusRefs: step.focusRefs };
+    return i === index ? { ...step, content, focusRefs: invalidFocus ? ['missing.target'] : step.focusRefs } : step;
+  }) }, null, 2);
+  return { old, source };
+}
+
 // The published v1 shape, independent of the v2 importer/migration.
 export function fractionV1Fixture() {
   const source = readFileSync(new URL('../content/authoring/algebra/fractional-linear-reasoning.article.md', import.meta.url), 'utf8');

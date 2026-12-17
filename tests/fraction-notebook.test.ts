@@ -5,7 +5,7 @@ import { importFractionReading, projectReading, readNotebook, proseText } from '
 import { compileFractionNotebook, fractionPreviewPage } from '../src/fraction-notebook/compile.ts';
 import { compileKpFractionalLinearEquationLesson } from '../src/reader/compiler/fractional-linear-equation-lesson.ts';
 import { toProse, fromProse, schema } from '../src/fraction-notebook/editor.ts';
-import { fractionV1Fixture } from './fraction-notebook-fixture.ts';
+import { fractionAnnotation, fractionV1Fixture } from './fraction-notebook-fixture.ts';
 import { metadata } from '../src/fraction-notebook/json.ts';
 import { presentInline } from '../src/fraction-notebook/inline-source.ts';
 import { createInlinePlugin } from '../src/fraction-notebook/inline-plugin.ts';
@@ -191,4 +191,17 @@ test('split and merge preserve inline content and protect second titles and meta
   assert.equal(state.doc.textContent, 'Left right');
   assert.equal(state.doc.child(0).attrs['id'], first.id);
   assert.equal(run(addBlock), true); assert.equal(state.doc.childCount, 2);
+});
+
+test('the source editing fixture changes the intended moment and invalidates only its focus', () => {
+  const notebook = seed();
+  const compile = (invalid: boolean) => {
+    const { source } = fractionAnnotation(canonical, 'Test the intended step.', invalid);
+    return compileFractionNotebook({ ...notebook, cells: notebook.cells.map(cell =>
+      cell.type === 'story' ? { ...cell, source } : cell) }, canonical);
+  };
+  const before = compileFractionNotebook(notebook, canonical), after = compile(false);
+  assert.deepEqual(after.beats, before.beats.map(beat => beat.id === 'equation.fractional-linear.right-simplified'
+    ? { ...beat, content: 'Test the intended step.' } : beat));
+  assert.throws(() => compile(true), /focus|target|reference/i);
 });

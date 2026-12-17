@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { importFractionReading, readNotebook } from '../src/fraction-notebook/model.ts';
 import { buildLocalReader } from '../scripts/local-reader-build.ts';
 import { gzipSync } from 'node:zlib';
-import { fractionV1Fixture } from './fraction-notebook-fixture.ts';
+import { fractionAnnotation, fractionV1Fixture } from './fraction-notebook-fixture.ts';
 import { migrateV1 } from '../src/fraction-notebook/migration.ts';
 const canonical = readFileSync(new URL('../content/authoring/algebra/fractional-linear-reasoning.article.md', import.meta.url), 'utf8');
 const seed = importFractionReading(canonical).notebook;
@@ -208,13 +208,13 @@ test('annotation edits keep the native moment; invalid specification remains rec
   await jump(page, 'equation.fractional-linear.right-simplified');
   const plane = preview(page).locator('.kp-caption-pin');
   await expect(plane).toHaveAttribute('data-anchored-state', 'equation.fractional-linear.right-simplified');
-  const old = seed.cells.find(c => c.type === 'story'); if (old?.type !== 'story') throw new Error('Missing fixture');
-  const source = old.source.replace('Four is half of x. Predict the whole before revealing the next move.', 'Four is one half. What is the whole?');
+  const caption = 'Four is one half. What is the whole?';
+  const { source } = fractionAnnotation(canonical, caption);
   await replaceSpec(page, source);
   await expect(plane.locator('.anchored-labels')).toContainText('Four is one half.');
   await expect(plane).toHaveAttribute('data-anchored-state', 'equation.fractional-linear.right-simplified');
   await page.screenshot({ caret: 'initial', path: info.outputPath('fraction-specification.png') });
-  await replaceSpec(page, source.replace('equation.fractional-linear.right-simplified.rhs.4', 'missing.target'));
+  await replaceSpec(page, fractionAnnotation(canonical, caption, true).source);
   await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'invalid');
   await expect(plane.locator('.anchored-labels')).toContainText('Four is one half.');
   await page.reload(); await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'pending');
@@ -573,10 +573,8 @@ async function ex(page: Page, value: string) {
 test('focused source separates save from run, survives reload, and returns to its document', async ({ page }, info) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.setViewportSize({ width: 1440, height: 960 }); await ready(page);
-  const story = seed.cells.find(cell => cell.type === 'story'); if (story?.type !== 'story') throw new Error('Missing story');
   await jump(page, 'equation.fractional-linear.right-simplified');
-  const old = 'Four is half of x. Predict the whole before revealing the next move.';
-  const source = story.source.replace(old, 'Inspect this saved draft before running.');
+  const { old, source } = fractionAnnotation(canonical, 'Inspect this saved draft before running.');
   const stage = await preview(page).locator('.kp-reader-equation-stage').elementHandle();
   await page.getByText('Edit animation specification', { exact: true }).scrollIntoViewIfNeeded();
   const position = await page.locator('.fn-editor').evaluate(el => el.scrollTop);
