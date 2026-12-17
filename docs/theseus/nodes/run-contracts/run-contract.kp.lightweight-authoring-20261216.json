@@ -43,7 +43,8 @@
     {
       "id": "source",
       "title": "Load the animation source editor on demand",
-      "status": "planned"
+      "summary": "44 focused tests passed. Six targeted TypeScript diagnostics clean. Static app graph falls from 66 to 52 local TS files across chat and source. CodeMirror and chat Markdown imports deferred. Added browser focus and reuse check, unrun under memory warning. No bundle measurement.",
+      "status": "complete"
     },
     {
       "id": "players",

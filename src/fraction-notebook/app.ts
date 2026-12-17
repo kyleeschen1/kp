@@ -165,7 +165,7 @@ const editor = mountFractionEditor(editorHost, {
   current: () => notebook, commit: changed,
   reject(message) { editError = message; reportStatus(message, 'invalid'); }
 }, id => { const moved = selected !== id; selected = id; inspector?.refresh(); structure?.refresh(); registry.notify(); if (moved && follow.checked) send({ kind: 'reveal', id }); }, undefined, {
-  host: sourceHost, run: runSource,
+  host: sourceHost, run: runSource, error: message => reportStatus(message, 'invalid'),
   open() { root.classList.add('fn-focus'); split.inert = false; layout.refresh(); registry.notify(); },
   close() { root.classList.remove('fn-focus'); split.inert = true; layout.refresh(); registry.notify(); }
 }, registry, id => structure?.fold(id), mathematics?.extension);
@@ -244,6 +244,7 @@ const vimCoverage = mountVimCoverage(root, registry, captureReturn);
 actions.append(button('Styles', () => styles.toggle(), 'workspace.open-styles', 'workspace'));
 const numbers = mountLineNumbers(editorHost, editor.view);
 const commands = mountCommands(workspace, editor.view, {
+  sourceMode: editor.sourceMode,
   async save() {
     await writes.requireSaved();
     if (pendingSource()) pendingMessage();

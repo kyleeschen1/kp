@@ -1,5 +1,3 @@
-import { EditorView as CodeView } from '@codemirror/view';
-import { getCM } from '@replit/codemirror-vim';
 import type { EditorView } from 'prosemirror-view';
 import { vimKey } from './vim.ts';
 import type { LineMode } from './numbers.ts';
@@ -39,6 +37,7 @@ export const bindings = [
   ['Both', ':set relativenumber', 'Show relative line numbers around the cursor']
 ];
 export function mountCommands(host: HTMLElement, view: EditorView, actions: {
+  sourceMode: (target: HTMLElement) => 'insert' | 'command' | undefined;
   save: () => Promise<void>; close: () => void; run: () => void; numbers: (mode: LineMode) => void; message: (text: string) => void;
 }, registry: CommandRegistry) {
   const panel = document.createElement('aside'); panel.className = 'fn-side-panel fn-help'; panel.hidden = true; panel.setAttribute('aria-label', 'Keyboard help');
@@ -85,9 +84,9 @@ export function mountCommands(host: HTMLElement, view: EditorView, actions: {
     if (event.key === 'Escape' && (!bar.hidden || !panel.hidden)) { event.preventDefault(); event.stopPropagation(); bar.hidden = true; panel.hidden = true; restore(); return; }
     if (event.key !== ':' || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
     const target = event.target instanceof HTMLElement ? event.target : null;
-    const code = target && CodeView.findFromDOM(target), cm = code && getCM(code);
-    if (cm ? cm.state.vim?.insertMode : !target || !view.dom.contains(target) || target.matches('input,textarea') || vimKey.getState(view.state) === 'insert') return;
-    event.preventDefault(); event.stopPropagation(); previous = target; source = !!cm; bar.hidden = false; input.value = ''; input.focus();
+    const mode = target && actions.sourceMode(target);
+    if (mode ? mode === 'insert' : !target || !view.dom.contains(target) || target.matches('input,textarea') || vimKey.getState(view.state) === 'insert') return;
+    event.preventDefault(); event.stopPropagation(); previous = target; source = !!mode; bar.hidden = false; input.value = ''; input.focus();
   };
   bar.onsubmit = event => {
     event.preventDefault(); const value = input.value.trim().replace(/^:/, '');
@@ -108,5 +107,5 @@ export function mountCommands(host: HTMLElement, view: EditorView, actions: {
     })();
   };
   document.addEventListener('keydown', onKey, true);
-  return { help() { previous = document.activeElement instanceof HTMLElement ? document.activeElement : null; source = !!previous && !!CodeView.findFromDOM(previous); help(); }, dispose() { handles.forEach(handle => handle.dispose()); numbers.dispose(); document.removeEventListener('keydown', onKey, true); panel.remove(); bar.remove(); } };
+  return { help() { previous = document.activeElement instanceof HTMLElement ? document.activeElement : null; source = !!previous && !!actions.sourceMode(previous); help(); }, dispose() { handles.forEach(handle => handle.dispose()); numbers.dispose(); document.removeEventListener('keydown', onKey, true); panel.remove(); bar.remove(); } };
 }

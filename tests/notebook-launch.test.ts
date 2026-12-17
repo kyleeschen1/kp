@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import ts from 'typescript';
+import { sourceBuffer } from '../src/fraction-notebook/editor.ts';
 import { chatAccess, type ChatAuthoringSnapshot } from '../src/editor-chat/launcher.ts';
 
 // Follow runtime imports and re-exports. Type references describe ports without
@@ -94,4 +95,46 @@ test('a failed import does not lock the launcher', async () => {
     await assert.rejects(opening, new RegExp('unavailable ' + i));
   }
   access.dispose();
+});
+
+test('the closed notebook source path does not pull in the JSON editor', () => {
+  const imports = staticImports('src/fraction-notebook/app.ts');
+  assert.ok(imports.has('src/fraction-notebook/editor.ts'));
+  for (const file of imports) assert.doesNotMatch(file, /source-editor\.ts$|^@(codemirror|replit|lezer)\//);
+  assert.ok(staticImports('src/fraction-notebook/source-editor.ts').has('@codemirror/lang-json'));
+});
+
+test('closing, reopening and disposal invalidate late source editor mounts', async () => {
+  const buffer = sourceBuffer(), mounts: string[] = [];
+  let value = 'old';
+  const load = async () => () => {
+    mounts.push(value);
+    return { focus() {}, numbers() {}, toggleMode() {}, update() {}, modeAt() { return undefined; },
+      destroy() { mounts.push('destroyed'); } };
+  };
+  const first = buffer.acquire(load);
+  buffer.cancel();
+  const second = buffer.acquire(load);
+  value = 'latest';
+  assert.equal(await first, undefined);
+  const current = await second;
+  assert.ok(current);
+  buffer.cancel();
+  assert.equal(await buffer.acquire(load), current);
+  buffer.destroy(); buffer.destroy();
+  assert.equal(await buffer.acquire(load), undefined);
+  const other = sourceBuffer(), pending = other.acquire(load);
+  other.destroy();
+  assert.equal(await pending, undefined);
+  assert.deepEqual(mounts, ['latest', 'destroyed']);
+});
+
+test('failed source requests are retryable and dismissed failures stay silent', async () => {
+  const buffer = sourceBuffer();
+  const fail = async () => { throw new Error('offline'); };
+  await assert.rejects(buffer.acquire(fail), /offline/);
+  const retry = buffer.acquire(fail);
+  buffer.cancel();
+  assert.equal(await retry, undefined);
+  buffer.destroy();
 });

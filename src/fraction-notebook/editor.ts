@@ -4,14 +4,7 @@ import { EditorView, type NodeView, type DirectEditorProps } from 'prosemirror-v
 import { baseKeymap, toggleMark } from 'prosemirror-commands';
 import { history, undo, redo } from 'prosemirror-history';
 import { keymap } from 'prosemirror-keymap';
-import { EditorView as CodeView, keymap as codeKeymap, lineNumbers, drawSelection, highlightActiveLine } from '@codemirror/view';
-import { Compartment } from '@codemirror/state';
 import type { LineMode } from './numbers.ts';
-import { defaultKeymap } from '@codemirror/commands';
-import { json } from '@codemirror/lang-json';
-import { syntaxHighlighting, HighlightStyle } from '@codemirror/language';
-import { tags } from '@lezer/highlight';
-import { vim, getCM, Vim } from '@replit/codemirror-vim';
 import { type FractionNotebook, type Mark } from './model.ts';
 import { activeLine } from './active-line.ts';
 
@@ -61,6 +54,7 @@ export interface SourceWorkspace {
   open: () => void;
   close: () => void;
   run: () => void;
+  error: (message: string) => void;
 }
 export interface NotebookEditorExtension {
   readonly plugins: readonly Plugin[];
@@ -144,10 +138,10 @@ export function mountFractionEditor(root: HTMLElement, drafts: DraftOwner, onSel
     numbers(mode: LineMode) { source?.numbers(mode); },
     run(command: Command) { const done = command(view.state, view.dispatch, view); view.focus(); return done; },
     normal() { setVimMode('normal')(view.state, view.dispatch); },
+    sourceMode(target: HTMLElement) { return source?.buffer.current?.modeAt(target); },
     toggleMode() {
-      const code = document.activeElement instanceof HTMLElement ? CodeView.findFromDOM(document.activeElement) : null;
-      const cm = code && getCM(code);
-      if (cm && (root.contains(code.dom) || workspace?.host.contains(code.dom))) { Vim.handleKey(cm, cm.state.vim?.insertMode ? '<Esc>' : 'i', 'user'); code.focus(); }
+      const code = source?.buffer.current;
+      if (code && document.activeElement instanceof HTMLElement && code.modeAt(document.activeElement)) code.toggleMode();
       else { setVimMode(vimKey.getState(view.state) === 'insert' ? 'normal' : 'insert')(view.state, view.dispatch); view.focus(); }
     },
     mark(name: Mark) { toggleMark(schema.marks[name]!)(view.state, view.dispatch); view.focus(); },
@@ -172,15 +166,37 @@ export function mountFractionEditor(root: HTMLElement, drafts: DraftOwner, onSel
   };
 }
 
+type SourceEditor = Pick<import('./source-editor.ts').SourceEditor, 'focus' | 'numbers' | 'modeAt' | 'toggleMode' | 'update' | 'destroy'>;
+
+// Closing a pending source request cancels its right to mount or take focus.
+// Keep a successfully mounted editor for later opens in this occurrence.
+export function sourceBuffer() {
+  let current: SourceEditor | undefined, epoch = 0, destroyed = false;
+  return {
+    get current() { return current; },
+    async acquire(load: () => Promise<() => SourceEditor>) {
+      if (destroyed) return;
+      if (current) return current;
+      const ticket = ++epoch;
+      try {
+        const mount = await load();
+        if (epoch !== ticket) return;
+        return current = mount();
+      } catch (error) { if (epoch === ticket) throw error; return undefined; }
+    },
+    cancel() { epoch++; },
+    destroy() { ++epoch; destroyed = true; current?.destroy(); current = undefined; }
+  };
+}
+
 class SpecificationView implements NodeView {
   readonly dom = document.createElement('section');
-  private readonly code: CodeView;
-  private updating = false;
+  readonly buffer = sourceBuffer();
+  private lineMode: LineMode = 'off';
   private node: ProseNode;
   private readonly details = document.createElement('details');
   private readonly host = document.createElement('div');
   private active = false;
-  private readonly gutter = new Compartment();
   private disposed = false;
   private readonly workspace: SourceWorkspace | undefined;
   constructor(node: ProseNode, outer: EditorView, getPos: () => number | undefined, onMode: (mode: string) => void, workspace?: SourceWorkspace, registry?: CommandRegistry) {
@@ -197,78 +213,45 @@ class SpecificationView implements NodeView {
       const pos = getPos(); if (pos !== undefined && !(outer.state.selection instanceof NodeSelection && outer.state.selection.from === pos)) {
         outer.dispatch(outer.state.tr.setSelection(NodeSelection.create(outer.state.doc, pos)));
       }
-      reportMode();
     });
-    this.code = new CodeView({ doc: node.textContent, parent: host, extensions: [vim(), json(), this.gutter.of([]), drawSelection(), highlightActiveLine(), syntaxHighlighting(HighlightStyle.define([
-      { tag: tags.string, color: 'var(--fn-code-string)' }, { tag: tags.propertyName, color: 'var(--fn-code-property)' },
-      { tag: tags.number, color: 'var(--fn-code-number)' }, { tag: tags.punctuation, color: 'var(--fn-code-punctuation)' }
-    ])),
-      codeKeymap.of([{ key: 'Mod-z', run: () => undo(outer.state, outer.dispatch) }, { key: 'Mod-Shift-z', run: () => redo(outer.state, outer.dispatch) },
-        { key: 'Mod-y', run: () => redo(outer.state, outer.dispatch) },
-        // Escape belongs to Vim; closing the panel must not steal its Normal
-        // mode transition or redirect subsequent typing into the prose editor.
-        { key: 'Mod-Enter', run: () => { this.close(); return true; } },
-        { key: 'Shift-Enter', run: () => { workspace?.run(); return true; } }, ...defaultKeymap]),
-      CodeView.updateListener.of(update => {
-        if (this.updating || !update.docChanged) return;
-        const pos = getPos(); if (pos === undefined) return;
-        const text = update.state.doc.toString(), tr = outer.state.tr.replaceWith(pos + 1, pos + this.node.nodeSize - 1, text ? schema.text(text) : []);
-        tr.setSelection(TextSelection.create(tr.doc, pos + 1 + update.state.selection.main.anchor, pos + 1 + update.state.selection.main.head));
-        outer.dispatch(tr);
-        // CodeMirror cannot dispatch while its update listener is running.
-        // Restore the current outer value if the inner edit was refused.
-        if (this.node.textContent !== text) queueMicrotask(() => {
-          if (!this.disposed) this.update(this.node);
+    details.addEventListener('toggle', async () => {
+      if (this.disposed) return;
+      if (!details.open) { this.close(); return; }
+      if (this.active) return;
+      const origin = document.activeElement;
+      try {
+        const code = await this.buffer.acquire(async () => {
+          const { SourceEditor } = await import('./source-editor.ts');
+          return () => new SourceEditor(host, outer, getPos, () => this.node.textContent,
+            onMode, () => this.close(), () => workspace?.run());
         });
-        reportMode();
-      }), CodeView.theme({ '&': { backgroundColor: 'transparent', color: 'var(--fn-text)', fontSize: 'var(--fn-code-size)' }, '.cm-content': { fontFamily: 'ui-monospace, monospace' }, '.cm-gutters': { backgroundColor: 'transparent', color: 'var(--fn-gutter)', border: 'none' }, '.cm-scroller': { overflow: 'auto', maxHeight: '540px' }, '&.cm-focused .cm-cursor': { borderLeftColor: 'var(--kp-editor-cursor)' }, '&.cm-focused .cm-selectionBackground, .cm-selectionBackground': { backgroundColor: 'var(--fn-selection)' } })
-    ] });
-    // Extension facets must share the same CodeMirror instance. Fail visibly
-    // if stale development chunks otherwise leave a silently nonmodal editor.
-    const codeVim = getCM(this.code);
-    if (!codeVim) throw new Error('JSON Vim did not attach. Reload after the development server finishes rebuilding.');
-    const reportMode = () => {
-      const mode = getCM(this.code)?.state.vim;
-      const name = mode?.insertMode ? 'insert' : mode?.visualMode ? 'visual' : 'normal';
-      this.code.dom.dataset['vimMode'] = name;
-      if (this.code.hasFocus) onMode(name);
-    };
-    codeVim.on('vim-mode-change', reportMode);
-    reportMode();
-    details.addEventListener('toggle', () => {
-      if (this.disposed || this.active === details.open) return;
-      if (details.open) {
+        if (!code || this.disposed || !details.open) return;
         this.active = true; workspace?.open(); workspace?.host.append(host);
-        this.code.requestMeasure(); this.code.focus();
-      } else this.close();
+        code.numbers(this.lineMode);
+        if (document.activeElement === origin) code.focus();
+      } catch (error) {
+        this.close();
+        workspace?.error(`Cannot open animation source. ${String(error)}`);
+      }
     });
   }
   isOpen() { return this.active; }
-  toggle() { if (this.active) this.close(); else this.details.open = true; }
-  numbers(mode: LineMode) {
-    this.code.dispatch({ effects: this.gutter.reconfigure(mode === 'off' ? [] : lineNumbers({ formatNumber: (number, state) => {
-      const active = state.doc.lineAt(state.selection.main.head).number;
-      return String(mode === 'relative' && number !== active ? Math.abs(number - active) : number);
-    } })) });
-  }
+  toggle() { if (this.details.open) this.close(); else this.details.open = true; }
+  numbers(mode: LineMode) { this.lineMode = mode; this.buffer.current?.numbers(mode); }
   close() {
+    this.buffer.cancel(); this.details.open = false;
     if (!this.active) return;
-    this.active = false; this.details.open = false; this.details.append(this.host); this.workspace?.close();
+    this.active = false; this.details.append(this.host); this.workspace?.close();
   }
   update(node: ProseNode) {
     if (node.type !== this.node.type) return false;
     this.node = node;
-    const text = node.textContent;
-    if (text !== this.code.state.doc.toString()) {
-      this.updating = true;
-      this.code.dispatch({ changes: { from: 0, to: this.code.state.doc.length, insert: text } });
-      this.updating = false;
-    }
+    this.buffer.current?.update(node.textContent);
     return true;
   }
   selectNode() { this.dom.classList.add('ProseMirror-selectednode'); }
   deselectNode() { this.dom.classList.remove('ProseMirror-selectednode'); }
   stopEvent() { return true; }
   ignoreMutation() { return true; }
-  destroy() { this.close(); this.disposed = true; this.code.destroy(); }
+  destroy() { this.close(); this.disposed = true; this.buffer.destroy(); }
 }

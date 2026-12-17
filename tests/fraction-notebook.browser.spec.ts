@@ -99,6 +99,27 @@ async function ready(page: Page) {
   await expect(page.locator('.fn-status')).toContainText('preview up to date', { timeout: 45000 });
   await expect(preview(page).locator('body')).toHaveAttribute('data-kp-reader-hydrated', 'true');
 }
+test('source loads on first use and reopens the same focused buffer', async ({ page }) => {
+  const loads: string[] = [];
+  page.on('request', req => {
+    if (new URL(req.url()).pathname.endsWith('/fraction-notebook/source-editor.ts')) loads.push(req.url());
+  });
+  await ready(page);
+  expect(loads).toHaveLength(0);
+  const summary = page.getByText('Edit animation specification', { exact: true });
+  const source = page.locator('.fn-source-host .cm-content');
+  await summary.click();
+  await expect(source).toBeFocused();
+  expect(loads).toHaveLength(1);
+  const node = await source.elementHandle();
+  await page.keyboard.press('ControlOrMeta+Enter');
+  await expect(source).toHaveCount(0);
+  await summary.click();
+  await expect(source).toBeFocused();
+  expect(await source.evaluate((current, previous) => current === previous, node)).toBe(true);
+  expect(loads).toHaveLength(1);
+});
+
 async function jump(page: Page, id: string) {
   const frame = preview(page);
   await page.locator('iframe').scrollIntoViewIfNeeded();
