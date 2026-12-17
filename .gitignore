@@ -30,6 +30,8 @@ coverage/
 
 # Repo-local agent scratch tooling and artifacts
 /tmp/codex/
+/.tmp/codex/
+/.superpowers/brainstorm/
 
 # Durable local visual-review inbox (private, never a source artifact)
 /.kp/review-logs/

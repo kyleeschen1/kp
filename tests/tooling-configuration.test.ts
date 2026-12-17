@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
 import { resolveConfig } from "vite";
+import { kpDevelopmentBuildEntries, kpProductionCompatibilityBuildEntries } from "../src/dev-toolbar/development-page-build-entries.ts";
 import { notebookThemeBootstrap } from "../scripts/notebook-theme-bootstrap.ts";
 
 const root = resolve(import.meta.dirname, "..");
@@ -75,4 +76,19 @@ test("the notebook can rebuild its startup theme with the locked Vite toolchain"
   assert.match(initial, /<script data-notebook-startup>.+<\/script><\/head>/s);
   theme.invalidate();
   assert.equal(await theme.inject(html), initial);
+});
+
+test("root HTML documents are registered and review hosts stay out of production", () => {
+  const actual = readdirSync(root).filter(name => name.endsWith(".html")).sort();
+  const atRoot = (path: string) => !path.includes("/");
+  const inputs = (entries: typeof kpDevelopmentBuildEntries) =>
+    entries.map(entry => entry.htmlPath).filter(atRoot).sort();
+  assert.deepEqual(actual, inputs(kpDevelopmentBuildEntries));
+  assert.deepEqual(inputs(kpProductionCompatibilityBuildEntries), ["index.html"]);
+});
+
+test("generated brainstorming sessions and disposable agent tools stay local", () => {
+  const ignored = readFileSync(resolve(root, ".gitignore"), "utf8").split("\n");
+  for (const path of ["/tmp/codex/", "/.tmp/codex/", "/.superpowers/brainstorm/"])
+    assert.ok(ignored.includes(path), path);
 });

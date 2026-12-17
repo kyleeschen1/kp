@@ -42,7 +42,8 @@
     {
       "id": "layout",
       "title": "Organize the maintained root and protect public entry points",
-      "status": "planned"
+      "summary": "Archived 12 original brainstorming artifacts unchanged, quarantined generated sessions, checked HTML registration and production exclusions. All eight tooling tests passed, plus targeted diagnostics. Legacy checkout unchanged.",
+      "status": "complete"
     },
     {
       "id": "ownership",
