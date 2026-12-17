@@ -114,7 +114,10 @@ export const kpCanonicalEquationRendererConvergence = Object.freeze({
   // Approved canonical factoring composition amendment; measured 512,619 bytes.
   // Standing budget repair authority: optical-owner accounting and integration
   // are detailed in the compositor-extension source-budget checkpoint.
-  maximumProductionAggregateSourceBytes: 575_000,
+  // November's batched paint observations added 2,015 bytes across two
+  // support modules. Keep all 33 modules counted and 421 bytes of headroom.
+  // See reviews/2026-12-16-kp-stewardship.md for the partition measurements.
+  maximumProductionAggregateSourceBytes: 576_000,
   maximumExperimentRouteGzipGrowthBytes: 12_000,
   maximumReaderRouteRegressionRatio: 0.05,
   forbiddenProductionVocabulary: Object.freeze([
@@ -193,7 +196,7 @@ export function validateKpCanonicalEquationRendererConvergence(
     policy.maximumProductionRendererSupportModules !== 9 ||
     policy.maximumProductionRendererSupportSourceBytes !== 106_000 ||
     policy.maximumProductionAggregateModules !== 34 ||
-    policy.maximumProductionAggregateSourceBytes !== 575_000 ||
+    policy.maximumProductionAggregateSourceBytes !== 576_000 ||
     policy.maximumExperimentRouteGzipGrowthBytes !== 12_000 ||
     policy.maximumReaderRouteRegressionRatio !== 0.05
   ) {
