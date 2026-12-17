@@ -44,6 +44,25 @@ test("npm config references resolve after tooling relocation", () => {
   }
 });
 
+test("maintenance runs the complete selected suites once with one test worker", () => {
+  const { scripts }: { scripts: Record<string, string> } = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
+  const command = scripts["check:maintenance"] ?? "";
+  assert.match(command, /--test --test-concurrency=1 /);
+  const files = (name: string) => {
+    const entries = scripts[name]?.split(" ").filter(path => path.endsWith(".test.ts")) ?? [];
+    assert.ok(entries.length, name);
+    return entries;
+  };
+  const suites = [
+    "library-boundaries", "fraction-notebook", "notebook-mathematics", "matrix-reference", "studio-foundations",
+    "matrix-reuse", "math-library", "polynomial-accumulation", "circle-trig", "composition-notebook",
+    "projection-notebook", "editor-chat", "vim-coverage", "notebook",
+    "tooling-configs", "git-hygiene", "direct-webgl-graph"
+  ];
+  const required = new Set(suites.flatMap(name => files("test:" + name)));
+  assert.deepEqual(files("check:maintenance").sort(), [...required].sort());
+});
+
 test("specialized Vite configs have one owner and retain every build entry", () => {
   assert.deepEqual(readdirSync(root).filter(name => /^vite.*\.config\.ts$/.test(name)), ["vite.config.ts"]);
   const pkg: { scripts: Record<string, string> } = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));

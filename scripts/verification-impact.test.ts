@@ -431,3 +431,17 @@ test("equation scope exposes honest inner boundary promotion and release tiers",
 function ids(result: ReturnType<typeof selectKpVerificationImpact>): string[] {
   return result.checks.map((check) => check.id);
 }
+
+test("notebook maintenance has a serial discovery path and keeps the complete promotion gate", () => {
+  const paths = ["src/fraction-notebook/storage.ts", "src/editor-chat/launcher.ts",
+    "src/fraction-notebook/explanation-playback.ts", "tests/notebook-launch.test.ts"];
+  const focused = selectKpVerificationImpact(paths, { mode: "discovery" });
+  assert.deepEqual(ids(focused), ["notebook-maintenance"]);
+  assert.deepEqual(focused.checks[0]?.command, ["npm", "run", "check:maintenance"]);
+  for (const result of [selectKpVerificationImpact(paths),
+    selectKpVerificationImpact([...paths, "src/fraction-notebook/unknown.ts"], { mode: "discovery" })]) {
+    for (const id of ["typecheck", "test", "build"]) assert.ok(ids(result).includes(id));
+  }
+  assert.deepEqual(ids(selectKpVerificationImpact(paths, { mode: "release" })),
+    ids(selectKpVerificationImpact([], { mode: "release" })));
+});

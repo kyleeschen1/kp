@@ -30,6 +30,8 @@ export interface KpVerificationSelectionOptions {
 }
 
 const checks = {
+  maintenance: check("notebook-maintenance", ["npm", "run", "check:maintenance"], "medium",
+    "Check notebook launch, recovery, playback, references and tooling serially before promotion.", "discovery"),
   notebookUnit: check('notebook-unit', ['npm', 'run', 'test:notebook'], 'medium', 'Check persistent identity, scope, references and atomic revisions.', 'discovery'),
   notebookTypes: check('notebook-types', ['npm', 'run', 'typecheck:notebook'], 'medium', 'Check the complete notebook consumer and shared numeric guard.', 'discovery'),
   notebookBrowser: check('notebook-browser', ['npm', 'run', 'visual:notebook'], 'medium', 'Exercise local persistence, independent players, draft recovery and reader separation.', 'discovery'),
@@ -440,6 +442,12 @@ interface KpVerificationRule {
 }
 
 const rules: readonly KpVerificationRule[] = [
+  {
+    id: "notebook-maintenance",
+    matches: path => /^(?:src\/fraction-notebook\/(?:app|commands|editor|source-editor|storage|workspace|projection-view|composition-view|explanation-playback)|src\/editor-chat\/(?:launcher|panel)|tests\/(?:notebook-launch|fraction-notebook-(?:integrity|playback))\.test)\.ts$/.test(path),
+    checks: [checks.maintenance, checks.typecheck, checks.test, checks.build],
+    reason: "Known notebook maintenance paths have a serial discovery check. Keep all broad promotion checks."
+  },
   {
     id: 'notebook-proof',
     matches: path => path.startsWith('src/notebook/') || path.startsWith('content/notebooks/') || path.startsWith('experiments/notebook/') ||

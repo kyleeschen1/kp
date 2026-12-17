@@ -60,7 +60,8 @@
     {
       "id": "checks",
       "title": "Establish an affordable serial maintenance check",
-      "status": "planned"
+      "summary": "291 focused tests passed across 37 files in 22.75 seconds on the first serial run. 39 selector and release-composition tests pass. Targeted diagnostics clean. Discovery for known paths is bounded, unknown and promotion paths retain broad gates.",
+      "status": "complete"
     },
     {
       "id": "handoff",
