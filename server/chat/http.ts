@@ -10,13 +10,20 @@ export function chatHttp(service: ChatService) {
     try {
       const host = request.headers.host ?? '';
       if (!/^(127\.0\.0\.1|localhost|\[::1\]):\d+$/.test(host)) { json(403, { error: 'Chat is available only on the local editor server.' }); return; }
-      if (request.headers['sec-fetch-site'] === 'cross-site') { json(403, { error: 'Open Chat in the local KP editor.' }); return; }
+      // Reads carry the process token too. Another localhost port is same-site
+      // but has a different origin. Keep headerless local clients working.
+      const site = request.headers['sec-fetch-site'];
+      const origin = request.headers.origin;
+      if ((site !== undefined && site !== 'same-origin' && site !== 'none') ||
+          (origin !== undefined && origin !== `http://${host}`)) {
+        json(403, { error: 'Open Chat in the local KP editor.' }); return;
+      }
       if (request.method === 'GET') {
         if (request.headers['if-none-match'] === service.etag) { response.writeHead(304, { 'Cache-Control': 'no-store' }).end(); return; }
         const snapshot = await service.snapshot(); response.setHeader('ETag', service.etag); json(200, snapshot); return;
       }
       if (request.method !== 'POST') { json(405, { error: 'Unsupported chat method.' }); return; }
-      if (request.headers.origin !== `http://${host}` || request.headers['content-type'] !== 'application/json') { json(403, { error: 'Use the same-origin KP editor.' }); return; }
+      if (origin === undefined || request.headers['content-type'] !== 'application/json') { json(403, { error: 'Use the same-origin KP editor.' }); return; }
       const before = await service.snapshot();
       if (request.headers['x-kp-chat-token'] !== before.token) { json(403, { error: 'Chat server changed. Reconnect the panel before sending; your draft is retained.' }); return; }
       const chunks: Buffer[] = []; let bytes = 0;

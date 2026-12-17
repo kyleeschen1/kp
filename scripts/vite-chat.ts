@@ -8,7 +8,6 @@ import { chatHttp } from '../server/chat/http.ts';
 export function kpViteChat(root: string): Plugin {
   let service: ChatService | undefined;
   return { name: 'kp-persistent-chat', apply: 'serve',
-  configResolved(config) { config.server.fs.deny.push('**/.kp/chat/**'); },
   async closeBundle() { await service?.close(); },
   configureServer(server) {
     // Private recovery is not a watched source asset: saving a draft must never

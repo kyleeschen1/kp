@@ -21,6 +21,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T22:23:03.993Z"
+    },
+    {
+      "command": "node scripts/check-vite-configs.mjs",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T22:27:18.001Z"
     }
   ]
 }

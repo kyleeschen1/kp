@@ -34,6 +34,20 @@ export function kpViteProductionBuild(input: {
   };
 }
 
+// Vite builds its file matcher before configResolved. Set this in the server
+// declaration, including the labs which allow imports from the whole checkout.
+export function kpPrivateFileDenyList(root = kpViteProjectRoot(new URL("../", import.meta.url).href)): string[] {
+  // Match only descendants. This checkout may itself be in a .worktrees directory.
+  const checkout = root.replaceAll("\\", "/").replace(/\/$/, "").replace(/[\\*?{}()[\]!+@]/g, character => `\\${character}`);
+  return [
+    // Supplying fs.deny replaces the defaults. The resolved-config test checks
+    // this subset against the installed Vite version on each upgrade.
+    ".env", ".env.*", "*.{crt,pem,key,p12,pfx,cer,der}", ".npmrc", ".yarnrc.yml", "**/.git/**",
+    "**/.kp/**", "**/logs/**", "**/{tmp,.tmp}/codex/**", "**/docs/project/reviews/*.local/**",
+    `${checkout}/.worktrees/**`
+  ];
+}
+
 export function kpViteDevelopmentServer(input: {
   readonly port: number;
   readonly apiTarget?: string | undefined;
@@ -42,7 +56,8 @@ export function kpViteDevelopmentServer(input: {
     host: "127.0.0.1",
     port: input.port,
     strictPort: true,
-    watch: { ignored: ["**/tmp/codex/**"] },
+    fs: { deny: kpPrivateFileDenyList() },
+    watch: { ignored: ["**/tmp/codex/**", "**/.tmp/codex/**", "**/.kp/**", "**/logs/**", "**/docs/project/reviews/*.local/**"] },
     ...(input.apiTarget === undefined
       ? {}
       : {

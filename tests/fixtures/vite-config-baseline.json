@@ -63,98 +63,6 @@
       ]
     }
   },
-  "vite.inner-product-projection.config.ts": {
-    "serve": {
-      "build": {
-        "emptyOutDir": true,
-        "outDir": "tmp/codex/inner-product-projection-build",
-        "rollupOptions": {
-          "input": "experiments/inner-product-projection/index.html"
-        }
-      },
-      "plugins": [
-        {
-          "name": "projection-complete-output-cost",
-          "writeBundle": "<hook>"
-        }
-      ]
-    },
-    "build": {
-      "build": {
-        "emptyOutDir": true,
-        "outDir": "tmp/codex/inner-product-projection-build",
-        "rollupOptions": {
-          "input": "experiments/inner-product-projection/index.html"
-        }
-      },
-      "plugins": [
-        {
-          "name": "projection-complete-output-cost",
-          "writeBundle": "<hook>"
-        }
-      ]
-    }
-  },
-  "vite.polynomial-accumulation.config.ts": {
-    "serve": {
-      "build": {
-        "emptyOutDir": true,
-        "outDir": "tmp/codex/polynomial-accumulation-build",
-        "rollupOptions": {
-          "input": "experiments/polynomial-accumulation/index.html"
-        }
-      },
-      "plugins": [
-        {
-          "name": "polynomial-accumulation-output-cost",
-          "writeBundle": "<hook>"
-        }
-      ]
-    },
-    "build": {
-      "build": {
-        "emptyOutDir": true,
-        "outDir": "tmp/codex/polynomial-accumulation-build",
-        "rollupOptions": {
-          "input": "experiments/polynomial-accumulation/index.html"
-        }
-      },
-      "plugins": [
-        {
-          "name": "polynomial-accumulation-output-cost",
-          "writeBundle": "<hook>"
-        }
-      ]
-    }
-  },
-  "vite.notebook.config.ts": {
-    "serve": {
-      "base": "./",
-      "build": {
-        "emptyOutDir": true,
-        "manifest": true,
-        "modulePreload": { "polyfill": false },
-        "outDir": "dist/notebook",
-        "rollupOptions": { "input": {
-          "notebook": "<repo>/experiments/notebook/index.html",
-          "notebookReader": "<repo>/experiments/notebook/reader.html"
-        } }
-      }
-    },
-    "build": {
-      "base": "./",
-      "build": {
-        "emptyOutDir": true,
-        "manifest": true,
-        "modulePreload": { "polyfill": false },
-        "outDir": "dist/notebook",
-        "rollupOptions": { "input": {
-          "notebook": "<repo>/experiments/notebook/index.html",
-          "notebookReader": "<repo>/experiments/notebook/reader.html"
-        } }
-      }
-    }
-  },
   "vite.config.ts": {
     "serve": {
       "build": {
@@ -254,7 +162,6 @@
         {
           "apply": "serve",
           "closeBundle": "<hook>",
-          "configResolved": "<hook>",
           "configureServer": "<hook>",
           "name": "kp-persistent-chat"
         },
@@ -498,6 +405,21 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 8000,
         "proxy": {
@@ -509,7 +431,11 @@
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }
@@ -612,7 +538,6 @@
         {
           "apply": "serve",
           "closeBundle": "<hook>",
-          "configResolved": "<hook>",
           "configureServer": "<hook>",
           "name": "kp-persistent-chat"
         },
@@ -856,6 +781,21 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 8000,
         "proxy": {
@@ -867,7 +807,11 @@
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }
@@ -953,6 +897,38 @@
           "apply": "build",
           "generateBundle": "<hook>",
           "name": "kp-production-development-erasure"
+        }
+      ]
+    }
+  },
+  "vite.inner-product-projection.config.ts": {
+    "serve": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/inner-product-projection-build",
+        "rollupOptions": {
+          "input": "experiments/inner-product-projection/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "projection-complete-output-cost",
+          "writeBundle": "<hook>"
+        }
+      ]
+    },
+    "build": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/inner-product-projection-build",
+        "rollupOptions": {
+          "input": "experiments/inner-product-projection/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "projection-complete-output-cost",
+          "writeBundle": "<hook>"
         }
       ]
     }
@@ -1134,6 +1110,21 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 4191,
         "proxy": {
@@ -1145,7 +1136,11 @@
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }
@@ -1326,6 +1321,21 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 4191,
         "proxy": {
@@ -1337,7 +1347,11 @@
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }
@@ -1461,6 +1475,74 @@
       ]
     }
   },
+  "vite.notebook.config.ts": {
+    "serve": {
+      "base": "./",
+      "build": {
+        "emptyOutDir": true,
+        "manifest": true,
+        "modulePreload": {
+          "polyfill": false
+        },
+        "outDir": "dist/notebook",
+        "rollupOptions": {
+          "input": {
+            "notebook": "<repo>/experiments/notebook/index.html",
+            "notebookReader": "<repo>/experiments/notebook/reader.html"
+          }
+        }
+      }
+    },
+    "build": {
+      "base": "./",
+      "build": {
+        "emptyOutDir": true,
+        "manifest": true,
+        "modulePreload": {
+          "polyfill": false
+        },
+        "outDir": "dist/notebook",
+        "rollupOptions": {
+          "input": {
+            "notebook": "<repo>/experiments/notebook/index.html",
+            "notebookReader": "<repo>/experiments/notebook/reader.html"
+          }
+        }
+      }
+    }
+  },
+  "vite.polynomial-accumulation.config.ts": {
+    "serve": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/polynomial-accumulation-build",
+        "rollupOptions": {
+          "input": "experiments/polynomial-accumulation/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "polynomial-accumulation-output-cost",
+          "writeBundle": "<hook>"
+        }
+      ]
+    },
+    "build": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/polynomial-accumulation-build",
+        "rollupOptions": {
+          "input": "experiments/polynomial-accumulation/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "polynomial-accumulation-output-cost",
+          "writeBundle": "<hook>"
+        }
+      ]
+    }
+  },
   "vite.public-eigenvectors.config.ts": {
     "serve": {
       "build": {
@@ -1495,12 +1577,31 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 4195,
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }
@@ -1538,12 +1639,31 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 4195,
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }
@@ -1586,6 +1706,21 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 4193,
         "proxy": {
@@ -1597,7 +1732,11 @@
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }
@@ -1638,6 +1777,21 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 4193,
         "proxy": {
@@ -1649,7 +1803,11 @@
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }
@@ -1690,12 +1848,31 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 4194,
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }
@@ -1734,12 +1911,31 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 4194,
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }
@@ -1782,6 +1978,21 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 4192,
         "proxy": {
@@ -1793,7 +2004,11 @@
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }
@@ -1834,6 +2049,21 @@
         }
       ],
       "server": {
+        "fs": {
+          "deny": [
+            ".env",
+            ".env.*",
+            "*.{crt,pem,key,p12,pfx,cer,der}",
+            ".npmrc",
+            ".yarnrc.yml",
+            "**/.git/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/{tmp,.tmp}/codex/**",
+            "**/docs/project/reviews/*.local/**",
+            "<repo>/.worktrees/**"
+          ]
+        },
         "host": "127.0.0.1",
         "port": 4192,
         "proxy": {
@@ -1845,7 +2075,11 @@
         "strictPort": true,
         "watch": {
           "ignored": [
-            "**/tmp/codex/**"
+            "**/tmp/codex/**",
+            "**/.tmp/codex/**",
+            "**/.kp/**",
+            "**/logs/**",
+            "**/docs/project/reviews/*.local/**"
           ]
         }
       }

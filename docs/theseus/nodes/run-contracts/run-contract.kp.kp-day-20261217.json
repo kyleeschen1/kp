@@ -42,7 +42,8 @@
     {
       "id": "private",
       "title": "Keep private notebook data and development routes isolated",
-      "status": "planned"
+      "summary": "Hardened resolved file policy and same-origin chat reads. Verified 18 candidate and 14 product Vite configurations, 25 mock chat checks each, 11 and 6 tooling tests. Product e569f06a7 reloaded with HTTP 200 for notebook and API. Seven originals unchanged.",
+      "status": "complete"
     },
     {
       "id": "portable",
