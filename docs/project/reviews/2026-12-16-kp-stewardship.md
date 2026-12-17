@@ -1,5 +1,61 @@
 # KP stewardship and asset review
 
+## December 17–18 trial · integrated checks pending
+
+**Start with the [matrix notebook](http://127.0.0.1:8000/experiments/fraction-notebook/?notebook=matrix).**
+That address serves the product branch. Check that the original and reused
+matrix views still agree after an edit, then undo. The changes below are
+split between two checkouts so the live notebook can stay stable during
+verification. Earlier snapshots below describe their own dates.
+
+| Where | What changed | What to verify |
+|---|---|---|
+| Running product, `e569f06a7` | Updated development toolchain, private-file exclusions across previews and labs, same-origin checks on chat reads. The API and notebook returned 200 on loopback. | Product stays on KaTeX 0.17.0 until the candidate passes the remaining compatibility checks. |
+| Maintenance candidate, `feature/20261216-kp-stewardship` | Same protections plus KaTeX 0.18.2, portable installs, shared calculations and isolated browser checks. | Run `npm run check:maintenance` and `npm run visual:notebook-isolated` in this checkout. Test one heavy job at a time. |
+
+### Security and compatibility
+
+- The [Vite advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)
+  informed the product upgrade to 8.1.7. Only the web process was restarted.
+  The resolved file matcher now protects private drafts, recovery, local
+  reviews, logs, agent scratch and nested worktrees while retaining Vite's
+  exclusions. A same-site request from a different port can no longer
+  retrieve a chat snapshot or its process token. Headerless local clients
+  can still read it. Keep the service local to a trusted machine.
+- The [KaTeX advisory](https://github.com/advisories/GHSA-238p-pmpm-9mq7)
+  concerns inherited settings. The candidate patch changed layout class
+  names. I updated selectors, preserved structural token signatures and
+  regenerated eight outputs through existing authoring commands. After
+  normalizing those class names, the library version and content hashes,
+  all eight matched the original bytes. Fonts matched directly. Both
+  publication checks and 282 renderer, annotation and reference tests
+  passed. Browser paint, timing and saved third-party markup require
+  separate evidence. No trust permissions were broadened.
+
+### Lightweight authoring
+
+- The maintenance checkout no longer expects a sibling Theseus repository.
+  An offline install removed the broken link, `npm ls --depth=0` passed and
+  an isolated dry run of `npm ci` resolved 145 packages. Live workflow and
+  release validation still require the trusted Theseus CLI on PATH. Reading
+  a named contract from disk works independently.
+- Projection and composition share calculation lifecycles. Each model still
+  validates its own coordinates and supplies its own geometry. Reusing a
+  revision during undo cannot retrieve stale geometry. A partial draft can
+  still display the last valid result. The matrix runtime retains its
+  separate identity rules. Tests keep authoring dependencies out of the
+  notebook reader and both mathematical models.
+- The notebook's static source graph stays at 52 local TypeScript files
+  (286,366 source bytes), the same as `4690fff1d`. Before earlier editor
+  deferral at `a90c410ca` it reached 66 (415,451 bytes). These counts follow
+  static local imports and re-exports, skipping type-only declarations
+  and dynamic imports. They measure source reach. They do not measure
+  browser downloads or latency.
+- The new isolated checks use the candidate's temporary web and API ports,
+  4173 and 4174. The browser server has an empty read-only chat and no
+  native transport. Tests needing interaction provide their own mock peer.
+  Ordinary shared-preview commands still use the running product.
+
 ## What to keep across the four checkouts
 
 Use the **stewardship checkout** for candidate changes and the **product
