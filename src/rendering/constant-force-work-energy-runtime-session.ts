@@ -420,7 +420,7 @@ function patchRetainedApproxQuantityMath(
 
 function requireQuantityValue(owner: HTMLElement): HTMLElement {
   const lastBase = owner.querySelector<HTMLElement>(
-    ".katex-html > .base:last-child"
+    ".katex-html > .katex-base:last-child"
   );
   const value = lastBase?.querySelector<HTMLElement>(
     ":scope > .mord:not(.mathrm)"

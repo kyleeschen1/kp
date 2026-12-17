@@ -89,9 +89,16 @@ export function normalizeKatexTokenText(text: string): string {
   return text.replace(/\u2212/g, "-").replace(/\s+/g, " ").trim();
 }
 
+// KaTeX 0.18 namespaced layout classes. Keep motion identities stable for
+// saved snapshots without stripping the prefix from unrelated KP annotations.
+function motionClasses(className: string): string[] {
+  return className.split(/\s+/).map(name =>
+    name.replace(/^katex-(base|strut|sizing|accent|hline|hdashline|rule)$/, "$1")
+  );
+}
+
 export function normalizeKatexTokenSignature(className: string): string {
-  return className
-    .split(/\s+/)
+  return motionClasses(className)
     .filter((name) => name.length > 0 && !isNoisyClassName(name))
     .sort()
     .join(" ");
@@ -154,7 +161,7 @@ function isMotionElement(element: HTMLElement): boolean {
     return true;
   }
 
-  const classes = element.className.split(/\s+/);
+  const classes = motionClasses(element.className);
 
   if (!classes.some((name) => TOKEN_CLASS_NAMES.has(name))) {
     return false;
@@ -166,14 +173,12 @@ function isMotionElement(element: HTMLElement): boolean {
 }
 
 function isStructuralMotionElement(element: HTMLElement): boolean {
-  return element.className
-    .split(/\s+/)
+  return motionClasses(element.className)
     .some((name) => STRUCTURAL_TOKEN_CLASS_NAMES.has(name));
 }
 
 function structuralTokenText(element: HTMLElement): string {
-  const structuralClasses = element.className
-    .split(/\s+/)
+  const structuralClasses = motionClasses(element.className)
     .filter((name) => STRUCTURAL_TOKEN_CLASS_NAMES.has(name))
     .sort();
 

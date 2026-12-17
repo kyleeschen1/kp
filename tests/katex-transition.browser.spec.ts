@@ -2329,20 +2329,20 @@ test("KaTeX WebGL transition blanks DOM during overlay and reveals target", asyn
       },
       {
         latex: String.raw`\begin{array}{c}a\\\hline b\end{array}`,
-        selector: ".hline",
+        selector: ".katex-hline",
         tokenText: "structural:hline",
         description: "array horizontal line"
       },
       {
         latex: String.raw`\begin{array}{c}a\\\hdashline b\end{array}`,
-        selector: ".hdashline",
+        selector: ".katex-hdashline",
         tokenText: "structural:hdashline",
         description: "array dashed line",
         expectTransparentGaps: true
       },
       {
         latex: String.raw`\rule{1em}{0.2em}`,
-        selector: ".rule",
+        selector: ".katex-rule",
         tokenText: "structural:rule",
         description: "rule"
       }
@@ -2796,7 +2796,7 @@ test("KaTeX texture atlas resets grouped fraction transforms as one native pose"
     fraction.style.transform = "translate(3px, 2px) scale(0.97)";
     fraction.style.transformOrigin = "top left";
     const transformedDescendant = fraction.querySelector<HTMLElement>(
-      ".sizing"
+      ".katex-sizing"
     );
 
     if (transformedDescendant !== null) {

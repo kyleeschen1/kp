@@ -555,7 +555,7 @@ function patchSynchronizedDemandEquation(
   setTextContentIfChanged(relation, latex.includes("\\approx") ? "≈" : "=");
   const intercept = requireElement<HTMLElement>(
     owner,
-    ".katex-html > .base:nth-child(2) > .mord"
+    ".katex-html > .katex-base:nth-child(2) > .mord"
   );
   const match = latex.match(/(?:=|\\approx)\s+([^\s]+)/);
   if (match?.[1] === undefined) {
@@ -578,7 +578,7 @@ function patchSynchronizedEquilibriumEquation(
     latex.includes("\\approx") ? "≈" : "="
   );
   const values = owner.querySelectorAll<HTMLElement>(
-    ".katex-html > .base:nth-child(3) > .mord"
+    ".katex-html > .katex-base:nth-child(3) > .mord"
   );
   const match = latex.match(/\(([^,]+),\s*([^\)]+)\)$/);
   if (values.length !== 2 || match?.[1] === undefined || match[2] === undefined) {
@@ -621,7 +621,7 @@ function patchEquilibriumLabel(
     role === "E_t" ? "≈" : "="
   );
   const values = owner.querySelectorAll<HTMLElement>(
-    ".katex-html > .base:nth-child(2) > .mord"
+    ".katex-html > .katex-base:nth-child(2) > .mord"
   );
   if (values.length !== 2) {
     throw new Error("Economics equilibrium KaTeX value topology diverged.");

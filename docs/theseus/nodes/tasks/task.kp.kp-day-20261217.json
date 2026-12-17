@@ -15,6 +15,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T22:18:06.394Z"
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/rendering.test.ts tests/kp-compiled-publication-artifact.test.ts tests/canonical-equation-renderer-convergence.test.ts tests/generated-katex-fixture-contract.test.ts tests/native-katex-*.test.ts tests/katex-token-snapshot.test.ts tests/*selector-annotated-latex.test.ts tests/economics-demand-shift-publication-artifact.test.ts tests/circle-trig.test.ts tests/polynomial-accumulation.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-17T22:23:03.993Z"
     }
   ]
 }

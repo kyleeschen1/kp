@@ -54,7 +54,7 @@ test("composed fraction native endpoints retain typography across every owner", 
     await seek(page, 1.25);
     const endpoints = await root.evaluate(element => {
       const geometry = (equation: Element) => {
-        const rects = [...equation.querySelectorAll(":scope > .base")].map(node => node.getBoundingClientRect());
+        const rects = [...equation.querySelectorAll(":scope > .katex-base")].map(node => node.getBoundingClientRect());
         const x = Math.min(...rects.map(rect => rect.left)), y = Math.min(...rects.map(rect => rect.top));
         return { text: equation.textContent, w: Math.max(...rects.map(rect => rect.right)) - x,
           h: Math.max(...rects.map(rect => rect.bottom)) - y };
@@ -100,7 +100,7 @@ test("subtraction retains the minus sign through right-hand scaling and numerato
     ];
     return selectors.map(selector => {
       const equation = element.querySelector(selector)!;
-      const rects = [...equation.querySelectorAll(":scope > .base")].map(node => node.getBoundingClientRect());
+      const rects = [...equation.querySelectorAll(":scope > .katex-base")].map(node => node.getBoundingClientRect());
       const x = Math.min(...rects.map(rect => rect.left));
       const y = Math.min(...rects.map(rect => rect.top));
       return { x, w: Math.max(...rects.map(rect => rect.right)) - x,

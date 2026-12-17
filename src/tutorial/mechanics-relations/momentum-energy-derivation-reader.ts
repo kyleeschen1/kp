@@ -542,7 +542,7 @@ function mountEnergyDerivation(root: HTMLElement, binding: DerivationReaderBindi
           // Interior child states can exceed both coarse endpoints. Reserve
           // their native ink extent once before input, never during a drag.
           const origin = root.getBoundingClientRect().left;
-          for (const ink of candidate.querySelectorAll<HTMLElement>(".katex-html > .base"))
+          for (const ink of candidate.querySelectorAll<HTMLElement>(".katex-html > .katex-base"))
             inspectionRight = Math.max(inspectionRight, ink.getBoundingClientRect().right - origin);
         }
         const move = plan.moves[sceneIndex]!;
@@ -836,7 +836,7 @@ function mountEnergyDerivation(root: HTMLElement, binding: DerivationReaderBindi
   // Font-only zoom can change native ink and row spacing at unchanged width.
   // Observe stationary records, never moving compositor paint. Only native
   // metric changes rebuild scenes; prose reflow just remeasures the rail.
-  const nativeInk = equationSlots.flatMap(slot => [...slot.querySelectorAll<HTMLElement>('.katex-html > .base')]);
+  const nativeInk = equationSlots.flatMap(slot => [...slot.querySelectorAll<HTMLElement>('.katex-html > .katex-base')]);
   const nativeMetrics = () => [root.getBoundingClientRect().width,
     ...equationSlots.flatMap(slot => {
       const box = slot.getBoundingClientRect(), font = getComputedStyle(slot.querySelector('.katex')!);

@@ -36,7 +36,8 @@
     {
       "id": "math",
       "title": "Check the patched KaTeX release against existing render and trust contracts",
-      "status": "planned"
+      "summary": "Patched candidate KaTeX 0.18.2 with 282 passing tests, zero npm advisories, identical fonts, regenerated eight files matching after normalizing class names, version and hashes. Both publication checks passed. Browser compositor verification pending before product adoption.",
+      "status": "complete"
     },
     {
       "id": "private",

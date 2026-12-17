@@ -846,7 +846,7 @@
     "@fontsource/source-serif-4": "^5.3.0",
     "@lezer/highlight": "^1.2.5",
     "@replit/codemirror-vim": "^6.4.0",
-    "katex": "^0.17.0",
+    "katex": "0.18.2",
     "markdown-it": "^14.3.3",
     "prosemirror-commands": "^1.7.2",
     "prosemirror-history": "^1.5.2",

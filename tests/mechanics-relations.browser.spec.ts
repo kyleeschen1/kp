@@ -445,7 +445,7 @@ for (const parentId of ['cancel-mass', 'scale-magnitude']) test(`rail jumps dire
       await expect(lens(root)).toHaveAttribute('aria-valuenow', String(index));
       await expect(root).toHaveAttribute('data-playing', 'false');
       await expect.poll(() => row.evaluate(el => {
-        const boxes = [el, ...el.querySelectorAll('.katex-html .base, .katex-html .vlist')].map(n => n.getBoundingClientRect()).filter(b => b.width && b.height);
+        const boxes = [el, ...el.querySelectorAll('.katex-html .katex-base, .katex-html .vlist')].map(n => n.getBoundingClientRect()).filter(b => b.width && b.height);
         return Math.min(...boxes.map(b => b.top)) >= 47 && Math.max(...boxes.map(b => b.bottom)) <= innerHeight - 47;
       })).toBe(true);
     }
@@ -467,7 +467,7 @@ for (const parentId of ['cancel-mass', 'scale-magnitude']) test(`rail jumps dire
     await page.mouse.click(track.x + 10, box.y + box.height / 2);
     await expect(lens(root)).toHaveAttribute('aria-valuenow', String(index));
     await expect.poll(() => endpoint.evaluate(el => {
-      const boxes = [el, ...el.querySelectorAll('.katex-html .base, .katex-html .vlist')].map(n => n.getBoundingClientRect()).filter(b => b.width && b.height);
+      const boxes = [el, ...el.querySelectorAll('.katex-html .katex-base, .katex-html .vlist')].map(n => n.getBoundingClientRect()).filter(b => b.width && b.height);
       return Math.min(...boxes.map(b => b.top)) >= 47 && Math.max(...boxes.map(b => b.bottom)) <= innerHeight - 47;
     })).toBe(true);
   }
@@ -936,7 +936,7 @@ test("equation endpoint ink remains inside viewport margins at both drag extreme
     const b = (await handle.boundingBox())!;
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down();
     await expect.poll(async () => { const box = (await equation.boundingBox())!; return end ? box.y + box.height : -box.y; }).toBeLessThanOrEqual(end ? 603 : -47);
-    const ink = await equation.locator('.katex-html > .base').evaluateAll(els => els.map(el => {
+    const ink = await equation.locator('.katex-html > .katex-base').evaluateAll(els => els.map(el => {
       const b = el.getBoundingClientRect(); return { top: b.top, bottom: b.bottom };
     }));
     expect(Math.min(...ink.map(b => b.top))).toBeGreaterThanOrEqual(47);
@@ -2202,7 +2202,7 @@ test("interleaved reason preserves its endpoints, readable lane and disclosure g
     expect(await passage.locator(".energy-derivation-interleave-text").boundingBox()).toEqual(textBox);
     // The KaTeX display wrapper fills the row; its native bases measure the
     // actual notation span rather than counting unused display width as ink.
-    const nativeRight = await root.locator("[data-derivation-stage] [data-derivation-target] .katex-html > .base")
+    const nativeRight = await root.locator("[data-derivation-stage] [data-derivation-target] .katex-html > .katex-base")
       .evaluateAll(bases => Math.max(...bases.map(base => base.getBoundingClientRect().right)));
     expect(textBox!.x).toBeGreaterThan(nativeRight);
     await passage.getByText("Why is this allowed?", { exact: true }).click();

@@ -1,7 +1,7 @@
 /** Native math can extend beyond its fixed line box (fractions, scripts and
  * delimiters). Measure that extent at the current font size, not a CSS height. */
 export function equationViewportBounds(element: HTMLElement) {
-  const boxes = [element, ...element.querySelectorAll<HTMLElement>('.katex-html .base, .katex-html .vlist, [data-kp-equation-material-owner-id]')]
+  const boxes = [element, ...element.querySelectorAll<HTMLElement>('.katex-html .katex-base, .katex-html .vlist, [data-kp-equation-material-owner-id]')]
     .map(node => node.getBoundingClientRect()).filter(box => box.width > 0 && box.height > 0);
   if (!boxes.length) return element.getBoundingClientRect();
   return { top: Math.min(...boxes.map(box => box.top)), bottom: Math.max(...boxes.map(box => box.bottom)) };

@@ -105,7 +105,7 @@ test("economics runtime scaffold mounts once and disposes idempotently", async (
       ".katex-html .mrel"
     )?.textContent;
     const equilibriumValues = Array.from(equilibriumLabelOwner?.querySelectorAll(
-      ".katex-html > .base:nth-child(2) > .mord"
+      ".katex-html > .katex-base:nth-child(2) > .mord"
     ) ?? []).map((value) => value.textContent);
     const demandReferenceLabel = initialView.querySelector(
       '[data-kp-economics-math-label="curve-demand-reference"]'

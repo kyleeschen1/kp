@@ -1,5 +1,6 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
+import { renderLatexToHtml } from "../src/rendering/katex-adapter.ts";
 
 import {
   createLocalTokenRect,
@@ -141,6 +142,23 @@ test("snapshotKatexTokens emits normalized motion leaf tokens", () => {
     row: 0,
     element: emitted
   });
+});
+
+test("installed KaTeX preserves addressable bases and stable rule identities", () => {
+  const html = renderLatexToHtml(String.raw`\rule{1em}{0.2em}`, { throwOnError: true });
+  assert.match(html, /class="katex-html"[^>]*><span class="katex-base">/);
+  const classes = html.match(/class="([^"]*\bkatex-rule\b[^"]*)"/)?.[1];
+  assert.ok(classes);
+  const root = {
+    getBoundingClientRect: () => rect(0, 0, 100, 50),
+    querySelectorAll: () => [fakeElement(classes, "", rect(20, 12, 16, 3))]
+  } as unknown as Element;
+  const snapshot = snapshotKatexTokens(root);
+  assert.deepEqual(snapshot.tokens.map(t => [t.text, t.signature]), [
+    ["structural:rule", "mord rule"]
+  ]);
+  assert.equal(normalizeKatexTokenSignature("katex-strut katex-sizing katex-base katex-accent katex-custom"),
+    "accent katex-custom");
 });
 
 test("snapshotKatexTokens emits structural KaTeX tokens", () => {
