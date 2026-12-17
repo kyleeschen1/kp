@@ -11,6 +11,14 @@ directories, build inputs, output locations and compiler coverage must resolve
 to the same repository locations after a move. Prefer existing shared helpers;
 preserve suite-specific ports, browsers and lifecycle policies.
 
+For reviews that attach to an existing preview on port 8000, use
+`playwright/local-review.ts` and supply the suite's own specs and output
+directory. Keep suites with different server lifecycles independent.
+Reference builds that measure all emitted assets can use
+`vite/reference-build.ts`. Keep each entry under
+`config/vite/vite.<name>.config.ts` so discovery checks both serve and
+build settings. Use `npm run build:<name>` to exercise actual output.
+
 `npm run test:tooling-configs` guards ownership and command references.
 `npm run check:playwright-configs` resolves all Playwright configurations using
 the installed runner, checks actual file discovery, and compares behavior with

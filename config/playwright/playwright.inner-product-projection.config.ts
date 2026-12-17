@@ -1,4 +1,7 @@
-import { defineConfig } from '@playwright/test';
-import base from './playwright.matrix-interpretations.config.ts';
-export default defineConfig({ ...base, testMatch: ['inner-product-projection.browser.spec.ts'], timeout: 45000,
-  outputDir: '../../tmp/codex/inner-product-projection-review' });
+import { localReview } from "./local-review.ts";
+
+export default localReview({
+  testMatch: ["inner-product-projection.browser.spec.ts"],
+  timeout: 45_000,
+  outputDir: "../../tmp/codex/inner-product-projection-review"
+});

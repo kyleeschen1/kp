@@ -36,6 +36,12 @@ test("npm config references resolve after tooling relocation", () => {
 
 test("specialized Vite configs have one owner and retain every build entry", () => {
   assert.deepEqual(readdirSync(root).filter(name => /^vite.*\.config\.ts$/.test(name)), ["vite.config.ts"]);
+  const pkg: { scripts: Record<string, string> } = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
+  for (const command of Object.values(pkg.scripts)) {
+    for (const [, config] of command.matchAll(/\bvite build --config (\S+)/g)) {
+      assert.match(config!, /^config\/vite\/vite\.[\w.-]+\.config\.ts$/, "Build must participate in Vite discovery");
+    }
+  }
   const baseline: Record<string, unknown> = JSON.parse(readFileSync(resolve(root, "tests/fixtures/vite-config-baseline.json"), "utf8"));
   const configs = ["vite.config.ts", ...readdirSync(resolve(root, "config/vite"))
     .filter(name => /^vite.*\.config\.ts$/.test(name))].sort();

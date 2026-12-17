@@ -1,4 +1,132 @@
 {
+  "vite.circle-trig.config.ts": {
+    "serve": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/circle-trig-build",
+        "rollupOptions": {
+          "input": "experiments/circle-trig/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "circle-trig-complete-output-cost",
+          "writeBundle": "<hook>"
+        }
+      ]
+    },
+    "build": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/circle-trig-build",
+        "rollupOptions": {
+          "input": "experiments/circle-trig/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "circle-trig-complete-output-cost",
+          "writeBundle": "<hook>"
+        }
+      ]
+    }
+  },
+  "vite.composition-area.config.ts": {
+    "serve": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/composition-area-build",
+        "rollupOptions": {
+          "input": "experiments/composition-area/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "composition-complete-output-cost",
+          "writeBundle": "<hook>"
+        }
+      ]
+    },
+    "build": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/composition-area-build",
+        "rollupOptions": {
+          "input": "experiments/composition-area/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "composition-complete-output-cost",
+          "writeBundle": "<hook>"
+        }
+      ]
+    }
+  },
+  "vite.inner-product-projection.config.ts": {
+    "serve": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/inner-product-projection-build",
+        "rollupOptions": {
+          "input": "experiments/inner-product-projection/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "projection-complete-output-cost",
+          "writeBundle": "<hook>"
+        }
+      ]
+    },
+    "build": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/inner-product-projection-build",
+        "rollupOptions": {
+          "input": "experiments/inner-product-projection/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "projection-complete-output-cost",
+          "writeBundle": "<hook>"
+        }
+      ]
+    }
+  },
+  "vite.polynomial-accumulation.config.ts": {
+    "serve": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/polynomial-accumulation-build",
+        "rollupOptions": {
+          "input": "experiments/polynomial-accumulation/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "polynomial-accumulation-output-cost",
+          "writeBundle": "<hook>"
+        }
+      ]
+    },
+    "build": {
+      "build": {
+        "emptyOutDir": true,
+        "outDir": "tmp/codex/polynomial-accumulation-build",
+        "rollupOptions": {
+          "input": "experiments/polynomial-accumulation/index.html"
+        }
+      },
+      "plugins": [
+        {
+          "name": "polynomial-accumulation-output-cost",
+          "writeBundle": "<hook>"
+        }
+      ]
+    }
+  },
   "vite.notebook.config.ts": {
     "serve": {
       "base": "./",

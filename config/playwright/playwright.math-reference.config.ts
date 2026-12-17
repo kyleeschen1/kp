@@ -1,4 +1,7 @@
-import { defineConfig } from '@playwright/test';
-import base from './playwright.matrix-interpretations.config.ts';
-export default defineConfig({ ...base, testMatch: ['math-reference.browser.spec.ts'], timeout: 90000,
-  outputDir: '../../tmp/codex/math-reference-review' });
+import { localReview } from "./local-review.ts";
+
+export default localReview({
+  testMatch: ["math-reference.browser.spec.ts"],
+  timeout: 90_000,
+  outputDir: "../../tmp/codex/math-reference-review"
+});
