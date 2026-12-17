@@ -3,12 +3,20 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
 import { resolveConfig } from "vite";
+import { notebookThemeBootstrap } from "../scripts/notebook-theme-bootstrap.ts";
 
 const root = resolve(import.meta.dirname, "..");
 
 test("independent dev servers cannot rewrite each other's optimized module graph", async () => {
   const config = (port: number) => resolveConfig({ root, configFile: resolve(root, 'vite.config.ts'), server: { port } }, 'serve');
   const shared = await config(8000), browserCheck = await config(8012), restart = await config(8000);
+  // Authoring and local chat middleware share this listener.
+  for (const { server } of [shared, browserCheck]) {
+    assert.equal(server.host, "127.0.0.1");
+    assert.equal(server.strictPort, true);
+    assert.equal(server.fs.strict, true);
+    assert.notEqual(server.allowedHosts, true);
+  }
   assert.notEqual(shared.cacheDir, browserCheck.cacheDir);
   assert.equal(shared.cacheDir, restart.cacheDir);
   assert.ok(shared.cacheDir.startsWith(root + '/'));
@@ -57,4 +65,14 @@ test("TypeScript root retains only solution and shared policy; all command proje
       assert.ok(existsSync(resolve(root, match[0])), `${name}: missing ${match[0]}`);
     }
   }
+});
+
+test("the notebook can rebuild its startup theme with the locked Vite toolchain", async () => {
+  const theme = notebookThemeBootstrap();
+  const html = "<html><head></head><body></body></html>";
+  const initial = await theme.inject(html);
+  assert.match(initial, /<style data-notebook-startup>/);
+  assert.match(initial, /<script data-notebook-startup>.+<\/script><\/head>/s);
+  theme.invalidate();
+  assert.equal(await theme.inject(html), initial);
 });

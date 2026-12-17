@@ -36,7 +36,8 @@
     {
       "id": "security",
       "title": "Reduce development advisories and verify the patched toolchain",
-      "status": "planned"
+      "summary": "Installed scoped patches with lifecycle scripts disabled. Lock now Vite 8.1.7 with Rolldown 1.1.8 and PostCSS 8.5.35. Both npm audit modes report only low KaTeX. All 18 Vite configurations match, 6 tooling plus 7 tooling and boundary tests pass. Live product remains loopback on original install. Full promotion unrun.",
+      "status": "complete"
     },
     {
       "id": "layout",
