@@ -54,7 +54,8 @@
     {
       "id": "transfer",
       "title": "Reopen a private-data-free pinned export in a fresh profile",
-      "status": "planned"
+      "summary": "The 22146 byte JSON edition includes six pinned v3 notebooks. Reject unreviewed prose, metadata, private notes, orphan resources, invalid drafts, mutations and conflicting writes. Cancellations before and after commit never install a partial edition. Seventeen focused tests, ten TypeScript targets and existing authoring and import suites passed.",
+      "status": "complete"
     },
     {
       "id": "reuse",

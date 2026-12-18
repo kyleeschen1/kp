@@ -12,7 +12,7 @@ export class JourneyGap extends Error {
   readonly status = 'repair-required';
   readonly code: 'invalid-address' | 'missing-target' | 'changed-target' | 'stale-source' | 'unsupported-member' | 'invalid-draft'
     | 'invalid-guide' | 'missing-source' | 'source-conflict' | 'unsupported-view' | 'invalid-detour'
-    | 'missing-premise' | 'missing-passage' | 'invalid-prose';
+    | 'missing-premise' | 'missing-passage' | 'invalid-prose' | 'private-source' | 'invalid-transfer';
   constructor(code: JourneyGap['code'], message: string) {
     super(message); this.name = 'JourneyGap'; this.code = code;
   }

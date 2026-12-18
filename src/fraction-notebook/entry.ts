@@ -4,8 +4,12 @@ const params = new URLSearchParams(location.search);
 if (params.get('notebook') === 'matrix' && params.get('journey') === 'inverse' && !params.has('document')) {
   const root = document.querySelector<HTMLElement>('#app')!;
   try {
+    const pin = params.get('pin');
+    const source = pin === null
+      ? (await import('../../content/authoring/journeys/inverse.ts')).inverse
+      : await (await import('./journey-store.ts')).loadPinned(pin);
     const { mountInverse } = await import('./journey-reader.ts');
-    const dispose = mountInverse(root);
+    const dispose = mountInverse(root, source);
     import.meta.hot?.dispose(dispose);
   } catch (error) {
     root.setAttribute('role', 'alert');

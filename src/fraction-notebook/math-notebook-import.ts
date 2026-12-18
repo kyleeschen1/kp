@@ -50,7 +50,13 @@ export function mountMathImport(host: HTMLElement, registry: CommandRegistry, ki
     const controller = new AbortController();
     pending = controller;
     void importMathFile(file, controller.signal, {
-      requireSaved, restore: raw => restoreMathNotebook(kind, raw, defaultNotebook),
+      requireSaved, async restore(raw) {
+        if (kind === 'matrix' && raw && typeof raw === 'object' && 'format' in raw && raw.format === 'kp.pinned-journey.v1') {
+          const { installPinned } = await import('./journey-store.ts');
+          return installPinned(raw, controller.signal);
+        }
+        return restoreMathNotebook(kind, raw, defaultNotebook);
+      },
       navigate: url => location.assign(url)
     }).catch(error => { if (!controller.signal.aborted) report(String(error)); })
       .finally(() => { if (pending === controller) pending = undefined; });

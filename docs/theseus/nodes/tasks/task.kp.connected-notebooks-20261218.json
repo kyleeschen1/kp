@@ -93,6 +93,18 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T20:05:44.871Z"
+    },
+    {
+      "command": "npm run visual:journey-transfer",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:09:35.686Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:09:37.999Z"
     }
   ]
 }

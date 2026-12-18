@@ -1,6 +1,7 @@
-import { readdir } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { JourneyGap } from '../src/fraction-notebook/journey-address.ts';
+import { publishJourney, readPinned } from '../src/fraction-notebook/journey-transfer.ts';
 import { journeyKey, linearReading, resolveJourney } from '../src/fraction-notebook/journey-compose.ts';
 
 const directory = new URL('../content/authoring/journeys/', import.meta.url);
@@ -15,21 +16,31 @@ export async function loadGuide(id: string) {
 }
 
 export async function authorJourney(args: readonly string[]) {
-  const [id, option, key] = args;
+  const [id, option] = args;
+  if (id === '--open' && option) {
+    const file = await stat(option);
+    if (!file.isFile() || file.size > 5000000) throw new JourneyGap('invalid-transfer', 'Choose a guide under five megabytes.');
+    return formatJourney(resolveJourney(readPinned(JSON.parse(await readFile(option, 'utf8'))).journey), args.slice(2));
+  }
   if (args.length === 1 && id === '--list')
     return (await readdir(directory)).filter(n => /^[a-z][a-z0-9-]*\.ts$/.test(n)).sort().map(n => n.slice(0, -3)).join('\n');
   if (!id) throw new JourneyGap('invalid-guide', 'Use --list or supply a guide key.');
-  const { journey, route } = await loadGuide(id);
-  if (args.length === 1) return linearReading(journey);
+  return formatJourney(await loadGuide(id), args.slice(1));
+}
+
+function formatJourney({ journey, route }: ReturnType<typeof resolveJourney>, flags: readonly string[]) {
+  const [option, key] = flags;
+  if (!flags.length) return linearReading(journey);
+  if (flags.length === 1 && option === '--export') return JSON.stringify(publishJourney(journey));
   const readings = route.flatMap(r => r.detour ? [r, r.detour] : [r]);
-  if (args.length === 2 && option === '--sources') return readings.map(r =>
+  if (flags.length === 1 && option === '--sources') return readings.map(r =>
     [r.passage.id, r.passage.at.view, r.passage.at.member, r.passage.at.notebookId, r.passage.at.digest].join('\t')).join('\n');
-  if (args.length === 3 && option === '--notebook') {
+  if (flags.length === 2 && option === '--notebook') {
     const part = readings.find(r => r.passage.id === key);
     if (!part) throw new JourneyGap('missing-passage', 'Choose a passage shown by --sources.');
     return JSON.stringify(part.notebook, null, 2);
   }
-  throw new JourneyGap('invalid-guide', 'Use <guide> [--sources | --notebook <passage>].');
+  throw new JourneyGap('invalid-guide', 'Use <guide> or --open <file>, then [--export | --sources | --notebook <passage>].');
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

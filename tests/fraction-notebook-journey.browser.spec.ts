@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { inverse } from '../content/authoring/journeys/inverse.ts';
+import { publishJourney } from '../src/fraction-notebook/journey-transfer.ts';
 
 const url = '/experiments/fraction-notebook/?notebook=matrix';
 const candidate = url + '&journey=inverse';
@@ -109,4 +111,42 @@ test('opening an algebra link directly keeps the explanation accessible and the 
   await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'valid', { timeout: 20000 });
   await expect(page.locator('.fn-journey')).toHaveCount(0);
   await expect(page.locator('.fn-editor .fn-matrix-object').first()).toBeAttached();
+});
+
+test('a pinned edition opens from the existing command in a clean profile with no author data', async ({ page }) => {
+  test.setTimeout(60000);
+  const title = 'Can we reconstruct the point? · Portable edition';
+  const pinned = publishJourney({ ...inverse, guide: { ...inverse.guide, title } });
+  const href = candidate + '&pin=' + pinned.digest;
+  const errors: string[] = [], paths = new Set<string>();
+  page.on('request', r => paths.add(new URL(r.url()).pathname));
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(href);
+  await expect(page.getByRole('alert')).toContainText('missing here');
+  await page.goto(url);
+  await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'valid');
+  const choose = async (value: unknown) => {
+    const event = page.waitForEvent('filechooser');
+    await page.keyboard.press('Control+x'); await page.keyboard.press('Control+x');
+    const picker = page.getByRole('dialog', { name: 'Commands', exact: true });
+    await picker.locator('.ProseMirror').fill('notebook.import-matrix');
+    await page.keyboard.press('Enter');
+    await (await event).setFiles({ name: 'inverse.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(value)) });
+  };
+  await choose({ ...pinned, digest: '0'.repeat(64) });
+  await expect(page.locator('.fn-status')).toContainText('checksum');
+  await expect(page).toHaveURL(url);
+  await choose(pinned);
+  await expect(page).toHaveURL(href);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+  await page.locator('#cancellation').getByText('Keep a prediction or question', { exact: true }).click();
+  await expect(page.getByLabel('What do you expect?')).toHaveValue('');
+  await page.locator('#cancellation').getByText('Follow the columns', { exact: true }).click();
+  await expect(page.getByLabel('Animation position')).toBeVisible({ timeout: 15000 });
+  const source = pinned.journey.guide.passages.find(p => p.id === 'cancellation')!;
+  await expect(page.locator('[data-matrix-occurrence]')).toHaveAttribute('data-matrix-occurrence', source.at.occurrence);
+  expect([...paths].some(p => p.endsWith('/journeys/inverse.ts'))).toBe(false);
+  expect(errors).toEqual([]);
 });

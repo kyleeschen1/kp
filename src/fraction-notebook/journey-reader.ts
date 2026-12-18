@@ -8,19 +8,17 @@ import './style.css';
 import './theme.css';
 import './math.css';
 import './journey.css';
-import { inverse } from '../../content/authoring/journeys/inverse.ts';
-import { resolveJourney, type Reading } from './journey-compose.ts';
+import type { Journey, Reading } from './journey-compose.ts';
+import { inverseCandidate } from './journey-transfer.ts';
 import { disclosure, element, reflection } from './journey-reflection.ts';
 import { evidenceOwner } from './journey-evidence.ts';
 import { places } from './journey-place.ts';
 import { applyStyles, savedStyleSettings } from './styles.ts';
 import { sha256 } from '../kernel/sha256.ts';
 
-export function mountInverse(root: HTMLElement) {
-  const { journey: { guide }, route } = resolveJourney(inverse);
-  const focus = route.find(r => r.passage.id === 'cancellation');
-  if (!focus?.detour || focus.detour.passage.id !== 'solve') throw new Error('Restore the paired column and algebra questions.');
-  const sideReading = focus.detour, focusId = focus.passage.id;
+export function mountInverse(root: HTMLElement, source: Journey) {
+  const { journey: { guide }, route, focus, sideReading } = inverseCandidate(source);
+  const focusId = focus.passage.id;
   applyStyles(savedStyleSettings());
   document.title = guide.title + ' · Kinetic Press';
   const main = element('div'), side = element('div'), article = element('article'), algebra = element('article');
