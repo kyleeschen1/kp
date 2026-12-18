@@ -96,7 +96,8 @@
     {
       "id": "eigen",
       "title": "Verify invariant directions and diagonalizability",
-      "status": "planned"
+      "summary": "Use existing quadratic forms on a scaled characteristic polynomial, verify each nonzero direction and basis determinant. Check real cases and coordinate changes. 44 journey checks, 19 related tests and three focused TypeScript targets passed.",
+      "status": "complete"
     },
     {
       "id": "local",

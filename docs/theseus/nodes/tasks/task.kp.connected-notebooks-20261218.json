@@ -207,6 +207,18 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T20:41:39.744Z"
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --max-old-space-size=244 tests/fraction-notebook-journey-eigen.test.ts --exhaustive",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:43:41.726Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:43:44.092Z"
     }
   ]
 }
