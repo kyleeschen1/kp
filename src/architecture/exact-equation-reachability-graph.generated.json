@@ -1,7 +1,7 @@
 {
   "schemaVersion": "kp.exact-equation-reachability-graph.v1",
   "kind": "exact-equation-reachability-graph",
-  "scannedFileCount": 5163,
+  "scannedFileCount": 5535,
   "roots": [
     {
       "id": "reachability.compiler.compiler.generic-semantic-transition.src/domain-ir/semantic-equation-transition-compiler.ts",
@@ -905,6 +905,7 @@
       "sourcePath": "src/animation/runtime-sampler.ts",
       "authorityId": "compatibility.selector-pair-correspondence",
       "sourceCallers": [
+        "src/animation-player/playback.ts",
         "src/animation/constant-force-work-energy-runtime-frame.ts",
         "src/animation/derivative-tangent-runtime-frame.ts",
         "src/animation/dot-projection-runtime-frame.ts",
@@ -1456,6 +1457,7 @@
         "src/reader/app/equation-lesson-descriptor.ts",
         "src/reader/compiler/equation-exemplar-lesson-model.ts",
         "src/reader/compiler/equation-exemplar-page.ts",
+        "src/reader/compiler/fractional-reading-commentary.ts",
         "src/reader/compiler/verified-generated-linear-solve-lesson.ts",
         "src/reader/compiler/x-plus-three-lesson.ts",
         "src/reader/renderers/equation-operation-choreography-compiler.ts",
@@ -1559,6 +1561,7 @@
       "sourcePath": "src/animation/runtime-sampler.ts",
       "authorityId": "compatibility.lightweight-transformation-ref",
       "sourceCallers": [
+        "src/animation-player/playback.ts",
         "src/animation/constant-force-work-energy-runtime-frame.ts",
         "src/animation/derivative-tangent-runtime-frame.ts",
         "src/animation/dot-projection-runtime-frame.ts",
@@ -1973,6 +1976,7 @@
         "src/main.ts",
         "src/rendering/default-latex.ts",
         "src/rendering/graph-2d-scene.ts",
+        "src/rendering/graph-2d-svg.ts",
         "src/rendering/graph-3d-saddle-parameter-paint.ts",
         "src/rendering/graph-svg.ts",
         "src/rendering/graph-transitions.ts",
@@ -2021,6 +2025,7 @@
       "sourcePath": "src/animation/runtime-sampler.ts",
       "authorityId": "compatibility.timeline-vocabularies",
       "sourceCallers": [
+        "src/animation-player/playback.ts",
         "src/animation/constant-force-work-energy-runtime-frame.ts",
         "src/animation/derivative-tangent-runtime-frame.ts",
         "src/animation/dot-projection-runtime-frame.ts",
@@ -2371,6 +2376,7 @@
         "src/reader/app/equation-lesson-descriptor.ts",
         "src/reader/compiler/equation-exemplar-lesson-model.ts",
         "src/reader/compiler/equation-exemplar-page.ts",
+        "src/reader/compiler/fractional-reading-commentary.ts",
         "src/reader/compiler/verified-generated-linear-solve-lesson.ts",
         "src/reader/compiler/x-plus-three-lesson.ts",
         "src/reader/renderers/equation-operation-choreography-compiler.ts",

@@ -1,28 +1,22 @@
 # KP Next Actions
 
-Last Updated: 2026-10-29
-
-These are human-readable candidates. Theseus stores the executable versions
-with source refs, verification, run-contract slices, and completion evidence.
+Last Updated: 2026-12-18
 
 ## Current Queue
 
-The user defers workbench expansion to discuss architectural
-decoupling and a system for experiments, conversion and retirement. Use the
-[direction/design record](decisions/2026-10-29-experiment-conversion-retirement-direction.md)
-for the proposed first end-to-end audit. No retirement, rewrite or new run has
-started. Personal practice remains the product goal of the roadmap-selected
-`threads/co-creative-practice.md`.
+Follow the [roadmap](roadmap.md) and its [active thread](threads/co-creative-practice.md).
+Theseus owns execution. [Try the connected notebooks](reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
+and judge whether the detour brings you back to the question you were trying
+to answer. Keep the earlier matrix insertion review deferred.
 
-The [first integrated workbench experiment](reviews/2026-10-28-next-step-review.md#workbench-extension-one-experiment-from-discussion-to-delayed-return)
-and its [source/feedback baseline](reviews/2026-10-28-workbench-evidence.md) remain
-retrievable as deferred planning. Preserve accepted reader behavior and older
-proof-memory evidence; no historical contract resumes automatically. Theseus
-owns approved execution, not this human-readable index.
+## Preserved October direction
 
-Keep `Apply a 2 × 2 matrix to a vector` tabled in
-`threads/animation-library-promotion.md`; this queue does not reactivate or
-rerank that frontier.
+The [retirement proposal](decisions/2026-10-29-experiment-conversion-retirement-direction.md),
+[first workbench experiment](reviews/2026-10-28-next-step-review.md#workbench-extension-one-experiment-from-discussion-to-delayed-return)
+and [feedback baseline](reviews/2026-10-28-workbench-evidence.md) remain available.
+Preserve accepted reader behavior and proof evidence. No older contract resumes.
+Keep `Apply a 2 × 2 matrix to a vector` tabled in the
+[promotion ledger](threads/animation-library-promotion.md).
 
 ## Preserved September 7 queue — superseded as execution authority
 

@@ -663,6 +663,30 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:41:11.346Z"
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"server/*.test.ts\" \"tests/*.test.ts\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:51:55.286Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/bayesian-reasoning-editorial-baseline.test.ts tests/bayesian-reasoning-lesson-views.test.ts tests/current-direction-authoring-ratchet.test.ts tests/exact-equation-reachability-graph.test.ts tests/animation-api-caller-ledger.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:51:56.871Z"
+    },
+    {
+      "command": "npm run check:equation-reachability",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:51:57.502Z"
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:51:58.125Z"
     }
   ]
 }

@@ -2,6 +2,15 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+// Keep the entrypoints short while requiring their direct links to the
+// preserved commitments. Archived queues have no execution authority.
+async function withHistory(name: "roadmap" | "strategy") {
+  const current = await readFile(`docs/project/${name}.md`, "utf8");
+  const archive = `${name}.history-2026-11-08.md`;
+  assert.ok(current.includes(`](${archive})`), `Keep ${archive} reachable from ${name}`);
+  return { current, history: await readFile(`docs/project/${archive}`, "utf8") };
+}
+
 const focusDeckDecision =
   "2026-08-29-focus-deck-initial-portable-figure-priority.md";
 const focusDeckReview =
@@ -13,7 +22,7 @@ const stateProposal =
 
 test("roadmap-selected delivery preserves semantic-state authority and Focus Deck", async () => {
   const [
-    roadmap,
+    { current: roadmap, history },
     semanticStateThread,
     focusDeckThread,
     catalogueThread,
@@ -25,7 +34,7 @@ test("roadmap-selected delivery preserves semantic-state authority and Focus Dec
     semanticStateProposal
   ] =
     await Promise.all([
-    readFile("docs/project/roadmap.md", "utf8"),
+    withHistory("roadmap"),
     readFile("docs/project/threads/typed-semantic-authoring-framework.md", "utf8"),
     readFile("docs/project/threads/focus-deck.md", "utf8"),
     readFile("docs/project/threads/animation-catalogue.md", "utf8"),
@@ -46,9 +55,9 @@ test("roadmap-selected delivery preserves semantic-state authority and Focus Dec
   assert.match(activeThread, /^Status: active\b/m);
   const currentQueue = nextActions.split(/^## Current Queue\s*$/m)[1]?.split(/^## /m)[0] ?? "";
   assert.ok(currentQueue.includes(activePath), "Current queue must retain the roadmap-selected thread, not only its history");
-  assert.match(roadmap, /Supporting Threads:[\s\S]*`threads\/focus-deck\.md`/);
-  assert.match(roadmap, new RegExp(stateDecision.replaceAll(".", "\\.")));
-  assert.match(roadmap, /flashcard capability remains preserved/i);
+  assert.match(history, /Supporting Threads:[\s\S]*`threads\/focus-deck\.md`/);
+  assert.match(history, new RegExp(stateDecision.replaceAll(".", "\\.")));
+  assert.match(history, /flashcard capability remains preserved/i);
   assert.match(semanticStateThread,
     /Accepted Semantic State Architecture Direction/);
   assert.match(semanticStateThread, /unit-scalar helper/i);
@@ -111,12 +120,12 @@ test("authoring integration executes only its explicitly approved contract", asy
     "2026-09-05-authoring-integration-priority-and-sequence.md";
   const proposalName =
     "2026-09-05-authoring-integration-market-preview-long-loop-proposal.md";
-  const [roadmap, thread, nextActions, strategy, entrypoint, decision, proposal] =
+  const [{ history: roadmap }, thread, nextActions, { history: strategy }, entrypoint, decision, proposal] =
     await Promise.all([
-      readFile("docs/project/roadmap.md", "utf8"),
+      withHistory("roadmap"),
       readFile("docs/project/threads/typed-semantic-authoring-framework.md", "utf8"),
       readFile("docs/project/next-actions.md", "utf8"),
-      readFile("docs/project/strategy.md", "utf8"),
+      withHistory("strategy"),
       readFile("docs/project/authoring/llm-generation-entrypoint.md", "utf8"),
       readFile(`docs/project/decisions/${decisionName}`, "utf8"),
       readFile(`docs/project/reviews/${proposalName}`, "utf8")
