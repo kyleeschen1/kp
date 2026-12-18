@@ -74,8 +74,8 @@ This saved CPU and time. It did little for peak memory.
    test openings. The candidate explicitly requests the editor at those
    openings and in descriptor links. This preserves the selection step
    which the separate library host omits. The catalogue-specific artifact
-   route stays intact. Verify matrix-vector and matrix-matrix playback in
-   a browser before promotion. No original local edits were moved.
+   route stays intact. Both matrix playback cases passed in
+   isolated Chromium. No original local edits were moved.
 
 ### From question to an editable explanation
 
@@ -136,8 +136,36 @@ selected view, shared dependencies once, full lazy closure and all assets.
 Keep the baseline commit available in the clean checkout. Keep type checks
 and browser measurements separate.
 
+The production comparison against `812bf79ed` measured the JavaScript needed
+for the first usable reading. Each number includes the entry and the chosen
+view's static dependencies, counted once. Gzip is estimated per emitted file.
+
+| Reading | Before, bytes | After, bytes | Change |
+|---|---:|---:|---:|
+| Projection | 172,082 | 151,940 | −20,142 |
+| Composition | 174,283 | 155,459 | −18,824 |
+| Matrix | 175,014 | 171,143 | −3,871 |
+| Quadratic | 166,779 | 167,802 | +1,023 |
+
+The entry alone shrank from 166,779 to 87,862 bytes, which overstates the
+benefit because the selected view must load too. All JavaScript and CSS
+including lazy paths grew from 248,465 to 249,184 bytes. This is a trade
+across readers. These figures cannot predict startup time or memory use.
+
+The same measurements against the start of this round, `0eac703e8`, produced
+the same reader numbers. Notebook initial JS went from 194,522 to 194,872
+bytes and full JS/CSS from 667,777 to 668,139. The native reader stayed at
+124,771 initial and 340,463 full. The fraction notebook compiler project
+grew from 734 to 743 files and 209,815 to 211,342 instantiations. The
+default pre-math baseline is much older and answers a different question.
+
+A historical Vite load hook missed an import removed during this round.
+Filtering today's TypeScript files could also omit old roots. Git and tar
+now supply both tools with the same temporary source tree under `tmp/codex`,
+using today's installed dependencies. It is removed even on build failure.
+
 For a disposable worker, use a fresh clone of this exact feature tip, with
-history through `812bf79ed`. Match the observed Node 26.9.0 and npm 11.19.1.
+history through `0eac703e8`. Match the observed Node 26.9.0 and npm 11.19.1.
 Use locked dependencies and a clean browser profile. Keep personal drafts,
 review storage and model credentials off the worker. Execute in order.
 
@@ -146,7 +174,8 @@ npm ci
 npm run verify:impact -- --mode discovery --path src/fraction-notebook/object-reading.ts --path src/fraction-notebook/storage.ts --run
 npm run typecheck:fraction-notebook
 npm run typecheck:notebook
-npm run measure:notebook-mathematics -- --reader-only --baseline 812bf79ed21e855411524878c6b333a8c3d0e54b
+npm run measure:notebook-mathematics -- --baseline 0eac703e8cbda719bd44bb4160258e377002ec4e
+npm run measure:notebook-mathematics -- --reader-only --baseline 0eac703e8cbda719bd44bb4160258e377002ec4e
 npx playwright install chromium
 ```
 
@@ -161,27 +190,46 @@ repeatedly stalls local review goes first. No worker or service was purchased.
 The integrated candidate passed 225 checks in 25 test files in 11.52 s with
 a single worker and a 244 MiB Node old-space limit. The Theseus verification
 record for `task.kp.authoring-day-20261218` contains the exact command.
-All 37 added or modified TypeScript files passed focused semantic and syntax
-diagnostics in four groups, using the fraction notebook compiler options.
-The full project type checks remain separate gates. Against `0eac703e8`,
-ignoring reindentation, the net source increase is 120 lines in `src`,
-354 in tooling and 441 in tests. No new HTML page or stylesheet. The
+At that checkpoint, 37 TypeScript files passed focused diagnostics.
+The final `npm run typecheck` passed across the app, Node tooling, tests,
+Svelte and domains. `npm run check:architecture` passed as well.
+Against `0eac703e8`, ignoring reindentation, the net source increase is 128 lines in `src`,
+358 in scripts and 525 in tests. No new HTML page or stylesheet. The
 shared reader and portability code add maintenance obligations even when a
 new example needs only data.
 
-Run `npm run visual:notebook-candidate` from the maintenance checkout when
-memory pressure is normal. This uses one Chromium worker and the isolated
-ports 4173 and 4174. Inspect the two matrix playback cases, inline math
-editing and the four file imports. For each import the cell IDs should agree
-in the editor, after reload and in the reading pane. The default notebook
-must still have its own IDs. This command exercises no personal chat.
+Run `npm run visual:notebook-candidate` from the maintenance checkout. It
+uses one Chromium worker on isolated ports 4173 and 4174. Both matrix playback
+paths, inline math, delayed startup and the four file imports passed in 23.2 s.
+Look for the same imported cell IDs after reload and in the reading pane,
+with the default notebook's own IDs intact. No personal chat or live model
+was needed.
 
-Playwright listed all seven checks. Execution, full project types and the
-production byte comparison remain open. During a quiet interval of about
-eleven minutes the machine still transferred over 2 GiB in each direction
-through swap. Keep this candidate out of promotion until the actual browser
-behavior and emitted costs have been checked. The earlier unresolved browser
-cases and the separate matrix visual decision also remain open.
+The first `npm run visual:notebook-isolated -- --max-failures=0` run had
+71 passes and ten failures. The rerun passed all 81 in 3.9 minutes. These
+suites overlap. Controls now mount only after their command dependencies
+are available. The first frame notification can reach the parent immediately.
+Vite prebundles editor dependencies to avoid a reload on first use. The
+browser still requests chat and source on demand. The checks also use
+the current matrix duration, wait for the intended command, keep storage
+initialization out of opaque frames and scroll the pane that actually
+owns the virtualized code view.
+
+In one Chromium sample, the 95th percentile was 18.3 ms to the next animation
+frame after a numeric edit and 16.8 ms between tangent playback frames.
+The first is a paint opportunity. Neither is a guarantee on other hardware.
+Vite still reported `ResizeObserver loop completed with undelivered notifications`
+during fraction work. A similar symptom appears in the
+[August review](2026-08-12-pre-expansion-health-baseline.md). The cause
+here is unconfirmed. Keep resize and layout stability on the list for
+a targeted trace before changing shared timing.
+
+The complete notebook and fraction notebook TypeScript projects, standalone
+notebook build, 18 Vite configurations, 299 maintenance cases, 79 authoring
+cases, 25 import cases and 27 route, duration and manifest tests passed.
+Do not sum the counts. This is candidate evidence. The cross-browser release
+matrix, unrelated historical failures and the separate matrix visual decision
+remain open.
 
 ## December 17–18 trial · handoff
 
@@ -737,6 +785,9 @@ many can use existing objects without a new renderer, route or stylesheet.
 The current matrix notebook on port 8000 remains the reference for human review.
 The candidate has its own isolated checks. No new visual language, branch
 merges, destructive cleanup, paid calls, deployment or platform migration.
+
+On December 18 the user lifted the memory hold while away. Run the
+resource-intensive checks serially. Keep the release boundary unchanged.
 
 The following are ranked by leverage for the next author. Earlier measurements
 show repeated scans, shared-file collisions and expensive broad verification.

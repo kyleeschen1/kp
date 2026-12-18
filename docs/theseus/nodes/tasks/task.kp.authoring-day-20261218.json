@@ -2,7 +2,7 @@
   "id": "task.kp.authoring-day-20261218",
   "kind": "task",
   "title": "Reduce the work required for the next five technical explanations",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "summary": "Approved December 18 authoring acceleration round",
   "verification": [
@@ -159,6 +159,60 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T16:44:35.838Z"
+    },
+    {
+      "command": "npm run measure:notebook-mathematics -- --baseline 0eac703e8cbda719bd44bb4160258e377002ec4e",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T16:45:31.816Z"
+    },
+    {
+      "command": "npm run measure:notebook-mathematics -- --baseline 0eac703e8cbda719bd44bb4160258e377002ec4e",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T16:45:33.136Z"
+    },
+    {
+      "command": "npm run measure:notebook-mathematics -- --baseline 0eac703e8cbda719bd44bb4160258e377002ec4e",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T16:45:33.895Z"
+    },
+    {
+      "command": "npm run measure:notebook-mathematics -- --reader-only --baseline 0eac703e8cbda719bd44bb4160258e377002ec4e",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T16:45:34.657Z"
+    },
+    {
+      "command": "npm run measure:notebook-mathematics",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T16:45:35.377Z"
+    },
+    {
+      "command": "npm run check:imports",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T16:45:36.114Z"
+    },
+    {
+      "command": "npm run typecheck:fraction-notebook",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T16:45:36.849Z"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T16:47:01.707Z"
+    },
+    {
+      "command": "npm run check:architecture",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T16:47:10.593Z"
     }
   ]
 }

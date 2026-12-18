@@ -1,10 +1,9 @@
-import { build, type Plugin } from 'vite';
-import { execFileSync } from 'node:child_process';
+import { build } from 'vite';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
-import { selectedReaders, staticFiles } from './notebook-reading-cost.ts';
+import { selectedReaders, staticFiles, withNotebookBaseline } from './notebook-reading-cost.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 // Accepted workspace immediately before M0; comparison reads Git objects and
@@ -20,19 +19,8 @@ const sources = [
   ['native-reader', 'src/reader/app/exemplar-entry.ts'],
   ['mathematical-reading', 'src/fraction-notebook/math-preview.ts']
 ] as const;
-function historicalSources(): Plugin {
-  const cache = new Map<string, string>();
-  return { name: 'read-notebook-baseline', enforce: 'pre', load(id) {
-    const [path, query] = id.split('?'), local = relative(root, path!);
-    if (local.startsWith('..') || !/^(src|content)\//.test(local) || !/\.(ts|js|json|css|md)$/.test(local)) return null;
-    let source = cache.get(local);
-    if (source === undefined) { source = execFileSync('git', ['show', `${baseline}:${local}`], { cwd: root, encoding: 'utf8', maxBuffer: 10_000_000 }); cache.set(local, source); }
-    return query === 'raw' ? `export default ${JSON.stringify(source)};` : source;
-  } };
-}
-async function measure(label: string, entry: string, before: boolean) {
+async function measure(root: string, label: string, entry: string, before: boolean) {
   const output = await build({ root, configFile: false, publicDir: false, logLevel: 'silent', base: './',
-    plugins: before ? [historicalSources()] : [],
     build: { write: false, minify: true, target: 'esnext', cssCodeSplit: true,
       rolldownOptions: { input: resolve(root, entry), preserveEntrySignatures: 'strict' } } });
   const files: { file: string; raw: number; gzip: number }[] = [];
@@ -64,27 +52,13 @@ async function measure(label: string, entry: string, before: boolean) {
   console.log(JSON.stringify(summary));
   return { ...summary, files, chunks };
 }
-async function measureTypes(before: boolean) {
+async function measureTypes(root: string, before: boolean) {
   const { default: ts } = await import('typescript');
-  const tracked = new Set(execFileSync('git', ['ls-tree', '-r', '--name-only', baseline], { cwd: root, encoding: 'utf8', maxBuffer: 10_000_000 }).trim().split('\n'));
-  const cache = new Map<string, string>();
-  const owned = (file: string) => { const path = relative(root, file); return path !== '' && !path.startsWith('..') && !path.startsWith('node_modules/') ? path : undefined; };
-  const readFile = (file: string) => {
-    const path = owned(file); if (!before || path === undefined) return ts.sys.readFile(file);
-    if (!tracked.has(path)) return undefined;
-    let text = cache.get(path);
-    if (text === undefined) { text = execFileSync('git', ['show', `${baseline}:${path}`], { cwd: root, encoding: 'utf8', maxBuffer: 10_000_000 }); cache.set(path, text); }
-    return text;
-  };
-  const fileExists = (file: string) => !before || owned(file) === undefined ? ts.sys.fileExists(file) : tracked.has(owned(file)!);
   const configPath = resolve(root, 'config/typescript/tsconfig.fraction-notebook.json');
-  const config = ts.readConfigFile(configPath, readFile);
+  const config = ts.readConfigFile(configPath, ts.sys.readFile);
   if (config.error) throw new Error(ts.flattenDiagnosticMessageText(config.error.messageText, '\n'));
-  const parsed = ts.parseJsonConfigFileContent(config.config, { ...ts.sys, readFile, fileExists,
-    readDirectory: (...args) => ts.sys.readDirectory(...args).filter(file => fileExists(file)) }, dirname(configPath));
-  const host = ts.createCompilerHost(parsed.options); host.readFile = readFile; host.fileExists = fileExists;
-  host.getSourceFile = (file, language) => { const text = readFile(file); return text === undefined ? undefined : ts.createSourceFile(file, text, language); };
-  const program = ts.createProgram(parsed.fileNames, parsed.options, host);
+  const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, dirname(configPath));
+  const program = ts.createProgram(parsed.fileNames, parsed.options);
   const diagnostics = [...parsed.errors, ...ts.getPreEmitDiagnostics(program)];
   if (diagnostics.length) throw new Error(ts.formatDiagnosticsWithColorAndContext(diagnostics, {
     getCanonicalFileName: path => path, getCurrentDirectory: () => root, getNewLine: () => '\n'
@@ -93,13 +67,17 @@ async function measureTypes(before: boolean) {
     types: program.getTypeCount(), instantiations: program.getInstantiationCount() };
   console.log(JSON.stringify({ typecheck: summary })); return summary;
 }
-const consumers = [];
-for (const [label, entry] of sources) {
-  if (readerOnly && label !== 'mathematical-reading') continue;
-  if (readerOnly ? args.length > 0 : label !== 'mathematical-reading') consumers.push(await measure(label, entry, true));
-  consumers.push(await measure(label, entry, false));
+async function compare(previous?: string) {
+  const consumers = [];
+  for (const [label, entry] of sources) {
+    if (readerOnly && label !== 'mathematical-reading') continue;
+    if (previous && (readerOnly || label !== 'mathematical-reading')) consumers.push(await measure(previous, label, entry, true));
+    consumers.push(await measure(root, label, entry, false));
+  }
+  const typechecks = readerOnly || !previous ? [] : [await measureTypes(previous, true), await measureTypes(root, false)];
+  return { consumers, typechecks };
 }
-const typechecks = readerOnly ? [] : [await measureTypes(true), await measureTypes(false)];
+const { consumers, typechecks } = readerOnly && !args.length ? await compare() : await withNotebookBaseline(root, baseline, compare);
 const qualification = readerOnly
   ? 'Reader only. Selected JS includes the entry and the chosen reading with static imports. Further lazy actions, HTML, HTTP overhead, type checks and other consumers are excluded. Gzip is a per-file estimate.'
   : 'Independent production consumers, including every reachable lazy chunk and emitted asset. Initial JS excludes lazy chunks. Complete emitted includes all emitted font formats and inline assets; gzip is a per-file estimate, not HTTP transfer. HTML, API payloads, network overhead and server work are excluded. Type comparisons use each revision’s complete scoped config and current installed dependencies; the current config adds mathematical, rendering and cache consumers. Runtime/paint measurements are separate in visual:notebook-mathematics.';

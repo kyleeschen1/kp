@@ -2,7 +2,8 @@
   "id": "run-contract.kp.authoring-day-20261218",
   "kind": "run-contract",
   "title": "Authoring acceleration and economical verification",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -84,8 +85,8 @@
     {
       "id": "browser",
       "title": "Verify compatibility of the changed paths on an isolated host",
-      "summary": "Pending normal memory pressure. More than two GiB of swap each way over the quiet interval. Run npm run visual:notebook-candidate for seven isolated Chromium cases. Discovery only. Keep production reader bytes and full types pending.",
-      "status": "in-progress"
+      "summary": "Eight candidate cases and 81 isolated Chromium cases passed with overlap. Full types, architecture, scoped builds and historical comparisons passed. ResizeObserver diagnostics remain. No release inference.",
+      "status": "complete"
     },
     {
       "id": "handoff",

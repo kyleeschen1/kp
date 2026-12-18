@@ -1,14 +1,40 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { loadConfigFromFile } from 'vite';
-import { selectedReaders, staticFiles } from '../scripts/notebook-reading-cost.ts';
+import { selectedReaders, staticFiles, withNotebookBaseline } from '../scripts/notebook-reading-cost.ts';
 import { collectKpTypescriptImportClosure } from '../scripts/typescript-import-extractor.ts';
 import { auditLibraryLane, libraryLanes } from '../src/architecture/library-lanes.ts';
 import { resolveKpModuleOwnershipZone } from '../src/architecture/kp-module-ownership.ts';
 
 const root = resolve(import.meta.dirname, '..');
+
+test('cost baselines retain removed modules and clean up even when measurement fails', async t => {
+  const scratch = resolve(root, 'tmp/codex');
+  mkdirSync(scratch, { recursive: true });
+  const repo = mkdtempSync(resolve(scratch, 'cost-fixture-'));
+  t.after(() => rmSync(repo, { recursive: true, force: true }));
+  const git = (...args: string[]) => execFileSync('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false',
+    '-c', 'user.name=Cost Test', '-c', 'user.email=cost@example.invalid', ...args], { cwd: repo, encoding: 'utf8' }).trim();
+  git('init', '-b', 'main');
+  mkdirSync(resolve(repo, 'src'));
+  writeFileSync(resolve(repo, 'src/before.ts'), 'export const value = 1;');
+  git('add', 'src/before.ts');
+  git('commit', '-m', 'first');
+  renameSync(resolve(repo, 'src/before.ts'), resolve(repo, 'src/after.ts'));
+  let captured = '';
+  await assert.rejects(withNotebookBaseline(repo, git('rev-parse', 'HEAD'), async dir => {
+    captured = dir;
+    assert.equal(readFileSync(resolve(dir, 'src/before.ts'), 'utf8'), 'export const value = 1;');
+    assert.equal(existsSync(resolve(dir, 'src/after.ts')), false);
+    throw new Error('measurement failed');
+  }), /measurement failed/);
+  assert.ok(captured && !existsSync(captured));
+  assert.ok(existsSync(resolve(repo, 'src/after.ts')));
+});
+
 // These checks inspect the same checkout without editing it. Keep one graph
 // for this test file only, so a later invocation always sees changed imports.
 const libraryCheckEntries = [

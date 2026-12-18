@@ -1,3 +1,29 @@
+import { execFileSync } from 'node:child_process';
+import { mkdir, mkdtemp, rm } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+// Vite resolves paths before load hooks run. TypeScript expands globs before
+// reading files. Both must see the old directory tree, including deleted files.
+// Keep installed dependencies in the parent checkout identical for both runs.
+export async function withNotebookBaseline<T>(root: string, revision: string, measure: (path: string) => Promise<T>) {
+  if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error('Expected a full commit ID.');
+  const inputs = ['src', 'content', 'vendor', 'scripts', 'tests', 'config', 'domains', 'protocols', 'providers', 'server',
+    'package.json', 'tsconfig.json', 'tsconfig.base.json'];
+  const scratch = resolve(root, 'tmp/codex');
+  await mkdir(scratch, { recursive: true });
+  const dir = await mkdtemp(resolve(scratch, 'notebook-baseline-'));
+  try {
+    const archive = resolve(dir, 'sources.tar');
+    const paths = new Set(execFileSync('git', ['ls-tree', '--name-only', revision], { cwd: root, encoding: 'utf8' }).split('\n'));
+    if (!paths.has('src')) throw new Error('Missing notebook sources.');
+    execFileSync('git', ['archive', '--format=tar', '--output', archive, revision, '--', ...inputs.filter(path => paths.has(path))], { cwd: root });
+    execFileSync('tar', ['-xf', archive, '-C', dir]);
+    return await measure(dir);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
 interface Chunk {
   file: string;
   imports: readonly string[];
