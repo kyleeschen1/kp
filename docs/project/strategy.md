@@ -13,18 +13,16 @@ composable and universally available to human and artificial intelligence.
 ## Why study when an AI can do the work?
 
 Even with a perfect assistant, **the extent of your understanding determines
-the space of possibilities you can perceive.** Where one person sees a
-fluctuating price, another wonders whether an equilibrium is stable, which
-quantities are observable, and what a linear approximation might conceal.
-Fluency makes those questions available to you. It also gives you a voice
-in deciding which questions matter. Understanding is itself a human good.
+the space of possibilities you can perceive.** A fluctuating price might
+suggest questions about stability, observability or what a linear approximation
+conceals. Fluency brings those questions within reach and helps you judge
+which matter. Understanding is itself a human good.
 
 ## Destination
 
 Our first-year north star is an interconnected curriculum of exquisite
-applied mathematics, from high school through undergraduate study. Enter
-through a mathematical question or a problem in physics, economics,
-engineering or another field. Follow the relationship in either direction.
+applied mathematics from high school through undergraduate study. Enter
+through the mathematics or its applications in physics, economics and engineering.
 
 - **Functions and change.** Algebra, geometry, trigonometry, vectors, linear
   algebra and calculus through motion, growth and graphics.
@@ -35,12 +33,12 @@ engineering or another field. Follow the relationship in either direction.
 - **Synthesis.** Numerical methods, dynamics and transforms through simulation,
   signal processing and control.
 
-These are horizons, not a production quota. Music and code retain their own standards of validity.
+These horizons set no quotas. Music and code retain their own standards of validity.
 
 ## How we teach
 
 **Begin with a predicament.** Treat a freshman as an intelligent collaborator.
-Ask what they are trying to do and where the reasoning stopped making sense.
+Ask what they're trying to do and where the reasoning stopped making sense.
 Give them time to predict, permission to be uncertain and a way back.
 Avoid declaring a step obvious.
 
@@ -51,15 +49,8 @@ calculation give it purpose.
 
 **Let fluencies develop at different rates.** “Mathematics without calculation”
 is an invitation to rigorous inquiry before procedural mastery. Build a map
-of definitions, relations, proofs and exceptions. Distinguish understanding
-a system, reading its notation, choosing a valid operation, estimating a
-plausible answer and executing the calculation. Let learners descend into
-technique whenever it illuminates the idea.
-
-**Teach people where to look.** Instructional cinematography makes expert
-perception visible. Four entries become two columns, then two arrows, then
-a dependence. Withdraw the cues. Can the learner see it in an unfamiliar
-matrix on ordinary paper?
+of definitions, relations, proofs and exceptions. Distinguish understanding a
+system, reading its notation, choosing a valid operation, estimating and calculating.
 
 **Design for hermeneutic return.** Let the whole give a detail purpose,
 then let the detail change the whole. Revisit eigenvectors through populations,
@@ -68,41 +59,56 @@ and uncertainty. Ask what survived the change of setting and what each
 application now means. The educational history of an idea in a person's life
 is worth preserving.
 
-**Preserve the craft of calculation.** Work examples by hand to discover
-patterns, develop judgment about signs and scale, and feel where a method
-breaks down. Revisit a worked example with one crucial move missing.
-Offer a hint or the full explanation on request. A different valid solution
-is an opportunity to compare methods.
+**Preserve the craft of calculation.** Work by hand to notice patterns,
+judge signs and scale, and find a method's limits. Revisit examples
+with one crucial move missing. Offer hints or a full explanation on request.
+Compare valid methods.
+
+## Three promises to a reader
+
+**You can follow without operating the interface.** Just scroll. Instructional
+cinematography makes expert perception visible. Watch a column double as
+its arrow stretches. Pause or reverse. Can you see the relationship later
+on ordinary paper?
+
+**You can interrupt without losing the thread.** Take a detour. Return to
+the exact moment, the evidence and your original question. What do you
+see differently now?
+
+**You can point without already knowing what something is called.** The
+words you need to ask for help may be the ones you're learning. “This,”
+“what just happened” and “that one from before” should identify an object,
+relationship or change for people and machines, exactly where and when.
+
+Authors guide attention. Readers point back. Both use the same references
+to quote a change as precisely as a sentence. [The silent channel](reviews/2026-12-18-silent-channel.md)
+is our proposed first test.
 
 ## What KP contributes alongside an LLM
 
 - **A shared mathematical world.** Change one entry. Watch the consequences
-  propagate across representations of the same object. Preserve earlier
-  evidence and let a learner and an assistant point to the same part.
+  propagate across representations. Preserve the earlier evidence.
 - **Craftsmanship that accumulates.** Invest deeply in one explanation.
-  Let many authors and models reuse its examples, timing, contrasts and
-  questions. Protect passages whose order carries the reasoning. Recombine
-  the rest around a learner's purpose, preserving prerequisites and provenance.
-- **A laboratory and a commons.** Compare and invent representations. Study
-  what each makes perceptible. Share reusable explanations, corrections,
-  tools and evidence, including through other people's AI systems. A learner
-  can benefit without ever visiting our site.
+  Authors and models can reuse examples, timing, contrasts and questions.
+  Protect essential order, prerequisites and provenance as they recombine
+  passages around a learner's purpose.
+- **A laboratory and a commons.** Invent representations and compare what
+  they reveal. Share explanations, corrections, tools and evidence through
+  other people's AI systems too. Learners need never visit our site.
 
 ## Product progression
 
 **Create and revise → adapt and interpret → practice and retrieve → grow
-the library.** Start with responsive, lightweight notebook authoring. Make an exceptional
-explanation easy to revise without custom engineering. A notebook can
-support a curated journey, reference, exploration or practice. Each should
-retain its own purpose and a route back to the reasoning.
+the library.** Start with responsive, lightweight notebooks. Make exceptional
+explanations easy to revise without custom engineering. Curated journeys, reference,
+exploration and practice each need a route back to the reasoning.
 
 ## Evidence that earns investment
 
-Which explanation becomes possible, cheaper or better? What did the next
-author reuse? Measure time, repairs and engineering effort. Keep semantic
-authority with domain owners, preserve accessible static meaning and report
-unsupported operations explicitly. Favor a second real use over speculative
-infrastructure.
+What becomes possible, cheaper or better? Measure the next author's reuse,
+time, repairs and engineering effort. Keep meaning with domain owners,
+preserve accessible static readings and report unsupported operations.
+Favor a second real use over speculative infrastructure.
 
 ## Quality and learning
 
@@ -119,9 +125,8 @@ differently.**
 
 ## Keeping direction
 
-The December conversation clarifies the [November authoring decision](decisions/2026-11-08-authoring-expert-attention.md)
-and [domain literacy thesis](../kinetic_press_domain_literacy_rewrite_handoff.md).
-Keep earlier [strategy](strategy.history-2026-11-08.md) as provenance. Change
-direction explicitly and preserve the reasons. Theseus owns execution.
-Endorsing this charter grants no implementation, model spending or publication
-authority.
+Preserve the [November decision](decisions/2026-11-08-authoring-expert-attention.md),
+[domain literacy thesis](../kinetic_press_domain_literacy_rewrite_handoff.md),
+[earlier strategy](strategy.history-2026-11-08.md) and reasons for changing course.
+Theseus owns execution. This charter grants no implementation, model spending
+or publication authority.

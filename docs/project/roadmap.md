@@ -13,17 +13,18 @@ Milestone Authority: approved
 [Educational charter](strategy.md) · Applied mathematics, expert attention
 and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expert-attention.md).
 
-[Connected notebooks](reviews/2026-12-18-connected-notebooks.md) is approved.
-The earlier matrix insertion review stays deferred.
+[The silent channel](reviews/2026-12-18-silent-channel.md) is proposed. The
+current reading left too much to prose. Can a reader follow a change and
+point back to it?
 
 ## Current approved commitment
 
-The [inverse guide and comparison readings](reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
-connect information loss, measurement and local approximation through
-reusable notebook passages. Two orders reuse the same Jacobian sources.
-Review the first opt-in interaction before extending it. After the detour,
-can a reader recover their own question and see why a zero can mislead?
-Keep the practice and authoring trials separate from that judgment.
+The [connected notebooks](reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
+link information loss, measurement and local approximation. Two reading
+orders reuse the same Jacobian passages. Review the
+opt-in inverse detour before extending it. Can readers recover their
+question and explain the misleading zero? Judge practice and authoring
+separately. Matrix insertion stays deferred.
 
 ## Earlier commitments
 

@@ -13,7 +13,7 @@ export const projectVision: ProjectVision = {
     source: { label: "Approved connected notebooks trial", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "After the algebra detour, can a reader recover their question and explain why the zero in this output might be misleading? Review the inverse guide before extending the interaction. Matrix insertion remains deferred.",
+  nextJudgment: "Review the inverse detour separately. Can a reader return to their question and explain the zero? The proposed lesson asks whether they can follow the change by scrolling and point to the instant the zero stops telling us about the inputs. Matrix insertion remains deferred.",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -22,7 +22,7 @@ export const projectVision: ProjectVision = {
   ],
   reviewedOn: "2026-12-18",
   northStar: "Expand the range of mathematical thought in which a person can fluently participate.",
-  productProof: "Begin with applied mathematics from high school through undergraduate study. Help authors teach people what to notice. Let learners revisit one idea across applications, then recognize it without our cues.",
+  productProof: "Teach applied mathematics from high school through undergraduate study. Guide the eye across symbols and graphs. Let readers point back to the same moment, recover their question after a detour and recognize the idea elsewhere without cues.",
   productSource: { label: "Educational charter and first-year priorities", href: "docs/project/strategy.md" },
   areas: [
     {
@@ -949,6 +949,13 @@ export const projectVision: ProjectVision = {
       after: "The inverse interaction is available for review. The readings can be assembled in different orders and the ordinary notebook remains available independently.",
       reason: "Reopening the same evidence is now testable. Only a reader can tell us whether they can pick up the original question and use the insight somewhere else.",
       source: { label: "Try the connected notebooks", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
+    },
+    {
+      id: "guide-and-point-in-time", on: "2026-12-18",
+      before: "The connected notebooks demonstrated reuse and return. The reader still had to imagine much of the change from prose.",
+      after: "The charter now promises a guided path by scrolling, a way back after interruption and precise pointing before a learner knows the words. The silent channel is a proposed first test. Its implementation awaits approval.",
+      reason: "If authors and readers can refer to the same object at the same instant, a learner can ask why this zero tells us less than the earlier one. The recording looks identical in both cases.",
+      source: { label: "Proposed lesson · The silent channel", href: "docs/project/reviews/2026-12-18-silent-channel.md" }
     }
   ]
 };
