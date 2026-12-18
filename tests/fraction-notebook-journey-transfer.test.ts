@@ -6,10 +6,24 @@ import { newId } from '../src/notebook/model.ts';
 import { pinMember } from '../src/fraction-notebook/journey-address.ts';
 import { readNotebook } from '../src/fraction-notebook/model.ts';
 import { resolveJourney } from '../src/fraction-notebook/journey-compose.ts';
-import { inverseCandidate, publishJourney, readPinned, type PinnedJourney } from '../src/fraction-notebook/journey-transfer.ts';
+import { inverseCandidate, openPinned, preparePublication, publishJourney, readPinned, type PinnedJourney } from '../src/fraction-notebook/journey-transfer.ts';
 import { installPinned, loadPinned } from '../src/fraction-notebook/journey-store.ts';
 
 const snapshot = publishJourney(inverse);
+
+test('reuse checked readings within one operation only and never trust readings supplied with a file', () => {
+  const expected = resolveJourney(inverse).route;
+  for (const { edition, route } of [preparePublication(inverse), openPinned(snapshot)]) {
+    assert.deepEqual(edition, snapshot);
+    assert.deepEqual(route, expected);
+    for (const part of route.flatMap(p => p.detour ? [p, p.detour] : [p])) {
+      assert.ok(edition.journey.notebooks.includes(part.notebook));
+      assert.ok(edition.journey.guide.passages.includes(part.passage));
+    }
+    assert.throws(() => openPinned({ ...edition, route }), { code: 'invalid-transfer' });
+    assert.throws(() => openPinned({ ...edition, digest: '0'.repeat(64) }), { code: 'invalid-transfer' });
+  }
+});
 
 test('a public file round trips all source pins without chat, private sessions or writable links', async () => {
   const file = await authorJourney(['inverse', '--export']);

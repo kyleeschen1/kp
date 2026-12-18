@@ -4,8 +4,8 @@ import { topicTerms } from '../math-discovery/query.ts';
 import { matrixFields, vectorFields } from '../math-resources/data-api.ts';
 import { coefficientLimit, tangentLimit } from '../math/authoring/quadratic-contract.ts';
 import { examples } from './notebook-examples.ts';
-import { resolveJourney, type Reading } from './journey-compose.ts';
-import { publishJourney } from './journey-transfer.ts';
+import type { Reading } from './journey-compose.ts';
+import { preparePublication } from './journey-transfer.ts';
 
 function slots({ evidence: c, notebook: d }: Reading) {
   if (c.type === 'matrixObject') {
@@ -46,7 +46,7 @@ type Example = ReturnType<typeof example>;
 export function exampleIndex(sources: readonly unknown[]) {
   const rows: Row<Example>[] = [];
   for (const source of sources) {
-    const { journey: { guide }, route } = resolveJourney(publishJourney(source).journey);
+    const { edition: { journey: { guide } }, route } = preparePublication(source);
     for (const main of route) for (const r of main.detour ? [main, main.detour] : [main]) {
       const card = example(guide.id, r);
       const id = guide.id + '/' + card.id;

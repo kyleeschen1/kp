@@ -1,6 +1,9 @@
 import type { FieldMatch, MatchRange, Row, RowMatch } from './model.ts';
 
 function folded(text: string) {
+  // ASCII has one source unit per folded unit. Allocate offsets only when
+  // case expansion or a multi-unit character can change that relationship.
+  if (/^[\x00-\x7f]*$/.test(text)) return { value: text.toLowerCase(), offsets: undefined };
   let value = '', offset = 0;
   const offsets: MatchRange[] = [];
   // Case folding can expand a character. Map each folded unit back to the
@@ -21,10 +24,11 @@ function merge(ranges: readonly MatchRange[]): MatchRange[] {
   }
   return result;
 }
-function matchField(text: string, term: string, fuzzy: boolean) {
-  const { value, offsets } = folded(text), contiguous = value.indexOf(term);
+function matchField({ value, offsets }: ReturnType<typeof folded>, term: string, fuzzy: boolean):
+  { score: number; ranges: MatchRange[] } | undefined {
+  const contiguous = value.indexOf(term);
   if (contiguous >= 0) return { score: value === term ? 0 : contiguous === 0 ? 1 : 2,
-    ranges: merge(offsets.slice(contiguous, contiguous + term.length)) };
+    ranges: offsets ? merge(offsets.slice(contiguous, contiguous + term.length)) : [[contiguous, contiguous + term.length]] };
   if (!fuzzy) return undefined;
   let best: number[] | undefined;
   for (let start = 0; start < value.length; start++) {
@@ -38,21 +42,25 @@ function matchField(text: string, term: string, fuzzy: boolean) {
   }
   if (!best) return undefined;
   return { score: 3 + (best.at(-1)! - best[0]! + 1 - term.length) / Math.max(1, value.length),
-    ranges: merge(best.map(index => offsets[index]!)) };
+    ranges: merge(best.map(index => offsets ? offsets[index]! : [index, index + 1])) };
 }
 
 /** Every query term must match an explicitly searchable field. The returned
  * ranges are the actual winning matches, including otherwise hidden aliases. */
 export function matchRows<T>(rows: readonly Row<T>[], query: string): RowMatch<T>[] {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return rows.map(row => ({ row, score: 0, fields: [] }));
   return rows.flatMap(row => {
+    // Multiple terms share one fold per field. Keep it local to this query
+    // so a later edit cannot inherit obsolete ranges or retain an old row.
+    const searchable = Object.entries(row.fields).filter(([, field]) => field.search !== 'none')
+      .map(([id, field]) => ({ id, field, text: folded(field.text) }));
     let score = 0;
     const hits = new Map<string, MatchRange[]>();
     for (const term of terms) {
       let best: { field: string; score: number; ranges: MatchRange[] } | undefined;
-      for (const [id, field] of Object.entries(row.fields)) {
-        if (field.search === 'none') continue;
-        const found = matchField(field.text, term, field.search === 'fuzzy'); if (!found) continue;
+      for (const { id, field, text } of searchable) {
+        const found = matchField(text, term, field.search === 'fuzzy'); if (!found) continue;
         const weighted = found.score + (field.display === 'hidden' ? .25 : field.display === 'primary' ? 0 : .1);
         if (!best || weighted < best.score) best = { field: id, score: weighted, ranges: found.ranges };
       }

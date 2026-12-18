@@ -59,12 +59,19 @@ export interface RevisionReport {
 // Resolve the collection once. An edit thereafter visits just this notebook's
 // references and the chain of claims that readers rely on downstream.
 export function reviewRevisions(raw: unknown) {
-  const { journey } = resolveJourney(raw);
+  const { journey, route } = resolveJourney(raw);
+  const resolved = new Map<string, Reading>();
+  // Each occurrence tracks its own revision. Do not keep a nested, stale
+  // copy of a side reading in the caller when its source is revised.
+  for (const { detour, ...main } of route) {
+    resolved.set(main.passage.id, main);
+    if (detour) resolved.set(detour.passage.id, detour);
+  }
   const index = new Map<UUID, string[]>(), follow = new Map<string, string[]>();
   const original = new Map<string, Staged>(), pending = new Set<string>();
   const docs = new Map(journey.notebooks.map(doc => [doc.id, doc]));
   for (const p of journey.guide.passages) {
-    original.set(p.id, stage(pinnedReading(docs.get(p.at.notebookId)!, p)));
+    original.set(p.id, stage(resolved.get(p.id)!));
     index.set(p.at.notebookId, [...index.get(p.at.notebookId) ?? [], p.id]);
     for (const need of p.needs) follow.set(need, [...follow.get(need) ?? [], p.id]);
   }

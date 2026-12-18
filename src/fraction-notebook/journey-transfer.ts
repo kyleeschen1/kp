@@ -4,7 +4,7 @@ import { mathDraftError } from '../notebook/math-model.ts';
 import type { UUID } from '../notebook/model.ts';
 import { exact, object } from './json.ts';
 import { JourneyGap } from './journey-address.ts';
-import { resolveJourney, type Journey } from './journey-compose.ts';
+import { resolveJourney, type Journey, type Passage } from './journey-compose.ts';
 
 export const pinnedFormat = 'kp.pinned-journey.v1';
 export interface PinnedJourney {
@@ -20,8 +20,14 @@ function privateSource(): never {
 // The digest includes all cells. Silently stripping a note would change the
 // evidence. Reject mixed private/public documents instead of inventing a pin.
 function assertPublic({ guide, notebooks }: Journey) {
+  const references = new Map<UUID, Passage[]>();
+  for (const p of guide.passages) {
+    const id = p.at.notebookId;
+    if (!references.has(id)) references.set(id, []);
+    references.get(id)!.push(p);
+  }
   for (const doc of notebooks) {
-    const parts = guide.passages.filter(p => p.at.notebookId === doc.id);
+    const parts = references.get(doc.id) ?? [];
     const prose = new Set(parts.flatMap(p => [p.question, p.answer]));
     const resources = new Set<UUID>(parts.map(p => p.at.resource));
     if (doc.matrixBindings || doc.matrixNotes) privateSource();
@@ -49,25 +55,37 @@ function assertPublic({ guide, notebooks }: Journey) {
   }
 }
 
-export function publishJourney(source: unknown): PinnedJourney {
-  const { journey } = resolveJourney(source);
+// Return the readings checked in this call only. A persisted edition contains
+// just the original format, digest and journey. Never trust a cached route
+// alongside externally supplied bytes.
+export function preparePublication(source: unknown) {
+  const { journey, route } = resolveJourney(source);
   assertPublic(journey);
   const serialized = JSON.stringify(journey);
   if (new TextEncoder().encode(serialized).length > 1000000)
     throw new JourneyGap('invalid-transfer', 'Split this guide into public files under one megabyte each.');
-  return { format: pinnedFormat, digest: sha256(serialized), journey };
+  const edition: PinnedJourney = { format: pinnedFormat, digest: sha256(serialized), journey };
+  return { edition, route };
 }
 
-export function readPinned(raw: unknown): PinnedJourney {
+export function publishJourney(source: unknown): PinnedJourney {
+  return preparePublication(source).edition;
+}
+
+export function openPinned(raw: unknown) {
   try {
     const row = object(raw);
     exact(row, ['format', 'digest', 'journey']);
     if (row['format'] === pinnedFormat) {
-      const checked = publishJourney(row['journey']);
-      if (checked.digest === row['digest']) return checked;
+      const checked = preparePublication(row['journey']);
+      if (checked.edition.digest === row['digest']) return checked;
     }
   } catch (error) { if (error instanceof JourneyGap) throw error; }
   throw new JourneyGap('invalid-transfer', 'Choose the intact exported guide. Its format or checksum has changed.');
+}
+
+export function readPinned(raw: unknown): PinnedJourney {
+  return openPinned(raw).edition;
 }
 
 export function inverseCandidate(source: Journey) {

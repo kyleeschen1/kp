@@ -2,7 +2,7 @@ import { readNotebook } from '../src/fraction-notebook/model.ts';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { JourneyGap } from '../src/fraction-notebook/journey-address.ts';
-import { publishJourney, readPinned } from '../src/fraction-notebook/journey-transfer.ts';
+import { publishJourney, openPinned } from '../src/fraction-notebook/journey-transfer.ts';
 import { exampleIndex } from '../src/fraction-notebook/journey-search.ts';
 import { previewRoute, routeRequest } from '../src/fraction-notebook/journey-recombine.ts';
 import { reviewRevisions } from '../src/fraction-notebook/journey-revision.ts';
@@ -36,7 +36,8 @@ export async function authorJourney(args: readonly string[]): Promise<string> {
   if (id === '--open' && option) {
     const file = await stat(option);
     if (!file.isFile() || file.size > 5000000) throw new JourneyGap('invalid-transfer', 'Choose a guide under five megabytes.');
-    return formatJourney(resolveJourney(readPinned(JSON.parse(await readFile(option, 'utf8'))).journey), args.slice(2));
+    const { edition, route } = openPinned(JSON.parse(await readFile(option, 'utf8')));
+    return formatJourney({ journey: edition.journey, route }, args.slice(2));
   }
   if (args.length === 1 && id === '--list') return (await guideKeys()).join('\n');
   if (id === '--find') {

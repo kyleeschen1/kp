@@ -138,7 +138,8 @@
     {
       "id": "scale",
       "title": "Measure one, ten and one hundred sources and trace resize",
-      "status": "in-progress"
+      "summary": "Native Chromium sample across 1, 10, 100 distinct public notebook sources. One player, one invalidation, no outstanding observed resources. Removed repeat collection checks within one validated call. Modeline pressure case reproduced then fixed separately at 3bd15db67. 62 checks and focused types passed. Dev timings are diagnostic.",
+      "status": "complete"
     },
     {
       "id": "handoff",

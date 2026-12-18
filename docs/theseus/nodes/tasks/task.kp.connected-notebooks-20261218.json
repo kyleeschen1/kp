@@ -321,6 +321,30 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:03:05.999Z"
+    },
+    {
+      "command": "npm run visual:journey-scale -- --repeat-each=3",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:06:49.460Z"
+    },
+    {
+      "command": "npm run visual:journey-scale -- --repeat-each=3",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:06:50.341Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fraction-notebook-rows.test.ts tests/math-library.test.ts tests/fraction-notebook-picker.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:06:50.960Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:06:53.154Z"
     }
   ]
 }

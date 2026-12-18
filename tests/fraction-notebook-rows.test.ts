@@ -31,6 +31,18 @@ test('case folding and astral characters retain valid source offsets for highlig
   assert.deepEqual(matchRows([row], 'i\u0307')[0]?.fields[0]?.ranges, [[2, 3]]);
 });
 
+test('multiword ranges survive an edit from ASCII to mixed text and revisit a hidden alias', () => {
+  const title: Row<null>['fields'][string] = { text: 'First column', display: 'primary', search: 'literal' };
+  const row: Row<null> = { ...sample, resource: null, fields: { ...sample.fields, title } };
+  const search = () => matchRows([row], 'first column orchard')[0]?.fields;
+  assert.deepEqual(search(), [{ field: 'title', ranges: [[0,5],[6,12]] }, { field: 'alias', ranges: [[0,7]] }]);
+  title.text = 'İ Ψ😀 First column';
+  assert.deepEqual(search(), [{ field: 'title', ranges: [[6,11],[12,18]] }, { field: 'alias', ranges: [[0,7]] }]);
+  title.text = 'A different example';
+  assert.equal(search(), undefined);
+  assert.deepEqual(matchRows([row], '   '), [{ row, score: 0, fields: [] }]);
+});
+
 test('facets use OR inside groups, AND across groups and distinguish unrestricted from empty', () => {
   assert.equal(matchesFacets(sample, {}), true);
   assert.equal(matchesFacets(sample, { kind: ['task', 'file'], status: ['draft'] }), true);
