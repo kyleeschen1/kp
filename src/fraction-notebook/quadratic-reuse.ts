@@ -2,7 +2,7 @@ import { closeHistory } from 'prosemirror-history';
 import { NodeSelection, type Transaction } from 'prosemirror-state';
 import type { EditorView } from 'prosemirror-view';
 import { available, target, unavailable, type CommandHandle, type CommandRegistry } from '../editor-commands/registry.ts';
-import { openLocalPublications } from './local-publications.ts';
+import { confirmedPublication, openLocalPublications, samePublication, type PublicationReporter } from './local-publications.ts';
 import { newId, type UUID } from '../notebook/model.ts';
 import { defaultMathViewport, mathDraftError, type NotebookMathematics } from '../notebook/math-model.ts';
 import { notebookLimits } from './model.ts';
@@ -26,7 +26,7 @@ export function writeDerivatives(editor: Pick<EditorView, 'state' | 'dispatch'>,
 }
 
 export async function mountQuadraticReuse(editor: EditorView, owner: UUID, registry: CommandRegistry,
-  saved: () => Promise<void>, report: (message: string) => void, signal: AbortSignal) {
+  saved: () => Promise<void>, report: PublicationReporter, signal: AbortSignal) {
   const store = await openLocalPublications('kp-quadratic-publications-v1', readQuadratics);
   if (signal.aborted) { store.close(); return; }
   const handles: CommandHandle[] = [], sources = new Map<UUID, CommandHandle>();
@@ -55,20 +55,23 @@ export async function mountQuadraticReuse(editor: EditorView, owner: UUID, regis
           if (signal.aborted || doc !== editor.state.doc) throw new Error('Reopen commands for the saved revision.');
           return publishQuadratic(current, owner, value, version, withdraw);
         });
-        if (!signal.aborted) report(withdraw ? 'Withdrawn. Readers retain their saved mathematics.' : 'Quadratic published on this device.');
+        if (!signal.aborted) report.success(withdraw ? 'Withdrawn. Readers retain their saved mathematics.' : 'Quadratic published on this device.');
       }
     }));
   }
   handles.push(registry.targeted({ ...common, id: 'math.derivative-mode', title: 'Pin or follow this derivative source',
     target: selected, state: ({ doc, value }) => doc === editor.state.doc && value?.kind === 'derivative' && value.binding
       ? available(value.binding.mode === 'pinned') : unavailable('Select a linked derivative.'),
-    run({ value }) {
+    async run({ value, doc }) {
       if (value?.kind !== 'derivative' || !value.binding) return;
       const mode = value.binding.mode === 'live' ? 'pinned' : 'live';
       const changed = setDerivativeMode(math(), value.id, mode);
       if (mode === 'pinned') writeDerivatives(editor, changed);
       else {
-        const result = refreshDerivatives(changed, rows, new Set([value.id]));
+        const latest = await store.read();
+        if (signal.aborted) return;
+        if (doc !== editor.state.doc) throw new Error('The notebook changed. Reopen the commands.');
+        const result = refreshDerivatives(changed, latest, new Set([value.id]));
         if (result.issues.some(i => i.derivative === value.id)) throw new Error('Source unavailable. The current pin was retained.');
         writeDerivatives(editor, result.mathematics);
       }
@@ -80,8 +83,15 @@ export async function mountQuadraticReuse(editor: EditorView, owner: UUID, regis
       title: 'Derive from published quadratic ' + source.name + ' · ' + source.id.slice(0, 8) + ' · revision ' + row.revision,
       target: () => target(editor.state.doc),
       state: doc => doc === editor.state.doc ? available() : unavailable('Reopen commands for the current notebook.'),
-      run() {
-        const result = derivePublished(owner, math(), row, 'live');
+      async run(doc) {
+        const latest = await store.read();
+        if (signal.aborted) return;
+        if (doc !== editor.state.doc) throw new Error('The notebook changed. Reopen the commands.');
+        const current = latest.find(p => p.source.id === source.id);
+        let confirmed: QuadraticPublication;
+        try { confirmed = confirmedPublication(row, current); }
+        catch (error) { notice(); throw error; }
+        const result = derivePublished(owner, math(), confirmed, 'live');
         writeDerivatives(editor, result.mathematics, result.derivative.id);
       }
     });
@@ -89,27 +99,30 @@ export async function mountQuadraticReuse(editor: EditorView, owner: UUID, regis
   async function refresh(force = false) {
     const ticket = ++generation, next = await store.read();
     if (signal.aborted || ticket !== generation) return;
-    // Focus changes alone must not reapply an update the author just undid.
-    if (!force && JSON.stringify(rows) === JSON.stringify(next)) return;
-    for (const row of next) {
-      if (row.owner === owner || (rows.find(r => r.source.id === row.source.id)?.revision === row.revision)) continue;
-      sources.get(row.source.id)?.dispose(); sources.delete(row.source.id);
-      if (!row.withdrawn) sources.set(row.source.id, addSource(row));
+    const before = new Map(rows.map(r => [r.source.id, r]));
+    const after = new Map(next.map(r => [r.source.id, r]));
+    const updates = new Set<UUID>();
+    for (const id of new Set([...before.keys(), ...after.keys()])) {
+      const row = after.get(id);
+      if (samePublication(before.get(id), row)) continue;
+      updates.add(id);
+      sources.get(id)?.dispose(); sources.delete(id);
+      if (row && row.owner !== owner && !row.withdrawn) sources.set(id, addSource(row));
     }
+    // Focus alone must not reapply an update the author just undid.
+    if (!force && !updates.size) return;
     const current = math(), affected = new Set<UUID>();
     for (const r of current.resources) if (r.kind === 'derivative' && r.binding) {
-      const id = r.binding.source;
-      if (rows.find(old => old.source.id === id)?.revision !== next.find(fresh => fresh.source.id === id)?.revision)
-        affected.add(r.id);
+      if (updates.has(r.binding.source)) affected.add(r.id);
     }
     rows = next;
     const result = refreshDerivatives(current, rows, force ? undefined : affected);
     if (result.changed.length) writeDerivatives(editor, result.mathematics);
-    if (result.issues.length) report('Keeping the last derivative. Check its source · ' + result.issues.map(i => i.reason).join(', '));
+    if (result.issues.length) report.problem('Keeping the last derivative. Check its source · ' + result.issues.map(i => i.reason).join(', '));
     registry.notify();
   }
   handles.push(registry.add({ ...common, id: 'math.refresh-derivatives', title: 'Refresh live derivatives', run: () => refresh(true) }));
-  const notice = () => { void refresh().catch(error => { if (!signal.aborted) report(String(error)); }); };
+  const notice = () => { void refresh().catch(error => { if (!signal.aborted) report.problem(String(error)); }); };
   const release = store.subscribe(notice);
   function close() {
     generation++; release(); store.close(); window.removeEventListener('focus', notice);

@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { parseNotebookArgs } from '../scripts/author-notebook.ts';
+import { readQuadratics } from '../src/fraction-notebook/quadratic-reuse-data.ts';
 import { cpus } from 'node:os';
 
 const url = '/experiments/fraction-notebook/?notebook=quadratic';
@@ -320,6 +321,25 @@ for (const [host, example] of [
   });
 }
 
+// Closing the picker precedes the write. A hidden save status can change
+// again as soon as the preview acknowledges the last edit.
+async function expectPublication(page: Page, revision: number, withdrawn = false) {
+  const stored = () => page.evaluate(() => new Promise<unknown>((resolve, reject) => {
+    const open = indexedDB.open('kp-quadratic-publications-v1');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const tx = db.transaction('workspace', 'readonly');
+      const read = tx.objectStore('workspace').get('documents');
+      read.onsuccess = () => resolve(read.result);
+      read.onerror = () => reject(read.error);
+      tx.oncomplete = tx.onabort = () => db.close();
+    };
+  }));
+  await expect.poll(async () => readQuadratics(await stored()).map(r =>
+    ({ revision: r.revision, withdrawn: r.withdrawn }))).toEqual([{ revision, withdrawn }]);
+}
+
 test('a published quadratic feeds another notebook without sharing unrelated edits or following a pinned revision', async ({ page, context }) => {
   test.setTimeout(75000);
   const errors: string[] = [];
@@ -333,6 +353,7 @@ test('a published quadratic feeds another notebook without sharing unrelated edi
     await command(page, 'math.publish-quadratic');
   };
   await publish('1');
+  await expectPublication(page, 1);
   await ready(other);
   const target = parseNotebookArgs(['quadratic', '2,0,1', 'Where did the curve go?', 'Check the coefficients.']);
   const choosing = other.waitForEvent('filechooser');
@@ -366,6 +387,7 @@ test('a published quadratic feeds another notebook without sharing unrelated edi
   await command(other, 'math.derivative-mode');
   await expect(relation).toContainText('pinned · revision 2');
   await publish('4');
+  await expectPublication(page, 3);
   await expect(other.locator('.fn-status')).toHaveAttribute('data-state', 'valid');
   await other.reload(); await expect(relation).toContainText('pinned · revision 2');
   await dependent.locator('.fn-math-heading').click();
@@ -375,9 +397,85 @@ test('a published quadratic feeds another notebook without sharing unrelated edi
   await original.locator('.fn-math-heading').click();
   await command(page, 'math.withdraw-quadratic');
   await expect(other.locator('.fn-status')).toContainText('withdrawn');
+  await expect(other.locator('.fn-status')).toBeVisible();
   await expect(independent.locator('.katex-html')).toHaveText(separateExpression!);
   await expect(dependent).toHaveAttribute('data-cell-id', id!);
   await expect(local).toHaveValue('7');
   await expect(relation).toContainText('live · revision 3');
   expect(errors).toEqual([]);
+});
+
+test('a stale derivative choice rechecks publication even without a broadcast', async ({ page, context }) => {
+  await ready(page);
+  const owner = source(page).locator('.fn-math-heading');
+  await owner.click();
+  await command(page, 'math.publish-quadratic');
+  await expectPublication(page, 1);
+  const other = await context.newPage();
+  await other.addInitScript(() => Object.defineProperty(window, 'BroadcastChannel', { value: undefined }));
+  const target = parseNotebookArgs(['quadratic', '2,0,1', 'What changed?', 'Check the graph.']);
+  await ready(other);
+  const choosing = other.waitForEvent('filechooser');
+  await command(other, 'notebook.import-quadratic');
+  await (await choosing).setFiles({ name: 'target.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(target)) });
+  await expect(other).toHaveURL(url + '&document=' + target.id);
+  await expect(other.locator('.fn-status')).toHaveAttribute('data-state', 'valid');
+  await other.keyboard.press('Control+x'); await other.keyboard.press('Control+x');
+  const picker = other.getByRole('dialog', { name: 'Commands', exact: true });
+  await picker.getByRole('combobox').fill('math.derive-published');
+  await expect(picker.getByRole('option', { selected: true })).toContainText('revision 1');
+  await owner.click();
+  await command(page, 'math.withdraw-quadratic');
+  await expectPublication(page, 2, true);
+  await other.keyboard.press('Enter');
+  await expect(other.locator('.fn-status')).toContainText(/changed|withdrawn|reopen/i);
+  await expect(other.locator('[data-math-kind=derivative]')).toHaveCount(0);
+  // The same missed notice must not leave an unpinned derivative behind
+  // its source or break a pin if the source has just been withdrawn.
+  const publish = async (a: string, revision: number) => {
+    await source(page).getByRole('textbox', { name: 'a', exact: true }).fill(a);
+    await owner.click();
+    await command(page, 'math.publish-quadratic');
+    await expectPublication(page, revision);
+  };
+  await publish('2', 3);
+  await command(other, 'math.refresh-derivatives');
+  await command(other, 'math.derive-published');
+  const derivative = other.locator('[data-math-kind=derivative]');
+  const relation = derivative.locator('.fn-math-relation');
+  await expect(relation).toContainText('live · revision 3');
+  const toggle = async () => {
+    await derivative.locator('.fn-math-heading').click();
+    await command(other, 'math.derivative-mode');
+  };
+  await toggle(); await expect(relation).toContainText('pinned · revision 3');
+  await publish('3', 4);
+  await toggle(); await expect(relation).toContainText('live · revision 4');
+  await toggle(); await expect(relation).toContainText('pinned · revision 4');
+  await owner.click();
+  await command(page, 'math.withdraw-quadratic');
+  await expectPublication(page, 5, true);
+  await toggle();
+  const status = other.locator('.fn-status');
+  await expect(status).toContainText('pin was retained');
+  await expect(relation).toContainText('pinned · revision 4');
+  // Acknowledge the previous valid revision after the rejected command.
+  // A new document edit may clear the error, a late preview may not.
+  await other.evaluate(() => {
+    const frame = document.querySelector<HTMLIFrameElement>('iframe.fn-preview')!;
+    window.addEventListener('message', function applied(event) {
+      if (event.source !== frame.contentWindow || event.data?.kind !== 'applied' ||
+        !frame.contentDocument?.querySelector('[data-math-kind=derivative]')?.textContent?.includes('pinned · revision 4')) return;
+      frame.dataset['appliedPin'] = '4';
+      window.removeEventListener('message', applied);
+    });
+  });
+  await command(other, 'notebook.toggle-editing');
+  await expect(other.locator('iframe.fn-preview')).toHaveAttribute('data-applied-pin', '4');
+  await expect(status).toBeVisible();
+  await expect(status).toContainText('pin was retained');
+  await command(other, 'notebook.toggle-editing');
+  await source(other).getByRole('textbox', { name: 'a', exact: true }).fill('5');
+  await expect(status).toHaveAttribute('data-state', 'valid');
+  await expect(status).toBeHidden();
 });

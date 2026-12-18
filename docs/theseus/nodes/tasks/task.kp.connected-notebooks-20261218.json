@@ -591,6 +591,78 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:30:51.123Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse -- --grep \"a stale\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:03.499Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse -- --grep \"a stale matrix\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:04.851Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fraction-notebook-journey-reuse.test.ts tests/matrix-reuse.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:05.478Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:06.106Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse -- --grep \"a stale\" --repeat-each=2",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:06.770Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse -- --grep \"a stale derivative\" --repeat-each=3",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:07.422Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse -- --grep \"matrix reuse pins|a published quadratic feeds\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:08.120Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:08.756Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:09.409Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse -- --grep \"a stale\" --repeat-each=2",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:10.065Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:10.701Z"
+    },
+    {
+      "command": "npm run check:maintenance",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:41:11.346Z"
     }
   ]
 }

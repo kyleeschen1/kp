@@ -6,6 +6,7 @@ import { authorNotebook } from '../src/fraction-notebook/author.ts';
 import { fromProse, mathematicsIn, toProse } from '../src/fraction-notebook/schema.ts';
 import { readNotebook } from '../src/fraction-notebook/model.ts';
 import { derivePublished, publishQuadratic, refreshDerivatives, setDerivativeMode } from '../src/fraction-notebook/quadratic-reuse-data.ts';
+import { confirmedPublication, samePublication } from '../src/fraction-notebook/local-publications.ts';
 import { writeDerivatives } from '../src/fraction-notebook/quadratic-reuse.ts';
 import { editCoefficient, deriveMathResource, readNotebookMathematics } from '../src/notebook/math-model.ts';
 import { newId } from '../src/notebook/model.ts';
@@ -21,6 +22,21 @@ function fixture() {
   const newer = publishQuadratic(first, origin.id, editCoefficient(source, 'a', '3'), 1);
   return { source, target, origin, first, newer };
 }
+
+test('a source choice authorizes only its exact available publication, even after a revision fork', () => {
+  const { first, newer } = fixture();
+  const offered = first[0]!;
+  const reloaded = structuredClone(offered);
+  assert.equal(confirmedPublication(offered, reloaded), reloaded);
+  assert.equal(samePublication(offered, reloaded), true);
+  for (const other of [undefined, newer[0], { ...offered, owner: newId() }, { ...offered, withdrawn: true },
+    { ...offered, source: newer[0]!.source }]) {
+    assert.equal(samePublication(offered, other), false);
+    assert.throws(() => confirmedPublication(offered, other), /reopen/i);
+  }
+  const gone = { ...offered, withdrawn: true };
+  assert.throws(() => confirmedPublication(gone, gone), /withdrawn/);
+});
 
 test('two notebooks share a quadratic derivative with a private snapshot and one reversible transaction', () => {
   const { target, first, newer } = fixture();

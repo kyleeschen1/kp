@@ -53,6 +53,32 @@ test('matrix reuse picker remains usable in a phone width', async ({ page }, inf
   await page.keyboard.press('Escape'); await expect(dialog).toBeHidden();
   await expect(equations(page)).toHaveCount(1);
 });
+test('a stale matrix choice cannot insert a revision the picker never displayed', async ({ page, context }) => {
+  await ready(page, randomUUID());
+  await publish(page);
+  const other = await context.newPage();
+  await ready(other, randomUUID());
+  await command(other, 'matrix.reuse');
+  const dialog = other.getByRole('dialog', { name: 'Reuse a published matrix' });
+  await expect(dialog.getByLabel('Published source', { exact: true })).toContainText('revision 1');
+  await dialog.getByLabel('Source updates').selectOption('pinned');
+  await equations(page).first().getByLabel('A11', { exact: true }).fill('7');
+  await publish(page);
+  await dialog.getByRole('button', { name: 'Insert selected source' }).click();
+  await expect(dialog.getByRole('status')).toContainText(/changed|reopen/i);
+  await expect(equations(other)).toHaveCount(1);
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await command(other, 'matrix.reuse');
+  await dialog.getByRole('button', { name: 'Insert selected source' }).evaluate(insert => {
+    if (!(insert instanceof HTMLButtonElement)) throw new Error('Expected the insert button.');
+    insert.click();
+    insert.closest('dialog')!.close();
+  });
+  await reuse(other, 'transclude', 'pinned');
+  await expect(equations(other)).toHaveCount(2);
+  await expect(equations(other).nth(1).getByLabel('A11', { exact: true })).toHaveValue('7');
+});
+
 test('matrix reuse keeps live transclusion, local derivation and independent copy distinct across notebooks', async ({ page, context }, info) => {
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
   const ownerId = randomUUID(), targetId = randomUUID(); await ready(page, ownerId);
@@ -109,6 +135,7 @@ test('matrix reuse pins updates, preserves undo and retains withdrawn snapshots'
   }), resource)).toBe(true);
   await imported.locator('.fn-math-heading').click(); await command(other, 'matrix.refresh-sources');
   await expect(other.locator('.fn-status')).toContainText('unavailable');
+  await expect(other.locator('.fn-status')).toBeVisible();
   await expect(imported.getByLabel('A11', { exact: true })).toHaveValue(original);
   await other.reload({ waitUntil: 'domcontentloaded' }); await expect(equations(other).nth(1).getByLabel('A11', { exact: true })).toHaveValue(original);
 });

@@ -10,6 +10,7 @@ import './theme.css';
 import canonical from '../../content/authoring/algebra/fractional-linear-reasoning.article.md?raw';
 import { importFractionReading, readNotebook, object, type FractionNotebook } from './model.ts';
 import { mountFractionEditor } from './editor.ts';
+import type { PublicationReporter } from './local-publications.ts';
 import { mathDocument } from './math-document.ts';
 import { createDraftWriter, notebookTab, openFractionDraft, savedFractionDraft } from './storage.ts';
 import { downloadJson } from '../notebook/download.ts';
@@ -39,7 +40,7 @@ async function bootNotebook() {
   const root = document.querySelector<HTMLElement>('#app')!;
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text?: string) => { const node = document.createElement(tag); node.className = className; if (text) node.textContent = text; return node; };
   const registry = new CommandRegistry(() => ({ scope: root.querySelector('.kp-editor-body')?.getAttribute('data-active-window') === 'chat' ? 'chat' : 'notebook',
-    element: document.activeElement instanceof HTMLElement ? document.activeElement : null }), message => reportStatus(message, 'invalid'));
+    element: document.activeElement instanceof HTMLElement ? document.activeElement : null }), message => reportStatus(message, 'invalid', 'rejection'));
   const commandKeys: Readonly<Record<string, string[]>> = { 'notebook.bold': ['Ctrl/⌘-b'], 'notebook.italic': ['Ctrl/⌘-i'], 'notebook.undo': ['Ctrl/⌘-z'], 'notebook.redo': ['Ctrl/⌘-Shift-z'], 'animation.run': ['Shift-Enter', ':run'], 'animation.close-source': ['Ctrl/⌘-Enter'], 'workspace.help': [':h'] };
   const button = (text: string, action: () => unknown, id: string, scope: CommandScope = 'notebook', state?: () => Availability) => {
     const node = el('button', '', text); node.type = 'button';
@@ -129,8 +130,13 @@ async function bootNotebook() {
   const editToggle = button('Edit', () => setEditing(!root.classList.contains('fn-editing')), 'notebook.toggle-editing', 'notebook', () => available(root.classList.contains('fn-editing'))); editToggle.setAttribute('aria-pressed', 'false'); branding.append(editToggle);
   const actions = el('div', 'fn-header-actions'), status = el('p', 'fn-status', writes.error ?? 'Opening your local notebook…'); status.setAttribute('role', 'status');
   // A late acknowledgement of the previous preview must not hide a refused edit.
-  let editError: string | undefined;
-  function reportStatus(message: string, state: 'checking' | 'pending' | 'valid' | 'invalid' | 'notice' = 'notice') {
+  let editError: string | undefined, updateRejected = false;
+  function reportStatus(message: string, state: 'checking' | 'pending' | 'valid' | 'invalid' | 'notice' = 'notice',
+    source: 'action' | 'rejection' | 'preview' = 'action') {
+    // A rejected command leaves the document revision unchanged. A late
+    // success for that revision belongs to the previous edit.
+    if (source === 'preview' && updateRejected) return;
+    updateRejected = source === 'rejection';
     // Persistent-save failures remain visible even if a later preview succeeds.
     status.textContent = writes.error ?? editError ?? message;
     status.dataset['state'] = writes.error || editError ? 'invalid' : state;
@@ -321,10 +327,10 @@ async function bootNotebook() {
   function send(data: Record<string, unknown>) { frame.contentWindow?.postMessage({ protocol: 'kp.fraction-notebook.v1', ...data }, location.origin); }
   const sourceOf = (value: FractionNotebook) => value.cells.find(cell => cell.type === 'story')?.source;
   function pendingSource() { return sourceOf(notebook) !== sourceOf(lastValid); }
-  function runSource() { clearTimeout(timer); void prepare(); }
-  function pendingMessage() {
+  function runSource() { clearTimeout(timer); updateRejected = false; void prepare(); }
+  function pendingMessage(source: 'action' | 'preview' = 'action') {
     resultStatus.textContent = 'Previous result · source changes have not run';
-    reportStatus('Draft retained · source changes need Run', 'pending');
+    reportStatus('Draft retained · source changes need Run', 'pending', source);
   }
   function changed(draft: FractionNotebook) {
     editError = undefined;
@@ -363,8 +369,8 @@ async function bootNotebook() {
       latest = { value: data, revision: checked.revision };
       if (accept && !restoration) lastValid = checked;
       if (frameReady) send({ kind: 'apply', value: latest.value });
-      if (!restoration) reportStatus(mathModule ? 'Saved locally · mathematical views up to date' : 'Preview checked · waiting for the reading', mathModule ? 'valid' : 'checking');
-      if (pendingSource()) pendingMessage();
+      if (!restoration) reportStatus(mathModule ? 'Saved locally · mathematical views up to date' : 'Preview checked · waiting for the reading', mathModule ? 'valid' : 'checking', 'preview');
+      if (pendingSource()) pendingMessage('preview');
     } catch (error) {
       if (disposed || token !== generation || (error instanceof DOMException && error.name === 'AbortError')) return;
       reportStatus(`${error instanceof Error ? error.message : String(error)} Last valid preview retained.`, 'invalid');
@@ -378,8 +384,8 @@ async function bootNotebook() {
     // become available only after its listener acknowledges readiness.
     if (data.kind === 'ready') { frameReady = true; readingOptions.disabled = false; registry.notify(); send({ kind: 'styles', settings: styles.settings() }); send({ kind: 'presentation', animationOnly: root.classList.contains('fn-editing') }); if (latest) send({ kind: 'apply', value: latest.value }); }
     if (data.kind === 'applied' && latest?.revision === data.revision && notebook.revision === data.revision) {
-      if (pendingSource()) pendingMessage();
-      else { reportStatus('Saved in this browser · preview up to date', 'valid'); resultStatus.textContent = ''; }
+      if (pendingSource()) pendingMessage('preview');
+      else { reportStatus('Saved in this browser · preview up to date', 'valid', 'preview'); resultStatus.textContent = ''; }
     }
     if (data.kind === 'error') reportStatus(String(data.message), 'invalid');
     if (data.kind === 'options-state') readingOptions.setAttribute('aria-expanded', String(data.open === true));
@@ -403,16 +409,19 @@ async function bootNotebook() {
     const { mountMathImport } = await import('./math-notebook-import.ts');
     if (disposed) return;
     mathImport = mountMathImport(workspace, registry, mathModule.kind, mathModule.seed.id, writes.requireSaved, message => reportStatus(message, 'invalid'));
+    const publications: PublicationReporter = {
+      success(message) { reportStatus(message, 'valid'); },
+      problem(message) { reportStatus(message, 'invalid', 'rejection'); }
+    };
     if (notebookKind === 'quadratic') {
       const { mountQuadraticReuse } = await import('./quadratic-reuse.ts');
-      if (!disposed) await mountQuadraticReuse(editor.view, notebook.id, registry, writes.requireSaved,
-        message => reportStatus(message, 'valid'), reuseAbort.signal);
+      if (!disposed) await mountQuadraticReuse(editor.view, notebook.id, registry, writes.requireSaved, publications, reuseAbort.signal);
       return;
     }
     if (notebookKind !== 'matrix') return;
     const { mountMatrixReuse } = await import('./matrix-reuse.ts');
     if (disposed) return;
-    await mountMatrixReuse(workspace, editor.view, notebook, registry, writes.requireSaved, message => reportStatus(message, 'valid'), reuseAbort.signal);
+    await mountMatrixReuse(workspace, editor.view, notebook, registry, writes.requireSaved, publications, reuseAbort.signal);
     if (disposed) return;
     const { mountMatrixRevision } = await import('./matrix-revision.ts');
     if (disposed) return;

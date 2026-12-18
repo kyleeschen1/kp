@@ -77,7 +77,7 @@
     "visual:journey-scale": "playwright test tests/fraction-notebook-journey-scale.browser.spec.ts --workers=1 --project=chromium",
     "visual:journey-preview": "node --disable-warning=ExperimentalWarning scripts/check-journey-preview.ts",
     "visual:journey-guides": "playwright test tests/fraction-notebook-journey-guides.browser.spec.ts --workers=1 --project=chromium",
-    "visual:journey-reuse": "playwright test tests/notebook-mathematics.browser.spec.ts tests/matrix-reuse.browser.spec.ts --workers=1 --project=chromium --grep \"a published quadratic feeds|copy creates an independent source|matrix reuse keeps live|matrix reuse pins updates\"",
+    "visual:journey-reuse": "playwright test tests/notebook-mathematics.browser.spec.ts tests/matrix-reuse.browser.spec.ts --workers=1 --project=chromium --grep \"a stale (?:matrix|derivative) choice|a published quadratic feeds|copy creates an independent source|matrix reuse keeps live|matrix reuse pins updates\"",
     "visual:journey-transfer": "playwright test tests/fraction-notebook-journey.browser.spec.ts tests/notebook-mathematics.browser.spec.ts --workers=1 --project=chromium --grep \"a pinned edition|portable matrix notebook\"",
     "visual:journey-firefox": "playwright test tests/fraction-notebook-journey.browser.spec.ts --workers=1 --project=firefox --grep \"prediction survives|pointing before\"",
     "visual:journey-baseline": "playwright test tests/matrix-argument.browser.spec.ts tests/saddle-section.browser.spec.ts --project=chromium --workers=1 --grep \"switching inspections releases|a question preserves prediction\"",
