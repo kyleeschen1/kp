@@ -267,21 +267,42 @@ test('cost: complete loaded imports, numeric draft latency and tangent frames ha
   expect(report.draftToNextFrameMs.p95).toBeLessThan(250); expect(report.playbackFrameMs.p95).toBeLessThan(33); expect(report.metadataMatchMs.p95).toBeLessThan(50);
 });
 
-test('portable tangent notebook reopens by ID without replacing the default or seeding missing links', async ({ page }) => {
-  const doc = parseNotebookArgs(['tangent', '1,0,1,-1', 'Where is contact?', 'Return to the curve']);
-  const href = url + '&document=' + doc.id;
-  await page.goto(href);
-  await expect(page.getByText(/unavailable here/)).toBeVisible();
-  await page.getByRole('link', { name: 'Open the default notebook' }).click();
-  await expect(page.getByLabel('Import quadratic notebook JSON')).toBeAttached();
-  const choosing = page.waitForEvent('filechooser');
-  await command(page, 'notebook.import-quadratic');
-  await (await choosing).setFiles({ name: 'lesson.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(doc)) });
-  await expect(page).toHaveURL(href);
-  const prompt = page.getByText('Where is contact?', { exact: true }).first();
-  await expect(prompt).toBeVisible();
-  await page.reload();
-  await expect(prompt).toBeVisible();
-  await ready(page);
-  await expect(prompt).toHaveCount(0);
-});
+for (const [host, example] of [
+  ['quadratic', 'math.tangent'], ['projection', 'reference.projection'],
+  ['composition', 'reference.composition'], ['matrix', 'reference.matrix']
+] as const) {
+  test(`portable ${host} notebook opens in both views and preserves IDs on reload`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', e => errors.push(e.message));
+    const doc = parseNotebookArgs(['--example', example]);
+    const base = '/experiments/fraction-notebook/?notebook=' + host;
+    const href = base + '&document=' + doc.id;
+    const ids = doc.cells.filter(cell => cell.type !== 'block').map(cell => cell.id);
+    if (host === 'quadratic') {
+      // Following a link before importing must not seed the target with a fixture.
+      await page.goto(href);
+      await expect(page.getByText(/unavailable here/)).toBeVisible();
+      await page.getByRole('link', { name: 'Open the default notebook' }).click();
+    } else await page.goto(base);
+    await expect(page.getByLabel(`Import ${host} notebook JSON`)).toBeAttached();
+    await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'valid');
+    const choosing = page.waitForEvent('filechooser');
+    await command(page, 'notebook.import-' + host);
+    await (await choosing).setFiles({ name: 'lesson.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(doc)) });
+    await expect(page).toHaveURL(href);
+    const selector = '.fn-math-object[data-cell-id]';
+    const objects = page.locator(selector);
+    await expect(objects).toHaveCount(ids.length);
+    for (const [i, id] of ids.entries()) await expect(objects.nth(i)).toHaveAttribute('data-cell-id', id);
+    await page.reload();
+    await expect(objects.first()).toHaveAttribute('data-cell-id', ids[0]!);
+    await command(page, 'notebook.toggle-editing');
+    const reader = page.frameLocator('iframe.fn-preview').locator(selector);
+    await expect(reader).toHaveCount(ids.length);
+    for (const [i, id] of ids.entries()) await expect(reader.nth(i)).toHaveAttribute('data-cell-id', id);
+    await page.goto(base + '&reading=1');
+    await expect(reader.first()).toBeVisible();
+    await expect(reader.first()).not.toHaveAttribute('data-cell-id', ids[0]!);
+    expect(errors).toEqual([]);
+  });
+}

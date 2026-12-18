@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { parseNotebookArgs, type ExampleKind } from '../scripts/author-notebook.ts';
 import { readNotebook } from '../src/fraction-notebook/model.ts';
 import { mathDocument, type MathNotebookKind } from '../src/fraction-notebook/math-document.ts';
-import { restoreMathNotebook } from '../src/fraction-notebook/math-notebook-import.ts';
+import { importMathFile, restoreMathNotebook } from '../src/fraction-notebook/math-notebook-import.ts';
 import { newId } from '../src/notebook/model.ts';
 import { mountReading as projection } from '../src/fraction-notebook/projection-reading.ts';
 import { mountReading as composition } from '../src/fraction-notebook/composition-reading.ts';
@@ -121,4 +121,31 @@ test('reading retires removed views before notifications and releases a failing 
   session.update(value); session.dispose();
   assert.throws(() => mount(null, value, () => {}, () => { throw new Error('mount failed'); }), /mount failed/);
   assert.deepEqual(calls, ['runtime', 'view', 'current', 'destroy', 'release', 'release']);
+});
+
+test('file import only navigates after both save barriers and honors cancellation at each asynchronous boundary', async () => {
+  const phases = ['read', 'initial save', 'restore', 'late save', 'navigate'];
+  for (const stop of [...phases.slice(0, -1), 'none']) {
+    const life = new AbortController(), seen: string[] = [];
+    const step = (name: string) => { seen.push(name); if (name === stop) life.abort(); };
+    await importMathFile({ size: 2, async text() { step('read'); return '{}'; } }, life.signal, {
+      async requireSaved() { step(seen.includes('restore') ? 'late save' : 'initial save'); },
+      async restore() { step('restore'); return '/document'; },
+      navigate() { step('navigate'); }
+    });
+    assert.deepEqual(seen, stop === 'none' ? phases : phases.slice(0, phases.indexOf(stop) + 1));
+  }
+});
+
+test('oversized files are never read and a late write failure prevents navigation', async () => {
+  let count = 0;
+  const steps = {
+    async requireSaved() { if (++count === 2) throw new Error('conflicting edit'); },
+    async restore() { return '/document'; },
+    navigate() { assert.fail('must stay on the open draft'); }
+  };
+  const life = new AbortController();
+  await assert.rejects(importMathFile({ size: 5_000_001, async text() { assert.fail(); } }, life.signal, steps), /5 MB/);
+  await assert.rejects(importMathFile({ size: 2, async text() { return '{}'; } }, life.signal, steps), /conflicting edit/);
+  assert.equal(count, 2);
 });

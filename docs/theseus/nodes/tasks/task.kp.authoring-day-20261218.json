@@ -63,6 +63,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T15:57:03.922Z"
+    },
+    {
+      "command": "npm run visual:notebook-candidate -- --list",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T15:59:11.531Z"
     }
   ]
 }

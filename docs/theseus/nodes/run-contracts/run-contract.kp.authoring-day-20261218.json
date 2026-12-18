@@ -84,7 +84,7 @@
     {
       "id": "browser",
       "title": "Verify compatibility of the changed paths on an isolated host",
-      "status": "planned"
+      "status": "in-progress"
     },
     {
       "id": "handoff",
