@@ -5,29 +5,15 @@ Last Updated: 2026-12-18
 
 ## Current boundary
 
-[Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md) · [Approved journeys](../reviews/2026-12-18-connected-notebooks.md)
+[Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-Accepted: [matrix adapter](../reviews/2026-11-27-matrix-notebook-adapter.md),
-[explanation](../reviews/2026-11-27-matrix-notebook-explanation.md),
-[card](../reviews/2026-11-27-matrix-reference-card.md) and
-[shelf](../reviews/2026-11-27-reference-shelf.md).
-Approved: [studio horizon](../reviews/2026-11-27-twelve-loop-horizon.md).
-[Foundations](../reviews/2026-11-27-studio-foundations.md): accepted.
-Accepted: [linked views](../reviews/2026-11-27-linked-math-views.md).
-Accepted: [editable R2 projection](../reviews/2026-11-27-inner-product-projection.md).
-Accepted: [projection notebook](../reviews/2026-11-27-projection-notebook-reuse.md).
-Accepted: [composition exemplar](../reviews/2026-11-27-composition-area.md).
-Accepted: [composition notebook](../reviews/2026-11-27-composition-notebook-reuse.md).
-Accepted: [circle/trig](../reviews/2026-11-27-circle-trig.md).
-Accepted: [accumulation](../reviews/2026-11-27-polynomial-accumulation.md).
-Accepted: [section reuse](../reviews/2026-11-27-saddle-section-reuse.md).
-Accepted: [context return](../reviews/2026-11-27-section-context-return.md).
-Accepted: [reference collection](../reviews/2026-11-27-studio-reference-collection.md).
-Accepted: [actual-response trial](../reviews/2026-11-27-contextual-revision-trial.md).
-Accepted: [studio finish](../reviews/2026-11-27-studio-finish-review.md).
-Approved loops 1–3: [next horizon](../reviews/2026-11-27-second-twelve-loop-horizon.md).
-Matrix insertion review deferred.
-Journeys: `run-contract.kp.connected-notebooks-20261218`.
+[Try the return and see the authoring comparison](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks).
+Can a reader use their prediction and the restored column to explain what
+changed? Keep the new interaction opt-in.
+Execution lives in `run-contract.kp.connected-notebooks-20261218`.
+The [roadmap’s earlier commitments](../roadmap.md#earlier-commitments)
+retain each November review. Matrix insertion remains deferred.
+
 Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.md),
 [saved evidence](../reviews/2026-11-08-saved-reading-and-motion.md) and
 [reading defaults](../principles/document-theater-reading.md).

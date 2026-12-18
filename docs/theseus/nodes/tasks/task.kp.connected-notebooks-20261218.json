@@ -501,6 +501,96 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:26:32.154Z"
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:41.971Z"
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:42.954Z"
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:43.603Z"
+    },
+    {
+      "command": "npm run check:architecture",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:44.228Z"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:44.866Z"
+    },
+    {
+      "command": "npm run build:bundle",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:45.492Z"
+    },
+    {
+      "command": "npm run build:notebook",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:46.127Z"
+    },
+    {
+      "command": "npm run measure:notebook-mathematics -- --baseline 4ad7db265109da9be3a3a39a255f217f0844b91b",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:46.760Z"
+    },
+    {
+      "command": "npm run visual:journey-preview",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:47.385Z"
+    },
+    {
+      "command": "npm run visual:journey-baseline",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:48.008Z"
+    },
+    {
+      "command": "npm run visual:journey-transfer",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:48.642Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:49.265Z"
+    },
+    {
+      "command": "npm run visual:journey-guides",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:49.877Z"
+    },
+    {
+      "command": "npm run visual:notebook-resize",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:50.502Z"
+    },
+    {
+      "command": "npm run check:maintenance",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:30:51.123Z"
     }
   ]
 }

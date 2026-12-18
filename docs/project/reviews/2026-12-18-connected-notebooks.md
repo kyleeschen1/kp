@@ -7,6 +7,104 @@ with engineering baseline `1fca1e535`. Theseus owns execution in
 matrix insertion review and older contracts intact. The global planner still points to an older blocked
 contract. Do not treat it as authority for this work.
 
+## Try the connected notebooks
+
+**The remaining decision is whether the return helps a learner think.**
+In [Why don’t some matrices have inverses?](http://127.0.0.1:4196/experiments/fraction-notebook/?notebook=matrix&journey=inverse)
+compare two zeros. A collapsed map loses every horizontal change. The
+second map still knows both inputs, even when their contributions cancel.
+Can you tell which kind of zero you are looking at?
+
+1. Choose **Go to the column question**. Open **Keep a prediction or question**,
+   point to a column and write what you expect or where you lost the thread.
+   Choose **Keep this first thought**. You can also point without writing.
+2. Open **Follow the columns** and stop partway through. Choose **How do we
+   get the input back?** Reload. Open **The question you came from** and check the selected part.
+3. Choose **Return to the columns**. Look for your words, selected column
+   and the same instant. What would you ask now? Try the last map without a
+   hint. Notice whether you look for two inputs with the same output.
+
+The review runs on this machine. To restart from the main checkout, use
+`cd .worktrees/stewardship-20261216` then `npm run preview:journey`.
+The ordinary product on port 8000 stays separate. To check the running
+copy from that branch, use `npm run visual:journey-preview`.
+The review is static. It has no chat service or general fraction compiler.
+
+### Read the other routes
+
+| Start with a practical question | What to notice |
+|---|---|
+| [Can I turn down just the guitar?](http://127.0.0.1:4196/guides/sensors.txt) | Two recordings can contain one piece of information. A tiny change can make recovery possible and still unreliable. |
+| [How much extra sailcloth?](http://127.0.0.1:4196/guides/derivative.txt) | Halving a side change quarters the missing corner. |
+| [Why four numbers?](http://127.0.0.1:4196/guides/jacobian.txt) · [Start with geometry](http://127.0.0.1:4196/guides/geometry-first.txt) | The same eight passages include a direction the linear prediction misses. The actual change can still be measured. |
+| [Will the rooms cool down?](http://127.0.0.1:4196/guides/stability.txt) | The meaning of −2 changes when the clock changes. |
+| [Will the sign fit?](http://127.0.0.1:4196/guides/arch.txt) | Two arches agree at the chalk mark. Only one has room at that height. |
+
+These are plain readings. For an editable example, save [the first arch
+notebook](http://127.0.0.1:4196/guides/arch/arch-width.json). In the
+[quadratic editor](http://127.0.0.1:4196/experiments/fraction-notebook/?notebook=quadratic),
+press `C-x C-x`, run `notebook.import-quadratic` and choose the file.
+Change b from 2 to 0. What stays fixed? Undo to restore the first arch.
+For the interactive guide, [the inverse file](http://127.0.0.1:4196/guides/inverse.json)
+opens via `notebook.import-matrix` in the [matrix editor](http://127.0.0.1:4196/experiments/fraction-notebook/?notebook=matrix).
+Keep the same browser profile and origin for private notes. Clearing site
+storage loses them. Exports contain public material only. Their checksum
+detects changes but does not authenticate an author.
+
+### What it took
+
+The [six authored guides](../../../content/authoring/journeys) reference
+ordinary v3 notebooks. Each passage binds a question, explanation and
+meaningful part of a particular source revision. The [resolver](../../../src/fraction-notebook/journey-compose.ts)
+checks prerequisites and detours. A changed example flags dependent claims
+for review. An earlier private attempt keeps its original evidence.
+
+```sh
+npm run --silent author:journey -- --find "Why does the result point straight up?"
+npm run --silent author:journey -- jacobian --route content/authoring/journeys/requests/geometry-first.json
+npm run --silent author:journey -- --evidence eigen
+npm run --silent author:journey -- arch --notebook arch-width
+```
+
+| Trial | First local result | Corrections |
+|---|---|---|
+| Matrix baseline | 0.39 s for one notebook | Six inputs and two prompts. No guide. |
+| Sail | 0.66 s for text, 0.30 s for a notebook | Tightened one graph window, explained the strips and named the exact totals control. |
+| Sensors | 0.35 s for text, 0.35 s for a notebook | Clarified what the meters measure. |
+| Held-out arch after freezing at `d8866138f` | 0.47 s for a notebook, 0.70 s for its first browser import through reading | Pointed to a visible crossing on an unnumbered axis. The second check needed the edit toggle because the tab remembered reading mode. |
+
+These are separate observations after writing the source. The arch took
+about 31 seconds in this session from recording the question to first JSON.
+Each additional guide needed a content module and verification. These three
+trials needed no application, CSS or renderer changes. Authors still write
+TypeScript to assemble a guide. The ordinary graph repeats its
+formula. The collapse uses arrows. Animating a whole grid remains open.
+
+### Costs and limits
+
+In three [single-worker Chromium samples](../../../tests/fraction-notebook-journey-scale.browser.spec.ts),
+one selected player became usable in a median 221, 229 and 235 ms for
+1, 10 and 100 synthetic sources. At 100, removing repeat validation inside
+a single checked call cut resolution from 45.7 to 30.9 ms and indexing
+from 40.9 to 24.1 ms. One edit took 0.4 ms after setup and left 99
+unaffected. Tracked global listeners, observers and frames returned to
+baseline. This exercise measures a local development fixture. Heap
+retention and phone performance remain unknown.
+
+[Production builds](../../../scripts/measure-notebook-mathematics.ts) estimate
+32.6 kB of gzipped JavaScript to open the inverse guide, down from 109.6
+in the first build. Moving compilation out of the data model made most of
+the difference. Selecting columns brings the total to 222.6 kB. Against `4ad7db265`, the ordinary editor grew
+from 194.9 to 198.4 kB. All notebook JavaScript and CSS grew from 668 to
+694 kB. The native reader stayed at 124.8 kB initial JS.
+
+The [practice](../../../src/fraction-notebook/journey-practice.ts) and
+[proposal](../../../src/fraction-notebook/journey-proposal.ts) checks use
+local data and synthetic suggestions. They exercise feedback without
+assigning a grade or contacting a model. Review only the inverse interaction. Then try a fresh problem with a first-year student.
+Can they name the invisible change on their own? What can they ask now
+that they couldn't ask before?
+
 ## What should be possible by the end
 
 An author assembles a short explanation from existing notebooks. A learner

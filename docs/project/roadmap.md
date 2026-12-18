@@ -18,10 +18,12 @@ The earlier matrix insertion review stays deferred.
 
 ## Current approved commitment
 
-Connect inverse, measurement and local approximation explanations. Preserve
-the learner’s question and original evidence across a detour. Review the
-first opt-in matrix interaction before extending it. Keep later exercises
-and authoring tests independent.
+The [inverse guide and comparison readings](reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
+connect information loss, measurement and local approximation through
+reusable notebook passages. Two orders reuse the same Jacobian sources.
+Review the first opt-in interaction before extending it. After the detour,
+can a reader recover their own question and see why a zero can mislead?
+Keep the practice and authoring trials separate from that judgment.
 
 ## Earlier commitments
 

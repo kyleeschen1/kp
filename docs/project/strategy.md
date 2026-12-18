@@ -8,7 +8,7 @@ a person can fluently participate.** Our ambition as a nonprofit is to make
 the world's best ways of understanding things cumulative, executable,
 composable and universally available to human and artificial intelligence.
 
-[Current commitment](roadmap.md) · [Proposed next experiment](reviews/2026-12-18-connected-notebooks.md)
+[Current commitment](roadmap.md) · [Try the connected notebooks](reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
 
 ## Why study when an AI can do the work?
 

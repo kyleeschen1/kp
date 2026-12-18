@@ -13,7 +13,7 @@ export const projectVision: ProjectVision = {
     source: { label: "Approved connected notebooks trial", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Review the inverse guide's prediction, detour and return before extending that interaction. The older matrix insertion review remains deferred.",
+  nextJudgment: "After the algebra detour, can a reader recover their question and explain why the zero in this output might be misleading? Review the inverse guide before extending the interaction. Matrix insertion remains deferred.",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -67,8 +67,8 @@ export const projectVision: ProjectVision = {
     {
       id: "journeys", title: "Connected explanations", horizon: "next",
       destination: "Build understanding through a purposeful detour, a better question and a return to the same evidence.",
-      established: "Single-family notebooks can be edited and reloaded. Isolated checks cover portable imports. The earlier matrix argument and saddle detour provide separate examples.",
-      evidence: { label: "Engineering baseline", href: "docs/project/reviews/2026-12-16-kp-stewardship.md" },
+      established: "The opt-in inverse guide restores a private prediction, column and playback position after reload. Two Jacobian readings share the same eight passages. Three new examples reused existing editors and renderers.",
+      evidence: { label: "Return example, authoring trials and measured costs", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" },
       outcome: {
         authority: "approved",
         id: "connected-mathematical-journeys", title: "Connect explanations and recover a learner's original question",
@@ -942,6 +942,13 @@ export const projectVision: ProjectVision = {
       after: "The user approves the connected notebooks trial with an opt-in matrix review. The separate insertion work remains deferred under its original contract.",
       reason: "Help learners articulate uncertainty and reuse an idea in another setting. Preserve private attempts and distinguish a changed question from evidence of mastery.",
       source: { label: "Connected notebooks trial", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
+    },
+    {
+      id: "review-connected-return", on: "2026-12-18",
+      before: "The matrix argument and the section example showed separate ways to return. Reusing passages across notebook families was still a proposal.",
+      after: "The inverse interaction is available for review. The readings can be assembled in different orders and the ordinary notebook remains available independently.",
+      reason: "Reopening the same evidence is now testable. Only a reader can tell us whether they can pick up the original question and use the insight somewhere else.",
+      source: { label: "Try the connected notebooks", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
     }
   ]
 };
