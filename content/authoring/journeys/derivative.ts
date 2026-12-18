@@ -26,7 +26,7 @@ const signed = lessonPart({
   id: 'signed-change', purpose: 'Add up a changing rate', needs: ['linear-estimate'], teaches: 'signed-change',
   assumptions: 'For f(x) = x² on the real line, adding the signed area under its rate 2x gives the change in f.',
   model: { kind: 'derivative', view: 'graph', values: [1, 0, 0] },
-  question: 'Can we get the missing corner back by allowing the slope to grow along the way? Open ' + accumulation + ' and look at the signed total.',
+  question: 'Can we get the missing corner back by allowing the slope to grow along the way? Open ' + accumulation + ' and choose “Inspect the exact totals”. What is the signed integral?',
   hint: 'The reference plots x. Our rate is 2x, so double every contribution, including the negative ones.',
   answer: 'The area under x from 1 to 1.5 is a trapezoid with average height 1.25 and width 0.5. It gives 5/8. Double it for 2x to get 5/4, the full increase in area. Now try −1 to 1. The negative and positive contributions cancel. The square function ends where it started, even though it changed along the way.'
 });

@@ -405,6 +405,36 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:13:35.569Z"
+    },
+    {
+      "command": "npm run visual:journey-preview",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:18:09.593Z"
+    },
+    {
+      "command": "npm run visual:journey-preview",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:18:10.604Z"
+    },
+    {
+      "command": "npm run visual:journey-guides",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:18:11.222Z"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:18:11.843Z"
+    },
+    {
+      "command": "npm run check:vite-configs",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:18:12.473Z"
     }
   ]
 }

@@ -54,6 +54,8 @@ test('the sailmaker uses a plain tangent notebook and the signed linear referenc
   await page.screenshot({ path: info.outputPath('square-tangent.png') });
   await page.goto(accumulation);
   await expect(page.locator('[data-case]')).toHaveValue('linear');
+  await page.getByText('Inspect the exact totals', { exact: true }).click();
+  await expect(page.locator('[data-exact=signed]')).toBeVisible();
   await expect(page.locator('[data-exact=signed]')).toHaveText('5/8');
   expect(errors).toEqual([]);
 });

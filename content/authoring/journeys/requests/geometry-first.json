@@ -1,6 +1,6 @@
 {
   "guide": "jacobian",
-  "edition": "f89ac27cb20c0a8d1d00e3c7c9676eceabdfee0bb6a7c8f6b57fa0a6f3d43eb7",
+  "edition": "ff4e40e44c4e7fe5d37cf67c35f2bba3863259985c0f840524bcbcff462a1a66",
   "introduction": "Before we trust a prediction, it helps to see exactly what it leaves out. First look for a missing piece of fabric. Then try to find that same kind of error when two sliders move on a mixing desk. What can four numbers tell us about both needles, and what could escape them?",
   "route": [
     "square-tangent",
