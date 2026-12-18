@@ -1,7 +1,9 @@
+import { readNotebook } from '../src/fraction-notebook/model.ts';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { JourneyGap } from '../src/fraction-notebook/journey-address.ts';
 import { publishJourney, readPinned } from '../src/fraction-notebook/journey-transfer.ts';
+import { reviewRevisions } from '../src/fraction-notebook/journey-revision.ts';
 import { journeyKey, linearReading, resolveJourney } from '../src/fraction-notebook/journey-compose.ts';
 
 const directory = new URL('../content/authoring/journeys/', import.meta.url);
@@ -28,19 +30,27 @@ export async function authorJourney(args: readonly string[]) {
   return formatJourney(await loadGuide(id), args.slice(1));
 }
 
-function formatJourney({ journey, route }: ReturnType<typeof resolveJourney>, flags: readonly string[]) {
+async function formatJourney({ journey, route }: ReturnType<typeof resolveJourney>, flags: readonly string[]) {
   const [option, key] = flags;
   if (!flags.length) return linearReading(journey);
   if (flags.length === 1 && option === '--export') return JSON.stringify(publishJourney(journey));
   const readings = route.flatMap(r => r.detour ? [r, r.detour] : [r]);
   if (flags.length === 1 && option === '--sources') return readings.map(r =>
     [r.passage.id, r.passage.at.view, r.passage.at.member, r.passage.at.notebookId, r.passage.at.digest].join('\t')).join('\n');
+  if (flags.length === 2 && option === '--compare' && key) {
+    const file = await stat(key);
+    if (!file.isFile() || file.size > 5000000) throw new JourneyGap('invalid-draft', 'Choose a saved notebook under five megabytes.');
+    const revised = readNotebook(JSON.parse(await readFile(key, 'utf8')));
+    const original = readings.find(r => r.notebook.id === revised.id);
+    const report = reviewRevisions(journey).compare(revised, original?.passage.at.digest);
+    return JSON.stringify(report, null, 2);
+  }
   if (flags.length === 2 && option === '--notebook') {
     const part = readings.find(r => r.passage.id === key);
     if (!part) throw new JourneyGap('missing-passage', 'Choose a passage shown by --sources.');
     return JSON.stringify(part.notebook, null, 2);
   }
-  throw new JourneyGap('invalid-guide', 'Use <guide> or --open <file>, then [--export | --sources | --notebook <passage>].');
+  throw new JourneyGap('invalid-guide', 'Use <guide> or --open <file>, then [--export | --sources | --notebook <passage> | --compare <notebook>].');
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

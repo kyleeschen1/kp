@@ -73,6 +73,15 @@ function paragraph(doc: FractionNotebook, id: UUID): string {
   return prose(block.content.map(i => i.type === 'text' ? i.text : '').join(''));
 }
 
+export function pinnedReading(notebook: FractionNotebook, p: Passage): Reading {
+  resolveMember(notebook, p.at);
+  const evidence = notebook.cells.find(c => c.id === p.at.nodeId);
+  if (!evidence || !('resource' in evidence) || evidence.folded)
+    throw new JourneyGap('unsupported-view', 'Expose the referenced mathematical view in ' + p.id + '.');
+  if (p.question === p.answer) throw new JourneyGap('invalid-prose', 'Use separate question and reasoning paragraphs.');
+  return { passage: p, notebook, question: paragraph(notebook, p.question), answer: paragraph(notebook, p.answer), evidence };
+}
+
 function connect({ guide, notebooks }: Journey): readonly Reading[] {
   const sources = new Map<UUID, FractionNotebook>();
   for (const doc of notebooks) {
@@ -94,14 +103,8 @@ function connect({ guide, notebooks }: Journey): readonly Reading[] {
       throw new JourneyGap('missing-premise', 'Explain ' + need + ' before ' + id + '.');
     const notebook = sources.get(p.at.notebookId);
     if (!notebook) throw new JourneyGap('missing-source', 'Restore the pinned notebook for ' + id + '.');
-    resolveMember(notebook, p.at);
-    const evidence = notebook.cells.find(c => c.id === p.at.nodeId);
-    if (!evidence || !('resource' in evidence) || evidence.folded)
-      throw new JourneyGap('unsupported-view', 'Expose the referenced mathematical view in ' + id + '.');
-    if (p.question === p.answer) throw new JourneyGap('invalid-prose', 'Use separate question and reasoning paragraphs.');
     used.add(p.id); pinned.add(notebook.id);
-    return { passage: p, notebook, question: paragraph(notebook, p.question), answer: paragraph(notebook, p.answer),
-      evidence, ...(p.detour ? { detour: link(p.detour, true) } : {}) };
+    return { ...pinnedReading(notebook, p), ...(p.detour ? { detour: link(p.detour, true) } : {}) };
   }
   const route = guide.route.map(id => {
     const main = link(id, false);

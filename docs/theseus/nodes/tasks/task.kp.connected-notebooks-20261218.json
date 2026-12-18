@@ -117,6 +117,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T20:18:28.557Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:23:40.120Z"
     }
   ]
 }

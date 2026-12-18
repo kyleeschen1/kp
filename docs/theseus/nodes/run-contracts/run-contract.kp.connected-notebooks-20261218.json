@@ -66,7 +66,8 @@
     {
       "id": "revision",
       "title": "Update affected views and flag superseded premises",
-      "status": "planned"
+      "summary": "Two successive source edits refresh the linked columns and algebra only. Separate downstream premise review keeps the old prediction and blocks partial or stale revisions. CLI comparison and 25 checks plus five focused type targets passed.",
+      "status": "complete"
     },
     {
       "id": "derivative",
