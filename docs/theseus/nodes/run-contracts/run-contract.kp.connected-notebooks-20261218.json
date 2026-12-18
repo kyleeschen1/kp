@@ -102,7 +102,8 @@
     {
       "id": "local",
       "title": "Project Jacobians and compare exact and local change",
-      "status": "planned"
+      "summary": "Existing symbolic Jacobian and basis projection agree on affine and nonlinear sensors. Halving the step quarters the error at singular and regular anchors. Missing bases preserve the derivative and request repair. 48 checks, eight local and adapter tests and three focused type targets passed.",
+      "status": "complete"
     },
     {
       "id": "sensors",
