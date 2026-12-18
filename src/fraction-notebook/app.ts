@@ -10,7 +10,8 @@ import './theme.css';
 import canonical from '../../content/authoring/algebra/fractional-linear-reasoning.article.md?raw';
 import { importFractionReading, readNotebook, object, type FractionNotebook } from './model.ts';
 import { mountFractionEditor } from './editor.ts';
-import { createDraftWriter, notebookTab, openFractionDraft } from './storage.ts';
+import { mathDocument } from './math-document.ts';
+import { createDraftWriter, notebookTab, openFractionDraft, savedFractionDraft } from './storage.ts';
 import { downloadJson } from '../notebook/download.ts';
 import { newId, uuid } from '../notebook/model.ts';
 import { addAuthor, annotateSelection, mountInspector } from './inspector.ts';
@@ -32,6 +33,9 @@ import './modeline.css';
 import './active-line.css';
 import './fruit-picker.css';
 
+await bootNotebook();
+
+async function bootNotebook() {
 const root = document.querySelector<HTMLElement>('#app')!;
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text?: string) => { const node = document.createElement(tag); node.className = className; if (text) node.textContent = text; return node; };
 const registry = new CommandRegistry(() => ({ scope: root.querySelector('.kp-editor-body')?.getAttribute('data-active-window') === 'chat' ? 'chat' : 'notebook',
@@ -45,17 +49,32 @@ const button = (text: string, action: () => unknown, id: string, scope: CommandS
 };
 const notebookKind = new URLSearchParams(location.search).get('notebook');
 const mathModule = notebookKind === 'composition' ? await import('./composition-notebook.ts') : notebookKind === 'projection' ? await import('./projection-notebook.ts') : notebookKind === 'matrix' ? await import('./matrix-notebook.ts') : notebookKind === 'quadratic' ? await import('./math-notebook.ts') : undefined;
-const documentParam = notebookKind === 'matrix' ? new URLSearchParams(location.search).get('document') : null;
-const documentId = documentParam && documentParam !== mathModule?.seed.id ? uuid(documentParam) : undefined;
-const storageKey = (notebookKind === 'composition' ? 'kp.composition-notebook.v1' : notebookKind === 'projection' ? 'kp.projection-notebook.v1' : notebookKind === 'matrix' ? 'kp.matrix-notebook.v1' : mathModule ? 'kp.mathematical-notebook.v1' : 'kp.fraction-notebook.v3') + (documentId ? `:${documentId}` : '');
+const documentParam = mathModule ? new URLSearchParams(location.search).get('document') : null;
 let notebook = mathModule?.seed ?? importFractionReading(canonical).notebook;
-if (documentId && mathModule && 'freshMatrixNotebook' in mathModule) notebook = mathModule.freshMatrixNotebook(notebook, documentId);
+let address: ReturnType<typeof mathDocument> | undefined;
+try {
+  const documentId = documentParam !== null ? uuid(documentParam) : undefined;
+  if (mathModule) {
+    address = mathDocument(mathModule.kind, mathModule.seed.id, documentId);
+    if (documentId && documentId !== mathModule.seed.id) {
+      notebook = 'freshMatrixNotebook' in mathModule
+        ? mathModule.freshMatrixNotebook(notebook, documentId)
+        : mathModule.prepare(await savedFractionDraft(address.database, documentId)).notebook;
+    }
+  }
+} catch (error) {
+  const back = el('a', '', 'Open the default notebook');
+  back.href = `?notebook=${mathModule!.kind}`;
+  root.replaceChildren(el('p', '', String(error)), back);
+  return;
+}
+const storageKey = address?.recovery ?? 'kp.fraction-notebook.v3';
 let lastValid = notebook;
 let store: Awaited<ReturnType<typeof openFractionDraft>> | undefined;
 const tab = notebookTab();
 let durableError: string | undefined;
 try {
-  store = mathModule ? await openFractionDraft(notebook, (notebookKind === 'composition' ? 'kp-composition-notebook-v1' : notebookKind === 'projection' ? 'kp-projection-notebook-v1' : notebookKind === 'matrix' ? 'kp-matrix-notebook-v1' : 'kp-mathematical-notebook-v1') + (documentId ? `:${documentId}` : ''), null) : await openFractionDraft(notebook);
+  store = address ? await openFractionDraft(notebook, address.database, null) : await openFractionDraft(notebook);
   const saved = await store.read();
   notebook = saved.draft; lastValid = saved.lastValid;
 } catch (error) { durableError = `Saved content has not been overwritten. ${String(error)}`; }
@@ -68,7 +87,7 @@ let inspector: ReturnType<typeof mountInspector> | undefined;
 let structure: ReturnType<typeof mountStructureControls> | undefined;
 let revision: ReturnType<typeof import('./contextual-revision.ts').mountContextualRevision> | undefined;
 let matrixRevision: ReturnType<typeof import('./matrix-revision.ts').mountMatrixRevision> | undefined;
-let matrixImport: ReturnType<typeof import('./matrix-notebook-import.ts').mountMatrixImport> | undefined;
+let mathImport: ReturnType<typeof import('./math-notebook-import.ts').mountMathImport> | undefined;
 const matrixReuseAbort = new AbortController();
 registry.add({ id: 'notebook.new-matrix', title: 'New independent matrix notebook', category: 'Notebook', scope: 'notebook',
   run: async () => { await writes.requireSaved(); location.assign(`/experiments/fraction-notebook/?notebook=matrix&document=${newId()}`); } });
@@ -371,7 +390,12 @@ if (notebookKind === 'matrix') {
   }
 }
 void (async () => { if (lastValid.revision !== notebook.revision) await prepare(lastValid, true); if (!disposed) { if (pendingSource()) pendingMessage(); else await prepare(); } })();
-if (notebookKind === 'matrix') void import('./matrix-reuse.ts').then(async ({ mountMatrixReuse }) => {
+if (mathModule) void (async () => {
+  const { mountMathImport } = await import('./math-notebook-import.ts');
+  if (disposed) return;
+  mathImport = mountMathImport(workspace, registry, mathModule.kind, mathModule.seed.id, writes.requireSaved, message => reportStatus(message, 'invalid'));
+  if (notebookKind !== 'matrix') return;
+  const { mountMatrixReuse } = await import('./matrix-reuse.ts');
   if (disposed) return;
   await mountMatrixReuse(workspace, editor.view, notebook, registry, writes.requireSaved, message => reportStatus(message, 'valid'), matrixReuseAbort.signal);
   if (disposed) return;
@@ -388,9 +412,8 @@ if (notebookKind === 'matrix') void import('./matrix-reuse.ts').then(async ({ mo
       if (latest) send({ kind: 'apply', value: latest.value });
       setEditing(previewWasEditing); previewWasEditing = undefined;
     } });
-  const { mountMatrixImport } = await import('./matrix-notebook-import.ts');
-  if (!disposed) { matrixImport = mountMatrixImport(workspace, registry, mathModule!.seed.id, message => reportStatus(message, 'invalid')); workspace.dataset['matrixStudio'] = 'ready'; }
-}).catch(error => { if (!disposed) reportStatus(String(error), 'invalid'); });
+  workspace.dataset['matrixStudio'] = 'ready';
+})().catch(error => { if (!disposed) reportStatus(String(error), 'invalid'); });
 const exit = bindNotebookExit(window, [
   // Retire command resolution before child owners remove commands or nodes.
   () => { disposed = true; registry.dispose(); },
@@ -401,7 +424,7 @@ const exit = bindNotebookExit(window, [
   () => document.removeEventListener('focusin', rememberFocus),
   () => document.removeEventListener('pointerdown', dismissMenus),
   () => document.removeEventListener('keydown', dismissMenus),
-  () => matrixRevision?.dispose(), () => matrixImport?.dispose(), () => revision?.dispose(),
+  () => matrixRevision?.dispose(), () => mathImport?.dispose(), () => revision?.dispose(),
   () => mathLibrary.dispose(), () => matrixInsertion?.dispose(), () => mathDiscovery?.dispose(),
   () => vimCoverage.dispose(), () => commandPicker.dispose(), () => picker.dispose(),
   () => modeline.dispose(), () => chat.dispose(), () => windows.dispose(),
@@ -410,3 +433,4 @@ const exit = bindNotebookExit(window, [
   () => { void writes.pending.finally(() => store?.close()); }
 ]);
 import.meta.hot?.dispose(exit);
+}

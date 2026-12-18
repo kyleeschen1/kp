@@ -33,6 +33,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T15:41:17.571Z"
+    },
+    {
+      "command": "npm run check:notebook-authoring",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T15:45:45.294Z"
     }
   ]
 }

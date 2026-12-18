@@ -54,7 +54,8 @@
     {
       "id": "libraries",
       "title": "Simplify shared notebook and playback boundaries",
-      "status": "planned"
+      "summary": "All four math editors validate and locate portable notebooks through one boundary. Conflict and closure checks pass. Browser file import remains for the isolated canary.",
+      "status": "complete"
     },
     {
       "id": "render",

@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { parseNotebookArgs } from '../scripts/author-notebook.ts';
 import { cpus } from 'node:os';
 
 const url = '/experiments/fraction-notebook/?notebook=quadratic';
@@ -264,4 +265,23 @@ test('cost: complete loaded imports, numeric draft latency and tangent frames ha
   console.log(JSON.stringify({ ...report, requests: report.requests.length }));
   expect(report.requests.filter(path => /graph-3d|animation-catalogue|mathjs/.test(path))).toEqual([]);
   expect(report.draftToNextFrameMs.p95).toBeLessThan(250); expect(report.playbackFrameMs.p95).toBeLessThan(33); expect(report.metadataMatchMs.p95).toBeLessThan(50);
+});
+
+test('portable tangent notebook reopens by ID without replacing the default or seeding missing links', async ({ page }) => {
+  const doc = parseNotebookArgs(['tangent', '1,0,1,-1', 'Where is contact?', 'Return to the curve']);
+  const href = url + '&document=' + doc.id;
+  await page.goto(href);
+  await expect(page.getByText(/unavailable here/)).toBeVisible();
+  await page.getByRole('link', { name: 'Open the default notebook' }).click();
+  await expect(page.getByLabel('Import quadratic notebook JSON')).toBeAttached();
+  const choosing = page.waitForEvent('filechooser');
+  await command(page, 'notebook.import-quadratic');
+  await (await choosing).setFiles({ name: 'lesson.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(doc)) });
+  await expect(page).toHaveURL(href);
+  const prompt = page.getByText('Where is contact?', { exact: true }).first();
+  await expect(prompt).toBeVisible();
+  await page.reload();
+  await expect(prompt).toBeVisible();
+  await ready(page);
+  await expect(prompt).toHaveCount(0);
 });

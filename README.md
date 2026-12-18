@@ -24,9 +24,12 @@ npm run --silent author:notebook -- matrix 2,-1,1,2,1,2 \
 ```
 
 Each invocation creates an independent document. Reopen the saved file to
-continue editing it. In the matrix notebook use **Ctrl-X Ctrl-X** and
-**Open exported matrix notebook JSON**. Existing saved edits take priority
-if the same ID already has different content.
+continue editing it. Open `/experiments/fraction-notebook/?notebook=matrix`
+or replace `matrix` with `composition`, `projection` or `quadratic`. Derivatives
+and tangents use the quadratic editor. Press **Ctrl-X Ctrl-X**, search for
+**Open exported** and select the matching JSON file. Bookmark the resulting
+document URL for local return. The file travels across machines, the URL
+alone does not. A conflicting saved draft blocks import.
 
 | First argument | Values in order |
 |---|---|

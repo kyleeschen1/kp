@@ -25,6 +25,13 @@ async function readExisting(name: string): Promise<unknown> {
     };
   });
 }
+// An import URL alone cannot create a new document from the demo fixture.
+export async function savedFractionDraft(name: string, id: FractionNotebook['id']) {
+  const value = await readExisting(name);
+  if (value === undefined) throw new Error('This notebook is unavailable here. Open its JSON file in the matching notebook.');
+  return readStoredDraft(value, id).draft;
+}
+
 export async function openFractionDraft(seed: FractionNotebook, name = 'kp-fraction-notebook-v3', legacyName: string | null = 'kp-fraction-notebook-v2') {
   const parse = (value: unknown) => readStoredDraft(value, seed.id);
   const existing = await readExisting(name);
