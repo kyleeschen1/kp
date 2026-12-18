@@ -195,6 +195,18 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T20:39:11.054Z"
+    },
+    {
+      "command": "npm run --silent author:journey -- --evidence linear",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:41:37.339Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:41:39.744Z"
     }
   ]
 }

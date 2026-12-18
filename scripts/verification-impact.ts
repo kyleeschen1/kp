@@ -459,7 +459,7 @@ const rules: readonly KpVerificationRule[] = [
       "src/fraction-notebook/journey-search.ts", "src/fraction-notebook/journey-proposal.ts",
       "src/fraction-notebook/journey-practice.ts", "src/fraction-notebook/journey-attempts.ts",
       "src/fraction-notebook/journey-place.ts", "src/fraction-notebook/journey-return.ts", "scripts/author-journey.ts"].includes(path) ||
-      /^content\/authoring\/journeys\/[a-z-]+\.ts$/.test(path) || /^tests\/fraction-notebook-journey-[a-z-]+\.test\.ts$/.test(path),
+      /^content\/authoring\/journeys\/(?:(?:evidence|practice)\/)?[a-z-]+\.ts$/.test(path) || /^tests\/fraction-notebook-journey-[a-z-]+\.test\.ts$/.test(path),
     checks: [checks.journeys, checks.readingTypes, checks.typecheck, checks.test, checks.build],
     reason: "Run the connected notebook checks on the selected boundary. Unmatched changes retain full integration."
   },

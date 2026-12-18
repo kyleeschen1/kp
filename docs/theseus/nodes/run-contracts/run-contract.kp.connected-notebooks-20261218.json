@@ -90,7 +90,8 @@
     {
       "id": "linear",
       "title": "Test information recovery and change of basis",
-      "status": "planned"
+      "summary": "Exhausted all 625 matrices with entries from minus two through two and nine inputs under five basis pairs. Separate unreachable outputs, lines, plane and unique recovery. 40 journey checks, 12 targeted linear tests, 25 import checks and five type targets passed.",
+      "status": "complete"
     },
     {
       "id": "eigen",

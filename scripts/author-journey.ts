@@ -18,12 +18,20 @@ export async function loadGuide(id: string) {
   return result;
 }
 
-async function guideKeys() {
-  return (await readdir(directory)).filter(n => /^[a-z][a-z0-9-]*\.ts$/.test(n)).sort().map(n => n.slice(0, -3));
+async function guideKeys(folder = directory) {
+  return (await readdir(folder)).filter(n => /^[a-z][a-z0-9-]*\.ts$/.test(n)).sort().map(n => n.slice(0, -3));
 }
 
 export async function authorJourney(args: readonly string[]): Promise<string> {
   const [id, option] = args;
+  if (id === '--evidence') {
+    const folder = new URL('evidence/', directory), keys = await guideKeys(folder);
+    if (!option) return keys.join('\n');
+    if (args.length !== 2 || !keys.includes(option))
+      throw new JourneyGap('missing-passage', 'Choose a checked example listed by --evidence.');
+    const evidence: unknown = (await import(new URL(option + '.ts', folder).href)).default;
+    return JSON.stringify(evidence, null, 2);
+  }
   if (id === '--open' && option) {
     const file = await stat(option);
     if (!file.isFile() || file.size > 5000000) throw new JourneyGap('invalid-transfer', 'Choose a guide under five megabytes.');
@@ -36,7 +44,7 @@ export async function authorJourney(args: readonly string[]): Promise<string> {
     for (const key of keys) sources.push((await loadGuide(key)).journey);
     return JSON.stringify(exampleIndex(sources).find(args.slice(1).join(' ')), null, 2);
   }
-  if (!id) throw new JourneyGap('invalid-guide', 'Use --list, --find <question> or supply a guide key.');
+  if (!id) throw new JourneyGap('invalid-guide', 'Use --list, --find <question>, --evidence or supply a guide key.');
   return formatJourney(await loadGuide(id), args.slice(1));
 }
 
