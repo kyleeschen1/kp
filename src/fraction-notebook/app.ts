@@ -89,7 +89,7 @@ async function bootNotebook() {
   let revision: ReturnType<typeof import('./contextual-revision.ts').mountContextualRevision> | undefined;
   let matrixRevision: ReturnType<typeof import('./matrix-revision.ts').mountMatrixRevision> | undefined;
   let mathImport: ReturnType<typeof import('./math-notebook-import.ts').mountMathImport> | undefined;
-  const matrixReuseAbort = new AbortController();
+  const reuseAbort = new AbortController();
   registry.add({ id: 'notebook.new-matrix', title: 'New independent matrix notebook', category: 'Notebook', scope: 'notebook',
     run: async () => { await writes.requireSaved(); location.assign(`/experiments/fraction-notebook/?notebook=matrix&document=${newId()}`); } });
   if (notebookKind === 'matrix' && new URLSearchParams(location.search).has('returnNotebook')) registry.add({
@@ -403,10 +403,16 @@ async function bootNotebook() {
     const { mountMathImport } = await import('./math-notebook-import.ts');
     if (disposed) return;
     mathImport = mountMathImport(workspace, registry, mathModule.kind, mathModule.seed.id, writes.requireSaved, message => reportStatus(message, 'invalid'));
+    if (notebookKind === 'quadratic') {
+      const { mountQuadraticReuse } = await import('./quadratic-reuse.ts');
+      if (!disposed) await mountQuadraticReuse(editor.view, notebook.id, registry, writes.requireSaved,
+        message => reportStatus(message, 'valid'), reuseAbort.signal);
+      return;
+    }
     if (notebookKind !== 'matrix') return;
     const { mountMatrixReuse } = await import('./matrix-reuse.ts');
     if (disposed) return;
-    await mountMatrixReuse(workspace, editor.view, notebook, registry, writes.requireSaved, message => reportStatus(message, 'valid'), matrixReuseAbort.signal);
+    await mountMatrixReuse(workspace, editor.view, notebook, registry, writes.requireSaved, message => reportStatus(message, 'valid'), reuseAbort.signal);
     if (disposed) return;
     const { mountMatrixRevision } = await import('./matrix-revision.ts');
     if (disposed) return;
@@ -427,8 +433,8 @@ async function bootNotebook() {
     // Retire command resolution before child owners remove commands or nodes.
     () => { disposed = true; registry.dispose(); },
     () => { clearTimeout(timer); request?.abort(); },
-    // This signal also owns a reuse panel already mounted before shutdown.
-    () => matrixReuseAbort.abort(),
+    // This signal also owns reuse commands already mounted before shutdown.
+    () => reuseAbort.abort(),
     () => window.removeEventListener('message', onMessage),
     () => document.removeEventListener('focusin', rememberFocus),
     () => document.removeEventListener('pointerdown', dismissMenus),

@@ -169,22 +169,29 @@ test('tangent dragging commits once, Escape cancels, and clock reversal and inte
   await tangent.getByRole('button', { name: 'Reverse', exact: true }).click(); await expect(contact).toHaveAttribute('data-x', '-4');
 });
 
-test('copy creates an independent source, while Graph preserves the original resource', async ({ page }) => {
-  await ready(page); const original = await source(page).getAttribute('data-math-resource');
-  await source(page).locator('.fn-math-heading').click();
+async function pasteSelectedMath(page: Page, afterProse = false) {
   const editor = page.getByLabel('Mathematical notebook', { exact: true }); await editor.focus();
   const copied = await editor.evaluate(el => {
     const event = new ClipboardEvent('copy', { bubbles: true, cancelable: true, clipboardData: new DataTransfer() }); el.dispatchEvent(event);
     return { html: event.clipboardData?.getData('text/html') ?? '', text: event.clipboardData?.getData('text/plain') ?? '' };
   });
   expect(copied.html).toContain('data-math-resource');
-  await editor.press('G'); await editor.press('A');
+  if (afterProse) await editor.locator('.fn-block-content p').last().click();
+  else await editor.press('G');
+  // The native editor deliberately ignores paste events in Normal mode.
+  await editor.press('A');
   await editor.evaluate((el, copied) => {
     // Firefox supplies its own transfer object for synthetic clipboard events.
     const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: new DataTransfer() });
     if (!event.clipboardData) throw new Error('Missing clipboard transfer');
     event.clipboardData.setData('text/html', copied.html); event.clipboardData.setData('text/plain', copied.text); el.dispatchEvent(event);
   }, copied);
+}
+
+test('copy creates an independent source, while Graph preserves the original resource', async ({ page }) => {
+  await ready(page); const original = await source(page).getAttribute('data-math-resource');
+  await source(page).locator('.fn-math-heading').click();
+  await pasteSelectedMath(page);
   const equations = page.locator('[data-math-kind=quadratic][data-math-view=equation]'); await expect(equations).toHaveCount(2);
   expect(await equations.last().getAttribute('data-math-resource')).not.toBe(original);
   await equations.last().getByRole('textbox', { name: 'c', exact: true }).fill('5');
@@ -306,3 +313,65 @@ for (const [host, example] of [
     expect(errors).toEqual([]);
   });
 }
+
+test('a published quadratic feeds another notebook without sharing unrelated edits or following a pinned revision', async ({ page, context }) => {
+  test.setTimeout(75000);
+  const errors: string[] = [];
+  const other = await context.newPage();
+  for (const tab of [page, other]) tab.on('pageerror', e => errors.push(e.message));
+  await ready(page);
+  const original = source(page), a = original.getByRole('textbox', { name: 'a', exact: true });
+  const publish = async (value: string) => {
+    await a.fill(value);
+    await original.locator('.fn-math-heading').click();
+    await command(page, 'math.publish-quadratic');
+  };
+  await publish('1');
+  await ready(other);
+  const target = parseNotebookArgs(['quadratic', '2,0,1', 'Where did the curve go?', 'Check the coefficients.']);
+  const choosing = other.waitForEvent('filechooser');
+  await command(other, 'notebook.import-quadratic');
+  await (await choosing).setFiles({ name: 'target.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(target)) });
+  await expect(other).toHaveURL(url + '&document=' + target.id);
+  await expect(other.locator('.fn-status')).toHaveAttribute('data-state', 'valid');
+  await command(other, 'math.derive-published');
+  const dependent = other.locator('[data-math-kind=derivative]').filter({ hasText: /live|pinned/ });
+  const relation = dependent.locator('.fn-math-relation');
+  await expect(relation).toContainText('live · revision 1');
+  const id = await dependent.getAttribute('data-cell-id');
+  await dependent.locator('.fn-math-heading').click();
+  await pasteSelectedMath(other, true);
+  const independent = other.locator('[data-math-kind=derivative]').filter({ hasNotText: /live|pinned/ });
+  await expect(independent).toHaveCount(1);
+  const separateExpression = await independent.locator('.katex-html').textContent();
+  const local = source(other).getByRole('textbox', { name: 'b', exact: true });
+  await local.fill('7');
+  await publish('3');
+  await expect(relation).toContainText('live · revision 2');
+  await expect(dependent.locator('.katex-html')).toContainText('6');
+  await command(other, 'notebook.undo');
+  await expect(relation).toContainText('live · revision 1');
+  await other.bringToFront();
+  await expect(local).toHaveValue('7');
+  await command(other, 'notebook.redo');
+  await expect(relation).toContainText('live · revision 2');
+  await dependent.locator('.fn-math-heading').click();
+  await expect(dependent).toHaveClass(/ProseMirror-selectednode/);
+  await command(other, 'math.derivative-mode');
+  await expect(relation).toContainText('pinned · revision 2');
+  await publish('4');
+  await expect(other.locator('.fn-status')).toHaveAttribute('data-state', 'valid');
+  await other.reload(); await expect(relation).toContainText('pinned · revision 2');
+  await dependent.locator('.fn-math-heading').click();
+  await command(other, 'math.derivative-mode');
+  await expect(relation).toContainText('live · revision 3');
+  await expect(dependent.locator('.katex-html')).toContainText('8');
+  await original.locator('.fn-math-heading').click();
+  await command(page, 'math.withdraw-quadratic');
+  await expect(other.locator('.fn-status')).toContainText('withdrawn');
+  await expect(independent.locator('.katex-html')).toHaveText(separateExpression!);
+  await expect(dependent).toHaveAttribute('data-cell-id', id!);
+  await expect(local).toHaveValue('7');
+  await expect(relation).toContainText('live · revision 3');
+  expect(errors).toEqual([]);
+});

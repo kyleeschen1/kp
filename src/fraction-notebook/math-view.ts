@@ -56,6 +56,13 @@ export function createMathNodeView(initial: ProseNode, owner: MathViewOwner, edi
   heading.append(label, relation); body.append(formula, controls, graphHost, formsHost, legend, diagnostics, toolbar); dom.append(heading, body);
   const select = () => owner.select(cell.id);
   dom.addEventListener('pointerdown', select, true); dom.addEventListener('focusin', select);
+  // An editable paragraph next to an atomic object can reclaim the browser
+  // caret after pointerdown. Commit a heading click to the object itself so
+  // opening the command picker captures the same selection in Insert mode.
+  if (editable) heading.addEventListener('mousedown', event => {
+    if (event.button !== 0 || (event.target instanceof Element && event.target.closest('button'))) return;
+    event.preventDefault(); dom.focus({ preventScroll: true }); select();
+  });
   dom.addEventListener('keydown', event => {
     if (editable && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); event.stopPropagation(); owner.undo(event.shiftKey); }
     if (event.key === 'Escape' && event.target instanceof HTMLInputElement) { event.preventDefault(); owner.cancelPreview(); dom.focus(); }
@@ -70,7 +77,8 @@ export function createMathNodeView(initial: ProseNode, owner: MathViewOwner, edi
     dom.dataset['mathKind'] = resource.kind; dom.dataset['mathView'] = cell.view; dom.dataset['folded'] = String(cell.folded);
     dom.setAttribute('aria-label', `${resource.name} ${resource.kind} ${cell.view}`); dom.dataset['resourceRevision'] = String(resource.revision);
     label.textContent = `${resource.name} · ${resource.kind === 'quadratic' ? 'polynomial' : resource.kind}`;
-    relation.textContent = resource.kind === 'quadratic' ? '' : `from ${source.name}`;
+    relation.textContent = resource.kind === 'quadratic' ? '' : resource.kind === 'derivative' && resource.binding
+      ? `from ${source.name} · ${resource.binding.mode} · revision ${resource.binding.revision}` : `from ${source.name}`;
     const error = mathDraftError(resource) ?? mathDraftError(source); diagnostics.textContent = error ?? '';
     const fold = heading.querySelector('button'); if (fold) { fold.textContent = cell.folded ? '▸' : '▾'; fold.setAttribute('aria-expanded', String(!cell.folded)); }
     body.hidden = cell.folded;

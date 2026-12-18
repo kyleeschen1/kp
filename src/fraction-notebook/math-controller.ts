@@ -147,7 +147,8 @@ export function createMathematicalExtension(initial: FractionNotebook, registry:
       if (!tr.docChanged) return true;
       try {
         const value = mathematicsIn(tr.doc);
-        const resources = new Set(value.resources.map(resource => resource.id)); let valid = true;
+        const snapshots = new Set(value.resources.flatMap(r => r.kind === 'derivative' && r.binding ? [r.source] : []));
+        const resources = new Set(value.resources.map(r => r.id).filter(id => !snapshots.has(id))); let valid = true;
         tr.doc.descendants(node => { if (node.type.name === 'mathObject' && !resources.has(node.attrs['resource'])) valid = false; });
         if (!valid) throw new Error('A mathematical view cannot lose its source.'); return true;
       } catch (error) { report(String(error)); return false; }
@@ -174,8 +175,16 @@ export function createMathematicalExtension(initial: FractionNotebook, registry:
         const existing = replacements.get(id); if (existing) return existing;
         const resource = find(id); if (!resource) throw new Error('This clipboard object comes from another notebook. Import its resource JSON before pasting.');
         const fresh = newId(); replacements.set(id, fresh);
-        additions.push(resource.kind === 'quadratic' ? { ...resource, id: fresh, revision: 0 }
-          : { ...resource, id: fresh, revision: 0, source: copy(resource.source) }); return fresh;
+        if (resource.kind === 'quadratic') additions.push({ ...resource, id: fresh, revision: 0 });
+        else {
+          const source = copy(resource.source);
+          // An ordinary paste copies the last local mathematics. Following
+          // future publications requires an explicit derivation command.
+          if (resource.kind === 'derivative')
+            additions.push({ id: fresh, revision: 0, source, name: resource.name, kind: resource.kind, recipe: resource.recipe });
+          else additions.push({ ...resource, id: fresh, revision: 0, source });
+        }
+        return fresh;
       };
       const visit = (node: ProseNode): ProseNode => {
         if (node.type.name === 'mathObject') {

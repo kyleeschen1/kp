@@ -30,6 +30,7 @@ function assertPublic({ guide, notebooks }: Journey) {
     }
     for (const r of doc.mathematics?.resources ?? []) {
       const title = r.kind === 'quadratic' ? 'f' : r.kind === 'derivative' ? 'f′' : 'T_f';
+      if (r.kind === 'derivative' && r.binding) privateSource();
       if (mathDraftError(r) || !resources.has(r.id) || r.name !== title) privateSource();
     }
     for (const d of doc.matrixResources ?? []) {

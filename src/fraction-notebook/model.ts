@@ -145,6 +145,10 @@ export function readNotebook(value: unknown): FractionNotebook {
   });
   if (cells.filter(c => c.type === 'story').length > 1) return fail('This exemplar supports at most one fractional animation.');
   if (cells.filter(c => c.type === 'articleHeader').length > 1 || cells.some((c, i) => c.type === 'articleHeader' && i !== 0)) return fail('An optional article header belongs at the beginning.');
+  for (const r of mathematics?.resources ?? []) if (r.kind === 'derivative' && r.binding) {
+    if (r.binding.owner === uuid(data['id']) || cells.some(c => c.type === 'mathObject' && c.resource === r.source))
+      return fail('A linked derivative uses its own uneditable snapshot from a different notebook.');
+  }
   const matrixBindings = data['matrixBindings'] === undefined ? undefined : readMatrixBindings(data['matrixBindings'], matrixResources ?? []);
   const matrixNotes = data['matrixNotes'] === undefined ? undefined : readMatrixNotes(data['matrixNotes'], matrixResources ?? []);
   if ((matrixBindings || matrixNotes) && !matrixResources) return fail('Matrix dependencies and notes require matrix resources.');

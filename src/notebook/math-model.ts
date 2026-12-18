@@ -1,3 +1,4 @@
+import { sha256 } from '../kernel/sha256.ts';
 import { uuid, newId, NotebookGap, type UUID } from './model.ts';
 import { coefficientLimit, tangentLimit, type QuadraticCoefficients } from '../math/authoring/quadratic-contract.ts';
 
@@ -6,7 +7,12 @@ interface Resource { readonly id: UUID; readonly revision: number; readonly name
 export interface QuadraticResource extends Resource {
   readonly kind: 'quadratic'; readonly coefficients: QuadraticCoefficients; readonly draft: CoefficientDraft;
 }
+export interface QuadraticBinding {
+  readonly owner: UUID; readonly source: UUID; readonly revision: number;
+  readonly digest: string; readonly mode: 'live' | 'pinned';
+}
 export interface DerivativeResource extends Resource {
+  readonly binding?: QuadraticBinding;
   readonly kind: 'derivative'; readonly source: UUID; readonly recipe: 'quadratic.derivative@1';
 }
 export interface TangentResource extends Resource {
@@ -48,6 +54,21 @@ export function readMathViewport(raw: unknown): MathViewport {
   };
   return { x: domain(value['x'], 'x'), y: domain(value['y'], 'y') };
 }
+// A linked derivative still runs the single local derivative recipe. Bind
+// its private source snapshot by content, independent of the local UUID.
+export function quadraticDigest(r: QuadraticResource) {
+  const { a, b, c } = r.coefficients;
+  return sha256(JSON.stringify([r.name, r.revision, a, b, c, r.draft.a, r.draft.b, r.draft.c]));
+}
+function readBinding(raw: unknown, id: UUID): QuadraticBinding {
+  const data = record(raw, id);
+  keys(data, ['owner', 'source', 'revision', 'digest', 'mode'], id);
+  const mode = data['mode'], digest = data['digest'], revision = data['revision'];
+  if ((mode !== 'live' && mode !== 'pinned') || typeof digest !== 'string' || !/^[a-f0-9]{64}$/.test(digest)
+    || typeof revision !== 'number' || !Number.isSafeInteger(revision) || revision < 1)
+    return gap('invalid-math-dependency', id, 'Restore a published quadratic revision and mode.');
+  return { owner: uuid(data['owner']), source: uuid(data['source']), revision, digest, mode };
+}
 export function readNotebookMathematics(raw: unknown): NotebookMathematics {
   const value = record(raw, 'mathematics'); keys(value, ['schemaVersion', 'resources'], 'mathematics');
   if (value['schemaVersion'] !== 1 || !Array.isArray(value['resources']) || value['resources'].length > 32)
@@ -74,9 +95,10 @@ export function readNotebookMathematics(raw: unknown): NotebookMathematics {
     if (v['kind'] !== 'derivative' && v['kind'] !== 'tangent') return gap('unsupported-math-resource', id, 'Choose a quadratic, its derivative or its tangent.');
     const source = uuid(v['source']);
     if (v['kind'] === 'derivative') {
-      keys(v, ['id', 'revision', 'name', 'kind', 'source', 'recipe'], id);
+      const linked = Object.hasOwn(v, 'binding');
+      keys(v, ['id', 'revision', 'name', 'kind', 'source', 'recipe', ...(linked ? ['binding'] : [])], id);
       if (v['recipe'] !== 'quadratic.derivative@1') return gap('unavailable-math-recipe', id, 'Restore the registered quadratic.derivative@1 recipe.');
-      return { ...base, kind: 'derivative', source, recipe: 'quadratic.derivative@1' };
+      return { ...base, kind: 'derivative', source, recipe: 'quadratic.derivative@1', ...(linked ? { binding: readBinding(v['binding'], id) } : {}) };
     }
     keys(v, ['id', 'revision', 'name', 'kind', 'source', 'recipe', 'at', 'draftAt'], id);
     if (v['recipe'] !== 'quadratic.tangent@1') return gap('unavailable-math-recipe', id, 'Restore the registered quadratic.tangent@1 recipe.');
@@ -88,7 +110,12 @@ export function readNotebookMathematics(raw: unknown): NotebookMathematics {
     const source = resources.find(candidate => candidate.id === r.source);
     // The finite recipe family only accepts source quadratics. This also makes
     // cycles and silent derivative-of-derivative coercions unrepresentable.
-    if (source?.kind !== 'quadratic') gap('invalid-math-dependency', r.id, 'The recipe requires a quadratic resource in this notebook.');
+    if (source?.kind !== 'quadratic') return gap('invalid-math-dependency', r.id, 'The recipe requires a quadratic resource in this notebook.');
+    if (r.kind === 'derivative' && r.binding) {
+      if (r.binding.source === source.id || r.binding.digest !== quadraticDigest(source) || mathDraftError(source)
+        || resources.some(other => other !== r && other.kind !== 'quadratic' && other.source === r.source))
+        return gap('invalid-math-dependency', r.id, 'Retain a separate, unmodified snapshot of the published quadratic.');
+    }
   }
   return { schemaVersion: 1, resources };
 }

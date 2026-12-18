@@ -60,7 +60,8 @@
     {
       "id": "reuse",
       "title": "Derive a quadratic across notebooks and compare matrix reuse",
-      "status": "planned"
+      "summary": "The existing derivative recipe now accepts a validated private quadratic snapshot from another notebook. Local publication and pin changes use the existing command registry, atomic storage and native undo. Withdrawal, invalid or older revisions preserve the last admitted source. Twenty journey, 79 authoring and 25 import cases plus 12 targeted TypeScript files passed.",
+      "status": "complete"
     },
     {
       "id": "revision",
