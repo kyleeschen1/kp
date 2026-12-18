@@ -78,3 +78,17 @@ test('private attempts reopen after reload, reject a competing refinement and ca
   expect(result).toEqual({ refused: true, original: 'Private first question', revision: 'How did I know to eliminate y?',
     requestedAfter: ['hint'], remaining: 0 });
 });
+
+test('the two-sensor question opens a real column player from a portable matrix notebook', async ({ page }, info) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const columns = await openPassage(page, 'sensors', 'two-sensors');
+  const slider = columns.getByLabel('Animation position', { exact: true });
+  await expect(slider).toBeVisible({ timeout: 20000 });
+  await expect(columns).toContainText('(3, 3)');
+  await slider.fill('0.5');
+  await expect(slider).toHaveValue('0.5');
+  await columns.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: info.outputPath('two-sensors.png') });
+  expect(errors).toEqual([]);
+});

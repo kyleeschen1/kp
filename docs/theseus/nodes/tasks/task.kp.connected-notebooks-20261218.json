@@ -225,6 +225,24 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T20:45:45.810Z"
+    },
+    {
+      "command": "npm run --silent author:journey -- sensors",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:47:53.041Z"
+    },
+    {
+      "command": "npm run visual:journey-guides -- --grep \"two-sensor\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:47:53.910Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:47:56.190Z"
     }
   ]
 }

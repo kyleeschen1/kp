@@ -108,7 +108,8 @@
     {
       "id": "sensors",
       "title": "Reuse the collision passage in a measurement guide",
-      "status": "planned"
+      "summary": "Shared inverse collision reasoning with fresh operands. Verified all five notebooks, exactly which changes disappear, the difference measurement and an invertible but sensitive mix. 51 checks and three focused TypeScript targets passed.",
+      "status": "complete"
     },
     {
       "id": "synthesis",
