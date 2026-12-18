@@ -543,3 +543,38 @@ Continue across completed packages. A tested change or a bounded investigation
 with a concrete disposition is the unit of rollback. Revisit resource-limited
 checks if conditions improve. Leave unsafe changes and unverified releases
 parked. Keep branch backups current and recover from the named contract.
+
+## December 18–19 · authoring acceleration round
+
+The user approved the ambitious portfolio on December 18. The 24-hour window
+ends December 19 at 15:28 UTC. Reserve the last hour for closeout. Use the
+existing stewardship branch, with one owner for integration and one heavy job
+at a time. Aim for several independent authoring workflows, measuring how
+many can use existing objects without a new renderer, route or stylesheet.
+The current matrix notebook on port 8000 remains the reference for human review.
+The candidate has its own isolated checks. No new visual language, branch
+merges, destructive cleanup, paid calls, deployment or platform migration.
+
+The following are ranked by leverage for the next author. Earlier measurements
+show repeated scans, shared-file collisions and expensive broad verification.
+Address those constraints first. Work on independent packages while awaiting
+any local gate. The discovery and journey proofs use the source inventory.
+Verification must cover changed contracts with focused tests and applicable
+types. Compare both callers of a shared mechanism. Every package has its
+own recoverable checkpoint, including tests or an evidence-backed disposition.
+Record costs, checks, and pending decisions in Theseus. Keep broad release
+gates intact. Park resource-limited browser work, including any change that
+requires it for promotion. Use remaining capacity for approved independent
+outcomes, then hand off even if capacity remains.
+
+- **graph** · Verify library and discovery imports from their actual entry points. Replace repeated parsing with reachable import checks. Compare all reference types, missing imports and cycles against full scans. Measure elapsed and peak memory on the same test paths.
+- **checks** · Make frequent checks inexpensive without losing release coverage. Use actual missed paths to improve verification selection. Establish a small named command for safe author feedback, separate expensive integration, test mixed and unknown changes.
+- **git** · Reconcile both candidate histories and verify recoverability. Verify live branch tips, classify overlapping files and test the matrix route assumption. Keep unique drafts and branch histories. Give the integrator an exact reconciliation order.
+- **author** · Measure the effort to customize existing explanations. Trace existing authoring examples from source to host, reader and derived output. Establish representative source-only variations using existing inputs. Preserve IDs, reuse and saved inputs.
+- **libraries** · Simplify shared notebook and playback boundaries. Consolidate repeated ownership or lifecycle code only for demonstrated callers. Prove independent imports, correct invalidation, context return and clean disposal.
+- **render** · Consolidate rendering or presentation with identical output. Trace presentation duplication across at least two readers or views. Keep semantic IDs, compiled output and existing styles. Require equivalence or retain the existing implementation.
+- **discover** · Make approved exemplars actionable from the existing library. Expose a compact verified route from a human question to an existing exemplar, its editable inputs and tests for LLM and human authors. Report unsupported cases explicitly.
+- **journeys** · Demonstrate reuse across five different author tasks. Exercise related math objects and content variants through the real notebook or publication contracts. Count authored changes versus renderer work. Include a negative and a return case.
+- **capacity** · Choose local or remote verification from measured costs. Profile dominant check costs, reduce repeated work, specify a reproducible clean-run path and evidence-based offload criteria. Keep independent changes separately reviewable.
+- **browser** · Verify compatibility of the changed paths on an isolated host. Run targeted browser canaries on the candidate for changed routes and KaTeX when pressure permits. Keep unresolved browser evidence open. No release inference.
+- **handoff** · Verify integration and give the author a recovery point. Check the combined candidate with serial tests and type checks within capacity, record outstanding gates and evidence, back up and update the review.

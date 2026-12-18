@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import {
+  collectKpTypescriptImportClosure,
   collectKpTypescriptImportGraph,
   extractKpTypescriptImportReferences,
   resolveKpTypescriptImportTarget
@@ -107,4 +108,26 @@ test("graph collection returns resolved edges and explicit unresolved locals", (
     graph.unresolvedLocalReferences.map(({ specifier, kind }) => ({ specifier, kind })),
     [{ specifier: "./missing.ts", kind: "runtime" }]
   );
+});
+
+test("focused import audits agree with the full graph through cycles and lazy or unresolved targets", context => {
+  const root = mkdtempSync(join(tmpdir(), "kp-closure-"));
+  context.after(() => rmSync(root, { recursive: true }));
+  mkdirSync(join(root, "src"));
+  for (const [name, source] of Object.entries({
+    "a.ts": 'import type { B } from "./b.js"; export * from "./c.ts";',
+    "b.ts": 'export type B = typeof import("./c.ts");',
+    "c.ts": 'void import("./a.ts"); require("./missing"); import "./card.css";',
+    "card.css": "body {}",
+    "outside.ts": 'import "./a.ts";'
+  })) writeFileSync(join(root, "src", name), source);
+  const full = collectKpTypescriptImportGraph(root);
+  const focused = collectKpTypescriptImportClosure(root, ["src/a.ts", "src/a.ts"]);
+  assert.deepEqual(focused.sourcePaths, ["src/a.ts", "src/b.ts", "src/c.ts"]);
+  for (const key of ["references", "localEdges", "unresolvedLocalReferences"] as const) {
+    assert.deepEqual(focused[key], full[key].filter(ref => ref.importer !== "src/outside.ts"));
+  }
+  assert.equal(focused.unresolvedLocalReferences.length, 1);
+  assert.throws(() => collectKpTypescriptImportClosure(root, []), /Supply/);
+  assert.throws(() => collectKpTypescriptImportClosure(root, ["src/missing.ts"]), /Unknown/);
 });

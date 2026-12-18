@@ -1,0 +1,87 @@
+{
+  "id": "run-contract.kp.authoring-day-20261218",
+  "kind": "run-contract",
+  "title": "Authoring acceleration and economical verification",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.authoring-day-20261218.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-16-kp-stewardship.md"
+    }
+  ],
+  "verification": [
+    "theseus workspace validate",
+    "npm run git:hygiene"
+  ],
+  "allowedWork": [
+    "December 18 approved nonvisual authoring and maintenance work with serial jobs and independent eligible packages"
+  ],
+  "disallowedWork": [
+    "No merges, paid calls, publishing, destructive cleanup, or new aesthetic treatment"
+  ],
+  "goal": "Reuse existing explanation mechanisms across independent author tasks and reduce routine verification overhead",
+  "target": "task.kp.authoring-day-20261218",
+  "slices": [
+    {
+      "id": "graph",
+      "title": "Verify library and discovery imports from their actual entry points",
+      "summary": "23 tests and 4 focused type targets passed. Full production graph matched every reachable reference and edge for 205 of 2694 sources in libraries and 5 in discovery. Under identical 208 MiB heap limits lane time fell from 5.33 to 1.18s and discovery 3.32 to 0.46s. No meaningful peak RSS reduction.",
+      "status": "complete"
+    },
+    {
+      "id": "checks",
+      "title": "Make frequent checks inexpensive without losing release coverage",
+      "status": "planned"
+    },
+    {
+      "id": "git",
+      "title": "Reconcile both candidate histories and verify recoverability",
+      "status": "planned"
+    },
+    {
+      "id": "author",
+      "title": "Measure the effort to customize existing explanations",
+      "status": "planned"
+    },
+    {
+      "id": "libraries",
+      "title": "Simplify shared notebook and playback boundaries",
+      "status": "planned"
+    },
+    {
+      "id": "render",
+      "title": "Consolidate rendering or presentation with identical output",
+      "status": "planned"
+    },
+    {
+      "id": "discover",
+      "title": "Make approved exemplars actionable from the existing library",
+      "status": "planned"
+    },
+    {
+      "id": "journeys",
+      "title": "Demonstrate reuse across five different author tasks",
+      "status": "planned"
+    },
+    {
+      "id": "capacity",
+      "title": "Choose local or remote verification from measured costs",
+      "status": "planned"
+    },
+    {
+      "id": "browser",
+      "title": "Verify compatibility of the changed paths on an isolated host",
+      "status": "planned"
+    },
+    {
+      "id": "handoff",
+      "title": "Verify integration and give the author a recovery point",
+      "status": "planned"
+    }
+  ]
+}

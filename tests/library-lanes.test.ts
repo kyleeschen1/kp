@@ -3,13 +3,26 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { loadConfigFromFile } from 'vite';
-import { collectKpTypescriptImportGraph } from '../scripts/typescript-import-extractor.ts';
+import { collectKpTypescriptImportClosure } from '../scripts/typescript-import-extractor.ts';
 import { auditLibraryLane, libraryLanes } from '../src/architecture/library-lanes.ts';
 import { resolveKpModuleOwnershipZone } from '../src/architecture/kp-module-ownership.ts';
 
 const root = resolve(import.meta.dirname, '..');
+// These checks inspect the same checkout without editing it. Keep one graph
+// for this test file only, so a later invocation always sees changed imports.
+const libraryCheckEntries = [
+  ...libraryLanes.map(lane => lane.entrypoint), 'src/math-resources/data-api.ts',
+  'src/experiments/matrix-column-combinations/embed.ts',
+  'src/experiments/matrix-column-combinations/linked-embed.ts',
+  'src/matrix-reference/app.ts'
+] as const;
+let snapshot: ReturnType<typeof collectKpTypescriptImportClosure> | undefined;
+function sourceGraph() {
+  return snapshot ??= collectKpTypescriptImportClosure(root, libraryCheckEntries);
+}
+
 test('each lane has standalone commands, strict distinct ports and a host-free transitive API', () => {
-  const graph = collectKpTypescriptImportGraph(root);
+  const graph = sourceGraph();
   const seen = new Set<string>(), queue = ['src/math-resources/data-api.ts'];
   while (queue.length) {
     const path = queue.pop()!; if (seen.has(path)) continue; seen.add(path);
@@ -57,7 +70,7 @@ test('quadratic data and evaluators are core; notebook application and chat rema
   assert.equal(resolveKpModuleOwnershipZone('src/notebook/view.ts')?.id, 'experiment');
 });
 test('the bounded column embed cannot pull experiment hosts or notebook state into playback', () => {
-  const graph = collectKpTypescriptImportGraph(root), seen = new Set<string>();
+  const graph = sourceGraph(), seen = new Set<string>();
   const queue = ['src/experiments/matrix-column-combinations/embed.ts', 'src/experiments/matrix-column-combinations/linked-embed.ts'];
   while (queue.length) {
     const path = queue.pop()!; if (seen.has(path)) continue; seen.add(path);
@@ -69,7 +82,7 @@ test('the bounded column embed cannot pull experiment hosts or notebook state in
     assert.equal(resolveKpModuleOwnershipZone(`src/experiments/matrix-column-combinations/${host}`)?.id, 'experiment');
 });
 test('the independent reference card has no transitive editor, chat or 3D host dependency', () => {
-  const graph = collectKpTypescriptImportGraph(root), seen = new Set<string>(), queue = ['src/matrix-reference/app.ts'];
+  const graph = sourceGraph(), seen = new Set<string>(), queue = ['src/matrix-reference/app.ts'];
   while (queue.length) {
     const path = queue.pop()!; if (seen.has(path)) continue; seen.add(path);
     assert.doesNotMatch(path, /src\/(fraction-notebook|editor-chat|editor|animation-player)\/|graph-3d/, path);

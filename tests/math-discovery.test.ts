@@ -3,7 +3,7 @@ import test from 'node:test';
 import { resolve } from 'node:path';
 import { CommandRegistry, available, unavailable, target, type Availability, type CommandHandle } from '../src/editor-commands/registry.ts';
 import { createRowPickerSession } from '../src/interaction/row-picker-session.ts';
-import { collectKpTypescriptImportGraph } from '../scripts/typescript-import-extractor.ts';
+import { collectKpTypescriptImportClosure } from '../scripts/typescript-import-extractor.ts';
 import { mathematicalOperations } from '../src/notebook/math-model.ts';
 import { captureMathematicalDiscovery, mathCapabilityCatalog, mathCapabilityReadiness, mathCapabilityState,
   type MathCapability, type MathDiscoverySelection } from '../src/math-discovery/public-api.ts';
@@ -163,8 +163,8 @@ test('the operation noun outranks an incidental mention in another command requi
 });
 
 test('discovery transitive imports contain no evaluator, host, DOM renderer or generated catalogue', () => {
-  const graph = collectKpTypescriptImportGraph(resolve(import.meta.dirname, '..'));
   const seen = new Set<string>(), pending = ['src/math-discovery/public-api.ts', 'src/math-discovery/library.ts'];
+  const graph = collectKpTypescriptImportClosure(resolve(import.meta.dirname, '..'), pending);
   while (pending.length) {
     const path = pending.pop()!; if (seen.has(path)) continue; seen.add(path);
     assert.doesNotMatch(path, /src\/(?:fraction-notebook|editor-chat|rendering|semantic-state|math|math-resources|animation-player)\//, path);

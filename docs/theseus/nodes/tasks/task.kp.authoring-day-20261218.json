@@ -1,0 +1,20 @@
+{
+  "id": "task.kp.authoring-day-20261218",
+  "kind": "task",
+  "title": "Reduce the work required for the next five technical explanations",
+  "status": "ready",
+  "domain": "kp",
+  "summary": "Approved December 18 authoring acceleration round",
+  "verification": [
+    "theseus workspace validate",
+    "npm run git:hygiene"
+  ],
+  "verificationRecords": [
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 scripts/typescript-import-extractor.test.ts tests/kp-typescript-import-graph.test.ts tests/library-lanes.test.ts tests/math-discovery.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T15:32:32.012Z"
+    }
+  ]
+}

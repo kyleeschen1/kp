@@ -112,31 +112,47 @@ export function collectKpTypescriptImportGraph(
   const sourcePaths = collectKpTypescriptSourcePaths(absoluteSourceRoot).map(
     (path) => repositoryRelative(absoluteRepositoryRoot, path)
   );
-  const references = sourcePaths.flatMap((importer) =>
-    extractKpTypescriptImportReferences(
-      importer,
-      readFileSync(resolve(absoluteRepositoryRoot, importer), "utf8")
-    )
-  );
+  return readGraph(absoluteRepositoryRoot, sourcePaths);
+}
+
+/** Same edge semantics as the repository graph. Follow all kinds of imports,
+ * including type references and lazy code, but parse only reachable sources. */
+export function collectKpTypescriptImportClosure(
+  repositoryRoot: string,
+  entries: readonly string[]
+): KpTypescriptImportGraph {
+  const root = resolve(repositoryRoot);
+  const sources = new Set(collectKpTypescriptSourcePaths(resolve(root, "src"))
+    .map(path => repositoryRelative(root, path)));
+  if (!entries.length) throw new Error("Supply a TypeScript source entry.");
+  for (const entry of entries) {
+    if (!sources.has(entry)) throw new Error(`Unknown TypeScript source entry: ${entry}`);
+  }
+  return readGraph(root, entries, sources);
+}
+
+function readGraph(root: string, entries: readonly string[], sources?: ReadonlySet<string>): KpTypescriptImportGraph {
+  const pending = new Set(entries);
+  const references: KpTypescriptImportReference[] = [];
   const localEdges: KpTypescriptImportEdge[] = [];
   const unresolvedLocalReferences: KpTypescriptImportReference[] = [];
-
-  for (const reference of references) {
-    if (!reference.specifier.startsWith(".")) continue;
-    const target = resolveKpTypescriptImportTarget(
-      absoluteRepositoryRoot,
-      reference.importer,
-      reference.specifier
-    );
-    if (target === undefined) {
-      unresolvedLocalReferences.push(reference);
-    } else {
-      localEdges.push(Object.freeze({ ...reference, target }));
+  // Set iteration includes newly reached modules and terminates on cycles.
+  for (const importer of pending) {
+    for (const reference of extractKpTypescriptImportReferences(importer, readFileSync(resolve(root, importer), "utf8"))) {
+      references.push(reference);
+      if (!reference.specifier.startsWith(".")) continue;
+      const target = resolveKpTypescriptImportTarget(root, importer, reference.specifier);
+      if (target === undefined) {
+        unresolvedLocalReferences.push(reference);
+      } else {
+        localEdges.push(Object.freeze({ ...reference, target }));
+        if (sources?.has(target)) pending.add(target);
+      }
     }
   }
 
   return Object.freeze({
-    sourcePaths: Object.freeze(sourcePaths),
+    sourcePaths: Object.freeze([...pending]),
     references: Object.freeze(references),
     localEdges: Object.freeze(localEdges),
     unresolvedLocalReferences: Object.freeze(unresolvedLocalReferences)
