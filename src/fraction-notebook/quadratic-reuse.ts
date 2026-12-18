@@ -2,7 +2,7 @@ import { closeHistory } from 'prosemirror-history';
 import { NodeSelection, type Transaction } from 'prosemirror-state';
 import type { EditorView } from 'prosemirror-view';
 import { available, target, unavailable, type CommandHandle, type CommandRegistry } from '../editor-commands/registry.ts';
-import { openLocalPublications } from '../notebook/local-publications.ts';
+import { openLocalPublications } from './local-publications.ts';
 import { newId, type UUID } from '../notebook/model.ts';
 import { defaultMathViewport, mathDraftError, type NotebookMathematics } from '../notebook/math-model.ts';
 import { notebookLimits } from './model.ts';

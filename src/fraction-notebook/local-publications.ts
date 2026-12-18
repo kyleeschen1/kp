@@ -1,4 +1,4 @@
-import { openAtomicRecord } from './atomic-record.ts';
+import { openAtomicRecord } from '../notebook/atomic-record.ts';
 
 // Publish one validated revision locally. Broadcast only invalidation, never
 // the source itself. Every receiver reads the committed IndexedDB value.

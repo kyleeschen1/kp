@@ -345,6 +345,36 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:06:53.154Z"
+    },
+    {
+      "command": "npm run check:architecture",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:09:14.617Z"
+    },
+    {
+      "command": "npm run check:architecture",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:09:15.461Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:09:16.086Z"
+    },
+    {
+      "command": "npm run typecheck:fraction-notebook",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:09:16.711Z"
+    },
+    {
+      "command": "npm run check:inference",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:09:17.332Z"
     }
   ]
 }

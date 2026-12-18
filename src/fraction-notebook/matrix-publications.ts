@@ -1,4 +1,4 @@
-import { openLocalPublications } from '../notebook/local-publications.ts';
+import { openLocalPublications } from './local-publications.ts';
 import { publishMatrix, readMatrixPublications, type MatrixNote } from './matrix-reuse-data.ts';
 import type { MatrixVectorDocument } from '../math-resources/data-api.ts';
 import type { UUID } from '../notebook/model.ts';
