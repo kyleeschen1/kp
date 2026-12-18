@@ -9,55 +9,83 @@ contract. Do not treat it as authority for this work.
 
 ## Try the connected notebooks
 
-**The remaining decision is whether the return helps a learner think.**
-In [Why don’t some matrices have inverses?](http://127.0.0.1:4196/experiments/fraction-notebook/?notebook=matrix&journey=inverse)
-compare two zeros. A collapsed map loses every horizontal change. The
-second map still knows both inputs, even when their contributions cancel.
-Can you tell which kind of zero you are looking at?
+**One decision remains.** Does a trip into the algebra help someone
+turn “Where did my x go?” into “Could I change the input without changing
+the output?” In [Why don’t some matrices have inverses?](http://127.0.0.1:4196/experiments/fraction-notebook/?notebook=matrix&journey=inverse)
+two outputs have a zero in the same place. One map erased a direction.
+In the other, two contributions happened to cancel.
 
-1. Choose **Go to the column question**. Open **Keep a prediction or question**,
-   point to a column and write what you expect or where you lost the thread.
-   Choose **Keep this first thought**. You can also point without writing.
-2. Open **Follow the columns** and stop partway through. Choose **How do we
-   get the input back?** Reload. Open **The question you came from** and check the selected part.
+1. Choose **Go to the column question** → **Keep a prediction or question**.
+   Pick a column and write what you expect or where you lost the thread.
+   Choose **Keep this first thought**. You can also just pick a column
+   and continue without writing.
+2. Open **Follow the columns**. Stop partway through, choose **How do we
+   get the input back?** and reload. Open **The question you came from**.
 3. Choose **Return to the columns**. Look for your words, selected column
-   and the same instant. What would you ask now? Try the last map without a
-   hint. Notice whether you look for two inputs with the same output.
+   and the same instant. What would you ask now? Try the last map unaided.
 
-The review runs on this machine. To restart from the main checkout, use
+Keep the same browser profile and address. Clearing site storage removes
+your private notes. To restart from the main checkout, use
 `cd .worktrees/stewardship-20261216` then `npm run preview:journey`.
-The ordinary product on port 8000 stays separate. To check the running
-copy from that branch, use `npm run visual:journey-preview`.
-The review is static. It has no chat service or general fraction compiler.
+The static review on 4196 runs separately from the product on 8000.
 
-### Read the other routes
+### Follow the idea elsewhere
 
-| Start with a practical question | What to notice |
+These are plain readings. Only the inverse guide tries the new interaction.
+
+| Start here | Look for |
 |---|---|
-| [Can I turn down just the guitar?](http://127.0.0.1:4196/guides/sensors.txt) | Two recordings can contain one piece of information. A tiny change can make recovery possible and still unreliable. |
-| [How much extra sailcloth?](http://127.0.0.1:4196/guides/derivative.txt) | Halving a side change quarters the missing corner. |
-| [Why four numbers?](http://127.0.0.1:4196/guides/jacobian.txt) · [Start with geometry](http://127.0.0.1:4196/guides/geometry-first.txt) | The same eight passages include a direction the linear prediction misses. The actual change can still be measured. |
-| [Will the rooms cool down?](http://127.0.0.1:4196/guides/stability.txt) | The meaning of −2 changes when the clock changes. |
-| [Will the sign fit?](http://127.0.0.1:4196/guides/arch.txt) | Two arches agree at the chalk mark. Only one has room at that height. |
+| [Can I turn down just the guitar?](http://127.0.0.1:4196/guides/sensors.txt) | Two recordings can carry one piece of information. |
+| [How much extra sailcloth?](http://127.0.0.1:4196/guides/derivative.txt) | Halving a side change quarters the missing corner. [Check the area](http://127.0.0.1:4196/experiments/polynomial-accumulation/?case=linear&a=1&b=1.5&p=1) under x, then double 5/8 for 2x. |
+| [Why four numbers?](http://127.0.0.1:4196/guides/jacobian.txt) · [Start with geometry](http://127.0.0.1:4196/guides/geometry-first.txt) | That corner returns as a change the Jacobian misses. Both orders use the same eight sources. |
+| [Will the rooms cool down?](http://127.0.0.1:4196/guides/stability.txt) | The meaning of −2 changes with the clock. |
+| [Will the sign fit?](http://127.0.0.1:4196/guides/arch.txt) | Two arches agree at the chalk mark. Only one has room there. |
 
-These are plain readings. For an editable example, save [the first arch
-notebook](http://127.0.0.1:4196/guides/arch/arch-width.json). In the
-[quadratic editor](http://127.0.0.1:4196/experiments/fraction-notebook/?notebook=quadratic),
-press `C-x C-x`, run `notebook.import-quadratic` and choose the file.
-Change b from 2 to 0. What stays fixed? Undo to restore the first arch.
-For the interactive guide, [the inverse file](http://127.0.0.1:4196/guides/inverse.json)
-opens via `notebook.import-matrix` in the [matrix editor](http://127.0.0.1:4196/experiments/fraction-notebook/?notebook=matrix).
-Keep the same browser profile and origin for private notes. Clearing site
-storage loses them. Exports contain public material only. Their checksum
-detects changes but does not authenticate an author.
+**What the trial established.** The [six guides](../../../content/authoring/journeys)
+make 32 references to 25 distinct notebook revisions. The Jacobian guide
+takes four sources directly from the sail and mixer. The sail, mixer and
+held-out arch each needed one content module plus checks, with no changes
+to the application, CSS or renderers. Guide assembly still requires
+TypeScript.
 
-### What it took
+**Next teaching test.** Let a first-year student use just the guide in a
+fresh browser profile. On return, ask “What were you trying to find out?”
+Let them point if that’s easier. Later, before showing the mixer, try
+“Two microphones each give me voice plus guitar. Both read 7. Can I
+work out what I’d hear if I halved just the guitar?” Listen for whether
+they try two possible mixes on their own. Finding their place and
+recognizing the idea elsewhere are separate achievements.
 
-The [six authored guides](../../../content/authoring/journeys) reference
-ordinary v3 notebooks. Each passage binds a question, explanation and
-meaningful part of a particular source revision. The [resolver](../../../src/fraction-notebook/journey-compose.ts)
-checks prerequisites and detours. A changed example flags dependent claims
-for review. An earlier private attempt keeps its original evidence.
+### Try one edit
+
+Save [the first arch notebook](http://127.0.0.1:4196/guides/arch/arch-width.json).
+In the [quadratic editor](http://127.0.0.1:4196/experiments/fraction-notebook/?notebook=quadratic),
+press `C-x C-x`, run `notebook.import-quadratic` and select the file.
+Change b from 2 to 0. The height at the chalk mark stays 3. The room
+for a sign at that height disappears. The original prose now needs review.
+
+Use `notebook.export-json` and pass the downloaded file to
+`npm run --silent author:journey -- arch --compare mathematical-notebook.json`
+with its actual path. Expect **one graph** to refresh and **both questions**
+to need review. Run `notebook.undo` once, export again and compare the
+new download. Both lists should clear.
+
+To move the interactive guide, open [the inverse file](http://127.0.0.1:4196/guides/inverse.json)
+via `notebook.import-matrix` in the [matrix editor](http://127.0.0.1:4196/experiments/fraction-notebook/?notebook=matrix).
+It excludes private records. Its checksum detects changes but cannot
+authenticate an author. Avoid editing the same note simultaneously in
+multiple tabs. A restored hint does not count as a new request for help.
+
+<details>
+<summary>Authoring evidence, costs and limits</summary>
+
+The [resolver](../../../src/fraction-notebook/journey-compose.ts) checks
+the order and links to questions, explanations and v3 mathematical
+notebooks. A [derivative](../../../src/fraction-notebook/quadratic-reuse.ts)
+can follow a local quadratic or keep its revision. A guide keeps the exact
+reviewed revision. The guide logic spans 16 `journey-*.ts` modules
+(1,512 lines) and a 44-line stylesheet. It uses the existing host.
+The standard reader remains the default.
 
 ```sh
 npm run --silent author:journey -- --find "Why does the result point straight up?"
@@ -66,44 +94,56 @@ npm run --silent author:journey -- --evidence eigen
 npm run --silent author:journey -- arch --notebook arch-width
 ```
 
-| Trial | First local result | Corrections |
+| Trial | First local result after writing the source | Editorial repairs |
 |---|---|---|
-| Matrix baseline | 0.39 s for one notebook | Six inputs and two prompts. No guide. |
-| Sail | 0.66 s for text, 0.30 s for a notebook | Tightened one graph window, explained the strips and named the exact totals control. |
-| Sensors | 0.35 s for text, 0.35 s for a notebook | Clarified what the meters measure. |
-| Held-out arch after freezing at `d8866138f` | 0.47 s for a notebook, 0.70 s for its first browser import through reading | Pointed to a visible crossing on an unnumbered axis. The second check needed the edit toggle because the tab remembered reading mode. |
+| Matrix baseline | 0.39 s per notebook | Six inputs and two prompts. No guide. |
+| Sail | 0.66 s for text, 0.30 s for JSON | Tightened the graph window, explained strips without hints, named the exact totals control. |
+| Sensors | 0.35 s each for text and JSON | Clarified the readings and calculated both possible remixes. |
+| Arch after freezing at `d8866138f` | 0.47 s for JSON, 0.70 s to open the imported notebook for reading | Pointed to a visible crossing and gave both equations. The tab remembered reading mode on reopen. |
 
-These are separate observations after writing the source. The arch took
-about 31 seconds in this session from recording the question to first JSON.
-Each additional guide needed a content module and verification. These three
-trials needed no application, CSS or renderer changes. Authors still write
-TypeScript to assemble a guide. The ordinary graph repeats its
-formula. The collapse uses arrows. Animating a whole grid remains open.
+These timings come from separate runs. The arch took about 31 seconds
+from recording the question to first JSON in this session. The ordinary
+graph repeats its formula. The collapse uses arrows. Animating a whole
+grid remains open.
 
-### Costs and limits
+The [real eigenvector check](../../../tests/fraction-notebook-journey-eigen.test.ts)
+covered all 194,481 two-by-two matrices with integer entries from −10 to
+10 in its exhaustive mode. The [Jacobian check](../../../src/math/authoring/plane-approximation.ts)
+compares the derivative with the actual change and the exact remainder.
 
-In three [single-worker Chromium samples](../../../tests/fraction-notebook-journey-scale.browser.spec.ts),
-one selected player became usable in a median 221, 229 and 235 ms for
-1, 10 and 100 synthetic sources. At 100, removing repeat validation inside
-a single checked call cut resolution from 45.7 to 30.9 ms and indexing
-from 40.9 to 24.1 ms. One edit took 0.4 ms after setup and left 99
-unaffected. Tracked global listeners, observers and frames returned to
-baseline. This exercise measures a local development fixture. Heap
-retention and phone performance remain unknown.
+[Chromium](../../../tests/fraction-notebook-journey-scale.browser.spec.ts)
+took a median 221, 229 and 235 ms to open one player among 1, 10 and 100
+sources in three trials each. At 100, eliminating repeated checks cut
+resolution from 45.7 to 30.9 ms and indexing from 40.9 to 24.1 ms.
+One later run took 290 ms to open, 0.4 ms for one edit after setup and
+left 99 passages untouched. Tracked listeners, observers and frames
+returned to baseline. Heap retention and real phone speeds are unmeasured.
 
-[Production builds](../../../scripts/measure-notebook-mathematics.ts) estimate
-32.6 kB of gzipped JavaScript to open the inverse guide, down from 109.6
-in the first build. Moving compilation out of the data model made most of
-the difference. Selecting columns brings the total to 222.6 kB. Against `4ad7db265`, the ordinary editor grew
-from 194.9 to 198.4 kB. All notebook JavaScript and CSS grew from 668 to
-694 kB. The native reader stayed at 124.8 kB initial JS.
+[Production builds](../../../scripts/measure-notebook-mathematics.ts)
+estimate 32.8 kB of gzipped JS to open the guide, down from 109.6 after
+separating compilation. Selecting columns brings the total to 222.8 kB.
+Against `4ad7db265`, the ordinary editor went from 194.9 to 198.5 kB,
+all notebook JS and CSS from 668.1 to 694.7 kB. The native reader stayed
+at 124.8 kB initial JS. Estimates exclude fonts and network overhead.
 
-The [practice](../../../src/fraction-notebook/journey-practice.ts) and
-[proposal](../../../src/fraction-notebook/journey-proposal.ts) checks use
-local data and synthetic suggestions. They exercise feedback without
-assigning a grade or contacting a model. Review only the inverse interaction. Then try a fresh problem with a first-year student.
-Can they name the invisible change on their own? What can they ask now
-that they couldn't ask before?
+[Practice](../../../src/fraction-notebook/journey-practice.ts) and
+[proposed edits](../../../src/fraction-notebook/journey-proposal.ts)
+use local data and synthetic requests. Each practice attempt preserves
+the original edition and whether each kind of help was first opened before
+or after keeping the first thought. Repeat openings do not accumulate.
+There is no grade or live model. The static review has no chat service or fraction compiler.
+
+**Verification through `ea45e67f5`.** 7,919 server and unit tests passed with one
+worker. The first run exposed five failures also present at `4ad7db265`.
+The repairs covered exact KaTeX output, links to decision history and
+the generated equation dependency graph. The existing editor and chat passed 83
+Chromium checks. The return passed ten cases each in Chromium and Firefox.
+Run `npm run visual:journey-preview` or append `-- --firefox` to check the
+running review, including both downloads and undo. The main app still
+warns about two large chunks for Three.js graphs and the animation
+workbench. No rollout or merge.
+
+</details>
 
 ## What should be possible by the end
 
