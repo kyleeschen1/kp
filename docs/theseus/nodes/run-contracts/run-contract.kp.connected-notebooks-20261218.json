@@ -114,7 +114,8 @@
     {
       "id": "synthesis",
       "title": "Reconnect the sensor matrix to a nonlinear map",
-      "status": "planned"
+      "summary": "Reused four complete passage addresses unchanged. The first sensor matrix equals the Jacobian at rest. Checked step error, actual opposite collisions and the strictly increasing cube despite zero slope. All eight notebooks reopened. 54 checks and three type targets passed.",
+      "status": "complete"
     },
     {
       "id": "stability",

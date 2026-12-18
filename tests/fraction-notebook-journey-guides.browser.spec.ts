@@ -92,3 +92,9 @@ test('the two-sensor question opens a real column player from a portable matrix 
   await page.screenshot({ path: info.outputPath('two-sensors.png') });
   expect(errors).toEqual([]);
 });
+
+test('the Jacobian reopens the projected changes at the second anchor in the ordinary reader', async ({ page }) => {
+  const columns = await openPassage(page, 'jacobian', 'local-columns');
+  await expect(columns).toContainText('(0, 0.5)');
+  await expect(columns.getByLabel('Animation position', { exact: true })).toBeVisible();
+});

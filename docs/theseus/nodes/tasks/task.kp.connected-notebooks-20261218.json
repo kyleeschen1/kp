@@ -243,6 +243,18 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T20:47:56.190Z"
+    },
+    {
+      "command": "npm run visual:journey-guides -- --grep \"Jacobian\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:50:16.801Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:50:19.307Z"
     }
   ]
 }
