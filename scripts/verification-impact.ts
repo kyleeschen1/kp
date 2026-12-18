@@ -30,7 +30,7 @@ export interface KpVerificationSelectionOptions {
 }
 
 const checks = {
-  authoring: check("authoring-quick", ["npm", "run", "check:authoring"], "medium",
+  authoring: check("authoring-quick", ["npm", "run", "check:notebook-authoring"], "medium",
     "Exercise discovery, reusable math, linked playback and notebook resolution serially.", "discovery"),
   imports: check("library-imports", ["npm", "run", "check:imports"], "medium",
     "Check reachable type, dynamic and runtime imports and the extractor contract.", "discovery"),
@@ -448,7 +448,8 @@ interface KpVerificationRule {
 const rules: readonly KpVerificationRule[] = [
   {
     id: "authoring-quick",
-    matches: path => /^(?:src\/math-discovery\/(?:catalog|public-api|library)|src\/fraction-notebook\/(?:admitted|projection|composition)-runtime|tests\/(?:projection-notebook|composition-notebook|math-library|math-discovery)\.test)\.ts$/.test(path),
+    matches: path => ["scripts/author-notebook.ts", "tests/author-notebook.test.ts", "src/fraction-notebook/matrix-insertion.ts",
+      "src/fraction-notebook/matrix-source.ts"].includes(path) || /^(?:src\/math-discovery\/(?:catalog|public-api|library)|src\/fraction-notebook\/(?:admitted|projection|composition)-runtime|tests\/(?:projection-notebook|composition-notebook|math-library|math-discovery)\.test)\.ts$/.test(path),
     checks: [checks.authoring, checks.typecheck, checks.test, checks.build],
     reason: "Use the serial authoring fixtures for discovery. Preserve broad integration checks."
   },

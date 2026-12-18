@@ -48,7 +48,8 @@
     {
       "id": "author",
       "title": "Measure the effort to customize existing explanations",
-      "status": "planned"
+      "summary": "Added ordinary schema v3 output for six kinds of mathematical explanation. JSON and ProseMirror round trips passed. Corrected a duplicate script name so discovery runs check:notebook-authoring. Measured 60 tests at 2.20s, 22 import tests at 1.33s and 39 selector checks. These suites overlap.",
+      "status": "complete"
     },
     {
       "id": "libraries",

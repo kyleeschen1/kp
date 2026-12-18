@@ -12,9 +12,33 @@ connects editing, explanation, reuse and return.
 - [Project memory](docs/project/README.md) explains where decisions, ideas and executable work belong.
 - [Local development](docs/development-server.md) describes the persistent product server. A linked checkout can have different code and dependencies from that server.
 
+## Author a math notebook
+
+Run this from the candidate checkout. It writes an ordinary notebook to
+standard output. Save it to a new JSON file to keep its generated IDs.
+
+```sh
+npm run --silent author:notebook -- matrix 2,-1,1,2,1,2 \
+  "Why does the result point straight up?" \
+  "Change the second coordinate to -2. Which contributions now reinforce?"
+```
+
+Each invocation creates an independent document. Reopen the saved file to
+continue editing it. In the matrix notebook use **Ctrl-X Ctrl-X** and
+**Open exported matrix notebook JSON**. Existing saved edits take priority
+if the same ID already has different content.
+
+| First argument | Values in order |
+|---|---|
+| `matrix` | 2×2 matrix by rows, then x and y |
+| `projection` | First vector x and y, then second vector x and y |
+| `composition` | First 2×2 matrix by rows, then the second |
+| `quadratic`, `derivative` | a, b, c of ax² + bx + c |
+| `tangent` | a, b, c and the x coordinate of contact |
+
 ## Check a change
 
-For the authoring feedback loop, run `npm run check:authoring`. For the
+For the authoring feedback loop, run `npm run check:notebook-authoring`. For the
 library import boundaries, run `npm run check:imports`. Both use one worker.
 To select checks for a known path, start with
 `npm run verify:impact -- --path src/math-discovery/catalog.ts --mode discovery`.

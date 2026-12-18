@@ -27,6 +27,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T15:36:57.419Z"
+    },
+    {
+      "command": "npm run verify:impact -- --path src/math-discovery/catalog.ts --path tests/library-lanes.test.ts --mode discovery --run",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T15:41:17.571Z"
     }
   ]
 }

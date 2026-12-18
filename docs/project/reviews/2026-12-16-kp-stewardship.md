@@ -4,9 +4,12 @@
 
 ### Routine verification
 
-From the stewardship checkout, run `npm run check:authoring` for notebook
+From the stewardship checkout, run `npm run check:notebook-authoring` for notebook
 objects and `npm run check:imports` for dependency boundaries. The measured
-test times were 2.80 s and 1.32 s respectively. The impact selector chooses
+test times were 2.20 s (60 tests) and 1.33 s (22 tests) at the first
+notebook authoring checkpoint. These overlap. The first timing used the
+existing authoring boundary command due to a duplicate manifest key.
+A uniqueness test now inspects the raw JSON syntax before parsing. The impact selector chooses
 these for explicitly covered paths at discovery. Mixed unknown changes and
 the release path retain the broader checks.
 
