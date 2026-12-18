@@ -2,9 +2,9 @@
   "id": "task.kp.kp-day-20261217",
   "kind": "task",
   "title": "Reduce the cost and risk of authoring another tutorial",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
-  "summary": "One-day consolidation trial in the stewardship review.",
+  "summary": "Completed the bounded maintenance review. Remaining release evidence explicitly deferred to separate verification.",
   "verification": [
     "theseus workspace validate",
     "npm run git:hygiene"
@@ -63,6 +63,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-17T22:36:32.049Z"
+    },
+    {
+      "command": "git diff --check 4690fff1d HEAD",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T15:30:17.997Z"
     }
   ]
 }

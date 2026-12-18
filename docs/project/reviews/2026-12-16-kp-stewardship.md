@@ -1,6 +1,18 @@
 # KP stewardship and asset review
 
-## December 17–18 trial · integrated checks pending
+## December 17–18 trial · handoff
+
+The next approved round superseded the original observation window on
+December 18. Product health and API both returned 200 at the eight- and
+sixteen-hour checks with the same process IDs. All eight delivery packages
+and the integrated review are accounted for below. At this boundary the
+candidate passed 269 low-memory tests after isolation changes, the isolated
+chat tests, focused type diagnostics, and a clean diff check. The earlier
+full notebook typecheck took 3.62 s. The earlier 294-test maintenance run
+took 24.35 s. Counts overlap. Browser verification, complete build costs
+and release qualification remain open. Most elapsed time went into waiting
+on repeated memory warnings. The next round separates these checks from
+independent work and keeps the remaining gates visible.
 
 **Start with the [matrix notebook](http://127.0.0.1:8000/experiments/fraction-notebook/?notebook=matrix).**
 That address serves the product branch. Check that the original and reused

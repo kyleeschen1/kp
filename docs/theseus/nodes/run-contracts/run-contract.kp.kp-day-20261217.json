@@ -2,7 +2,8 @@
   "id": "run-contract.kp.kp-day-20261217",
   "kind": "run-contract",
   "title": "One-day authoring consolidation",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Completed the bounded maintenance review. Remaining release evidence explicitly deferred to separate verification.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -78,7 +79,8 @@
     {
       "id": "report",
       "title": "Verify the combined candidate and record infrastructure and handoff decisions",
-      "status": "in-progress"
+      "summary": "Product and API remained healthy through sixteen hours. Preserved seven local originals. Integrated candidate passed 269 bounded checks and diff checks. Browser, complete bundle measurement and release checks deferred after repeated memory warnings. Superseding round approved by user.",
+      "status": "complete"
     }
   ]
 }
