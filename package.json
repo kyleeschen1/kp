@@ -72,6 +72,8 @@
     "visual:contextual-revision-trial": "node --disable-warning=ExperimentalWarning scripts/trial-contextual-revision.ts",
     "visual:editor-chat": "playwright test --config config/playwright/playwright.editor-chat.config.ts --project=chromium --workers=1",
     "visual:vim-coverage": "playwright test --config config/playwright/playwright.vim-coverage.config.ts --project=chromium --workers=1",
+    "visual:journey": "playwright test tests/fraction-notebook-journey.browser.spec.ts --workers=1 --project=chromium",
+    "visual:journey-firefox": "playwright test tests/fraction-notebook-journey.browser.spec.ts --workers=1 --project=firefox --grep \"prediction survives\"",
     "visual:journey-baseline": "playwright test tests/matrix-argument.browser.spec.ts tests/saddle-section.browser.spec.ts --project=chromium --workers=1 --grep \"switching inspections releases|a question preserves prediction\"",
     "visual:notebook-candidate": "playwright test tests/notebook-mathematics.browser.spec.ts tests/fraction-notebook.browser.spec.ts tests/editor-animation-visuals.browser.spec.ts --project=chromium --workers=1 --timeout=60000 --max-failures=1 --grep \"portable .* notebook opens|notebook startup waits|links and mathematics reveal source|matrix-(vector|matrix) family animation\"",
     "visual:notebook-isolated": "playwright test tests/fraction-notebook.browser.spec.ts tests/fraction-notebook-chat.browser.spec.ts tests/notebook-mathematics.browser.spec.ts --project=chromium --workers=1 --timeout=60000 --max-failures=1",

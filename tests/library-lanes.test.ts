@@ -122,12 +122,17 @@ test('the independent reference card has no transitive editor, chat or 3D host d
 });
 
 test('each reading loads its own renderer without eagerly loading sibling views or the editor', () => {
-  const dir = 'src/fraction-notebook/', entry = dir + 'math-preview.ts';
-  const { localEdges } = collectKpTypescriptImportClosure(root, [entry]);
+  const dir = 'src/fraction-notebook/', entries = [dir + 'math-preview.ts', dir + 'journey-reader.ts'];
+  const loader = dir + 'math-reading.ts';
+  const { localEdges } = collectKpTypescriptImportClosure(root, entries);
+  for (const entry of entries) {
+    const closure = collectKpTypescriptImportClosure(root, [entry]);
+    assert.ok(closure.localEdges.some(e => e.target === loader && e.kind === 'runtime'), entry);
+  }
   for (const family of ['projection', 'composition', 'quadratic', 'matrix']) {
     const selected = dir + family + '-reading.ts';
-    assert.ok(localEdges.some(e => e.importer === entry && e.target === selected && e.syntax === 'dynamic-import'));
-    const eager = new Set([entry, selected]);
+    assert.ok(localEdges.some(e => e.importer === loader && e.target === selected && e.syntax === 'dynamic-import'));
+    const eager = new Set([...entries, selected]);
     for (const file of eager) for (const edge of localEdges) {
       if (edge.importer === file && edge.kind === 'runtime' && edge.syntax !== 'dynamic-import') eager.add(edge.target);
     }

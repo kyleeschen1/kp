@@ -31,9 +31,12 @@ function select(name: string, options: readonly (readonly [string, string])[]) {
   for (const [value, label] of options) { const option = document.createElement('option'); option.value = value; option.textContent = label; element.append(option); }
   return element;
 }
+export function savedStyleSettings() {
+  try { return readStyleSettings(JSON.parse(localStorage.getItem('kp.notebook.styles.v1') ?? 'null')); }
+  catch { return readStyleSettings(null); }
+}
 export function mountStyles(host: HTMLElement, changed: (settings: StyleSettings) => void, registry: CommandRegistry) {
-  let settings = readStyleSettings(null);
-  try { settings = readStyleSettings(JSON.parse(localStorage.getItem('kp.notebook.styles.v1') ?? 'null')); } catch { /* Invalid preferences do not block editing. */ }
+  let settings = savedStyleSettings();
   const panel = document.createElement('aside'); panel.className = 'fn-side-panel fn-styles'; panel.hidden = true; panel.setAttribute('aria-label', 'Styles');
   const title = document.createElement('h2'); title.textContent = 'Styles';
   const close = document.createElement('button'); close.textContent = 'Close styles';

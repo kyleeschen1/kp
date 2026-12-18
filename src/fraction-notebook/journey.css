@@ -1,0 +1,41 @@
+.fn-journey {
+  /* History already restores the reading pane. A second browser anchor on
+     the asynchronously remounted player would apply its reflow twice. */
+  flex: 1; min-height: 0; overflow: auto; overflow-anchor: none;
+  font: var(--kp-document-body-weight) var(--kp-document-body-size)/var(--kp-document-body-leading) var(--fn-font);
+  letter-spacing: var(--kp-document-letter-spacing);
+}
+.fn-journey > article {
+  width: min(var(--kp-document-width), calc(100% - 32px)); margin-inline: auto; padding-block: 3rem 5rem;
+}
+.fn-journey > article, .fn-journey > article > section, .fn-journey-note {
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--fn-block-gap);
+}
+.fn-journey > article > section { padding-block-start: var(--fn-block-gap); scroll-margin-top: var(--fn-block-gap); }
+.fn-journey > article > :is(h1, p), .fn-journey > article > section > :is(h2, p) { margin: 0; }
+.fn-journey > article > h1, .fn-journey > article > section > h2 {
+  font-size: var(--kp-document-heading-size); line-height: var(--kp-document-heading-leading);
+  font-weight: var(--kp-document-heading-weight);
+}
+.fn-journey > article > h1 { font-size: var(--kp-document-title-size); font-weight: var(--fn-title-weight); }
+.fn-journey > article > a, .fn-journey > article > :is(section, details) > details > summary,
+.fn-journey > article > details > summary { color: var(--fn-link); cursor: pointer; }
+.fn-journey > article > section > details > *, .fn-journey > article > details > p { margin-block: 0; }
+.fn-journey > article > section > details[open] > :not(summary), .fn-journey > article > details[open] > p {
+  margin-block-start: var(--fn-title-gap);
+}
+.fn-journey > article > button, .fn-journey > article > section > button, .fn-journey-note button {
+  font: inherit; align-self: flex-start; padding: .25em .7em;
+}
+.fn-journey-note label { display: flex; flex-direction: column; gap: var(--fn-title-gap); }
+.fn-journey-note :is(textarea, select) {
+  font: inherit; padding: .4em .6em; resize: vertical; background: var(--fn-background);
+  color: inherit; border: 1px solid var(--fn-border); border-radius: 5px;
+}
+.fn-journey-note textarea { caret-color: var(--kp-editor-cursor); }
+.fn-journey-note button:disabled { color: var(--fn-muted); cursor: default; }
+.fn-journey-note > div { display: flex; gap: var(--fn-block-gap); flex-wrap: wrap; }
+.fn-journey-note small, .fn-journey > article > small { color: var(--fn-muted); }
+.fn-journey-view { min-width: 0; }
+.fn-journey-view .ProseMirror { outline: none; }
+.fn-journey-view[data-repair] { color: var(--fn-warning); }

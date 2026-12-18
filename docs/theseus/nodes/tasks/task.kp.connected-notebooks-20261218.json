@@ -63,6 +63,36 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T19:52:56.423Z"
+    },
+    {
+      "command": "npm run visual:journey-baseline",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T19:59:40.716Z"
+    },
+    {
+      "command": "npm run check:imports",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:05:42.683Z"
+    },
+    {
+      "command": "npm run visual:journey",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:05:43.626Z"
+    },
+    {
+      "command": "npm run visual:journey-firefox",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:05:44.251Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:05:44.871Z"
     }
   ]
 }

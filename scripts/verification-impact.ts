@@ -462,7 +462,7 @@ const rules: readonly KpVerificationRule[] = [
   },
   {
     id: "math-readings",
-    matches: path => /^src\/fraction-notebook\/(?:(?:matrix|quadratic|projection|composition|object)-reading|math-preview|math-document|math-notebook-import|(?:composition|projection|matrix|math)-notebook)\.ts$/.test(path) ||
+    matches: path => /^src\/fraction-notebook\/(?:(?:matrix|quadratic|projection|composition|object|math)-reading|math-preview|math-document|math-notebook-import|(?:composition|projection|matrix|math)-notebook)\.ts$/.test(path) ||
       ["scripts/notebook-reading-cost.ts", "scripts/measure-notebook-mathematics.ts"].includes(path),
     checks: [checks.authoring, checks.imports, checks.readingTypes, checks.readingCost, checks.typecheck, checks.test, checks.build],
     reason: "Exercise the author and renderer boundaries together. Verify the selected reader in the actual build at contract time."

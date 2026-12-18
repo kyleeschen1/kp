@@ -8,6 +8,7 @@ import './style.css';
 import './theme.css';
 import './math.css';
 import type { FractionNotebook } from './types.ts';
+import { loadMathReading } from './math-reading.ts';
 import { prepareMathNotebook } from './math-document.ts';
 import { applyStyles, readStyleSettings } from './styles.ts';
 import { CommandShortcut } from '../editor-commands/shortcut.ts';
@@ -24,10 +25,7 @@ async function startReading() {
   const kind = new URLSearchParams(location.search).get('notebook') ?? 'quadratic';
   if (kind !== 'composition' && kind !== 'projection' && kind !== 'matrix' && kind !== 'quadratic')
     throw new Error('Unknown mathematical notebook.');
-  const { mountReading } = kind === 'matrix' ? await import('./matrix-reading.ts')
-    : kind === 'projection' ? await import('./projection-reading.ts')
-    : kind === 'composition' ? await import('./composition-reading.ts')
-    : await import('./quadratic-reading.ts');
+  const { mountReading } = await loadMathReading(kind);
   if (bootstrapStopped) return;
   bootstrapped = true;
   window.removeEventListener('pagehide', stopBootstrap); window.removeEventListener('pageshow', resumeBootstrap);
