@@ -123,6 +123,30 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T20:23:40.120Z"
+    },
+    {
+      "command": "npm run --silent author:journey -- derivative",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:26:25.586Z"
+    },
+    {
+      "command": "npm run visual:journey-guides",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:26:26.570Z"
+    },
+    {
+      "command": "npm run visual:journey-guides",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:26:56.820Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:26:59.238Z"
     }
   ]
 }

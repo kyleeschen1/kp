@@ -72,7 +72,8 @@
     {
       "id": "derivative",
       "title": "Author the derivative and tangent guide from content",
-      "status": "planned"
+      "summary": "Four main readings and one optional signed area detour in one file. Verified all five ordinary v3 sources, both errors, the exact affine case, tolerance and the factor of two. 28 checks and three focused type targets passed.",
+      "status": "complete"
     },
     {
       "id": "practice",
