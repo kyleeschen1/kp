@@ -7,7 +7,9 @@ Last Updated: 2026-12-18
 Follow the [roadmap](roadmap.md) and its [active thread](threads/co-creative-practice.md).
 Theseus owns execution. [Try the connected notebooks](reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
 and judge whether the detour brings you back to the question you were trying
-to answer. Keep the earlier matrix insertion review deferred.
+to answer. The earlier matrix insertion review stays deferred.
+Keep `Apply a 2 × 2 matrix to a vector` tabled in the
+[promotion ledger](threads/animation-library-promotion.md).
 
 ## Preserved October direction
 
@@ -15,8 +17,6 @@ The [retirement proposal](decisions/2026-10-29-experiment-conversion-retirement-
 [first workbench experiment](reviews/2026-10-28-next-step-review.md#workbench-extension-one-experiment-from-discussion-to-delayed-return)
 and [feedback baseline](reviews/2026-10-28-workbench-evidence.md) remain available.
 Preserve accepted reader behavior and proof evidence. No older contract resumes.
-Keep `Apply a 2 × 2 matrix to a vector` tabled in the
-[promotion ledger](threads/animation-library-promotion.md).
 
 ## Preserved September 7 queue — superseded as execution authority
 
