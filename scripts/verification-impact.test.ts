@@ -460,3 +460,14 @@ test("authoring and library selection is focused only for explicitly covered pat
   assert.deepEqual(ids(selectKpVerificationImpact(paths, { mode: "release" })),
     ids(selectKpVerificationImpact([], { mode: "release" })));
 });
+
+test("reader verification counts selected production views at contract time without building on every edit", () => {
+  const paths = ["src/fraction-notebook/object-reading.ts", "src/fraction-notebook/math-notebook-import.ts",
+    "scripts/notebook-reading-cost.ts", "scripts/measure-notebook-mathematics.ts"];
+  for (const path of paths) {
+    assert.deepEqual(ids(selectKpVerificationImpact([path], { mode: "discovery" })), ["authoring-quick", "library-imports"]);
+    const contract = ids(selectKpVerificationImpact([path], { mode: "contract" }));
+    assert.ok(contract.includes("math-reader-types") && contract.includes("math-reader-cost"));
+  }
+  assert.ok(ids(selectKpVerificationImpact([...paths, "src/fraction-notebook/future-reading.ts"], { mode: "discovery" })).includes("build"));
+});

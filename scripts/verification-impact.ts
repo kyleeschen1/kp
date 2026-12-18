@@ -30,6 +30,10 @@ export interface KpVerificationSelectionOptions {
 }
 
 const checks = {
+  readingCost: check("math-reader-cost", ["npm", "run", "measure:notebook-mathematics", "--", "--reader-only"],
+    "medium", "Count entry plus selected view and check eager sibling renderers.", "contract"),
+  readingTypes: check("math-reader-types", ["npm", "run", "typecheck:fraction-notebook"],
+    "medium", "Check the full fraction notebook including its browser tests.", "contract"),
   authoring: check("authoring-quick", ["npm", "run", "check:notebook-authoring"], "medium",
     "Exercise discovery, reusable math, linked playback and notebook resolution serially.", "discovery"),
   imports: check("library-imports", ["npm", "run", "check:imports"], "medium",
@@ -446,6 +450,13 @@ interface KpVerificationRule {
 }
 
 const rules: readonly KpVerificationRule[] = [
+  {
+    id: "math-readings",
+    matches: path => /^src\/fraction-notebook\/(?:(?:matrix|quadratic|projection|composition|object)-reading|math-preview|math-document|math-notebook-import|(?:composition|projection|matrix|math)-notebook)\.ts$/.test(path) ||
+      ["scripts/notebook-reading-cost.ts", "scripts/measure-notebook-mathematics.ts"].includes(path),
+    checks: [checks.authoring, checks.imports, checks.readingTypes, checks.readingCost, checks.typecheck, checks.test, checks.build],
+    reason: "Exercise the author and renderer boundaries together. Verify the selected reader in the actual build at contract time."
+  },
   {
     id: "authoring-quick",
     matches: path => ["scripts/find-math.ts", "scripts/notebook-examples.ts", "scripts/author-notebook.ts", "tests/author-notebook.test.ts", "tests/notebook-mathematics-journeys.test.ts", "src/fraction-notebook/matrix-insertion.ts",

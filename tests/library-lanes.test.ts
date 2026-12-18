@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { loadConfigFromFile } from 'vite';
+import { selectedReaders, staticFiles } from '../scripts/notebook-reading-cost.ts';
 import { collectKpTypescriptImportClosure } from '../scripts/typescript-import-extractor.ts';
 import { auditLibraryLane, libraryLanes } from '../src/architecture/library-lanes.ts';
 import { resolveKpModuleOwnershipZone } from '../src/architecture/kp-module-ownership.ts';
@@ -109,4 +110,23 @@ test('each reading loads its own renderer without eagerly loading sibling views 
       assert.equal(eager.has(dir + view + '-view.ts'), view === (family === 'quadratic' ? 'math' : family), family + ' / ' + view);
     }
   }
+});
+
+test('reader bytes count the chosen dynamic entry and shared dependencies once, even with cycles', () => {
+  const dir = 'src/fraction-notebook/';
+  const chunks = [
+    { file: 'entry', imports: ['common'], modules: [] },
+    { file: 'common', imports: ['entry'], modules: [] },
+    ...['matrix', 'composition', 'projection', 'quadratic'].map(file => ({
+      file, imports: ['common'], modules: [dir + file + '-reading.ts', dir + (file === 'quadratic' ? 'math' : file) + '-view.ts']
+    }))
+  ];
+  const entry = staticFiles(chunks, ['entry']);
+  for (const { family, files } of selectedReaders(chunks, entry, false))
+    assert.deepEqual([...files].sort(), ['entry', 'common', family].sort());
+  assert.throws(() => staticFiles(chunks, ['missing']), /Missing emitted/);
+  assert.throws(() => selectedReaders(chunks.slice(0, -1), entry, false), /Missing reading/);
+  const old = [{ file: 'entry', imports: ['common'], modules: [dir + 'math-view.ts'] }, ...chunks.slice(1, -1)];
+  assert.equal(selectedReaders(old, entry, true).length, 4);
+  assert.throws(() => selectedReaders(old, entry, false), /also loads quadratic/);
 });

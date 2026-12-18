@@ -85,6 +85,50 @@ Undo restores the original content and IDs with a new revision. These checks
 establish numerical and document behavior. They cannot establish how a
 learner experiences the explanation. The browser check covers a separate risk.
 
+### Cost, capacity and a clean verification path
+
+On this machine with 8 GiB physical RAM, macOS reported warning pressure.
+Between 15:53:57 and 15:54:51 UTC, 16 KiB page counts from `vm_stat`
+increased by 23,969 swap-ins and 19,872 swap-outs, about 375 MiB in and
+311 MiB out system-wide. This does not attribute the traffic to KP.
+A stale occupancy number alone would be weaker evidence.
+
+Keep author feedback local. The discovery selector combines only compatible
+serial Node checks. This cuts the three-way case from 50 requested test files
+to 40 distinct files and protects lifecycle hooks. The two-way reader case
+ran 90 tests in 3.60 s. The reader's static TypeScript graph including its
+selected family changed from 64 to 39 modules for projection, 73 to 49
+for composition and 70 to 68 for matrix. The quadratic view now has its own
+entry. None of the three other paths eagerly imports that view. A source
+count cannot establish a byte or startup improvement.
+
+The complete cost command builds five consumers and type-checks two project
+versions. The optional reader comparison builds just that consumer at two
+revisions and skips type checking. Its separate report counts the mandatory
+selected view, shared dependencies once, full lazy closure and all assets.
+Keep the baseline commit available in the clean checkout. Keep type checks
+and browser measurements separate.
+
+For a disposable worker, use a fresh clone of this exact feature tip, with
+history through `812bf79ed`. Match the observed Node 26.9.0 and npm 11.19.1.
+Use locked dependencies and a clean browser profile. Keep personal drafts,
+review storage and model credentials off the worker. Execute in order.
+
+```sh
+npm ci
+npm run verify:impact -- --mode discovery --path src/fraction-notebook/object-reading.ts --path src/fraction-notebook/storage.ts --run
+npm run typecheck:fraction-notebook
+npm run typecheck:notebook
+npm run measure:notebook-mathematics -- --reader-only --baseline 812bf79ed21e855411524878c6b333a8c3d0e54b
+npx playwright install chromium
+```
+
+Then run the isolated browser checks below. Reserve the complete release
+matrix for promotion. Try one disposable worker before introducing a
+permanent service. Compare elapsed time including setup and queueing, swap
+deltas, failures and costs on the same commits. Browser or build work that
+repeatedly stalls local review goes first. No worker or service was purchased.
+
 ## December 17–18 trial · handoff
 
 The next approved round superseded the original observation window on

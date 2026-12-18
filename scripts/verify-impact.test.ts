@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import type { KpVerificationCheck } from "./verification-impact.ts";
-import { runKpVerifyImpactCli, type KpVerifyImpactDependencies } from "./verify-impact.ts";
+import { readFileSync } from "node:fs";
+import { selectKpVerificationImpact } from "./verification-impact.ts";
+import { serialNotebookChecks, runKpVerifyImpactCli, type KpVerifyImpactDependencies } from "./verify-impact.ts";
 
 test("inspect mode derives changed paths and does not execute checks", async () => {
   const harness = createHarness(["src/dev-review/review-inbox.ts"]);
@@ -104,3 +106,23 @@ function createHarness(paths: readonly string[]): {
   };
   return harness;
 }
+
+test('notebook discovery runs the union once, and falls back intact for lifecycle hooks or mixed scopes', async () => {
+  const scripts: Record<string, string> = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).scripts;
+  const paths = ['src/fraction-notebook/object-reading.ts', 'src/fraction-notebook/storage.ts'];
+  const harness = createHarness(paths);
+  const result = await runKpVerifyImpactCli(["--mode", "discovery", "--run"], harness.dependencies);
+  assert.deepEqual(harness.executed, ['authoring-quick+library-imports+notebook-maintenance']);
+  const command = result.checks[0]!.command;
+  assert.deepEqual(command.slice(0, 4), ["node", "--disable-warning=ExperimentalWarning", "--test", "--test-concurrency=1"]);
+  const all = ['check:notebook-authoring', 'check:imports', 'check:maintenance'].flatMap(name => scripts[name]!.split(' ').slice(4));
+  assert.deepEqual(command.slice(4), [...new Set(all)]);
+  assert.ok(command.length - 4 < all.length);
+  const discovery = selectKpVerificationImpact(paths, { mode: 'discovery' });
+  for (const changes of [{ 'precheck:imports': 'node setup.js' }, { 'check:imports': 'npm test' },
+    { 'check:imports': scripts['check:imports'] + ' --watch' }])
+    assert.equal(serialNotebookChecks(discovery, { ...scripts, ...changes }), discovery);
+  for (const other of [selectKpVerificationImpact(paths), selectKpVerificationImpact(paths, { mode: 'release' }),
+    selectKpVerificationImpact([...paths, 'unknown.ts'], { mode: 'discovery' })])
+    assert.equal(serialNotebookChecks(other, scripts), other);
+});

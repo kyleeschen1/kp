@@ -1,4 +1,5 @@
 import { execFile as execFileCallback, spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -18,6 +19,34 @@ export interface KpVerifyImpactDependencies {
   readonly changedPaths: (staged: boolean) => Promise<readonly string[]>;
   readonly execute: (check: KpVerificationCheck) => Promise<void>;
   readonly write: (output: string) => void;
+}
+
+// Only combine the known serial Node suites when the entire discovery
+// selection is covered. Hooks, new flags, other commands or lifecycle
+// modes preserve the exact original npm invocations and their ordering.
+export function serialNotebookChecks(
+  selection: KpVerificationSelection,
+  scripts: Readonly<Record<string, string>>
+): KpVerificationSelection {
+  const names = new Set(["check:notebook-authoring", "check:imports", "check:maintenance"]);
+  if (selection.mode !== "discovery" || selection.unmatchedPaths.length || selection.checks.length < 2) return selection;
+  const prefix = "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 ";
+  const files = new Set<string>();
+  for (const { command } of selection.checks) {
+    const [npm, run, name] = command;
+    if (command.length !== 3 || npm !== "npm" || run !== "run" || !name || !names.has(name)) return selection;
+    const script = scripts[name];
+    if (!script?.startsWith(prefix) || "pre" + name in scripts || "post" + name in scripts) return selection;
+    for (const file of script.slice(prefix.length).split(" ")) {
+      if (!/^(?:scripts|tests)\/[\w-]+\.test\.ts$/.test(file)) return selection;
+      files.add(file);
+    }
+  }
+  const ids = selection.checks.map(check => check.id);
+  return { ...selection, checks: [{
+    id: ids.join("+"), command: [...prefix.trim().split(" "), ...files], minimumMode: "discovery",
+    risk: selection.risk, purpose: "Run every selected notebook test file once in a single serial pass."
+  }] };
 }
 
 export async function runKpVerifyImpactCli(
@@ -56,9 +85,12 @@ export async function runKpVerifyImpactCli(
   const paths = scope === undefined
     ? values.path ?? await dependencies.changedPaths(values.staged)
     : [];
-  const selection = scope === undefined
+  const selected = scope === undefined
     ? selectKpVerificationImpact(paths, selectionOptions(mode, values.release))
     : selectKpVerificationScope(scope, selectedMode ?? "contract");
+  const selection = selected.mode === "discovery" && selected.checks.length > 1
+    ? serialNotebookChecks(selected, JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).scripts)
+    : selected;
   dependencies.write(`${JSON.stringify({ paths, ...selection }, null, 2)}\n`);
   if (values.run) {
     for (const check of selection.checks) {

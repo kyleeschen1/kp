@@ -78,7 +78,8 @@
     {
       "id": "capacity",
       "title": "Choose local or remote verification from measured costs",
-      "status": "planned"
+      "summary": "Kept 40 distinct files from 50 requests. Tested reader closure accounting and 90 checks via the discovery CLI. Swap traffic makes browser and build work the offload priority. Emitted bytes still unverified.",
+      "status": "complete"
     },
     {
       "id": "browser",
