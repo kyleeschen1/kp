@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { projectVision } from "../src/project-dashboard/vision-data.ts";
 
@@ -58,21 +59,38 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
     await expect(view.locator("[data-kp-vision-execution]")).toHaveAttribute("data-kp-vision-execution", "loaded");
     await expect(view.locator("[data-kp-vision-execution]")).toContainText("Read from Theseus");
     await expect(view.locator(".project-vision__progression li")).toHaveCount(4);
-    await expect(view.locator("[data-kp-vision-area]")).toHaveCount(6);
-    await expect(view.locator(".project-vision__next").last()).toContainText("approved programme");
+    // The next proposal can change while the active contract still awaits review.
+    const next = projectVision.areas.find(area => area.horizon === "next");
+    const architectureArea = projectVision.areas.find(area => area.id === "architecture");
+    if (!next || !architectureArea) throw new Error("Missing project vision source");
+    const areas = view.locator("[data-kp-vision-area]");
+    expect(await areas.evaluateAll(nodes => nodes.map(node => node.getAttribute("data-kp-vision-area"))))
+      .toEqual(projectVision.areas.map(area => area.id));
+    const recommendation = view.locator('[aria-labelledby="project-vision-next-title"]');
+    await expect(recommendation).toContainText(next.outcome.title);
+    await expect(recommendation).toContainText(`Next product proof · ${next.outcome.authority}`);
+    await expect(recommendation).toContainText(next.outcome.authority === "approved"
+      ? "approved programme" : "not an active run");
+    await expect(recommendation.locator("a")).toHaveAttribute("href", `#${next.id}`);
     await view.getByText("Supporting capabilities and their boundaries", { exact: true }).click();
     const architecture = view.locator('[data-kp-vision-area="architecture"]');
     await architecture.locator("summary").focus();
     await page.keyboard.press("Enter");
     await expect(architecture.getByRole("heading", { name: "Finish line", exact: true })).toBeVisible();
-    await expect(architecture).toContainText("selected authoring proof identifies a concrete boundary");
+    await expect(architecture).toContainText(architectureArea.outcome.finish);
     const sources = architecture.locator('a[href^="/docs/project/"]');
     await expect(sources).toHaveCount(2);
-    const href = await sources.first().getAttribute("href");
-    expect(href).toBeTruthy();
-    const response = await page.request.get(href!);
-    expect(response.ok()).toBe(true);
-    expect(await response.text()).toContain("algebra");
+    const outcome = view.locator(`[data-kp-vision-area="${next.id}"]`);
+    for (const [link, source] of [
+      [sources.first(), architectureArea.evidence],
+      [outcome.locator("a").last(), next.outcome.source]
+    ] as const) {
+      const href = `/${source.href}`;
+      await expect(link).toHaveAttribute("href", href);
+      const response = await page.request.get(href);
+      expect(response.ok()).toBe(true);
+      expect(await response.text()).toBe(await readFile(source.href, "utf8"));
+    }
     await view.getByText("What changed, and why", { exact: false }).click();
     await expect(view.locator(".project-vision__history li")).toHaveCount(projectVision.changes.length);
     await expect(view.locator(".project-vision__history")).toContainText("Before.");

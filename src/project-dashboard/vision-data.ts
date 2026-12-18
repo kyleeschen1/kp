@@ -13,7 +13,7 @@ export const projectVision: ProjectVision = {
     source: { label: "Approved connected notebooks trial", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Review the inverse detour separately. Can a reader return to their question and explain the zero? The proposed lesson asks whether they can follow the change by scrolling and point to the instant the zero stops telling us about the inputs. Matrix insertion remains deferred.",
+  nextJudgment: "Review the running watch proposal. Could a student point from the minus sign to the distance that just stopped counting? The earlier inverse detour still has its separate review.",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -65,7 +65,7 @@ export const projectVision: ProjectVision = {
       }
     },
     {
-      id: "journeys", title: "Connected explanations", horizon: "next",
+      id: "journeys", title: "Connected explanations", horizon: "later",
       destination: "Build understanding through a purposeful detour, a better question and a return to the same evidence.",
       established: "The opt-in inverse guide restores a private prediction, column and playback position after reload. Two Jacobian readings share the same eight passages. Three new examples reused existing editors and renderers.",
       evidence: { label: "Return example, authoring trials and measured costs", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" },
@@ -78,16 +78,16 @@ export const projectVision: ProjectVision = {
       }
     },
     {
-      id: "reader", title: "Reader & presentation", horizon: "later",
+      id: "reader", title: "Reader & presentation", horizon: "next",
       destination: "Organized mathematical reference pages reveal relationships among rules. Clicking a rule opens a reusable derivation that readers can replay and compose while retaining their place in the whole. Compact figures and fine lines support that experience.",
-      established: "The accepted algebra reader preserves a full explanation, independent readings and a scripted focused return. Physics still uses its separate rail host. Existing authoring and return foundations were integrated or rechecked, not newly invented; live conversation and learning outcomes remain unproved.",
-      evidence: { label: "Accepted explanation and preservation evidence", href: "docs/project/reviews/2026-11-08-explanation-first.md" },
+      established: "The algebra reader supports a focused return. The earlier calculus tutorial links a finite strip to an average rate. Coordinated symbol motion, a moving time window and the teaching effect of the combined lesson still need demonstration.",
+      evidence: { label: "Earlier FTC tutorial and remaining gaps", href: "docs/project/reviews/2026-07-18-reviewable-ftc-tutorial-loop-closeout.md" },
       outcome: {
         authority: "proposed",
-        id: "situated-adaptation", title: "Adapt material while preserving its reasoning and referents",
-        finish: "One learner-requested variation retains important authored relationships and a precise return to context. Physics-host consolidation is deferred unless this proof needs it.",
-        excludes: "A universal schema, automatic host migration, catalogue rollout or claims of learning efficacy.",
-        source: { label: "Accepted direction and deferred host proposal", href: "docs/project/decisions/2026-11-08-authoring-expert-attention.md" }
+        id: "running-watch-ftc", title: "Why is my average speed falling when I’m speeding up?",
+        finish: "Scroll through one explanation, trace the minus sign to the outgoing strip, return to the same instant and predict what changes on a thirty-second watch. Stop for visual review.",
+        excludes: "Starting before approval, follow-on lessons, a general editor, renderer promotion, live model calls, publication and claims of learning efficacy.",
+        source: { label: "The running watch · lesson plan", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
       }
     },
     {
@@ -956,6 +956,13 @@ export const projectVision: ProjectVision = {
       after: "The charter now promises a guided path by scrolling, a way back after interruption and precise pointing before a learner knows the words. The silent channel is a proposed first test. Its implementation awaits approval.",
       reason: "If authors and readers can refer to the same object at the same instant, a learner can ask why this zero tells us less than the earlier one. The recording looks identical in both cases.",
       source: { label: "Proposed lesson · The silent channel", href: "docs/project/reviews/2026-12-18-silent-channel.md" }
+    },
+    {
+      id: "choose-running-watch-ftc", on: "2026-12-18",
+      before: "The mixer was the first proposed demonstration. The reader horizon called for a variation that preserved reasoning and exact return. The connected notebooks trial retains a separate open review.",
+      after: "The running watch is the proposed flagship. The same run with a shorter averaging window tests adaptation. The chain rule and the origin of e are later directions. The mixer remains available for linear algebra. Implementation awaits a go.",
+      reason: "Students and teachers can judge a familiar puzzle immediately. The moving average gives us a way to connect the geometry, the symbolic derivation and a question about one particular minus sign.",
+      source: { label: "Proposed lesson · The running watch", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
     }
   ]
 };

@@ -14,8 +14,9 @@ Execution lives in `run-contract.kp.connected-notebooks-20261218`.
 The [roadmap’s earlier commitments](../roadmap.md#earlier-commitments)
 retain each November review. Matrix insertion remains deferred.
 
-[The silent channel](../reviews/2026-12-18-silent-channel.md) proposes
-synchronized symbols, arrows and pointing to a change. Implementation awaits approval.
+[The running watch](../reviews/2026-12-18-running-watch-ftc.md) is proposed.
+Use the Fundamental Theorem of Calculus to explain a falling average.
+Implementation awaits approval.
 
 Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.md),
 [saved evidence](../reviews/2026-11-08-saved-reading-and-motion.md) and
