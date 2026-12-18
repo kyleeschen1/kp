@@ -42,6 +42,15 @@ test('the readings conceal exactly the changes (t, −t). The second measurement
     assert.equal(hidden.map.apply([x,y]).every(n => n === 0), x === -y);
     assert.equal(distinct.map.apply([x,y]).every(n => n === 0), x === 0 && y === 0);
   }
+  const remixes = ['two-sensors', 'unheard-change'].map(id => {
+    const runtime = createMatrixVectorRuntime(doc(id));
+    try {
+      const { input: [voice,guitar], result } = runtime.sample();
+      assert.deepEqual(result, [3,3]);
+      return voice + guitar/2;
+    } finally { runtime.dispose(); }
+  });
+  assert.deepEqual(remixes, [2.5,2]);
   assert.equal(hidden.recover([3,3]).kind, 'line');
   assert.equal(hidden.recover([3,4]).kind, 'unreachable');
   assert.deepEqual(distinct.recover([3,1]), { kind: 'unique', input: [2,1] });

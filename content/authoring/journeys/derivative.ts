@@ -8,16 +8,16 @@ const tangent = lessonPart({
   model: { kind: 'tangent', view: 'graph', values: [1, 0, 0, 1] },
   question: 'The side of a square sail grows from 1 metre to 1.5 metres. A friend budgets one extra square metre of cloth. Would you order more, less or exactly that much?',
   hint: 'Lay a strip half a metre wide along the top and another along the right. What goes in the corner?',
-  answer: 'Add a strip half a metre wide to the top of the original sail and another to its right edge. Together they use one extra square metre. They leave a square corner half a metre on each side, so order another ¼ square metre. On the graph the straight line predicts 2 at x = 1.5. Look halfway from the contact dot to the right edge of the graph. The curve reaches 2.25 there. That vertical gap is the missing corner.'
+  answer: 'Add a strip half a metre wide to the top of the original sail and another to its right edge. Together they use one extra square metre. They leave a square corner half a metre on each side, so order another ¼ square metre. Call the side length x. Each strip adds one square metre per metre of extra width. Together they give the tangent its slope of 2. At x = 1.5 the line predicts a total area of 2 square metres. The sail covers 1.5² = 2.25. On the graph, look halfway from the contact dot to the right edge. The gap is the missing corner.'
 });
 
 export const remainder = lessonPart({
   id: 'square-remainder', continues: 'square-tangent', purpose: 'What if we halve the change?', needs: ['linear-estimate'], teaches: 'quadratic-error',
   assumptions: 'Write h for the change in side length, with 1 + h positive. The graph here plots the error against the step.',
   model: { kind: 'quadratic', view: 'graph', values: [1, 0, 0] },
-  question: 'Try a strip only ¼ metre wide. Should the missing corner cost half as much as before? Read the horizontal axis here as the change h.',
+  question: 'Try a strip only ¼ metre wide. Should the missing corner cost half as much as before? Call the extra width h. This time plot the missing area against h.',
   hint: 'How many of the new corners would fit in the old one?',
-  answer: 'Four fit. The error drops from ¼ to 1/16 square metre. Expand the new area to check it yourself. (1 + h)² = 1 + 2h + h². The slope at 1 is 2, so the tangent keeps the starting area 1 and the change 2h. The exact remainder is h². For h ≠ 0 its size relative to the step is |h|. That ratio tends to zero. This is what makes the derivative useful for estimating small changes.',
+  answer: 'The new corner has half the width and half the height. Four of them fit in the old corner. The error drops from ¼ to 1/16 square metre. Expand the new area to check it yourself. (1 + h)² = 1 + 2h + h². The slope at 1 is 2, so the tangent keeps the starting area 1 and the change 2h. The exact remainder is h². For h ≠ 0 its size relative to the step is |h|. That ratio tends to zero. This is what makes the derivative useful for estimating small changes.',
   detour: 'signed-change'
 });
 

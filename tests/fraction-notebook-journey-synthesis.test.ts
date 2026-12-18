@@ -50,6 +50,18 @@ test('the original columns are the local meter response at rest, while the moved
   }
 });
 
+test('one bound on the error per unit of movement works for both starting settings and arbitrary signed nudges', () => {
+  for (const at of [[0,0], [1,0]] as const) {
+    for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) {
+      const u = i/16, v = j/16, size = Math.abs(u) + Math.abs(v);
+      const r = localReading('quadratic', at, [u,v], bases);
+      assert.equal(r.status, 'projected');
+      assert.deepEqual(r.error, [0,(u-v)**2]);
+      if (size) assert.ok(r.error[1] / size <= size);
+    }
+  }
+});
+
 test('opposite perturbations really collide. The independent cubic comparison is strictly increasing through zero', () => {
   const gap = reading('quiet-direction'), slope = reading('flat-spot');
   const curve = createNotebookMathRuntime(gap.notebook.id), rate = createNotebookMathRuntime(slope.notebook.id);

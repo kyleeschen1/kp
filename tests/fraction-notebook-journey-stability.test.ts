@@ -16,6 +16,11 @@ test('one actual product, two distinct time conventions and one invariant direct
   assert.match(a!.passage.assumptions, /dimensionless/);
   assert.match(b!.passage.assumptions, /per hour/);
   assert.equal(evidence.eigenvalue, -2);
+  for (const row of evidence.matrix) {
+    const pair = '(' + row.join(', ').replaceAll('-', '−') + ')';
+    assert.ok(a!.question.includes(pair));
+    assert.equal(row[0] + row[1], evidence.eigenvalue);
+  }
   assert.deepEqual(evidence.direction, [1,1]);
   assert.deepEqual(readPinned(JSON.parse(await authorJourney(['stability','--export']))).journey, guide);
   assert.deepEqual(JSON.parse(await authorJourney(['--evidence','stability'])), evidence);

@@ -9,7 +9,7 @@ export const sumSensors = lessonPart({
   model: { kind: 'matrix', view: 'columns', member: 'column.1', values: [1,1,1,1,2,1] },
   question: 'Call the voice signal x and the guitar signal y. Both can be positive or negative. Two sensors each record x + y. Both read 3. Did the singer contribute 2 and the guitar 1, or was it the other way around?',
   hint: 'Point to the column that describes one more unit of voice. Compare it with one more unit of guitar.',
-  answer: 'Both stories fit. The columns are identical. One extra unit of voice moves both readings up by 1, exactly as one extra unit of guitar would. Take a unit from the guitar and give it to the voice. Neither reading changes.'
+  answer: 'Both stories fit. Take a unit from the guitar and give it to the voice. Neither reading changes. The two columns are identical because one more unit of either signal raises both readings by 1. But if you halve just the guitar, x + ½y would be 2.5 in the first story and 2 in the second. The recordings alone cannot tell you which mix to play.'
 });
 
 const hidden = collision('unheard-change', [1,1,1,1,1,2]);
@@ -20,7 +20,7 @@ const separate = lessonPart({
   model: { kind: 'matrix', view: 'equation', member: '11', values: [1,1,1,-1,2,1] },
   question: 'Now the second sensor records voice minus guitar. The first reads 3 and the second reads 1. What can you do with these two numbers that you could not do before?',
   hint: 'Add the two readings. Listen for the part that cancels.',
-  answer: 'Their sum is 4. In (x + y) + (x − y), the guitar cancels, leaving twice the voice. So x = 2. Subtract the second reading from the first and halve the result to get y = 1. A hidden change would now have to satisfy both Δx + Δy = 0 and Δx − Δy = 0. Only the zero change does.'
+  answer: 'Their sum is 4. In (x + y) + (x − y), the guitar cancels, leaving twice the voice. So x = 2. Subtract the second reading from the first and halve the result to get y = 1. Now you can play the quieter mix x + ½y = 2.5. A hidden change would now have to satisfy both Δx + Δy = 0 and Δx − Δy = 0. Only the zero change does.'
 });
 
 const almost = lessonPart({

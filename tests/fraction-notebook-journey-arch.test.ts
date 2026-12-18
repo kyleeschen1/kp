@@ -15,6 +15,8 @@ test('can the same strip hang at 3 metres? Match its endpoints and rule out ever
   const { route } = resolveJourney(reopened.journey);
   assert.equal(route.length, 2);
   for (const [i,r] of route.entries()) {
+    // A plain reading has no graph. It must give a solvable problem before revealing the width.
+    assert.ok(r.question.includes(i === 0 ? '−x² + 2x + 3' : '−x² + 3'));
     const part = JSON.parse(await authorJourney(['arch','--notebook', r.passage.id]));
     const { notebook } = prepareMathNotebook('quadratic', part);
     assert.deepEqual(notebook, r.notebook);

@@ -687,6 +687,48 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:51:58.125Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fraction-notebook-journey-sensors.test.ts tests/fraction-notebook-journey-arch.test.ts tests/fraction-notebook-journey-stability.test.ts tests/fraction-notebook-journey-synthesis.test.ts",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:55:08.961Z"
+    },
+    {
+      "command": "npm run --silent author:journey -- jacobian --route content/authoring/journeys/requests/geometry-first.json",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:55:09.919Z"
+    },
+    {
+      "command": "npm run --silent author:journey -- jacobian --route content/authoring/journeys/requests/geometry-first.json",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:55:10.533Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:55:11.195Z"
+    },
+    {
+      "command": "npm run visual:journey",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:55:11.824Z"
+    },
+    {
+      "command": "npm run visual:journey-firefox",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:55:12.452Z"
+    },
+    {
+      "command": "npm run visual:journey-guides",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:55:13.085Z"
     }
   ]
 }

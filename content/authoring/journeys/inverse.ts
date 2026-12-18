@@ -7,9 +7,9 @@ export function collision(id: string, values: readonly [number, number, number, 
   return lessonPart({
     id, purpose: 'Look at what changed between two inputs', needs: ['same-output'], teaches: 'kernel', assumptions: plane,
     model: { kind: 'matrix', view: 'equation', member: 'input', values },
-    question: 'You have found two different inputs u and v with the same output. Suppose I erase my work. How could you produce a third input without guessing?',
+    question: 'Two different inputs u and v have the same output. Call the matrix A, so Au = Av. How could you produce a third input with that output without guessing?',
     hint: 'Subtract the inputs. What must the matrix do to that difference?',
-    answer: 'Call the difference d = u − v. Since A is linear, Ad = Au − Av = 0. So A(v + td) = Av for any real t. Take t = 2 for a third answer. The changes that go undetected form the kernel of A. This works both ways. A repeated output gives a nonzero change in the kernel, and any such change gives a repeated output.'
+    answer: 'Take the step from v to u, then take that same step again. Why does this work? Write d = u − v. A matrix acts linearly, so Ad = Au − Av = 0. Any multiple of that step works too. A(v + td) = Av for any real t. We took t = 2. The changes that go undetected form the kernel of A. This works both ways. A repeated output gives a nonzero change in the kernel, and any such change gives a repeated output.'
   });
 }
 
@@ -41,9 +41,9 @@ const projection = lessonPart({
 const [invisible, rank] = secondLook(collision('invisible-change', [0, 0, 0, 1, -1, 2]), {
   id: 'area', purpose: 'What can never come out?', assumptions: plane, needs: ['kernel'], teaches: 'area-test',
   view: 'equation', member: 'column.0',
-  question: 'If (0, 2) has infinitely many possible origins, how many does (1, 2) have? Look at the two columns. They show where a unit step right and a unit step up would land.',
+  question: 'If (0, 2) has infinitely many possible origins, how many does (1, 2) have? The columns tell us where two unit steps land. A step right becomes (0, 0). A step up stays (0, 1).',
   hint: 'Can any combination of (0, 0) and (0, 1) reach a point off the vertical axis?',
-  answer: 'None. Only one independent direction survives, so the rank is one. A unit square collapses to a segment. In the plane, the determinant measures the signed area spanned by the columns. Zero area means some direction vanished. Reachable points then have infinitely many origins and the rest have none. With nonzero area, the two columns span the plane independently, giving exactly one origin for every point.'
+  answer: 'None. Both columns have zero horizontal component. The rank counts how many independent directions survive. Here it is one. A unit square collapses to a segment. In the plane, the determinant measures the signed area spanned by the columns. Zero area means some direction vanished. Reachable points then have infinitely many origins and the rest have none. With nonzero area, the two columns span the plane independently, giving exactly one origin for every point.'
 });
 
 const [cancellation, solve] = secondLook(lessonPart({
