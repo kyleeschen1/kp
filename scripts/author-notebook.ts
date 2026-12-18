@@ -11,15 +11,9 @@ import { FractionNotebookGap, readNotebook, proseText, type Cell, type FractionN
 
 // A short authoring command creates an ordinary document. The arguments are
 // never persisted as another schema, and no equation or result is copied here.
-export const inputOrder = {
-  matrix: 'a00,a01,a10,a11,x,y',
-  projection: 'ax,ay,bx,by',
-  composition: 'a00,a01,a10,a11,b00,b01,b10,b11',
-  quadratic: 'a,b,c',
-  derivative: 'a,b,c',
-  tangent: 'a,b,c,at'
-} as const;
-export type ExampleKind = keyof typeof inputOrder;
+import { notebookExample } from './find-math.ts';
+import { examples, type ExampleKind } from './notebook-examples.ts';
+export type { ExampleKind } from './notebook-examples.ts';
 
 function prose(text: string): Cell {
   if (!text.trim()) throw new FractionNotebookGap('Provide both an opening question and a return prompt.');
@@ -33,8 +27,8 @@ function checked(resource: MathResource) {
 }
 
 export function authorNotebook(kind: ExampleKind, values: readonly string[], question: string, revisit: string): FractionNotebook {
-  if (!Object.hasOwn(inputOrder, kind)) throw new FractionNotebookGap('Choose a registered example.');
-  const fields = inputOrder[kind];
+  if (!Object.hasOwn(examples, kind)) throw new FractionNotebookGap('Choose a registered example.');
+  const fields = examples[kind].fields;
   if (values.length !== fields.split(',').length || values.some(v => typeof v !== 'string' || !v.trim()))
     throw new FractionNotebookGap(`Provide ${fields} for ${kind}.`);
   const frame = () => ({ id: newId(), metadata: {}, folded: false });
@@ -80,12 +74,18 @@ export function authorNotebook(kind: ExampleKind, values: readonly string[], que
   }
 }
 
-function isExampleKind(name: string): name is ExampleKind { return Object.hasOwn(inputOrder, name); }
+function isExampleKind(name: string): name is ExampleKind { return Object.hasOwn(examples, name); }
 export function parseNotebookArgs(args: readonly string[]) {
+  if (args[0] === '--example') {
+    const route = args.length === 2 && args[1] ? notebookExample(args[1]) : undefined;
+    if (!route) throw new FractionNotebookGap('Supply one exact mathematical library ID.');
+    if (route.kind === 'reference-only') throw new FractionNotebookGap(route.reason);
+    return parseNotebookArgs(route.args);
+  }
   const [kind, values, question, revisit] = args;
   if (args.length !== 4 || !kind || !isExampleKind(kind) || !values || !question || !revisit)
     throw new FractionNotebookGap('Use <example> <comma-separated values> <question> <return prompt>.\n' +
-      Object.entries(inputOrder).map(([name, order]) => name + ' ' + order).join('\n'));
+      Object.entries(examples).map(([name, example]) => name + ' ' + example.fields).join('\n'));
   return authorNotebook(kind, values.split(',').map(s => s.trim()), question, revisit);
 }
 

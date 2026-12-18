@@ -448,7 +448,7 @@ interface KpVerificationRule {
 const rules: readonly KpVerificationRule[] = [
   {
     id: "authoring-quick",
-    matches: path => ["scripts/author-notebook.ts", "tests/author-notebook.test.ts", "src/fraction-notebook/matrix-insertion.ts",
+    matches: path => ["scripts/find-math.ts", "scripts/notebook-examples.ts", "scripts/author-notebook.ts", "tests/author-notebook.test.ts", "src/fraction-notebook/matrix-insertion.ts",
       "src/fraction-notebook/matrix-source.ts"].includes(path) || /^(?:src\/math-discovery\/(?:catalog|public-api|library)|src\/fraction-notebook\/(?:admitted|projection|composition)-runtime|tests\/(?:projection-notebook|composition-notebook|math-library|math-discovery)\.test)\.ts$/.test(path),
     checks: [checks.authoring, checks.typecheck, checks.test, checks.build],
     reason: "Use the serial authoring fixtures for discovery. Preserve broad integration checks."

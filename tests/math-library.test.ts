@@ -5,6 +5,8 @@ import { EditorState } from 'prosemirror-state';
 import { history, undo, redo } from 'prosemirror-history';
 import { mathReferenceCatalog, mathLibraryCatalog, mathLibraryRows } from '../src/math-discovery/library.ts';
 import { mathCapabilityCatalog } from '../src/math-discovery/catalog.ts';
+import { findMath } from '../scripts/find-math.ts';
+import { parseNotebookArgs } from '../scripts/author-notebook.ts';
 import { matchRows } from '../src/editor-rows/matching.ts';
 import { matchesFacets } from '../src/editor-rows/model.ts';
 import { captureMatrixInsertion, matrixInsertionTransaction, createInsertedMatrix, defaultMatrixInputs } from '../src/fraction-notebook/matrix-insertion.ts';
@@ -76,4 +78,41 @@ test('guided insertion enforces notebook capacity and undo releases its last com
   apply(matrixInsertionTransaction(state, captureMatrixInsertion(state), defaultMatrixInputs, ['equation', 'graph']));
   assert.equal(matrixResourcesIn(state.doc).length, 16);
   assert.equal(redo(state, apply), false);
+});
+
+test('library discovery resolves exact IDs and authorable sources without inventing a notebook', () => {
+  const kinds = new Set<string>();
+  for (const { id } of mathLibraryCatalog) {
+    const result = findMath(id);
+    assert.equal(result.kind, 'matches');
+    if (result.kind !== 'matches') throw new Error(id);
+    assert.deepEqual(result.matches.map(m => m.id), [id]);
+    const route = result.matches[0]!.author;
+    if (route.kind === 'reference-only') {
+      assert.ok(['reference.trig', 'reference.accumulation', 'reference.section'].includes(id));
+      assert.throws(() => parseNotebookArgs(['--example', id]), /no portable/);
+    } else {
+      kinds.add(route.args[0]);
+      assert.equal(route.fields.length, route.args[1].split(',').length);
+      const doc = parseNotebookArgs(['--example', id]);
+      assert.ok(doc.cells.length >= 4);
+      assert.notEqual(doc.id, parseNotebookArgs(route.args).id);
+    }
+  }
+  assert.equal(kinds.size, 6);
+  assert.throws(() => parseNotebookArgs(['--example', 'order']), /exact/);
+  assert.throws(() => parseNotebookArgs(['--example', 'reference.matrix', 'ignored']), /exact/);
+});
+
+test('question discovery ranks a bounded set and returns a gap for missing topics', () => {
+  for (const [query, id] of [
+    ['Why does order matter?', 'reference.composition'], ['Why does the result point straight up?', 'reference.matrix'],
+    ['orthogonal', 'reference.projection'], ['real roots', 'reference.quadratic'], ['derivative', 'math.derivative'],
+    ['tangent', 'math.tangent'], ['saddle', 'reference.section']
+  ] as const) {
+    const result = findMath(query);
+    assert.equal(result.kind === 'matches' && result.matches[0]?.id, id);
+  }
+  for (const query of ['', 'why?', 'eigenvectors', 'third-order differential equation'])
+    assert.equal(findMath(query).kind, 'gap');
 });

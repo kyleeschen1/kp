@@ -27,6 +27,14 @@ timing table.
 Retrieve historical decisions only to answer a named provenance question.
 Older experiments are evidence, not default implementation authority.
 
+For a portable mathematical notebook, try
+`npm run --silent find:math -- "Why does order matter?"`. Inspect the
+requirements, source and editor. For a notebook match, run its suggested
+command or supply its four arguments to `npm run --silent author:notebook --`
+with the desired values and prompts. A capability describes an operation in
+the editor. The generated document supplies example inputs. Respect
+reference-only results and search gaps. See the [workflow](../../../README.md#author-a-math-notebook).
+
 For an existing supported task, begin with
 `supported-authoring-entrypoint-packet.md` and `npm run author:check -- --list`.
 This read-only discovery/check layer lists bounded callers, preserving

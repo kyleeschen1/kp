@@ -46,9 +46,14 @@ export const mathReferenceCatalog: readonly MathLibraryEntry[] = [
     topics: ['saddle', 'section plane', '3D', '2D', 'surface', 'graph'], requirements: ['Saddle surface and supported coordinate-plane sections'],
     href: '/experiments/saddle-section-reference/', source: 'experiments/saddle-section-reference/index.html' }
 ];
-const capabilityHosts: Readonly<Record<MathCapabilityMetadata['family'], string>> = {
+const capabilityHosts = {
   'matrix-vector': 'matrix', quadratic: 'quadratic', 'vector-pair': 'projection', 'matrix-pair': 'composition'
-};
+} as const satisfies Record<MathCapabilityMetadata['family'], string>;
+
+export function notebookHost(family: string) {
+  for (const [key, host] of Object.entries(capabilityHosts)) if (family === key) return host;
+  return undefined;
+}
 export const mathLibraryCatalog: readonly MathLibraryEntry[] = Object.freeze([
   ...mathReferenceCatalog,
   ...mathCapabilityCatalog.map(metadata => ({

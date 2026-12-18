@@ -14,6 +14,19 @@ connects editing, explanation, reuse and return.
 
 ## Author a math notebook
 
+From the stewardship checkout, find a worked example by topic or exact ID.
+Use the suggested command for a fresh document. Change the numeric inputs
+and prose with the four-argument form below.
+
+```sh
+npm run --silent find:math -- "Why does order matter?"
+npm run --silent author:notebook -- --example reference.composition
+```
+
+Search uses library keywords. It reports unsupported topics and labels
+reference-only material. A capability match gives a starting document.
+Run the named command in the editor on the selected object to apply it.
+
 Run this from the candidate checkout. It writes an ordinary notebook to
 standard output. Save it to a new JSON file to keep its generated IDs.
 
