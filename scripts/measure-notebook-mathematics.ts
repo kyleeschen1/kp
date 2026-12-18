@@ -1,9 +1,10 @@
 import { build } from 'vite';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
-import { selectedReaders, staticFiles, withNotebookBaseline } from './notebook-reading-cost.ts';
+import { selectedReaders, selectedNotebook, staticFiles, withNotebookBaseline } from './notebook-reading-cost.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 // Accepted workspace immediately before M0; comparison reads Git objects and
@@ -20,6 +21,8 @@ const sources = [
   ['mathematical-reading', 'src/fraction-notebook/math-preview.ts']
 ] as const;
 async function measure(root: string, label: string, entry: string, before: boolean) {
+  if (label === 'notebook' && existsSync(resolve(root, 'src/fraction-notebook/entry.ts')))
+    entry = 'src/fraction-notebook/entry.ts';
   const output = await build({ root, configFile: false, publicDir: false, logLevel: 'silent', base: './',
     build: { write: false, minify: true, target: 'esnext', cssCodeSplit: true,
       rolldownOptions: { input: resolve(root, entry), preserveEntrySignatures: 'strict' } } });
@@ -34,7 +37,9 @@ async function measure(root: string, label: string, entry: string, before: boole
         modules: Object.keys(item.modules).map(path => relative(root, path)).sort() });
     }
   }
-  const initial = staticFiles(chunks, chunks.filter(chunk => chunk.entry).map(chunk => chunk.file));
+  const rootFiles = staticFiles(chunks, chunks.filter(chunk => chunk.entry).map(chunk => chunk.file));
+  const notebook = label === 'notebook' ? selectedNotebook(chunks, rootFiles) : undefined;
+  const initial = notebook?.editor ?? rootFiles;
   const total = (selected: typeof files) => ({ files: selected.length, raw: selected.reduce((sum, f) => sum + f.raw, 0), gzip: selected.reduce((sum, f) => sum + f.gzip, 0) });
   const initialModules = chunks.filter(chunk => initial.has(chunk.file)).flatMap(chunk => chunk.modules);
   if (label === 'notebook' && !before && initialModules.some(module => /(?:projection|composition)-explanation\/(?:model|player|graph|notation)\.ts|fraction-notebook\/(?:projection|composition)-(?:controller|runtime|view|reading)\.ts/.test(module)))
@@ -45,6 +50,8 @@ async function measure(root: string, label: string, entry: string, before: boole
     throw new Error('The mathematical reading acquired an unrelated 3D/catalogue runtime.');
   const selected = label === 'mathematical-reading'
     ? selectedReaders(chunks, initial, before).map(({ family, files: loaded }) => ({
+        family, js: total(files.filter(f => loaded.has(f.file)))
+      })) : notebook ? Object.entries(notebook).map(([family, loaded]) => ({
         family, js: total(files.filter(f => loaded.has(f.file)))
       })) : undefined;
   const summary = { label, selected, revision: before ? baseline : 'working-tree', initialJs: total(files.filter(f => initial.has(f.file))),
@@ -71,7 +78,7 @@ async function compare(previous?: string) {
   const consumers = [];
   for (const [label, entry] of sources) {
     if (readerOnly && label !== 'mathematical-reading') continue;
-    if (previous && (readerOnly || label !== 'mathematical-reading')) consumers.push(await measure(previous, label, entry, true));
+    if (previous && (readerOnly || label !== 'mathematical-reading' || existsSync(resolve(previous, entry)))) consumers.push(await measure(previous, label, entry, true));
     consumers.push(await measure(root, label, entry, false));
   }
   const typechecks = readerOnly || !previous ? [] : [await measureTypes(previous, true), await measureTypes(root, false)];
@@ -80,7 +87,7 @@ async function compare(previous?: string) {
 const { consumers, typechecks } = readerOnly && !args.length ? await compare() : await withNotebookBaseline(root, baseline, compare);
 const qualification = readerOnly
   ? 'Reader only. Selected JS includes the entry and the chosen reading with static imports. Further lazy actions, HTML, HTTP overhead, type checks and other consumers are excluded. Gzip is a per-file estimate.'
-  : 'Independent production consumers, including every reachable lazy chunk and emitted asset. Initial JS excludes lazy chunks. Complete emitted includes all emitted font formats and inline assets; gzip is a per-file estimate, not HTTP transfer. HTML, API payloads, network overhead and server work are excluded. Type comparisons use each revision’s complete scoped config and current installed dependencies; the current config adds mathematical, rendering and cache consumers. Runtime/paint measurements are separate in visual:notebook-mathematics.';
+  : 'Independent production consumers, including every reachable lazy chunk and emitted asset. Notebook initial JS includes the router and editor with static dependencies. Guide and pinned include their selected reading branch. Columns adds the matrix reader and linked player. Other dynamic actions are excluded from these selections. Complete emitted includes all emitted font formats and inline assets; gzip is a per-file estimate, not HTTP transfer. HTML, API payloads, network overhead and server work are excluded. Type comparisons use each revision’s complete scoped config and current installed dependencies; the current config adds mathematical, rendering and cache consumers. Runtime/paint measurements are separate in visual:notebook-mathematics.';
 await mkdir(resolve(root, 'tmp/codex/notebook-mathematics-cost'), { recursive: true });
 await writeFile(resolve(root, 'tmp/codex/notebook-mathematics-cost', readerOnly ? 'reader.json' : 'production.json'), JSON.stringify({ qualification, consumers, typechecks }, null, 2));
 console.log(qualification);

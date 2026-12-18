@@ -60,3 +60,34 @@ export function selectedReaders(chunks: readonly Chunk[], initial: ReadonlySet<s
     return { family, files };
   });
 }
+
+// The public HTML now enters a small router before loading either an
+// editor or a guide. Measure that router and each selected branch together.
+// It is not a byte saving to move a mandatory import behind one await.
+export function selectedNotebook(chunks: readonly Chunk[], initial: ReadonlySet<string>) {
+  const base = 'src/fraction-notebook/';
+  const choose = (files: ReadonlySet<string>, ...modules: string[]) => staticFiles(chunks, [...files, ...modules.map(path => {
+    const match = chunks.find(c => c.modules.includes(path));
+    if (!match) throw new Error('Missing notebook module ' + path);
+    return match.file;
+  })]);
+  const editor = choose(initial, base + 'app.ts');
+  if (!chunks.some(c => c.modules.includes(base + 'entry.ts'))) return { editor };
+  const guide = choose(initial, 'content/authoring/journeys/inverse.ts', base + 'journey-reader.ts');
+  const pinned = choose(initial, base + 'journey-store.ts', base + 'journey-reader.ts');
+  const columns = choose(guide, base + 'matrix-reading.ts', 'src/experiments/matrix-column-combinations/linked-embed.ts');
+  const modules = (files: ReadonlySet<string>) => chunks.filter(c => files.has(c.file)).flatMap(c => c.modules);
+  for (const files of [guide, pinned, columns]) {
+    if (modules(files).some(id => /src\/(editor-chat\/|fraction-notebook\/(app|editor|source-editor|composition-reading|quadratic-reading)\.ts)/.test(id)))
+      throw new Error('A guided reading loaded editor or chat implementation.');
+  }
+  for (const files of [guide, pinned]) {
+    if (modules(files).some(id => /node_modules\/katex\/.*\.[cm]?js$/.test(id)))
+      throw new Error('Opening plain guide text loaded the KaTeX runtime before a mathematical view.');
+  }
+  if (modules(guide).some(id => /matrix-reading\.ts|matrix-column-combinations\/linked-embed\.ts/.test(id)))
+    throw new Error('The opening already loads the matrix player.');
+  if (modules(pinned).includes('content/authoring/journeys/inverse.ts'))
+    throw new Error('An imported guide loads the built-in guide.');
+  return { editor, guide, pinned, columns };
+}

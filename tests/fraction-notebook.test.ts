@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { importFractionReading, projectReading, readNotebook, proseText } from '../src/fraction-notebook/model.ts';
-import { compileFractionNotebook, fractionPreviewPage } from '../src/fraction-notebook/compile.ts';
+import { importFractionReading, readNotebook, proseText } from '../src/fraction-notebook/model.ts';
+import { compileFractionNotebook, fractionPreviewPage, projectReading } from '../src/fraction-notebook/compile.ts';
 import { compileKpFractionalLinearEquationLesson } from '../src/reader/compiler/fractional-linear-equation-lesson.ts';
 import { toProse, fromProse, schema } from '../src/fraction-notebook/editor.ts';
 import { fractionAnnotation, fractionV1Fixture } from './fraction-notebook-fixture.ts';

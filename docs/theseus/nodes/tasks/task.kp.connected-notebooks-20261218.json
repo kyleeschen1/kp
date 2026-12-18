@@ -375,6 +375,36 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:09:17.332Z"
+    },
+    {
+      "command": "npm run measure:notebook-mathematics -- --baseline 4ad7db265109da9be3a3a39a255f217f0844b91b",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:13:31.761Z"
+    },
+    {
+      "command": "npm run measure:notebook-mathematics -- --baseline 4ad7db265109da9be3a3a39a255f217f0844b91b",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:13:33.681Z"
+    },
+    {
+      "command": "npm run test:fraction-notebook",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:13:34.310Z"
+    },
+    {
+      "command": "npm run check:imports",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:13:34.940Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:13:35.569Z"
     }
   ]
 }

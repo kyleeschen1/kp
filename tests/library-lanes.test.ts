@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, w
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { loadConfigFromFile } from 'vite';
-import { selectedReaders, staticFiles, withNotebookBaseline } from '../scripts/notebook-reading-cost.ts';
+import { selectedNotebook, selectedReaders, staticFiles, withNotebookBaseline } from '../scripts/notebook-reading-cost.ts';
 import { collectKpTypescriptImportClosure } from '../scripts/typescript-import-extractor.ts';
 import { auditLibraryLane, libraryLanes } from '../src/architecture/library-lanes.ts';
 import { resolveKpModuleOwnershipZone } from '../src/architecture/kp-module-ownership.ts';
@@ -160,4 +160,28 @@ test('reader bytes count the chosen dynamic entry and shared dependencies once, 
   const old = [{ file: 'entry', imports: ['common'], modules: [dir + 'math-view.ts'] }, ...chunks.slice(1, -1)];
   assert.equal(selectedReaders(old, entry, true).length, 4);
   assert.throws(() => selectedReaders(old, entry, false), /also loads quadratic/);
+});
+
+test('measure the router plus selected branch, and reject editor or built-in story leakage in a reading', () => {
+  const file = (name: string, path = 'src/fraction-notebook/' + name + '.ts') =>
+    ({ file: name, modules: [path], imports: ['common'] });
+  const chunks = [
+    { file: 'common', imports: [], modules: [] },
+    file('entry'), file('app'), file('journey-reader'), file('journey-store'), file('matrix-reading'),
+    file('story', 'content/authoring/journeys/inverse.ts'),
+    file('columns', 'src/experiments/matrix-column-combinations/linked-embed.ts')
+  ];
+  const initial = new Set(['entry']);
+  const paths = selectedNotebook(chunks, initial);
+  assert.deepEqual(paths.editor, new Set(['entry','app','common']));
+  assert.deepEqual(paths.pinned, new Set(['entry','common','journey-reader','journey-store']));
+  assert.deepEqual(paths.columns, new Set(['entry','common','journey-reader','story','matrix-reading','columns']));
+  const premature = chunks.map(c => c.file === 'common'
+    ? { ...c, modules: ['node_modules/katex/dist/katex.mjs'] } : c);
+  assert.throws(() => selectedNotebook(premature, initial), /loaded the KaTeX runtime/);
+  assert.throws(() => selectedNotebook(chunks.slice(0, -1), initial), /Missing notebook module/);
+  for (const [from, to] of [['journey-reader', 'app'], ['journey-store', 'story'], ['story', 'matrix-reading']]) {
+    const dirty = chunks.map(c => c.file === from ? { ...c, imports: [...c.imports, to!] } : c);
+    assert.throws(() => selectedNotebook(dirty, initial), /loads|loaded/);
+  }
 });
