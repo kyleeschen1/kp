@@ -12,18 +12,18 @@ export const projectVision: ProjectVision = {
     finish: "Search accepted references, insert fresh matrix/quadratic objects through typed slots, and review one checked substantive matrix revision through chat. Preserve native history and explicit visual and model-call gates.",
     source: { label: "Approved first tranche", href: "docs/project/reviews/2026-11-27-second-twelve-loop-horizon.md" }
   },
-  uncertainty: "The first twelve bounded outcomes are accepted. Discovery before object insertion, substantive mathematical chat revision and reuse outside the matrix family remain unproved; two prose responses do not establish general generation reliability or learner transfer.",
-  nextJudgment: "Review the first matrix search → guided insertion → native-view exemplar before generalizing its interaction. Loops 1–3 are approved; actual model calls remain separately authorized.",
+  uncertainty: "The studio proof and six notebook starters are bounded results. We still need evidence that a second author can recombine the material cheaply and that a learner can use the idea unaided.",
+  nextJudgment: "Decide whether to begin the proposed connected journeys. The approved insertion work remains deferred at its matrix review. Its interaction and live model calls retain their separate gates.",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
     { title: "Practice and retrieve", outcome: "Connected problems, feedback and flashcards develop the same instructional distinctions." },
-    { title: "Grow the library", outcome: "Curated adaptive material becomes easier to reuse, embed and maintain across domains." }
+    { title: "Grow the library", outcome: "Authors and AI assistants can recombine carefully crafted passages into journeys across disciplines." }
   ],
-  reviewedOn: "2026-11-28",
-  northStar: "Help authors create extraordinary explanations that teach people what to notice.",
-  productProof: "Learners can question, adapt, practice and revisit that material while preserving its important reasoning and relationships. Exceptional featured content demonstrates the medium; authoring is the first product center.",
-  productSource: { label: "Product charter", href: "docs/project/strategy.md" },
+  reviewedOn: "2026-12-18",
+  northStar: "Expand the range of mathematical thought in which a person can fluently participate.",
+  productProof: "Begin with applied mathematics from high school through undergraduate study. Help authors teach people what to notice. Let learners revisit one idea across applications, then recognize it without our cues.",
+  productSource: { label: "Educational charter and first-year priorities", href: "docs/project/strategy.md" },
   areas: [
     {
       id: "architecture", title: "Architecture & retirement", horizon: "later",
@@ -105,6 +105,11 @@ export const projectVision: ProjectVision = {
     }
   ],
   completed: [
+    {
+      title: "Six editable mathematical starters checked",
+      scope: "Six examples across four notebook families support editing, undo and return. Four import paths passed in isolated Chromium. The product preview runs a separate checkout. Connected guides and learning transfer remain open.",
+      source: { label: "December stewardship evidence", href: "docs/project/reviews/2026-12-16-kp-stewardship.md" }
+    },
     {
       title: "First twelve-loop studio horizon accepted",
       scope: "The final matrix Copy/Derive/Transclude and actual-response authoring journey are accepted, closing the original bounded horizon. Eight final Chromium/Firefox reuse cases pass. One matrix family and short prose trials do not establish arbitrary generation, cross-family reuse or learning efficacy.",
@@ -910,6 +915,13 @@ export const projectVision: ProjectVision = {
       after: "The user approves the recommended first tranche: metadata search, guided matrix/quadratic insertion and checked substantive matrix revision. The matrix interaction is reviewed before generalization; actual model calls remain separately authorized.",
       reason: "Make existing mathematical capability accessible before adding families, keeping the source constructors, native renderers, history and the finite first-horizon closure intact.",
       source: { label: "First-tranche approval and boundaries", href: "docs/project/reviews/2026-11-27-second-twelve-loop-horizon.md" }
+    },
+    {
+      id: "applied-mathematics-and-return", on: "2026-12-18",
+      before: "Authoring expert attention came first. The November insertion and mathematical revision tranche retains its own review boundary.",
+      after: "The user endorses an interconnected applied mathematics curriculum, independent fluency and a public commons of reusable explanations. Connected journeys are proposed, awaiting a go-ahead.",
+      reason: "Even with abundant generated answers, learners need to recognize useful questions and test assumptions. Skilled authors can preserve an exceptional passage while changing the surrounding journey.",
+      source: { label: "Connected notebooks proposal", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
     }
   ]
 };

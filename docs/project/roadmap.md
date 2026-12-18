@@ -1,6 +1,6 @@
 # KP roadmap
 
-Last Updated: 2026-11-28
+Last Updated: 2026-12-18
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
 Current Commitment: `kp-discoverable-authoring`
@@ -10,12 +10,11 @@ Milestone Authority: approved
 
 ## Where we are going
 
-**Help authors create extraordinary explanations that teach people what to
-notice, then let learners adapt, practice and revisit them.**
-The [charter](strategy.md) owns the thesis and progression:
-authoring → adaptation → practice/retrieval → library.
-[Accepted direction](decisions/2026-11-08-authoring-expert-attention.md) records
-the rationale and superseded priorities.
+[Educational charter](strategy.md) · Applied mathematics, expert attention
+and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expert-attention.md).
+
+[Connected notebooks](reviews/2026-12-18-connected-notebooks.md) is proposed.
+The earlier matrix insertion review stays deferred.
 
 ## Current approved commitment
 
@@ -106,14 +105,9 @@ Physics migration remains **deferred** unless it removes an authoring blocker.
 
 ## How to stay oriented
 
-- Open `/?view=dashboard#project-vision` for direction, approval boundaries,
-  recent evidence, proposed successor and the next human judgment.
-- Run `npm run project:orientation` for this briefing and the named Theseus
-  contract. Source snapshots are not live monitors.
-- Integration checkout: `.worktrees/kp-product`; lane ownership is in the approved plan.
-- Read this page, [the active thread](threads/co-creative-practice.md), and the
-  charter for rationale. Retrieve only the selected task's sources afterward.
-- At handoff, state capability and uncertainty; Theseus owns execution.
+- `npm run project:orientation` or `/?view=dashboard#project-vision` summarizes direction.
+- Product preview in `.worktrees/kp-product`. Charter and proposal in `.worktrees/stewardship-20261216`.
+- Read [the active thread](threads/co-creative-practice.md) and selected sources. Theseus owns execution.
 
 ## Preserved boundaries and history
 

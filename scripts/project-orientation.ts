@@ -97,6 +97,19 @@ function hasApprovalReference(value: unknown, path: string): boolean {
   return value.sourceRefs.some((ref: unknown) => typeof ref === "object" && ref !== null && "path" in ref && ref.path === path);
 }
 
+// The most recent discussion can propose new work while the selected
+// milestone remains approved. Keep each source's authority visible.
+export function orientationReferences(vision: ProjectVision): string[] {
+  const milestone = vision.areas.find(area => area.horizon === "next")?.outcome;
+  const latest = vision.changes.at(-1)?.source;
+  return [
+    `CHARTER · ${vision.productSource.href}`,
+    ...(latest ? [`${latest.label} · ${latest.href}`] : []),
+    ...(milestone && milestone.title !== vision.commitment.title
+      ? [`MILESTONE · ${milestone.authority} · ${milestone.title}`] : [])
+  ];
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   try {
     if (process.argv.slice(2).some(arg => arg !== "--check")) throw new Error("Use project:orientation with optional --check");
@@ -105,18 +118,17 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     if (process.argv.includes("--check")) {
       process.stdout.write(`Orientation sources agree · ${report.documents.map(doc => `${doc.words} words: ${doc.path}`).join(" · ")}\n`);
     } else {
-      const next = projectVision.areas.find(area => area.horizon === "next");
       process.stdout.write([
         `DIRECTION · ${projectVision.northStar}`,
         projectVision.productProof,
+        ...orientationReferences(projectVision),
         `APPROVED SCOPE · ${projectVision.commitment.title}`,
         `Finish: ${projectVision.commitment.finish}`,
         `EXECUTION · ${report.execution ? describeVisionExecution(report.execution) : "Unavailable"}`,
         `Read now from ${projectVision.commitment.contractId}; no global task election or health claim.`,
-        `PROPOSED NEXT · ${next?.outcome.title}`,
         `UNCERTAINTY · ${projectVision.uncertainty}`,
         `NEXT JUDGMENT · ${projectVision.nextJudgment}`,
-        "Read docs/project/roadmap.md and its active thread; strategy.md supplies rationale.",
+        "For current commitments see docs/project/roadmap.md and its active thread.",
         "Dashboard: /?view=dashboard#project-vision",
         "Task ownership: Theseus / parallel agent. This command is read-only."
       ].join("\n\n") + "\n");

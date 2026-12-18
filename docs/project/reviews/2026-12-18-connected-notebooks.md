@@ -1,8 +1,10 @@
-# Can a learner come back to a better question?
+# Connected notebooks · Can I recover what went in?
 
-**December 18 · proposal for an away run, awaiting approval.** Start from
-`1fca1e535` in the stewardship checkout. This proposal changes no active
-commitment. After approval, use one new, explicitly named Theseus contract
+**December 18 · proposal for an away run, awaiting approval.** The
+[educational charter](../strategy.md) is accepted. Start from the verified
+stewardship tip containing this revision. The engineering baseline is
+`1fca1e535`. The existing commitment stays intact.
+After approval, use one new, explicitly named Theseus contract
 for execution and evidence. Leave the deferred matrix insertion review and
 older contracts intact. The global planner still points to an older blocked
 contract. Do not treat it as authority for this work.
@@ -24,32 +26,72 @@ already survives reload for one domain. Start by replaying both. Reuse
 working behavior and measure the remaining author effort. A second guide
 built entirely from content is the decisive engineering test.
 
-### One question across two guides
+## The learner's experience
 
-**When the answer is zero, what has disappeared?**
+Write for a college freshman who can multiply a matrix and wonders why
+anyone would want its inverse. Give them a reason to care before asking
+for a calculation. Avoid "obviously", filler praise and surprise prerequisites.
+Offer a hint, the whole reasoning or a route into the algebra without
+requiring a wrong answer.
 
-1. In the existing matrix example, columns (2, 1) and (−1, 2) with weights
-   (1, 2) produce (0, 5). Ask which contributions cancel. Ask whether we
-   can recover the input. The determinant is 5. A zero coordinate in this
-   output alone does not imply lost information.
-2. Project (1, 2) and (−1, 2) onto the vertical axis. Both land at (0, 2).
-   Ask for two different inputs with a shared image. Inspect the discarded
-   component. Return to the first map and try the same two inputs.
-3. Compare a shear and a stretch in opposite orders. Equal signed area
-   factors can conceal very different maps. Replace the stretch with a
-   collapse. Revisit the original prediction with the evidence in view.
+### Why don't some matrices have inverses?
 
-**Can a journey end where it began while something changed throughout?**
-Start from x² on [−1, 1]. Inspect the slopes at both ends and at zero.
-Follow the signed accumulation reference for x on that interval. Explicitly
-account for the factor of two in the derivative 2x. Net change is zero,
-total variation is two. Reverse direction, then move one endpoint. Return
-to the matrix example and say exactly what is cancelling in each case.
-Never imply the existing accumulation preset for x plots 2x.
+> I multiplied a number by three and got twelve. What did I start with?
+> Now I multiplied a number by zero and got zero. What could I have started
+> with? Keep that second question in mind as we move from numbers to points.
 
-These are editable drafts. A human decides whether the sequence directs
-attention well and whether the return actually improves the question.
-Automation can check the mathematics, navigation and preservation.
+1. Stretch a grid horizontally, then ask how to undo the stretch. At zero
+   horizontal scale, show one point on the vertical axis. Pause before
+   revealing the entire horizontal line of possible origins. Use the
+   existing projection and matrix examples to compare (1, 2) and (−1, 2).
+2. Ask what change in the input is invisible. Trace it from the arrows back
+   to the columns. Give that idea a name, the kernel. Connect independent
+   directions, rank, lost area and determinant. For real 2×2 maps distinguish
+   one, infinitely many and no solutions for a given output.
+3. Return to the familiar columns (2, 1) and (−1, 2). The input (1, 2)
+   produces (0, 5). Is information lost? A coordinate cancelled, yet the
+   determinant is 5. Offer the inverse calculation after the prediction.
+   Withdraw all highlights and change the matrix. Can the learner produce
+   a collision or explain why none exists?
+
+### Three ways back into the mathematics
+
+- **How can two sensors tell us only one thing?** Each reports the sum of
+  two inputs. Change one sensor to report their difference. Reuse the
+  inverse guide's collision passage with different operands. Ask what the
+  second reading buys us. Distinguish exact recovery from sensitivity to
+  measurement error. Return to the original columns.
+- **Why does a derivative give a good approximation?** At x = 1 on x²,
+  predict the error of a tangent estimate, then halve the step. The exact
+  remainder is h². Contrast an affine function. Make the independent
+  calculation available. Retain signed accumulation as an optional detour
+  using the supported x preset and explicitly accounting for the factor
+  of two in 2x.
+- **Why is a Jacobian a matrix?** Combine the previous arguments. For
+  F(x,y) = (x+y, x+y+(x−y)²), the Jacobian at the origin is the original
+  two-sensor sum matrix. The direction (1,−1) disappears to first order.
+  The second output still changes by 4h² along (h,−h). Ask precisely what
+  was lost. Use x³ at zero to challenge the claim that a singular derivative
+  alone rules out local injectivity.
+
+A short economics or physics application asks **when does a disturbance
+die away?** Compare the multiplier −2 in a discrete recurrence with the
+rate −2 in a continuous equation. One alternates and grows, the other
+decays. Connect to eigenvectors along a real invariant direction. Require
+explicit time conventions and model assumptions.
+
+### What travels with a passage
+
+Let an author or LLM change the route, framing, examples and depth.
+Identify purpose, prerequisites, assumptions, consequences, semantic focus,
+allowed edits, source revision, entry and return points. Keep inseparable
+reasoning together. Demonstrate two different orders with the same pinned
+passage. Reject a rearrangement that removes a required premise. Prefer
+existing metadata and validators. Add fields only where the trial needs them.
+
+These are editorial candidates. Human review decides whether attention is
+well directed. A guided prediction, a later unaided attempt and a new
+application give us ways to investigate transfer without claiming it.
 
 ## Architecture and review boundary
 
@@ -81,13 +123,13 @@ without that decision. No default rollout during this run.
 
 ## Proposed work and dependencies
 
-Success means the second guide and the held-out explanation each require
+Aim for the sensor and calculus guides and the held-out explanation to require
 zero changes to hosts, renderers, CSS or application code. Count new content
 files, time to first usable preview, manual repairs, and any claims the
 system could not verify. A needed engine change is useful evidence and a
 miss against that target. Preserve the first result when repeating a trial.
 
-All rows are intended work, including the second guide, advanced mathematics
+All rows are intended work, including the applications, advanced mathematics
 and integration. Continue after the first successful guide. Choose the
 highest eligible row, park a local decision with its dependencies and continue
 independent work. Each row is independently reversible with its checks and
@@ -98,34 +140,42 @@ B adds representative browsers, builds or repository gates as specified.
 |---|---|---|---|
 | 01 Baseline | Replay the two earlier exemplars and author one fresh variation. Record steps, elapsed time, files touched, source duplication and exactly where authoring requires code. | — | Low · F |
 | 02 Address | Resolve a notebook, revision, occurrence and meaningful member such as a column. Reorder, duplicate, delete and reopen. Missing or changed targets must never silently select a neighbor. | 01 | High · S |
-| 03 Compose | Assemble the first guide from checked references. Reject missing sources, conflicting revisions, unsupported views and unbounded recursion with a specific next action. Keep an ordinary linear reading usable without opening a detour. | 02 | High · S |
+| 03 Compose | Author the inverse guide from checked references. Preserve the collision passage as a reusable unit. Reject missing sources, conflicting revisions, unsupported views and unbounded recursion with a specific next action. Keep an ordinary linear reading usable without opening a detour. | 02 | High · S |
 | 04 Return | Exercise the first opt-in interaction. Recover question, selected member, source revision, prediction and supported player checkpoint through reload, Back and interrupted navigation. Keep the main reading position independent. | 03 | High · S plus one Chromium smoke and human checkpoint |
 | 05 Transfer | Open a pinned local export in a fresh browser profile without the author's database. Check conflicts, corrupt files and interrupted import. Exclude personal chat, attempts and private drafts. | 03 | High · B |
 | 06 Reuse | Exercise matrix copy, derivation and transclusion. Add a bounded quadratic-to-derivative dependency in a second notebook. Test live and pinned updates, withdrawal, undo, and preservation of independent edits. | 02 | High · S |
 | 07 Revision | Change one source twice. Prove which occurrences refresh and which remain untouched. Retain the last valid preview and warn when a question's premise needs editorial review. Never silently rewrite past attempts. | 03, 06 | High · S |
-| 08 Second guide | Author the calculus guide using source alone. Count every intervention. If engine work is necessary, record the failed attempt, repair only a demonstrated shared gap, and repeat with a fresh endpoint variation. | 03 | Medium · S |
-| 09 Practice | Create prediction and contrast cases for both questions. Keep attempts local and revision-bound. Revisit an older answer after changing the source. Test at the data layer until the interaction is reviewed. | 02 | Medium · S |
+| 08 Second guide | Author the derivative guide using source alone. Count every intervention. If engine work is necessary, record the failed attempt, repair only a demonstrated shared gap, and repeat with a fresh endpoint variation. | 03 | Medium · S |
+| 09 Practice | Create prediction and contrast cases for inverses and derivatives. Withdraw cues on the second encounter. Keep attempts local and revision-bound. Revisit an older answer after changing the source. Accept valid alternatives. Test at the data layer until the interaction is reviewed. | 03, 08 | Medium · S |
 | 10 Author assistance | From a question, return the smallest useful example, editable slots, constraints and source evidence. Apply a bounded proposed number change through existing commands with preview, rejection, one undo and stale-target protection. Use recorded or synthetic fixtures only. | 02 | High · S |
 | 11 Linear maps | Check recovery for invertible, rank-one and zero maps. Exhibit an explicit collision when recovery fails. Test coordinate changes in a skew basis, round trips and dependent-basis rejection. | 01 | Medium · S |
 | 12 Eigenvectors | Compare distinct real, scalar, defective and rotation cases in bounded real 2×2 examples. Verify the characteristic polynomial, eigenpair residuals and independent directions. Preserve the [fixed tutorial](../../../src/tutorial/eigenvector-attentional-surface/eigenvector-math.ts). | 11 | Medium · S |
 | 13 Local linearity | Use [existing Jacobian projection](../../../src/math/algebra/jacobian-projection.ts) for an affine and a quadratic plane map. Check exact affine agreement, error under step halving, singular points and missing bases. | 11 | Medium · S |
-| 14 Fresh test | After freezing the workflow, choose an unused question from the existing references. Record it before attempting a third short explanation in existing views. Compare effort with 01 and report all required engineering. | 03, 10, 11 | Medium · S |
-| 15 Scale | Measure discovery, first usable reading, mounted players, retained listeners and edit invalidation on 1, 10 and 100 linked sources. Verify inactive readers release resources. Fix measured regressions at their owners. Trace the outstanding resize warnings separately. | 03 | High · B |
-| 16 Handoff | Reopen exact outputs, rerun integrated checks, verify backup and produce one short review with a working candidate URL, source examples, costs, open failures and the next decision. | All eligible work | B |
+| 14 Measurement | Assemble the sensor guide with the same passage as 03. Keep the setting and framing local. Verify exactly which input differences the readings conceal. | 03, 11 | Medium · S |
+| 15 Synthesis | Author the Jacobian guide with the same matrix identity and the approximation argument. Check the quadratic remainder and the injectivity counterexample independently. | 08, 13, 14 | High · S |
+| 16 Stability | Assemble the applied detour using two time conventions and a common eigenvector. Verify perturbations against exact recurrence and exponential formulas. | 12 | Medium · S |
+| 17 Recombination | Make two reading orders from the same sources. Run a recorded or synthetic assistant request through the actual resolver. Test missing prerequisites, edited values, stale source pins and valid alternate routes. | 03, 10, 14 | High · S |
+| 18 Fresh test | After freezing the workflow, choose an unused question from the existing references. Record it before attempting a fresh short explanation in existing views. Compare effort with 01 and report all required engineering. | 08, 14, 17 | Medium · S |
+| 19 Scale | Measure discovery, first usable reading, mounted players, retained listeners and edit invalidation on 1, 10 and 100 linked sources. Verify inactive readers release resources. Fix measured regressions at their owners. Trace the outstanding resize warnings separately. | 03 | High · B |
+| 20 Handoff | Reopen exact outputs, rerun integrated checks, verify backup and produce one short review with a working candidate URL, source examples, costs, open failures and the next decision. | All eligible work | B |
 
 Rows 11–13 deliver checked, discoverable mathematical examples and gaps
 through existing owners. Their value is the ability to build contrasts from
 the same map and explain what changed. No general eigensolver, CAS, new
 animation family or unsupported claim of editable visual coverage. Rows
-05–10 may proceed independently of 04's visual judgment within existing
-interfaces. Do not claim a second interactive guide until that gate passes.
+05–19 may proceed independently of 04's visual judgment within existing
+interfaces, including source-only drafts, numerical proofs and fixture tests.
+Preserve the candidate at each shared change. Only 04 may introduce a new
+interaction for review. An unsupported view gets a recorded gap, never an
+invented visual substitute. Track missing deliverables as open.
 
 ## How to run it
 
 - Proposed ceiling of 48 hours from approval, with the last two reserved
   for verification and closeout. This is an upper bound. Stop early when
   all eligible outcomes are exhausted. At the cap leave an exact resume
-  point. If a required review is still pending, report a human checkpoint.
+  point. Report a time stop if eligible work remains at the cap. Report a
+  human checkpoint when only review-dependent work remains.
   No unattended uptime guarantee.
 - One integration owner on the stewardship branch. Separate content, domain,
   reader and persistence changes by owned paths. Use one heavy local process
@@ -154,5 +204,5 @@ interfaces. Do not claim a second interactive guide until that gate passes.
 Show the opening example, take the detour, restart, then inspect the original
 prediction against the new evidence. Can the reader tell what they were
 trying to understand, what changed and why they came back? Separately,
-show the author the exact changes needed for the second and third examples.
+show the author the exact changes needed for each additional example, including the held-out task.
 A successful build cannot settle either educational quality or learning.

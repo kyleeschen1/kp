@@ -4,7 +4,7 @@ import test from "node:test";
 import { projectVision } from "../src/project-dashboard/vision-data.ts";
 import { validateProjectVision } from "../src/project-dashboard/vision-model.ts";
 import { readVisionExecution, describeVisionExecution } from "../src/project-dashboard/vision-execution.ts";
-import { activeOrientationThread, checkOrientationDocuments, inspectProjectOrientation, orientationPaths } from "../scripts/project-orientation.ts";
+import { activeOrientationThread, checkOrientationDocuments, inspectProjectOrientation, orientationPaths, orientationReferences } from "../scripts/project-orientation.ts";
 
 const docs = {
   roadmap: readFileSync(orientationPaths.roadmap, "utf8"),
@@ -17,6 +17,19 @@ test("short entrypoints, dashboard and selected execution retain one approval bo
   assert.deepEqual(report.issues, []);
   assert.equal(report.execution?.id, projectVision.commitment.contractId);
   assert.ok(report.documents.reduce((sum, doc) => sum + doc.words, 0) <= 2000);
+});
+
+test("the briefing links the charter and latest rationale without relabeling approved work", () => {
+  const refs = orientationReferences(projectVision);
+  assert.ok(refs.some(line => line.includes(orientationPaths.strategy)));
+  const latest = projectVision.changes.at(-1);
+  assert.ok(latest && refs.some(line => line.includes(latest.source.href)));
+  for (const authority of ["approved", "proposed"] as const) {
+    const lines = orientationReferences({ ...projectVision, areas: projectVision.areas.map(area => ({
+      ...area, outcome: { ...area.outcome, title: "Distinct outcome", authority }
+    })) });
+    assert.ok(lines.includes(`MILESTONE · ${authority} · Distinct outcome`));
+  }
 });
 
 test("a stale proposal, competing metadata or implicit approval cannot redirect the next session", () => {

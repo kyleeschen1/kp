@@ -1,5 +1,7 @@
 # KP Project Memory
 
+**[Start with the educational charter](strategy.md)** for the purpose of KP, the first-year curriculum and the teaching principles behind our choices. For the current commitment, see the [roadmap](roadmap.md).
+
 This directory is the human-readable project control layer for Kinetic Press.
 It records durable direction, accepted decisions, active workstreams, reviews,
 and short next actions. Theseus remains the executable project graph for

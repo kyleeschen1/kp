@@ -7,6 +7,8 @@ connects editing, explanation, reuse and return.
 
 ## Find your place
 
+**[Start here · KP educational charter](docs/project/strategy.md)** — Why study mathematics alongside AI? What should learners be able to see for themselves? The charter links to the [proposed next experiment](docs/project/reviews/2026-12-18-connected-notebooks.md).
+
 - [Roadmap](docs/project/roadmap.md) and [active thread](docs/project/threads/co-creative-practice.md) give the current direction and next review.
 - [Stewardship review](docs/project/reviews/2026-12-16-kp-stewardship.md) explains the code, the December maintenance changes, security findings, checkout layout and outstanding verification.
 - [Project memory](docs/project/README.md) explains where decisions, ideas and executable work belong.
