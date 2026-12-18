@@ -303,6 +303,24 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:00:01.971Z"
+    },
+    {
+      "command": "npm run visual:notebook-resize",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:03:04.488Z"
+    },
+    {
+      "command": "npm run visual:notebook-resize -- --repeat-each=2",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:03:05.337Z"
+    },
+    {
+      "command": "npm run visual:journey-transfer -- --repeat-each=2",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:03:05.999Z"
     }
   ]
 }

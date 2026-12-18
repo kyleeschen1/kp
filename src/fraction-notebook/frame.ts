@@ -1,3 +1,5 @@
+import { workspaceFrames } from './workspace.ts';
+
 /** One real modeline stays above native dialogs without replacing their focus
  * trap. Its spacer owns layout; the top-layer frame owns paint. During a modal
  * the frame belongs to that dialog and its controls remain inert, as before. */
@@ -26,10 +28,15 @@ export function mountWorkspaceFrame(root: HTMLElement, bar: HTMLElement) {
   }
   const observer = new MutationObserver(synchronize);
   observer.observe(root, { subtree: true, attributes: true, attributeFilter: ['open'] });
-  const resize = new ResizeObserver(measure); resize.observe(bar);
-  synchronize(); measure();
+  // Resizing the spacer also resizes the shallower editor and workspace.
+  // Doing that inside this observer would skip their deliveries in the
+  // current frame. Reserve the initial height immediately, then coalesce.
+  const frames = workspaceFrames(measure);
+  const resize = new ResizeObserver(frames.schedule);
+  resize.observe(bar, { box: 'border-box' });
+  synchronize(); frames.refresh();
   return { dispose() {
-    disposed = true; observer.disconnect(); resize.disconnect();
+    disposed = true; observer.disconnect(); resize.disconnect(); frames.dispose();
     if (frame.matches(':popover-open')) frame.hidePopover();
     bar.inert = false; root.insertBefore(bar, space); frame.remove(); space.remove();
     root.style.removeProperty('--kp-modeline-height');

@@ -73,6 +73,7 @@
     "visual:editor-chat": "playwright test --config config/playwright/playwright.editor-chat.config.ts --project=chromium --workers=1",
     "visual:vim-coverage": "playwright test --config config/playwright/playwright.vim-coverage.config.ts --project=chromium --workers=1",
     "visual:journey": "playwright test tests/fraction-notebook-journey.browser.spec.ts --workers=1 --project=chromium",
+    "visual:notebook-resize": "playwright test tests/fraction-notebook-resize.browser.spec.ts --workers=1 --project=chromium",
     "visual:journey-guides": "playwright test tests/fraction-notebook-journey-guides.browser.spec.ts --workers=1 --project=chromium",
     "visual:journey-reuse": "playwright test tests/notebook-mathematics.browser.spec.ts tests/matrix-reuse.browser.spec.ts --workers=1 --project=chromium --grep \"a published quadratic feeds|copy creates an independent source|matrix reuse keeps live|matrix reuse pins updates\"",
     "visual:journey-transfer": "playwright test tests/fraction-notebook-journey.browser.spec.ts tests/notebook-mathematics.browser.spec.ts --workers=1 --project=chromium --grep \"a pinned edition|portable matrix notebook\"",
