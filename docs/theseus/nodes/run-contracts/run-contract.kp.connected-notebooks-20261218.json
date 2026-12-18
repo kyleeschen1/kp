@@ -1,0 +1,132 @@
+{
+  "id": "run-contract.kp.connected-notebooks-20261218",
+  "kind": "run-contract",
+  "title": "Connected notebooks and the recovery of information",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.connected-notebooks-20261218.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-18-connected-notebooks.md"
+    }
+  ],
+  "verification": [
+    "theseus workspace validate",
+    "npm run git:hygiene"
+  ],
+  "allowedWork": [
+    "Twenty approved packages, one integration owner, serial verification, independent selection while visual decisions remain local to the matrix exemplar, checked commits with hourly backup, verification reserve from Dec 19 17:39 UTC and stop at 19:39 UTC"
+  ],
+  "disallowedWork": [
+    "No new interaction beyond the matrix candidate, release, deployment, merges, additional agents, live or paid calls, or extra scope. Stop for safety and authority. Park review-dependent work."
+  ],
+  "goal": "Test whether a learner can return to a precise question and authors can recombine explanations without another application",
+  "target": "task.kp.connected-notebooks-20261218",
+  "slices": [
+    {
+      "id": "baseline",
+      "title": "Replay the matrix argument and section return and time a new variation",
+      "summary": "Source baseline 16 checks. A four-argument matrix variation with a lost change took 0.39 seconds to emit, one command, no duplicated motion or host code. October inspections are session-local. The saddle restores a specific pair. Isolated browser replays are included at integration.",
+      "status": "complete"
+    },
+    {
+      "id": "address",
+      "title": "Pin a notebook occurrence and member across revisions",
+      "status": "planned"
+    },
+    {
+      "id": "compose",
+      "title": "Author Why do some matrices have no inverse",
+      "status": "planned"
+    },
+    {
+      "id": "return",
+      "title": "Review the opt-in matrix prediction detour and precise return",
+      "status": "planned"
+    },
+    {
+      "id": "transfer",
+      "title": "Reopen a private-data-free pinned export in a fresh profile",
+      "status": "planned"
+    },
+    {
+      "id": "reuse",
+      "title": "Derive a quadratic across notebooks and compare matrix reuse",
+      "status": "planned"
+    },
+    {
+      "id": "revision",
+      "title": "Update affected views and flag superseded premises",
+      "status": "planned"
+    },
+    {
+      "id": "derivative",
+      "title": "Author the derivative and tangent guide from content",
+      "status": "planned"
+    },
+    {
+      "id": "practice",
+      "title": "Preserve attempts, assistance and evolving confusion",
+      "status": "planned"
+    },
+    {
+      "id": "assistant",
+      "title": "Check an assistant proposal before one undoable edit",
+      "status": "planned"
+    },
+    {
+      "id": "linear",
+      "title": "Test information recovery and change of basis",
+      "status": "planned"
+    },
+    {
+      "id": "eigen",
+      "title": "Verify invariant directions and diagonalizability",
+      "status": "planned"
+    },
+    {
+      "id": "local",
+      "title": "Project Jacobians and compare exact and local change",
+      "status": "planned"
+    },
+    {
+      "id": "sensors",
+      "title": "Reuse the collision passage in a measurement guide",
+      "status": "planned"
+    },
+    {
+      "id": "synthesis",
+      "title": "Reconnect the sensor matrix to a nonlinear map",
+      "status": "planned"
+    },
+    {
+      "id": "stability",
+      "title": "Compare two time conventions on an invariant direction",
+      "status": "planned"
+    },
+    {
+      "id": "recombine",
+      "title": "Reorder pinned explanations while preserving prerequisites",
+      "status": "planned"
+    },
+    {
+      "id": "fresh",
+      "title": "Test the frozen workflow on a new question",
+      "status": "planned"
+    },
+    {
+      "id": "scale",
+      "title": "Measure one, ten and one hundred sources and trace resize",
+      "status": "planned"
+    },
+    {
+      "id": "handoff",
+      "title": "Check integrated output and prepare the review and resumption point",
+      "status": "planned"
+    }
+  ]
+}

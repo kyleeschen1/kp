@@ -1,12 +1,10 @@
 # Connected notebooks · Can I recover what went in?
 
-**December 18 · proposal for an away run, awaiting approval.** The
-[educational charter](../strategy.md) is accepted. Start from the verified
-stewardship tip containing this revision. The engineering baseline is
-`1fca1e535`. The existing commitment stays intact.
-After approval, use one new, explicitly named Theseus contract
-for execution and evidence. Leave the deferred matrix insertion review and
-older contracts intact. The global planner still points to an older blocked
+**December 18 · approved by the user for an away run.** The
+[educational charter](../strategy.md) is accepted. Starting revision `4ad7db265`,
+with engineering baseline `1fca1e535`. Theseus owns execution in
+`run-contract.kp.connected-notebooks-20261218`. Keep the deferred
+matrix insertion review and older contracts intact. The global planner still points to an older blocked
 contract. Do not treat it as authority for this work.
 
 ## What should be possible by the end
@@ -80,6 +78,18 @@ rate −2 in a continuous equation. One alternates and grows, the other
 decays. Connect to eigenvectors along a real invariant direction. Require
 explicit time conventions and model assumptions.
 
+### What happens when I get stuck?
+
+The learner can point before finding words. Separate the original uncertainty,
+what they expected, assistance requested, and the sharper question on return.
+“I see why that step is legal. How would I know to try it?” is an important
+advance. Preserve the first question alongside its revision. Offer hints and
+answers freely. A question, a prediction and an unaided transfer attempt
+are different evidence. A request for help need never become a judgment
+about a person. Keep this private by default. Apply this to 04 and 09.
+Leave portfolios, ranking, proctoring and assessment validity studies outside
+this trial.
+
 ### What travels with a passage
 
 Let an author or LLM change the route, framing, examples and depth.
@@ -121,7 +131,7 @@ candidate before extending new interaction or attention behavior to another
 caller. Other guides can be authored, checked and opened in existing views
 without that decision. No default rollout during this run.
 
-## Proposed work and dependencies
+## Approved work and dependencies
 
 Aim for the sensor and calculus guides and the held-out explanation to require
 zero changes to hosts, renderers, CSS or application code. Count new content
@@ -171,7 +181,8 @@ invented visual substitute. Track missing deliverables as open.
 
 ## How to run it
 
-- Proposed ceiling of 48 hours from approval, with the last two reserved
+- The proposed 48-hour ceiling is bounded by this session ending December 19
+  at 19:39 UTC. Stop opening packages at 17:39 UTC, with the last two hours reserved
   for verification and closeout. This is an upper bound. Stop early when
   all eligible outcomes are exhausted. At the cap leave an exact resume
   point. Report a time stop if eligible work remains at the cap. Report a

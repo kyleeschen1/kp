@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-discoverable-authoring",
-    title: "Find, insert and substantively revise mathematical objects",
+    id: "kp-connected-notebooks",
+    title: "Connect explanations and recover a learner's original question",
     approval: "approved",
-    contractId: "run-contract.kp.discoverable-authoring-20261128-v2",
-    finish: "Search accepted references, insert fresh matrix/quadratic objects through typed slots, and review one checked substantive matrix revision through chat. Preserve native history and explicit visual and model-call gates.",
-    source: { label: "Approved first tranche", href: "docs/project/reviews/2026-11-27-second-twelve-loop-horizon.md" }
+    contractId: "run-contract.kp.connected-notebooks-20261218",
+    finish: "Follow a matrix detour, restore the exact evidence, and test reuse in calculus and measurement. Preserve private attempts, author control and the human review boundary.",
+    source: { label: "Approved connected notebooks trial", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
   },
-  uncertainty: "The studio proof and six notebook starters are bounded results. We still need evidence that a second author can recombine the material cheaply and that a learner can use the idea unaided.",
-  nextJudgment: "Decide whether to begin the proposed connected journeys. The approved insertion work remains deferred at its matrix review. Its interaction and live model calls retain their separate gates.",
+  uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
+  nextJudgment: "Review the inverse guide's prediction, detour and return before extending that interaction. The older matrix insertion review remains deferred.",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -39,7 +39,7 @@ export const projectVision: ProjectVision = {
       }
     },
     {
-      id: "authoring", title: "Authoring & the LLM loop", horizon: "next",
+      id: "authoring", title: "Authoring & the LLM loop", horizon: "later",
       destination: "Compose useful explanations quickly through a small, discoverable API with precise repair feedback.",
       established: "The first twelve bounded outcomes are accepted: seven references, selected-object discovery, deliberate matrix reuse and one actual revised artifact traversing export/reopen/return. Existing chat proposals revise prose; broader authoring and other-family reuse remain separate work.",
       evidence: { label: "Accepted studio finish and preserved limits", href: "docs/project/reviews/2026-11-27-studio-finish-review.md" },
@@ -62,6 +62,19 @@ export const projectVision: ProjectVision = {
         finish: "The accepted quadratic is the first caller. A matrix caller must establish reuse before the proposed 24-outcome mathematical portfolio expands; each new family retains its declared support and review gates.",
         excludes: "Implementation before scope review, exhaustive Vim parity, arbitrary CAS or implicit graphing, and automatic visual promotion. The earlier explanation/practice reuse proof remains a later application.",
         source: { label: "Proposed mathematical programme and acceptance gates", href: "docs/project/2026-11-25-mathematical-authoring-programme.md" }
+      }
+    },
+    {
+      id: "journeys", title: "Connected explanations", horizon: "next",
+      destination: "Build understanding through a purposeful detour, a better question and a return to the same evidence.",
+      established: "Single-family notebooks can be edited and reloaded. Isolated checks cover portable imports. The earlier matrix argument and saddle detour provide separate examples.",
+      evidence: { label: "Engineering baseline", href: "docs/project/reviews/2026-12-16-kp-stewardship.md" },
+      outcome: {
+        authority: "approved",
+        id: "connected-mathematical-journeys", title: "Connect explanations and recover a learner's original question",
+        finish: "Inspect an inverse example, return after reload and try the idea in a different setting. Measure additional authoring work and compare two orders with the same source.",
+        excludes: "Default adoption, generalizing a new interaction before judgment, grading, personal data export, live model calls and publication.",
+        source: { label: "Approved scope and limits", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
       }
     },
     {
@@ -922,6 +935,13 @@ export const projectVision: ProjectVision = {
       after: "The user endorses an interconnected applied mathematics curriculum, independent fluency and a public commons of reusable explanations. Connected journeys are proposed, awaiting a go-ahead.",
       reason: "Even with abundant generated answers, learners need to recognize useful questions and test assumptions. Skilled authors can preserve an exceptional passage while changing the surrounding journey.",
       source: { label: "Connected notebooks proposal", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
+    },
+    {
+      id: "approve-connected-notebooks", on: "2026-12-18",
+      before: "The connected notebooks proposal awaited approval. The approved November insertion work was deferred at the first matrix interaction.",
+      after: "The user approves the connected notebooks trial with an opt-in matrix review. The separate insertion work remains deferred under its original contract.",
+      reason: "Help learners articulate uncertainty and reuse an idea in another setting. Preserve private attempts and distinguish a changed question from evidence of mastery.",
+      source: { label: "Connected notebooks trial", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
     }
   ]
 };

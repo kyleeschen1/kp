@@ -35,8 +35,7 @@ engineering or another field. Follow the relationship in either direction.
 - **Synthesis.** Numerical methods, dynamics and transforms through simulation,
   signal processing and control.
 
-These are horizons, not a production quota. Music, code and other forms of
-reasoning remain in view. Each has its own standards of validity.
+These are horizons, not a production quota. Music and code retain their own standards of validity.
 
 ## How we teach
 
@@ -107,10 +106,16 @@ infrastructure.
 
 ## Quality and learning
 
-Distinguish mathematical correctness, editorial judgment, software reliability
-and evidence of learning. **KP succeeds when the learner can close KP and
-read the real artifact differently.** Test independent transfer and later
-return. Never infer mastery from a polished animation.
+**Cultivate the ability to become intelligently confused.** Let someone
+point first, then distinguish a missing step from a missing purpose.
+Refining a question can itself be progress. Help people notice structure
+in a problem and in their own understanding.
+
+Assess for feedback. Distinguish unaided reconstruction, use of help,
+transfer and growth as a teacher. Keep the workshop private and sharing
+deliberate. Neither activity nor passing tests establishes mastery.
+**KP succeeds when the learner can close KP and read the real artifact
+differently.**
 
 ## Keeping direction
 

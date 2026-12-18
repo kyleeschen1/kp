@@ -1,0 +1,44 @@
+{
+  "id": "task.kp.connected-notebooks-20261218",
+  "kind": "task",
+  "title": "Teach recovery, local approximation and transfer through connected notebooks",
+  "status": "ready",
+  "domain": "kp",
+  "summary": "User approved the December 18 connected notebook portfolio with one opt-in review and serial local work",
+  "verification": [
+    "theseus workspace validate",
+    "npm run git:hygiene"
+  ],
+  "verificationRecords": [
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/matrix-argument.test.ts tests/matrix-input-comparison.test.ts tests/section-context-return.test.ts tests/saddle-section.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T19:42:04.590Z"
+    },
+    {
+      "command": "npm run --silent author:notebook -- matrix 1,2,2,4,1,0 \"Which other input produces exactly this arrow?\" \"Try moving two units left and one up. What stayed put?\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T19:42:05.464Z"
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T19:42:06.124Z"
+    },
+    {
+      "command": "npm run visual:journey-baseline -- --list",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T19:42:06.729Z"
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T19:42:15.780Z"
+    }
+  ]
+}

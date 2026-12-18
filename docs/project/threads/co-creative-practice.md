@@ -5,7 +5,7 @@ Last Updated: 2026-12-18
 
 ## Current boundary
 
-[Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md) · [Proposed journeys](../reviews/2026-12-18-connected-notebooks.md)
+[Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md) · [Approved journeys](../reviews/2026-12-18-connected-notebooks.md)
 
 Accepted: [matrix adapter](../reviews/2026-11-27-matrix-notebook-adapter.md),
 [explanation](../reviews/2026-11-27-matrix-notebook-explanation.md),
@@ -27,7 +27,7 @@ Accepted: [actual-response trial](../reviews/2026-11-27-contextual-revision-tria
 Accepted: [studio finish](../reviews/2026-11-27-studio-finish-review.md).
 Approved loops 1–3: [next horizon](../reviews/2026-11-27-second-twelve-loop-horizon.md).
 Matrix insertion review deferred.
-Execution: `run-contract.kp.discoverable-authoring-20261128-v2`.
+Journeys: `run-contract.kp.connected-notebooks-20261218`.
 Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.md),
 [saved evidence](../reviews/2026-11-08-saved-reading-and-motion.md) and
 [reading defaults](../principles/document-theater-reading.md).

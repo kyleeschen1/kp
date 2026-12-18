@@ -3,9 +3,9 @@
 Last Updated: 2026-12-18
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
-Current Commitment: `kp-discoverable-authoring`
-Execution Contract: `run-contract.kp.discoverable-authoring-20261128-v2`
-Next Product Milestone: `discoverable-mathematical-authoring`
+Current Commitment: `kp-connected-notebooks`
+Execution Contract: `run-contract.kp.connected-notebooks-20261218`
+Next Product Milestone: `connected-mathematical-journeys`
 Milestone Authority: approved
 
 ## Where we are going
@@ -13,10 +13,17 @@ Milestone Authority: approved
 [Educational charter](strategy.md) · Applied mathematics, expert attention
 and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expert-attention.md).
 
-[Connected notebooks](reviews/2026-12-18-connected-notebooks.md) is proposed.
+[Connected notebooks](reviews/2026-12-18-connected-notebooks.md) is approved.
 The earlier matrix insertion review stays deferred.
 
 ## Current approved commitment
+
+Connect inverse, measurement and local approximation explanations. Preserve
+the learner’s question and original evidence across a detour. Review the
+first opt-in matrix interaction before extending it. Keep later exercises
+and authoring tests independent.
+
+## Earlier commitments
 
 **Complete, G2 accepted:** [matrix notebook adapter](reviews/2026-11-27-matrix-notebook-adapter.md).
 **Complete, accepted:** [notebook matrix explanation](reviews/2026-11-27-matrix-notebook-explanation.md).
