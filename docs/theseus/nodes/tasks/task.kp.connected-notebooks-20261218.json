@@ -39,6 +39,18 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T19:42:15.780Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 scripts/verification-impact.test.ts tests/verification-command-manifest.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T19:44:49.251Z"
+    },
+    {
+      "command": "npm run verify:impact -- --mode discovery --path src/fraction-notebook/journey-address.ts --run",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T19:44:51.585Z"
     }
   ]
 }

@@ -471,3 +471,10 @@ test("reader verification counts selected production views at contract time with
   }
   assert.ok(ids(selectKpVerificationImpact([...paths, "src/fraction-notebook/future-reading.ts"], { mode: "discovery" })).includes("build"));
 });
+
+test("journey discovery selects the serial suite and retains integrated checks for mixed paths", () => {
+  const paths = ["tests/fraction-notebook-journey-address.test.ts", "src/fraction-notebook/journey-address.ts"];
+  assert.deepEqual(ids(selectKpVerificationImpact(paths, { mode: "discovery" })), ["connected-notebooks"]);
+  assert.ok(ids(selectKpVerificationImpact(paths, { mode: "contract" })).includes("math-reader-types"));
+  assert.ok(ids(selectKpVerificationImpact([...paths, "src/unclassified.ts"], { mode: "discovery" })).includes("build"));
+});

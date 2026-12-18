@@ -30,6 +30,8 @@ export interface KpVerificationSelectionOptions {
 }
 
 const checks = {
+  journeys: check("connected-notebooks", ["npm", "run", "check:journeys"], "medium",
+    "Verify notebook references, authoring and private return before integration.", "discovery"),
   readingCost: check("math-reader-cost", ["npm", "run", "measure:notebook-mathematics", "--", "--reader-only"],
     "medium", "Count entry plus selected view and check eager sibling renderers.", "contract"),
   readingTypes: check("math-reader-types", ["npm", "run", "typecheck:fraction-notebook"],
@@ -450,6 +452,12 @@ interface KpVerificationRule {
 }
 
 const rules: readonly KpVerificationRule[] = [
+  {
+    id: "connected-notebooks",
+    matches: path => path === "src/fraction-notebook/journey-address.ts" || /^tests\/fraction-notebook-journey-[a-z-]+\.test\.ts$/.test(path),
+    checks: [checks.journeys, checks.readingTypes, checks.typecheck, checks.test, checks.build],
+    reason: "Run the connected notebook checks on the selected boundary. Unmatched changes retain full integration."
+  },
   {
     id: "math-readings",
     matches: path => /^src\/fraction-notebook\/(?:(?:matrix|quadratic|projection|composition|object)-reading|math-preview|math-document|math-notebook-import|(?:composition|projection|matrix|math)-notebook)\.ts$/.test(path) ||

@@ -36,7 +36,8 @@
     {
       "id": "address",
       "title": "Pin a notebook occurrence and member across revisions",
-      "status": "planned"
+      "summary": "Pinned original column and entry IDs agree with the existing runtime. All six starters, deletion, duplication, reload, undo forks, malformed data and reordering checked. Four focused cases and four type targets passed.",
+      "status": "complete"
     },
     {
       "id": "compose",
