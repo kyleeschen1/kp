@@ -76,6 +76,41 @@ test('unavailable storage, a corrupt record or a sequential stale tab cannot des
   assert.equal(blocked.current().state.prediction, 'In memory');
 });
 
+test('a confirmed delete clears the form only after removal, and can retry a refused delete', () => {
+  for (const failure of ['refuse', 'ignore']) {
+    const { source, open, values } = memory();
+    const tab = open(), remove = source.removeItem;
+    tab.record({ type: 'write', field: 'uncertainty', value: 'Can I undo that step?' });
+    tab.record({ type: 'keep' });
+    const kept = tab.current().state;
+    source.removeItem = () => { if (failure === 'refuse') throw new Error('denied'); };
+    tab.clear();
+    assert.deepEqual(tab.current().state, kept);
+    assert.match(tab.current().warning, /could not confirm deletion/i);
+    assert.deepEqual(open().current().state, kept);
+    source.removeItem = remove;
+    tab.clear();
+    assert.equal(values.size, 0);
+    assert.deepEqual(tab.current(), open().current());
+  }
+});
+
+test('deleting a draft never erases another tab’s update, even after retrying', () => {
+  const { open } = memory();
+  const original = open();
+  original.record({ type: 'write', field: 'prediction', value: 'First' });
+  const later = open();
+  later.record({ type: 'write', field: 'prediction', value: 'Revised' });
+  original.clear();
+  original.clear();
+  assert.equal(original.current().state.prediction, 'First');
+  assert.match(original.current().warning, /Another tab.*not deleted/);
+  assert.equal(open().current().state.prediction, 'Revised');
+  later.clear();
+  original.clear();
+  assert.deepEqual(original.current(), open().current());
+});
+
 test('history admits only finite scroll geometry and bounded disclosures, while reading admits one native view', () => {
   for (const field of ['mainTop', 'sideTop', 'width', 'height']) for (const bad of [NaN, -1, Infinity, {}, 'invalid'])
     assert.equal(readPlace({ ...beginning, [field]: bad }), undefined);

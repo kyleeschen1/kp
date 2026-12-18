@@ -765,6 +765,96 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:57:06.860Z"
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"server/*.test.ts\" \"tests/*.test.ts\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:19.211Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fraction-notebook-journey-return.test.ts tests/fraction-notebook-journey-assistant.test.ts",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:20.588Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fraction-notebook-journey-return.test.ts tests/fraction-notebook-journey-assistant.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:21.210Z"
+    },
+    {
+      "command": "npm run visual:journey -- --grep \"clearing a private note|two editions of\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:21.857Z"
+    },
+    {
+      "command": "npm run visual:journey -- --grep \"clearing a private note|two editions of\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:22.487Z"
+    },
+    {
+      "command": "npm run visual:journey -- --grep \"clearing a private note|two editions of\" --project=firefox",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:23.134Z"
+    },
+    {
+      "command": "npm run visual:journey -- --project=firefox --grep \"keeps its click target\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:23.767Z"
+    },
+    {
+      "command": "npm run visual:journey -- --project=firefox --grep \"keeps its click target|clearing a private note|two editions of\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:24.402Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:25.030Z"
+    },
+    {
+      "command": "npm run visual:journey-scale",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:25.674Z"
+    },
+    {
+      "command": "npm run visual:journey -- --grep \"clearing a private note|restoring an open hint\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:26.321Z"
+    },
+    {
+      "command": "npm run visual:journey -- --project=firefox --grep \"clearing a private note|restoring an open hint\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:26.970Z"
+    },
+    {
+      "command": "npm run visual:journey -- --project=firefox --grep \"clearing a private note|restoring an open hint\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:27.609Z"
+    },
+    {
+      "command": "npm run typecheck:fraction-notebook",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:28.273Z"
+    },
+    {
+      "command": "npm run visual:journey -- --project=firefox",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:15:28.907Z"
     }
   ]
 }

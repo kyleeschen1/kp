@@ -78,7 +78,11 @@ export function reflection(guide: string, reading: Reading) {
   };
   clear.onclick = () => { clear.hidden = true; cancel.hidden = confirm.hidden = false; cancel.focus(); };
   cancel.onclick = () => { refresh(); clear.focus(); };
-  confirm.onclick = () => { note.clear(); refresh(); target.focus(); };
+  confirm.onclick = () => {
+    note.clear(); refresh();
+    // A kept selection is disabled if the delete was refused.
+    (note.current().warning ? clear : target).focus();
+  };
   refresh();
   function recall() {
     const { state } = note.current();

@@ -11,6 +11,7 @@ import type { MatrixNote, MatrixBinding } from './matrix-reuse-data.ts';
 
 export interface MatrixViewOwner {
   readonly runtime: MatrixNotebookRuntime;
+  readonly playbackScope?: string;
   subscribe(listener: () => void): () => void;
   select(id: string): void;
   edit(id: string, edit: ResourceEdit): void;
@@ -80,7 +81,7 @@ export function createMatrixNodeView(initial: ProseNode, owner: MatrixViewOwner,
     if (view.view === 'columns') {
       explanation ??= createMatrixExplanation(explanationHost, cell.occurrence, editable ? 'editor' : 'reader', () => owner.runtime.explanation(cell.resource), message => {
         explanationDiagnostic = message; diagnostic.textContent = message;
-      });
+      }, owner.playbackScope);
       void explanation.update();
     }
     legend.textContent = `Av = (${sample.result.join(', ')})`;

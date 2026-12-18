@@ -1,9 +1,16 @@
 import { test, expect, type Page } from '@playwright/test';
 import { inverse } from '../content/authoring/journeys/inverse.ts';
+import { reviewRevisions } from '../src/fraction-notebook/journey-revision.ts';
 import { publishJourney } from '../src/fraction-notebook/journey-transfer.ts';
 
 const url = '/experiments/fraction-notebook/?notebook=matrix';
 const candidate = url + '&journey=inverse';
+
+// Exercise the actual document reload. Firefox's automation reload can
+// instead create a fresh entry with no state, covered by the new-tab case.
+async function reloadReading(page: Page) {
+  await Promise.all([page.waitForEvent('domcontentloaded'), page.evaluate(() => location.reload())]);
+}
 
 test('a prediction survives the algebra detour, reload, Back and interruption at the same column', async ({ page, context: context }, info) => {
   test.setTimeout(75000);
@@ -47,10 +54,7 @@ test('a prediction survives the algebra detour, reload, Back and interruption at
   const historyInfo = () => page.evaluate(() => ({ hash: location.hash, length: history.length, state: history.state,
     view: document.querySelector('.fn-journey:not([hidden]) h1')?.textContent }));
   const atDetour = await historyInfo();
-  // Exercise the actual document reload. Firefox's automation reload can
-  // instead create a fresh entry with no state, covered by the new-tab case.
-
-  await Promise.all([page.waitForEvent('domcontentloaded'), page.evaluate(() => location.reload())]);
+  await reloadReading(page);
   await expect(back).toBeVisible();
   const from = await historyInfo();
   await page.goBack();
@@ -75,7 +79,7 @@ test('a prediction survives the algebra detour, reload, Back and interruption at
   const gate = new Promise<void>(resolve => { resume = resolve; });
   await page.route('**/matrix-reading.ts*', async request => { await gate; await request.continue(); });
   try {
-    await Promise.all([page.waitForEvent('domcontentloaded'), page.evaluate(() => location.reload())]);
+    await reloadReading(page);
     await away.click();
     await expect(back).toBeVisible();
   } finally { resume(); await page.unrouteAll({ behavior: 'wait' }); }
@@ -139,6 +143,134 @@ async function choose(page: Page, value: unknown) {
   await page.keyboard.press('Enter');
   await (await event).setFiles({ name: 'inverse.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(value)) });
 }
+
+for (const width of [390, 1280]) test(`the return button keeps its click target when the algebra arrives late at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  let release!: () => void;
+  const loading = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/matrix-reading.ts*', async request => { await loading; await request.continue(); });
+  const back = page.getByRole('button', { name: 'Return to the columns' });
+  let original: { x: number; y: number };
+  try {
+    await page.goto(candidate + '#cancellation');
+    await page.locator('#cancellation').getByRole('button', { name: 'How do we get the input back?' }).click();
+    await page.getByText('Opening the notebook…').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await back.scrollIntoViewIfNeeded();
+    original = await back.evaluate(node => {
+      const box = node.getBoundingClientRect();
+      return { x: box.left + box.width/2, y: box.top + box.height/2 };
+    });
+  } finally { release(); await page.unrouteAll({ behavior: 'wait' }); }
+  await expect(page.locator('.fn-math-equation .katex')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const settled = await back.boundingBox();
+  expect(await back.evaluate((node, p) => node.contains(document.elementFromPoint(p.x, p.y)), original),
+    JSON.stringify({ original, settled })).toBe(true);
+  await page.mouse.click(original.x, original.y);
+  await expect(page.locator('#cancellation')).toBeVisible();
+});
+
+test('clearing a private note is reversible until confirmed and a refused deletion keeps the words', async ({ page }) => {
+  await page.goto(candidate + '#cancellation');
+  const part = page.locator('#cancellation'), note = part.locator('.fn-journey-note');
+  const text = 'Why did this zero survive?';
+  await part.getByText('Keep a prediction or question', { exact: true }).click();
+  const draft = note.getByLabel('What are you unsure about?');
+  await draft.fill(text);
+  await note.getByRole('button', { name: 'Keep this first thought' }).click();
+  await part.getByRole('button', { name: 'How do we get the input back?' }).click();
+  await page.getByRole('button', { name: 'Return to the columns' }).click();
+  await expect(draft).toHaveValue(text);
+  const ask = note.getByRole('button', { name: 'Clear my note' });
+  const remove = note.getByRole('button', { name: 'Delete from this browser' });
+  await ask.click();
+  await note.getByRole('button', { name: 'Cancel' }).click();
+  await expect(draft).toHaveValue(text);
+  await page.evaluate(() => {
+    const remove = Storage.prototype.removeItem;
+    Storage.prototype.removeItem = function(key: string) {
+      if (key.startsWith('kp.journey.private.')) {
+        Storage.prototype.removeItem = remove;
+        throw new DOMException('Storage unavailable', 'SecurityError');
+      }
+      return remove.call(this, key);
+    };
+  });
+  await ask.click(); await remove.click();
+  await expect(note.getByRole('status')).toContainText(/could not confirm deletion/i);
+  await expect(draft).toHaveValue(text);
+  await expect(ask).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(note.getByRole('button', { name: 'Cancel' })).toBeFocused();
+  await remove.press('Enter');
+  await expect(note.getByRole('combobox')).toBeFocused();
+  await expect(draft).toHaveValue('');
+  await expect(draft).toBeEditable();
+  await expect(page.locator('body')).not.toContainText(text);
+  await page.reload();
+  await expect(draft).toHaveValue('');
+  await expect(draft).toBeEditable();
+});
+
+test('restoring an open hint after clearing a note does not invent another request for help', async ({ page }) => {
+  await page.goto(candidate + '#cancellation');
+  const part = page.locator('#cancellation'), note = part.locator('.fn-journey-note');
+  const records = () => page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('kp.journey.private.')));
+  await part.getByText('Keep a prediction or question', { exact: true }).click();
+  const hint = part.getByText('Hint', { exact: true });
+  await hint.click();
+  await expect(note).toContainText('Opened here · Hint');
+  await part.getByText('Show the reasoning', { exact: true }).press('Enter');
+  await expect(note).toContainText('Opened here · Hint, Reasoning');
+  await note.getByRole('button', { name: 'Clear my note' }).click();
+  await note.getByRole('button', { name: 'Delete from this browser' }).click();
+  await expect(note).toContainText('Opened here · None yet');
+  expect(await records()).toEqual([]);
+  const opened = ['cancellation-hint', 'cancellation-answer', 'cancellation-note'];
+  await expect.poll(() => page.evaluate(() => history.state?.place.open)).toEqual(expect.arrayContaining(opened));
+  await reloadReading(page);
+  await expect(hint.locator('..')).toHaveAttribute('open', '');
+  await expect(note).toBeVisible();
+  await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+  expect(await records()).toEqual([]);
+  await expect(note).toContainText('Opened here · None yet');
+  await hint.click();
+  expect(await records()).toEqual([]);
+  await hint.press('Enter');
+  await expect(note).toContainText('Opened here · Hint');
+  expect(await records()).toHaveLength(1);
+});
+
+test('two editions of the same column question retain independent return positions', async ({ page }) => {
+  const review = reviewRevisions(inverse);
+  const doc = review.reading('cancellation')!.notebook;
+  const change = review.compare({ ...doc, revision: doc.revision + 1 });
+  const second = publishJourney(review.reviewed(change, change.review));
+  const part = page.locator('#cancellation');
+  const slider = page.getByLabel('Animation position', { exact: true });
+  const back = page.getByRole('button', { name: 'Return to the columns' });
+  async function leaveAt(progress: string) {
+    await part.getByText('Follow the columns', { exact: true }).click();
+    await expect(slider).toHaveValue('0');
+    await slider.fill(progress);
+    await part.getByRole('button', { name: 'How do we get the input back?' }).click();
+    await expect(back).toBeVisible();
+    return page.url();
+  }
+  await page.goto(candidate + '#cancellation');
+  const firstLink = await leaveAt('0.375');
+  await page.goto(url);
+  await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'valid');
+  await choose(page, second);
+  await expect(page).toHaveURL(candidate + '&pin=' + second.digest);
+  const secondLink = await leaveAt('0.625');
+  for (const [link, progress] of [[firstLink, '0.375'], [secondLink, '0.625']] as const) {
+    await page.goto(link);
+    await back.click();
+    await expect(slider).toHaveValue(progress);
+  }
+});
 
 test('a detour used twice keeps the disclosure and the evidence with the question that opened it', async ({ page }) => {
   const guide = inverse.guide;

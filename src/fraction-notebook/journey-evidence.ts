@@ -28,7 +28,7 @@ export function evidenceOwner(load = loadMathReading) {
     mounted = undefined;
     previous?.dispose();
   }
-  async function show(host: HTMLElement, reading: Reading) {
+  async function show(host: HTMLElement, reading: Reading, playbackScope?: string) {
     if (disposed) return;
     release();
     const ticket = generation;
@@ -39,7 +39,7 @@ export function evidenceOwner(load = loadMathReading) {
       if (ticket !== generation || !host.isConnected) return;
       const input = readingInput(reading);
       host.replaceChildren();
-      mounted = mountReading(host, input, () => {});
+      mounted = mountReading(host, input, () => {}, undefined, playbackScope);
     } catch (error) {
       if (ticket !== generation) return;
       const issue = new JourneyGap('unsupported-view', 'Could not open this view. Reopen it to retry. ' +

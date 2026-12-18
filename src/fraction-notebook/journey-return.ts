@@ -72,16 +72,25 @@ export function privateLook(guide: string, reading: Reading, storage: () => Memo
   } catch { warning = 'The saved note could not be read. ' + unavailable; }
 
   function persist(next: string | null) {
-    if (warning) return;
+    // A failed write must not block an explicit retry of deletion. Keep
+    // the visible copy until we know the browser no longer has this record.
+    const deleting = next === null;
+    if (warning && !deleting) return false;
+    const failed = deleting ? 'Could not confirm deletion. ' + unavailable : unavailable;
     try {
-      const target = storage();
-      if (target.getItem(key) !== last) {
-        warning = 'Another tab changed this note. ' + unavailable;
-        return;
+      const target = storage(), saved = target.getItem(key);
+      if (saved !== last && !(deleting && saved === null)) {
+        warning = 'Another tab changed this note. ' + (deleting ? 'It was not deleted. ' : '') + unavailable;
+        return false;
       }
-      if (next === null) target.removeItem(key); else target.setItem(key, next);
+      if (deleting) {
+        if (saved !== null) target.removeItem(key);
+        if (target.getItem(key) !== null) { warning = failed; return false; }
+      } else target.setItem(key, next);
       last = next;
-    } catch { warning = unavailable; }
+      warning = '';
+      return true;
+    } catch { warning = failed; return false; }
   }
   return {
     current() { return { state, warning }; },
@@ -90,6 +99,6 @@ export function privateLook(guide: string, reading: Reading, storage: () => Memo
       if (next === state) return;
       state = next; persist(JSON.stringify(state));
     },
-    clear() { state = initialLook(reading); persist(null); }
+    clear() { if (persist(null)) state = initialLook(reading); }
   };
 }

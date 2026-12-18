@@ -31,6 +31,7 @@ export function mountInverse(root: HTMLElement, source: Journey) {
   const disclosures = new Map<string, HTMLDetailsElement>();
   const slots = new Map<HTMLDetailsElement, { reading: Reading; host: HTMLElement }>();
   const owner = evidenceOwner();
+  const edition = sha256(JSON.stringify(guide));
   let current: HTMLElement | undefined, closed = false, suspended = false;
   function release() {
     owner.release();
@@ -40,7 +41,7 @@ export function mountInverse(root: HTMLElement, source: Journey) {
   function show(reading: Reading, host: HTMLElement) {
     if (closed || suspended || current === host) return;
     release(); current = host;
-    void owner.show(host, reading);
+    void owner.show(host, reading, edition);
   }
   function track(key: string, control: HTMLDetailsElement) {
     disclosures.set(key, control);
@@ -72,8 +73,10 @@ export function mountInverse(root: HTMLElement, source: Journey) {
     section.append(element('h2', p.purpose), question);
     if (part === focus) {
       section.append(track(p.id + '-note', note.container));
-      hint.ontoggle = () => { if (hint.open && !closed) note.ask('hint'); };
-      answer.ontoggle = () => { if (answer.open && !closed) note.ask('reasoning'); };
+      // Restoring an open disclosure also fires "toggle". Only activation
+      // of a closed summary by the reader is a fresh request for help.
+      hint.querySelector('summary')!.onclick = () => { if (!hint.open && !closed) note.ask('hint'); };
+      answer.querySelector('summary')!.onclick = () => { if (!answer.open && !closed) note.ask('reasoning'); };
     }
     section.append(hint, evidence(part), answer);
     if (part === focus) section.append(inspect);
@@ -89,14 +92,14 @@ export function mountInverse(root: HTMLElement, source: Journey) {
     }
     article.append(section);
   }
-  const sideView = element('div'); sideView.className = 'fn-journey-view';
+  const sideView = element('div'); sideView.className = 'fn-journey-view fn-journey-algebra';
   const heading = element('h1', sideReading.passage.purpose); heading.tabIndex = -1;
-  let context = note.recall();
-  algebra.append(element('small', guide.title), heading, context, element('p', sideReading.question),
+  let context: HTMLDetailsElement | undefined;
+  algebra.append(element('small', guide.title), heading, element('p', sideReading.question),
     sideView, disclosure('Hint', element('p', sideReading.passage.hint)), element('p', sideReading.answer), back);
   side.hidden = true;
   root.replaceChildren(main, side);
-  const book = places(sha256(JSON.stringify(guide)), main, side, disclosures);
+  const book = places(edition, main, side, disclosures);
   const recovered = location.hash === path && book.recover();
   let shown = false;
   function open(onSide: boolean, initial = false) {
@@ -105,8 +108,12 @@ export function mountInverse(root: HTMLElement, source: Journey) {
     main.hidden = onSide; side.hidden = !onSide;
     const position = book.current();
     if (initial) for (const [key, control] of disclosures) control.open = position.open.includes(key);
+    // The reminder contains private text. Never leave a second copy in a
+    // hidden panel when the reader returns and edits or deletes the note.
+    context?.remove();
+    context = undefined;
     if (onSide) {
-      const next = note.recall(); context.replaceWith(next); context = next;
+      context = note.recall(); heading.after(context);
       show(sideReading, sideView);
       side.scrollTop = position.sideTop;
       heading.focus({ preventScroll: true });

@@ -37,5 +37,8 @@
 .fn-journey-note > div { display: flex; gap: var(--fn-block-gap); flex-wrap: wrap; }
 .fn-journey-note small, .fn-journey > article > small { color: var(--fn-muted); }
 .fn-journey-view { min-width: 0; }
+/* Reserve two lines for the label and result, plus the two matrix rows.
+   The return button stays usable while the native equation loads. */
+.fn-journey-algebra { min-block-size: calc(2lh + 2em); }
 .fn-journey-view .ProseMirror { outline: none; }
 .fn-journey-view[data-repair] { color: var(--fn-warning); }

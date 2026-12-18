@@ -18,10 +18,12 @@ function position(key: string, sourceRevision: string): number {
 }
 
 export function createMatrixExplanation(host: HTMLElement, occurrence: string, surface: 'editor' | 'reader',
-  read: () => Explanation, report: (message: string) => void) {
+  read: () => Explanation, report: (message: string) => void, playbackScope?: string) {
   // The editor and reading iframe are independent mounts. An idle reader must
   // not overwrite the editor's held position when it is resized or disposed.
-  const key = `${storagePrefix}${surface}:${occurrence}`;
+  // Distinct editions can share both the occurrence and every operand.
+  // Scope only the stored position. The renderer still gets the original ID.
+  const key = `${storagePrefix}${surface}:${occurrence}` + (playbackScope ? ':' + playbackScope : '');
   let disposed = false, request = 0, revision: string | undefined, player: Player | undefined;
   let module: Embed | undefined;
   let visibilityOwner: Element | null = null, observer: MutationObserver | undefined;

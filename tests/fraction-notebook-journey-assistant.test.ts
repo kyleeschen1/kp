@@ -51,6 +51,26 @@ test('one question retrieves one useful example, editable slots, constraints and
   assert.ok(tangent.example.slots.every(s => !s.proposal));
 });
 
+test('a qualified passage key never falls back to a near match, even through the author CLI', async () => {
+  const id = 'inverse/stretch';
+  const half = id.slice(0,-1);
+  assert.equal(index.find(id).kind, 'example');
+  assert.equal(index.find(half).kind, 'gap');
+  assert.equal(JSON.parse(await authorJourney(['--find', half])).kind, 'gap');
+  assert.equal(index.find('undo a stretch').kind, 'example');
+});
+
+test('reused detours have one discovery address and conflicting editions cannot win by input order', () => {
+  const guide = inverse.guide;
+  const repeat = { ...inverse, guide: { ...guide, passages: guide.passages.map(p =>
+    p.id === 'stretch' ? { ...p, detour: 'projection' } : p) } };
+  const repeated = exampleIndex([repeat, repeat]);
+  assert.equal(repeated.count, guide.passages.length);
+  assert.equal(repeated.find('inverse/projection').kind, 'example');
+  for (const sources of [[inverse, repeat], [repeat, inverse]])
+    assert.throws(() => exampleIndex(sources), { code: 'source-conflict' });
+});
+
 test('a recorded number suggestion previews both affected views. Accept exactly one change, then undo it', async () => {
   const { editor, preview } = author();
   const before = editor.state().doc;

@@ -6,6 +6,7 @@ import { BlockView } from './block-view.ts';
 
 type Mount = (props: DirectEditorProps) => Pick<EditorView, 'updateState' | 'destroy'>;
 interface ReadOnlyOwner {
+  readonly playbackScope?: string;
   subscribe(fn: () => void): () => void;
   select(id: string): void;
   edit(): void;
@@ -22,9 +23,10 @@ interface Reading {
 // outside this module so a projection never initializes a quadratic graph.
 export function objectReading(label: string, create: (initial: FractionNotebook, owner: ReadOnlyOwner) => Reading) {
   return (host: HTMLElement | null, initial: FractionNotebook, select: (id: string) => void,
-    mount: Mount = props => new EditorView(host, props)) => {
+    mount: Mount = props => new EditorView(host, props), playbackScope?: string) => {
     const listeners = new Set<() => void>();
     const reading = create(initial, {
+      ...(playbackScope ? { playbackScope } : {}),
       select, subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
       edit() {}, bind() {}, undo() {}
     });

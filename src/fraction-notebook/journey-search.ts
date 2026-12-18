@@ -5,6 +5,7 @@ import { matrixFields, vectorFields } from '../math-resources/data-api.ts';
 import { coefficientLimit, tangentLimit } from '../math/authoring/quadratic-contract.ts';
 import { examples } from './notebook-examples.ts';
 import type { Reading } from './journey-compose.ts';
+import { JourneyGap } from './journey-address.ts';
 import { preparePublication } from './journey-transfer.ts';
 
 function slots({ evidence: c, notebook: d }: Reading) {
@@ -45,11 +46,20 @@ type Example = ReturnType<typeof example>;
 // records or other cells in the author's workspace. No players are created.
 export function exampleIndex(sources: readonly unknown[]) {
   const rows: Row<Example>[] = [];
+  const addresses = new Map<string, { passage: Reading['passage']; row: Row<Example> }>();
   for (const source of sources) {
     const { edition: { journey: { guide } }, route } = preparePublication(source);
     for (const main of route) for (const r of main.detour ? [main, main.detour] : [main]) {
+      const id = guide.id + '/' + r.passage.id;
+      const prior = addresses.get(id);
+      if (prior) {
+        // A shared detour has one address. Distinct pins or premises at that
+        // address would make the answer depend on indexing order.
+        if (JSON.stringify(prior.passage) !== JSON.stringify(r.passage))
+          throw new JourneyGap('source-conflict', 'Choose one reviewed version of ' + id + ' before searching.');
+        continue;
+      }
       const card = example(guide.id, r);
-      const id = guide.id + '/' + card.id;
       const topics = [r.passage.purpose, card.teaches, card.id, card.at.member, card.at.view, card.assumptions];
       if (r === route[0]) topics.push(guide.title, guide.id);
       // An existing starter's question is a useful alias only when its
@@ -59,18 +69,23 @@ export function exampleIndex(sources: readonly unknown[]) {
           ? 'derivative' : card.at.member === 'tangent' ? 'tangent' : 'quadratic'];
       if (starter.fields === card.slots.map(s => s.field).join(',') && starter.values === card.slots.map(s => s.value).join(','))
         topics.push(starter.question);
-      rows.push({ id, resource: card, actions: ['inspect'], facets: { guide: [guide.id], view: [card.at.view] }, fields: {
+      const row: Row<Example> = { id, resource: card, actions: ['inspect'], facets: { guide: [guide.id], view: [card.at.view] }, fields: {
         title: { text: card.question, display: 'primary', search: 'literal' },
         terms: { text: topics.join(' '), display: 'secondary', search: 'literal' },
         evidence: { text: card.reasoning, display: 'hidden', search: 'literal' }
-      } });
+      } };
+      addresses.set(id, { passage: r.passage, row });
+      rows.push(row);
     }
   }
   return {
     count: rows.length,
     find(query: string) {
+      const key = query.trim();
+      const exact = addresses.get(key)?.row;
+      if (!exact && /^[a-z][a-z0-9-]*\/\S*$/i.test(key))
+        return { kind: 'gap', repair: 'Check the exact guide/passage key or use a question to search by topic.' } as const;
       const words = topicTerms(query);
-      const exact = rows.find(r => r.id === query.trim());
       const match = exact ?? (words.length && words.length <= 32 ? matchRows(rows, words.join(' '))[0]?.row : undefined);
       if (match) return { kind: 'example', example: match.resource } as const;
       return { kind: 'gap', repair: 'Try a passage key such as inverse/cancellation, fewer topic words, or find:math for a reference.' } as const;
