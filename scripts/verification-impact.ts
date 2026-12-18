@@ -30,6 +30,10 @@ export interface KpVerificationSelectionOptions {
 }
 
 const checks = {
+  authoring: check("authoring-quick", ["npm", "run", "check:authoring"], "medium",
+    "Exercise discovery, reusable math, linked playback and notebook resolution serially.", "discovery"),
+  imports: check("library-imports", ["npm", "run", "check:imports"], "medium",
+    "Check reachable type, dynamic and runtime imports and the extractor contract.", "discovery"),
   maintenance: check("notebook-maintenance", ["npm", "run", "check:maintenance"], "medium",
     "Check notebook launch, recovery, playback, references and tooling serially before promotion.", "discovery"),
   notebookUnit: check('notebook-unit', ['npm', 'run', 'test:notebook'], 'medium', 'Check persistent identity, scope, references and atomic revisions.', 'discovery'),
@@ -442,6 +446,19 @@ interface KpVerificationRule {
 }
 
 const rules: readonly KpVerificationRule[] = [
+  {
+    id: "authoring-quick",
+    matches: path => /^(?:src\/math-discovery\/(?:catalog|public-api|library)|src\/fraction-notebook\/(?:admitted|projection|composition)-runtime|tests\/(?:projection-notebook|composition-notebook|math-library|math-discovery)\.test)\.ts$/.test(path),
+    checks: [checks.authoring, checks.typecheck, checks.test, checks.build],
+    reason: "Use the serial authoring fixtures for discovery. Preserve broad integration checks."
+  },
+  {
+    id: "library-imports",
+    matches: path => ["scripts/typescript-import-extractor.ts", "scripts/typescript-import-extractor.test.ts",
+      "tests/library-lanes.test.ts"].includes(path),
+    checks: [checks.imports, checks.typecheck, checks.architecture, checks.test, checks.build],
+    reason: "Changing import extraction needs focused resolution cases and complete architecture verification before promotion."
+  },
   {
     id: "notebook-maintenance",
     matches: path => /^(?:src\/fraction-notebook\/(?:app|commands|editor|source-editor|storage|workspace|projection-view|composition-view|explanation-playback)|src\/editor-chat\/(?:launcher|panel)|tests\/(?:notebook-launch|fraction-notebook-(?:integrity|playback))\.test)\.ts$/.test(path),

@@ -445,3 +445,18 @@ test("notebook maintenance has a serial discovery path and keeps the complete pr
   assert.deepEqual(ids(selectKpVerificationImpact(paths, { mode: "release" })),
     ids(selectKpVerificationImpact([], { mode: "release" })));
 });
+
+test("authoring and library selection is focused only for explicitly covered paths", () => {
+  const paths = ["src/math-discovery/catalog.ts", "src/fraction-notebook/admitted-runtime.ts",
+    "tests/library-lanes.test.ts", "scripts/typescript-import-extractor.ts"];
+  const selected = selectKpVerificationImpact(paths, { mode: "discovery" });
+  assert.deepEqual(ids(selected).sort(), ["authoring-quick", "library-imports"]);
+  assert.deepEqual(selected.unmatchedPaths, []);
+  for (const result of [
+    selectKpVerificationImpact(paths),
+    selectKpVerificationImpact([...paths, "src/math-discovery/new.ts"], { mode: "discovery" }),
+    selectKpVerificationImpact(paths, { mode: "release" })
+  ]) for (const id of ["typecheck", "test", "build"]) assert.ok(ids(result).includes(id));
+  assert.deepEqual(ids(selectKpVerificationImpact(paths, { mode: "release" })),
+    ids(selectKpVerificationImpact([], { mode: "release" })));
+});

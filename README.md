@@ -14,6 +14,13 @@ connects editing, explanation, reuse and return.
 
 ## Check a change
 
+For the authoring feedback loop, run `npm run check:authoring`. For the
+library import boundaries, run `npm run check:imports`. Both use one worker.
+To select checks for a known path, start with
+`npm run verify:impact -- --path src/math-discovery/catalog.ts --mode discovery`.
+Inspect the selection before adding `--run`. Unknown or mixed paths can
+select full verification. The quick checks alone do not qualify a release.
+
 ```sh
 git branch --show-current
 npm run git:hygiene

@@ -36,7 +36,8 @@
     {
       "id": "checks",
       "title": "Make frequent checks inexpensive without losing release coverage",
-      "status": "planned"
+      "summary": "Catalog and import changes now select 26 authoring or 22 import checks at discovery. Both ran through the selector in 2.80 and 1.32 seconds of test time. 38 selector and manifest tests and two focused type targets passed. Unmatched files, default promotion and explicit release keep their broad gates.",
+      "status": "complete"
     },
     {
       "id": "git",
