@@ -69,6 +69,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T15:59:11.531Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/author-notebook.test.ts tests/notebook-mathematics-journeys.test.ts tests/math-discovery.test.ts tests/math-library.test.ts tests/projection-notebook.test.ts tests/composition-notebook.test.ts tests/matrix-reuse.test.ts tests/fraction-notebook-playback.test.ts tests/notebook-resolution.test.ts tests/notebook-mathematics-matrix.test.ts scripts/typescript-import-extractor.test.ts tests/library-lanes.test.ts scripts/verification-impact.test.ts scripts/verify-impact.test.ts tests/kp-editor-animation-selection-route.test.ts tests/verification-command-manifest.test.ts tests/fraction-notebook-integrity.test.ts tests/fraction-notebook.test.ts tests/git-hygiene.test.ts tests/inner-product-projection.test.ts tests/composition-area.test.ts tests/notebook-mathematics.test.ts tests/matrix-column-vector.test.ts tests/quadratic-forms.test.ts tests/notebook-launch.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T16:13:24.526Z"
     }
   ]
 }

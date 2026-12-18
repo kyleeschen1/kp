@@ -90,7 +90,8 @@
     {
       "id": "handoff",
       "title": "Verify integration and give the author a recovery point",
-      "status": "planned"
+      "summary": "225 passes in 25 test files. All 37 changed TS targets passed focused checks. Shared preview and API healthy. Candidate remains unpromoted pending seven browser cases, full projects and emitted cost.",
+      "status": "complete"
     }
   ]
 }

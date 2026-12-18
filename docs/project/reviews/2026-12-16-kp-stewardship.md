@@ -2,6 +2,33 @@
 
 ## December 18–19 · engineering evidence
 
+### Start here
+
+Run these commands from the original KP checkout. The first changes to the
+maintenance candidate. The shared server on port 8000 stays on the separate
+product branch. The two commands after the directory change need neither a
+browser nor a model. The last prints a fresh document to standard output.
+
+```sh
+cd .worktrees/stewardship-20261216
+npm run --silent find:math -- "Why does order matter?"
+npm run --silent author:notebook -- --example reference.composition
+```
+
+Look for `reference.composition`, eight named values, and an ordinary version
+3 document with two prose blocks around linked inputs and an explanation.
+The [numeric checks](#from-question-to-an-editable-explanation) show what to
+change and what should survive a return. The branch is
+`feature/20261216-kp-stewardship`. Inspect with `git diff -w 0eac703e8 HEAD`
+to suppress indentation from the startup error path.
+
+**Recommendation** — Keep these six examples as the authoring benchmark.
+Try a fresh explanation with one change to its inputs and one change to its
+question. Record the first time the author needs to touch the renderer,
+add a page or ask which document owns a fact. The next infrastructure
+experiment should be an isolated build and browser worker. Leave editing
+and rapid checks on the laptop.
+
 ### Routine verification
 
 From the stewardship checkout, run `npm run check:notebook-authoring` for notebook
@@ -128,6 +155,33 @@ matrix for promotion. Try one disposable worker before introducing a
 permanent service. Compare elapsed time including setup and queueing, swap
 deltas, failures and costs on the same commits. Browser or build work that
 repeatedly stalls local review goes first. No worker or service was purchased.
+
+### Verification and return
+
+The integrated candidate passed 225 checks in 25 test files in 11.52 s with
+a single worker and a 244 MiB Node old-space limit. The Theseus verification
+record for `task.kp.authoring-day-20261218` contains the exact command.
+All 37 added or modified TypeScript files passed focused semantic and syntax
+diagnostics in four groups, using the fraction notebook compiler options.
+The full project type checks remain separate gates. Against `0eac703e8`,
+ignoring reindentation, the net source increase is 120 lines in `src`,
+354 in tooling and 441 in tests. No new HTML page or stylesheet. The
+shared reader and portability code add maintenance obligations even when a
+new example needs only data.
+
+Run `npm run visual:notebook-candidate` from the maintenance checkout when
+memory pressure is normal. This uses one Chromium worker and the isolated
+ports 4173 and 4174. Inspect the two matrix playback cases, inline math
+editing and the four file imports. For each import the cell IDs should agree
+in the editor, after reload and in the reading pane. The default notebook
+must still have its own IDs. This command exercises no personal chat.
+
+Playwright listed all seven checks. Execution, full project types and the
+production byte comparison remain open. During a quiet interval of about
+eleven minutes the machine still transferred over 2 GiB in each direction
+through swap. Keep this candidate out of promotion until the actual browser
+behavior and emitted costs have been checked. The earlier unresolved browser
+cases and the separate matrix visual decision also remain open.
 
 ## December 17–18 trial · handoff
 
