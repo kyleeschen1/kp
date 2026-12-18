@@ -50,6 +50,41 @@ This saved CPU and time. It did little for peak memory.
    route stays intact. Verify matrix-vector and matrix-matrix playback in
    a browser before promotion. No original local edits were moved.
 
+### From question to an editable explanation
+
+Use `npm run --silent find:math -- "Why does order matter?"`, then
+`npm run --silent author:notebook -- --example reference.composition`.
+The [README](../../../README.md#author-a-math-notebook) explains opening the file
+in the candidate. Match by exact library ID for reproducibility. Search ranks
+keywords and supplies existing references, requirements and starters.
+Thirteen library IDs lead to six notebook starters. Three lead to standalone
+references only. No model call or new site is required.
+
+The notebook remains the stored artifact. Each starter supplies numeric
+inputs, a question and a return prompt. Readers share a read-only view
+lifetime. Evaluators, node views, per-occurrence playback and the selected
+family's import remain separate. Editor and reader validate the same
+family. Opening a saved document cannot silently replace divergent work.
+Keep the exported file for another browser or computer.
+
+The [six edit and return tests](../../../tests/notebook-mathematics-journeys.test.ts)
+use actual resource edits, ProseMirror transactions, JSON reload and undo.
+The 77-test author check took 2.56 seconds at this checkpoint. All six use
+one starter each and no new renderer, page or stylesheet.
+
+| Library ID | Change | Expected observation |
+|---|---|---|
+| reference.matrix | y from 2 to −2 | The image moves from (0,5) to (4,−3) |
+| reference.projection | b to (1,−2), then (0,0) | Zero projection, then undefined direction |
+| reference.composition | Set B's upper left entry to zero | Different products, same signed area, collapsing from 2 to 0 |
+| reference.quadratic | c from −3 to 1 | Roots −1 and 3 coalesce at 1 |
+| math.derivative | c from −4 to 0 | Vertical shift leaves slope 11 at x = 2 |
+| math.tangent | Contact from −1 to 2 | Tangent still touches, slope changes from −2 to 4 |
+
+Undo restores the original content and IDs with a new revision. These checks
+establish numerical and document behavior. They cannot establish how a
+learner experiences the explanation. The browser check covers a separate risk.
+
 ## December 17–18 trial · handoff
 
 The next approved round superseded the original observation window on
