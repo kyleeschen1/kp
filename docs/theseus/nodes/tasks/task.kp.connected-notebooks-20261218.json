@@ -855,6 +855,90 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T22:15:28.907Z"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:41.111Z"
+    },
+    {
+      "command": "npm run check:maintenance",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:42.462Z"
+    },
+    {
+      "command": "npm run check:imports",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:43.104Z"
+    },
+    {
+      "command": "npm run check:notebook-authoring",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:43.758Z"
+    },
+    {
+      "command": "npm run check:vite-configs",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:44.444Z"
+    },
+    {
+      "command": "npm run build:bundle",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:45.083Z"
+    },
+    {
+      "command": "npm run build:notebook",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:45.736Z"
+    },
+    {
+      "command": "npm run measure:notebook-mathematics -- --baseline 4ad7db265109da9be3a3a39a255f217f0844b91b",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:46.414Z"
+    },
+    {
+      "command": "npm run build:journey",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:47.091Z"
+    },
+    {
+      "command": "npm run visual:journey-preview",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:47.774Z"
+    },
+    {
+      "command": "npm run visual:journey-preview -- --firefox",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:48.423Z"
+    },
+    {
+      "command": "npm run visual:notebook-isolated -- --max-failures=0",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:49.057Z"
+    },
+    {
+      "command": "npm run visual:journey-preview",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:49.695Z"
+    },
+    {
+      "command": "npm run visual:journey-preview -- --firefox",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T22:22:50.355Z"
     }
   ]
 }

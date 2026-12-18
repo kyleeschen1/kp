@@ -90,16 +90,53 @@ try {
   const arch = await download('arch/arch-width.json');
   const address = base + '/experiments/fraction-notebook/?notebook=quadratic';
   await page.goto(address);
+  const command = async (name: string) => {
+    await page.keyboard.press('Control+x');
+    await page.keyboard.press('Control+x');
+    const commands = page.getByRole('dialog', { name: 'Commands', exact: true });
+    await commands.locator('.ProseMirror').fill(name);
+    await page.keyboard.press('Enter');
+    await commands.waitFor({ state: 'hidden' });
+  };
   const chooser = page.waitForEvent('filechooser');
   await page.locator('.fn-status[data-state=valid]').waitFor({ state: 'attached' });
-  await page.keyboard.press('Control+x');
-  await page.keyboard.press('Control+x');
-  await page.getByRole('dialog', { name: 'Commands', exact: true }).locator('.ProseMirror').fill('notebook.import-quadratic');
-  await page.keyboard.press('Enter');
+  await command('notebook.import-quadratic');
   await (await chooser).setFiles({ name: 'arch.json', mimeType: 'application/json', buffer: Buffer.from(arch) });
   const href = address + '&document=' + prepareMathNotebook('quadratic', JSON.parse(arch)).notebook.id;
   await page.waitForURL(href);
-  await page.locator('.fn-editor').getByText(/A model arch is four metres/).waitFor();
+  const editor = page.locator('.fn-editor');
+  await editor.getByText(/A model arch is four metres/).waitFor();
+  const coefficient = editor.getByRole('textbox', { name: 'b', exact: true });
+  const heading = editor.locator('[data-math-view=equation] .fn-math-heading');
+  const path = editor.locator('.graph-curve path').first();
+  const original = await path.getAttribute('d');
+  assert.ok(original);
+  assert.equal(await coefficient.inputValue(), '2');
+
+  // Use the actual download. The editor must be able to hand a revision
+  // back to an author without rewriting the claims that need attention.
+  async function compareDownload() {
+    const downloading = page.waitForEvent('download');
+    await command('notebook.export-json');
+    const file = await downloading;
+    assert.equal(file.suggestedFilename(), 'mathematical-notebook.json');
+    return JSON.parse(await authorJourney(['arch', '--compare', await file.path()]));
+  }
+  await coefficient.fill('0');
+  await heading.click();
+  const changed = await compareDownload();
+  const redrawn = await path.getAttribute('d');
+  assert.ok(redrawn && redrawn !== original);
+  assert.deepEqual(changed.refresh, ['arch-width']);
+  assert.deepEqual(changed.prose, []);
+  assert.deepEqual(changed.review, ['arch-width', 'other-arch']);
+  await command('notebook.undo');
+  const restored = await compareDownload();
+  assert.equal(await coefficient.inputValue(), '2');
+  assert.equal(await path.getAttribute('d'), original);
+  assert.deepEqual(restored.refresh, []);
+  assert.deepEqual(restored.review, []);
+  console.log('The exported edit changed one graph, flagged both claims and cleared both flags with one undo.');
   await page.goto(href + '&reading=1');
   const reader = page.frameLocator('iframe.fn-preview');
   await reader.getByText(/A model arch is four metres/).waitFor();
