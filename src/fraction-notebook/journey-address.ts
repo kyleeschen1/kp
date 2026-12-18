@@ -10,7 +10,9 @@ import { readNotebook, type Cell, type FractionNotebook } from './model.ts';
 
 export class JourneyGap extends Error {
   readonly status = 'repair-required';
-  readonly code: 'invalid-address' | 'missing-target' | 'changed-target' | 'stale-source' | 'unsupported-member' | 'invalid-draft';
+  readonly code: 'invalid-address' | 'missing-target' | 'changed-target' | 'stale-source' | 'unsupported-member' | 'invalid-draft'
+    | 'invalid-guide' | 'missing-source' | 'source-conflict' | 'unsupported-view' | 'invalid-detour'
+    | 'missing-premise' | 'missing-passage' | 'invalid-prose';
   constructor(code: JourneyGap['code'], message: string) {
     super(message); this.name = 'JourneyGap'; this.code = code;
   }
@@ -95,6 +97,8 @@ export function pinMember(raw: unknown, nodeId: UUID, member: JourneyMember): Jo
 export function inspectMember(raw: unknown, address: unknown) {
   const pin = readAddress(address);
   const current = pinMember(raw, pin.nodeId, pin.member);
+  if (current.view !== pin.view && !['equation', 'graph', 'columns', 'inputs', 'explanation'].includes(pin.view))
+    throw new JourneyGap('unsupported-view', 'Use an existing notebook view. A new treatment needs a checked reader.');
   if (current.notebookId !== pin.notebookId || current.resource !== pin.resource || current.occurrence !== pin.occurrence
       || current.semanticId !== pin.semanticId || current.view !== pin.view)
     throw new JourneyGap('changed-target', 'Reopen the original notebook, occurrence and member.');

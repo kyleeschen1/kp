@@ -25,6 +25,7 @@
     "measure:direct-webgl-graph": "node --disable-warning=ExperimentalWarning scripts/measure-direct-webgl-graph.ts",
     "find:math": "node --disable-warning=ExperimentalWarning scripts/find-math.ts",
     "author:notebook": "node --disable-warning=ExperimentalWarning scripts/author-notebook.ts",
+    "author:journey": "node --disable-warning=ExperimentalWarning scripts/author-journey.ts",
     "check:journeys": "node --max-old-space-size=244 --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"tests/fraction-notebook-journey-*.test.ts\"",
     "check:notebook-authoring": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/author-notebook.test.ts tests/notebook-mathematics-journeys.test.ts tests/math-discovery.test.ts tests/math-library.test.ts tests/projection-notebook.test.ts tests/composition-notebook.test.ts tests/matrix-reuse.test.ts tests/fraction-notebook-playback.test.ts tests/notebook-resolution.test.ts tests/notebook-mathematics-matrix.test.ts",
     "check:imports": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 scripts/typescript-import-extractor.test.ts tests/library-lanes.test.ts tests/math-discovery.test.ts",
