@@ -4,7 +4,8 @@ import { closeHistory, undo, redo } from 'prosemirror-history';
 import type { EditorView } from 'prosemirror-view';
 import { CommandRegistry, available, unavailable, target, type Target, type TargetedCommand } from '../editor-commands/registry.ts';
 import { newId } from '../notebook/model.ts';
-import { editMatrixVectorDocument, editOccurrenceExtent, invalidResourceFields, type MatrixVectorDocument } from '../math-resources/public-api.ts';
+import { matrixValueEdit } from './matrix-change.ts';
+import { editOccurrenceExtent, invalidResourceFields } from '../math-resources/public-api.ts';
 import { readNotebook, type FractionNotebook, type MatrixObjectCell } from './model.ts';
 import { schema, matrixResourcesIn } from './schema.ts';
 import { createMatrixNotebookRuntime } from './matrix-runtime.ts';
@@ -36,9 +37,6 @@ export function createMatrixExtension(initial: FractionNotebook, registry: Comma
   };
   const readiness = (c: Captured) => !editor || c.doc !== editor.state.doc ? unavailable('The notebook changed; reopen commands')
     : !occurrence(c.cell.id) ? unavailable('The matrix object was removed') : available();
-  const replace = (d: MatrixVectorDocument) => {
-    const view = active(); view.dispatch(view.state.tr.setNodeAttribute(0, 'value', current.map(old => old.id === d.id ? d : old)));
-  };
   const register = (command: TargetedCommand<Captured>) => handles.set(command.id, command);
   const canInsertView = (c: Captured) => {
     const ready = readiness(c); if (!ready.enabled) return ready;
@@ -104,10 +102,13 @@ export function createMatrixExtension(initial: FractionNotebook, registry: Comma
     details(id) { return { binding: bindings.find(b => b.resource === id), note: notes.find(n => n.resource === id) }; },
     select(id) { if (!editor || disposed) return; const found = occurrence(id); if (found && (!(editor.state.selection instanceof NodeSelection) || editor.state.selection.from !== found.pos))
       editor.dispatch(editor.state.tr.setSelection(NodeSelection.create(editor.state.doc, found.pos))); },
-    edit(id, edit) { const d = current.find(d => d.id === id); if (!d) throw new Error('The matrix was removed.');
-      const binding = owner.details?.(id).binding;
-      if (binding && (binding.kind === 'transclude' || edit.kind === 'matrix')) { report('Edit the original source, or Copy to make independent mathematics.'); return; }
-      replace(editMatrixVectorDocument(d, edit)); },
+    edit(id, edit) {
+      const view = active();
+      let change;
+      try { change = matrixValueEdit(view.state, current, bindings, id, edit); }
+      catch (error) { report(error instanceof Error ? error.message : String(error)); return; }
+      view.dispatch(change);
+    },
     bind(button, command, id) { handles.get(command)?.bindResolvedTarget(button, () => localTarget(id)); },
     undo(forward) { const view = active(); (forward ? redo : undo)(view.state, view.dispatch); } };
   const containsMatrix = (slice: Slice) => { let found = false; slice.content.descendants(n => { if (n.type.name === 'matrixObject') found = true; }); return found; };

@@ -160,7 +160,17 @@ export function createMathematicalExtension(initial: FractionNotebook, registry:
         if (next.state.doc !== before.doc) notify();
       } };
     },
-    props: { handleDrop(editor, event, slice, moved) {
+    props: { handleDOMEvents: {
+      focus(editor, event) {
+        // Native focus() on the editable root can restore a paragraph caret.
+        // On a direct return from the selected atom, synchronize its range
+        // before selectionchange. A deliberate click in prose still wins.
+        const selection = editor.state.selection;
+        if (selection instanceof NodeSelection && selection.node.type.name === 'mathObject' &&
+          event.relatedTarget === editor.nodeDOM(selection.from)) editor.focus();
+        return false;
+      }
+    }, handleDrop(editor, event, slice, moved) {
       if (moved || !containsMath(slice)) return false;
       const position = editor.posAtCoords({ left: event.clientX, top: event.clientY });
       if (position) paste(editor, slice, position.pos); return true;

@@ -456,6 +456,7 @@ const rules: readonly KpVerificationRule[] = [
     id: "connected-notebooks",
     matches: path => ["src/fraction-notebook/journey-address.ts", "src/fraction-notebook/journey-compose.ts",
       "src/fraction-notebook/journey-author.ts", "src/fraction-notebook/journey-revision.ts", "src/fraction-notebook/journey-transfer.ts", "src/fraction-notebook/journey-store.ts",
+      "src/fraction-notebook/journey-search.ts", "src/fraction-notebook/journey-proposal.ts",
       "src/fraction-notebook/journey-practice.ts", "src/fraction-notebook/journey-attempts.ts",
       "src/fraction-notebook/journey-place.ts", "src/fraction-notebook/journey-return.ts", "scripts/author-journey.ts"].includes(path) ||
       /^content\/authoring\/journeys\/[a-z-]+\.ts$/.test(path) || /^tests\/fraction-notebook-journey-[a-z-]+\.test\.ts$/.test(path),
@@ -471,7 +472,7 @@ const rules: readonly KpVerificationRule[] = [
   },
   {
     id: "authoring-quick",
-    matches: path => ["scripts/find-math.ts", "scripts/notebook-examples.ts", "src/fraction-notebook/author.ts", "src/fraction-notebook/notebook-examples.ts", "scripts/author-notebook.ts", "tests/author-notebook.test.ts", "tests/notebook-mathematics-journeys.test.ts", "src/fraction-notebook/matrix-insertion.ts",
+    matches: path => ["scripts/find-math.ts", "src/math-discovery/query.ts", "scripts/notebook-examples.ts", "src/fraction-notebook/author.ts", "src/fraction-notebook/notebook-examples.ts", "scripts/author-notebook.ts", "tests/author-notebook.test.ts", "tests/notebook-mathematics-journeys.test.ts", "src/fraction-notebook/matrix-insertion.ts",
       "src/fraction-notebook/matrix-source.ts"].includes(path) || /^(?:src\/math-discovery\/(?:catalog|public-api|library)|src\/fraction-notebook\/(?:admitted|projection|composition)-runtime|tests\/(?:projection-notebook|composition-notebook|math-library|math-discovery)\.test)\.ts$/.test(path),
     checks: [checks.authoring, checks.typecheck, checks.test, checks.build],
     reason: "Use the serial authoring fixtures for discovery. Preserve broad integration checks."

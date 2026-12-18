@@ -159,6 +159,42 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T20:30:55.185Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:35:58.239Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:38:07.093Z"
+    },
+    {
+      "command": "npm run visual:journey-reuse",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:39:07.311Z"
+    },
+    {
+      "command": "npm run visual:notebook-isolated -- --grep \"copy creates an independent source|a published quadratic feeds\" --repeat-each=2",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:39:08.181Z"
+    },
+    {
+      "command": "npm run check:notebook-authoring",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:39:08.826Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:39:11.054Z"
     }
   ]
 }

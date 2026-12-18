@@ -84,7 +84,8 @@
     {
       "id": "assistant",
       "title": "Check an assistant proposal before one undoable edit",
-      "status": "planned"
+      "summary": "One query returns the bounded example and its slots. Synthetic suggestion previews one vector coordinate through the existing transaction. Reject stale or substituted references. Accepted changes cost one undo and flag dependent claims. 36 journey tests passed.",
+      "status": "complete"
     },
     {
       "id": "linear",

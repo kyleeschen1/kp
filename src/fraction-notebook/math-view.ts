@@ -56,9 +56,8 @@ export function createMathNodeView(initial: ProseNode, owner: MathViewOwner, edi
   heading.append(label, relation); body.append(formula, controls, graphHost, formsHost, legend, diagnostics, toolbar); dom.append(heading, body);
   const select = () => owner.select(cell.id);
   dom.addEventListener('pointerdown', select, true); dom.addEventListener('focusin', select);
-  // An editable paragraph next to an atomic object can reclaim the browser
-  // caret after pointerdown. Commit a heading click to the object itself so
-  // opening the command picker captures the same selection in Insert mode.
+  // A heading is an atomic selection, including in Insert mode. Keep the
+  // browser caret outside the surrounding editable paragraphs.
   if (editable) heading.addEventListener('mousedown', event => {
     if (event.button !== 0 || (event.target instanceof Element && event.target.closest('button'))) return;
     event.preventDefault(); dom.focus({ preventScroll: true }); select();

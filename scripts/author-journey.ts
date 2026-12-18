@@ -3,6 +3,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { JourneyGap } from '../src/fraction-notebook/journey-address.ts';
 import { publishJourney, readPinned } from '../src/fraction-notebook/journey-transfer.ts';
+import { exampleIndex } from '../src/fraction-notebook/journey-search.ts';
 import { reviewRevisions } from '../src/fraction-notebook/journey-revision.ts';
 import { journeyKey, linearReading, resolveJourney } from '../src/fraction-notebook/journey-compose.ts';
 
@@ -17,16 +18,25 @@ export async function loadGuide(id: string) {
   return result;
 }
 
-export async function authorJourney(args: readonly string[]) {
+async function guideKeys() {
+  return (await readdir(directory)).filter(n => /^[a-z][a-z0-9-]*\.ts$/.test(n)).sort().map(n => n.slice(0, -3));
+}
+
+export async function authorJourney(args: readonly string[]): Promise<string> {
   const [id, option] = args;
   if (id === '--open' && option) {
     const file = await stat(option);
     if (!file.isFile() || file.size > 5000000) throw new JourneyGap('invalid-transfer', 'Choose a guide under five megabytes.');
     return formatJourney(resolveJourney(readPinned(JSON.parse(await readFile(option, 'utf8'))).journey), args.slice(2));
   }
-  if (args.length === 1 && id === '--list')
-    return (await readdir(directory)).filter(n => /^[a-z][a-z0-9-]*\.ts$/.test(n)).sort().map(n => n.slice(0, -3)).join('\n');
-  if (!id) throw new JourneyGap('invalid-guide', 'Use --list or supply a guide key.');
+  if (args.length === 1 && id === '--list') return (await guideKeys()).join('\n');
+  if (id === '--find') {
+    const keys = await guideKeys();
+    const sources = [];
+    for (const key of keys) sources.push((await loadGuide(key)).journey);
+    return JSON.stringify(exampleIndex(sources).find(args.slice(1).join(' ')), null, 2);
+  }
+  if (!id) throw new JourneyGap('invalid-guide', 'Use --list, --find <question> or supply a guide key.');
   return formatJourney(await loadGuide(id), args.slice(1));
 }
 

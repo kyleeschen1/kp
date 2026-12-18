@@ -1,5 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { mathLibraryRows, notebookHost, type MathLibraryEntry } from '../src/math-discovery/library.ts';
+import { topicTerms } from '../src/math-discovery/query.ts';
 import { matchRows } from '../src/editor-rows/matching.ts';
 import { examples, type ExampleKind } from './notebook-examples.ts';
 
@@ -37,8 +38,7 @@ export function findMath(query: string) {
     } } as const;
   });
   const exact = rows.find(row => row.id === query.trim());
-  const terms = query.toLowerCase().match(/[\p{L}\p{N}]+/gu)?.filter(term =>
-    !/^(?:a|an|the|do|does|is|are|why|how|what|where|when|can|we|to|of|in|on|one|it|i|this|that|with|my)$/.test(term));
+  const terms = topicTerms(query);
   const matches = exact ? [exact] : terms?.length ? matchRows(rows, terms.join(' ')).map(m => m.row) : [];
   if (!matches.length) return { kind: 'gap', query, repair: 'Try a library ID or fewer topic words. No matching explanation was found.' } as const;
   return { kind: 'matches', matches: matches.slice(0, 5).map(({ resource }) => ({

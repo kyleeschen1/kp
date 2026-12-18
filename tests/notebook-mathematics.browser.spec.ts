@@ -170,7 +170,13 @@ test('tangent dragging commits once, Escape cancels, and clock reversal and inte
 });
 
 async function pasteSelectedMath(page: Page, afterProse = false) {
-  const editor = page.getByLabel('Mathematical notebook', { exact: true }); await editor.focus();
+  const editor = page.getByLabel('Mathematical notebook', { exact: true });
+  const selected = editor.locator('.fn-math-object.ProseMirror-selectednode');
+  await expect(selected).toBeFocused();
+  const id = await selected.getAttribute('data-cell-id');
+  await editor.focus();
+  await editor.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await expect(selected).toHaveAttribute('data-cell-id', id!);
   const copied = await editor.evaluate(el => {
     const event = new ClipboardEvent('copy', { bubbles: true, cancelable: true, clipboardData: new DataTransfer() }); el.dispatchEvent(event);
     return { html: event.clipboardData?.getData('text/html') ?? '', text: event.clipboardData?.getData('text/plain') ?? '' };
