@@ -132,7 +132,8 @@
     {
       "id": "fresh",
       "title": "Test the frozen workflow on a new question",
-      "status": "planned"
+      "summary": "A fresh pair of arch questions used one file at the frozen workflow. No app, renderer, CSS, host or new page. Initial v3 2598 bytes and 0.470 s compared with 3359 bytes and 0.387 s. About 31 seconds elapsed from selection to first output in this session. 61 journey checks and focused types passed.",
+      "status": "complete"
     },
     {
       "id": "scale",

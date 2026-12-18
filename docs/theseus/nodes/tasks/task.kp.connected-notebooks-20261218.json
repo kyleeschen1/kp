@@ -279,6 +279,30 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T20:57:06.174Z"
+    },
+    {
+      "command": "rg -n 'What does each form of a quadratic reveal' experiments/math-reference/index.html",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:57:44.055Z"
+    },
+    {
+      "command": "npm run visual:journey-guides -- --grep \"arch question\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:59:58.688Z"
+    },
+    {
+      "command": "npm run visual:journey-guides -- --grep \"arch question\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:59:59.724Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:00:01.971Z"
     }
   ]
 }

@@ -15,6 +15,16 @@ async function openPassage(page: Page, guide: string, id: string) {
   const data = await authorJourney([guide, '--notebook', id]);
   await page.goto(base);
   await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'valid');
+  if (await page.locator('.fn-editor').isHidden()) {
+    // Reading mode persists in this tab when moving to another document.
+    await page.keyboard.press('Control+x');
+    await page.keyboard.press('Control+x');
+    const picker = page.getByRole('dialog', { name: 'Commands', exact: true });
+    await picker.locator('.ProseMirror').fill('notebook.toggle-editing');
+    await page.keyboard.press('Enter');
+    await expect(picker).toBeHidden();
+    await expect(page.locator('.fn-editor')).toBeVisible();
+  }
   const start = Date.now();
   await page.getByLabel('Import ' + kind + ' notebook JSON').setInputFiles({
     name: id + '.json', mimeType: 'application/json', buffer: Buffer.from(data)
@@ -97,4 +107,17 @@ test('the Jacobian reopens the projected changes at the second anchor in the ord
   const columns = await openPassage(page, 'jacobian', 'local-columns');
   await expect(columns).toContainText('(0, 0.5)');
   await expect(columns.getByLabel('Animation position', { exact: true })).toBeVisible();
+});
+
+test('the arch question and its contrast show one curve and three forms in the ordinary reader', async ({ page }, info) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  for (const id of ['arch-width', 'other-arch']) {
+    const graph = await openPassage(page, 'arch', id);
+    await expect(graph.locator('.graph-curve')).toHaveCount(1);
+    await expect(graph.locator('[data-form][data-state=available] .katex')).toHaveCount(3);
+    await graph.locator('.graph-curve').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: info.outputPath(id + '.png') });
+  }
+  expect(errors).toEqual([]);
 });
