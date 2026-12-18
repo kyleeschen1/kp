@@ -39,6 +39,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T15:45:45.294Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/author-notebook.test.ts tests/fraction-notebook-playback.test.ts tests/library-lanes.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T15:48:11.846Z"
     }
   ]
 }

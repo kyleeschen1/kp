@@ -93,3 +93,20 @@ test('the independent reference card has no transitive editor, chat or 3D host d
   assert.ok(seen.has('src/interaction/row-picker.ts'));
   assert.ok(seen.has('src/experiments/matrix-column-combinations/embed.ts'));
 });
+
+test('each reading loads its own renderer without eagerly loading sibling views or the editor', () => {
+  const dir = 'src/fraction-notebook/', entry = dir + 'math-preview.ts';
+  const { localEdges } = collectKpTypescriptImportClosure(root, [entry]);
+  for (const family of ['projection', 'composition', 'quadratic', 'matrix']) {
+    const selected = dir + family + '-reading.ts';
+    assert.ok(localEdges.some(e => e.importer === entry && e.target === selected && e.syntax === 'dynamic-import'));
+    const eager = new Set([entry, selected]);
+    for (const file of eager) for (const edge of localEdges) {
+      if (edge.importer === file && edge.kind === 'runtime' && edge.syntax !== 'dynamic-import') eager.add(edge.target);
+    }
+    assert.ok(!eager.has(dir + 'editor.ts'));
+    for (const view of ['projection', 'composition', 'math', 'matrix']) {
+      assert.equal(eager.has(dir + view + '-view.ts'), view === (family === 'quadratic' ? 'math' : family), family + ' / ' + view);
+    }
+  }
+});

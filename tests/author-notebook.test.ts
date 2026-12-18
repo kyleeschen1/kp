@@ -6,6 +6,11 @@ import { readNotebook } from '../src/fraction-notebook/model.ts';
 import { mathDocument, type MathNotebookKind } from '../src/fraction-notebook/math-document.ts';
 import { restoreMathNotebook } from '../src/fraction-notebook/math-notebook-import.ts';
 import { newId } from '../src/notebook/model.ts';
+import { mountReading as projection } from '../src/fraction-notebook/projection-reading.ts';
+import { mountReading as composition } from '../src/fraction-notebook/composition-reading.ts';
+import { mountReading as matrix } from '../src/fraction-notebook/matrix-reading.ts';
+import { mountReading as quadratic } from '../src/fraction-notebook/quadratic-reading.ts';
+import { objectReading } from '../src/fraction-notebook/object-reading.ts';
 import { toProse, fromProse } from '../src/fraction-notebook/schema.ts';
 
 const examples: Record<ExampleKind, string> = {
@@ -77,3 +82,43 @@ for (const kind of ['matrix', 'quadratic', 'projection', 'composition'] satisfie
     assert.equal(closed, opened);
   });
 }
+
+for (const kind of ['matrix', 'quadratic', 'projection', 'composition'] as const) {
+  const mount = { projection, composition, matrix, quadratic }[kind];
+  test(kind + ' reading preserves the complete editor document with its own read-only node views', () => {
+    const value = parseNotebookArgs([kind, examples[kind], 'Predict', 'Return']);
+    const next = { ...value, revision: value.revision + 1, cells: [...value.cells].reverse() };
+    const calls: string[] = [];
+    const reading = mount(null, value, () => {}, props => {
+      assert.ok(props.state.doc.eq(toProse(value)));
+      assert.equal(props.editable?.(props.state), false);
+      const family = kind === 'quadratic' ? 'math' : kind;
+      assert.deepEqual(Object.keys(props.nodeViews ?? {}), [family + 'Object', 'block']);
+      const label = kind === 'quadratic' ? 'Mathematical' : kind.charAt(0).toUpperCase() + kind.slice(1);
+      assert.deepEqual(props.attributes, { 'aria-label': label + ' notebook reading' });
+      return {
+        updateState(state) { assert.ok(state.doc.eq(toProse(next))); calls.push('update'); },
+        destroy() { calls.push('destroy'); }
+      };
+    });
+    reading.update(next); reading.dispose(); reading.dispose(); reading.update(value);
+    assert.deepEqual(calls, ['update', 'destroy']);
+  });
+}
+
+test('reading retires removed views before notifications and releases a failing mount', () => {
+  const value = parseNotebookArgs(['projection', examples.projection, 'Predict', 'Return']);
+  const calls: string[] = [];
+  let remove = () => {};
+  const mount = objectReading('Projection', (_, owner) => {
+    remove = owner.subscribe(() => calls.push('removed'));
+    owner.subscribe(() => calls.push('current'));
+    return { nodeViews: {}, update() { calls.push('runtime'); }, dispose() { calls.push('release'); } };
+  });
+  const session = mount(null, value, () => {}, () => ({
+    updateState() { calls.push('view'); remove(); }, destroy() { calls.push('destroy'); }
+  }));
+  session.update(value); session.dispose();
+  assert.throws(() => mount(null, value, () => {}, () => { throw new Error('mount failed'); }), /mount failed/);
+  assert.deepEqual(calls, ['runtime', 'view', 'current', 'destroy', 'release', 'release']);
+});

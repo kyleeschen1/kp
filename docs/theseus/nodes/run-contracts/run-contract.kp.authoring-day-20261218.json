@@ -60,7 +60,8 @@
     {
       "id": "render",
       "title": "Consolidate rendering or presentation with identical output",
-      "status": "planned"
+      "summary": "One reader lifetime for four views. Verified document equality, labels, selected node views, disposal and static imports. No change to styles, geometry or player code. Browser fidelity remains open.",
+      "status": "complete"
     },
     {
       "id": "discover",
