@@ -12,7 +12,9 @@ const url = '/experiments/fraction-notebook/';
 // formatting and source controls. Headerless workspace behavior lives in the
 // workspace-frame cases of fraction-notebook-chat.browser.spec.ts.
 test.beforeEach(async ({ context }) => {
-  await context.addInitScript(() => sessionStorage.setItem('kp.workspace.header', 'true'));
+  await context.addInitScript(() => {
+    if (window === window.top && location.protocol === 'http:') sessionStorage.setItem('kp.workspace.header', 'true');
+  });
 });
 const preview = (page: Page) => page.frameLocator('iframe');
 test('saved theme and palette reach first paint before delayed notebook or preview modules', async ({ page }) => {
@@ -99,6 +101,30 @@ async function ready(page: Page) {
   await expect(page.locator('.fn-status')).toContainText('preview up to date', { timeout: 45000 });
   await expect(preview(page).locator('body')).toHaveAttribute('data-kp-reader-hydrated', 'true');
 }
+test('notebook startup waits for command dependencies before exposing controls and the preview', async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/src/fraction-notebook/math-library.ts*', async route => {
+    await gate;
+    await route.continue();
+  });
+  const requested = page.waitForRequest('**/src/fraction-notebook/math-library.ts*');
+  try {
+    await page.goto(url, { waitUntil: 'commit' });
+    await requested;
+    await expect(page.locator('#app .fn-preview, #app .fn-wordmark')).toHaveCount(0);
+  } finally { release(); }
+  const toggle = page.getByRole('button', { name: 'Edit', exact: true });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(preview(page).locator('body')).toHaveAttribute('data-kp-reader-hydrated', 'true');
+  await page.getByText('Edit animation specification', { exact: true }).click();
+  const close = page.getByRole('button', { name: 'Close buffer', exact: true });
+  await expect(close).toBeEnabled();
+  await close.click();
+  await expect(close).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+});
 test('source loads on first use and reopens the same focused buffer', async ({ page }) => {
   const loads: string[] = [];
   page.on('request', req => {
@@ -214,14 +240,24 @@ test('annotation edits keep the native moment; invalid specification remains rec
   await expect(plane.locator('.anchored-labels')).toContainText('Four is one half.');
   await expect(plane).toHaveAttribute('data-anchored-state', 'equation.fractional-linear.right-simplified');
   await page.screenshot({ caret: 'initial', path: info.outputPath('fraction-specification.png') });
-  await replaceSpec(page, fractionAnnotation(canonical, caption, true).source);
+  const invalid = fractionAnnotation(canonical, caption, true).source;
+  await replaceSpec(page, invalid);
   await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'invalid');
   await expect(plane.locator('.anchored-labels')).toContainText('Four is one half.');
   await page.reload(); await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'pending');
   await jump(page, 'equation.fractional-linear.right-simplified');
   await expect(preview(page).locator('.anchored-labels')).toContainText('Four is one half.');
   await page.getByText('Edit animation specification', { exact: true }).click();
-  await expect(page.locator('.cm-content')).toContainText('missing.target');
+  // CodeMirror only mounts the visible lines. Jump to the saved reference
+  // using its actual source position before asserting its rendered text.
+  const line = invalid.split('\n').findIndex(row => row.includes('missing.target')) + 1;
+  expect(line).toBeGreaterThan(0);
+  const buffer = page.locator('.fn-source-host .cm-content');
+  await expect(buffer).toBeFocused();
+  await page.locator('.fn-source-host').evaluate((scroller, fraction) => {
+    scroller.scrollTop = scroller.scrollHeight * fraction - scroller.clientHeight / 2;
+  }, line / invalid.split('\n').length);
+  await expect(buffer).toContainText('missing.target');
   await replaceSpec(page, source); await expect(page.locator('.fn-status')).toContainText('preview up to date');
   await action(page, 'Show selected passage');
   await expect(preview(page).locator('.kp-caption-pin')).toHaveAttribute('data-anchored-state', 'equation.fractional-linear.initial');
@@ -582,7 +618,9 @@ test('focused source separates save from run, survives reload, and returns to it
   await replaceSpec(page, source, false);
   await expect(page.locator('.fn-result-status')).toContainText('have not run');
   await expect(preview(page).locator('.anchored-labels')).toContainText(old);
-  await ex(page, 'w'); await expect(page.locator('.fn-status')).toHaveText('Source changes need Run');
+  await ex(page, 'w');
+  await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'pending');
+  await expect(page.locator('.fn-status')).toHaveText('Draft retained · source changes need Run');
   await expect(preview(page).locator('.anchored-labels')).toContainText(old);
   await ex(page, 'run'); await expect(preview(page).locator('.anchored-labels')).toContainText('Inspect this saved draft');
   await expect(preview(page).locator('.kp-caption-pin')).toHaveAttribute('data-anchored-state', 'equation.fractional-linear.right-simplified');

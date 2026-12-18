@@ -11,7 +11,9 @@ const url = '/experiments/fraction-notebook/';
 // Existing interaction cases also cover the retained site-header layout. The
 // workspace-frame cases below exercise the actual headerless editor default.
 test.beforeEach(async ({ context }, info) => {
-  if (!info.title.startsWith('workspace frame')) await context.addInitScript(() => sessionStorage.setItem('kp.workspace.header', 'true'));
+  if (!info.title.startsWith('workspace frame')) await context.addInitScript(() => {
+    if (window === window.top && location.protocol === 'http:') sessionStorage.setItem('kp.workspace.header', 'true');
+  });
 });
 
 async function workspaceCommand(page: Page, title: string) {
@@ -69,6 +71,8 @@ async function send(page: Page) { await input(page).press('ControlOrMeta+Enter')
 test('cold notebooks request chat only on open and restore one panel on reload', async ({ page, context }) => {
   const backend = await fixture(context);
   try {
+    const navigations: string[] = [];
+    page.on('framenavigated', frame => { if (frame === page.mainFrame()) navigations.push(frame.url()); });
     const requests: string[] = [];
     page.on('request', request => {
       const path = new URL(request.url()).pathname;
@@ -80,6 +84,7 @@ test('cold notebooks request chat only on open and restore one panel on reload',
     await page.getByRole('button', { name: 'Chat', exact: true }).click();
     await expect(page.locator('.kp-chat')).toBeVisible();
     await expect.poll(() => requests.includes('/api/dev/chat')).toBe(true);
+    expect(navigations).toEqual([page.url()]);
     await page.locator('.fn-editor .ProseMirror').focus();
     await expect(page.locator('.kp-editor-body')).toHaveAttribute('data-active-window', 'page');
     await page.reload();
@@ -419,7 +424,10 @@ test('command picker keeps chat history separate, restores drafts during streami
     await expect(query).toBeFocused(); await expect(query).toHaveText('interrupt'); await query.press('Escape');
     await expect(input(page)).toBeFocused(); await input(page).pressSequentially('X'); await expect(input(page)).toHaveText('before aftXer');
     f.peer.finish('Still streaming behind Commands.'); await expect(page.locator('.kp-chat')).toHaveAttribute('data-phase', 'ready');
-    await input(page).press('Alt+x'); await query.fill('new note'); await query.press('Enter');
+    await input(page).press('Alt+x'); await query.fill('chat.new-note');
+    // Finishing a turn and committing the latest draft can complete separately.
+    await expect(dialog.getByRole('option', { name: 'New note', exact: true, selected: true })).toHaveAttribute('aria-disabled', 'false');
+    await query.press('Enter');
     const note = page.getByRole('textbox', { name: 'Note text', exact: true }); await expect(note).toBeFocused();
     if (await note.getAttribute('data-vim-mode') !== 'insert') await note.press('i'); await note.fill('A registered note');
     await note.press('Control+x'); await page.keyboard.press('Control+x'); await query.fill('save note'); await query.press('Enter');

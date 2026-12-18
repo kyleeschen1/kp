@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { KP_MATRIX_LINEAR_MAP_DURATION_MS } from "../src/animation/matrix-linear-map-pacing.ts";
 import { writeKpInternalStudioView } from "../src/editor/internal-studio-route.ts";
 import { equationAnimationConformanceBaseline } from "./fixtures/equation-animation-conformance-baseline.ts";
 import { kpEquationVisualMotifConformanceFixture } from "../src/rendering/equation-visual-motif-conformance.ts";
@@ -3470,7 +3471,7 @@ test("matrix-vector family animation visibly resolves the result vector", async 
   );
   await expect(transition).toHaveAttribute(
     "data-kp-editor-equation-matrix-vector-duration-ms",
-    "2400"
+    String(KP_MATRIX_LINEAR_MAP_DURATION_MS)
   );
   await expect(transition).toHaveAttribute(
     "data-kp-editor-equation-matrix-vector-semantic-action-count",

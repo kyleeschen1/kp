@@ -5,6 +5,7 @@ import test from "node:test";
 import { build, isFileServingAllowed, resolveConfig } from "vite";
 import postcss from "postcss";
 import { kpDevelopmentBuildEntries, kpProductionCompatibilityBuildEntries } from "../src/dev-toolbar/development-page-build-entries.ts";
+import { extractKpTypescriptImportReferences } from "../scripts/typescript-import-extractor.ts";
 import { notebookThemeBootstrap } from "../scripts/notebook-theme-bootstrap.ts";
 
 const root = resolve(import.meta.dirname, "..");
@@ -18,6 +19,16 @@ test("independent dev servers cannot rewrite each other's optimized module graph
     assert.equal(server.strictPort, true);
     assert.equal(server.fs.strict, true);
     assert.notEqual(server.allowedHosts, true);
+  }
+  // The host and deferred editors share ProseMirror. Optimizing only the
+  // late imports can still invalidate the first page during initial load.
+  const editorModules = ["src/fraction-notebook", "src/editor-chat"].flatMap(dir =>
+    readdirSync(resolve(root, dir)).filter(f => f.endsWith(".ts")).map(f => dir + "/" + f));
+  for (const file of editorModules) {
+    for (const ref of extractKpTypescriptImportReferences(file, readFileSync(resolve(root, file), "utf8"))) {
+      if (ref.kind !== "runtime" || !/^(?:@codemirror\/|@lezer\/|@replit\/|markdown-it$|prosemirror-[\w-]+$)/.test(ref.specifier)) continue;
+      for (const config of [shared, browserCheck]) assert.ok(config.optimizeDeps.include?.includes(ref.specifier), ref.specifier);
+    }
   }
   assert.notEqual(shared.cacheDir, browserCheck.cacheDir);
   assert.equal(shared.cacheDir, restart.cacheDir);

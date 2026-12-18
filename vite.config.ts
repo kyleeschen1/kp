@@ -166,7 +166,20 @@ export default defineConfig({
       config(config) {
         // A test server must not rewrite optimized chunks still referenced by
         // the persistent server's in-memory module graph (notably Vim facets).
-        return { cacheDir: resolve(projectRoot, "node_modules/.vite", `server-${config.server?.port ?? 8000}`) };
+        return {
+          cacheDir: resolve(projectRoot, "node_modules/.vite", `server-${config.server?.port ?? 8000}`),
+          // The first chat/source open can otherwise change the optimized
+          // dependency graph and reload a live notebook. Prebundle on the
+          // server while leaving the browser entry points demand-loaded.
+          optimizeDeps: { include: [
+            "prosemirror-model", "prosemirror-state", "prosemirror-view",
+            "prosemirror-commands", "prosemirror-history", "prosemirror-keymap",
+            "markdown-it", "prosemirror-markdown", "prosemirror-schema-list",
+            "@codemirror/lang-json", "@codemirror/lang-markdown", "@codemirror/language",
+            "@codemirror/state", "@codemirror/view", "@codemirror/commands",
+            "@lezer/highlight", "@replit/codemirror-vim"
+          ] }
+        };
       }
     },
     kpViteRepertoireDashboard(projectRoot),

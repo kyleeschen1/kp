@@ -97,6 +97,17 @@ async function bootNotebook() {
     run: async () => { const params = new URLSearchParams(location.search), returning = uuid(params.get('returnNotebook')), cell = uuid(params.get('returnCell'));
       await writes.requireSaved();
       location.assign(`/experiments/fraction-notebook/?notebook=matrix&document=${returning}&cell=${cell}`); } });
+  // Finish asynchronous dependencies before binding commands or connecting the
+  // iframe. Unattached buttons release their subscriptions at the next
+  // microtask, and the frame must have a listener for its first ready event.
+  const [libraryModule, discoveryModule, insertionModule, revisionModules] = await Promise.all([
+    import('./math-library.ts'),
+    mathModule ? import('./math-discovery.ts') : undefined,
+    notebookKind === 'matrix' ? import('./matrix-insertion-dialog.ts') : undefined,
+    !mathModule && launch.get('revision') === '1' ? Promise.all([
+      import('./contextual-revision.ts'), import('./revision-transport.ts'), import('./revision.css')
+    ]) : undefined
+  ]);
   const header = el('header', 'fn-header'), branding = el('div', 'fn-branding');
   registry.add({ id: 'notebook.open-mathematics', title: mathModule ? 'Open fraction notebook' : 'Open mathematical notebook', category: 'Notebook', scope: 'notebook', keywords: ['quadratic', 'polynomial', 'graph'],
     run: async () => { await writes.requireSaved(); location.assign(mathModule ? '/experiments/fraction-notebook/' : '/experiments/fraction-notebook/?notebook=quadratic'); } });
@@ -199,10 +210,8 @@ async function bootNotebook() {
     active: () => windows.active('chat'),
     activate: () => windows.activate('chat'), cycle: () => windows.cycle(), closed: () => windows.activate('page')
   }, registry);
-  if (!mathModule && new URLSearchParams(location.search).get('revision') === '1') {
-    const [{ mountContextualRevision }, { readRevisionDescriptor, readCompiledRevision }] = await Promise.all([
-      import('./contextual-revision.ts'), import('./revision-transport.ts'), import('./revision.css')
-    ]);
+  if (revisionModules) {
+    const [{ mountContextualRevision }, { readRevisionDescriptor, readCompiledRevision }] = revisionModules;
     const responseValue = async (response: Response) => {
       const data: unknown = await response.json();
       if (!response.ok) throw new Error(String(object(data)['error'] ?? 'The annotation could not be checked.'));
@@ -244,10 +253,9 @@ async function bootNotebook() {
   };
   const picker = mountFruitPicker(root, actions, () => captureReturn().restore, registry, message => reportStatus(message));
   const commandPicker = mountCommandPicker(root, actions, registry, captureReturn);
-  const mathDiscovery = mathModule ? (await import('./math-discovery.ts')).mountMathematicalDiscovery(root, editor.view, registry, message => reportStatus(message)) : undefined;
-  const matrixInsertion = notebookKind === 'matrix'
-    ? (await import('./matrix-insertion-dialog.ts')).mountMatrixInsertion(root, editor.view, registry, message => reportStatus(message)) : undefined;
-  const mathLibrary = (await import('./math-library.ts')).mountMathLibrary(root, registry, {
+  const mathDiscovery = discoveryModule?.mountMathematicalDiscovery(root, editor.view, registry, message => reportStatus(message));
+  const matrixInsertion = insertionModule?.mountMatrixInsertion(root, editor.view, registry, message => reportStatus(message));
+  const mathLibrary = libraryModule.mountMathLibrary(root, registry, {
     ...(matrixInsertion ? { insertMatrix: () => { setEditing(true); matrixInsertion.open(); } } : {}), report: message => reportStatus(message)
   });
   workspace.dataset['mathLibrary'] = 'ready';
