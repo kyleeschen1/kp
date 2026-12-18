@@ -1,3 +1,4 @@
+import { journeyLimit } from './journey-compose.ts';
 import { array, exact, object, text } from './json.ts';
 
 export interface Place {
@@ -15,12 +16,14 @@ function distance(raw: unknown) {
   return raw;
 }
 
+// Per main passage: hint, view, answer, and either a note or a detour with a view.
+const disclosureLimit = 5 * journeyLimit;
 export function readPlace(raw: unknown): Place | undefined {
   try {
     const v = object(raw);
     exact(v, ['mainTop', 'sideTop', 'open', 'width', 'height']);
     return { mainTop: distance(v['mainTop']), sideTop: distance(v['sideTop']),
-      open: array(v['open'], 64).map(s => text(s, 100)), width: distance(v['width']), height: distance(v['height']) };
+      open: array(v['open'], disclosureLimit).map(s => text(s, 100)), width: distance(v['width']), height: distance(v['height']) };
   } catch { return undefined; }
 }
 

@@ -465,6 +465,42 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:24:28.340Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fraction-notebook-journey-return.test.ts",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:26:28.706Z"
+    },
+    {
+      "command": "npm run visual:journey -- --grep \"detour used twice\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:26:29.558Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fraction-notebook-journey-return.test.ts tests/fraction-notebook-journey-compose.test.ts tests/fraction-notebook-journey-transfer.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:26:30.180Z"
+    },
+    {
+      "command": "npm run visual:journey",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:26:30.800Z"
+    },
+    {
+      "command": "npm run visual:journey-firefox",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:26:31.422Z"
+    },
+    {
+      "command": "npm run visual:journey-scale",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:26:32.154Z"
     }
   ]
 }

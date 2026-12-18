@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { inverse } from '../content/authoring/journeys/inverse.ts';
-import { resolveJourney } from '../src/fraction-notebook/journey-compose.ts';
+import { journeyLimit, resolveJourney } from '../src/fraction-notebook/journey-compose.ts';
 import { pinMember } from '../src/fraction-notebook/journey-address.ts';
 import { readingInput } from '../src/fraction-notebook/journey-evidence.ts';
 import { readPlace, beginning } from '../src/fraction-notebook/journey-place.ts';
@@ -81,6 +81,9 @@ test('history admits only finite scroll geometry and bounded disclosures, while 
     assert.equal(readPlace({ ...beginning, [field]: bad }), undefined);
   assert.equal(readPlace({ ...beginning, prediction: 'leak' }), undefined);
   assert.deepEqual(readPlace(beginning), beginning);
+  const expanded = { ...beginning, open: Array.from({ length: journeyLimit }, (_, i) => 'part-' + i + '-answer') };
+  assert.deepEqual(readPlace(expanded), expanded);
+  assert.equal(readPlace({ ...expanded, open: Array(5 * journeyLimit + 1).fill('answer') }), undefined);
   for (const reading of route.flatMap(r => r.detour ? [r, r.detour] : [r])) {
     const input = readingInput(reading);
     assert.equal(input.id, reading.notebook.id);

@@ -46,9 +46,9 @@ export function mountInverse(root: HTMLElement, source: Journey) {
     disclosures.set(key, control);
     return control;
   }
-  function evidence(reading: Reading) {
+  function evidence(reading: Reading, id = reading.passage.id) {
     const host = element('div'); host.className = 'fn-journey-view';
-    const { id, at } = reading.passage;
+    const { at } = reading.passage;
     const caption = at.view === 'graph' ? 'Compare the arrows' : at.view === 'columns' ? 'Follow the columns'
       : at.view === 'explanation' ? 'See the projection' : 'See the equation';
     const control = track(id + '-view', disclosure(caption, host));
@@ -79,9 +79,12 @@ export function mountInverse(root: HTMLElement, source: Journey) {
     if (part === focus) section.append(inspect);
     else if (part.detour) {
       const extra = part.detour;
-      const more = track(extra.passage.id, disclosure(extra.passage.purpose, element('p', extra.question),
-        evidence(extra), element('p', extra.answer)));
-      more.ontoggle = () => { if (!more.open) disclosures.get(extra.passage.id + '-view')!.open = false; };
+      // The same explanation can appear under several questions. Keep
+      // its open state with this caller. A passage ID cannot contain ':'.
+      const key = p.id + ':detour';
+      const view = evidence(extra, key);
+      const more = track(key, disclosure(extra.passage.purpose, element('p', extra.question), view, element('p', extra.answer)));
+      more.ontoggle = () => { if (!more.open) view.open = false; };
       section.append(more);
     }
     article.append(section);

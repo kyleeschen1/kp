@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { inverse } from '../content/authoring/journeys/inverse.ts';
 import { publishJourney } from '../src/fraction-notebook/journey-transfer.ts';
 
@@ -131,6 +131,39 @@ test('opening an algebra link directly keeps the explanation accessible and the 
   await expect(page.locator('.fn-editor .fn-matrix-object').first()).toBeAttached();
 });
 
+async function choose(page: Page, value: unknown) {
+  const event = page.waitForEvent('filechooser');
+  await page.keyboard.press('Control+x'); await page.keyboard.press('Control+x');
+  const picker = page.getByRole('dialog', { name: 'Commands', exact: true });
+  await picker.locator('.ProseMirror').fill('notebook.import-matrix');
+  await page.keyboard.press('Enter');
+  await (await event).setFiles({ name: 'inverse.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(value)) });
+}
+
+test('a detour used twice keeps the disclosure and the evidence with the question that opened it', async ({ page }) => {
+  const guide = inverse.guide;
+  const pinned = publishJourney({ ...inverse, guide: { ...guide, passages: guide.passages.map(p =>
+    p.id === 'stretch' ? { ...p, detour: 'projection' } : p) } });
+  await page.goto(url);
+  await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'valid');
+  await choose(page, pinned);
+  await expect(page).toHaveURL(candidate + '&pin=' + pinned.digest);
+  const first = page.locator('#stretch');
+  const second = page.locator('#collapse');
+  const title = 'What does the shadow keep?';
+  await first.getByText(title, { exact: true }).click();
+  await first.getByText('See the projection', { exact: true }).click();
+  await expect(first.locator('.fn-math-object')).toHaveCount(1);
+  await page.locator('#cancellation').getByRole('button', { name: 'How do we get the input back?' }).click();
+  await expect(page.getByRole('button', { name: 'Return to the columns' })).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', { name: 'Return to the columns' }).click();
+  await expect(first.getByText('See the projection', { exact: true })).toBeVisible();
+  await expect(first.locator('.fn-math-object')).toHaveCount(1);
+  await expect(second.getByText('See the projection', { exact: true })).toBeHidden();
+  await expect(second.locator('.fn-math-object')).toHaveCount(0);
+});
+
 test('a pinned edition opens from the existing command in a clean profile with no author data', async ({ page }) => {
   test.setTimeout(60000);
   const title = 'Can we reconstruct the point? · Portable edition';
@@ -143,18 +176,10 @@ test('a pinned edition opens from the existing command in a clean profile with n
   await expect(page.getByRole('alert')).toContainText('missing here');
   await page.goto(url);
   await expect(page.locator('.fn-status')).toHaveAttribute('data-state', 'valid');
-  const choose = async (value: unknown) => {
-    const event = page.waitForEvent('filechooser');
-    await page.keyboard.press('Control+x'); await page.keyboard.press('Control+x');
-    const picker = page.getByRole('dialog', { name: 'Commands', exact: true });
-    await picker.locator('.ProseMirror').fill('notebook.import-matrix');
-    await page.keyboard.press('Enter');
-    await (await event).setFiles({ name: 'inverse.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(value)) });
-  };
-  await choose({ ...pinned, digest: '0'.repeat(64) });
+  await choose(page, { ...pinned, digest: '0'.repeat(64) });
   await expect(page.locator('.fn-status')).toContainText('checksum');
   await expect(page).toHaveURL(url);
-  await choose(pinned);
+  await choose(page, pinned);
   await expect(page).toHaveURL(href);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
   await page.reload();
