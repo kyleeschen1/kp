@@ -456,6 +456,7 @@ const rules: readonly KpVerificationRule[] = [
     id: "connected-notebooks",
     matches: path => ["src/fraction-notebook/journey-address.ts", "src/fraction-notebook/journey-compose.ts",
       "src/fraction-notebook/journey-author.ts", "src/fraction-notebook/journey-revision.ts", "src/fraction-notebook/journey-transfer.ts", "src/fraction-notebook/journey-store.ts",
+      "src/fraction-notebook/journey-practice.ts", "src/fraction-notebook/journey-attempts.ts",
       "src/fraction-notebook/journey-place.ts", "src/fraction-notebook/journey-return.ts", "scripts/author-journey.ts"].includes(path) ||
       /^content\/authoring\/journeys\/[a-z-]+\.ts$/.test(path) || /^tests\/fraction-notebook-journey-[a-z-]+\.test\.ts$/.test(path),
     checks: [checks.journeys, checks.readingTypes, checks.typecheck, checks.test, checks.build],

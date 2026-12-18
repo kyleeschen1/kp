@@ -147,6 +147,18 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T20:26:59.238Z"
+    },
+    {
+      "command": "npm run visual:journey-guides -- --grep \"private attempts\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:30:52.734Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:30:55.185Z"
     }
   ]
 }

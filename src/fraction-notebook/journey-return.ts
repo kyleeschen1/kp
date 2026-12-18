@@ -32,7 +32,7 @@ export function readLook(reading: Reading, value: unknown): FirstLook {
   const row = object(value);
   exact(row, ['target', 'prediction', 'uncertainty', 'revisionQuestion', 'assistance', 'kept']);
   const target = resolveMember(reading.notebook, row['target']);
-  if (target.nodeId !== reading.evidence.id || !parts.some(p => p === target.member))
+  if (target.nodeId !== reading.evidence.id || (target.member !== reading.passage.at.member && !parts.some(p => p === target.member)))
     throw new Error('This note belongs to another part of the reading.');
   const assistance = array(row['assistance'], supports.length).map(v => {
     const kind = supports.find(s => s === v);
@@ -51,7 +51,7 @@ export type Reflection =
   | { type: 'help'; kind: Support }
   | { type: 'keep' };
 
-function change(reading: Reading, before: FirstLook, action: Reflection): FirstLook {
+export function reflect(reading: Reading, before: FirstLook, action: Reflection): FirstLook {
   switch (action.type) {
     case 'point': return before.kept ? before : { ...before, target: pinMember(reading.notebook, reading.evidence.id, action.member) };
     case 'write': return before.kept && action.field !== 'revisionQuestion' ? before :
@@ -86,7 +86,7 @@ export function privateLook(guide: string, reading: Reading, storage: () => Memo
   return {
     current() { return { state, warning }; },
     record(action: Reflection) {
-      const next = change(reading, state, action);
+      const next = reflect(reading, state, action);
       if (next === state) return;
       state = next; persist(JSON.stringify(state));
     },

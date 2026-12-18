@@ -78,7 +78,8 @@
     {
       "id": "practice",
       "title": "Preserve attempts, assistance and evolving confusion",
-      "status": "planned"
+      "summary": "Contrast drops the initial cue. Distinguish first and refined questions and help before and after the response. Reopen the old question and answer after revising the matrix. Accept alternative inputs and area units. No grade or new UI. 32 checks and eight focused type targets passed.",
+      "status": "complete"
     },
     {
       "id": "assistant",

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { loadGuide, authorJourney } from '../scripts/author-journey.ts';
+import { encounter } from '../content/authoring/journeys/practice/encounters.ts';
 import { accumulation } from '../content/authoring/journeys/derivative.ts';
 import { readingKind } from '../src/fraction-notebook/journey-evidence.ts';
 
@@ -45,4 +46,35 @@ test('the sailmaker uses a plain tangent notebook and the signed linear referenc
   await expect(page.locator('[data-case]')).toHaveValue('linear');
   await expect(page.locator('[data-exact=signed]')).toHaveText('5/8');
   expect(errors).toEqual([]);
+});
+
+test('private attempts reopen after reload, reject a competing refinement and can be forgotten', async ({ page }) => {
+  const first = encounter('recovery', 'prediction');
+  first.write('uncertainty', 'Private first question');
+  first.keep();
+  first.help('hint');
+  await page.goto('/experiments/math-reference/');
+  const path = '/src/fraction-notebook/journey-attempts.ts';
+  const entry = first.finish();
+  await page.evaluate(async ({ path, entry }) => {
+    const owner: typeof import('../src/fraction-notebook/journey-attempts.ts') = await import(path);
+    const db = await owner.openAttempts();
+    try { await db.append(owner.revisit(JSON.parse(entry)).attempt); } finally { db.close(); }
+  }, { path, entry: JSON.stringify(entry) });
+  await page.reload();
+  const result = await page.evaluate(async ({ path, id }) => {
+    const owner: typeof import('../src/fraction-notebook/journey-attempts.ts') = await import(path);
+    const a = await owner.openAttempts(), b = await owner.openAttempts();
+    try {
+      await a.sharpen(id, '', 'How did I know to eliminate y?');
+      let refused = false;
+      try { await b.sharpen(id, '', 'Stale question'); } catch { refused = true; }
+      const { attempt, requestedAfter } = owner.revisit((await b.read())[0]);
+      await a.forget(id);
+      return { refused, original: attempt.response.uncertainty, revision: attempt.response.revisionQuestion,
+        requestedAfter, remaining: (await b.read()).length };
+    } finally { a.close(); b.close(); }
+  }, { path, id: entry.id });
+  expect(result).toEqual({ refused: true, original: 'Private first question', revision: 'How did I know to eliminate y?',
+    requestedAfter: ['hint'], remaining: 0 });
 });
