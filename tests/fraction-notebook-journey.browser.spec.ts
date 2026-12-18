@@ -91,12 +91,30 @@ test('a prediction survives the algebra detour, reload, Back and interruption at
   const next = await context.newPage();
   await next.goto(destination);
   await next.getByText('The question you came from', { exact: true }).click();
+  await expect(next.getByText('Selected part · First column', { exact: true })).toBeVisible();
   await expect(next.getByText(/You wondered/)).toContainText('Was x erased?');
   await next.screenshot({ path: info.outputPath('algebra.png') });
   await next.getByRole('button', { name: 'Return to the columns' }).click();
   await expect(next.getByLabel('Animation position', { exact: true })).toHaveValue('0.375', { timeout: 20000 });
   await expect(next.getByLabel('What do you expect?')).toHaveValue('A private guess about x');
   expect(errors).toEqual([]);
+});
+
+test('pointing before finding words survives a detour without inventing a prediction', async ({ page }) => {
+  await page.goto(candidate + '#cancellation');
+  const anchor = page.locator('#cancellation');
+  await anchor.getByText('Keep a prediction or question', { exact: true }).click();
+  await anchor.getByRole('combobox').selectOption('column.0');
+  await anchor.getByRole('button', { name: 'How do we get the input back?' }).click();
+  await expect(page).toHaveURL(/#cancellation\/solve$/);
+  await page.reload();
+  await page.getByText('The question you came from', { exact: true }).click();
+  await expect(page.getByText('Selected part · First column', { exact: true })).toBeVisible();
+  await expect(page.getByText(/You expected|You wondered/)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Return to the columns' }).click();
+  await expect(anchor.getByRole('combobox')).toHaveValue('column.0');
+  await expect(anchor.getByLabel('What do you expect?')).toBeEditable();
+  await expect(anchor.getByLabel('What are you unsure about?')).toHaveValue('');
 });
 
 test('opening an algebra link directly keeps the explanation accessible and the normal notebook still opens', async ({ page }) => {

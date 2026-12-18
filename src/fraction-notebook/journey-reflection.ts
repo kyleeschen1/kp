@@ -84,11 +84,11 @@ export function reflection(guide: string, reading: Reading) {
     const { state } = note.current();
     const part = parts.find(p => p === state.target.member);
     const context = disclosure('The question you came from', element('p', reading.question));
-    if (part && (state.uncertainty || state.prediction)) {
-      context.append(element('p', 'You were looking at the ' + partLabels[part].toLowerCase() + '.'));
-      if (state.prediction) context.append(element('p', 'You expected “' + state.prediction + '”'));
-      if (state.uncertainty) context.append(element('p', 'You wondered “' + state.uncertainty + '”'));
-    }
+    // A selection can stand alone. The initial column is also a selection,
+    // so describe the control without guessing what the reader noticed.
+    if (part) context.append(element('p', 'Selected part · ' + partLabels[part]));
+    if (state.prediction.trim()) context.append(element('p', 'You expected “' + state.prediction + '”'));
+    if (state.uncertainty.trim()) context.append(element('p', 'You wondered “' + state.uncertainty + '”'));
     return context;
   }
   return { container, recall, ask(kind: Support) { note.record({ type: 'help', kind }); showStatus(); } };

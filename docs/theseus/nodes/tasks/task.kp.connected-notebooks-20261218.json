@@ -435,6 +435,36 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:18:12.473Z"
+    },
+    {
+      "command": "npm run visual:notebook-isolated -- --max-failures=0",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:24:25.384Z"
+    },
+    {
+      "command": "npm run visual:journey -- --grep \"pointing before\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:24:26.462Z"
+    },
+    {
+      "command": "npm run visual:journey",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:24:27.085Z"
+    },
+    {
+      "command": "npm run visual:journey-firefox",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:24:27.725Z"
+    },
+    {
+      "command": "npm run visual:journey-preview",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:24:28.340Z"
     }
   ]
 }
