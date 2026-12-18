@@ -1,5 +1,52 @@
 # KP stewardship and asset review
 
+## December 18–19 · engineering evidence
+
+### Routine verification
+
+From the stewardship checkout, run `npm run check:authoring` for notebook
+objects and `npm run check:imports` for dependency boundaries. The measured
+test times were 2.80 s and 1.32 s respectively. The impact selector chooses
+these for explicitly covered paths at discovery. Mixed unknown changes and
+the release path retain the broader checks.
+
+The extractor now uses the same resolver and edge classification for whole
+and focused graphs. I compared reachable file sets, references, local edges
+and unresolved imports to a full 2,694-source graph. All matched. Timings
+below are single observations with a 208 MiB Node old-space cap and one worker.
+Rounded maximum RSS comes from macOS `/usr/bin/time -l`.
+
+| Test file | Reachable sources | Time before → after | RSS before → after |
+|---|---:|---:|---:|
+| library-lanes | 205 | 5.33 → 1.18 s | 174 → 178 MiB |
+| math-discovery | 5 | 3.32 → 0.46 s | 155 → 151 MiB |
+
+This saved CPU and time. It did little for peak memory.
+
+### Integration order
+
+1. Retain the four checkouts and seven originals listed below. A fresh
+   remote listing found 19 local and 19 origin branches. All 18 feature
+   and spike tips matched at the comparison. Local main is ahead, with
+   its history also reachable from both backed-up KP development branches.
+   Leave main alone.
+2. Compare product `e569f06a7` and candidate `20951032b` against their
+   common base `a73eb5ab7`. Of the 12 product changes, six files match
+   byte for byte. A read-only three-tree comparison flagged two files for
+   review, `tests/tooling-configuration.test.ts` and the Vite configuration
+   baseline. Keep the resolved-file protections and candidate coverage.
+   Regenerate the baseline from the actual integrated configuration after
+   inspecting its differences. Retain both the privacy fix and isolated
+   chat when reconciling the remaining changes. Check the lockfile and
+   KaTeX compatibility independently. Repeat the comparison on current tips
+   before any authorized integration.
+3. The original matrix test's bare-homepage issue appears in 37 editor
+   test openings. The candidate explicitly requests the editor at those
+   openings and in descriptor links. This preserves the selection step
+   which the separate library host omits. The catalogue-specific artifact
+   route stays intact. Verify matrix-vector and matrix-matrix playback in
+   a browser before promotion. No original local edits were moved.
+
 ## December 17–18 trial · handoff
 
 The next approved round superseded the original observation window on

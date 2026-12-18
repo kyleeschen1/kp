@@ -21,6 +21,12 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T15:34:14.572Z"
+    },
+    {
+      "command": "node --max-old-space-size=244 --max-semi-space-size=4 --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/kp-editor-animation-selection-route.test.ts tests/kp-dev-toolbar-internal-studio-route.test.ts tests/legacy-root-route.test.ts tests/git-hygiene.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T15:36:57.419Z"
     }
   ]
 }

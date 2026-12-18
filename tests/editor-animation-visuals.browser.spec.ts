@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { writeKpInternalStudioView } from "../src/editor/internal-studio-route.ts";
 import { equationAnimationConformanceBaseline } from "./fixtures/equation-animation-conformance-baseline.ts";
 import { kpEquationVisualMotifConformanceFixture } from "../src/rendering/equation-visual-motif-conformance.ts";
 import {
@@ -12,10 +13,13 @@ import {
   kpRadicalNativeSettlementGeometryTolerancePx
 } from "../src/animation/radical-native-settlement.ts";
 
+// Bare / is the catalogue. These checks need the editor's picker and controls.
+const editorUrl = "/" + writeKpInternalStudioView("", "editor");
+
 test("selected editor animation controls play, pause, seek, step, rewind, and reset", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
 
   const player = page.locator("[data-kp-editor-animation-player]");
   const scrubber = player.locator('[data-action="seek-editor-animation"]');
@@ -150,7 +154,7 @@ test("selected editor animation controls play, pause, seek, step, rewind, and re
 });
 
 test("accessible animation presentations share semantic checkpoints and keyboard transport", async ({ page }) => {
-  await page.goto("/?animation=editor-animation.animation.generated.substitute-three");
+  await page.goto(`${editorUrl}&animation=editor-animation.animation.generated.substitute-three`);
   const player = page.locator("[data-kp-editor-animation-player]");
   const presentation = player.locator("[data-kp-editor-animation-accessibility-control]");
   const scrubber = player.locator('[data-action="seek-editor-animation"]');
@@ -195,7 +199,7 @@ test("accessible animation presentations share semantic checkpoints and keyboard
 test("gestalt style switching preserves semantic progress and the mounted equation stage", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   const player = page.locator("[data-kp-editor-animation-player]");
   const scrubber = player.locator('[data-action="seek-editor-animation"]');
   const style = player.locator(
@@ -297,7 +301,7 @@ test("gestalt style switching preserves semantic progress and the mounted equati
 test("design diagnostics distinguish promoted motion from incomplete succession", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   const selector = page.locator('[data-action="set-editor-animation"]');
   const player = page.locator("[data-kp-editor-animation-player]");
   const diagnostics = player.locator(
@@ -341,7 +345,7 @@ test("design diagnostics distinguish promoted motion from incomplete succession"
 test("promoted calculus rules expose live envelope and salience diagnostics", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   const selector = page.locator('[data-action="set-editor-animation"]');
   const cases = [
     [
@@ -389,7 +393,7 @@ test("promoted calculus rules expose live envelope and salience diagnostics", as
 test("elevated focus adds depth without changing token x/y motion or layout", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   const player = page.locator("[data-kp-editor-animation-player]");
   const scrubber = player.locator('[data-action="seek-editor-animation"]');
   const focusControl = player.locator(
@@ -462,7 +466,7 @@ test("elevated focus adds depth without changing token x/y motion or layout", as
 test("editor animation player disposes cleanly across selection and dashboard rerenders", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
 
   let player = page.locator("[data-kp-editor-animation-player]");
   const initialDescriptorId = await player.getAttribute(
@@ -491,7 +495,7 @@ test("editor animation player disposes cleanly across selection and dashboard re
 test("every solve-x descriptor route uses the same visible shared player", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
 
   const descriptorIds = [
     "editor-animation.animation.linear-solve.solve-x",
@@ -524,7 +528,7 @@ test("every solve-x descriptor route uses the same visible shared player", async
 test("linear-rearrangement choreography reserves, cancels, derives, recognizes, and releases", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.animation.linear-solve.solve-x"
   );
@@ -794,7 +798,7 @@ test("linear-rearrangement choreography reserves, cancels, derives, recognizes, 
 test("linear material owners survive rewind and accessibility projection", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.animation.linear-solve.solve-x"
   );
@@ -859,7 +863,7 @@ test("linear material owners survive rewind and accessibility projection", async
 test("linear operation boundaries satisfy material continuity budgets", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.animation.linear-solve.solve-x"
   );
@@ -932,7 +936,7 @@ test("linear operation boundaries satisfy material continuity budgets", async ({
 test("linear invariants reflow monotonically with rigid KaTeX metrics", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.animation.linear-solve.solve-x"
   );
@@ -987,7 +991,7 @@ test("linear invariants reflow monotonically with rigid KaTeX metrics", async ({
 test("KaTeX typography remains rigid across semantic equation families", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   const selector = page.locator('[data-action="set-editor-animation"]');
   for (const descriptorId of [
     "editor-animation.animation.linear-solve.solve-x",
@@ -1022,7 +1026,7 @@ test("KaTeX typography remains rigid across semantic equation families", async (
 test("persistent material clones preserve KaTeX ink overflow contracts", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   const selector = page.locator('[data-action="set-editor-animation"]');
   const player = page.locator("[data-kp-editor-animation-player]");
   const scrubber = player.locator('[data-action="seek-editor-animation"]');
@@ -1082,7 +1086,7 @@ test("persistent material clones preserve KaTeX ink overflow contracts", async (
 test("fraction simplification renders factor, common-factor, and simplified states", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.fraction-simplification.basic"
   );
@@ -1219,7 +1223,7 @@ test("fraction simplification renders factor, common-factor, and simplified stat
 test("exponent and radical family animations render their semantic rewrite motifs", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
 
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.exponent-combine.square-as-product"
@@ -1421,7 +1425,7 @@ test("exponent and radical family animations render their semantic rewrite motif
 test("radical-succession uses a complete WebGL operator and native settle", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.radical-rewrite.square-root-as-power"
   );
@@ -1695,7 +1699,7 @@ test("radical-succession uses a complete WebGL operator and native settle", asyn
 test("radical material succession is identical under semantic rewind", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.radical-rewrite.square-root-as-power"
   );
@@ -1821,7 +1825,7 @@ test("radical material succession is identical under semantic rewind", async ({
 test("radical rewind interpolates through the composite source-native boundary", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.radical-rewrite.square-root-as-power"
   );
@@ -1994,7 +1998,7 @@ test("radical rewind interpolates through the composite source-native boundary",
 test("radical source handoff preserves live fraction ink weight before travel", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.radical-rewrite.square-root-as-power"
   );
@@ -2159,7 +2163,7 @@ test("radical source handoff preserves live fraction ink weight before travel", 
 test("radical handoffs rebuild exactly across direction, fallback, resize, and fonts", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.radical-rewrite.square-root-as-power"
   );
@@ -2322,7 +2326,7 @@ test("radical handoffs rebuild exactly across direction, fallback, resize, and f
 test("radical bundle and native settlement satisfy continuity budgets", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.radical-rewrite.square-root-as-power"
   );
@@ -2489,7 +2493,7 @@ test("radical bundle and native settlement satisfy continuity budgets", async ({
 test("function-wrap-family animation visibly wraps and rewinds its argument", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.function-wrap.apply-f"
   );
@@ -2578,7 +2582,7 @@ test("function-wrap-family animation visibly wraps and rewinds its argument", as
 test("distribution and factoring family animations render opposite semantic directions", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   const cases = [
     {
       descriptorId: "editor-animation.sample.animation.distribution.expand-a-sum",
@@ -2626,7 +2630,7 @@ test("distribution and factoring family animations render opposite semantic dire
 test("wrap and distribution satisfy their executable choreography contracts", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   const picker = page.locator('[data-action="set-editor-animation"]');
 
   const wrapBaseline = equationAnimationConformanceBaseline(
@@ -2958,7 +2962,7 @@ test("wrap and distribution satisfy their executable choreography contracts", as
 test("factoring coalesces repeated factors through its inverse choreography", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.factoring.factor-common-a"
   );
@@ -3126,7 +3130,7 @@ test("factoring coalesces repeated factors through its inverse choreography", as
 });
 
 test("inequality family animation visibly flips its relation", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.inequality.sign-flip.basic"
   );
@@ -3178,7 +3182,7 @@ test("inequality family animation visibly flips its relation", async ({ page }) 
 });
 
 test("calculus equation families render derivative and FTC forms", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
 
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.derivative-rules.basic"
@@ -3212,7 +3216,7 @@ test("calculus equation families render derivative and FTC forms", async ({ page
 test("derivative power rule preserves exponent lineage through semantic arcs", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.animation.generated.calculus.derivative.power-rule-x-cubed"
   );
@@ -3303,7 +3307,7 @@ test("derivative power rule preserves exponent lineage through semantic arcs", a
 test("derivative sum rule fans one operator across persistent addends before resolving", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.animation.generated.calculus.derivative.sum-rule-polynomial"
   );
@@ -3374,7 +3378,7 @@ test("derivative sum rule fans one operator across persistent addends before res
 test("antiderivative power rule branches the exponent before quotient settlement", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.animation.generated.calculus.integral.power-rule-quadratic"
   );
@@ -3448,7 +3452,7 @@ test("antiderivative power rule branches the exponent before quotient settlement
 });
 
 test("matrix-vector family animation visibly resolves the result vector", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.matrix-vector.basic"
   );
@@ -3515,7 +3519,7 @@ test("matrix-vector family animation visibly resolves the result vector", async 
 });
 
 test("matrix-matrix family animation visibly resolves the result matrix", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.matrix-matrix.basic"
   );
@@ -3580,7 +3584,7 @@ test("matrix-matrix family animation visibly resolves the result matrix", async 
 test("dot-product traversal follows semantic indices and preserves accumulated products", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.animation.generated.linear-algebra.dot-product.three-vector"
   );
@@ -3720,7 +3724,7 @@ test("every pure equation descriptor renders visible KaTeX at start, midpoint, a
   page
 }) => {
   test.setTimeout(90_000);
-  await page.goto("/");
+  await page.goto(editorUrl);
 
   const descriptorIds = await page.locator('[data-action="set-editor-animation"] option')
     .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
@@ -3756,7 +3760,7 @@ test("every pure equation descriptor renders visible KaTeX at start, midpoint, a
 });
 
 test("graph animations mount the shared semantic SVG viewport", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   await page.locator('[data-action="set-editor-animation"]').selectOption(
     "editor-animation.sample.animation.derivative-rules.tangent-graph"
   );
@@ -3776,7 +3780,7 @@ test("graph animations mount the shared semantic SVG viewport", async ({ page })
 test("graph runtime adapters render visible geometry for each graph animation", async ({
   page
 }) => {
-  await page.goto("/");
+  await page.goto(editorUrl);
   const player = page.locator("[data-kp-editor-animation-player]");
   const slot = player.locator('[data-kp-editor-animation-surface-slot="graph"]');
   const cases = [
@@ -3822,7 +3826,7 @@ test("graph runtime adapters render visible geometry for each graph animation", 
 test("vector scaling visibly travels from its source to transformed coordinates", async ({
   page
 }) => {
-  await page.goto("/?animation=editor-animation.sample.animation.vector-add-scale.basic");
+  await page.goto(`${editorUrl}&animation=editor-animation.sample.animation.vector-add-scale.basic`);
   const player = page.locator("[data-kp-editor-animation-player]");
   const vector = player.locator("[data-kp-editor-graph-vector]");
   await expect(player.locator("[data-kp-editor-graph-vector-source]")).toBeVisible();
@@ -3837,7 +3841,7 @@ test("vector scaling visibly travels from its source to transformed coordinates"
 test("the finite quotient and secant converge together to the derivative and tangent", async ({
   page
 }) => {
-  await page.goto("/?animation=editor-animation.sample.animation.derivative-rules.tangent-graph");
+  await page.goto(`${editorUrl}&animation=editor-animation.sample.animation.derivative-rules.tangent-graph`);
   const player = page.locator("[data-kp-editor-animation-player]");
   const secant = player.locator("[data-kp-editor-graph-secant]");
   const anchor = player.locator("[data-kp-editor-graph-anchor-point]");
@@ -3872,7 +3876,7 @@ test("the finite quotient and secant converge together to the derivative and tan
 });
 
 test("the integral area and moving upper bound visibly sweep together", async ({ page }) => {
-  await page.goto("/?animation=editor-animation.sample.animation.integral-ftc.area-sweep");
+  await page.goto(`${editorUrl}&animation=editor-animation.sample.animation.integral-ftc.area-sweep`);
   const player = page.locator("[data-kp-editor-animation-player]");
   const area = player.locator("[data-kp-editor-graph-area]");
   const bound = player.locator("[data-kp-editor-graph-area-bound]");
@@ -3910,7 +3914,7 @@ test("graph annotations stay synchronized with the visible runtime geometry", as
   ] as const;
 
   for (const [descriptorId, start, end] of cases) {
-    await page.goto(`/?animation=${descriptorId}`);
+    await page.goto(`${editorUrl}&animation=${descriptorId}`);
     const player = page.locator("[data-kp-editor-animation-player]");
     const annotation = player.locator("[data-kp-editor-graph-annotation]");
     await expect(annotation).toHaveText(start);
@@ -3923,7 +3927,7 @@ test("migrated equation families keep semantic token motion active forward and b
   page
 }) => {
   test.setTimeout(90_000);
-  await page.goto("/");
+  await page.goto(editorUrl);
   const descriptorIds = [
     "editor-animation.animation.linear-solve.solve-x",
     "editor-animation.sample.animation.fraction-simplification.basic",
@@ -3970,7 +3974,7 @@ test("migrated equation families keep semantic token motion active forward and b
 });
 
 test("accepted additive-identity draft folds and absorbs its identity bundle", async ({ page }) => {
-  await page.goto("/?animation=editor-animation.animation.generated.add-zero");
+  await page.goto(`${editorUrl}&animation=editor-animation.animation.generated.add-zero`);
   const player = page.locator("[data-kp-editor-animation-player]");
   await expect(player).toHaveAttribute(
     "data-kp-editor-animation-id",
@@ -4016,7 +4020,7 @@ test("accepted additive-identity draft folds and absorbs its identity bundle", a
 });
 
 test("generated substitution transmits a persistent value along semantic paths", async ({ page }) => {
-  await page.goto("/?animation=editor-animation.animation.generated.substitute-three");
+  await page.goto(`${editorUrl}&animation=editor-animation.animation.generated.substitute-three`);
   const player = page.locator("[data-kp-editor-animation-player]");
   await expect(player).toHaveAttribute(
     "data-kp-editor-animation-id",
@@ -4036,7 +4040,7 @@ test("provisional incorrect steps remain anchored to the trusted state with an a
   page
 }) => {
   await page.goto(
-    "/?animation=editor-animation.animation.generated.substitute-three.provisional-incorrect"
+    `${editorUrl}&animation=editor-animation.animation.generated.substitute-three.provisional-incorrect`
   );
   const player = page.locator("[data-kp-editor-animation-player]");
   await expect(player).toHaveAttribute(
@@ -4082,7 +4086,7 @@ test("provisional incorrect steps remain anchored to the trusted state with an a
 test("generated semantic diagram renders incremental SVG lifecycles on the shared player", async ({
   page
 }) => {
-  await page.goto("/?animation=editor-animation.animation.generated.pipeline-diagram");
+  await page.goto(`${editorUrl}&animation=editor-animation.animation.generated.pipeline-diagram`);
   const player = page.locator("[data-kp-editor-animation-player]");
   await expect(player).toHaveAttribute(
     "data-kp-editor-animation-id",

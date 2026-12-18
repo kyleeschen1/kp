@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { selectKpLegacyRootRoute } from "../src/compatibility/legacy-root-route.ts";
+import { readKpInternalStudioView, writeKpInternalStudioView } from "../src/editor/internal-studio-route.ts";
 
 import {
   createKpEditorAnimationLibrary,
@@ -219,6 +221,15 @@ test("dot projection is selectable through its linear-algebra family descriptor"
   );
   assert.match(html, /family\.linear-algebra\.dot-projection/);
   assert.match(html, /data-kp-editor-animation-surface="graph"/);
+});
+
+test("the editor player suite enters the studio with the selection control available", () => {
+  const pathname = "/";
+  const search = writeKpInternalStudioView("", "editor");
+  assert.equal(selectKpLegacyRootRoute({ pathname, search: "" }), "animation-catalogue");
+  assert.equal(selectKpLegacyRootRoute({ pathname, search }), "internal-studio-fallback");
+  assert.equal(readKpInternalStudioView(search), "editor");
+  assert.match(renderEditorDocument(createInitialEditorDocument()), /data-action="set-editor-animation"/);
 });
 
 test("matrix products are selectable through concrete linear-algebra family descriptors", () => {

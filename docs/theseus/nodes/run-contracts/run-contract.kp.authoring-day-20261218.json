@@ -42,7 +42,8 @@
     {
       "id": "git",
       "title": "Reconcile both candidate histories and verify recoverability",
-      "status": "planned"
+      "summary": "All 18 non-main tips backed up at read-only comparison. Named the two files requiring integration attention. Corrected editor host selection in the isolated tests. 26 routing and hygiene checks pass. Chromium lists 47 cases, playback pending. Originals untouched.",
+      "status": "complete"
     },
     {
       "id": "author",
