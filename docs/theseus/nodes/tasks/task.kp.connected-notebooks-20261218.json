@@ -267,6 +267,18 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T20:54:28.816Z"
+    },
+    {
+      "command": "npm run --silent author:journey -- jacobian --route content/authoring/journeys/requests/geometry-first.json --export",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:57:03.703Z"
+    },
+    {
+      "command": "npm run check:journeys",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T20:57:06.174Z"
     }
   ]
 }

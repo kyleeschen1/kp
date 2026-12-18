@@ -12,12 +12,12 @@ const corner = calculus.find(r => r.passage.id === 'square-remainder');
 if (!sail || !corner?.detour) throw new JourneyGap('missing-passage', 'Restore the square, its remainder and the signed change detour.');
 
 const nudges = lessonPart({
-  id: 'two-nudges', purpose: 'Read a column as a response to one control', needs: ['same-output'], teaches: 'coordinate-change',
+  id: 'two-nudges', continues: 'two-sensors', purpose: 'Read a column as a response to one control', needs: ['same-output'], teaches: 'coordinate-change',
   assumptions: 'The mixer measures the sum and difference in that order. Both slider changes use the same units.',
   model: { kind: 'matrix', view: 'columns', member: 'column.0', values: [1,1,1,-1,0.1,-0.1] },
   question: 'Replace the second meter with a difference meter. Turn the voice up by 0.1 and the guitar down by 0.1. Which needle moves?',
   hint: 'Read down the first column for a unit of voice. Read down the second for a unit of guitar.',
-  answer: 'The first needle stays put. The second rises by 0.2. Weight the two columns (1, 1) and (1, −1) by the two changes and add. A column answers “what if I move just this control?” A row tells one meter’s story. For a curved response, how much can this straight-line recipe miss? Borrow a square sail for a moment.'
+  answer: 'The first needle stays put. The second rises by 0.2. Weight the two columns (1, 1) and (1, −1) by the two changes and add. A column answers “what if I move just this control?” A row tells one meter’s story. For a curved response, how much can this straight-line recipe miss? A square sail gives us a way to picture that error.'
 });
 
 const rule = 'The two readings are F(x, y) = (x + y, x + y + (x − y)²), with real inputs and standard coordinates.';
@@ -25,7 +25,7 @@ const missed = lessonPart({
   id: 'quiet-direction', purpose: 'Listen again for the missing corner', needs: ['coordinate-change','quadratic-error'], teaches: 'first-order-loss',
   assumptions: rule + ' The graph shows the second reading along the indicated path.',
   model: { kind: 'quadratic', view: 'graph', values: [4,0,0] },
-  question: 'Back at the mixer, the first meter reads x + y and the second reads x + y + (x − y)². Start at (0, 0). Move to (h, −h). Our original pair of sum meters would stay silent. Does this pair?',
+  question: 'Combine the two ideas. At the mixer the first meter reads x + y and the second reads x + y + (x − y)². Start at (0, 0). Move to (h, −h). Our original pair of sum meters would stay silent. Does this pair?',
   hint: 'The sum is zero. What happens to the difference before you square it?',
   answer: 'The second meter reads (2h)² = 4h². That is the curve here, with h on the horizontal axis. At h = ½ it reads 1. At h = ¼ it reads ¼. Just like the missing corner, this contribution has zero slope at the start. The linear prediction misses it entirely.'
 });

@@ -16,6 +16,9 @@ export interface Passage {
   readonly hint: string;
   readonly at: JourneyAddress;
   readonly detour?: string;
+  // Some questions refer to the last example ("halve that strip"). A
+  // prerequisite alone would allow unrelated material to come between them.
+  readonly continues?: string;
 }
 export interface Guide {
   readonly id: string;
@@ -50,10 +53,11 @@ function prose(value: unknown) {
 }
 function readPassage(value: unknown): Passage {
   const p = object(value);
-  exact(p, ['id', 'purpose', 'assumptions', 'needs', 'teaches', 'question', 'answer', 'hint', 'at', 'detour']);
+  exact(p, ['id', 'purpose', 'assumptions', 'needs', 'teaches', 'question', 'answer', 'hint', 'at', 'detour', 'continues']);
   return { id: journeyKey(p['id']), purpose: prose(p['purpose']), assumptions: prose(p['assumptions']),
     needs: array(p['needs'], 16).map(journeyKey), teaches: journeyKey(p['teaches']),
     question: uuid(p['question']), answer: uuid(p['answer']), hint: prose(p['hint']), at: readAddress(p['at']),
+    ...('continues' in p ? { continues: journeyKey(p['continues']) } : {}),
     ...('detour' in p ? { detour: journeyKey(p['detour']) } : {}) };
 }
 function readGuide(raw: unknown): Guide {
@@ -92,7 +96,7 @@ function connect({ guide, notebooks }: Journey): readonly Reading[] {
   if (passages.size !== guide.passages.length)
     throw new JourneyGap('invalid-guide', 'Give every passage a distinct key.');
   const used = new Set<string>(), known = new Set<string>(), pinned = new Set<UUID>();
-  function link(id: string, side: boolean): Reading {
+  function link(id: string, caller: string | undefined, side: boolean): Reading {
     const p = passages.get(id);
     if (!p) throw new JourneyGap('missing-passage', 'Restore the passage ' + id + ' or repair the route.');
     // One optional question always returns to its caller. It cannot supply
@@ -101,13 +105,15 @@ function connect({ guide, notebooks }: Journey): readonly Reading[] {
       throw new JourneyGap('invalid-detour', 'Return directly to the question that opened this detour.');
     for (const need of p.needs) if (!known.has(need))
       throw new JourneyGap('missing-premise', 'Explain ' + need + ' before ' + id + '.');
+    if (p.continues && (side || caller !== p.continues || !p.needs.includes(passages.get(caller)!.teaches)))
+      throw new JourneyGap('missing-premise', 'Keep ' + id + ' immediately after ' + p.continues + ' on the main route and require its premise.');
     const notebook = sources.get(p.at.notebookId);
     if (!notebook) throw new JourneyGap('missing-source', 'Restore the pinned notebook for ' + id + '.');
     used.add(p.id); pinned.add(notebook.id);
-    return { ...pinnedReading(notebook, p), ...(p.detour ? { detour: link(p.detour, true) } : {}) };
+    return { ...pinnedReading(notebook, p), ...(p.detour ? { detour: link(p.detour, id, true) } : {}) };
   }
-  const route = guide.route.map(id => {
-    const main = link(id, false);
+  const route = guide.route.map((id, i) => {
+    const main = link(id, guide.route[i - 1], false);
     known.add(main.passage.teaches);
     return main;
   });

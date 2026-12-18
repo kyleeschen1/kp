@@ -33,7 +33,8 @@ function slots({ evidence: c, notebook: d }: Reading) {
 
 function example(guide: string, reading: Reading) {
   const { passage: p, question, answer } = reading;
-  return { guide, id: p.id, question, reasoning: answer, assumptions: p.assumptions, needs: p.needs, teaches: p.teaches,
+  return { guide, id: p.id, question, reasoning: answer, purpose: p.purpose, assumptions: p.assumptions,
+    needs: p.needs, teaches: p.teaches, ...(p.continues && { continues: p.continues }), ...(p.detour && { detour: p.detour }),
     at: p.at, slots: slots(reading), constraints: 'Each limit is inclusive in both directions. A reviewed proposal changes one matrix or vector field. Recheck the premise after every edit.',
     command: 'npm run --silent author:journey -- ' + guide + ' --notebook ' + p.id };
 }

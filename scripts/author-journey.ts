@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { JourneyGap } from '../src/fraction-notebook/journey-address.ts';
 import { publishJourney, readPinned } from '../src/fraction-notebook/journey-transfer.ts';
 import { exampleIndex } from '../src/fraction-notebook/journey-search.ts';
+import { previewRoute, routeRequest } from '../src/fraction-notebook/journey-recombine.ts';
 import { reviewRevisions } from '../src/fraction-notebook/journey-revision.ts';
 import { journeyKey, linearReading, resolveJourney } from '../src/fraction-notebook/journey-compose.ts';
 
@@ -48,7 +49,18 @@ export async function authorJourney(args: readonly string[]): Promise<string> {
   return formatJourney(await loadGuide(id), args.slice(1));
 }
 
-async function formatJourney({ journey, route }: ReturnType<typeof resolveJourney>, flags: readonly string[]) {
+async function formatJourney(source: ReturnType<typeof resolveJourney>, args: readonly string[]) {
+  if (args[0] === '--route') {
+    if (args.length === 1) return JSON.stringify(routeRequest(source.journey), null, 2);
+    const path = args[1]!;
+    const file = await stat(path);
+    if (!file.isFile() || file.size > 64000) throw new JourneyGap('invalid-guide', 'Choose a route request under 64 kilobytes.');
+    const proposed: unknown = JSON.parse(await readFile(path, 'utf8'));
+    source = previewRoute(source.journey, proposed);
+    args = args.slice(2);
+  }
+  const { journey, route } = source;
+  const flags = args;
   const [option, key] = flags;
   if (!flags.length) return linearReading(journey);
   if (flags.length === 1 && option === '--export') return JSON.stringify(publishJourney(journey));
@@ -68,7 +80,7 @@ async function formatJourney({ journey, route }: ReturnType<typeof resolveJourne
     if (!part) throw new JourneyGap('missing-passage', 'Choose a passage shown by --sources.');
     return JSON.stringify(part.notebook, null, 2);
   }
-  throw new JourneyGap('invalid-guide', 'Use <guide> or --open <file>, then [--export | --sources | --notebook <passage> | --compare <notebook>].');
+  throw new JourneyGap('invalid-guide', 'Use <guide> or --open <file>, then [--route [request.json]] [--export | --sources | --notebook <passage> | --compare <notebook>].');
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

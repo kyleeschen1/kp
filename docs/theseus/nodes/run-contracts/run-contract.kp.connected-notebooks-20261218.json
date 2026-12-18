@@ -126,7 +126,8 @@
     {
       "id": "recombine",
       "title": "Reorder pinned explanations while preserving prerequisites",
-      "status": "planned"
+      "summary": "Reorder and reframe the seven main questions only. Preserved all eight passages, source revisions and signed detour. Missing premise, a split example, invalid fields, edited values and stale versions were rejected. Tightened repair wording after an assertion on the message. 60 checks and focused types passed.",
+      "status": "complete"
     },
     {
       "id": "fresh",
