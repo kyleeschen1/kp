@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { chromium } from '@playwright/test';
+import { chromium, firefox } from '@playwright/test';
 import { authorJourney } from './author-journey.ts';
 import { alternative, examples } from './connected-notebook-preview.ts';
 import { openPinned } from '../src/fraction-notebook/journey-transfer.ts';
@@ -35,7 +35,8 @@ for (const key of [...examples, 'geometry-first']) {
 }
 console.log('Reopened ' + files + ' passage files and ' + (examples.length+1) + ' public editions with their linear readings.');
 
-const browser = await chromium.launch();
+const engine = process.argv.includes('--firefox') ? firefox : chromium;
+const browser = await engine.launch();
 try {
   const context = await browser.newContext({ viewport: { width: 1152, height: 836 } });
   const failures: string[] = [];
@@ -50,6 +51,16 @@ try {
   page.setDefaultTimeout(12000);
   page.on('pageerror', error => failures.push(error.message));
   page.on('response', r => { if (r.status() >= 400) failures.push(r.status() + ' ' + r.url()); });
+  // Fetch decodes as UTF-8 even if a top-level plain-text visit guesses a
+  // different encoding. Check the characters a reader actually sees.
+  for (const key of [...examples, 'geometry-first']) {
+    const response = await page.goto(base + '/guides/' + key + '.txt');
+    assert.equal(response?.status(), 200, key);
+    assert.equal(await page.evaluate(() => document.characterSet), 'UTF-8', key);
+    const args = key === 'geometry-first' ? alternative : [key];
+    assert.equal(await page.locator('body').textContent(), await authorJourney(args) + '\n', key);
+  }
+  console.log(engine.name() + ' displays every plain reading in UTF-8.');
   await page.goto(candidate);
   await page.getByRole('link', { name: 'Go to the column question' }).click();
   const part = page.locator('#cancellation');

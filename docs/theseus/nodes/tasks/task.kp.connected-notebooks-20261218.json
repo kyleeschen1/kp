@@ -729,6 +729,24 @@
       "status": "passed",
       "scope": "focused",
       "checkedAt": "2026-12-18T21:55:13.085Z"
+    },
+    {
+      "command": "npm run visual:journey-preview",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:55:50.648Z"
+    },
+    {
+      "command": "npm run visual:journey-preview",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:55:51.521Z"
+    },
+    {
+      "command": "npm run visual:journey-preview -- --firefox",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-18T21:55:52.147Z"
     }
   ]
 }

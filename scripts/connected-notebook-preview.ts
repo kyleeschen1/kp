@@ -33,7 +33,9 @@ export function reviewNotebook(root: string): UserConfig {
           const source = await authorJourney([...args, '--export']);
           const { route } = openPinned(JSON.parse(source));
           emit(key + '.json', source + '\n');
-          emit(key + '.txt', await authorJourney(args) + '\n');
+          // Plain text is also opened directly or saved to disk. Without a
+          // UTF-8 signature a browser can decode the math as Windows-1252.
+          emit(key + '.txt', '\uFEFF' + await authorJourney(args) + '\n');
           // The alternate order reuses exactly the same source files.
           if (key === 'geometry-first') continue;
           const used = new Set<string>();
