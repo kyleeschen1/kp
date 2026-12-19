@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-watch-cinema",
-    title: "Bring the strips together",
+    id: "kp-watch-resolution",
+    title: "One explanation at two resolutions",
     approval: "approved",
-    contractId: "run-contract.kp.watch-cinema-20261219",
-    finish: "Compare two seconds in the same place and follow them home. Stop for visual judgment.",
-    source: { label: "Bring the strips together", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.watch-resolution-20261219",
+    finish: "Read the watch as a connected argument, open the area explanation and return to the same moment. Stop for visual judgment.",
+    source: { label: "One explanation at two resolutions", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Should we try two readings of why area measures distance inside the watch passage? The proposal awaits approval.",
+  nextJudgment: "Does the main reading stand alone, and does opening the area explanation make the next second easier to understand?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,9 +84,9 @@ export const projectVision: ProjectVision = {
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "running-watch-cinema", title: "Bring the strips together",
-        finish: "Review one bracket on phone and desktop. Compare equal seconds on a common baseline and return to the watch.",
-        excludes: "Other passages, new projections, a shared face system, renderer promotion, publication and claims of learning efficacy.",
+        id: "running-watch-resolution", title: "One explanation at two resolutions",
+        finish: "Review one connected reading and a local explanation of why area measures distance on phone and desktop.",
+        excludes: "Other passages, an adaptive engine, a shared face system, renderer promotion, publication and claims of learning efficacy.",
         source: { label: "Salience review and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
@@ -1040,6 +1040,13 @@ export const projectVision: ProjectVision = {
       after: "Teach why each representation fits. Author enough detail to expand a single unfamiliar step while keeping the main reading fluent. The watch experiment awaits approval.",
       reason: "A reader can follow the motion and still wonder why a question about speed became a comparison of areas.",
       source: { label: "One thought at a time", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "approve-watch-resolution", on: "2026-12-19",
+      before: "The cinematic watch isolated the strips but left the connection from speed to area implicit.",
+      after: "Keep the comparison and try one complete reading with an optional closer look at the area.",
+      reason: "An author can give one unfamiliar step more room while letting a reader who understands it continue scrolling.",
+      source: { label: "One explanation at two resolutions", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

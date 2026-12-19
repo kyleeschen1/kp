@@ -24,11 +24,11 @@ function bracket(passage: Passage) {
   </section>`;
 }
 
-function documentHtml(text: boolean) {
-  const render = text ? textPassage : bracket;
+function documentHtml(text: boolean, essay: boolean, story?: typeof import("./essay-copy.ts")) {
+  const render = text ? (p: Passage) => textPassage(p, story) : bracket;
   return `<article class="rw-article">
     <header class="rw-intro">
-      <div class="rw-brand">Kinetic Press <span>Calculus</span><a href="${text ? watchAddress : textAddress}">${text ? "Read with motion" : "Read as text"}</a></div>
+      <div class="rw-brand">Kinetic Press <span>Calculus</span><a href="${text ? watchAddress : textAddress}${essay ? "&attention=essay" : ""}">${text ? "Read with motion" : "Read as text"}</a></div>
       <h1>${score.title}</h1>
       <p>You’re a minute into a run. One number on your watch tells you how fast you’re going now. The other remembers just the last minute.</p>
     </header>
@@ -68,7 +68,6 @@ export async function mountRunningWatch(root: HTMLElement) {
   root.dataset["runningWatch"] = "preparing";
   const query = new URLSearchParams(win.location.search);
   const text = query.get("mode") === "text";
-  root.innerHTML = documentHtml(text);
   const views: ReturnType<typeof mountPassage>[] = [];
   const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
   let navigation: ReturnType<typeof watchNavigation> | undefined;
@@ -114,15 +113,19 @@ export async function mountRunningWatch(root: HTMLElement) {
     // Reject stale evidence before loading graph or compositor code, even
     // if a text-mode switch was appended to a versioned evidence link.
     const evidence = readEvidence(query);
+    const reading = watchReading(query, evidence ? win.location.hash : undefined);
+    const essay = reading === "essay";
+    const story = text && essay ? await import("./essay-copy.ts") : undefined;
+    root.innerHTML = documentHtml(text, essay, story);
     if (text) {
       root.dataset["runningWatch"] = "text";
       return dispose;
     }
     const { mountPassage } = await import("./reader.ts");
-    const reading = watchReading(query, evidence ? win.location.hash : undefined);
     if (reading === "return" || reading === "theater") await import("./return.css");
     const lighting = reading === "theater" ? (await import("./theater.ts")).mountTheater : undefined;
-    const cinema = reading === "cinema" ? (await import("./cinema.ts")).mountCinema : undefined;
+    const cinema = essay ? (await import("./essay.ts")).mountEssay
+      : reading === "cinema" ? (await import("./cinema.ts")).mountCinema : undefined;
     for (const passage of passages) {
       const section = root.querySelector<HTMLElement>(`[data-passage="${passage.id}"]`)!;
       views.push(mountPassage(section, passage, passage.id === "watch" ? reading : undefined, lighting, cinema));

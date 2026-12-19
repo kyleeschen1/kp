@@ -24,6 +24,68 @@ async function seek(page: Page, id: string, p: number) {
   await expect(page.locator(`.rw-pin[data-cue="${id}"]`)).toHaveCount(1);
 }
 
+async function advance(page: Page, distance: number) {
+  await page.evaluate(async dy => {
+    window.scrollBy(0, dy);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  }, distance);
+}
+
+test("essay connects the fixed denominator to area and returns to the original readings", async ({ page }, info) => {
+  const pin = page.locator(".rw-pin[data-essay]");
+  const plot = pin.locator(".rw-plot");
+  const paragraph = pin.locator(".rw-essay-prose p:not([aria-hidden])");
+  for (const width of [390, 320, 1280]) {
+    const height = width === 320 ? 620 : 844;
+    await page.setViewportSize({ width, height });
+    await open(page, "&attention=essay&cue=puzzle");
+    const snap = async (name: string) => {
+      await expect(pin).toHaveAttribute("data-essay", name);
+      await expect(paragraph).toHaveCount(1);
+      const rect = await pin.boundingBox();
+      expect(rect!.height).toBeLessThan(height);
+      expect(await paragraph.evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual((await plot.boundingBox())!.y);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await pin.screenshot({ path: info.outputPath(`essay-${width}-${name}.png`) });
+    };
+    const trace = () => plot.locator('[data-mark="mean-trace"]').getAttribute("d");
+    const original = await trace();
+    const y = (await plot.boundingBox())!.y;
+    const space = await pin.locator(".rw-guide").evaluate(el => Math.round(el.getBoundingClientRect().height));
+    await snap("puzzle");
+    await advance(page, space + 20);
+    await snap("definition");
+    await expect(pin.locator(".rw-quotient .katex")).toBeVisible();
+    await advance(page, -space - 20);
+    await expect(pin).toHaveAttribute("data-essay", "puzzle");
+    for (const [id, p, name] of [["rectangle", 1, "rectangle"], ["minute", .4, "minute"],
+      ["minute", 1, "shaded"], ["in", 1, "in"], ["out", 1, "out"], ["cancel", .45, "cancel"]] as const) {
+      await seek(page, id, p);
+      await snap(name);
+      if (name === "minute" || name === "shaded") {
+        const estimates = plot.locator('[data-mark="estimates"]');
+        if (name === "minute") await expect(estimates).toBeVisible();
+        else await expect(estimates).toBeHidden();
+      }
+      expect((await plot.boundingBox())!.y).toBeCloseTo(y, 0);
+    }
+    await seek(page, "cancel", 1);
+    await advance(page, space + 20);
+    await snap("recall");
+    expect(await trace()).toBe(original);
+    await open(page, "&attention=essay&cue=shared");
+    await advance(page, 130);
+    await snap("difference");
+    await expect(pin.locator(".rw-answer")).toContainText("−0.60 m");
+  }
+  const prose = await pin.locator(".rw-essay-prose p").allTextContents();
+  await page.getByRole("link", { name: "Read as text" }).click();
+  await expect(page.locator("[data-running-watch]")).toHaveAttribute("data-running-watch", "text");
+  const text = await page.locator(".rw-article").innerText();
+  for (const sentence of prose) expect(text).toContain(sentence);
+  await expect(page.getByRole("link", { name: "Read with motion" })).toHaveAttribute("href", /attention=essay/);
+});
+
 test("cinematic watch keeps both seconds on one scale through inspection, reversal and return", async ({ page }, info) => {
   const pin = page.locator(".rw-pin[data-cinema]");
   const strip = (id: string) => pin.locator(`.rw-plot [data-mark="${id}"]`);

@@ -3,6 +3,7 @@ import { renderKpFocusDeckAnnotation } from "../focus-deck-annotation.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { interval } from "./cancellation.ts";
 import { compareStrips } from "./cinema-pair.ts";
+import type { EssayPause } from "./passage.ts";
 import { cancellationGuide } from "./guidance.ts";
 import type { Scales } from "./minute-graph.ts";
 import { putFormula, transitions } from "./notation.ts";
@@ -74,7 +75,7 @@ export function mountCinema(pin: HTMLElement, lead: HTMLElement) {
   const old = label("out"), added = label("in");
   const oldDistance = label("annotation-out"), newDistance = label("annotation-in");
 
-  return (frame: WatchFrame, scales: Scales, progress: number, average: number, reduced: boolean) => {
+  return (frame: WatchFrame, scales: Scales, progress: number, average: number, reduced: boolean, pause?: EssayPause) => {
     const { id, reading: r, comparison: c, p } = frame;
     const thought = thoughts[id];
     if (id !== "shared" && !thought)
@@ -94,14 +95,15 @@ export function mountCinema(pin: HTMLElement, lead: HTMLElement) {
     setText(answer, result ?? "");
 
     const { opening, curve: g } = scales;
-    const showingSpeed = id === "opening" || id === "puzzle";
+    const both = id === "puzzle" || pause === "recall";
+    const showingSpeed = id === "opening" || both;
     const x = Math.max(68, Math.min(scales.w - 68, opening.x(r.end)));
     now(showingSpeed ? `Now  ${fixed(r.now)} m/s` : undefined, x, opening.y(r.now) - 21);
     // A label riding the dot would hide the crossing. Name the trace at
     // its start and reveal the final reading only when the dot arrives.
-    averageName(id === "puzzle" ? "Average" : undefined, opening.x(score.width) + 30,
+    averageName(both ? "Average" : undefined, opening.x(score.width) + 30,
       opening.y(opening.graph.yDomain[1]));
-    mean(id === "puzzle" && average === 1 ? `${fixed(r.mean)} m/s` : undefined, x, opening.y(r.mean) + 23);
+    mean(both && average === 1 ? `${fixed(r.mean)} m/s` : undefined, x, opening.y(r.mean) + 23);
     formula.hidden = step !== "difference";
     baseline.hidden = !pair || !pair.travel;
     const peer = pair && pair.travel === 1;

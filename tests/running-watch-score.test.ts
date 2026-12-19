@@ -10,8 +10,44 @@ import { RunningWatchGap } from "../src/tutorial/ftc-running-watch.ts";
 import { amount, pairDigits, seconds } from "../src/tutorial/running-watch/plot.ts";
 import { watchScales } from "../src/tutorial/running-watch/minute-graph.ts";
 import { compareStrips } from "../src/tutorial/running-watch/cinema-pair.ts";
+import { rectangles } from "../src/tutorial/running-watch/essay-strips.ts";
 import { cancellationGuide, returnThought } from "../src/tutorial/running-watch/guidance.ts";
 import { watchLights } from "../src/tutorial/running-watch/lighting.ts";
+
+test("the speed rectangles cover the minute and bound its distance without replacing the watch reading", () => {
+  const r = watchFrame("minute", 1).reading;
+  let gap = Infinity;
+  for (const count of [1, 2, 4, 8, 16, 32, 64, 128, 256]) {
+    const { cells, low, high } = rectangles(r, count);
+    assert.equal(cells[0]!.start, r.start);
+    assert.equal(cells.at(-1)!.end, r.end);
+    assert.ok(low < r.distance && r.distance < high);
+    assert.ok(high - low < gap);
+    gap = high - low;
+    for (const [i, cell] of cells.entries()) {
+      if (i) assert.equal(cells[i - 1]!.end, cell.start);
+      assert.ok(cell.lowerHeight <= cell.sample && cell.sample <= cell.upperHeight);
+    }
+  }
+  for (const bad of [0, 2.1, NaN, Infinity, 257]) assert.throws(() => rectangles(r, bad), RunningWatchGap);
+});
+
+test("the essay explains the fixed minute and recovers the original readings without advancing the watch", () => {
+  const passage = passages[0];
+  const clock = passageGeometry(passage, passage.cues.map(() => 135), 720, "essay");
+  for (const [id, pause] of [["puzzle", "definition"], ["cancel", "recall"]] as const) {
+    const row = clock.rows.find(item => item.id === id)!;
+    const sample = clock.sample(row.settled + 30);
+    assert.equal(sample.pause, pause);
+    assert.deepEqual([sample.id, sample.p], [id, 1]);
+    assert.equal(clock.sample(row.settled - 1).pause, undefined);
+    assert.equal(clock.sample(row.settled + 30, true).pause, pause);
+    assert.equal(clock.sample(row.bottom).pause, undefined);
+    const seek = clock.seek(id, 1);
+    assert.equal(clock.sample(seek).pause, undefined);
+    assert.deepEqual(clock.sample(seek + (row.settled + 30 - seek)), sample);
+  }
+});
 
 test("the two curved seconds share one scale and return to their own time bounds", () => {
   const frame = watchFrame("shared", 1);

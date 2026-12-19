@@ -3,7 +3,7 @@ import { mountOverlapLabel, type Guidance } from "./guidance.ts";
 import { mountStripGraph } from "./strip-plate.ts";
 import { RunningWatchGap, runSpeed } from "../ftc-running-watch.ts";
 import { amount, fixed, pairDigits, plot, seconds, watchInk } from "./plot.ts";
-import { drawMinute, placeOrigins, watchScales } from "./minute-graph.ts";
+import { drawMinute, placeOrigins, watchScales, type MinuteView } from "./minute-graph.ts";
 import { mountWatchNotation } from "./native.ts";
 import { rateAt, score, type Passage, type WatchFrame } from "./score.ts";
 
@@ -138,7 +138,7 @@ export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean)
       notation.invalidate();
       return fitLabel?.(scales.curve) ?? false;
     },
-    paint(frame: WatchFrame, enlarged = false, guide?: Guidance, average = 1) {
+    paint(frame: WatchFrame, enlarged = false, guide?: Guidance, average = 1, view?: MinuteView) {
       root.dataset["cue"] = frame.id;
       root.dataset["focus"] = frame.focus.join(" ");
       ink.start();
@@ -149,7 +149,7 @@ export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean)
           graph.style.setProperty("--rw-overlap", String(guide.overlap));
           graph.style.setProperty("--rw-strips", String(guide.strips));
         }
-        drawMinute(ink, scales, frame, average);
+        drawMinute(ink, scales, frame, average, view);
         setText(answer, enlarged ?
           `${amount(frame.comparison.change)} m over ${Number(frame.comparison.h.toFixed(2))} s · ${amount(frame.comparison.quotient)} m/s`
           : guide?.result ?? result(frame));

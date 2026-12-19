@@ -7,29 +7,39 @@ import type { Cue, CueId, Passage } from "./score.ts";
 
 /** One reversible document clock. A prose-only cue consumes just the space
  * of its paragraph. The act interval is independent of viewport size. */
-export function passageGeometry(passage: Passage, heights: readonly number[], height: number, compareEdges = false) {
+export type EssayPause = "definition" | "recall" | undefined;
+
+export function passageGeometry(passage: Passage, heights: readonly number[], height: number,
+  compareEdges: boolean | "essay" = false) {
   const { read, act } = documentPassageCadence(height);
   let cursor = 0;
   const operation = documentPassageOperation(0, 1000);
   const rows = passage.cues.map((source, i) => {
     const cue: Cue = source;
+    const essay = compareEdges === "essay";
     const space = Math.ceil(heights[i] ?? 0);
     if (!Number.isFinite(space) || space <= 0)
       throw new RunningWatchGap("invalid-score", `No measured text for ${cue.id}.`);
     const top = cursor;
-    const start = cue.action ? top + read : top;
+    const lead = essay ? Math.max(read, space) : read;
+    const start = cue.action ? top + lead : top;
     const end = cue.action ? start + act : top;
     // Revisit the recorded average and compare the two seconds while the
     // watch is stopped. Leave the versioned moments at puzzle/1 and shared/1
     // and preserve the separate reading offset on Back.
-    const trace = compareEdges && cue.id === "puzzle" ? read + act : 0;
-    const pairing = compareEdges && cue.id === "shared" ? 3 * act + read : 0;
-    cursor = end + trace + pairing + space;
+    const trace = compareEdges && cue.id === "puzzle" ? lead + act : 0;
+    const pairing = compareEdges && cue.id === "shared" ? (essay ? 4 : 3) * act + lead : 0;
+    // The definition and the return are readings of an existing endpoint,
+    // never additional seconds on the watch or new evidence addresses.
+    const pause: EssayPause = !essay ? undefined : cue.id === "puzzle" ? "definition"
+      : cue.id === "cancel" ? "recall" : undefined;
+    const settled = end + trace + pairing + space;
+    cursor = settled + (pause ? lead + read : 0);
     const geometry = { stops: [
       { positionPx: start, progressPermille: 0 },
       { positionPx: end, progressPermille: 1000 }
     ] };
-    return { id: source.id, top, start, end, bottom: cursor, geometry, pairing, trace };
+    return { id: source.id, top, start, end, bottom: cursor, geometry, pairing, trace, settled, pause, lead };
   });
   return {
     rows, length: cursor,
@@ -56,9 +66,10 @@ export function passageGeometry(passage: Passage, heights: readonly number[], he
       const readEnd = row.start === row.top ? row.bottom : row.start;
       const reading = reduced ? 1 : Math.max(0, Math.min(1, (y - row.top) / (readEnd - row.top)));
       const pairing = row.pairing ? Math.min(1, Math.max(0, (y - row.top) / row.pairing)) : 0;
-      const trace = row.trace ? Math.min(1, Math.max(0, (y - row.top - read) / act)) : 1;
+      const trace = row.trace ? Math.min(1, Math.max(0, (y - row.top - row.lead) / act)) : 1;
       const average = reduced ? Math.round(trace) : trace;
-      return { id: row.id, index, p, value, reading, pairing, average, release: reduced ? 0 :
+      const pause = y >= row.settled ? row.pause : undefined;
+      return { id: row.id, index, p, value, reading, pairing, average, pause, release: reduced ? 0 :
         Math.min(1, Math.max(0, (y - row.end) / (row.bottom - row.end))) };
     }
   };

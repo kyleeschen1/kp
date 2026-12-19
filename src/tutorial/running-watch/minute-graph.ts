@@ -1,4 +1,5 @@
 import { interval } from "./cancellation.ts";
+import { rectanglePath, rectangles } from "./essay-strips.ts";
 import { readingAt, runDuration, runSpeed, runStrip, type RunReading } from "../ftc-running-watch.ts";
 import { interpolate, rateAt, score, type WatchFrame } from "./score.ts";
 import { fixed, pairDigits, plot, seconds, type Ink, type Plot } from "./plot.ts";
@@ -74,9 +75,11 @@ export function edge(ink: Ink, g: Plot, id: "left-edge" | "right-edge", t: numbe
   if (showValue) ink.tick(`${id}-value`, x(t), y(v) - 13, v.toFixed(digits), `result ${style}`);
 }
 
-export function drawMinute(ink: Ink, scales: Scales, frame: WatchFrame, average = 1) {
+export type MinuteView = "recall" | "rectangles" | undefined;
+
+export function drawMinute(ink: Ink, scales: Scales, frame: WatchFrame, average = 1, view?: MinuteView) {
   const { reading, comparison, id, p, refs } = frame;
-  if (id === "opening" || id === "puzzle") return drawReadings(ink, scales.opening, reading, average);
+  if (id === "opening" || id === "puzzle" || view === "recall") return drawReadings(ink, scales.opening, reading, average);
   if (id === "rectangle") return drawRectangle(ink, scales.steady, p);
   const g = scales.curve;
   if (frame.illustration) {
@@ -101,6 +104,13 @@ export function drawMinute(ink: Ink, scales: Scales, frame: WatchFrame, average 
   timeAxis(ink, g, start, end);
   ink.path("overlap", "fill overlap", g.area(start + removed,
     id === "minute" ? interpolate(start, end, p) : end, runSpeed), commonOpacity);
+  if (id === "minute" && view === "rectangles" && p < 1) {
+    const until = interpolate(start, end, p);
+    const { cells } = rectangles(reading, 30);
+    const outlines = cells.filter(cell => cell.start < until).map(cell =>
+      rectanglePath(g, cell.start, Math.min(until, cell.end), cell.sample));
+    if (outlines.length) ink.path("estimates", "estimate", outlines.join(" "), 1 - interval(p, .82, 1));
+  }
   if (shift > 0) ink.path("entering", "fill entering", g.area(end, end + shift, runSpeed));
   if (removed > 0) ink.path("leaving", "fill leaving", g.area(start, start + removed, runSpeed));
   const labeled = two && id !== "return" && id !== "endpoints";

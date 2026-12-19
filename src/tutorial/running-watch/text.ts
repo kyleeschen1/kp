@@ -15,13 +15,22 @@ function formula(step: NotationStep, end: 0 | 1 = 1) {
 
 /** The print and screen-reader reading shares the score's actual endpoints
  * and the checked run. It requires neither graph layout nor a scroll clock. */
-export function textPassage(passage: Passage) {
+export function textPassage(passage: Passage, story?: typeof import("./essay-copy.ts")) {
   const { time, width, short, long, close } = score;
   const c = compareWindows(time, width, short);
   const r = c.original, a = readingAt(width, width), turn = readingAt(r.turn, width);
   const ten = compareWindows(time, width, long), five = compareWindows(time, width, close);
   const strip = runStrip(time, close), thin = runStrip(time, short);
   const section = (body: string) => `<section class="rw-prose"><h2>${passage.title}</h2>${body}</section>`;
+  if (story && passage.id === "watch") {
+    const symbols: Partial<Record<keyof typeof story.essay, string>> = {
+      definition: math(story.definition), difference: formula("cancel"),
+      collect: formula("gather"), subtract: formula("distribute"), cancel: formula("cancel")
+    };
+    return section(Object.keys(story.essay).filter(story.isThought).map(key =>
+      `<p>${story.essay[key]} ${story.storyEvidence[key] ?? ""}</p>${symbols[key] ?? ""}`
+    ).join(""));
+  }
   switch (passage.id) {
     case "watch": return section(`
       <p>At ${width} seconds you’re doing ${n(a.now)} metres per second. Your average is ${n(a.mean)}. Ten seconds later you’re up to ${n(r.now)}, but the average is down to ${n(r.mean)}.</p>

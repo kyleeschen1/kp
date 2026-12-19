@@ -1,0 +1,49 @@
+{
+  "id": "task.kp.watch-resolution-20261219",
+  "kind": "task",
+  "title": "Read the watch at two resolutions",
+  "status": "ready",
+  "domain": "kp",
+  "summary": "Approved connected main journey and optional area excursion through visual review.",
+  "verification": [
+    "theseus workspace validate",
+    "npm run visual:running-watch -- --grep essay"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:39:41.210Z",
+      "notes": "A test measured offsetHeight on a locator that could be SVG. Replaced it with a rounded bounding box height."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:39:42.048Z",
+      "notes": "The test measurement and watch sources type check."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:39:42.683Z",
+      "notes": "43 passed. Fixed watch pauses, area bounds, exact return graph."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:39:43.303Z",
+      "notes": "76 passed. Orientation sources agree."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep essay",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:39:43.929Z",
+      "notes": "Checked phone and desktop positions, reversible definition, opening and return traces, actual strips, sign and unrolled prose."
+    }
+  ]
+}

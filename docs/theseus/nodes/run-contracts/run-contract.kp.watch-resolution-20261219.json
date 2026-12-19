@@ -1,0 +1,46 @@
+{
+  "id": "run-contract.kp.watch-resolution-20261219",
+  "kind": "run-contract",
+  "title": "One explanation at two resolutions",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.watch-resolution-20261219.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Approved two packages and one review of the running watch"
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep essay",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Interactive. Two reversible watch packages committed with focused and standard checks. Single browser worker. Reserve 02:02 to 02:32 UTC on Dec 20 for verification and closeout."
+  ],
+  "disallowedWork": [
+    "Stop for visual review or missing authority, capability or shared architectural change. No other lessons, broad promotion, adaptive engine, spending or publication."
+  ],
+  "goal": "Connect speed, distance and area and let the reader expand that step in place.",
+  "target": "task.kp.watch-resolution-20261219",
+  "slices": [
+    {
+      "id": "essay",
+      "title": "Connect the argument",
+      "summary": "The same prose reads continuously or accompanies the bracket, with the fixed quotient, rectangles and return to opening graph.",
+      "status": "complete"
+    },
+    {
+      "id": "area",
+      "title": "Open one correspondence and return",
+      "status": "planned"
+    }
+  ]
+}

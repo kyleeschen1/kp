@@ -43,7 +43,7 @@ then use it as one step in a larger argument.
 
 ## One explanation at two resolutions
 
-**Proposed, awaiting go.** Test one correspondence in the first bracket
+**Approved through visual review.** Test one correspondence in the first bracket
 of the [cinematic watch](#bring-the-strips-together). Can a reader see
 why comparing areas answers a question about average speed, open that
 reasoning if needed and return knowing which two seconds to compare?

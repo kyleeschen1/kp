@@ -7,9 +7,9 @@ Last Updated: 2026-12-19
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[Bring the strips together](../reviews/2026-12-19-guiding-attention.md#bring-the-strips-together)
-under `run-contract.kp.watch-cinema-20261219`. One bracket, one composition
-on phone and desktop. Compare the edges before explaining the loss.
+[One explanation at two resolutions](../reviews/2026-12-19-guiding-attention.md#one-explanation-at-two-resolutions)
+under `run-contract.kp.watch-resolution-20261219`. Keep the main argument
+whole. Expand why area measures distance, then return to the same moment.
 Keep second 72 and the unassisted question as checks.
 
 [The inverse return](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)

@@ -1,0 +1,37 @@
+/* Reserve the tallest paragraph at the actual column width. The proof can
+   change length without moving the graph or the reader's scroll origin. */
+.rw-pin[data-cinema][data-essay] {
+  .rw-guide.rw-cue {
+    max-width: var(--kp-document-width);
+    width: 100%; text-align: left; padding-bottom: var(--kp-document-paragraph-gap);
+  }
+  .rw-guide > h3, .rw-guide > p { display: none; }
+  .rw-essay-prose { display: grid; align-items: end; }
+  .rw-essay-prose > p {
+    display: block; grid-area: 1 / 1;
+    font-size: inherit; line-height: 1.5; text-wrap: pretty;
+  }
+  .rw-essay-prose [aria-hidden="true"] { visibility: hidden; }
+  .rw-stage { --plot-height: clamp(180px, 30svh, 260px); }
+  .rw-stage .estimate { stroke: var(--rw-middle); stroke-width: .8; pointer-events: none; }
+  .rw-quotient {
+    position: absolute; inset: 0 0 auto; height: var(--plot-height);
+    display: none; place-items: center;
+  }
+  .rw-quotient .rw-expression { position: static; }
+  &:not([data-inspecting])[data-essay="definition"] {
+    .rw-quotient { display: grid; }
+    .rw-plot, .rw-film { visibility: hidden; }
+  }
+  &:not([data-inspecting])[data-essay="recall"] {
+    .rw-notation { visibility: hidden; }
+    .rw-plot .mean.trace { stroke-dasharray: 5 4; }
+  }
+  &[data-inspecting] .rw-guide { display: none; }
+  &:not([data-inspecting]):is([data-essay="collect"], [data-essay="subtract"], [data-essay="cancel"]) .rw-answer {
+    visibility: hidden;
+  }
+}
+@media (max-height: 680px) {
+  .rw-pin[data-cinema][data-essay] .rw-stage { --plot-height: 168px; --math-height: 3.4rem; }
+}
