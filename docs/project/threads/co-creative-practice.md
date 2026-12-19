@@ -1,16 +1,17 @@
 # Authoring, adaptation and co-creative practice
 
 Status: active; execution in Theseus
-Last Updated: 2026-12-18
+Last Updated: 2026-12-19
 
 ## Current boundary
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[The running watch](../reviews/2026-12-18-running-watch-ftc.md#try-the-running-watch)
-awaits visual review. Scroll through the cancellation, inspect the outer
-minus at 72 s and return. Does the second watch work as an unassisted
-question? Execution lives in `run-contract.kp.running-watch-ftc-20261218`.
+[The watch](../reviews/2026-12-18-running-watch-ftc.md#try-the-running-watch)
+reached review under `run-contract.kp.running-watch-ftc-20261218`. The graph
+and symbols move well together. Competing text obscures where to look.
+[Explore salience](../reviews/2026-12-19-guiding-attention.md) first. Implementation
+awaits approval. Keep second 72 and the unassisted question as checks.
 
 [The inverse return](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
 still awaits review under `run-contract.kp.connected-notebooks-20261218`.

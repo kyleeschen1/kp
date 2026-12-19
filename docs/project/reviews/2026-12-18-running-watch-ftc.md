@@ -2,7 +2,10 @@
 
 ## Why is my average speed falling when I’m speeding up?
 
-**Ready for the first visual review · 18 December 2026.**
+**First review · 19 December 2026.** Keep the colors, smooth motion and
+graph-to-symbol transitions. Several texts compete for attention.
+[Read the salience proposal](2026-12-19-guiding-attention.md).
+
 [Open the lesson](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch) · [Review links and authoring notes](#try-the-running-watch) · [The reading](#the-reading)
 See also [the arithmetic](#check-the-watch), [pointing and return](#point-to-the-minus-sign)
 and [delivery](#delivery).

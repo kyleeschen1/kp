@@ -1,6 +1,6 @@
 # Kinetic Press educational charter
 
-Last Updated: 2026-12-18
+Last Updated: 2026-12-19
 Direction: `authoring-expert-attention-v1`
 
 **Kinetic Press exists to expand the range of mathematical thought in which
@@ -80,9 +80,11 @@ words you need to ask for help may be the ones you're learning. “This,”
 “what just happened” and “that one from before” should identify an object,
 relationship or change for people and machines, exactly where and when.
 
-Authors guide attention. Readers point back. Both use the same references
-to quote a change as precisely as a sentence. [The running watch](reviews/2026-12-18-running-watch-ftc.md)
-is our first test.
+**Guide one observation or comparison at a time.** Authors and readers
+can [point to a change](reviews/2026-12-18-running-watch-ftc.md) as precisely as
+they quote a sentence. Give readers [three ways back](reviews/2026-12-19-guiding-attention.md#three-ways-back).
+**Unroll** a transformation into steps. **Identify** a symbol here and now.
+**Zoom out** to recover the question that made this detail matter.
 
 ## What KP contributes alongside an LLM
 
@@ -99,16 +101,14 @@ is our first test.
 ## Product progression
 
 **Create and revise → adapt and interpret → practice and retrieve → grow
-the library.** Start with responsive, lightweight notebooks. Make exceptional
-explanations easy to revise without custom engineering. Curated journeys, reference,
-exploration and practice each need a route back to the reasoning.
+the library.** Revise explanations in responsive, lightweight notebooks without custom
+engineering. Keep a route back to the reasoning in every view.
 
 ## Evidence that earns investment
 
-What becomes possible, cheaper or better? Measure the next author's reuse,
-time, repairs and engineering effort. Keep meaning with domain owners,
-preserve accessible static readings and report unsupported operations.
-Favor a second real use over speculative infrastructure.
+What becomes possible? Measure the next author's reuse, time, repairs and engineering effort.
+Keep domain ownership, accessible static readings and explicit gaps.
+Test reuse on a second real example.
 
 ## Quality and learning
 

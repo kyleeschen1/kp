@@ -1,12 +1,12 @@
 # KP roadmap
 
-Last Updated: 2026-12-18
+Last Updated: 2026-12-19
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
 Current Commitment: `kp-running-watch`
 Execution Contract: `run-contract.kp.running-watch-ftc-20261218`
-Next Product Milestone: `running-watch-ftc`
-Milestone Authority: approved
+Next Product Milestone: `running-watch-salience`
+Milestone Authority: proposed
 
 ## Where we are going
 
@@ -15,10 +15,11 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Current approved commitment
 
-[Try the running watch](reviews/2026-12-18-running-watch-ftc.md#try-the-running-watch).
-The first visual review is open. Follow the minus at second 72 back to
-the departing distance, then try the teacher’s question without hints.
-Keep extensions on hold.
+[The watch](reviews/2026-12-18-running-watch-ftc.md#try-the-running-watch) reached review.
+Keep its palette and motion. Too many cues compete.
+Next, consider [guiding the eye through one cancellation](reviews/2026-12-19-guiding-attention.md).
+[Unroll, Identify and Zoom out](reviews/2026-12-19-guiding-attention.md#three-ways-back)
+remain future directions.
 
 The [connected notebooks](reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
 retain their separate inverse detour review. Two reading orders reuse the

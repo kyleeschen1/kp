@@ -1,0 +1,232 @@
+# Guide the eye through one cancellation
+
+19 December 2026 · [Charter](../strategy.md#three-promises-to-a-reader) · [Roadmap](../roadmap.md) · [Original watch](2026-12-18-running-watch-ftc.md#try-the-running-watch) · [Three ways back](#three-ways-back)
+
+**Direction agreed. One experiment proposed, awaiting a go.** The first
+watch review singled out the colors, smoothness and movement between
+geometry and notation. It also exposed a problem. At the very moment
+the mathematics becomes interesting, the reader has to choose between
+several explanations and several places to look.
+
+**Can a new calculus student see why 59 seconds of running drop out of
+the comparison, just by scrolling?** Keep the page as stable as an
+illustrated textbook. Let the eye travel. Move an object when seeing
+where it comes from or goes teaches something.
+
+## Try the original first
+
+[Begin with the two strips](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=out&p=1).
+Scroll through the first cancellation. Pause where you first have to
+choose between reading and looking. Which sentence did you read? What
+did you miss while reading it? Try reversing there.
+
+The watch compares seconds 10–70 with 11–71. Call the distance covered
+from 11 to 70 **C**. The two windows each contain those same 59 seconds.
+The runner really covered that distance. Its contribution to the
+*difference* vanishes because we count it once with each sign.
+
+| | Distance |
+| --- | --- |
+| New minute | C + in |
+| Old minute | out + C |
+| New less old | C + in − out − C |
+| Change | in − out |
+
+The outgoing strip has greater area. The average falls because the
+distance in the window falls while the duration stays fixed. This is
+a comparison over one second. The later argument about instantaneous
+rates still has work to do.
+
+## What competes today
+
+The heading, paragraph, readouts, graph, formula, result and next question
+can all ask for attention. At the start of `cancel`, the paragraph already
+states what remains, the result gives the numerical consequence, and the
+next question asks about ten seconds. Meanwhile the two copies of C are
+about to move. This is a concrete hypothesis about the reported overload.
+We have no observation of a student's gaze yet.
+
+The [score](../../../src/tutorial/running-watch/score.ts) already names
+the shared distance and later switches attention to the two strips.
+The [graph](../../../src/tutorial/running-watch/minute-graph.ts) already
+softens the overlap. The [caption and preview](../../../src/tutorial/running-watch/reader.ts)
+and [readouts and result](../../../src/tutorial/running-watch/plate.ts)
+follow their own cues. Start by bringing their timing into agreement.
+
+## The proposed reading
+
+One observation or one comparison should lead each beat. The question
+stays in a predictable place. A short phrase may sit beside the evidence
+if that saves the reader a trip. Give the conclusion its own quiet moment.
+The words below are examples for review. Only one version of a thought
+should demand reading at a time.
+
+| Moment | Where to look and what to read | What makes room |
+| --- | --- | --- |
+| [Shared](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=shared) | “How much of the run do both minutes share?” Let the reader find the overlap. Name C as the distance in those 59 seconds. | Keep the two time intervals available for checking. Hold back the subtraction and answer. |
+| [Collect](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=collect&p=0.5) | “Follow C into both minutes.” The same region supplies both terms. | The graph remains the point of origin. Let the moving labels do the explaining. Keep the numbers still. |
+| [Subtract](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=subtract&p=0.5) | “Subtract the whole old minute.” Follow the outer minus across the old total. The old C acquires its own minus. | The equation leads. Keep enough of the graph to recognize the two edges. Introduce no new text during distribution. |
+| [Cancel](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=cancel&p=0.5) | Follow the two occurrences back to the shared region. Let the reader see C − C together before it disappears from the difference. | No competing readout change, incoming paragraph or preview. Keep the minus before “out” legible. |
+| [Settle](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=cancel&p=1) | Look from “in − out” to the two strips. “More distance left than entered.” Give the existing numerical result in context. | The overlap stays recognizable. Release the next question only after the comparison has had room to land. |
+
+Use existing reading space and ordinary scrolling. A reader can stop at
+any point. Reverse scroll must put each thought back where it belongs.
+Preserve the invitation to keep scrolling and the next item in the document.
+No snap, forced pause, extra blank corridor, or moving the reader to a symbol.
+
+## How to isolate the cause
+
+Work on `shared → collect → subtract → cancel` only. Watch the entry from
+`out` and the exit into `ten` for discontinuities. Keep a direct way to
+compare the original and candidate on the same host, at the same cue and
+progress. Keep the treatment opt-in for review. Keep review settings
+separate from [versioned evidence](../../../src/tutorial/running-watch/evidence.ts)
+so a copied link retains its exact meaning and strict validation.
+
+1. **Edit the timing of the prose first.** Highest value, least risk.
+   Use the existing caption space for one leading question or instruction.
+   Hold results until their evidence has settled. Let inspection controls
+   remain discoverable and operable. Keep the palette, layout and movement
+   unchanged. If the eye now has a clear path, stop adding effects.
+2. **If the wrong object still wins, change relative emphasis.** Keep
+   the shared region, incoming strip and outgoing strip recognizable.
+   Reduce competing saturation or contrast selectively. Compare the
+   equation and graph as a pair. Keep axes, signs and units legible.
+   Never signal meaning by color alone. Remove any treatment that obscures
+   the origin or makes the reader hunt for it on reversal.
+3. **If a word and its referent still feel separated, try one local phrase.**
+   At the overlap try “Distance in the same 59 seconds” beside C, replacing
+   the equivalent sentence. Anchor it once to the settled region, clear of
+   moving symbols. No hover, tooltip box or pursuit of a moving target.
+   When space is tight use the reserved caption position for the same words.
+4. **If the entire graph still competes with the equation, test depth separately.**
+   Let one plane recede gently in place. Keep endpoints and apparent
+   line weights stable. Reject depth if it reads as a change in quantity,
+   moves a target away from its label or disrupts the transfer. Keep a
+   flat reading for reduced motion. Defer reordering and camera moves.
+
+Keep only a change that addresses an observed difficulty. Recheck the
+previous version after each addition. Bring one recommendation and its
+baseline to the reader, with an alternative only for a real unresolved
+tradeoff. Pair each with the same entry link and two paused moments,
+one during the motion and one after it. No settings panel or separate demo page.
+
+## The review that decides it
+
+**Start without hints.** Give the reader the natural entry link and only
+“Scroll down.” Ask afterwards what stayed the same, what changed and
+where they first felt torn between reading and watching. Then ask them to
+point to what the two C's represent and explain why a minus survives.
+Avoid naming the target before the first pass. If comparing with fresh
+readers, vary which version comes first. Familiarity affects the second pass.
+
+**Look for failure as well as preference.**
+
+- If the reader says the middle distance was never run, the disappearance
+  has obscured the meaning of subtraction.
+- If the reader can repeat “in minus out” but cannot locate the strips,
+  the return from notation to geometry failed.
+- If the reader loses the minus, misses the motion while reading, needs
+  to reverse just to catch the prose or cannot find what comes next,
+  identify the first competing beat. Revise that beat before widening scope.
+- Reverse midway, inspect a different object and resume. The reader's
+  choice takes precedence during inspection. Restore the exact origin
+  and the instructional emphasis together on return.
+
+**Decision.** Keep the simplest treatment that makes the path clear in
+both directions and preserves the original's visual pleasure. The reviewer
+can accept, request a specific revision or keep the original. Record which
+choice helped, where and why. Aesthetic approval and a student's unaided
+explanation are different evidence. A later trial can ask someone to mark
+the shared distance on paper and explain a different pair of windows.
+
+**A short form for feedback.** “At ___ I was reading ___ when I wanted
+to see ___. I would keep ___.” Record the cue and progress with that
+observation so a future revision can reopen the exact moment.
+
+## Delivery boundary
+
+The [watch review](2026-12-18-running-watch-ftc.md#authority-and-preservation)
+and commit `8eafe5425c07` identify the baseline. Preserve the [run model](../../../src/tutorial/ftc-running-watch.ts),
+score identities, [correspondences](../../../src/tutorial/running-watch/attention.ts),
+[passage clock](../../../src/tutorial/running-watch/passage.ts), SVG graph and
+[native KaTeX compositor](../../../src/tutorial/running-watch/native.ts).
+Keep the [existing cancellation path](../../../src/tutorial/running-watch/cancellation.ts).
+No edits to the underlying arithmetic, other lessons, editor or global styles.
+
+Derive the leading text, focus, context and deliberate reveals together
+from the current cue and progress. Treat identity, emphasis, presence and
+historical traces separately. Use the existing attention and paint owners.
+No second clock, global store, opacity override on a compositor-owned
+symbol or per-frame layout measurement. Preserve semantic addresses and
+the complete [text reading](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&mode=text).
+Keep required information accessible. Preserve keyboard focus, high
+contrast, reduced motion and touch access. Unsupported rendering should
+report a located, typed gap.
+
+| Work after approval | Risk and verification | Recoverable boundary |
+| --- | --- | --- |
+| Capture the baseline and establish the text comparison | Low. Check the four cues, preview timing, direct entry, reversal and unchanged scroll distances. | One opt-in change with its focused checks. |
+| Resolve remaining visual competition only if observed | Moderate. Exercise the actual native symbols, graph marks and controls at rest and in motion. Test one treatment at a time against the previous pass. | Each retained addition can be reverted independently. Keep the rationale in this review. |
+| Verify and present the comparison | Standard. Test seek, interruption, reverse, reload, inspection return, short screens and accessible readings. Check adjacent cues, the two minuses at second 72 and the unassisted teacher question. | One review link pair and concise findings. Stop for judgment. |
+
+Use `npm run test:running-watch` and `npm run typecheck:running-watch`.
+Extend `npm run visual:running-watch` for a small Chromium comparison at
+390 and 1280 pixels and the existing Firefox return check. Run one
+browser worker at a time. Compare matching scroll positions and check
+that no new preparation stall, duplicate glyph or repeating layout work
+has appeared. Keep screenshots disposable. Reserve full browser and
+performance studies for a candidate selected for reuse.
+
+Propose one interactive round of roughly 1–3 hours, capped at four including
+the last 30 minutes reserved for checks and handoff. Finish early when
+the comparison is ready. Repair local regressions within this boundary.
+Stop for review, exhausted time, a missing rendering capability or a
+decision that would change the mathematics or scope. On approval create a
+separate Theseus record for execution. The original watch run remains closed.
+
+## After the first judgment
+
+Only after acceptance, propose a second case with different demands.
+Use the [equal-area strip](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=level&p=0.25).
+Here the reader must keep a curved region and a rectangle in mind while
+the height changes. Can the same approach help a reader see what stays
+constant without suppressing the evidence needed for comparison?
+Then withdraw help at the [second watch](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=teacher).
+Keep the chain rule and the origin of e available for later lessons.
+
+Share only behavior that survives both cases, reversal and independent
+visual review. A future **face** could inherit a visual role and local
+overrides. Keep object identity independent of attention. Resolve theme
+changes into vanilla CSS variables for prose, notation and SVG, and
+cached palette or uniform updates for WebGL. A curve should remain
+recognizable through a surface cut, rotation to a plane and return.
+Test apparent contrast, thickness and occlusion in each medium before
+committing to a common representation. This round adds no face system.
+
+## Three ways back
+
+**Why publish a structured document?** A learner can follow an explanation
+in time, spread it out in space, then compress familiar reasoning into
+a reference. A useful document should grow more valuable as the reader
+becomes more fluent. These are design directions for later work.
+
+| Reader's question | Action | What must survive |
+| --- | --- | --- |
+| “Which step did I miss?” | **Unroll.** Lay out the successive equations with optional reasons. Follow C across lines and back to its region. Replay one transition, fold familiar steps and resume. | Order, justification, occurrence and correspondence across representations. |
+| “What does this mean here?” | **Identify.** Select a mark, symbol or sign. Show its local definition, units, current value, purpose and first use. Collect declared definitions into a scoped glossary. | Local bindings and assumptions. The two minus signs can look alike and answer different questions. Distinguish authored definitions from inferred suggestions. |
+| “Why did we come here?” | **Zoom out.** Turn the table of contents into a view of the argument. Show the original question, the current detour, what has been established and what it unlocks. | The suspended question, evidence and precise return point at each depth. |
+
+For example, let the right edge of the watch open into the investigation
+of accumulation. In the outline, keep “Why is my average falling?” visible
+as the reason for the detour. When the reader learns that the rate of
+accumulation is the speed at the edge, let that result return to its place
+in the argument. The outline itself can animate this reconciliation.
+
+Keep guided reading quiet. Inspection is available on demand. A reader
+can point to an exact occurrence and moment, ask what changed or why it
+was valid, and return with the question intact. Longer term, the same
+references can support following an object's history, changing notation,
+comparing two moments, compressing a familiar proof or withdrawing steps
+for retrieval practice. Derive views from the same reasoning and preserve
+authored explanations wherever a transformation alone cannot supply a reason.

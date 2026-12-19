@@ -13,14 +13,14 @@ export const projectVision: ProjectVision = {
     source: { label: "Try the running watch", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Review the running watch. Can a reader trace the outer minus back to the departing strip, recover second 72 and predict the second watch without hints? The earlier inverse detour retains its own review.",
+  nextJudgment: "Consider the salience proposal. Can a reader follow the shared distance into both totals, see why it cancels and know where to look next? Keep the inverse detour review separate.",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
     { title: "Practice and retrieve", outcome: "Connected problems, feedback and flashcards develop the same instructional distinctions." },
     { title: "Grow the library", outcome: "Authors and AI assistants can recombine carefully crafted passages into journeys across disciplines." }
   ],
-  reviewedOn: "2026-12-18",
+  reviewedOn: "2026-12-19",
   northStar: "Expand the range of mathematical thought in which a person can fluently participate.",
   productProof: "Teach applied mathematics from high school through undergraduate study. Guide the eye across symbols and graphs. Let readers point back to the same moment, recover their question after a detour and recognize the idea elsewhere without cues.",
   productSource: { label: "Educational charter and first-year priorities", href: "docs/project/strategy.md" },
@@ -80,14 +80,14 @@ export const projectVision: ProjectVision = {
     {
       id: "reader", title: "Reader & presentation", horizon: "next",
       destination: "Organized mathematical reference pages reveal relationships among rules. Clicking a rule opens a reusable derivation that readers can replay and compose while retaining their place in the whole. Compact figures and fine lines support that experience.",
-      established: "The opt-in watch connects a moving window, an equal-area strip and a tangent. The two minus signs lead to different evidence. A reader can inspect the original example and return to second 72. Visual judgment and evidence of learning remain open.",
+      established: "The watch links a moving window, an equal-area strip and a tangent. Its two minus signs lead to different evidence with a return to second 72. The first review praised the colors and motion between graph and symbols. Competing text made it hard to choose where to look.",
       evidence: { label: "Running watch review and authoring notes", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" },
       outcome: {
-        authority: "approved",
-        id: "running-watch-ftc", title: "Why is my average speed falling when I’m speeding up?",
-        finish: "Scroll through one explanation, trace the minus sign to the outgoing strip, return to the same instant and predict what changes on a thirty-second watch. Stop for visual review.",
-        excludes: "Follow-on lessons, a general editor, renderer promotion, live model calls, publication and claims of learning efficacy.",
-        source: { label: "The running watch · first review", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
+        authority: "proposed",
+        id: "running-watch-salience", title: "Guide the eye through one cancellation",
+        finish: "Compare one reversible treatment with the original watch. Follow the shared distance into both totals and back to the graph, then compare the two remaining strips. Stop for visual judgment.",
+        excludes: "Other passages, new projections, a shared face system, renderer promotion, publication and claims of learning efficacy.",
+        source: { label: "Salience proposal and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
     {
@@ -977,6 +977,13 @@ export const projectVision: ProjectVision = {
       after: "One lesson is ready for visual review. The same run supplies a second watch and a teacher question without hints. Both the effect on attention and transfer to an unfamiliar case await judgment.",
       reason: "Review whether a reader can point back through a mathematical change and apply the reasoning before building another lesson.",
       source: { label: "Try the running watch", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
+    },
+    {
+      id: "prioritize-watch-salience", on: "2026-12-19",
+      before: "The first watch reached review. The chain rule was a possible sequel.",
+      after: "Prioritize salience in the existing cancellation. One visual comparison is proposed. Preserve Unroll, Identify and Zoom out as future ways to revisit the same reasoning.",
+      reason: "The reader could appreciate the motion and still have to decide which sentence mattered. Make that choice clear before adding another lesson or more ways to inspect it.",
+      source: { label: "Guide the eye through one cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };
