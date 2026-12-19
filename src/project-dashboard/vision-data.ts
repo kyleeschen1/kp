@@ -13,7 +13,7 @@ export const projectVision: ProjectVision = {
     source: { label: "Bring the strips together", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Can you tell which second contributes more distance before the numbers appear?",
+  nextJudgment: "Should we try two readings of why area measures distance inside the watch passage? The proposal awaits approval.",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -79,7 +79,7 @@ export const projectVision: ProjectVision = {
     },
     {
       id: "reader", title: "Reader & presentation", horizon: "next",
-      destination: "Organized mathematical reference pages reveal relationships among rules. Clicking a rule opens a reusable derivation that readers can replay and compose while retaining their place in the whole. Compact figures and fine lines support that experience.",
+      destination: "Organized mathematical reference pages reveal relationships among rules. Readers can open a derivation, expand one unfamiliar correspondence between words, symbols and geometry, then return to the same place. Compact figures and fine lines support that experience.",
       established: "The watch links a moving window, an equal-area strip and a tangent. Its two minus signs lead to different evidence with a return to second 72. The first review praised the colors and motion between graph and symbols. Competing text made it hard to choose where to look.",
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
@@ -1033,6 +1033,13 @@ export const projectVision: ProjectVision = {
       after: "Keep the bracket. Bring two seconds to a common baseline and let the eye compare them before seeing the arithmetic.",
       reason: "The reader wants one continuous focus and time to register each change on either screen size.",
       source: { label: "Bring the strips together", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-watch-cinema", on: "2026-12-19",
+      before: "The two seconds now meet on one baseline. The reader still lost the argument between short captions.",
+      after: "Teach why each representation fits. Author enough detail to expand a single unfamiliar step while keeping the main reading fluent. The watch experiment awaits approval.",
+      reason: "A reader can follow the motion and still wonder why a question about speed became a comparison of areas.",
+      source: { label: "One thought at a time", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

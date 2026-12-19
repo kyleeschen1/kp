@@ -2,6 +2,152 @@
 
 19 December 2026 · [Charter](../strategy.md#three-promises-to-a-reader) · [Roadmap](../roadmap.md) · [Original watch](2026-12-18-running-watch-ftc.md#try-the-running-watch) · [Three ways back](#three-ways-back)
 
+## One thought at a time
+
+**One thought at a time, with as much context as the thought requires.**
+The reader could follow moving pieces and still lose the reason for
+looking at them. A short caption can ask the reader to supply an entire
+argument. In the watch, the unexplained jump is from falling average speed
+to a rectangle. A longer paragraph can make that jump easier.
+
+**Write the essay first.** Aim for the precision and pleasure of a
+mathematical essayist, the empathy of a tutor and the pacing of guided
+discovery. Let a genuine question organize the journey. Use statements to
+carry the reasoning. Leave room for a prediction when the reader has the
+evidence to make one. Read the prose continuously without the stage. Where
+would someone have to invent a missing “because”?
+
+**Earn the notation.** Establish what the reader needs to work out. When
+changing representations, name what stays the same, why the new form is
+valid and what becomes easier to see. A word, a symbol and a shape can
+denote the same quantity while looking unrelated to a beginner. Preserve a
+way back from each to the reasoning that gave it meaning.
+
+**Vary the detail locally.** A reader fluent in integration may be new to
+moving averages. Someone who understands a watch may have never read a
+speed graph. Keep indispensable reasoning in the main passage. Let readers
+expand a particular step and then recognize its compressed form again.
+Separate familiarity from rigor. A compact statement still owes the reader
+its assumptions.
+
+**What to revisit later.** Keep mathematical objects and relationships,
+authored explanations and demonstrations, and the journey selected for a
+particular reader distinct. An author or model could eventually choose a
+reference formula, a reminder, an intuition, a worked explanation or a
+derivation from first principles for each relationship. Use these options
+selectively. Try unrolling
+the same prose as an essay, retaining a premise while its consequence
+appears, or revisiting a single unit cancellation. A sign of fluency would
+be the ability to reconstruct a relationship from a compact expression,
+then use it as one step in a larger argument.
+
+## One explanation at two resolutions
+
+**Proposed, awaiting go.** Test one correspondence in the first bracket
+of the [cinematic watch](#bring-the-strips-together). Can a reader see
+why comparing areas answers a question about average speed, open that
+reasoning if needed and return knowing which two seconds to compare?
+
+### The main reading
+
+Assume familiarity with multiplication, rectangles and ordinary graphs.
+Introduce calculus through the predicament. This draft sets the intended
+level of detail.
+
+> You're speeding up. You've even overtaken your average speed for the
+> last minute. Yet that average is still falling.
+>
+> Your watch divides the distance you ran in the last minute by sixty
+> seconds. The sixty stays the same. So the watch must be counting less
+> distance, even as you keep running forward.
+>
+> We can see that distance on a graph of speed against time. Over a short
+> interval when your speed barely changes, speed times time gives a close
+> estimate of the distance you ran. On the graph that's the height of a
+> narrow rectangle times its width.
+>
+> Each rectangle gives us a little distance. As we make the intervals
+> shorter, the rectangles fit the curve more closely. Their areas add up
+> to a better and better estimate of the distance you ran. In the limit,
+> the area under the curve gives the distance exactly.
+>
+> Now let one second pass. Your watch gains the distance you just ran.
+> To keep exactly sixty seconds, it also drops the distance you ran in
+> the oldest second. The other fifty-nine seconds count both times.
+
+Show the fixed denominator before drawing the area. Take one narrow strip
+back into the minute. Keep the two edges coming together before the
+numbers appear. Name the change in counted distance before introducing
+ΔD. Bring the reader back to the opening puzzle. You're running faster
+than a moment ago, but slower than a minute ago. Distinguish comparing
+two full seconds by distance from comparing instantaneous speeds at the
+edges later in the lesson.
+
+### The optional closer look
+
+At the shaded minute, offer **Why area?** through the existing inspection
+affordance. Scrolling alone continues the argument. The closer look uses
+the same bracket and a single line of reasoning.
+
+1. Use the existing steady run. At three metres per second you cover
+   six metres in two seconds. Identify width as elapsed time and height as speed.
+2. Put the same factors into the multiplication. Follow seconds and
+   metres per second into metres. The axes supply the units of the area.
+3. Return to the actual speed curve. Contrast the exact steady rectangle
+   with a rectangular estimate on a changing interval. Show a finer
+   partition approaching the same shaded minute for this continuous run.
+   Use the slowest and fastest speeds in each interval to bound the true
+   distance. Refinement closes the gap between the two totals.
+4. Restore the exact parent moment and its sentence. The next second
+   now changes an area whose meaning the reader can explain.
+
+Both readings refer to the same time bounds, speed, units and distance.
+Use the existing steady example once in the expansion. Preserve old
+links to the rectangle and all earlier readings. Keep the true curved
+strips for the final comparison. Never substitute a rectangular estimate
+for the model's measured distance.
+
+### Delivery and decision
+
+1. **Connect the argument.** Start with the [text reading](../../../src/tutorial/running-watch/text.ts)
+   and the [current captions](../../../src/tutorial/running-watch/cinema.ts).
+   Write one continuous passage through the first return. Bind its
+   premises and consequences to existing cues. Read it without motion,
+   check the mathematics and try it with the existing comparison before
+   adding detail. The main risk is losing the thread again on small screens.
+2. **Open one correspondence.** Once the short reading stands alone, add
+   the optional sequence and a reversible return. Preserve cue, progress,
+   position within the cue, keyboard focus and the next action. Support
+   Back, Escape, reduced motion and a readable text equivalent. Check an
+   interruption, reversal and resize. The main risk is a detour that loses
+   the original purpose or silently moves the watch.
+
+Use the current FTC running-watch [host](../../../src/tutorial/running-watch/entry.ts),
+[score](../../../src/tutorial/running-watch/score.ts), [run model](../../../src/tutorial/ftc-running-watch.ts),
+measured SVG graph, native KaTeX and document scroll clock. Keep changes
+local to the watch. Preserve the existing comparison as the control, text
+and evidence URLs, later passages, and a single composition across widths.
+No split view, forced interaction, new site, global difficulty control,
+adaptive engine, new visual system or catalog migration.
+
+After approval, use a scoped Theseus contract. Commit the connected
+reading and optional expansion separately with their checks. The second
+can be removed while keeping the first. Allow local prose, measurement,
+history and accessibility repairs. Run `npm run test:running-watch` and
+`npm run typecheck:running-watch` at each boundary, then focused
+`npm run visual:running-watch` checks on phone and desktop widths and
+Firefox return behavior. Validate Theseus and orientation at handoff.
+One browser worker. Estimate one to two hours, capped at three including
+the final 30 minutes for verification and backup. Stop earlier on missing
+authority, an unsupported motion or a required shared architectural change.
+
+Stop at one human review. Read straight through, then revisit the area
+and open the explanation. Does the short version feel complete? Does the
+longer version reveal why area has units of distance? On returning, can
+you explain what the watch will forget and why it matters? A browser
+test can verify position and focus. Those judgments need a reader.
+Require separate approval and a different example before sharing a mechanism.
+
 ## Bring the strips together
 
 [Start with the watch](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=cinema&cue=opening&p=0).

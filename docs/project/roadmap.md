@@ -19,6 +19,8 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 Can a learner see which second counts for more before seeing the numbers?
 Keep the [lit bracket](reviews/2026-12-19-guiding-attention.md#light-the-first-bracket)
 for comparison.
+[Proposed next experiment](reviews/2026-12-19-guiding-attention.md#one-explanation-at-two-resolutions)
+awaits approval. Explain why area measures distance.
 [Unroll, Identify and Zoom out](reviews/2026-12-19-guiding-attention.md#three-ways-back)
 remain future directions.
 

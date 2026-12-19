@@ -52,9 +52,13 @@ is an invitation to rigorous inquiry before procedural mastery. Build a map
 of definitions, relations, proofs and exceptions. Distinguish understanding a
 system, reading its notation, choosing a valid operation, estimating and calculating.
 
+**Teach the correspondence.** Explain why words, symbols and geometry
+describe the same thing. [Author more detail than you show](reviews/2026-12-19-guiding-attention.md#one-thought-at-a-time).
+Give one thought the context it needs. Help readers compress and expand
+understanding at will.
+
 **Design for hermeneutic return.** [Open a part](reviews/2026-12-19-guiding-attention.md#what-to-revisit),
-cross from symbol to geometry and back, then reread the same whole.
-What can you see now? Revisit eigenvectors through populations, vibrations
+then reread the whole. Revisit eigenvectors through populations, vibrations
 and random walks. Recover earlier predictions and uncertainties. Preserve
 how an idea grew in someone's life.
 
@@ -79,9 +83,9 @@ words you need to ask for help may be the ones you're learning. “This,”
 “what just happened” and “that one from before” should identify an object,
 relationship or change for people and machines, exactly where and when.
 
-**Guide one observation or comparison at a time.** Authors and readers
-can [point to a change](reviews/2026-12-18-running-watch-ftc.md) as precisely as
-they quote a sentence. Give readers [three ways back](reviews/2026-12-19-guiding-attention.md#three-ways-back).
+**Guide one observation or comparison at a time.** [Cite a change](reviews/2026-12-18-running-watch-ftc.md)
+as precisely as a sentence. Give readers
+[three ways back](reviews/2026-12-19-guiding-attention.md#three-ways-back).
 **Unroll** a transformation into steps. **Identify** a symbol here and now.
 **Zoom out** to recover the question that made this detail matter.
 
@@ -105,7 +109,7 @@ engineering. Keep a route back to the reasoning in every view.
 
 ## Evidence that earns investment
 
-What becomes possible? Measure the next author's reuse, time, repairs and engineering effort.
+Measure the next author's reuse, time, repairs and engineering effort.
 Keep domain ownership, accessible static readings and explicit gaps.
 Test reuse on a second real example.
 
