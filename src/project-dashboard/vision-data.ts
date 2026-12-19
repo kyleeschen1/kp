@@ -1019,6 +1019,13 @@ export const projectVision: ProjectVision = {
       after: "Try one persistent scrim inside the bracket and carry the light from words to symbols to geometry.",
       reason: "A reader should recognize what matters even without learning a sequence of color cues.",
       source: { label: "Light the first bracket", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-watch-theater", on: "2026-12-19",
+      before: "The equation and conclusion competed with the two edges in the first lighting pass.",
+      after: "A softer comparison is ready. Follow the two C’s back to the shared area, then watch the edges light up and the bracket return to daylight.",
+      reason: "Judge whether a steady background and moving light direct the eye without making the explanation feel busy.",
+      source: { label: "Compare the little theater", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

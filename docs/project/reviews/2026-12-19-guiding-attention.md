@@ -4,6 +4,45 @@
 
 ## Light the first bracket
 
+**[Enter the little theater](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=theater&cue=out&p=1)**.
+Start on the outgoing second and scroll through “Only the edges change.”
+Continue until the next question. Compare the [same compact passage with
+colored highlights](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=return&cue=out&p=1).
+Does your eye go to the right place before anything moves? Where does the
+lighting itself become a distraction?
+
+* [The old minute](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=theater&cue=subtract&p=0).
+  Scroll a little back and forward. The sentence hands the light to
+  the whole signed group.
+* [The two copies](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=theater&cue=cancel&p=0.28).
+  Follow them back to the shared area. Try **Shared area** and **Resume**.
+* [The edges](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=theater&cue=cancel&p=1).
+  The two strips take priority. The paper returns as you scroll out of
+  the result. Reverse to recover the same comparison.
+
+**Decisions to revisit.** Keep the house light steady during the action.
+The first version gave the answer and equation competing pools at the
+end. This version gives them softer light until the scene opens up.
+Check a monochrome view when assessing the treatment. Seeing the light
+on the right glyph still leaves the question of where a reader looks.
+
+The [local adapter](../../../src/tutorial/running-watch/theater.ts) uses one
+transparent canvas at CSS resolution. It cuts soft openings in the scrim
+using the native compositor's measured tracks and the plot coordinates.
+It never draws a second equation or graph. It needs no independent clock.
+The controls remain usable throughout. Inspection, forced colors and high
+contrast preferences remove the scrim. The [score](../../../src/tutorial/running-watch/lighting.ts)
+and canvas load only for this comparison. The watch reader exposes ink
+positions to make this possible. No shared compositor change was needed.
+
+`npm run visual:running-watch` checks the actual mask at the glyphs,
+the middle and the two strips. It includes a grayscale capture, 320,
+390 and 1280 CSS pixel views and enlarged text. The inspection and reload
+checks run in Chromium and Firefox. The full release matrix, actual phones
+and learner judgments remain open.
+
+### Scope of the theater study
+
 **December 19, approved for one visual comparison.** The compact watch
 asked readers to follow a succession of gold, red and blue highlights.
 Keep color for identity. Can the same light tell you where to look

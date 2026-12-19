@@ -155,8 +155,9 @@ export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean)
           : guide?.result ?? result(frame));
       }
       ink.finish();
-      notation.render(frame);
+      return notation.render(frame);
     },
+    curve: () => scales.curve,
     dispose: notation.dispose
   };
 }

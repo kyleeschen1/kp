@@ -29,18 +29,18 @@
       scale(calc(1.06 + .12 * (1 - var(--rw-point))));
     color: color-mix(in srgb, var(--color-ink) calc(100% - 40% * var(--rw-point)), var(--color-muted));
   }
-  .rw-guide h3 span {
+  &:not([data-theater]) .rw-guide h3 span {
     color: color-mix(in srgb, var(--accent) calc(100% * var(--rw-point)), var(--color-ink));
     background: linear-gradient(to top, color-mix(in srgb, var(--accent) 21%, transparent) 35%, transparent 35%)
       left bottom / calc(var(--rw-point) * 100%) 100% no-repeat;
   }
-  &[data-edges] .rw-guide h3 span {
+  &:not([data-theater])[data-edges] .rw-guide h3 span {
     color: var(--color-ink);
     background-image: linear-gradient(to right, var(--rw-out), var(--rw-in));
     background-size: calc(100% * var(--rw-point)) 2px;
   }
   /* A soft shadow below the type gives it depth without a card edge. */
-  .rw-guide::after {
+  &:not([data-theater]) .rw-guide::after {
     content: ""; position: absolute; inset: 100% 0 auto; height: 1.2rem;
     pointer-events: none;
     background: radial-gradient(ellipse 48% 90% at 50% 0, var(--color-raised-shadow), transparent);
@@ -58,9 +58,8 @@
 .rw-pin[data-return][data-guided]:not([data-inspecting]) {
   .rw-meter { grid-template-columns: 1fr 8% 1fr; }
   .rw-meter .rw-digit { font-size: var(--kp-document-heading-size); }
-  .rw-plot { opacity: calc(.6 + .4 * max(var(--rw-point), var(--rw-edges))); }
-  .rw-notation { opacity: calc(.6 + .4 * max(var(--rw-point), var(--rw-edges))); }
-  &[data-cue=subtract] .rw-plot { opacity: .62; }
+  &:not([data-theater]) :is(.rw-plot, .rw-notation) { opacity: calc(.6 + .4 * max(var(--rw-point), var(--rw-edges))); }
+  &:not([data-theater])[data-cue=subtract] .rw-plot { opacity: .62; }
   &[data-cue=shared] .rw-answer {
     bottom: var(--result-height);
     min-height: var(--math-height);
@@ -75,7 +74,7 @@
   .rw-plot .fill:is(.entering, .leaving) { fill-opacity: calc(.15 + .78 * var(--rw-edges)); }
   .rw-plot .edge { stroke-width: calc(1.2 + 1.2 * var(--rw-edges)); }
   .rw-plot .grid { opacity: .52; }
-  &:not([data-cue=subtract]) .rw-scene[data-live] {
+  &:not([data-theater], [data-cue=subtract]) .rw-scene[data-live] {
     --highlight: color-mix(in srgb, var(--rw-middle) calc(18% * var(--rw-point)), transparent);
     .rw-pose [data-kp-semantic-entity-id$="common"],
     [data-kp-equation-material-semantic-entity-id$="common"] {
@@ -84,7 +83,7 @@
       border-radius: .14em;
     }
   }
-  &[data-cue=subtract] .rw-scene[data-step=distribute][data-live]::before {
+  &:not([data-theater])[data-cue=subtract] .rw-scene[data-step=distribute][data-live]::before {
     content: ""; position: absolute;
     top: calc(var(--plot-height) + var(--math-height) * .5);
     transform: translateY(-50%);
@@ -95,7 +94,7 @@
     border-bottom: 2px solid var(--rw-out);
     opacity: var(--rw-group);
   }
-  &:is([data-cue=collect], [data-cue=cancel]) .rw-scene[data-live=material-scene] {
+  &:not([data-theater]):is([data-cue=collect], [data-cue=cancel]) .rw-scene[data-live=material-scene] {
     [data-kp-equation-material-semantic-entity-id]:not([data-kp-equation-material-semantic-entity-id$="common"]) {
       /* Multiply the compositor's own opacity without overriding its handoff. */
       --veil: color-mix(in srgb, var(--color-ink) calc(54% + 46% * var(--rw-edges)), transparent);
@@ -108,7 +107,7 @@
   }
   @media (forced-colors: active) {
     .rw-guide h3 span { text-decoration: underline; }
-    .rw-plot, .rw-notation, &[data-cue=subtract] .rw-plot { opacity: 1; }
+    .rw-plot, .rw-notation { opacity: 1 !important; }
     .rw-scene[data-live] [data-kp-equation-material-semantic-entity-id] { mask-image: none !important; }
   }
 }

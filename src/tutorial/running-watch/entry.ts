@@ -120,10 +120,11 @@ export async function mountRunningWatch(root: HTMLElement) {
     }
     const { mountPassage } = await import("./reader.ts");
     const reading = watchReading(query, evidence ? win.location.hash : undefined);
-    if (reading === "return") await import("./return.css");
+    if (reading === "return" || reading === "theater") await import("./return.css");
+    const lighting = reading === "theater" ? (await import("./theater.ts")).mountTheater : undefined;
     for (const passage of passages) {
       const section = root.querySelector<HTMLElement>(`[data-passage="${passage.id}"]`)!;
-      views.push(mountPassage(section, passage, passage.id === "watch" ? reading : undefined));
+      views.push(mountPassage(section, passage, passage.id === "watch" ? reading : undefined, lighting));
     }
     // Force the real native poses to request their fonts before measuring.
     root.getBoundingClientRect();

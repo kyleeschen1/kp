@@ -14,12 +14,13 @@ export function mountReturn(pin: HTMLElement, lead: HTMLElement) {
   lead.prepend(history);
   const phrase = doc.createElement("span");
   let prior: WatchFrame | undefined;
+  let thought: ReturnType<typeof returnThought>;
   let position = -1;
   function render(frame: WatchFrame, reading: number, changed: boolean) {
-    if (prior === frame && position === reading && !changed) return;
+    if (prior === frame && position === reading && !changed) return thought;
     prior = frame;
     position = reading;
-    const thought = returnThought(frame, reading);
+    thought = returnThought(frame, reading);
     if (!thought) return;
     if (changed || phrase.dataset["reference"] !== thought.target) {
       history.textContent = thought.previous;
@@ -34,6 +35,7 @@ export function mountReturn(pin: HTMLElement, lead: HTMLElement) {
     pin.style.setProperty("--rw-area", String(area));
     pin.style.setProperty("--rw-edges", String(edges));
     pin.style.setProperty("--rw-group", String(group));
+    return thought;
   }
   // One band around the signed group. Never wrap, move or add another
   // owner to the measured native formula. Re-read only on layout changes.

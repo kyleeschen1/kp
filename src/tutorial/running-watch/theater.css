@@ -1,0 +1,22 @@
+/* The scrim sits above the paper and below focused controls and popovers.
+ * It never intercepts pointing, changes layout or owns mathematical ink. */
+.rw-scrim {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 1; pointer-events: none;
+  color: color-mix(in srgb, var(--color-ink) 54%, black);
+}
+.rw-pin[data-inspecting] .rw-scrim { display: none; }
+.rw-pin[data-theater][data-guided]:not([data-inspecting]) {
+  .rw-guide h3, .rw-previous, .rw-meter .rw-metric, .rw-answer { color: var(--color-ink); }
+  .rw-plot text:not(.result) { fill: var(--color-ink); }
+  .rw-plot .entering { color: var(--rw-in); }
+  .rw-plot .leaving { color: var(--rw-out); }
+  .rw-plot .fill.overlap { fill-opacity: .14; stroke: none; }
+  .rw-plot .fill:is(.entering, .leaving) { fill-opacity: .64; }
+  .rw-plot .edge { stroke-width: 1.65; }
+  .rw-tools button { color: var(--color-ink); }
+}
+@media (forced-colors: active), (prefers-contrast: more), print {
+  .rw-scrim { display: none; }
+  .rw-pin[data-theater] .rw-guide h3 span { text-decoration: underline; }
+}

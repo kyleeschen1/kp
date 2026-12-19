@@ -2,13 +2,15 @@ import { mountInquiry } from "./inquiry.ts";
 import { cancellationGuide } from "./guidance.ts";
 import type { WatchReading } from "./navigation.ts";
 import { mountReturn } from "./return.ts";
+import type { mountTheater } from "./theater.ts";
 import type { Evidence, Moment } from "./evidence.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { passageGeometry } from "./passage.ts";
 import { mountPlate, setText } from "./plate.ts";
 import { watchFrame, type CueId, type Passage } from "./score.ts";
 
-export function mountPassage(element: HTMLElement, passage: Passage, mode: WatchReading) {
+export function mountPassage(element: HTMLElement, passage: Passage, mode: WatchReading,
+  lighting?: typeof mountTheater) {
   const doc = element.ownerDocument;
   const pin = element.querySelector<HTMLElement>(".rw-pin")!;
   const stage = pin.querySelector<HTMLElement>(".rw-stage")!;
@@ -23,9 +25,13 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
     pin.querySelector(".rw-prompts")!.append(lead);
   }
   const next = pin.querySelector<HTMLElement>(".rw-next")!;
-  const direct = mode === "return" && lead ? mountReturn(pin, lead) : undefined;
+  const direct = (mode === "return" || mode === "theater") && lead ? mountReturn(pin, lead) : undefined;
   const plate = mountPlate(stage, passage, mode === "guided");
   const inquiry = mountInquiry(pin, stage, plate, passage.id);
+  if (mode === "theater" && !lighting)
+    throw new RunningWatchGap("unsupported-motion", "The lit reading requires the bracket lighting adapter.");
+  const theater = mode === "theater" ? lighting?.(pin) : undefined;
+  let ink: ReturnType<typeof plate.paint>;
   let viewing: Evidence | undefined;
   let current: ReturnType<typeof watchFrame> | undefined;
   const checkpoint = pin.querySelector<HTMLElement>('.rw-audible[role="status"]')!;
@@ -71,7 +77,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
       }
       current = frame;
       inquiry.reading(frame);
-      plate.paint(frame, false, guide);
+      ink = plate.paint(frame, false, guide);
       if (guide)
         setText(checkpoint, p === 1 && y >= 0 && y <= geometry.length
           ? [guide.description, guide.result].filter(Boolean).join(" ") : "");
@@ -82,7 +88,10 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
     }
     // Reading progresses with the native source held. Avoid repainting
     // the equation or rewriting the live region while the prose rises.
-    if (direct && current) direct(current, reading, index !== previous);
+    if (direct && current) {
+      const thought = direct(current, reading, index !== previous);
+      theater?.paint(current, thought, release, ink, reduced);
+    }
     pin.style.setProperty("--release", String(release));
     previous = index;
     priorProgress = p;
@@ -117,7 +126,8 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
       pin.style.top = `${top}px`;
       origin = Math.round(element.getBoundingClientRect().top + doc.defaultView!.scrollY) - top;
       const localLabel = plate.measure();
-      direct?.measure();
+      if (theater) theater.measure(plate.curve());
+      else direct?.measure();
       lead?.querySelector("p")!.toggleAttribute("data-at-graph", localLabel);
       previous = -1;
       priorProgress = -1;
@@ -137,7 +147,10 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
       return Math.max(origin + row.top, Math.min(start + offset, origin + row.bottom - 1));
     },
     render,
-    dispose: plate.dispose
+    dispose() {
+      theater?.dispose();
+      plate.dispose();
+    }
   };
 }
 

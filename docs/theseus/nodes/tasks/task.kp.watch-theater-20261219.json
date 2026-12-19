@@ -2,7 +2,7 @@
   "id": "task.kp.watch-theater-20261219",
   "kind": "task",
   "title": "Light the first bracket of the running watch",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "summary": "Approved comparison of a persistent local scrim against the compact reading. Stable color identities, one language of attention.",
   "verification": [
@@ -30,6 +30,55 @@
       "scope": "focused",
       "checkedAt": "2026-12-19T20:33:17.186Z",
       "notes": "76 tests passed. Orientation agrees on one bracket and the successor contract."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep \"theater\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:38:23.435Z",
+      "notes": "After the ten-second comparison the mask probe picked up a hidden mini-graph strip on the next viewport. Scope the probe to the main SVG. Both inspection checks passed."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep \"theater\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:40:13.705Z",
+      "notes": "Three checks passed after scoping the edge probe to the plot. Grayscale capture, restoration before the next prompt and forced colors checked."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:40:14.815Z",
+      "notes": "The extra grayscale capture used remove on a Node in test cleanup. Use its parent to remove the temporary style node."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:42:22.709Z",
+      "notes": "Scoped types passed including removal of the temporary grayscale style through the parent."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:42:23.649Z",
+      "notes": "39 tests including watch lighting, correspondence and prior FTC examples."
+    },
+    {
+      "command": "npm run visual:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:42:24.315Z",
+      "notes": "All 27 passed serially, 23 Chromium and four Firefox. Mask samples cover the sentence, old group, each moving C, shared area and two edges. Restoration before the next prompt, forced colors, reverse and inspection return pass. Grayscale and enlarged type captures viewed. Human comfort and physical devices remain open."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:42:25.010Z",
+      "notes": "76 pass after the review packet. Orientation agrees with the current contract."
     }
   ]
 }

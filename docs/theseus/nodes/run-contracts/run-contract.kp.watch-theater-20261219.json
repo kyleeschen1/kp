@@ -2,7 +2,8 @@
   "id": "run-contract.kp.watch-theater-20261219",
   "kind": "run-contract",
   "title": "Light the first bracket",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -40,7 +41,8 @@
     {
       "id": "reading",
       "title": "Verify the lit reading and prepare the comparison",
-      "status": "planned"
+      "summary": "HUMAN_CHECKPOINT. Compare attention=theater with attention=return beginning at out, progress 1. Judge whether light leads attention comfortably through the cancellation and restores context. No promotion.",
+      "status": "complete"
     }
   ]
 }

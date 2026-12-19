@@ -2,7 +2,8 @@ import { syncKpEquationMaterialLayer } from "../../rendering/equation-material-l
 import { createKpEquationFontReadiness } from "../../rendering/equation-font-readiness.ts";
 import { observeKpNativeKatexRenderedScene } from "../../rendering/native-katex-rendered-scene.ts";
 import {
-  compileKpCanonicalNativeKatexScenePlan, createKpCanonicalNativeKatexSceneSession
+  compileKpCanonicalNativeKatexScenePlan, createKpCanonicalNativeKatexSceneSession,
+  type KpNativeKatexSceneTrackFrame
 } from "../../rendering/native-katex-scene-compositor.ts";
 import { boundsMotion, divideMotion, limitMotion, recoverMotion } from "./quotient-motion.ts";
 import {
@@ -13,7 +14,11 @@ import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { notationMoment, putFormula, transitions, type NotationStep } from "./notation.ts";
 import type { WatchFrame } from "./score.ts";
 
-type Session = ReturnType<typeof createKpCanonicalNativeKatexSceneSession>;
+type Session = {
+  session: ReturnType<typeof createKpCanonicalNativeKatexSceneSession>["session"];
+  links: ReturnType<typeof compileKpCanonicalNativeKatexScenePlan>["handoffCorrelations"];
+};
+export type WatchInkFrame = Pick<Session, "links"> & { frames: readonly KpNativeKatexSceneTrackFrame[] };
 
 // All fixed motions are explicitly declared. The cancellation alone needs
 // an additional measured target in the current graph.
@@ -53,6 +58,7 @@ export function mountWatchNotation(surface: HTMLElement, steps: readonly Notatio
   const sessions = new Map<NotationStep, Session>();
   let active: NotationStep | undefined;
   let last: number | undefined;
+  let ink: WatchInkFrame | undefined;
   function prepare(name: NotationStep) {
     const previous = sessions.get(name);
     if (previous) return previous;
@@ -84,8 +90,9 @@ export function mountWatchNotation(surface: HTMLElement, steps: readonly Notatio
       const playback = createKpCanonicalNativeKatexSceneSession(plan);
       if (playback.session.mode !== "atom-transit")
         throw new Error(`No measured motion for ${name}.`);
-      sessions.set(name, playback);
-      return playback;
+      const prepared = { session: playback.session, links: plan.handoffCorrelations };
+      sessions.set(name, prepared);
+      return prepared;
     } catch (cause) {
       throw new RunningWatchGap("unsupported-motion", `${name} · ${cause instanceof Error ? cause.message : String(cause)}`);
     }
@@ -102,6 +109,7 @@ export function mountWatchNotation(surface: HTMLElement, steps: readonly Notatio
       syncKpEquationMaterialLayer({ stage: scenes.get(step)!.stage, owners: [] });
     }
     sessions.clear();
+    ink = undefined;
     last = undefined;
   }
   return {
@@ -113,14 +121,20 @@ export function mountWatchNotation(surface: HTMLElement, steps: readonly Notatio
       if (active !== name) {
         if (active) delete scenes.get(active)!.stage.dataset["live"];
         active = name;
+        ink = undefined;
         last = undefined;
       }
-      if (!moment || last === moment[1]) return;
+      if (!moment || last === moment[1]) return ink;
       const [step, p] = moment;
-      const owner = prepare(step).session.apply(p).visualOwner;
+      const { session, links } = prepare(step);
+      const { visualOwner, frames } = session.apply(p);
       const { stage } = scenes.get(step)!;
-      stage.dataset["live"] = owner;
+      stage.dataset["live"] = visualOwner;
       last = p;
+      // The lighting pass follows the same measured atoms as the glyphs.
+      // A stationary source remains available throughout the reading interval.
+      ink = { frames, links };
+      return ink;
     },
     dispose() { retire(true); fonts.dispose(); }
   };
