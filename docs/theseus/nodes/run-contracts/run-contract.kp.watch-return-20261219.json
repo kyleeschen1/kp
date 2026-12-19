@@ -2,7 +2,8 @@
   "id": "run-contract.kp.watch-return-20261219",
   "kind": "run-contract",
   "title": "Enter C and return to the whole",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -40,7 +41,8 @@
     {
       "id": "reading",
       "title": "Make the return visible and verify it through review",
-      "status": "planned"
+      "summary": "HUMAN_CHECKPOINT. Compare the compact watch and flat guided reading at the outgoing second. Judge the handoff from sentence to signed group, the unchanged common distance and fatigue. No promotion.",
+      "status": "complete"
     }
   ]
 }

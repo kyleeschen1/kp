@@ -2,7 +2,7 @@
   "id": "task.kp.watch-return-20261219",
   "kind": "task",
   "title": "Enter the shared distance and return to the whole",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "summary": "User approved a single compact running watch reading that gives the sentence priority before handing attention to the mathematical object.",
   "verification": [
@@ -23,6 +23,62 @@
       "scope": "focused",
       "checkedAt": "2026-12-19T19:57:14.945Z",
       "notes": "76 checks pass. Orientation check agrees on the successor and charter."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"compact return\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:00:08.187Z",
+      "notes": "The running Vite server cached a missing CSS import between creation of the import and the new file. Loading failed before mount. Refresh the importer and rerun."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"compact return\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:00:56.794Z",
+      "notes": "Refreshing the importer did not clear the CSS resolution failure. Direct Vite modules can serve both files. Load variant CSS only for its route and verify both readers."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"compact return\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:03:14.620Z",
+      "notes": "Local route loaded. Initial captures exposed caption overlap on arrival. Moved the definition to the vacant equation line. New captures show clear spacing at 320, 390, 1280 and one signed group."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:03:15.477Z",
+      "notes": "TS2375. The compact caption should omit the optional detail key rather than emit an explicit undefined."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:08:06.356Z",
+      "notes": "The compact reading omits detail when its definition occupies the vacant equation line. Scoped types now pass."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:08:07.256Z",
+      "notes": "38 passed including reverse seek, conclusion history, signed group release and legacy FTC."
+    },
+    {
+      "command": "npm run visual:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:08:07.890Z",
+      "notes": "24 passed serially. 21 Chromium, 3 Firefox. Ten 390 px passes over 20 stops, 320 by 620 and 125 percent text samples kept prior and current lines separate and graph stable. Both browsers returned to the same signed pair after inspection and reload. Earlier readings and the unassisted question pass. No physical-device or learner claims."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:08:08.526Z",
+      "notes": "76 passed after review packet. Orientation agrees on current review."
     }
   ]
 }

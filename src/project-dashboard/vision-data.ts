@@ -1005,6 +1005,13 @@ export const projectVision: ProjectVision = {
       after: "Compare a single compact reading with rolling prose and a deliberate handoff to the shared area and signed terms.",
       reason: "A reader needs the previous thought to make sense of the next one. Keep both earlier readings available.",
       source: { label: "Enter C and return", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-watch-return", on: "2026-12-19",
+      before: "The graph and its caption competed for space in the smaller composition.",
+      after: "The compact watch keeps the previous thought, defines C below the graph and follows the two copies back. Visual judgment is open.",
+      reason: "Use the empty equation line for the definition. Protect the width of the thin strips on phones.",
+      source: { label: "Try the compact watch", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

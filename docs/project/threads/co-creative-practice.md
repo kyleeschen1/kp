@@ -9,8 +9,8 @@ Last Updated: 2026-12-19
 
 [Enter C and return to the whole](../reviews/2026-12-19-guiding-attention.md#enter-c-and-return-to-the-whole)
 under `run-contract.kp.watch-return-20261219`. The previous guided reading
-made the graph quieter but lost the previous thought. Let the sentence
-lead into the math. Keep second 72 and the unassisted question as checks.
+made the graph quieter but lost the previous thought. Judge the compact
+handoff from sentence to math. Keep second 72 and the unassisted question as checks.
 
 [The inverse return](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
 still awaits review under `run-contract.kp.connected-notebooks-20261218`.

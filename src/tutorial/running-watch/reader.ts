@@ -1,19 +1,21 @@
 import { mountInquiry } from "./inquiry.ts";
 import { cancellationGuide } from "./guidance.ts";
+import type { WatchReading } from "./navigation.ts";
+import { mountReturn } from "./return.ts";
 import type { Evidence, Moment } from "./evidence.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { passageGeometry } from "./passage.ts";
 import { mountPlate, setText } from "./plate.ts";
 import { watchFrame, type CueId, type Passage } from "./score.ts";
 
-export function mountPassage(element: HTMLElement, passage: Passage, guided: boolean) {
+export function mountPassage(element: HTMLElement, passage: Passage, mode: WatchReading) {
   const doc = element.ownerDocument;
   const pin = element.querySelector<HTMLElement>(".rw-pin")!;
   const stage = pin.querySelector<HTMLElement>(".rw-stage")!;
   const cues = [...pin.querySelectorAll<HTMLElement>(".rw-cue")];
   // Keep the original cue boxes for scroll distance and font remeasurement.
   // Only the active reading enters the accessibility tree.
-  const lead = guided ? doc.createElement("div") : undefined;
+  const lead = mode ? doc.createElement("div") : undefined;
   if (lead) {
     lead.className = "rw-cue rw-guide";
     lead.hidden = true;
@@ -21,7 +23,8 @@ export function mountPassage(element: HTMLElement, passage: Passage, guided: boo
     pin.querySelector(".rw-prompts")!.append(lead);
   }
   const next = pin.querySelector<HTMLElement>(".rw-next")!;
-  const plate = mountPlate(stage, passage, guided);
+  const direct = mode === "return" && lead ? mountReturn(pin, lead) : undefined;
+  const plate = mountPlate(stage, passage, mode === "guided");
   const inquiry = mountInquiry(pin, stage, plate, passage.id);
   let viewing: Evidence | undefined;
   let current: ReturnType<typeof watchFrame> | undefined;
@@ -38,7 +41,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, guided: boo
   const render = (pos: number, reduced: boolean, exact?: Moment) => {
     if (viewing) return;
     const y = pos - origin;
-    const { id, index, p: normal, release } = geometry.sample(y, reduced);
+    const { id, index, p: normal, release, reading } = geometry.sample(y, reduced);
     // A semantic address can fall between two scroll pixels. Preserve it
     // through the browser's pending scroll event until the reader moves.
     if (exact?.cue === id) restored = { moment: exact, pos };
@@ -46,20 +49,20 @@ export function mountPassage(element: HTMLElement, passage: Passage, guided: boo
     const p = restored?.moment.p ?? normal;
     if (p !== priorProgress || previous !== index) {
       const frame = watchFrame(id, p);
-      const guide = lead && cancellationGuide(frame);
+      const guide = lead && cancellationGuide(frame, !!direct);
       if (index !== previous) {
         if (previous >= 0) cues[previous]!.setAttribute("aria-hidden", "true");
         if (lead) {
           if (!guide && pin.hasAttribute("data-guided")) setText(checkpoint, "");
           lead.hidden = !guide;
           if (guide) {
-            setText(lead.querySelector("h3")!, guide.question);
+            if (!direct) setText(lead.querySelector("h3")!, guide.question);
             setText(lead.querySelector("p")!, guide.detail ?? "");
           }
           pin.toggleAttribute("data-guided", !!guide);
         }
         if (!guide) cues[index]!.removeAttribute("aria-hidden");
-        const preview = id !== "setting" && (!guide || id === "cancel");
+        const preview = id !== "setting" && (!guide || id === "cancel") && !(direct && id === "out");
         setText(next, preview ? passage.cues[index + 1]?.question ?? "" : "");
         const row = geometry.rows[index]!;
         pin.dataset["cue"] = id;
@@ -77,6 +80,9 @@ export function mountPassage(element: HTMLElement, passage: Passage, guided: boo
       pin.dataset["progress"] = String(p);
       pin.dataset["time"] = String(frame.reading.end);
     }
+    // Reading progresses with the native source held. Avoid repainting
+    // the equation or rewriting the live region while the prose rises.
+    if (direct && current) direct(current, reading, index !== previous);
     pin.style.setProperty("--release", String(release));
     previous = index;
     priorProgress = p;
@@ -111,6 +117,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, guided: boo
       pin.style.top = `${top}px`;
       origin = Math.round(element.getBoundingClientRect().top + doc.defaultView!.scrollY) - top;
       const localLabel = plate.measure();
+      direct?.measure();
       lead?.querySelector("p")!.toggleAttribute("data-at-graph", localLabel);
       previous = -1;
       priorProgress = -1;

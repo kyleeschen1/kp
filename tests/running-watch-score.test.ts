@@ -34,6 +34,10 @@ test("a sentence leads the movement and retains the previous thought on a cold s
   assert.equal(middle.area, 1);
   assert.equal(middle.edges, 0);
   assert.equal(at(1).edges, 1);
+  assert.equal(at(1).previous, previous);
+  assert.equal(at(1).phrase, "the edges");
+  assert.equal(returnThought(watchFrame("subtract", .1), 1)?.group, 1);
+  assert.equal(returnThought(watchFrame("subtract", .4), 1)?.group, 0);
   assert.deepEqual(at(.64), middle);
 });
 

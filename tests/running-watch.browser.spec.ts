@@ -110,10 +110,107 @@ test("guided cancellation keeps the definition with C or in the reserved caption
   await page.screenshot({ path: info.outputPath("watch-large.png") });
 });
 
-test("guided cancellation yields to inspection and returns to the exact moving pair", async ({ page }) => {
+test("compact return hands the last thought to the area and the two surviving strips", async ({ page }, info) => {
+  for (const width of [390, 1280, 320]) {
+    await page.setViewportSize({ width, height: width === 320 ? 620 : 844 });
+    await open(page, "&attention=return&cue=out&p=1");
+    const pin = page.locator('[data-passage="watch"] .rw-pin');
+    const snap = async (name: string) => pin.screenshot({ path: info.outputPath(`return-${width}-${name}.png`) });
+    await snap("out");
+    for (const id of ["shared", "collect", "subtract", "cancel"]) {
+      await seek(page, id, 0);
+      const history = pin.locator(".rw-previous");
+      await expect(history).toBeVisible();
+      await snap(id);
+      if (id === "shared") {
+        await expect(pin.locator(".rw-answer")).toContainText("59 seconds");
+        await expect(pin.locator(".rw-guide p")).toBeEmpty();
+        continue;
+      }
+      await page.evaluate(async () => {
+        scrollBy(0, -64);
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
+      await expect(pin).toHaveAttribute("data-progress", "0");
+      await expect(pin.locator(".rw-guide h3 span")).toBeVisible();
+      await snap(id + "-lead");
+      if (id === "subtract") {
+        await seek(page, id, .15);
+        await snap("old-group");
+      }
+      await seek(page, id, .5);
+      await snap(id + "-moving");
+      await seek(page, id, 1);
+      await snap(id + "-end");
+    }
+    await expect(pin.locator(".rw-answer")).toContainText("0.60 m");
+    await expect(pin.locator(".rw-guide h3")).toHaveText("Only the edges change.");
+    await seek(page, "ten", .5);
+    await expect(pin.locator(".rw-guide")).toBeHidden();
+    await seek(page, "cancel", .5);
+    await expect(pin.locator(".rw-previous")).toHaveText("Subtract the whole old minute.");
+    await expect(pin.locator(".rw-answer")).toBeEmpty();
+  }
+  await page.addStyleTag({ content: "html { font-size: 125% }" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seek(page, "shared", 1);
+  await page.screenshot({ path: info.outputPath("return-large.png") });
+  await seek(page, "cancel", 1);
+  await page.screenshot({ path: info.outputPath("return-large-end.png") });
+});
+
+test("compact return keeps text clear and the same geometry on the tenth traversal", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "&attention=return&cue=shared");
+  const pin = page.locator('[data-passage="watch"] .rw-pin');
+  const traverse = (count: number) => pin.evaluate(async (root, passes) => {
+    const stops = ["shared", "collect", "subtract", "cancel"].flatMap(id => {
+      const cue = root.querySelector<HTMLElement>(`[data-watch-cue="${id}"]`)!;
+      const a = Number(cue.dataset["start"]), b = Number(cue.dataset["end"]);
+      const positions = a === b ? [a, a + 38] : [a - 99, a - 66, a, (a+b)/2, a + .81*(b-a), b];
+      return positions.map(y => ({ id, y }));
+    });
+    const issues = new Set<string>();
+    const times = [];
+    let anchor: number | undefined;
+    const frame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    for (let i = 0; i < passes; i++) {
+      const start = performance.now();
+      for (const { id, y } of stops) {
+        scrollTo(0, y);
+        await frame();
+        await frame();
+        const bounds = (s: string) => root.querySelector(s)!.getBoundingClientRect();
+        const lead = bounds(".rw-guide h3"), prev = bounds(".rw-previous");
+        const graph = bounds(".rw-plot"), answer = bounds(".rw-answer");
+        const error = (kind: string) => issues.add(`${kind} at ${id} (${y})`);
+        anchor ??= graph.top;
+        if (Math.abs(graph.top - anchor) > 1) error("graph moved");
+        if (prev.bottom > lead.top || lead.bottom > bounds(".rw-meter .rw-metric").top) error("prose overlap");
+        if (lead.left < 0 || lead.right > innerWidth || prev.top < 0 || answer.bottom > innerHeight) error("clipping");
+        if (id === "shared" && answer.top < graph.bottom) error("definition over graph");
+        if (id !== root.dataset["cue"] || root.querySelectorAll(".rw-scene[data-live]").length !== 1) error("lost cue");
+      }
+      times.push(Math.round(performance.now() - start));
+    }
+    return { issues: [...issues], times };
+  }, count);
+  const result = await traverse(10);
+  console.log("Ten watch passes, two frame waits per position (ms)", result.times);
+  expect(result.issues).toEqual([]);
+  await page.setViewportSize({ width: 320, height: 620 });
+  await seek(page, "shared", 1);
+  expect((await traverse(1)).issues).toEqual([]);
+  await page.addStyleTag({ content: "html { font-size: 125% }" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seek(page, "shared", 1);
+  expect((await traverse(1)).issues).toEqual([]);
+});
+
+for (const reading of ["guided", "return"]) test(`${reading} cancellation yields to inspection and returns to the exact moving pair`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
-  await open(page, "&attention=guided&cue=cancel&p=0.531");
+  await open(page, `&attention=${reading}&cue=cancel&p=0.531`);
   const pin = page.locator('[data-passage="watch"] .rw-pin');
   const before = await owner(page, "cancel", "material-scene");
   const overlap = pin.locator('[data-mark="overlap"]');
@@ -126,7 +223,7 @@ test("guided cancellation yields to inspection and returns to the exact moving p
   expect(Number(await ink())).toBeGreaterThan(Number(original));
   await pin.getByRole("button", { name: "Copy link" }).click();
   const evidence = await pin.getByRole("textbox").inputValue();
-  expect(page.url()).toBe(evidence + "#watch-guided");
+  expect(page.url()).toBe(evidence + "#watch-" + reading);
   expect(evidence).not.toMatch(/attention|guided/);
   await page.reload();
   await expect(pin).toHaveAttribute("data-inspecting", "common");
@@ -134,11 +231,12 @@ test("guided cancellation yields to inspection and returns to the exact moving p
   await expect(shared).toBeFocused();
   await expect(pin.locator(".rw-guide")).toBeVisible();
   await expect(pin).toHaveAttribute("data-progress", "0.531");
-  await expect(page).toHaveURL(/attention=guided/);
+  await expect(page).toHaveURL(new RegExp("attention=" + reading));
   expect(await ink()).toBe(original);
   expect(await owner(page, "cancel", "material-scene")).toEqual(before);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await seek(page, "cancel", .2);
+  if (reading === "return") await expect(pin.locator(".rw-guide h3")).toHaveCSS("transform", "none");
   await owner(page, "cancel", "source-native");
   await expect(pin.locator(".rw-answer")).toBeEmpty();
   await seek(page, "cancel", .8);

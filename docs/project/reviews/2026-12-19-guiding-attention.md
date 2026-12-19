@@ -4,6 +4,39 @@
 
 ## Enter C and return to the whole
 
+**[Try the compact reading](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=return&cue=out&p=1)**
+from the outgoing second. Scroll through “Only the edges change.” Look
+away at the graph while the sentence changes. Can you recover the last
+thought? Compare the [flat guided version](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=guided&cue=out&p=1)
+at the same point. Is the motion still welcome after several passes?
+
+| Where to stop | What to judge |
+| --- | --- |
+| [Old minute](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=return&cue=subtract&p=0) | Scroll slightly back, then forward. Does the phrase lead you to the entire signed group before the parentheses disappear? |
+| [Return to the area](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=return&cue=cancel&p=0.531) | Follow the two copies. Choose **Shared area**, then **Resume**. Are you back where you expected? |
+| [The two edges](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=return&cue=cancel&p=1) | Why is the middle still shaded when C has disappeared from the difference? Predict the sign of the change from the two strips. |
+
+**Design choices for review.** Prose rises in the existing reading distance,
+with one previous sentence above it. The shadow suggests a plane without
+moving the axes. The compact plot caps width at 25 rem and reduces height
+on taller screens. Preserve the full width on small phones so the two
+one-second strips remain distinguishable. Use the vacant equation line to
+define C. Keeping it above collided with the incoming sentence at small sizes.
+The final statement begins after the terms meet. The numeric result still
+waits for settlement. No scrolling is intercepted.
+
+This required [reader code](../../../src/tutorial/running-watch/return.ts)
+and [opt-in styles](../../../src/tutorial/running-watch/return.css).
+The signed group is measured at layout. Reading advances without preparing
+new glyphs. Use `npm run visual:running-watch` for the comparison. The
+ten-pass check samples 20 positions per traversal at 390 px. It checks
+clipping, cue ownership and plot stability. Short-screen and enlarged-type
+passes supplement it. Inspection and reload are checked in Chromium and
+Firefox. Only a person can judge where their eyes went and whether the
+rhythm grows tiring.
+
+### Reason and scope
+
 The guided version helped, but the reader often saw a new sentence only
 after the old one was gone. The new experiment asks whether you can look
 away at the graph, find the thread again and tell someone why the runner
@@ -81,7 +114,7 @@ moment alone. The browser address also carries the guided preference
 during inspection so a reload can recover it. For a local restart run
 `npm run dev:client -- --host 127.0.0.1 --port 8196 --strictPort` in this checkout.
 
-**Recommendation for review.** Keep the page flat. In the first pass
+**Earlier recommendation for the flat comparison.** In the first pass
 (`1c603a11b`), deferring the result and preview cleared competing prose.
 The brightly colored time ranges still drew the eye. The second pass
 (`6ca6d9dee`) quiets the meter, lets the overlap regain color as the two

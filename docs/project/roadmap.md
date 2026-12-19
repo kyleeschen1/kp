@@ -17,8 +17,8 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 [Enter C and return to the whole](reviews/2026-12-19-guiding-attention.md#enter-c-and-return-to-the-whole).
 The [guided reading](reviews/2026-12-19-guiding-attention.md#compare-the-two-readings)
-helped, but the previous thought vanished too soon. Compare one compact
-reading through visual review.
+helped, but the previous thought vanished too soon. The compact reading
+is ready for visual judgment.
 [Unroll, Identify and Zoom out](reviews/2026-12-19-guiding-attention.md#three-ways-back)
 remain future directions.
 

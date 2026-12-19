@@ -5,7 +5,7 @@ import { RunningWatchGap } from "../ftc-running-watch.ts";
 import type { mountPassage } from "./reader.ts";
 import { teacherNotes, textAddress, textPassage, watchAddress } from "./text.ts";
 import { readEvidence } from "./evidence.ts";
-import { guidedInspectionHash, watchNavigation } from "./navigation.ts";
+import { watchReading, watchNavigation } from "./navigation.ts";
 import { passages, score, type Passage } from "./score.ts";
 
 function bracket(passage: Passage) {
@@ -119,17 +119,18 @@ export async function mountRunningWatch(root: HTMLElement) {
       return dispose;
     }
     const { mountPassage } = await import("./reader.ts");
-    const guided = evidence ? win.location.hash === guidedInspectionHash : query.get("attention") === "guided";
+    const reading = watchReading(query, evidence ? win.location.hash : undefined);
+    if (reading === "return") await import("./return.css");
     for (const passage of passages) {
       const section = root.querySelector<HTMLElement>(`[data-passage="${passage.id}"]`)!;
-      views.push(mountPassage(section, passage, guided && passage.id === "watch"));
+      views.push(mountPassage(section, passage, passage.id === "watch" ? reading : undefined));
     }
     // Force the real native poses to request their fonts before measuring.
     root.getBoundingClientRect();
     await doc.fonts.ready;
     draw();
     if (!signal.aborted) {
-      navigation = watchNavigation(root, views, signal, draw, fail, guided);
+      navigation = watchNavigation(root, views, signal, draw, fail, reading);
       if (!signal.aborted) root.dataset["runningWatch"] = "ready";
       for (const view of views) view.fonts.subscribe(resize);
       win.addEventListener("scroll", schedule, { passive: true, signal });

@@ -6,7 +6,12 @@ import { watchAddress } from "./text.ts";
 
 // Firefox can lose history.state on reload. Keep presentation out of
 // both the exact versioned query and the evidence produced by Copy link.
-export const guidedInspectionHash = "#watch-guided";
+export type WatchReading = "guided" | "return" | undefined;
+export function watchReading(query: URLSearchParams, inspectionHash?: string): WatchReading {
+  const name = inspectionHash === undefined ? query.get("attention")
+    : inspectionHash.startsWith("#watch-") ? inspectionHash.slice(7) : undefined;
+  return name === "guided" || name === "return" ? name : undefined;
+}
 
 type Departure = { moment: Moment; offset: number; focus: string };
 
@@ -24,7 +29,7 @@ function readDeparture(value: unknown): Departure | undefined {
 }
 
 export function watchNavigation(root: HTMLElement, views: ReadingView[], signal: AbortSignal,
-  draw: () => void, fail: (error: unknown) => void, guided: boolean) {
+  draw: () => void, fail: (error: unknown) => void, reading: WatchReading) {
   const doc = root.ownerDocument, win = doc.defaultView!, history = win.history;
   const prior = history.scrollRestoration;
   history.scrollRestoration = "manual";
@@ -48,7 +53,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     view.render(win.scrollY, reduced.matches, moment);
   };
   const readingUrl = (place: Departure) =>
-    `${watchAddress}${guided ? "&attention=guided" : ""}&cue=${place.moment.cue}&p=${place.moment.p}`;
+    `${watchAddress}${reading ? "&attention=" + reading : ""}&cue=${place.moment.cue}&p=${place.moment.p}`;
   function isolate(view?: ReadingView) {
     for (const item of root.querySelectorAll<HTMLElement>(".rw-article > *")) item.inert = !!view && item !== view.element;
     doc.documentElement.toggleAttribute("data-watch-inspecting", !!view);
@@ -60,7 +65,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     active = undefined;
   };
   function show(evidence: Evidence, push: boolean) {
-    const url = `?${evidenceQuery(evidence)}${guided ? guidedInspectionHash : ""}`;
+    const url = `?${evidenceQuery(evidence)}${reading ? "#watch-" + reading : ""}`;
     const view = viewAt(evidence.origin);
     if (active?.view !== view) {
       finish();
