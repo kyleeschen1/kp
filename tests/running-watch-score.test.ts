@@ -9,6 +9,26 @@ import { notationMoment } from "../src/tutorial/running-watch/notation.ts";
 import { RunningWatchGap } from "../src/tutorial/ftc-running-watch.ts";
 import { amount, pairDigits, seconds } from "../src/tutorial/running-watch/plot.ts";
 import { watchScales } from "../src/tutorial/running-watch/minute-graph.ts";
+import { cancellationGuide } from "../src/tutorial/running-watch/guidance.ts";
+
+test("watch guidance is local and reversible, with conclusions only at native endpoints", () => {
+  const stages = ["shared", "collect", "subtract", "cancel"];
+  for (const { id } of allCues) {
+    const at = (p: number) => cancellationGuide(watchFrame(id, p));
+    const mid = at(.5);
+    assert.equal(!!mid, stages.includes(id));
+    if (!mid) continue;
+    assert.equal(mid.result, "");
+    assert.equal(mid.strips, 0);
+    assert.equal(at(1)?.result !== "", id !== "shared");
+    assert.equal(at(.99)?.result, "");
+    assert.deepEqual(at(.5), mid);
+  }
+  const atCancel = (p: number) => cancellationGuide(watchFrame("cancel", p))!;
+  assert.equal(atCancel(0).overlap, 0);
+  assert.equal(atCancel(.5).overlap > 0, true);
+  assert.equal(atCancel(1).strips, 1);
+});
 
 test("cue and correspondence identities stay distinct through both subtractions", () => {
   assert.equal(new Set(allCues.map(c => c.id)).size, allCues.length);

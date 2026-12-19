@@ -21,11 +21,11 @@ export function mountPassage(element: HTMLElement, passage: Passage, guided: boo
     pin.querySelector(".rw-prompts")!.append(lead);
   }
   const next = pin.querySelector<HTMLElement>(".rw-next")!;
-  const plate = mountPlate(stage, passage);
+  const plate = mountPlate(stage, passage, guided);
   const inquiry = mountInquiry(pin, stage, plate, passage.id);
   let viewing: Evidence | undefined;
   let current: ReturnType<typeof watchFrame> | undefined;
-  const checkpoint = pin.querySelector<HTMLElement>(".rw-audible")!;
+  const checkpoint = pin.querySelector<HTMLElement>('.rw-audible[role="status"]')!;
   let geometry: ReturnType<typeof passageGeometry>;
   let origin = 0;
   let previous = -1;
@@ -50,6 +50,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, guided: boo
       if (index !== previous) {
         if (previous >= 0) cues[previous]!.setAttribute("aria-hidden", "true");
         if (lead) {
+          if (!guide && pin.hasAttribute("data-guided")) setText(checkpoint, "");
           lead.hidden = !guide;
           if (guide) {
             setText(lead.querySelector("h3")!, guide.question);
@@ -67,9 +68,10 @@ export function mountPassage(element: HTMLElement, passage: Passage, guided: boo
       }
       current = frame;
       inquiry.reading(frame);
-      plate.paint(frame, false, guide?.result);
+      plate.paint(frame, false, guide);
       if (guide)
-        setText(checkpoint, p === 1 ? [guide.description, guide.result].filter(Boolean).join(" ") : "");
+        setText(checkpoint, p === 1 && y >= 0 && y <= geometry.length
+          ? [guide.description, guide.result].filter(Boolean).join(" ") : "");
       else if ((p === 1 || reduced && p > 0) && y >= 0 && y <= geometry.length)
         setText(checkpoint, stage.querySelector(".rw-answer")?.textContent ?? "");
       pin.dataset["progress"] = String(p);
@@ -108,7 +110,8 @@ export function mountPassage(element: HTMLElement, passage: Passage, guided: boo
       const top = Math.max(8, Math.round((viewport - h) * 0.45));
       pin.style.top = `${top}px`;
       origin = Math.round(element.getBoundingClientRect().top + doc.defaultView!.scrollY) - top;
-      plate.measure();
+      const localLabel = plate.measure();
+      lead?.querySelector("p")!.toggleAttribute("data-at-graph", localLabel);
       previous = -1;
       priorProgress = -1;
       if (viewing) inquiry.present(viewing);

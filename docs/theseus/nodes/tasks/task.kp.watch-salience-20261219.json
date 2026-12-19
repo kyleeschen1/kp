@@ -23,6 +23,34 @@
       "scope": "focused",
       "checkedAt": "2026-12-19T17:04:37.021Z",
       "notes": "Confirmed original versus guided scroll geometry across all cues at 390 and 1280. No premature answer or ten second preview in flight. Reversing clears the result. Typecheck and 36 watch tests passed."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"guided cancellation\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T17:10:07.151Z",
+      "notes": "While placing the local definition, a live result selector matched a second visually hidden text. The test could not identify the result uniquely."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"guided cancellation\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T17:10:07.958Z",
+      "notes": "Both checks passed after distinguishing live status and accessible definition. Verified origin, reversal, changes in relative emphasis and fit at 390, 1280, short screens and enlarged text."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T17:10:08.633Z",
+      "notes": "Opt-in watch reader and its tests typecheck."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T17:10:09.283Z",
+      "notes": "37 passes including the four cue boundary and reveal timing."
     }
   ]
 }

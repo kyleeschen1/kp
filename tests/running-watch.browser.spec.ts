@@ -41,6 +41,12 @@ test("guided cancellation preserves the original clock and gives the motion room
     await expect(answer).toBeEmpty();
     await expect(preview).toHaveCSS("opacity", "0");
     await snap("middle");
+    const graph = pin.locator(".rw-plot");
+    const visual = () => graph.evaluate(plot => {
+      const fill = (id: string) => getComputedStyle(plot.querySelector(`[data-mark="${id}"]`)!).fillOpacity;
+      return { middle: Number(fill("overlap")), edge: Number(fill("leaving")) };
+    });
+    const mid = await visual();
     for (const cue of ["out", "shared", "collect", "subtract", "cancel", "ten"]) {
       await seek(page, cue, .5);
       const active = cue !== "out" && cue !== "ten";
@@ -48,19 +54,60 @@ test("guided cancellation preserves the original clock and gives the motion room
       await expect(pin.locator(".rw-cue:visible")).toHaveCount(1);
       if (!active) continue;
       if (cue !== "shared") await expect(answer).toBeEmpty();
+      if (cue === "subtract") expect((await visual()).middle).toBeLessThan(mid.middle);
+      if (cue === "cancel") expect(await visual()).toEqual(mid);
       await snap(cue);
       await seek(page, cue, 1);
       if (cue === "cancel") {
+        expect((await visual()).edge).toBeGreaterThan(mid.edge);
         await expect(answer).toContainText("0.60 m");
-        await expect(pin.locator(".rw-audible")).toContainText("subtracted");
+        await expect(pin.locator('.rw-audible[role="status"]')).toContainText("subtracted");
         await snap("settled");
       }
     }
     await seek(page, "cancel", .5);
+    expect(await visual()).toEqual(mid);
     await expect(answer).toBeEmpty();
-    await expect(pin.locator(".rw-audible")).toBeEmpty();
+    await expect(pin.locator('.rw-audible[role="status"]')).toBeEmpty();
     expect(await positions()).toEqual(original);
   }
+});
+
+test("guided cancellation keeps the definition with C or in the reserved caption", async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "&attention=guided&cue=shared");
+  const pin = page.locator('[data-passage="watch"] .rw-pin');
+  const label = pin.locator('[data-kp-focus-deck-annotation="common"]');
+  const definition = pin.locator(".rw-guide p");
+  await expect(label).toBeVisible();
+  await expect(definition).toHaveAttribute("data-at-graph", "");
+  await expect(definition).toContainText("59 seconds");
+  const fits = await pin.evaluate(root => {
+    const bounds = (selector: string) => root.querySelector(selector)!.getBoundingClientRect();
+    const overlap = bounds('[data-mark="overlap"]');
+    const c = bounds('[data-live] [data-origin="common"]');
+    const line = bounds('[data-kp-focus-deck-annotation="common"]');
+    return line.top >= c.bottom && line.bottom < overlap.bottom &&
+      line.left > overlap.left && line.right < overlap.right;
+  });
+  expect(fits).toBe(true);
+  await seek(page, "collect", 0);
+  await expect(label).toBeVisible();
+  await seek(page, "collect", .25);
+  await expect(label).not.toBeVisible();
+  await seek(page, "shared", 1);
+  await page.setViewportSize({ width: 320, height: 620 });
+  await expect(label).not.toBeVisible();
+  await expect(definition).not.toHaveAttribute("data-at-graph", "");
+  await expect(definition).toBeInViewport({ ratio: 1 });
+  await page.screenshot({ path: info.outputPath("watch-short.png") });
+  await page.addStyleTag({ content: "html { font-size: 125% }" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seek(page, "shared", 1);
+  await expect(definition).not.toHaveAttribute("data-at-graph", "");
+  await expect(definition).toBeInViewport({ ratio: 1 });
+  await expect(label).not.toBeVisible();
+  await page.screenshot({ path: info.outputPath("watch-large.png") });
 });
 
 test("the common distance cancels on a reversible document clock", async ({ page }, info) => {

@@ -1,4 +1,5 @@
 import { renderKpFocusDeckAnnotation } from "../focus-deck-annotation.ts";
+import { mountOverlapLabel, type Guidance } from "./guidance.ts";
 import { mountStripGraph } from "./strip-plate.ts";
 import { RunningWatchGap, runSpeed } from "../ftc-running-watch.ts";
 import { amount, fixed, pairDigits, plot, seconds, watchInk } from "./plot.ts";
@@ -110,7 +111,7 @@ function result({ id, comparison: c, reading: r, illustration, p }: WatchFrame) 
   }
 }
 
-export function mountPlate(root: HTMLElement, passage: Passage) {
+export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean) {
   root.innerHTML = `<div class="rw-meter kp-annotation-plane">${metric("first")}
     <div class="rw-time"><svg class="rw-mini" viewBox="0 0 150 54"></svg><span class="rw-clock"></span></div>
     ${metric("second")}</div>
@@ -125,6 +126,7 @@ export function mountPlate(root: HTMLElement, passage: Passage) {
   const single = passage.id === "one" ? mountStripGraph(root, graph, ink) : undefined;
   const notation = mountWatchNotation(surface, single ? ["add", "divide", "write", "approach", "recover"] : passage.id === "watch" ?
     ["gather", "distribute", "cancel", "rates"] : ["bounds", "primes", "rates", "transfer", "cancel"]);
+  const fitLabel = guided ? mountOverlapLabel(surface) : undefined;
   let scales: ReturnType<typeof watchScales>;
   return {
     fonts: notation.fonts,
@@ -134,18 +136,23 @@ export function mountPlate(root: HTMLElement, passage: Passage) {
       if (single) single.measure();
       else placeOrigins(surface, scales.curve);
       notation.invalidate();
+      return fitLabel?.(scales.curve) ?? false;
     },
-    paint(frame: WatchFrame, enlarged = false, conclusion?: string) {
+    paint(frame: WatchFrame, enlarged = false, guide?: Guidance) {
       root.dataset["cue"] = frame.id;
       root.dataset["focus"] = frame.focus.join(" ");
       ink.start();
       if (single) setText(answer, single.paint(frame, header.a, header.b, header.tick));
       else {
         header.paint(frame, enlarged);
+        if (guide) {
+          graph.style.setProperty("--rw-overlap", String(guide.overlap));
+          graph.style.setProperty("--rw-strips", String(guide.strips));
+        }
         drawMinute(ink, scales, frame);
         setText(answer, enlarged ?
           `${amount(frame.comparison.change)} m over ${Number(frame.comparison.h.toFixed(2))} s · ${amount(frame.comparison.quotient)} m/s`
-          : conclusion ?? result(frame));
+          : guide?.result ?? result(frame));
       }
       ink.finish();
       notation.render(frame);

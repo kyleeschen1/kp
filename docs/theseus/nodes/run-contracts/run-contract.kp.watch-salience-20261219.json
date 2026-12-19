@@ -40,7 +40,8 @@
     {
       "id": "emphasis",
       "title": "Resolve remaining visual competition when supported by observation",
-      "status": "planned"
+      "summary": "Meter colors recede. The shared region receives the moving pair and hands attention to the strips. Distance label sits beside C where it fits, otherwise in the caption. Flat presentation preserved.",
+      "status": "complete"
     },
     {
       "id": "review",

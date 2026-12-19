@@ -73,7 +73,7 @@ html:has([data-running-watch]) {
   .rw-brand { margin-bottom: .6rem; }
 }
 .rw-brand a { float: right; color: var(--color-muted); text-underline-offset: .22em; }
-.rw-audible {
+.rw-audible, .rw-guide [data-at-graph] {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   white-space: nowrap; clip-path: inset(50%);
 }

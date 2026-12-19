@@ -104,3 +104,29 @@
 .rw-stage .rw-plot .rise { stroke-width: 1.3; stroke: var(--rw-mean); }
 .rw-stage .rw-plot .line-of-slope { stroke-width: 2.1; }
 .rw-stage .rw-plot .fill.bounds { fill-opacity: .12; }
+
+.rw-notation [data-kp-focus-deck-annotation="common"] {
+  visibility: hidden;
+  top: calc(var(--common-y) + 1rem);
+  left: var(--common-x);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Leave the time ranges available as a key. Reserve full color for the
+ * marks that explain the subtraction. Inspection restores the normal ink. */
+.rw-pin[data-guided]:not([data-inspecting]) {
+  &:is([data-cue="shared"], [data-cue="collect"][data-progress="0"]) .rw-notation [data-fits] {
+    visibility: visible;
+  }
+  .rw-answer { text-wrap: balance; }
+  .rw-meter .rw-metric, .rw-plot .trace { color: var(--color-muted); }
+  .rw-plot .fill.overlap { fill-opacity: calc(.055 + .105 * var(--rw-overlap)); }
+  .rw-plot .fill:is(.entering, .leaving) { fill-opacity: calc(.2 + .45 * var(--rw-strips)); }
+  .rw-plot .edge { stroke-width: calc(1.3 + .5 * var(--rw-strips)); }
+  .rw-plot .entering, .rw-plot .leaving {
+    color: color-mix(in srgb, var(--edge-color) calc(35% + 65% * var(--rw-strips)), var(--color-muted));
+  }
+  .rw-plot .entering { --edge-color: var(--rw-in); }
+  .rw-plot .leaving { --edge-color: var(--rw-out); }
+}
