@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-watch-salience",
-    title: "Guide the eye through one cancellation",
+    id: "kp-watch-return",
+    title: "Enter C and return to the whole",
     approval: "approved",
-    contractId: "run-contract.kp.watch-salience-20261219",
-    finish: "Compare one opt-in reading with the original watch at matching positions. Stop for visual judgment before changing any other passage.",
-    source: { label: "Compare one cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.watch-return-20261219",
+    finish: "Compare a compact reading with the guided watch. Stop for visual judgment after one cancellation.",
+    source: { label: "Enter the shared distance", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Can a reader follow the shared distance into both totals, see why it cancels and know where to look next? Keep the inverse detour review separate.",
+  nextJudgment: "Can you recover the previous thought, follow C and explain why the shared distance survives on the graph? Does the tenth reading still feel comfortable?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,8 +84,8 @@ export const projectVision: ProjectVision = {
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "running-watch-salience", title: "Guide the eye through one cancellation",
-        finish: "Compare one reversible treatment with the original watch. Follow the shared distance into both totals and back to the graph, then compare the two remaining strips. Stop for visual judgment.",
+        id: "running-watch-return", title: "Enter C and return to the whole",
+        finish: "Keep the last thought visible as the new one hands attention to its referent. Compare the compact reading with the flat version through visual review.",
         excludes: "Other passages, new projections, a shared face system, renderer promotion, publication and claims of learning efficacy.",
         source: { label: "Salience review and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
@@ -998,6 +998,13 @@ export const projectVision: ProjectVision = {
       after: "One guided variant is available for comparison. A short definition accompanies C and the result waits for the motion to settle. The original remains the default.",
       reason: "The reader can compare the same moments before deciding whether to keep this treatment. No broader change is approved.",
       source: { label: "Review the two readings", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "approve-watch-return", on: "2026-12-19",
+      before: "The flat reading helped, but it was easy to miss a sentence changing while following the graph.",
+      after: "Compare a single compact reading with rolling prose and a deliberate handoff to the shared area and signed terms.",
+      reason: "A reader needs the previous thought to make sense of the next one. Keep both earlier readings available.",
+      source: { label: "Enter C and return", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

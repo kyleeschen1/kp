@@ -1,0 +1,46 @@
+{
+  "id": "run-contract.kp.watch-return-20261219",
+  "kind": "run-contract",
+  "title": "Enter C and return to the whole",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.watch-return-20261219.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Approved successor to flat guided reading through human visual review"
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Interactive first watch bracket and documentation, two packages, one heavy command at a time. Commit each checked package. Focused then standard watch verification. Reserve last half hour before 22:54 UTC on Dec 19."
+  ],
+  "disallowedWork": [
+    "Stop for human judgment, scope, missing capability or authority. No other lessons, promotion, external spending or publication."
+  ],
+  "goal": "Compare the last thought, follow C between area and signed terms and explain the surviving edges.",
+  "target": "task.kp.watch-return-20261219",
+  "slices": [
+    {
+      "id": "comparison",
+      "title": "Teach the comparison and record the educational intent",
+      "summary": "The previous thought is recoverable without playing history. The planned spotlight receives time before the native action. Charter and future Fourier example recorded.",
+      "status": "complete"
+    },
+    {
+      "id": "reading",
+      "title": "Make the return visible and verify it through review",
+      "status": "planned"
+    }
+  ]
+}

@@ -2,6 +2,64 @@
 
 19 December 2026 · [Charter](../strategy.md#three-promises-to-a-reader) · [Roadmap](../roadmap.md) · [Original watch](2026-12-18-running-watch-ftc.md#try-the-running-watch) · [Three ways back](#three-ways-back)
 
+## Enter C and return to the whole
+
+The guided version helped, but the reader often saw a new sentence only
+after the old one was gone. The new experiment asks whether you can look
+away at the graph, find the thread again and tell someone why the runner
+keeps the distance even though the two copies of C disappear.
+
+**Approved scope, December 19.** One reversible reading, `attention=return`,
+on the existing FTC running watch. Keep the flat guided reading and default
+intact. The first bracket shares a compact plot so the axes stay put.
+Only shared → collect → subtract → cancel receives new direction. The watch
+score and correspondence IDs, measured SVG graph, native KaTeX compositor,
+scroll clock and inspector still own the lesson. No second timeline.
+
+1. **Teach the comparison.** Keep the previous thought and name the next
+   thing to follow. Project the handoff from reading to action and back,
+   including reversal. This addresses the missed change first, with little
+   renderer risk. Check the projection, charter, orientation and vision.
+2. **Make the return visible.** Use that projection for an overhanging
+   sentence, local contrast, the common area, the signed terms and the
+   surviving strips. Protect units, thin strips and native endpoints.
+   Compare the first and tenth traversals, small screens, inspection,
+   reduced motion and direct links. The risk is fatigue or geometry drift.
+   Use the scoped watch unit, type and single-worker browser checks.
+
+Commit each checked package. Allow local reader and test repairs. Budget
+up to three hours, reserving the last half hour for checks and handoff.
+Stop on scope, authority or missing capability, or at one visual review.
+Dropping the option restores the earlier presentation. Keep the treatment
+only if the sentence wins first, its referent is clear before motion and the
+return explains the two edges without tiring the reader. After acceptance,
+try a different caller before extracting shared behavior or release testing.
+No other lessons, platform changes, publication or learning claims.
+
+### What to revisit
+
+**Read the same whole twice.** A successful return can leave the ink
+unchanged. Can someone now point to what an operation does, predict a
+change, or reconstruct it from a different representation without hints?
+Distinguish noticing, following, comparing and reconciling. A spotlight
+that helps with one can hide essential evidence for another.
+
+**Try the Fourier transform later.** Start with a signal and a question
+about one frequency. Open the complex exponential into a rotating unit
+vector. Let a real signal scale it with sign, accumulate the contributions
+with their time widths, then vary the frequency. Distinguish the complex
+result from its magnitude. Reassemble the original equation. Enter from
+the geometry next time, then ask what the same operation buys us in sound
+and imaging. Separate the scale for seeing the whole from the scale for
+inspecting a part. Make any magnification explicit.
+
+**Keep a familiar rhythm.** A reader should recognize where a new thought
+will arrive, compare it with the last one and stop anywhere in stillness.
+Explore transforming just the changed words or unrolling adjacent equations
+when comparison warrants it. Revisit semantic faces for paper and WebGL
+only with another caller. Preserve a path from a learner's pointing gesture
+back to the exact moment, even inside a nested explanation.
+
 ## Compare the two readings
 
 **[Start with the guided reading](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=guided&cue=out&p=1)**.

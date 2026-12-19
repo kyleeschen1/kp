@@ -3,9 +3,9 @@
 Last Updated: 2026-12-19
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
-Current Commitment: `kp-watch-salience`
-Execution Contract: `run-contract.kp.watch-salience-20261219`
-Next Product Milestone: `running-watch-salience`
+Current Commitment: `kp-watch-return`
+Execution Contract: `run-contract.kp.watch-return-20261219`
+Next Product Milestone: `running-watch-return`
 Milestone Authority: approved
 
 ## Where we are going
@@ -15,10 +15,10 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Current approved commitment
 
-[The watch](reviews/2026-12-18-running-watch-ftc.md#try-the-running-watch) reached review.
-Keep its palette and motion. Too many cues compete.
-[Compare the guided cancellation with the original](reviews/2026-12-19-guiding-attention.md#compare-the-two-readings).
-Visual judgment remains open.
+[Enter C and return to the whole](reviews/2026-12-19-guiding-attention.md#enter-c-and-return-to-the-whole).
+The [guided reading](reviews/2026-12-19-guiding-attention.md#compare-the-two-readings)
+helped, but the previous thought vanished too soon. Compare one compact
+reading through visual review.
 [Unroll, Identify and Zoom out](reviews/2026-12-19-guiding-attention.md#three-ways-back)
 remain future directions.
 

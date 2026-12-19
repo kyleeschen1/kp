@@ -9,7 +9,33 @@ import { notationMoment } from "../src/tutorial/running-watch/notation.ts";
 import { RunningWatchGap } from "../src/tutorial/ftc-running-watch.ts";
 import { amount, pairDigits, seconds } from "../src/tutorial/running-watch/plot.ts";
 import { watchScales } from "../src/tutorial/running-watch/minute-graph.ts";
-import { cancellationGuide } from "../src/tutorial/running-watch/guidance.ts";
+import { cancellationGuide, returnThought } from "../src/tutorial/running-watch/guidance.ts";
+
+test("a sentence leads the movement and retains the previous thought on a cold seek", () => {
+  const passage = passages[0];
+  const clock = passageGeometry(passage, passage.cues.map(() => 98), 844);
+  let previous: string = cueById("out").question;
+  for (const { id, top, start, bottom } of clock.rows) {
+    const thought = returnThought(watchFrame(id, 0), 1);
+    assert.equal(!!thought, ["shared", "collect", "subtract", "cancel"].includes(id));
+    if (!thought) continue;
+    assert.equal(thought.previous, previous);
+    previous = thought.before + thought.phrase + thought.after;
+    const readEnd = start === top ? bottom : start;
+    const sample = (t: number) => clock.sample(top + t * (readEnd - top));
+    assert.equal(sample(0).reading, 0);
+    assert.equal(clock.sample(top, true).reading, 1);
+    assert.equal(sample(.98).p, sample(0).p);
+    assert.equal(returnThought(watchFrame(id, 0), sample(.98).reading)?.pointing, 1);
+    assert.equal(returnThought(watchFrame(id, 0), sample(.3).reading)?.pointing, 0);
+  }
+  const at = (p: number) => returnThought(watchFrame("cancel", p), 1)!;
+  const middle = at(.64);
+  assert.equal(middle.area, 1);
+  assert.equal(middle.edges, 0);
+  assert.equal(at(1).edges, 1);
+  assert.deepEqual(at(.64), middle);
+});
 
 test("watch guidance is local and reversible, with conclusions only at native endpoints", () => {
   const stages = ["shared", "collect", "subtract", "cancel"];

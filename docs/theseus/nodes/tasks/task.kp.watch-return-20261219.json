@@ -1,0 +1,28 @@
+{
+  "id": "task.kp.watch-return-20261219",
+  "kind": "task",
+  "title": "Enter the shared distance and return to the whole",
+  "status": "ready",
+  "domain": "kp",
+  "summary": "User approved a single compact running watch reading that gives the sentence priority before handing attention to the mathematical object.",
+  "verification": [
+    "theseus workspace validate",
+    "npm run visual:running-watch"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T19:57:14.076Z",
+      "notes": "38 checks including preserved prior thought, advance, reduced motion and cold seek. Scoped typecheck passed."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T19:57:14.945Z",
+      "notes": "76 checks pass. Orientation check agrees on the successor and charter."
+    }
+  ]
+}

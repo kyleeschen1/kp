@@ -2,9 +2,41 @@ import { renderKpFocusDeckAnnotation } from "../focus-deck-annotation.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { fixed, type Plot } from "./plot.ts";
 import { interval } from "./cancellation.ts";
-import { score, type WatchFrame } from "./score.ts";
+import { cueById, score, type CueId, type WatchFrame } from "./score.ts";
+import type { WatchTarget } from "./attention.ts";
 
 const sharedSeconds = score.width - score.short;
+
+// Retain the previous statement even on a cold seek or in reverse.
+const thoughts = {
+  shared: { before: "Both minutes share ", phrase: "one stretch", after: ".", target: "common" },
+  collect: { before: "Follow ", phrase: "C", after: " into both totals.", target: "common" },
+  subtract: { before: "Subtract ", phrase: "the whole old minute", after: ".", target: "remove" },
+  cancel: { before: "Trace ", phrase: "both C’s", after: " back to the graph.", target: "common" }
+} as const satisfies Partial<Record<CueId, {
+  before: string; phrase: string; after: string; target: WatchTarget;
+}>>;
+const sentence = (id: keyof typeof thoughts) => {
+  const { before, phrase, after } = thoughts[id];
+  return before + phrase + after;
+};
+
+export function returnThought({ id, p, focus }: WatchFrame, reading: number) {
+  if (id !== "shared" && id !== "collect" && id !== "subtract" && id !== "cancel") return;
+  const previous = id === "shared" ? cueById("out").question
+    : sentence(id === "collect" ? "shared" : id === "subtract" ? "collect" : "subtract");
+  const thought = thoughts[id];
+  if (!focus.includes(thought.target) && !(id === "cancel" && focus.includes("incoming")))
+    throw new RunningWatchGap("missing-target", `The reading lost its reference at ${id}.`);
+  const pointing = interval(reading, .42, .94);
+  const edges = id === "cancel" && focus.includes("incoming") ? interval(p, .7, 1) : 0;
+  return {
+    ...thought, previous, pointing, edges, arrival: interval(reading, 0, .34),
+    // The area survives on the graph even after it drops out of the difference.
+    area: id === "shared" ? pointing : id === "collect" ? pointing * (1 - interval(p, 0, .52))
+      : id === "cancel" ? interval(p, .18, .61) * (1 - edges) : 0
+  };
+}
 
 /** The label follows the measured origin of C, never a travelling copy.
  * Keep it in the caption if the whole line cannot fit inside the overlap. */

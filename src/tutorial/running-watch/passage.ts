@@ -44,7 +44,11 @@ export function passageGeometry(passage: Passage, heights: readonly number[], he
       const stops = row.id === "opening" ? 2 : 1;
       const p = !reduced ? value : row.id === "minus" && value >= .3 && value < .7
         ? rateStops.differentiated : Math.round(value * stops) / stops;
-      return { id: row.id, index, p, value, release: reduced ? 0 :
+      // Prose reads during its paragraph. An operation reads before the
+      // first moving frame, while the native source is still.
+      const readEnd = row.start === row.top ? row.bottom : row.start;
+      const reading = reduced ? 1 : Math.max(0, Math.min(1, (y - row.top) / (readEnd - row.top)));
+      return { id: row.id, index, p, value, reading, release: reduced ? 0 :
         Math.min(1, Math.max(0, (y - row.end) / (row.bottom - row.end))) };
     }
   };

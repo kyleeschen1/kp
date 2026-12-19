@@ -52,12 +52,11 @@ is an invitation to rigorous inquiry before procedural mastery. Build a map
 of definitions, relations, proofs and exceptions. Distinguish understanding a
 system, reading its notation, choosing a valid operation, estimating and calculating.
 
-**Design for hermeneutic return.** Let the whole give a detail purpose,
-then let the detail change the whole. Revisit eigenvectors through populations,
-vibrations and random walks. Recover the learner's earlier example, prediction
-and uncertainty. Ask what survived the change of setting and what each
-application now means. The educational history of an idea in a person's life
-is worth preserving.
+**Design for hermeneutic return.** [Open a part](reviews/2026-12-19-guiding-attention.md#what-to-revisit),
+cross from symbol to geometry and back, then reread the same whole.
+What can you see now? Revisit eigenvectors through populations, vibrations
+and random walks. Recover earlier predictions and uncertainties. Preserve
+how an idea grew in someone's life.
 
 **Preserve the craft of calculation.** Work by hand to notice patterns,
 judge signs and scale, and find a method's limits. Revisit examples
@@ -66,8 +65,8 @@ Compare valid methods.
 
 ## Three promises to a reader
 
-**You can follow without operating the interface.** Just scroll. Instructional
-cinematography makes expert perception visible. Watch a column double as
+**You can follow without operating the interface.** Just scroll. Let each
+thought direct the eye before the action begins. Watch a column double as
 its arrow stretches. Pause or reverse. Can you see the relationship later
 on ordinary paper?
 
