@@ -7,10 +7,10 @@ Last Updated: 2026-12-19
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[Enter C and return to the whole](../reviews/2026-12-19-guiding-attention.md#enter-c-and-return-to-the-whole)
-under `run-contract.kp.watch-return-20261219`. The previous guided reading
-made the graph quieter but lost the previous thought. Judge the compact
-handoff from sentence to math. Keep second 72 and the unassisted question as checks.
+[Light the first bracket](../reviews/2026-12-19-guiding-attention.md#light-the-first-bracket)
+under `run-contract.kp.watch-theater-20261219`. Compare the same compact
+passage with and without the scrim. Keep second 72 and the unassisted
+question as checks.
 
 [The inverse return](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
 still awaits review under `run-contract.kp.connected-notebooks-20261218`.

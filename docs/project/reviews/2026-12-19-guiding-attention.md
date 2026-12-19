@@ -2,6 +2,35 @@
 
 19 December 2026 · [Charter](../strategy.md#three-promises-to-a-reader) · [Roadmap](../roadmap.md) · [Original watch](2026-12-18-running-watch-ftc.md#try-the-running-watch) · [Three ways back](#three-ways-back)
 
+## Light the first bracket
+
+**December 19, approved for one visual comparison.** The compact watch
+asked readers to follow a succession of gold, red and blue highlights.
+Keep color for identity. Can the same light tell you where to look
+through prose, a signed group, two moving terms and a region of the graph?
+
+Use `attention=theater` on the existing FTC running watch. Keep its compact
+reading, history, controls, ordinary scroll, measured native KaTeX paths,
+SVG marks, correspondence IDs and score. Restrict the effect to the first
+cancellation inside its brackets. Remove the option to restore the default.
+
+* **Direct the light.** Establish which object receives attention from
+  which other object. Lower the light once and restore it at reconciliation.
+  Check the score, reversal, orientation and vision before adding paint.
+* **Judge the passage.** Follow the existing paint owners. Preserve inspection,
+  focus, reduced motion and direct entry. Compare the compact version at
+  phone and desktop widths. Check the actual light against the moving pair,
+  graph and caption. The risks are visual fatigue and losing the context.
+
+One interactive run, one heavy process at a time, one commit per checked
+package. Allow local reader and test repairs. Use scoped watch tests,
+types and the watch browser check. Reserve the last half hour of a three
+hour ceiling for review and backup. Stop for human judgment, a missing
+capability, scope or authority. No global lighting, other lessons, external
+spending or release. Only consider a second caller after a reader can
+follow the whole transfer comfortably, including without color. Shared
+rendering decisions and release checks follow that second example.
+
 ## Enter C and return to the whole
 
 **[Try the compact reading](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=return&cue=out&p=1)**

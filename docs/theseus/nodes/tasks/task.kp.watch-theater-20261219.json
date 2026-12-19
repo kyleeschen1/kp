@@ -1,0 +1,35 @@
+{
+  "id": "task.kp.watch-theater-20261219",
+  "kind": "task",
+  "title": "Light the first bracket of the running watch",
+  "status": "ready",
+  "domain": "kp",
+  "summary": "Approved comparison of a persistent local scrim against the compact reading. Stable color identities, one language of attention.",
+  "verification": [
+    "theseus workspace validate",
+    "npm run visual:running-watch"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:33:15.416Z",
+      "notes": "Test input Cue.id accepts any string. Use the closed set CueId to exercise watchFrame."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:33:16.509Z",
+      "notes": "Scoped types passed after narrowing the test input. All 39 watch tests pass."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T20:33:17.186Z",
+      "notes": "76 tests passed. Orientation agrees on one bracket and the successor contract."
+    }
+  ]
+}

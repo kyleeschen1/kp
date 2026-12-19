@@ -3,9 +3,9 @@
 Last Updated: 2026-12-19
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
-Current Commitment: `kp-watch-return`
-Execution Contract: `run-contract.kp.watch-return-20261219`
-Next Product Milestone: `running-watch-return`
+Current Commitment: `kp-watch-theater`
+Execution Contract: `run-contract.kp.watch-theater-20261219`
+Next Product Milestone: `running-watch-theater`
 Milestone Authority: approved
 
 ## Where we are going
@@ -15,10 +15,10 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Current approved commitment
 
-[Enter C and return to the whole](reviews/2026-12-19-guiding-attention.md#enter-c-and-return-to-the-whole).
-The [guided reading](reviews/2026-12-19-guiding-attention.md#compare-the-two-readings)
-helped, but the previous thought vanished too soon. The compact reading
-is ready for visual judgment.
+[Light the first bracket](reviews/2026-12-19-guiding-attention.md#light-the-first-bracket).
+Keep the [compact reading](reviews/2026-12-19-guiding-attention.md#enter-c-and-return-to-the-whole)
+for comparison. Can one moving light direct attention while colors
+identify the same objects throughout?
 [Unroll, Identify and Zoom out](reviews/2026-12-19-guiding-attention.md#three-ways-back)
 remain future directions.
 

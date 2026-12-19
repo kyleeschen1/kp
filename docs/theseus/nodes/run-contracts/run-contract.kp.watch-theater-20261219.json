@@ -1,0 +1,46 @@
+{
+  "id": "run-contract.kp.watch-theater-20261219",
+  "kind": "run-contract",
+  "title": "Light the first bracket",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.watch-theater-20261219.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Approved watch theater through a human visual checkpoint"
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Two interactive packages on one bracket. Focused checks then standard watch integration. Commit each verified package. One browser worker. Reserve from 23:00 UTC until stop at 23:30 UTC on Dec 19."
+  ],
+  "disallowedWork": [
+    "Stop for review, missing capability or authority. No other passages, global renderer changes, promotion, spending or publication."
+  ],
+  "goal": "Compare one opt-in passage where illumination follows the words, terms, shared area and edges.",
+  "target": "task.kp.watch-theater-20261219",
+  "slices": [
+    {
+      "id": "direction",
+      "title": "Direct the light on the watch score",
+      "summary": "A deterministic light projection under test hands attention from the existing thought to its referents and restores the paper on release.",
+      "status": "complete"
+    },
+    {
+      "id": "reading",
+      "title": "Verify the lit reading and prepare the comparison",
+      "status": "planned"
+    }
+  ]
+}

@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-watch-return",
-    title: "Enter C and return to the whole",
+    id: "kp-watch-theater",
+    title: "Light the first bracket",
     approval: "approved",
-    contractId: "run-contract.kp.watch-return-20261219",
-    finish: "Compare a compact reading with the guided watch. Stop for visual judgment after one cancellation.",
-    source: { label: "Enter the shared distance", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.watch-theater-20261219",
+    finish: "Compare the same compact passage with and without lighting inside the bracket. Stop for visual judgment.",
+    source: { label: "Light the first bracket", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Can you recover the previous thought, follow C and explain why the shared distance survives on the graph? Does the tenth reading still feel comfortable?",
+  nextJudgment: "Can you follow one light from the sentence through the moving pair to the edges without losing the rest of the picture?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,8 +84,8 @@ export const projectVision: ProjectVision = {
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "running-watch-return", title: "Enter C and return to the whole",
-        finish: "Keep the last thought visible as the new one hands attention to its referent. Compare the compact reading with the flat version through visual review.",
+        id: "running-watch-theater", title: "Light the first bracket",
+        finish: "Keep color identity stable and compare the compact reading with a lit reading of one cancellation. Stop for visual review.",
         excludes: "Other passages, new projections, a shared face system, renderer promotion, publication and claims of learning efficacy.",
         source: { label: "Salience review and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
@@ -1012,6 +1012,13 @@ export const projectVision: ProjectVision = {
       after: "The compact watch keeps the previous thought, defines C below the graph and follows the two copies back. Visual judgment is open.",
       reason: "Use the empty equation line for the definition. Protect the width of the thin strips on phones.",
       source: { label: "Try the compact watch", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "approve-watch-theater", on: "2026-12-19",
+      before: "The compact reading used different colored accents to lead the eye from one thought to another.",
+      after: "Try one persistent scrim inside the bracket and carry the light from words to symbols to geometry.",
+      reason: "A reader should recognize what matters even without learning a sequence of color cues.",
+      source: { label: "Light the first bracket", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { documentPassageCadence } from "../src/reader/preparation/public-api.ts";
 import { passageGeometry } from "../src/tutorial/running-watch/passage.ts";
-import { allCues, cueById, passages, watchFrame, type Cue } from "../src/tutorial/running-watch/score.ts";
+import { allCues, cueById, passages, watchFrame, type Cue, type CueId } from "../src/tutorial/running-watch/score.ts";
 import { attention, focusRefs, targetIds } from "../src/tutorial/running-watch/attention.ts";
 import { oneEdge, precision } from "../src/tutorial/running-watch/one-edge.ts";
 import { notationMoment } from "../src/tutorial/running-watch/notation.ts";
@@ -10,6 +10,36 @@ import { RunningWatchGap } from "../src/tutorial/ftc-running-watch.ts";
 import { amount, pairDigits, seconds } from "../src/tutorial/running-watch/plot.ts";
 import { watchScales } from "../src/tutorial/running-watch/minute-graph.ts";
 import { cancellationGuide, returnThought } from "../src/tutorial/running-watch/guidance.ts";
+import { watchLights } from "../src/tutorial/running-watch/lighting.ts";
+
+test("the bracket darkens once while the light follows the reader's attention", () => {
+  const at = (id: CueId, p: number, read = 1, release = 0) => {
+    const frame = watchFrame(id, p);
+    return watchLights(frame, returnThought(frame, read), release);
+  };
+  assert.equal(at("out", 1), undefined);
+  assert.equal(at("out", 1, 1, .5)?.house, .5);
+  for (const id of ["shared", "collect", "subtract", "cancel"] as const) {
+    const entrance = at(id, 0, .28)!;
+    assert.equal(entrance.heading, 1);
+    assert.equal(entrance.area + entrance.group + entrance.pair, 0);
+    for (let i = 0; i <= 100; i++) {
+      const light = at(id, i / 100)!;
+      assert.equal(light.house, 1);
+      assert.ok(Object.values(light).every(value => value >= 0 && value <= 1));
+    }
+  }
+  assert.equal(at("shared", 1)?.area, 1);
+  assert.equal(at("collect", .5)?.pair, 1);
+  assert.equal(at("subtract", .4)?.group, 1);
+  const returning = at("cancel", .35)!;
+  assert.equal(returning.pair, 1);
+  assert.equal(at("cancel", .65)?.area, 1);
+  assert.equal(at("cancel", 1)?.edges, 1);
+  assert.equal(at("cancel", 1, 1, 1)?.house, 0);
+  assert.equal(at("ten", 0), undefined);
+  assert.deepEqual(at("cancel", .35), returning);
+});
 
 test("a sentence leads the movement and retains the previous thought on a cold seek", () => {
   const passage = passages[0];
