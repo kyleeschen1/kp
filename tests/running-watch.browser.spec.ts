@@ -31,10 +31,113 @@ async function advance(page: Page, distance: number) {
   }, distance);
 }
 
+test("essay area and ordinary inspection keep separate controls and remeasure the same minute", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "&attention=essay&cue=minute&p=.437");
+  const pin = page.locator(".rw-pin[data-essay]");
+  const why = pin.locator("[data-why-area]");
+  await pin.locator("button[data-choose]").click();
+  await pin.getByRole("button", { name: "Distance" }).click();
+  await expect(pin).toHaveAttribute("data-inspecting", "window");
+  await expect(why).toBeHidden();
+  await page.setViewportSize({ width: 412, height: 700 });
+  await advance(page, 0);
+  await healthy(page);
+  await page.keyboard.press("Escape");
+  await expect(pin).toHaveAttribute("data-progress", "0.437");
+  await expect(why).toBeVisible();
+  await expect(pin.locator("[data-area-back]")).toBeHidden();
+  await why.click();
+  await expect(pin.locator("[data-area-back]")).toBeVisible();
+  await expect(why).toBeHidden();
+  await page.goBack();
+  await expect(pin.locator("[data-area-back]")).toBeHidden();
+  await expect(why).toBeFocused();
+});
+
+test("essay area detour carries both factors and gives back the exact interrupted minute", async ({ page }, info) => {
+  const pin = page.locator(".rw-pin[data-essay]");
+  const why = page.getByRole("button", { name: "Why area?" });
+  const back = page.getByRole("button", { name: "Back to the minute" });
+  const outline = pin.locator('.rw-plot [data-mark="overlap"]');
+  const minute = "&attention=essay&cue=minute&p=";
+  const study = async (name: string, y: number, width: number) => {
+    await advance(page, y - await page.evaluate(() => window.scrollY));
+    await healthy(page);
+    await expect(pin).toHaveAttribute("data-area-step", name);
+    await expect(pin.locator(".rw-essay-prose:visible p:not([aria-hidden])")).toHaveCount(1);
+    await pin.screenshot({ path: info.outputPath(`essay-${width}-${name}-${y}.png`) });
+  };
+  for (const width of [390, 1280, 320]) {
+    await page.setViewportSize({ width, height: width === 320 ? 620 : 844 });
+    await open(page, minute + ".437");
+    const before = await outline.getAttribute("d");
+    const departure = await page.evaluate(() => scrollY);
+    await why.press("Enter");
+    await expect(back).toBeFocused();
+    await study("steady", 270, width);
+    await study("product", 410, width);
+    await owner(page, "minute", "source-native");
+    await study("product", 620, width);
+    const moving = await owner(page, "minute", "material-scene");
+    await expect(pin.locator('[data-mark="steady-1"]')).toBeHidden();
+    expect(moving.map(mark => mark.id)).toEqual(expect.arrayContaining(["elapsed", "per-second", "unit-second"]));
+    await study("units", 1010, width);
+    await owner(page, "minute", "target-native");
+    await expect(pin.locator('[data-mark="steady-1"]')).toBeVisible();
+    for (const part of ["per-second", "unit-second"]) {
+      const symbol = pin.locator(`[data-step="measure"] [data-endpoint="target"] [data-kp-semantic-entity-id="${part}"]`);
+      expect(await symbol.evaluate(el => getComputedStyle(el, "::after").content)).not.toBe("none");
+    }
+    await study("bounds", 1300, width);
+    await study("refine", 1770, width);
+    await study("finish", 1900, width);
+    await expect(pin.locator(".rw-answer")).toContainText("186.67");
+    await study("product", 620, width);
+    expect(await owner(page, "minute", "material-scene")).toEqual(moving);
+    await page.keyboard.press("Escape");
+    await expect(why).toBeFocused();
+    await expect(pin).toHaveAttribute("data-progress", "0.437");
+    // Firefox can change the last few bits of a fractional SVG viewport
+    // after remeasurement. Check every control point as well as the exact cue.
+    const after = await outline.getAttribute("d");
+    const coordinates = (path: string) => path.match(/-?[0-9.]+/g)!.map(Number);
+    expect(after!.replace(/-?[0-9.]+/g, "")).toBe(before!.replace(/-?[0-9.]+/g, ""));
+    const oldPoints = coordinates(before!), points = coordinates(after!);
+    expect(points).toHaveLength(oldPoints.length);
+    points.forEach((value, i) => expect(value).toBeCloseTo(oldPoints[i]!, 3));
+    expect(await page.evaluate(() => scrollY)).toBe(departure);
+    await page.goForward();
+    await expect(back).toBeVisible();
+    await page.setViewportSize({ width: 412, height: 730 });
+    await study("units", 1010, 412);
+    await back.click();
+    await expect(why).toBeFocused();
+    await expect(pin).toHaveAttribute("data-progress", "0.437");
+    await seek(page, "minute", 1);
+    await why.click();
+    await page.reload();
+    await expect(back).toBeFocused();
+    await page.goBack();
+    await expect(why).toBeFocused();
+    await expect(pin).toHaveAttribute("data-essay", "shaded");
+    await advance(page, 200);
+    await expect(pin).toHaveAttribute("data-cue", "in");
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, minute + "1#why-area");
+  await study("product", 520, 412);
+  await owner(page, "minute", "source-native");
+  await study("product", 720, 412);
+  await owner(page, "minute", "target-native");
+  await back.click();
+  await expect(why).toBeFocused();
+});
+
 test("essay connects the fixed denominator to area and returns to the original readings", async ({ page }, info) => {
   const pin = page.locator(".rw-pin[data-essay]");
   const plot = pin.locator(".rw-plot");
-  const paragraph = pin.locator(".rw-essay-prose p:not([aria-hidden])");
+  const paragraph = pin.locator(".rw-essay-prose:visible p:not([aria-hidden])");
   for (const width of [390, 320, 1280]) {
     const height = width === 320 ? 620 : 844;
     await page.setViewportSize({ width, height });
@@ -78,11 +181,18 @@ test("essay connects the fixed denominator to area and returns to the original r
     await snap("difference");
     await expect(pin.locator(".rw-answer")).toContainText("−0.60 m");
   }
-  const prose = await pin.locator(".rw-essay-prose p").allTextContents();
+  const prose = await pin.locator(".rw-essay-prose:visible p").allTextContents();
+  const area = await pin.locator(".rw-essay-prose[hidden] p").allTextContents();
   await page.getByRole("link", { name: "Read as text" }).click();
   await expect(page.locator("[data-running-watch]")).toHaveAttribute("data-running-watch", "text");
   const text = await page.locator(".rw-article").innerText();
   for (const sentence of prose) expect(text).toContain(sentence);
+  await page.locator(".rw-area-note summary").click();
+  const detail = await page.locator(".rw-area-note").innerText();
+  for (const sentence of area) expect(detail).toContain(sentence);
+  expect(detail).toContain("4 equal intervals");
+  expect(detail).toContain("128 equal intervals");
+  await expect(page.locator(".rw-area-note .katex")).toHaveCount(1);
   await expect(page.getByRole("link", { name: "Read with motion" })).toHaveAttribute("href", /attention=essay/);
 });
 

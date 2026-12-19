@@ -79,6 +79,8 @@ html:has([data-running-watch]) {
 }
 .rw-notes { margin-top: 1.8rem; }
 .rw-notes summary { color: var(--rw-in); }
+.rw-area-note { margin-block: var(--kp-document-paragraph-gap); padding-inline-start: 1rem; border-left: 1px solid var(--rw-faint); }
+.rw-area-note summary { color: var(--rw-in); margin-bottom: var(--kp-document-paragraph-gap); }
 .rw-notes summary + p { margin-top: 1rem; }
 .rw-prose .katex-display { white-space: normal; }
 .rw-prose .katex-display > .katex { white-space: normal; }

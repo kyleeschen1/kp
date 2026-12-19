@@ -27,7 +27,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
   }
   const next = pin.querySelector<HTMLElement>(".rw-next")!;
   const direct = (mode === "return" || mode === "theater") && lead ? mountReturn(pin, lead) : undefined;
-  const plate = mountPlate(stage, passage, mode === "guided");
+  const plate = mountPlate(stage, passage, mode === "guided", mode === "essay");
   const inquiry = mountInquiry(pin, stage, plate, passage.id);
   if (mode === "theater" && !lighting)
     throw new RunningWatchGap("unsupported-motion", "The lit reading requires the bracket lighting adapter.");
@@ -114,6 +114,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
   };
   return {
     element, pin, stage, passage, inquiry, fonts: plate.fonts,
+    explainArea: plate.explainArea, measureArea: plate.measure,
     current() {
       if (!current) throw new RunningWatchGap("invalid-position", "The watch has no reading yet.");
       return current;

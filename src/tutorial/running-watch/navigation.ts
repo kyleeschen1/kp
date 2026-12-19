@@ -2,6 +2,7 @@ import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { isWatchTarget, type WatchTarget } from "./attention.ts";
 import { atCue, evidenceQuery, readEvidence, type Evidence, type Moment } from "./evidence.ts";
 import type { ReadingView } from "./reader.ts";
+import type { mountCloser } from "./closer.ts";
 import { watchAddress } from "./text.ts";
 
 // Firefox can lose history.state on reload. Keep presentation out of
@@ -24,12 +25,12 @@ function readDeparture(value: unknown): Departure | undefined {
       !("p" in place.moment) || typeof place.moment.p !== "number" ||
       !("offset" in place) || typeof place.offset !== "number" || !Number.isFinite(place.offset) ||
       !("focus" in place) || typeof place.focus !== "string" ||
-      (!isWatchTarget(place.focus) && place.focus !== "more")) return;
+      (!isWatchTarget(place.focus) && place.focus !== "more" && place.focus !== "why-area")) return;
   return { moment: atCue(place.moment.cue, place.moment.p), offset: place.offset, focus: place.focus };
 }
 
 export function watchNavigation(root: HTMLElement, views: ReadingView[], signal: AbortSignal,
-  draw: () => void, fail: (error: unknown) => void, reading: WatchReading) {
+  draw: () => void, fail: (error: unknown) => void, reading: WatchReading, closer?: ReturnType<typeof mountCloser>) {
   const doc = root.ownerDocument, win = doc.defaultView!, history = win.history;
   const prior = history.scrollRestoration;
   history.scrollRestoration = "manual";
@@ -85,8 +86,20 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     show({ origin: moment, target, visit: { kind: "mark" } }, true);
     view.inquiry.focus();
   }
+  function saveAreaDeparture(moment: Moment, offset: number) {
+    const place = { moment, offset, focus: "why-area" };
+    history.replaceState({ watchPlace: place }, "", readingUrl(place));
+    history.pushState({ watchWhy: true }, "", readingUrl(place) + "#why-area");
+  }
   function restore() {
+    const remeasure = closer && (!!active || closer.active());
     finish();
+    if (closer?.active()) closer.close();
+    if (remeasure) {
+      // The width or font metrics may have changed during the excursion.
+      // Recover the parent's semantic moment against the new measurements.
+      for (const view of views) view.layout(win.innerHeight);
+    }
     const query = new URLSearchParams(win.location.search);
     const evidence = readEvidence(query);
     if (evidence) {
@@ -106,8 +119,21 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
       if (query.getAll("cue").length !== 1 || query.getAll("p").length > 1 || query.get("p")?.trim() === "")
         throw new RunningWatchGap("invalid-position", "Choose one cue and one reading position.");
       const moment = atCue(key, Number(query.get("p") ?? 0));
+      if (closer && win.location.hash === "#why-area" && moment.cue === "minute") {
+        if (!history.state?.watchWhy) saveAreaDeparture(moment, 0);
+        move(moment);
+        closer.open(reduced.matches);
+        return;
+      }
       const place = readDeparture(history.state);
       if (place && place.moment.cue === moment.cue && place.moment.p === moment.p) {
+        if (closer && place.focus === "why-area" && moment.cue === "minute") {
+          const parent = viewAt(moment);
+          const point = parent.atOffset(moment, place.offset);
+          move(moment, point - position(moment));
+          parent.pin.querySelector<HTMLButtonElement>("button[data-why-area]")!.focus({ preventScroll: true });
+          return;
+        }
         move(moment, place.offset);
         const pin = viewAt(moment).pin;
         const button = pin.querySelector<HTMLButtonElement>(`.rw-picks > [data-pick="${place.focus}"]:not([hidden])`) ??
@@ -123,7 +149,17 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     const view = views.find(v => v.pin.contains(selected));
     if (!view) return;
     const button = selected.closest("button");
+    if (closer?.active()) {
+      if (button?.hasAttribute("data-area-back")) history.back();
+      return;
+    }
     if (!active) {
+      if (closer && button?.hasAttribute("data-why-area") && view.current().id === "minute") {
+        const moment = atCue("minute", view.current().p);
+        saveAreaDeparture(moment, win.scrollY - position(moment));
+        closer.open(reduced.matches);
+        return;
+      }
       if (button?.hasAttribute("data-dismiss")) return view.inquiry.dismiss(true);
       const id = button?.dataset["pick"];
       if (id && isWatchTarget(id)) return enter(view, id, view.inquiry.choosing() ? "more" : id);
@@ -154,7 +190,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
   }
   function keyboard(event: KeyboardEvent) {
     if (event.key === "Escape") {
-      if (active) { event.preventDefault(); history.back(); }
+      if (active || closer?.active()) { event.preventDefault(); history.back(); }
       else for (const view of views) if (view.inquiry.choosing()) view.inquiry.dismiss(true);
     }
     if (active && event.key === "Tab") {
@@ -174,6 +210,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
   win.addEventListener("keydown", guard(keyboard), { signal });
   win.addEventListener("popstate", guard(restore), { signal });
   signal.addEventListener("abort", () => {
+    if (closer?.active()) closer.close();
     finish();
     history.scrollRestoration = prior;
   }, { once: true });

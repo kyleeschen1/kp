@@ -9,7 +9,7 @@ export default defineConfig({
   // Exercise the real legacy learner test on the same host as the variant.
   projects: [
     { ...desktopProjects("chromium")[0], grep: /running-watch\.browser\.spec\.ts|FTC learner surface scrubs/ },
-    { ...desktopProjects("firefox")[0], grep: /point at two different minuses|cancellation yields to inspection|cinematic watch/ }
+    { ...desktopProjects("firefox")[0], grep: /point at two different minuses|cancellation yields to inspection|cinematic watch|essay area/ }
   ],
   use: { ...base.use, baseURL, actionTimeout: 4_000 },
   webServer: {

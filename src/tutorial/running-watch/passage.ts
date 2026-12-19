@@ -5,10 +5,10 @@ import { rateStops } from "./score.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import type { Cue, CueId, Passage } from "./score.ts";
 
-/** One reversible document clock. A prose-only cue consumes just the space
- * of its paragraph. The act interval is independent of viewport size. */
 export type EssayPause = "definition" | "recall" | undefined;
 
+/** One reversible document clock. A prose-only cue consumes just the space
+ * of its paragraph. The act interval is independent of viewport size. */
 export function passageGeometry(passage: Passage, heights: readonly number[], height: number,
   compareEdges: boolean | "essay" = false) {
   const { read, act } = documentPassageCadence(height);

@@ -20,3 +20,8 @@ export function rectangles(r: RunReading, count: number) {
 export function rectanglePath(g: Plot, start: number, end: number, height: number) {
   return `M${g.at(start, 0)} V${g.y(height)} H${g.x(end)} V${g.y(0)} Z`;
 }
+
+// Round outwards so both the text and the graph still enclose the true distance.
+export function displayedBounds({ low, high }: ReturnType<typeof rectangles>) {
+  return { lower: (Math.floor(low * 100) / 100).toFixed(2), upper: (Math.ceil(high * 100) / 100).toFixed(2) };
+}

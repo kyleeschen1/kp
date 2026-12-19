@@ -43,6 +43,40 @@ then use it as one step in a larger argument.
 
 ## One explanation at two resolutions
 
+### Try the two readings
+
+[Read the watch from the beginning](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay).
+First, just scroll. At the first rectangle, do you know why a question
+about average speed has become a question about distance? At the end of
+the cancellation the opening graph returns. What can you see in it now?
+
+[Return to the shaded minute](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=1).
+Choose **Why area?** and scroll. Follow the height and width into the
+product. Watch the seconds cancel. The bands along the curve show the
+gap between the lower and upper estimates. Choose **Back to the minute**
+or press Escape. Does the next second make more sense?
+
+* [Open the explanation during a change](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437).
+  Select **Why area?** here, then go back. The partly shaded area and
+  its sentence should still be there. A fresh link to the excursion
+  starts its explanation from the beginning.
+* [Read without motion](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&mode=text&attention=essay).
+  Expand **Why area?** in the essay. Compare the bounds calculated with
+  four and 128 intervals. Read the argument straight through.
+* [Compare the short captions](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=cinema).
+  Where does additional prose support the thought? Where does it slow you down?
+
+The [shared prose](../../../src/tutorial/running-watch/essay-copy.ts)
+feeds the moving and text readings. The [closer look](../../../src/tutorial/running-watch/closer.ts)
+borrows the watch’s plot and measured KaTeX compositor. The original
+cue stays fixed during the excursion. The return includes the offset
+within the cue, which distinguishes reading a premise from acting on it.
+The [rectangles](../../../src/tutorial/running-watch/essay-strips.ts)
+use the run’s interval extrema. Their displayed bounds round outwards.
+Check this exemplar with `npm run visual:running-watch -- --grep essay`.
+
+### Scope of this experiment
+
 **Approved through visual review.** Test one correspondence in the first bracket
 of the [cinematic watch](#bring-the-strips-together). Can a reader see
 why comparing areas answers a question about average speed, open that
@@ -130,7 +164,7 @@ and evidence URLs, later passages, and a single composition across widths.
 No split view, forced interaction, new site, global difficulty control,
 adaptive engine, new visual system or catalog migration.
 
-After approval, use a scoped Theseus contract. Commit the connected
+Use a scoped Theseus contract. Commit the connected
 reading and optional expansion separately with their checks. The second
 can be removed while keeping the first. Allow local prose, measurement,
 history and accessibility repairs. Run `npm run test:running-watch` and

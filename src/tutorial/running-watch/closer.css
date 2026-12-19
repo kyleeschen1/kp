@@ -1,0 +1,38 @@
+/* Keep the document as the only scroll owner. During an excursion the
+   measured bracket occupies the same column and gets its own travel. */
+.rw-article[data-area-study] {
+  padding-bottom: 0;
+  > :not([data-passage="watch"]) { display: none; }
+  > [data-passage="watch"] { height: calc(100dvh + var(--area-travel)); }
+  > [data-passage="watch"]::after { display: none; }
+}
+.rw-pin[data-essay] {
+  &:not([data-cue="minute"]) button[data-why-area] { display: none; }
+  button[data-why-area] { color: var(--color-ink); text-decoration: underline; }
+  button[data-area-back]:not([hidden]) { display: block; margin-inline: auto; }
+  .rw-essay-prose[hidden] { display: none; }
+  .rw-expression[data-origin="pace"] { left: var(--pace-x); top: var(--pace-y); }
+  .rw-expression[data-origin="elapsed"] { left: var(--elapsed-x); top: var(--elapsed-y); }
+  &[data-area-step] {
+    .rw-film, .rw-plot [data-mark="steady-total"] { display: none; }
+    .rw-stage [data-mark] { cursor: auto; }
+    .rw-stage .fill.range { fill-opacity: .12; color: var(--rw-middle); }
+    .rw-stage .fill.band { fill-opacity: .48; color: var(--rw-middle); }
+    .rw-stage .partitions { stroke: var(--rw-middle); stroke-width: .75; }
+    .rw-notation [data-kp-semantic-entity-id="per-second"],
+    .rw-notation [data-kp-semantic-entity-id="unit-second"] { position: relative; }
+  }
+  /* The moving units cross the baseline. The old ticks would read as
+     exponents attached to the factors during this handoff. */
+  &[data-area-step="product"]:has([data-step="measure"][data-live="material-scene"])
+    .rw-plot text[data-mark^="steady-"] { visibility: hidden; }
+  &[data-area-step="units"] [data-step="measure"][data-live="target-native"] [data-endpoint="target"]
+    :is([data-kp-semantic-entity-id="per-second"], [data-kp-semantic-entity-id="unit-second"])::after {
+    content: ""; position: absolute; width: 150%; height: 1px; left: -25%; top: 50%;
+    background: var(--rw-out); transform: rotate(-55deg) scaleX(var(--area-cancel));
+    transform-origin: center;
+  }
+  &:is([data-area-step="bounds"], [data-area-step="refine"]) .rw-answer {
+    bottom: calc(var(--math-height) * .5);
+  }
+}

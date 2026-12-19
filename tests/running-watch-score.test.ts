@@ -11,8 +11,32 @@ import { amount, pairDigits, seconds } from "../src/tutorial/running-watch/plot.
 import { watchScales } from "../src/tutorial/running-watch/minute-graph.ts";
 import { compareStrips } from "../src/tutorial/running-watch/cinema-pair.ts";
 import { rectangles } from "../src/tutorial/running-watch/essay-strips.ts";
+import { areaClock, distanceBounds } from "../src/tutorial/running-watch/closer-score.ts";
 import { cancellationGuide, returnThought } from "../src/tutorial/running-watch/guidance.ts";
 import { watchLights } from "../src/tutorial/running-watch/lighting.ts";
+
+test("the area excursion is reversible and every displayed interval still contains the true distance", () => {
+  const clock = areaClock(620);
+  const r = watchFrame("minute", 1).reading;
+  const counts = new Set<number>();
+  for (let y = 0; y <= clock.length; y += 10) {
+    const sample = clock.sample(y, false);
+    const reduced = clock.sample(y, true);
+    assert.ok(reduced.measure === undefined || reduced.measure === 0 || reduced.measure === 1);
+    assert.equal(reduced.id, sample.id);
+    if (sample.partition) {
+      const { cells } = sample.partition;
+      counts.add(cells.length);
+      const display = distanceBounds(sample.partition).split(" < distance < ").map(Number.parseFloat);
+      assert.ok(display[0]! <= r.distance && r.distance <= display[1]!);
+    }
+    clock.sample(clock.length, false);
+    assert.deepEqual(clock.sample(y, false), sample);
+  }
+  assert.deepEqual([...counts], [4, 8, 16, 32, 64, 128]);
+  assert.equal(clock.sample(clock.length, false).id, "finish");
+  assert.throws(() => clock.sample(NaN, false), RunningWatchGap);
+});
 
 test("the speed rectangles cover the minute and bound its distance without replacing the watch reading", () => {
   const r = watchFrame("minute", 1).reading;

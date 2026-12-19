@@ -69,7 +69,14 @@ function withDuration(formula: Formula, seconds: number): Formula {
   }));
 }
 
+const pace: Expression = [["steady-pace", "3"], "\\,", "\\frac{", ["metres", "\\mathrm{m}"],
+  "}{", ["per-second", "\\mathrm{s}"], "}"];
+const elapsed: Expression = [["elapsed", "2"], "\\,", ["unit-second", "\\mathrm{s}"]];
+const sides: Formula = [{ at: "pace", parts: pace }, { at: "elapsed", parts: elapsed }];
+const product = line(...pace, ["times", "\\times"], ...elapsed, ["is", "="], ["travelled", "6\\,\\mathrm{m}"]);
+
 export const transitions = {
+  measure: [sides, product],
   add: [accumulation, change],
   divide: [dimension, height],
   write: [height, quotient],

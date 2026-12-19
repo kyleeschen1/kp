@@ -27,7 +27,8 @@
     .rw-notation { visibility: hidden; }
     .rw-plot .mean.trace { stroke-dasharray: 5 4; }
   }
-  &[data-inspecting] .rw-guide { display: none; }
+  /* The hidden reading still owns the scroll distances on resize. */
+  &[data-inspecting] .rw-guide { position: absolute; inset-inline: 0; visibility: hidden; }
   &:not([data-inspecting]):is([data-essay="collect"], [data-essay="subtract"], [data-essay="cancel"]) .rw-answer {
     visibility: hidden;
   }

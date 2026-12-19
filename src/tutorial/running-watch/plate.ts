@@ -2,7 +2,7 @@ import { renderKpFocusDeckAnnotation } from "../focus-deck-annotation.ts";
 import { mountOverlapLabel, type Guidance } from "./guidance.ts";
 import { mountStripGraph } from "./strip-plate.ts";
 import { RunningWatchGap, runSpeed } from "../ftc-running-watch.ts";
-import { amount, fixed, pairDigits, plot, seconds, watchInk } from "./plot.ts";
+import { amount, fixed, pairDigits, plot, seconds, watchInk, type Ink } from "./plot.ts";
 import { drawMinute, placeOrigins, watchScales, type MinuteView } from "./minute-graph.ts";
 import { mountWatchNotation } from "./native.ts";
 import { rateAt, score, type Passage, type WatchFrame } from "./score.ts";
@@ -111,7 +111,7 @@ function result({ id, comparison: c, reading: r, illustration, p }: WatchFrame) 
   }
 }
 
-export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean) {
+export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean, withArea = false) {
   root.innerHTML = `<div class="rw-meter kp-annotation-plane">${metric("first")}
     <div class="rw-time"><svg class="rw-mini" viewBox="0 0 150 54"></svg><span class="rw-clock"></span></div>
     ${metric("second")}</div>
@@ -125,7 +125,8 @@ export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean)
   const ink = watchInk(graph);
   const single = passage.id === "one" ? mountStripGraph(root, graph, ink) : undefined;
   const notation = mountWatchNotation(surface, single ? ["add", "divide", "write", "approach", "recover"] : passage.id === "watch" ?
-    ["gather", "distribute", "cancel", "rates"] : ["bounds", "primes", "rates", "transfer", "cancel"]);
+    ["gather", "distribute", "cancel", "rates", ...withArea ? ["measure" as const] : []]
+    : ["bounds", "primes", "rates", "transfer", "cancel"]);
   const fitLabel = guided ? mountOverlapLabel(surface) : undefined;
   let scales: ReturnType<typeof watchScales>;
   return {
@@ -133,6 +134,13 @@ export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean)
     measure() {
       const { width, height } = graph.getBoundingClientRect();
       scales = watchScales(width, height);
+      if (withArea) {
+        const g = scales.steady;
+        surface.style.setProperty("--pace-x", `${g.x(.5)}px`);
+        surface.style.setProperty("--pace-y", `${g.y(1.5)}px`);
+        surface.style.setProperty("--elapsed-x", `${g.x(1)}px`);
+        surface.style.setProperty("--elapsed-y", `${g.y(3) - 22}px`);
+      }
       if (single) single.measure();
       else placeOrigins(surface, scales.curve);
       notation.invalidate();
@@ -156,6 +164,15 @@ export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean)
       }
       ink.finish();
       return notation.render(frame);
+    },
+    // A closer look temporarily owns the very same ink and compositor.
+    // The original reading is repainted on return, including an interrupted cue.
+    explainArea(frame: WatchFrame, measurement: number | undefined,
+      paint: (ink: Ink, graph: ReturnType<typeof watchScales>) => void) {
+      ink.start();
+      paint(ink, scales);
+      ink.finish();
+      notation.render(frame, measurement);
     },
     curve: () => scales.curve,
     scales: () => scales,

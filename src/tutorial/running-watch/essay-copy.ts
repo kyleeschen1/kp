@@ -1,4 +1,5 @@
 import { compareWindows, readingAt } from "../ftc-running-watch.ts";
+import { displayedBounds, rectangles } from "./essay-strips.ts";
 import { score, type minute } from "./score.ts";
 
 const c = compareWindows(score.time, score.width, score.short);
@@ -28,6 +29,25 @@ export const essay = {
   five: "Over ten seconds the two strips are mirror images. Equal areas bring the average back to its starting value. Look halfway through those ten seconds instead."
 } satisfies Record<typeof minute[number]["id"], string> & Record<"definition" | "shaded" | "difference" | "restore" | "recall", string>;
 export type Thought = keyof typeof essay;
+export const areaSteps = ["steady", "product", "units", "bounds", "refine", "finish"] as const;
+export type AreaStep = typeof areaSteps[number];
+
+export function areaEvidence(step: AreaStep) {
+  const count = step === "bounds" ? 4 : step === "refine" ? 128 : undefined;
+  if (!count) return "";
+  const { lower, upper } = displayedBounds(rectangles(r, count));
+  return `With ${count} equal intervals, the distance lies between ${lower} and ${upper} metres.`;
+}
+
+export const areaCopy: Record<AreaStep, string> = {
+  steady: "At a steady three metres per second, you cover three metres in the first second and another three in the next. Each column represents one of those seconds.",
+  product: "The two columns form a rectangle. Its height is your speed, three metres per second. Its width is two seconds. The same two numbers give you its area and the distance you ran.",
+  units: "The units tell you why this area measures distance. The seconds in the width cancel the seconds in the denominator of the speed. That leaves metres.",
+  bounds: "Back on your run, imagine holding your slowest speed in each interval. You’d count too little distance. Use your fastest speed and you’d count too much. The dark bands show the gap.",
+  refine: "Halve each interval. Now there’s less room for your speed to vary. Both the shaded area and the distance you ran lie between the two estimates. Watch the gap narrow.",
+  finish: "Your speed changes continuously. With short enough intervals we can make the gap as small as we like. The distance and the area fit between the same two totals. They must be equal."
+};
+
 export function isThought(id: string): id is Thought {
   return Object.hasOwn(essay, id);
 }

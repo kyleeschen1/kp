@@ -2,7 +2,7 @@
   "id": "task.kp.watch-resolution-20261219",
   "kind": "task",
   "title": "Read the watch at two resolutions",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "summary": "Approved connected main journey and optional area excursion through visual review.",
   "verification": [
@@ -44,6 +44,76 @@
       "scope": "focused",
       "checkedAt": "2026-12-19T23:39:43.929Z",
       "notes": "Checked phone and desktop positions, reversible definition, opening and return traces, actual strips, sign and unrolled prose."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"essay area\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:48:42.586Z",
+      "notes": "First browser assertion looked for a measure cue instead of the real minute parent. Corrected the selector and checked material ownership."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"essay area\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:48:44.544Z",
+      "notes": "Interrupted and settled parent return passed in Chromium."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:48:45.794Z",
+      "notes": "Firefox viewport remeasurement changed a y coordinate by 0.000016 px while the semantic moment was exact. Verify each control point to 3 decimal places plus exact progress and scrollY."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"ordinary inspection\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:48:46.919Z",
+      "notes": "Reproduced missing measurement while the paragraph was display none in Inspect. Preserve the measuring box, remeasure the restored parent and isolate the back control from the reading."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:48:48.199Z",
+      "notes": "All five Chromium and Firefox checks passed after repairs. Includes ordinary inspection, resize, keyboard and browser return, reverse, interrupted and reduced motion, both readings."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:48:49.790Z",
+      "notes": "44 passed including outward rounding and monotonic distance bounds."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:48:51.072Z",
+      "notes": "Watch sources and browser checks passed."
+    },
+    {
+      "command": "npm run visual:running-watch",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-12-19T23:51:36.278Z",
+      "notes": "34 passed with a single worker, including both Firefox and Chromium returns, text expansion with bounds, the earlier readers and the FTC learner surface."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:51:37.425Z",
+      "notes": "76 passed. The review is linked in the existing source, and the project orientation check passes."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T23:51:40.541Z",
+      "notes": "Checked the scoped two-package delivery and receipt closure."
     }
   ]
 }

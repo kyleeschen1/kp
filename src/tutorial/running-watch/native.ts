@@ -23,6 +23,7 @@ export type WatchInkFrame = Pick<Session, "links"> & { frames: readonly KpNative
 // All fixed motions are explicitly declared. The cancellation alone needs
 // an additional measured target in the current graph.
 const motion = {
+  measure: gatherMotion,
   gather: gatherMotion, distribute: distributeMotion, add: incrementMotion,
   divide: divideMotion, write: numeratorMotion, approach: limitMotion, recover: recoverMotion,
   bounds: boundsMotion, primes: derivativeMotion, rates: rateMotion, transfer: rateMotion
@@ -115,8 +116,8 @@ export function mountWatchNotation(surface: HTMLElement, steps: readonly Notatio
   return {
     fonts,
     invalidate() { retire(false); },
-    render(frame: WatchFrame) {
-      const moment = notationMoment(frame);
+    render(frame: WatchFrame, measurement?: number) {
+      const moment = measurement === undefined ? notationMoment(frame) : ["measure", measurement] as const;
       const name = moment?.[0];
       if (active !== name) {
         if (active) delete scenes.get(active)!.stage.dataset["live"];

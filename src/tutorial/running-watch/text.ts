@@ -27,8 +27,11 @@ export function textPassage(passage: Passage, story?: typeof import("./essay-cop
       definition: math(story.definition), difference: formula("cancel"),
       collect: formula("gather"), subtract: formula("distribute"), cancel: formula("cancel")
     };
+    const area = `<details class="rw-area-note"><summary>Why area?</summary>
+      ${story.areaSteps.map(step => `<p>${story.areaCopy[step]} ${story.areaEvidence(step)}</p>${step === "product" ? formula("measure") : ""}`).join("")}
+      <p>The distance in this minute is about ${n(r.distance)} metres.</p></details>`;
     return section(Object.keys(story.essay).filter(story.isThought).map(key =>
-      `<p>${story.essay[key]} ${story.storyEvidence[key] ?? ""}</p>${symbols[key] ?? ""}`
+      `<p>${story.essay[key]} ${story.storyEvidence[key] ?? ""}</p>${symbols[key] ?? ""}${key === "shaded" ? area : ""}`
     ).join(""));
   }
   switch (passage.id) {

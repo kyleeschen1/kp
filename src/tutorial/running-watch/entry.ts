@@ -3,6 +3,7 @@ import "./watch.css";
 import { renderLatexToHtml } from "../../rendering/katex-adapter.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import type { mountPassage } from "./reader.ts";
+import type { mountCloser } from "./closer.ts";
 import { teacherNotes, textAddress, textPassage, watchAddress } from "./text.ts";
 import { readEvidence } from "./evidence.ts";
 import { watchReading, watchNavigation } from "./navigation.ts";
@@ -71,6 +72,7 @@ export async function mountRunningWatch(root: HTMLElement) {
   const views: ReturnType<typeof mountPassage>[] = [];
   const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
   let navigation: ReturnType<typeof watchNavigation> | undefined;
+  let closer: ReturnType<typeof mountCloser> | undefined;
   let frame = 0;
   let measure = true;
   const fail = (cause: unknown) => {
@@ -97,6 +99,11 @@ export async function mountRunningWatch(root: HTMLElement) {
     frame = 0;
     if (signal.aborted) return;
     try {
+      if (closer?.active()) {
+        closer.paint(measure, reduced.matches);
+        measure = false;
+        return;
+      }
       if (measure) {
         const moment = navigation?.current();
         for (const view of views) view.layout(win.innerHeight);
@@ -130,12 +137,13 @@ export async function mountRunningWatch(root: HTMLElement) {
       const section = root.querySelector<HTMLElement>(`[data-passage="${passage.id}"]`)!;
       views.push(mountPassage(section, passage, passage.id === "watch" ? reading : undefined, lighting, cinema));
     }
+    if (essay) closer = (await import("./closer.ts")).mountCloser(views[0]!);
     // Force the real native poses to request their fonts before measuring.
     root.getBoundingClientRect();
     await doc.fonts.ready;
     draw();
     if (!signal.aborted) {
-      navigation = watchNavigation(root, views, signal, draw, fail, reading);
+      navigation = watchNavigation(root, views, signal, draw, fail, reading, closer);
       if (!signal.aborted) root.dataset["runningWatch"] = "ready";
       for (const view of views) view.fonts.subscribe(resize);
       win.addEventListener("scroll", schedule, { passive: true, signal });
