@@ -41,6 +41,8 @@
     "visual:matrix-reuse": "playwright test --config config/playwright/playwright.notebook-mathematics.config.ts --project=chromium --workers=1 --grep 'matrix reuse'",
     "visual:matrix-studio-trial": "node --disable-warning=ExperimentalWarning scripts/trial-matrix-studio.ts",
     "author:polynomial-accumulation": "node --disable-warning=ExperimentalWarning scripts/author-polynomial-accumulation.ts",
+    "typecheck:running-watch": "tsc --project config/typescript/tsconfig.running-watch.json",
+    "visual:running-watch": "playwright test --config config/playwright/playwright.running-watch.config.ts --workers=1",
     "test:running-watch": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/running-watch*.test.ts tests/tutorial-ftc-*.test.ts",
     "test:polynomial-accumulation": "node --disable-warning=ExperimentalWarning --test tests/polynomial-accumulation.test.ts tests/math-expression.test.ts",
     "typecheck:polynomial-accumulation": "tsc --project config/typescript/tsconfig.polynomial-accumulation.json",

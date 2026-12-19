@@ -23,6 +23,34 @@
       "scope": "focused",
       "checkedAt": "2026-12-19T00:02:57.738Z",
       "notes": "The speed trace and both windows share exact interval means and strip bounds. The finite and limit states are distinct. All 26 checks pass including independent area and trend checks, the original FTC tests and the 75 second turn. Focused TypeScript diagnostics clean."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:16:46.952Z",
+      "notes": "The first browser run rejected a nonuniform ink scale for the lower bound. Kept both bounds in text style to preserve their ink size and improve readability."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:16:47.972Z",
+      "notes": "Running watch and supporting renderer imports type check including the browser spec."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:16:48.755Z",
+      "notes": "29 focused watch and original FTC tests pass with shared geometry and identity checks."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:16:50.949Z",
+      "notes": "Chromium on the opt-in FTC address shows the two signed C copies reconvening on their measured shared area. Verified native endpoints, exclusive material ownership, direct seek, interruption and reversal across five transitions. First bracket and returning sign only. The single visual review remains ahead."
     }
   ]
 }

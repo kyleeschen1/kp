@@ -1,0 +1,49 @@
+import { documentPassageOperation } from "../../reader/app/document-passage-progress.ts";
+import { documentPassageCadence } from "../../reader/preparation/public-api.ts";
+import { sampleKpReaderScrollProgress } from "../../reader/runtime/continuous-scroll-clock.ts";
+import { RunningWatchGap } from "../ftc-running-watch.ts";
+import type { Cue, CueId, Passage } from "./score.ts";
+
+/** One reversible document clock. A prose-only cue consumes just the space
+ * of its paragraph. The act interval is independent of viewport size. */
+export function passageGeometry(passage: Passage, heights: readonly number[], height: number) {
+  const { read, act } = documentPassageCadence(height);
+  let cursor = 0;
+  const operation = documentPassageOperation(0, 1000);
+  const rows = passage.cues.map((source, i) => {
+    const cue: Cue = source;
+    const space = Math.ceil(heights[i] ?? 0);
+    if (!Number.isFinite(space) || space <= 0)
+      throw new RunningWatchGap("invalid-score", `No measured text for ${cue.id}.`);
+    const top = cursor;
+    const start = cue.action ? top + read : top;
+    const end = cue.action ? start + act : top;
+    cursor = end + space;
+    const geometry = { stops: [
+      { positionPx: start, progressPermille: 0 },
+      { positionPx: end, progressPermille: 1000 }
+    ] };
+    return { id: source.id, top, start, end, bottom: cursor, geometry };
+  });
+  return {
+    rows, length: cursor,
+    seek(id: CueId, p: number) {
+      const row = rows.find(item => item.id === id);
+      if (!row || !Number.isFinite(p) || p < 0 || p > 1)
+        throw new RunningWatchGap("invalid-position", `No such moment in ${id}.`);
+      return row.start === row.end ? row.top : operation.seek(row.geometry, p).position;
+    },
+    sample(y: number, reduced = false) {
+      if (!Number.isFinite(y)) throw new RunningWatchGap("invalid-position", "Missing document position.");
+      const i = rows.findIndex(row => y < row.bottom);
+      const index = i < 0 ? rows.length - 1 : i;
+      const row = rows[index]!;
+      const value = row.start === row.end ? 1 :
+        operation.fraction(sampleKpReaderScrollProgress(y, row.geometry) * 1000);
+      const stops = row.id === "opening" ? 2 : 1;
+      const p = reduced ? Math.round(value * stops) / stops : value;
+      return { id: row.id, index, p, value, release: reduced ? 0 :
+        Math.min(1, Math.max(0, (y - row.end) / (row.bottom - row.end))) };
+    }
+  };
+}

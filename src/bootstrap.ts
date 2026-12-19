@@ -88,9 +88,19 @@ async function bootstrap(): Promise<void> {
       await import("./main.ts");
       return;
     }
-    case "internal-studio-fallback":
+    case "internal-studio-fallback": {
+      // The watch uses the FTC address without booting an editor or a second
+      // popstate owner. The original tutorial retains its existing studio host.
+      const params = new URLSearchParams(window.location.search);
+      if (window.location.pathname === "/" && params.get("view") === "ftc-tutorial"
+          && params.get("lesson") === "running-watch") {
+        const watch = await import("./tutorial/running-watch/entry.ts");
+        registerPagehide(await watch.mountRunningWatch(root));
+        return;
+      }
       await mountDevelopmentToolbar();
       await import("./main.ts");
+    }
   }
 }
 
