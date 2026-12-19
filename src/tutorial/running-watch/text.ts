@@ -42,13 +42,18 @@ export function textPassage(passage: Passage) {
       ${formula("approach")}
       <p>The secant approaches the tangent. Its limiting slope is the rate of change of distance, the derivative of F.</p>
       ${formula("recover")}`);
-    case "two": return section(`
+    case "two": {
+      const other = readingAt(time, score.transfer.width);
+      return section(`
       <p>Back to ${time} seconds. Subtract the total before the last minute from the total so far.</p>
       ${formula("bounds", 0)}${formula("bounds")}
       <p>Now ask how fast the difference changes. Both edges advance one second per second. Each total gives back the speed at its own edge.</p>
       ${formula("rates")}
       <p>The minus inside the parentheses finds second ${r.start}. The other minus takes away the speed there, ${n(r.earlier)}, from the speed now, ${n(r.now)}. So D is falling by ${n(-r.distanceRate)} metres per second. The average has the same direction because we divide by a fixed ${width} seconds.</p>
-      <p>At ${r.turn} seconds, both speeds reach ${n(turn.now)}. Then the incoming speed overtakes the departing speed. The average reaches a minimum of ${n(turn.mean)} and rises back to ${n(ten.next.mean)} at ${ten.next.end} seconds.</p>`);
+      <p>At ${r.turn} seconds, both speeds reach ${n(turn.now)}. Then the incoming speed overtakes the departing speed. The average reaches a minimum of ${n(turn.mean)} and rises back to ${n(ten.next.mean)} at ${ten.next.end} seconds.</p>
+      <h2>${score.transfer.question}</h2>
+      <details><summary>Check your prediction</summary><p>The numbers to compare are ${n(other.now)} m/s at ${time} seconds and ${n(other.earlier)} m/s at ${other.start} seconds. This average is ${other.trend}.</p>${formula("transfer")}</details>`);
+    }
   }
 }
 

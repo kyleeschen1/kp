@@ -78,8 +78,20 @@ export function drawMinute(ink: Ink, scales: Scales, frame: WatchFrame) {
   if (id === "opening" || id === "puzzle") return drawReadings(ink, scales.opening, reading);
   if (id === "rectangle") return drawRectangle(ink, scales.steady, p);
   const g = scales.curve;
+  if (frame.illustration) {
+    const { start, end } = frame.illustration;
+    timeAxis(ink, g, start, end);
+    ink.path("overlap", "fill neutral", g.area(start, end, runSpeed));
+    for (const [name, t] of [["left-edge", start], ["right-edge", end]] as const)
+      edge(ink, g, name, t, "neutral", false);
+    for (let t = 10; t <= runDuration; t += 10) {
+      if (Math.abs(g.x(t) - g.x(start)) > 27 && Math.abs(g.x(t) - g.x(end)) > 23)
+        ink.tick(`setting-${t}`, g.x(t), g.y(0) + 20, String(t));
+    }
+    return;
+  }
   const { start, end } = reading;
-  const two = ["return", "endpoints", "minus", "predict", "turn", "rise"].includes(id);
+  const two = ["return", "endpoints", "minus", "predict", "turn", "rise", "setting", "explain"].includes(id);
   const h = id === "minute" || two ? 0 : comparison.h;
   const shift = id === "in" ? p * h : h;
   const removed = id === "in" ? 0 : id === "out" ? p * h : h;

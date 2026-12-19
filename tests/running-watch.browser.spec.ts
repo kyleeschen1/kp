@@ -176,3 +176,197 @@ test("the realized leveled roof keeps its area and gives the secant its actual s
     if (h === 0) expect(observed.labels[1]).toMatch(/Tangent/);
   }
 });
+
+test("a teacher can ask about the second watch before sharing any hints", async ({ page }, info) => {
+  test.skip(info.project.name !== "chromium");
+  await page.setViewportSize({width: 390, height: 844});
+  await open(page, "&cue=teacher");
+  const pin = page.locator('[data-passage="two"] .rw-pin');
+  await expect(pin).toHaveAttribute("data-cue", "teacher");
+  await expect(pin.locator(".rw-prompts h3:visible")).toContainText("thirty");
+  const right = pin.locator('[data-mark="right-edge-dot"]');
+  const fixed = await right.getAttribute("cx");
+  const start = await pin.locator('[data-mark="left-edge-dot"]').getAttribute("cx");
+  await page.screenshot({path: info.outputPath("question.png")});
+  for (const p of [0, .5, .9]) {
+    await seek(page, "setting", p);
+    await expect(pin.locator(".rw-meter")).not.toContainText(/↑|↓|rises|falls/);
+    await expect(pin.locator(".rw-scene[data-live]")).toHaveCount(0);
+    expect(await right.getAttribute("cx")).toBe(fixed);
+  }
+  await seek(page, "setting", 1);
+  await page.screenshot({path: info.outputPath("answer.png")});
+  await expect(pin.locator(".rw-answer")).toContainText("3.44 m/s in, 2.78 m/s out. The average rises.");
+  await expect(pin.locator(".rw-meter")).toContainText("2.94");
+  expect(Number(await pin.locator('[data-mark="left-edge-dot"]').getAttribute("cx"))).toBeGreaterThan(Number(start));
+  expect(await right.getAttribute("cx")).toBe(fixed);
+  await seek(page, "teacher", 0);
+  await expect(pin.locator(".rw-meter")).not.toContainText("2.94");
+});
+
+test("point at two different minuses, compare 70 with 72 and return in one step", async ({ page }, info) => {
+  await page.setViewportSize({ width: 1280, height: 850 });
+  await open(page, "&cue=turn&p=0.4");
+  const pin = page.locator('[data-passage="two"] .rw-pin');
+  const sign = (role: string) => pin.locator(`[data-live=target-native] [data-endpoint=target] [data-kp-semantic-entity-id="${role}"]`);
+  const original = await page.evaluate(() => scrollY);
+  const expectReturn = async () => {
+    await expect(pin).not.toHaveAttribute("role", "dialog");
+    await expect(pin).toHaveAttribute("data-time", "72");
+    await expect(pin).toHaveAttribute("data-progress", "0.4");
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(original);
+  };
+  await expect(pin.locator(".rw-choices")).toBeHidden();
+  await page.screenshot({ path: info.outputPath("inspect-start.png") });
+  await sign("offset").click();
+  await expect(pin).toHaveAttribute("data-inspecting", "earlier");
+  await expect(pin.locator(".rw-inquiry")).toContainText(/60.*72.*12/);
+  await page.keyboard.press("Escape");
+  await expectReturn();
+  await expect(pin.getByRole("button", { name: "Which time?" })).toBeFocused();
+  await sign("subtract").click();
+  await expect(pin).toHaveAttribute("data-inspecting", "remove");
+  await expect(pin.locator(".rw-inquiry")).toContainText(/3.56.*3.96/);
+  await expect(pin.locator('[data-mark="left-edge"]')).toHaveAttribute("data-selected", "remove");
+  await page.screenshot({ path: info.outputPath("outer.png") });
+  await pin.getByRole("button", { name: "Where did this come from?" }).click();
+  await expect(pin.locator(".rw-answer")).toContainText("−0.33 m");
+  await pin.getByRole("button", { name: "Earlier example" }).click();
+  await expect(pin).toHaveAttribute("data-observed-time", "70");
+  await expect(pin.locator(".rw-answer")).toContainText("−0.60 m");
+  await page.screenshot({ path: info.outputPath("then.png") });
+  await pin.getByRole("button", { name: "Use this instant" }).click();
+  await expect(pin).toHaveAttribute("data-observed-time", "72");
+  await pin.getByRole("slider").press("Home");
+  await expect(pin.locator(".rw-inquiry")).toContainText(/3.56.*3.96/);
+  await expect(pin.locator(".rw-answer")).toContainText("−0.40 m/s");
+  await page.goBack();
+  await expectReturn();
+  await page.goForward();
+  await expect(pin.locator(".rw-inquiry")).toContainText("At the limit");
+  await pin.getByRole("button", { name: "Resume" }).click();
+  await expectReturn();
+});
+
+test("touch evidence survives resize, reload and a fresh session without private text", async ({ browser }, info) => {
+  test.skip(info.project.name !== "chromium");
+  const mobile = { viewport: {width: 390, height: 844}, hasTouch: true };
+  const session = await browser.newContext(mobile);
+  let copied = "";
+  try {
+    const page = await session.newPage();
+    await page.addInitScript(() => {
+      // Force the copy-by-selection path. Keep the host clipboard intact.
+      Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true });
+    });
+    await open(page, "&cue=turn&p=0.4&note=my-private-guess");
+    const pin = page.locator('[data-passage="two"] .rw-pin');
+    const dialog = page.getByRole("dialog");
+    await pin.locator('[data-live=target-native] [data-endpoint=target] [data-kp-semantic-entity-id="subtract"]').tap();
+    await expect(dialog).toHaveAttribute("data-inspecting", "remove");
+    await dialog.getByRole("button", {name:"Where did this come from?"}).tap();
+    await dialog.getByRole("button", {name:"Earlier example"}).tap();
+    await dialog.getByRole("slider").press("ArrowLeft");
+    await expect(dialog.getByRole("slider")).toHaveValue("99");
+    await dialog.getByRole("button", {name:"Copy link"}).tap();
+    copied = await dialog.getByRole("textbox").inputValue();
+    expect(copied).toBe(page.url());
+    expect(copied).not.toMatch(/note|private|guess/);
+    await page.screenshot({path: info.outputPath("compare-phone.png")});
+    await expect(dialog.getByRole("button", {name:"Resume"})).toBeInViewport({ ratio: .99 });
+    await expect(dialog.getByRole("textbox")).toBeInViewport({ ratio: .99 });
+    await page.reload();
+    await expect(dialog).toHaveAttribute("data-observed-time", "70");
+    await expect(dialog.getByRole("slider")).toHaveValue("99");
+    await page.setViewportSize({ width: 910, height: 750 });
+    await expect(dialog.getByRole("slider")).toBeVisible();
+    await dialog.getByRole("button", {name:"Use this instant"}).tap();
+    await expect(dialog).toHaveAttribute("data-observed-time","72");
+    await expect(dialog.getByRole("slider")).toHaveValue("99");
+    await page.goBack();
+    await expect(pin).not.toHaveAttribute("role", "dialog");
+    await expect(pin).toHaveAttribute("data-time", "72");
+    await expect(pin.getByRole("button", {name:"Why subtract?"})).toBeFocused();
+    await healthy(page);
+  } finally { await session.close(); }
+  const clean = await browser.newContext(mobile);
+  try {
+    const page = await clean.newPage();
+    await page.goto(copied);
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toHaveAttribute("data-observed-time","70");
+    await expect(dialog).toHaveAttribute("data-time","72");
+    await expect(dialog.getByRole("slider")).toHaveValue("99");
+    await dialog.getByRole("button", { name: "Resume" }).tap();
+    await expect(page.locator('[data-passage="two"] .rw-pin')).toHaveAttribute("data-progress", "0.4");
+    await expect(page.getByRole("button",{ name:"Why subtract?" })).toBeFocused();
+    await page.screenshot({path: info.outputPath("resumed-phone.png")});
+    await healthy(page);
+  } finally { await clean.close(); }
+});
+
+test("a shared edge asks which meaning to follow and a keyboard can leave mid-motion", async ({page}, info) => {
+  test.skip(info.project.name !== "chromium");
+  await open(page, "&cue=turn&p=0.4");
+  const pin = page.locator('[data-passage="two"] .rw-pin');
+  const choices = pin.locator(".rw-choices");
+  await pin.locator('[data-mark="left-edge-dot"]').click();
+  await expect(choices).toBeVisible();
+  await expect(choices.getByRole("button", { name: "Why subtract?" })).toBeFocused();
+  await expect(choices.getByRole("button", { name: "Left edge" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(choices).toBeHidden();
+  await expect(pin.locator("[data-choose]")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(choices).toBeVisible();
+  await choices.getByRole("button", { name: "Left edge" }).press("Enter");
+  await expect(pin).toHaveAttribute("data-inspecting","lower");
+  await expect(pin.locator(".rw-inquiry")).toContainText("Second 12");
+  await expect(pin.locator("button[data-compare]")).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(pin.locator("[data-copy]")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(pin.locator("[data-choose]")).toBeFocused();
+  await expect(pin).toHaveAttribute("data-time","72");
+  await seek(page, "cancel", .5);
+  const source = page.locator('.rw-pin[data-cue="cancel"]');
+  const before = await owner(page, "cancel", "material-scene");
+  const shared = source.getByRole("button", {name:"Shared area"});
+  await shared.press("Enter");
+  await expect(source).toHaveAttribute("data-inspecting","common");
+  await expect(source.locator("[data-mark=overlap]")).toHaveAttribute("data-selected","common");
+  await expect(source.locator('[data-kp-equation-material-semantic-entity-id$="common"][data-selected]').first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(shared).toBeFocused();
+  expect(await owner(page, "cancel", "material-scene")).toEqual(before);
+  await healthy(page);
+});
+
+test("a subpixel address holds exactly until the next scroll and stale links offer a way back", async ({page}, info) => {
+  test.skip(info.project.name !== "chromium");
+  const p = "0.41321";
+  await open(page, "&cue=turn&p=" + p);
+  const pin = page.locator('[data-passage="two"] .rw-pin');
+  const plotted = () => page.evaluate(() => new Promise(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))));
+  await plotted();
+  await expect(pin).toHaveAttribute("data-progress", p);
+  await pin.getByRole("button",{name:"Why subtract?"}).click();
+  const address = new URL(page.url());
+  expect(address.searchParams.get("p")).toBe(p);
+  await page.keyboard.press("Escape");
+  await expect(pin).not.toHaveAttribute("role","dialog");
+  await plotted();
+  await expect(pin).toHaveAttribute("data-progress",p);
+  await page.evaluate(() => scrollBy(0, 9));
+  await expect(pin).not.toHaveAttribute("data-progress",p);
+  for (const key of ["rev", "from", "part", "mode"]) {
+    const stale = new URL(address);
+    stale.searchParams.set(key, key === "mode" ? "text" : "missing");
+    await page.goto(stale.href);
+    await expect(page.getByRole("alert")).toHaveAttribute("data-problem","stale-reference");
+    await expect(page.locator(".rw-stage")).toHaveCount(0);
+  }
+  await page.getByRole("link", {name: "Read the text version"}).click();
+  await expect(page.locator("[data-running-watch]")).toHaveAttribute("data-running-watch", "text");
+});

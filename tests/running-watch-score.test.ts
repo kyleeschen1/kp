@@ -17,7 +17,9 @@ test("cue and correspondence identities stay distinct through both subtractions"
   for (const cue of allCues) {
     const frame = watchFrame(cue.id, .5);
     assert.equal(frame.cue, cue);
-    assert.ok(frame.refs.length > 0);
+    // The unassisted teacher question must withhold authored emphasis.
+    if (frame.illustration) assert.deepEqual(frame.refs, []);
+    else assert.ok(frame.refs.length > 0);
   }
   assert.throws(() => cueById("absent"), RunningWatchGap);
   assert.throws(() => watchFrame("opening", NaN), RunningWatchGap);

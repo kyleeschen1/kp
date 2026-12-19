@@ -54,6 +54,13 @@ const limiting = line(["limit", "\\lim_{h\\to 0}"], ...ratio(...added.map(part =
   part === variable ? ["limit-x", "x"] as const : part)), ...speed);
 const derivative = line(["f", "F"], ["prime", "^{\\prime}"], ["open", "("], ["limit-x", "x"], ["close", ")"], ...speed);
 
+function withDuration(formula: Formula, seconds: number): Formula {
+  return formula.map(expression => ({ ...expression,
+    parts: expression.parts.map(part => typeof part !== "string" && part[0] === "duration"
+      ? ["duration", String(seconds)] : part)
+  }));
+}
+
 export const transitions = {
   add: [accumulation, change],
   divide: [dimension, height],
@@ -64,12 +71,15 @@ export const transitions = {
   distribute: [grouped, expanded],
   cancel: [expanded, difference],
   bounds: [integral, totals],
-  rates: [totals, rates]
+  rates: [totals, rates],
+  transfer: [withDuration(totals, score.transfer.width), withDuration(rates, score.transfer.width)]
 } satisfies Record<string, readonly [Formula, Formula]>;
 
 export type NotationStep = keyof typeof transitions;
 export function notationMoment({ id, p }: WatchFrame): [NotationStep, number] | undefined {
   switch (id) {
+    case "setting": return p === 1 ? ["transfer", 1] : undefined;
+    case "explain": return ["transfer", 1];
     case "total": return ["add", 0];
     case "increment": return ["add", p];
     case "zoom": return p === 1 ? ["divide", 0] : ["add", 1];

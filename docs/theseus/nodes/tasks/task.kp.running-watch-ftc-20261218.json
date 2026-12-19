@@ -100,6 +100,97 @@
       "scope": "focused",
       "checkedAt": "2026-12-19T00:28:02.182Z",
       "notes": "Reconstructed the drawn area at four stages of leveling and read slopes from actual SVG geometry. Chromium verifies finite strip removal at the limit and single paint ownership in division. The theorem, signed extension and other direction can also be read without the animation runtime."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:14.597Z",
+      "notes": "A previous assumption forced authored focus onto the unassisted question. This must be the neutral exception."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:15.821Z",
+      "notes": "Parsing a comparison required narrowing the example to one of the two valid destinations."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"teacher\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:16.579Z",
+      "notes": "Teacher result referenced an unavailable frame. The observed illustration now supplies that state."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"different minuses\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:17.336Z",
+      "notes": "Choices intercepted native formula clicks because the menu display style won over hidden. Closed menus now leave hit testing."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"different minuses\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:18.067Z",
+      "notes": "A direct visit from the third bracket needed the measured common label from the split. The cancellation now includes its own dependencies."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep \"different minuses\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:18.780Z",
+      "notes": "Firefox measured an incoming parenthesis touching the moving lower bound. Both bounds now arrive before their enclosures."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep \"different minuses|document clock\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:19.538Z",
+      "notes": "Firefox measured an outgoing parenthesis in the path of the compact derivative. The same x now moves between the two enclosures after release."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"touch evidence\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:20.264Z",
+      "notes": "A resize retained frozen clone typography. Retire old layer owners before painting from the new measurements."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"shared edge\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:21.131Z",
+      "notes": "The keyboard assertion selected both the watch readout and its comparison control. Narrowed the locator to the actual button."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:21.828Z",
+      "notes": "The score, host, typed addressing, new interactions and focused test suite typecheck."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:22.519Z",
+      "notes": "34 checks pass including every supported target, the finite and limit detour, malformed addresses and the second setting."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"subpixel address|touch evidence|shared edge\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:23.247Z",
+      "notes": "Phone taps, resize, keyboard, clean session, fresh evidence, exact subpixel return and stale link recovery pass."
+    },
+    {
+      "command": "npm run visual:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:46:33.882Z",
+      "notes": "The learner can distinguish time lookup from removal, vary a finite comparison through its limit and return to the original moment. Both Chromium and Firefox passed the 72 to 70 return. Chromium also passed touch, keyboard, resize, reload, stale evidence and the unassisted second watch. Full scoped command had 11 passes with only the dedicated return case scheduled on Firefox."
     }
   ]
 }

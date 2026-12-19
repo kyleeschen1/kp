@@ -4,12 +4,16 @@ import { focusRefs, type WatchTarget } from "./attention.ts";
 export const score = {
   id: "running-watch", revision: 1, source: "quadratic-run.1",
   title: "Why is my average speed falling when I’m speeding up?",
-  time: 70, width: 60, short: 1, long: 10, close: 5
+  time: 70, width: 60, short: 1, long: 10, close: 5,
+  transfer: {
+    width: 30,
+    question: "Another watch remembers just thirty seconds. At second 70, is its average rising or falling?"
+  }
 } as const;
 
 export type WatchMotion = "readouts" | "steady" | "area" | "arrive" | "leave" | "gather" |
   "accumulate" | "add" | "enlarge" | "level" | "divide" | "write" | "secant" | "shorten" | "approach" | "recover" |
-  "distribute" | "cancel" | "widen" | "narrow" | "bounds" | "rates" | "turn" | "overtake";
+  "distribute" | "cancel" | "widen" | "narrow" | "bounds" | "rates" | "turn" | "overtake" | "setting";
 
 export interface Cue {
   readonly id: string;
@@ -91,6 +95,7 @@ export const one = [
     focus: ["limit"], action: "recover" }
 ] as const satisfies readonly Cue[];
 
+const other = readingAt(score.time, score.transfer.width);
 export const back = [
   { id: "return", question: "Back to second 70. Why is the average falling?",
     copy: "We just found the rate at one moving edge. The watch has two. Call the distance in the last minute D.",
@@ -109,7 +114,16 @@ export const back = [
     focus: ["upper", "lower"], action: "turn" },
   { id: "rise", question: "Keep going.",
     copy: "The right edge overtakes the left. The average starts rising. Its lowest point was at second 75.",
-    focus: ["upper"], action: "overtake" }
+    focus: ["upper"], action: "overtake" },
+  { id: "teacher", question: score.transfer.question,
+    copy: "It’s the same run. The graph shows the original minute. Point to the evidence for your prediction before you scroll.",
+    focus: [] },
+  { id: "setting", question: "Change just the watch.",
+    copy: "Keep the clock at second 70. Slide the start of the interval to its new position. Then compare the two heights.",
+    focus: [], action: "setting" },
+  { id: "explain", question: "Same runner, different answer.",
+    copy: `The ${other.width}-second average is ${other.trend}. This time it’s the speed at second ${other.start} that matters. Both watches see the same speed now.`,
+    focus: ["upper", "lower"] }
 ] as const satisfies readonly Cue[];
 
 export const passages = [
@@ -140,12 +154,20 @@ export function watchFrame(id: CueId, progress: number) {
   const t = id === "opening" ? interpolate(width, time, p)
     : id === "turn" ? interpolate(time, turn, p)
     : id === "rise" ? interpolate(turn, time + long, p) : time;
-  const reading = readingAt(t, width);
+  const switching = id === "teacher" || id === "setting" && p < 1;
+  const transfer = id === "explain" || id === "setting" && !switching;
+  // Only the illustration interpolates. No trend or average belongs to a
+  // setting that changes during the comparison.
+  const reading = readingAt(t, transfer ? score.transfer.width : width);
+  const illustration = switching ? {
+    start: interpolate(time - width, time - score.transfer.width, id === "teacher" ? 0 : p), end: time
+  } : undefined;
   const h = id === "ten" ? interpolate(short, long, p)
     : id === "five" ? interpolate(long, close, p) : short;
-  const focus: readonly WatchTarget[] = id === "opening" && t >= 65 ? ["average"]
+  const focus: readonly WatchTarget[] = transfer ? ["upper", "lower"] : id === "opening" && t >= 65 ? ["average"]
     : id === "cancel" && p >= 0.7 ? ["incoming", "outgoing"] : cue.focus;
-  return { id, cue, p, reading, comparison: compareWindows(t, width, h), focus, refs: focus.flatMap(focusRefs) };
+  return { id, cue, p, reading, illustration, comparison: compareWindows(t, reading.width, h),
+    focus, refs: focus.flatMap(focusRefs) };
 }
 
 export type WatchFrame = ReturnType<typeof watchFrame>;

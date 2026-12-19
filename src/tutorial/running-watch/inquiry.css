@@ -1,0 +1,51 @@
+.rw-tools { position: relative; z-index: 2; min-height: 2.25rem; }
+.rw-pin .rw-tools [hidden], .rw-pin .rw-inquiry[hidden] { display: none; }
+.rw-tools button {
+  border: 0; background: none; padding: .4rem .5rem; text-underline-offset: .22rem;
+  font-size: .88rem; line-height: 1.45; color: var(--color-muted);
+}
+.rw-tools button:hover, .rw-tools button:focus-visible, .rw-tools [aria-pressed=true],
+.rw-tools [data-resume], .rw-tools [data-compare] { color: var(--rw-in); text-decoration: underline; }
+.rw-picks, .rw-examples, .rw-actions, .rw-slider {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+}
+.rw-tools .rw-choices:not([hidden]) {
+  position: absolute; bottom: 100%; width: min(17rem, 100%); padding: .5rem;
+  background: var(--color-paper); border: 1px solid var(--rw-faint); box-shadow: 0 4px 18px var(--color-shadow);
+  display: grid; grid-template-columns: repeat(2, 1fr);
+}
+.rw-choices button { color: var(--color-ink); }
+.rw-controls { text-align: center; }
+.rw-actions { padding-top: .3rem; }
+.rw-actions span { font-size: .85rem; }
+.rw-slider { font-size: .88rem; gap: .75rem; }
+.rw-slider span { width: 3.6rem; text-align: left; }
+.rw-slider input { accent-color: var(--rw-in); margin: 0; width: 50%; min-height: 2rem; cursor: pointer; }
+.rw-copy { font: inherit; font-size: .82rem; width: 92%; }
+.rw-inquiry { grid-area: 1/1; align-self: center; padding-bottom: .85rem; }
+.rw-inquiry h3 { font-size: var(--kp-document-heading-size); }
+.rw-inquiry p { font-size: var(--kp-document-body-size); line-height: 1.55; }
+.rw-pin[data-inspecting] .rw-cue { visibility: hidden; }
+.rw-pin[data-inspecting] .rw-next { display: none; }
+.rw-pin[data-inspecting] .kp-caption-frame::before, .rw-pin[data-inspecting] .kp-caption-frame::after {
+  border-color: color-mix(in srgb,var(--rw-in) 70%, transparent);
+}
+html[data-watch-inspecting] { overflow-y: hidden; }
+.rw-scene[data-live=target-native] [data-endpoint=target] [data-kp-semantic-entity-id],
+.rw-scene[data-live=source-native] [data-endpoint=source] [data-kp-semantic-entity-id] { pointer-events: auto; cursor: pointer; }
+.rw-stage:not([data-cue=teacher], [data-cue=setting]) :is(.rw-metric, svg [data-mark]:not(.grid, .base, .trace)) { cursor: pointer; }
+.rw-plot path[data-selected] { stroke-width: 3; }
+.rw-plot .fill[data-selected] { fill-opacity: .52; stroke: currentColor; stroke-width: 1; opacity: 1; }
+.rw-plot text[data-selected], .rw-plot circle[data-selected] { opacity: 1; fill: var(--rw-in); }
+.rw-plot .leaving[data-selected] { opacity: 1; fill: var(--rw-out); }
+.rw-plot .edge.leaving[data-selected] { fill: none; stroke: var(--rw-out); }
+.rw-notation [data-selected], .rw-meter [data-selected], .rw-agreement [data-selected] {
+  background-color: var(--color-selection); box-shadow: 0 0 0 2px var(--color-selection);
+}
+@media (max-width: 380px) {
+  .rw-tools button { padding-inline: .35rem; font-size: .82rem; }
+}
+@media (max-height: 720px) {
+  html[data-watch-inspecting] { overflow-y: auto; }
+  .rw-controls button, .rw-actions { padding-block: .25rem; }
+}

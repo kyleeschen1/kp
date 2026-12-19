@@ -5,6 +5,7 @@
 @import "../../reader/app/document-theater.css";
 @import "../focus-deck-typography.css";
 @import "./plate.css";
+@import "./inquiry.css";
 
 html:has([data-running-watch]) {
   background: var(--color-paper);
@@ -35,7 +36,7 @@ html:has([data-running-watch]) {
 .rw-article :is(h1, h2, h3, p) { margin: 0; }
 .rw-article :is(h1, h2, h3) { font-weight: var(--kp-document-heading-weight); text-wrap: balance; }
 .rw-article :is(h2, h3) { line-height: var(--kp-document-heading-leading); }
-.rw-article :is(button, a, summary) { font: inherit; color: inherit; cursor: pointer; }
+:where(.rw-article) :is(button, a, summary) { font: inherit; color: inherit; cursor: pointer; }
 .rw-article :focus-visible { outline: 2px solid var(--rw-in); outline-offset: 4px; }
 .rw-intro, .rw-prose { padding-inline: var(--edge); }
 .rw-intro { padding-block: clamp(1.1rem, 6svh, 4rem) 2rem; }

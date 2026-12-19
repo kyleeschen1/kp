@@ -13,6 +13,45 @@ function route(track: KpNativeKatexPaintMeasuredSceneTrack, variant: "direct" | 
   }).selected;
 }
 
+/** Complete each bound's travel before its function and parentheses
+ * enclose it. The bottom expression stays together and arrives second. */
+export const boundsMotion = createKpNativeKatexTrackProjection({
+  id: "watch.bound-into-evaluation",
+  project({ tracks, target }) {
+    const lower = new Set(["start", "offset", "duration"]);
+    const first = new Set(["now-function", "right-open", "right-close"]);
+    return tracks.map(track => {
+      const id = target.atoms.find(atom => atom.id === track.targetAtomId)?.semanticEntityId;
+      if (track.lifecycle === "eliminate")
+        return { ...track, sampleOpacityProgress: (p: number) => interval(p, 0, .15) };
+      if (track.lifecycle === "introduce") return {
+        ...track, sampleOpacityProgress: (p: number) =>
+          id && first.has(id) ? interval(p, .42, .58) : interval(p, .79, .96)
+      };
+      const later = !!id && lower.has(id);
+      return { ...track, motionPath: route(track, "direct"),
+        sampleProgress: (p: number) => later ? interval(p, .25, .79) : interval(p, .12, .42) };
+    });
+  }
+});
+
+/** In the compact derivative the same x leaves its parentheses and
+ * enters a new pair. Clear the old enclosure before moving its contents. */
+export const recoverMotion = createKpNativeKatexTrackProjection({
+  id: "watch.enclosure-change",
+  project({ tracks }) {
+    return tracks.map(track => {
+      if (track.lifecycle === "eliminate") return {
+        ...track, sampleOpacityProgress: (p: number) => interval(p, 0, .22)
+      };
+      if (track.lifecycle === "introduce") return {
+        ...track, sampleOpacityProgress: (p: number) => interval(p, .78, .99)
+      };
+      return { ...track, motionPath: route(track, "direct"), sampleProgress: (p: number) => interval(p, .22, .78) };
+    });
+  }
+});
+
 /** A paused formula should not read ΔF = h or present a finite average
  * as an instantaneous speed. Separate departure, construction and claim. */
 export const divideMotion = createKpNativeKatexTrackProjection({

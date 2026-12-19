@@ -1,9 +1,10 @@
+import { syncKpEquationMaterialLayer } from "../../rendering/equation-material-layer-dom.ts";
 import { createKpEquationFontReadiness } from "../../rendering/equation-font-readiness.ts";
 import { observeKpNativeKatexRenderedScene } from "../../rendering/native-katex-rendered-scene.ts";
 import {
   compileKpCanonicalNativeKatexScenePlan, createKpCanonicalNativeKatexSceneSession
 } from "../../rendering/native-katex-scene-compositor.ts";
-import { divideMotion, limitMotion } from "./quotient-motion.ts";
+import { boundsMotion, divideMotion, limitMotion, recoverMotion } from "./quotient-motion.ts";
 import { returnToOverlap } from "./cancellation.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { notationMoment, putFormula, transitions, type NotationStep } from "./notation.ts";
@@ -15,7 +16,11 @@ type Session = ReturnType<typeof createKpCanonicalNativeKatexSceneSession>;
  * The reader's measured compositor owns every atom, path and endpoint handoff. */
 export function mountWatchNotation(surface: HTMLElement, steps: readonly NotationStep[]) {
   const doc = surface.ownerDocument;
-  const scenes = new Map(steps.map(name => {
+  // The cancellation flies back to the native C on the graph. A reader can
+  // recall that result from a different passage, without playing the split.
+  const poses = new Set(steps);
+  if (poses.has("cancel")) poses.add("gather");
+  const scenes = new Map([...poses].map(name => {
     const stage = doc.createElement("div");
     stage.className = "rw-scene";
     stage.dataset["step"] = name;
@@ -48,10 +53,14 @@ export function mountWatchNotation(surface: HTMLElement, steps: readonly Notatio
         fontReadiness: fonts, includeHiddenPaint: true,
         semanticEntityId: `watch.${name}`, presentationGroupId: `group.watch.${name}`
       });
+      const common = scenes.get("gather")?.stage.querySelector<HTMLElement>('[data-origin="common"]');
+      if (name === "cancel" && !common)
+        throw new RunningWatchGap("missing-target", "Cancellation requires the shared region on the graph.");
       const plan = compileKpCanonicalNativeKatexScenePlan({
         source: observe("source"), target: observe("target"),
-        trackProjection: name === "cancel"
-          ? returnToOverlap(surface.querySelector<HTMLElement>('[data-origin="common"]')!)
+        trackProjection: name === "cancel" && common
+          ? returnToOverlap(common)
+          : name === "bounds" ? boundsMotion : name === "recover" ? recoverMotion
           : name === "divide" ? divideMotion : name === "approach" ? limitMotion : undefined,
         relations: name === "gather" ? [{
           id: "shared-distance", relation: "split", sourceEntityIds: ["common"],
@@ -71,11 +80,16 @@ export function mountWatchNotation(surface: HTMLElement, steps: readonly Notatio
     }
   }
   function retire(dispose: boolean) {
-    for (const playback of sessions.values()) playback.session.retire({
-      kind: "native-katex-paint-preserving-retirement",
-      reason: dispose ? "surface-disposed" : "measurement-invalidated",
-      structuralSuccession: "retire-preserving-paint"
-    });
+    for (const [step, playback] of sessions) {
+      playback.session.retire({
+        kind: "native-katex-paint-preserving-retirement",
+        reason: dispose ? "surface-disposed" : "measurement-invalidated",
+        structuralSuccession: "retire-preserving-paint"
+      });
+      // Clones freeze their computed typography. Release them with the old
+      // measurements before the new playhead is painted in this same frame.
+      syncKpEquationMaterialLayer({ stage: scenes.get(step)!.stage, owners: [] });
+    }
     sessions.clear();
     last = undefined;
   }
@@ -92,12 +106,9 @@ export function mountWatchNotation(surface: HTMLElement, steps: readonly Notatio
       }
       if (!moment || last === moment[1]) return;
       const [step, p] = moment;
-      const { stage, roots } = scenes.get(step)!;
       const owner = prepare(step).session.apply(p).visualOwner;
+      const { stage } = scenes.get(step)!;
       stage.dataset["live"] = owner;
-      for (const [i, root] of roots.entries()) {
-        root.style.pointerEvents = owner === (i ? "target-native" : "source-native") ? "auto" : "none";
-      }
       last = p;
     },
     dispose() { retire(true); fonts.dispose(); }

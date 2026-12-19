@@ -4,7 +4,7 @@ import { RunningWatchGap, runSpeed } from "../ftc-running-watch.ts";
 import { amount, fixed, plot, seconds, watchInk } from "./plot.ts";
 import { drawMinute, placeOrigins, watchScales } from "./minute-graph.ts";
 import { mountWatchNotation } from "./native.ts";
-import type { Passage, WatchFrame } from "./score.ts";
+import { score, type Passage, type WatchFrame } from "./score.ts";
 
 const metric = (name: string) => `<div class="rw-metric" data-metric="${name}">
   ${renderKpFocusDeckAnnotation({ entityId: name, text: name, role: "meta" })}
@@ -32,17 +32,21 @@ function watchMeter(root: HTMLElement) {
   const tick = (value: string) => setText(middle, value);
   const graph = root.querySelector<SVGSVGElement>(".rw-mini")!;
   const ink = watchInk(graph);
-  return { a, b, tick, paint(frame: WatchFrame) {
+  return { a, b, tick, paint(frame: WatchFrame, enlarged: boolean) {
     const { id, reading: r, comparison: c, p } = frame;
     const comparing = id === "ten" || id === "five";
     root.dataset["compare"] = String(comparing);
-    if (comparing) {
+    if (frame.illustration) {
+      a("Time now", String(r.end), "s");
+      tick("");
+      b("Other watch", String(score.transfer.width), "s");
+    } else if (comparing) {
       a("Out", fixed(c.outgoing.area), "m", "leaving");
       b("In", fixed(c.incoming.area), "m", "entering");
-      tick(`${seconds(c.h)} s`);
+      tick(`${Number(c.h.toFixed(2))} s`);
       ink.start();
       for (const [name, x, interval] of [["leaving", 2, c.outgoing], ["entering", 82, c.incoming]] as const) {
-        const g = plot(name, 66, 48, [interval.start, interval.start + 10], [0, 4.5], x, 3);
+        const g = plot(name, 66, 48, [interval.start, interval.start + (enlarged ? score.short : score.long)], [0, 4.5], x, 3);
         ink.path(name, `fill ${name}`, g.area(interval.start, interval.end, runSpeed));
         ink.path(`${name}-roof`, `trace ${name}`, g.quadratic(interval.start, interval.end, runSpeed));
         ink.line(`${name}-base`, "base", x, 51, x + 66, 51);
@@ -64,7 +68,7 @@ function watchMeter(root: HTMLElement) {
   } };
 }
 
-function result({ id, comparison: c, reading: r, p }: WatchFrame) {
+function result({ id, comparison: c, reading: r, illustration, p }: WatchFrame) {
   switch (id) {
     case "opening":
     case "puzzle": return r.end < 65 ? "Your speed is climbing." : r.end === 65
@@ -82,6 +86,10 @@ function result({ id, comparison: c, reading: r, p }: WatchFrame) {
     case "ten": case "five": return c.change === 0
       ? `Same average at ${r.end} and ${c.next.end} s. Both read ${fixed(r.mean)} m/s.`
       : `${fixed(r.mean)} → ${fixed(c.next.mean)} m/s over ${seconds(c.h)} s`;
+    case "teacher": return "Which two times would you compare?";
+    case "setting": case "explain":
+      return illustration ? "Two fixed settings. Time is standing still." :
+        `${fixed(r.now)} m/s in, ${fixed(r.earlier)} m/s out. The average ${r.trend === "rising" ? "rises" : "falls"}.`;
     case "return": return "The whole shaded minute moves with you.";
     case "endpoints": return "Distance up to now − distance up to one minute ago";
     case "minus": case "predict": case "turn": case "rise":
@@ -105,7 +113,7 @@ export function mountPlate(root: HTMLElement, passage: Passage) {
   const ink = watchInk(graph);
   const single = passage.id === "one" ? mountStripGraph(root, graph, ink) : undefined;
   const notation = mountWatchNotation(surface, single ? ["add", "divide", "write", "approach", "recover"] : passage.id === "watch" ?
-    ["gather", "distribute", "cancel"] : ["bounds", "rates"]);
+    ["gather", "distribute", "cancel", "rates"] : ["bounds", "rates", "transfer", "cancel"]);
   let scales: ReturnType<typeof watchScales>;
   return {
     fonts: notation.fonts,
@@ -116,15 +124,17 @@ export function mountPlate(root: HTMLElement, passage: Passage) {
       else placeOrigins(surface, scales.curve);
       notation.invalidate();
     },
-    paint(frame: WatchFrame) {
+    paint(frame: WatchFrame, enlarged = false) {
       root.dataset["cue"] = frame.id;
       root.dataset["focus"] = frame.focus.join(" ");
       ink.start();
       if (single) setText(answer, single.paint(frame, header.a, header.b, header.tick));
       else {
-        header.paint(frame);
+        header.paint(frame, enlarged);
         drawMinute(ink, scales, frame);
-        setText(answer, result(frame));
+        setText(answer, enlarged ?
+          `${amount(frame.comparison.change)} m over ${Number(frame.comparison.h.toFixed(2))} s · ${amount(frame.comparison.quotient)} m/s`
+          : result(frame));
       }
       ink.finish();
       notation.render(frame);

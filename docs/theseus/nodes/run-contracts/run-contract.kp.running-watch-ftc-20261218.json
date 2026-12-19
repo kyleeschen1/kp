@@ -51,7 +51,8 @@
     {
       "id": "point",
       "title": "Inspect a change, return and test the second watch",
-      "status": "planned"
+      "summary": "The learner can distinguish time lookup from removal, vary a finite comparison through its limit and return to the original moment. Both Chromium and Firefox passed the 72 to 70 return. Chromium also passed touch, keyboard, resize, reload, stale evidence and the unassisted second watch. Full scoped command had 11 passes with only the dedicated return case scheduled on Firefox.",
+      "status": "complete"
     },
     {
       "id": "review",

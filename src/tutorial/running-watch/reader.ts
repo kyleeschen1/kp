@@ -1,3 +1,5 @@
+import { mountInquiry } from "./inquiry.ts";
+import type { Evidence, Moment } from "./evidence.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { passageGeometry } from "./passage.ts";
 import { mountPlate, setText } from "./plate.ts";
@@ -10,18 +12,32 @@ export function mountPassage(element: HTMLElement, passage: Passage) {
   const cues = [...pin.querySelectorAll<HTMLElement>(".rw-cue")];
   const next = pin.querySelector<HTMLElement>(".rw-next")!;
   const plate = mountPlate(stage, passage);
+  const inquiry = mountInquiry(pin, stage, plate, passage.id);
+  let viewing: Evidence | undefined;
+  let current: ReturnType<typeof watchFrame> | undefined;
   const checkpoint = pin.querySelector<HTMLElement>(".rw-audible")!;
   let geometry: ReturnType<typeof passageGeometry>;
   let origin = 0;
   let previous = -1;
   let priorProgress = -1;
-  const render = (pos: number, reduced: boolean) => {
+  let restored: { moment: Moment; pos: number } | undefined;
+  const seek = (id: CueId, p: number) => {
+    if (!passage.cues.some(c => c.id === id)) throw new RunningWatchGap("invalid-position", id);
+    return origin + geometry.seek(id, p);
+  };
+  const render = (pos: number, reduced: boolean, exact?: Moment) => {
+    if (viewing) return;
     const y = pos - origin;
-    const { id, index, p, release } = geometry.sample(y, reduced);
+    const { id, index, p: normal, release } = geometry.sample(y, reduced);
+    // A semantic address can fall between two scroll pixels. Preserve it
+    // through the browser's pending scroll event until the reader moves.
+    if (exact?.cue === id) restored = { moment: exact, pos };
+    else if (restored?.pos !== pos || restored.moment.cue !== id) restored = undefined;
+    const p = restored?.moment.p ?? normal;
     if (index !== previous) {
       if (previous >= 0) cues[previous]!.setAttribute("aria-hidden", "true");
       cues[index]!.removeAttribute("aria-hidden");
-      setText(next, passage.cues[index + 1]?.question ?? "");
+      setText(next, id === "setting" ? "" : passage.cues[index + 1]?.question ?? "");
       const row = geometry.rows[index]!;
       pin.dataset["cue"] = id;
       pin.dataset["from"] = String(origin + row.start);
@@ -29,6 +45,8 @@ export function mountPassage(element: HTMLElement, passage: Passage) {
     }
     if (p !== priorProgress || previous !== index) {
       const frame = watchFrame(id, p);
+      current = frame;
+      inquiry.reading(frame);
       plate.paint(frame);
       if (p === 1 && y >= 0 && y <= geometry.length)
         setText(checkpoint, stage.querySelector(".rw-answer")?.textContent ?? "");
@@ -40,7 +58,20 @@ export function mountPassage(element: HTMLElement, passage: Passage) {
     priorProgress = p;
   };
   return {
-    fonts: plate.fonts,
+    element, pin, stage, passage, inquiry, fonts: plate.fonts,
+    current() {
+      if (!current) throw new RunningWatchGap("invalid-position", "The watch has no reading yet.");
+      return current;
+    },
+    contains(pos: number) { return pos >= origin && pos < origin + geometry.length; },
+    present(e: Evidence | undefined) {
+      viewing = e;
+      if (e) inquiry.present(e);
+      else {
+        if (current) inquiry.reading(current);
+        priorProgress = -1;
+      }
+    },
     layout(viewport: number) {
       const heights = cues.map(el => el.offsetHeight);
       geometry = passageGeometry(passage, heights, viewport);
@@ -52,6 +83,7 @@ export function mountPassage(element: HTMLElement, passage: Passage) {
       plate.measure();
       previous = -1;
       priorProgress = -1;
+      if (viewing) inquiry.present(viewing);
       for (const [i, cue] of cues.entries()) {
         cue.setAttribute("aria-hidden", "true");
         const row = geometry.rows[i]!;
@@ -60,11 +92,10 @@ export function mountPassage(element: HTMLElement, passage: Passage) {
         cue.dataset["end"] = String(origin + row.end);
       }
     },
-    seek(id: CueId, p: number) {
-      if (!passage.cues.some(c => c.id === id)) throw new RunningWatchGap("invalid-position", id);
-      return origin + geometry.seek(id, p);
-    },
+    seek,
     render,
     dispose: plate.dispose
   };
 }
+
+export type ReadingView = ReturnType<typeof mountPassage>;

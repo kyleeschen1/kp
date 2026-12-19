@@ -4,7 +4,9 @@ import { renderLatexToHtml } from "../../rendering/katex-adapter.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import type { mountPassage } from "./reader.ts";
 import { teacherNotes, textAddress, textPassage, watchAddress } from "./text.ts";
-import { cueById, passages, score, type Passage } from "./score.ts";
+import { readEvidence } from "./evidence.ts";
+import { watchNavigation } from "./navigation.ts";
+import { passages, score, type Passage } from "./score.ts";
 
 function bracket(passage: Passage) {
   return `<section class="rw-passage" data-passage="${passage.id}" aria-label="${passage.title}">
@@ -48,7 +50,8 @@ function documentHtml(text: boolean) {
     </section>
     ${render(passages[2])}
     <footer class="rw-prose"><h2>It was the other edge.</h2>
-      <p>Every second brings in a new piece of distance and lets another go. Compare your speed now with your speed one minute ago.</p>
+      <p>Every second brings in a new piece of distance and lets another go. Compare how fast you’re running with how fast you were running at the other edge.</p>
+      <p><a href="${watchAddress}&cue=teacher">Open the prediction on its own</a></p>
       ${teacherNotes()}
     </footer>
   </article>`;
@@ -66,15 +69,9 @@ export async function mountRunningWatch(root: HTMLElement) {
   const query = new URLSearchParams(win.location.search);
   const text = query.get("mode") === "text";
   root.innerHTML = documentHtml(text);
-  if (text) {
-    root.dataset["runningWatch"] = "text";
-    return () => {
-      if (theme === undefined) delete doc.documentElement.dataset["kpTheme"];
-      else doc.documentElement.dataset["kpTheme"] = theme;
-    };
-  }
   const views: ReturnType<typeof mountPassage>[] = [];
   const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
+  let navigation: ReturnType<typeof watchNavigation> | undefined;
   let frame = 0;
   let measure = true;
   const fail = (cause: unknown) => {
@@ -83,22 +80,29 @@ export async function mountRunningWatch(root: HTMLElement) {
     root.dataset["runningWatch"] = gap.status;
     const message = doc.createElement("p");
     message.className = "rw-gap";
-    message.textContent = `${gap.code} · ${gap.message}`;
+    message.dataset["problem"] = gap.code;
+    message.textContent = gap.code === "unsupported-motion"
+      ? "One part of the animation could not be drawn reliably." : gap.message;
     message.setAttribute("role", "alert");
     const link = doc.createElement("a");
     link.href = textAddress;
     link.textContent = "Read the text version";
-    message.append(" ", link);
-    root.prepend(message);
-    console.error(cause);
+    const restart = doc.createElement("a");
+    restart.href = watchAddress;
+    restart.textContent = "Start the lesson";
+    message.append(" ", restart, " · ", link);
+    root.replaceChildren(message);
+    if (gap.code === "unsupported-motion" || gap.code === "missing-target") console.error(cause);
   };
   const draw = () => {
     frame = 0;
     if (signal.aborted) return;
     try {
       if (measure) {
+        const moment = navigation?.current();
         for (const view of views) view.layout(win.innerHeight);
         measure = false;
+        if (moment) navigation!.reflow(moment);
       }
       const position = win.scrollY;
       for (const view of views) view.render(position, reduced.matches);
@@ -107,6 +111,13 @@ export async function mountRunningWatch(root: HTMLElement) {
   const schedule = () => { if (!frame && !signal.aborted) frame = win.requestAnimationFrame(draw); };
   const resize = () => { measure = true; schedule(); };
   try {
+    // Reject stale evidence before loading graph or compositor code, even
+    // if a text-mode switch was appended to a versioned evidence link.
+    readEvidence(query);
+    if (text) {
+      root.dataset["runningWatch"] = "text";
+      return dispose;
+    }
     const { mountPassage } = await import("./reader.ts");
     for (const passage of passages) {
       const section = root.querySelector<HTMLElement>(`[data-passage="${passage.id}"]`)!;
@@ -117,13 +128,7 @@ export async function mountRunningWatch(root: HTMLElement) {
     await doc.fonts.ready;
     draw();
     if (!signal.aborted) {
-      const key = query.get("cue");
-      if (key) {
-        const cue = cueById(key);
-        const index = passages.findIndex(p => p.cues.some(c => c.id === cue.id));
-        win.scrollTo(0, views[index]!.seek(cue.id, Number(query.get("p") ?? 0)));
-        draw();
-      }
+      navigation = watchNavigation(root, views, signal, draw, fail);
       if (!signal.aborted) root.dataset["runningWatch"] = "ready";
       for (const view of views) view.fonts.subscribe(resize);
       win.addEventListener("scroll", schedule, { passive: true, signal });
@@ -131,11 +136,12 @@ export async function mountRunningWatch(root: HTMLElement) {
       reduced.addEventListener("change", schedule, { signal });
     }
   } catch (cause) { fail(cause); }
-  return () => {
+  return dispose;
+  function dispose() {
     life.abort();
     if (frame) win.cancelAnimationFrame(frame);
     for (const view of views) view.dispose();
     if (theme === undefined) delete doc.documentElement.dataset["kpTheme"];
     else doc.documentElement.dataset["kpTheme"] = theme;
-  };
+  }
 }

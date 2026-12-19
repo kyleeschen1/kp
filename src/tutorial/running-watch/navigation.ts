@@ -1,0 +1,184 @@
+import { RunningWatchGap } from "../ftc-running-watch.ts";
+import { isWatchTarget, type WatchTarget } from "./attention.ts";
+import { atCue, evidenceQuery, readEvidence, type Evidence, type Moment } from "./evidence.ts";
+import type { ReadingView } from "./reader.ts";
+import { watchAddress } from "./text.ts";
+
+type Departure = { moment: Moment; offset: number; focus: string };
+
+function readDeparture(value: unknown): Departure | undefined {
+  if (!value || typeof value !== "object" || !("watchPlace" in value) || !value.watchPlace ||
+      typeof value.watchPlace !== "object") return;
+  const place = value.watchPlace;
+  if (!("moment" in place) || !place.moment || typeof place.moment !== "object" ||
+      !("cue" in place.moment) || typeof place.moment.cue !== "string" ||
+      !("p" in place.moment) || typeof place.moment.p !== "number" ||
+      !("offset" in place) || typeof place.offset !== "number" || !Number.isFinite(place.offset) ||
+      !("focus" in place) || typeof place.focus !== "string" ||
+      (!isWatchTarget(place.focus) && place.focus !== "more")) return;
+  return { moment: atCue(place.moment.cue, place.moment.p), offset: place.offset, focus: place.focus };
+}
+
+export function watchNavigation(root: HTMLElement, views: ReadingView[], signal: AbortSignal,
+  draw: () => void, fail: (error: unknown) => void) {
+  const doc = root.ownerDocument, win = doc.defaultView!, history = win.history;
+  const prior = history.scrollRestoration;
+  history.scrollRestoration = "manual";
+  const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
+  let active: { view: ReadingView; evidence: Evidence } | undefined;
+  const viewAt = ({ cue }: Moment) => {
+    const found = views.find(v => v.passage.cues.some(c => c.id === cue));
+    if (!found) throw new RunningWatchGap("invalid-position", "Missing passage for this moment.");
+    return found;
+  };
+  const position = (moment: Moment) => viewAt(moment).seek(moment.cue, moment.p);
+  const move = (moment: Moment, offset = 0) => {
+    const view = viewAt(moment);
+    win.scrollTo(0, position(moment) + offset);
+    draw();
+    if (view.current().id !== moment.cue) {
+      // A release paragraph may have become shorter since departure.
+      win.scrollTo(0, position(moment));
+      draw();
+    }
+    view.render(win.scrollY, reduced.matches, moment);
+  };
+  const readingUrl = (place: Departure) =>
+    `${watchAddress}&cue=${place.moment.cue}&p=${place.moment.p}`;
+  function isolate(view?: ReadingView) {
+    for (const item of root.querySelectorAll<HTMLElement>(".rw-article > *")) item.inert = !!view && item !== view.element;
+    doc.documentElement.toggleAttribute("data-watch-inspecting", !!view);
+  }
+  const finish = () => {
+    if (!active) return;
+    active.view.present(undefined);
+    isolate();
+    active = undefined;
+  };
+  function show(evidence: Evidence, push: boolean) {
+    const url = `?${evidenceQuery(evidence)}`;
+    const view = viewAt(evidence.origin);
+    if (active?.view !== view) {
+      finish();
+      move(evidence.origin);
+      isolate(view);
+    }
+    active = { view, evidence };
+    view.present(evidence);
+    if (push) history.pushState({ watchInspection: true }, "", url);
+    else history.replaceState({ watchInspection: true }, "", url);
+  }
+  function enter(view: ReadingView, target: WatchTarget, focus: string) {
+    const frame = view.current();
+    const moment = atCue(frame.id, frame.p);
+    const place = { moment, offset: win.scrollY - position(moment), focus };
+    history.replaceState({ watchPlace: place }, "", readingUrl(place));
+    show({ origin: moment, target, visit: { kind: "mark" } }, true);
+    view.inquiry.focus();
+  }
+  function restore() {
+    finish();
+    const query = new URLSearchParams(win.location.search);
+    const evidence = readEvidence(query);
+    if (evidence) {
+      // A clean evidence link gets the same one-Back return as an in-page
+      // selection. Refreshing an existing entry must not stack another one.
+      const fresh = history.state?.watchInspection !== true;
+      if (fresh) {
+        const place = { moment: evidence.origin, offset: 0, focus: evidence.target };
+        history.replaceState({ watchPlace: place }, "", readingUrl(place));
+      }
+      show(evidence, fresh);
+      viewAt(evidence.origin).inquiry.focus();
+      return;
+    }
+    const key = query.get("cue");
+    if (key) {
+      if (query.getAll("cue").length !== 1 || query.getAll("p").length > 1 || query.get("p")?.trim() === "")
+        throw new RunningWatchGap("invalid-position", "Choose one cue and one reading position.");
+      const moment = atCue(key, Number(query.get("p") ?? 0));
+      const place = readDeparture(history.state);
+      if (place && place.moment.cue === moment.cue && place.moment.p === moment.p) {
+        move(moment, place.offset);
+        const pin = viewAt(moment).pin;
+        const button = pin.querySelector<HTMLButtonElement>(`.rw-picks > [data-pick="${place.focus}"]:not([hidden])`) ??
+          pin.querySelector<HTMLButtonElement>("[data-choose]");
+        button?.focus({ preventScroll: true });
+      } else move(moment);
+    }
+  }
+  function click(event: MouseEvent) {
+    if (!(event.target instanceof Element)) return;
+    const selected = event.target;
+    const view = views.find(v => v.pin.contains(selected));
+    if (!view) return;
+    const button = selected.closest("button");
+    if (!active) {
+      if (button?.hasAttribute("data-dismiss")) return view.inquiry.dismiss(true);
+      const id = button?.dataset["pick"];
+      if (id && isWatchTarget(id)) return enter(view, id, view.inquiry.choosing() ? "more" : id);
+      if (button?.hasAttribute("data-choose") && view.inquiry.choosing()) return view.inquiry.dismiss(true);
+      if (!button?.hasAttribute("data-choose") && !view.stage.contains(selected)) return;
+      const target = view.inquiry.choose(view.current(), event);
+      if (target) enter(view, target, target);
+      return;
+    }
+    if (!button) return;
+    if (button.hasAttribute("data-resume")) return history.back();
+    if (button.hasAttribute("data-copy")) {
+      void view.inquiry.copy(new URL(`?${evidenceQuery(active.evidence)}`, win.location.origin).href);
+      return;
+    }
+    const example = button.dataset["example"];
+    if (example === "then" || example === "here" || button.hasAttribute("data-compare")) {
+      show({ ...active.evidence, visit: { kind: "comparison",
+        example: example === "then" ? "then" : "here",
+        hundredths: active.evidence.visit.kind === "comparison" ? active.evidence.visit.hundredths : 100 } }, false);
+      if (button.hidden) view.pin.querySelector<HTMLElement>('[data-example="here"]')!.focus({ preventScroll: true });
+    }
+  }
+  function adjust(event: Event) {
+    if (active?.evidence.visit.kind !== "comparison" || !(event.target instanceof HTMLInputElement)
+      || event.target.type !== "range") return;
+    show({ ...active.evidence, visit: { ...active.evidence.visit, hundredths: event.target.valueAsNumber } }, false);
+  }
+  function keyboard(event: KeyboardEvent) {
+    if (event.key === "Escape") {
+      if (active) { event.preventDefault(); history.back(); }
+      else for (const view of views) if (view.inquiry.choosing()) view.inquiry.dismiss(true);
+    }
+    if (active && event.key === "Tab") {
+      const controls = [...active.view.pin.querySelectorAll<HTMLElement>("button,input")].filter(el => el.getClientRects().length);
+      const first = controls[0], last = controls.at(-1);
+      if (first && last && doc.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus({ preventScroll: true });
+      }
+    }
+  }
+  const guard = <T>(fn: (input: T) => void) => (input: T) => {
+    try { fn(input); } catch (err) { finish(); fail(err); }
+  };
+  root.addEventListener("click", guard(click), { signal });
+  root.addEventListener("input", guard(adjust), { signal });
+  win.addEventListener("keydown", guard(keyboard), { signal });
+  win.addEventListener("popstate", guard(restore), { signal });
+  signal.addEventListener("abort", () => {
+    finish();
+    history.scrollRestoration = prior;
+  }, { once: true });
+  restore();
+  return {
+    current() {
+      if (active) return active.evidence.origin;
+      const view = views.find(v => v.contains(win.scrollY));
+      if (!view) return;
+      const frame = view.current();
+      return atCue(frame.id, frame.p);
+    },
+    reflow(moment: Moment) {
+      win.scrollTo(0, position(moment));
+      if (!active) viewAt(moment).render(win.scrollY, reduced.matches, moment);
+    }
+  };
+}
