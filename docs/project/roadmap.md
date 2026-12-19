@@ -17,7 +17,8 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 [The watch](reviews/2026-12-18-running-watch-ftc.md#try-the-running-watch) reached review.
 Keep its palette and motion. Too many cues compete.
-[Guide the eye through one cancellation](reviews/2026-12-19-guiding-attention.md) through visual review.
+[Compare the guided cancellation with the original](reviews/2026-12-19-guiding-attention.md#compare-the-two-readings).
+Visual judgment remains open.
 [Unroll, Identify and Zoom out](reviews/2026-12-19-guiding-attention.md#three-ways-back)
 remain future directions.
 

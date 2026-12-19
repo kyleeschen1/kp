@@ -81,7 +81,7 @@ export const projectVision: ProjectVision = {
       id: "reader", title: "Reader & presentation", horizon: "next",
       destination: "Organized mathematical reference pages reveal relationships among rules. Clicking a rule opens a reusable derivation that readers can replay and compose while retaining their place in the whole. Compact figures and fine lines support that experience.",
       established: "The watch links a moving window, an equal-area strip and a tangent. Its two minus signs lead to different evidence with a return to second 72. The first review praised the colors and motion between graph and symbols. Competing text made it hard to choose where to look.",
-      evidence: { label: "Running watch review and authoring notes", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" },
+      evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
         id: "running-watch-salience", title: "Guide the eye through one cancellation",
@@ -991,6 +991,13 @@ export const projectVision: ProjectVision = {
       after: "One opt-in comparison is approved through visual judgment. Keep the original available and defer other passages.",
       reason: "Test timing first and add emphasis only where the reader still has to hunt.",
       source: { label: "Compare one cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-watch-salience", on: "2026-12-19",
+      before: "The reading previewed the next comparison while the two copies of C were still moving.",
+      after: "One guided variant is available for comparison. A short definition accompanies C and the result waits for the motion to settle. The original remains the default.",
+      reason: "The reader can compare the same moments before deciding whether to keep this treatment. No broader change is approved.",
+      source: { label: "Review the two readings", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

@@ -110,6 +110,82 @@ test("guided cancellation keeps the definition with C or in the reserved caption
   await page.screenshot({ path: info.outputPath("watch-large.png") });
 });
 
+test("guided cancellation yields to inspection and returns to the exact moving pair", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+  await open(page, "&attention=guided&cue=cancel&p=0.531");
+  const pin = page.locator('[data-passage="watch"] .rw-pin');
+  const before = await owner(page, "cancel", "material-scene");
+  const overlap = pin.locator('[data-mark="overlap"]');
+  const ink = () => overlap.evaluate(el => getComputedStyle(el).fillOpacity);
+  const original = await ink();
+  const shared = pin.getByRole("button", { name: "Shared area" });
+  await shared.press("Enter");
+  await expect(overlap).toHaveAttribute("data-selected", "common");
+  await expect(pin.locator(".rw-guide")).toBeHidden();
+  expect(Number(await ink())).toBeGreaterThan(Number(original));
+  await pin.getByRole("button", { name: "Copy link" }).click();
+  const evidence = await pin.getByRole("textbox").inputValue();
+  expect(page.url()).toBe(evidence + "#watch-guided");
+  expect(evidence).not.toMatch(/attention|guided/);
+  await page.reload();
+  await expect(pin).toHaveAttribute("data-inspecting", "common");
+  await page.keyboard.press("Escape");
+  await expect(shared).toBeFocused();
+  await expect(pin.locator(".rw-guide")).toBeVisible();
+  await expect(pin).toHaveAttribute("data-progress", "0.531");
+  await expect(page).toHaveURL(/attention=guided/);
+  expect(await ink()).toBe(original);
+  expect(await owner(page, "cancel", "material-scene")).toEqual(before);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await seek(page, "cancel", .2);
+  await owner(page, "cancel", "source-native");
+  await expect(pin.locator(".rw-answer")).toBeEmpty();
+  await seek(page, "cancel", .8);
+  await owner(page, "cancel", "target-native");
+  await expect(pin.locator(".rw-answer")).toContainText("0.60 m");
+  await page.goto(evidence);
+  await expect(pin).toHaveAttribute("data-inspecting", "common");
+  await pin.getByRole("button", { name: "Resume" }).click();
+  await expect(pin).not.toHaveAttribute("role", "dialog");
+  await expect(pin).not.toHaveAttribute("data-guided");
+});
+
+test("guided cancellation and original traverse the same stops on first pass and replay", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Performance.enable");
+  const layouts = async () => (await cdp.send("Performance.getMetrics")).metrics.find(m => m.name === "LayoutCount")!.value;
+  for (const [version, suffix] of [["original", ""], ["guided", "&attention=guided"]] as const) {
+    await open(page, suffix + "&cue=out&p=1");
+    for (const pass of ["first", "replay"]) {
+      const before = await layouts();
+      const sample = await page.evaluate(async () => {
+        const pin = document.querySelector<HTMLElement>('[data-passage="watch"] .rw-pin')!;
+        const frame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+        const missed: string[] = [], times: number[] = [];
+        for (const id of ["shared", "collect", "subtract", "cancel"]) {
+          const cue = pin.querySelector<HTMLElement>(`[data-watch-cue="${id}"]`)!;
+          const a = Number(cue.dataset["start"]), b = Number(cue.dataset["end"]);
+          for (const p of a === b ? [1] : [0, .25, .5, .75, 1]) {
+            const start = performance.now();
+            scrollTo(0, a + (b - a) * p);
+            await frame();
+            await frame();
+            times.push(Math.round(performance.now() - start));
+            if (pin.dataset["cue"] !== id || Math.abs(Number(pin.dataset["progress"]) - p) > .01 ||
+                pin.querySelectorAll(".rw-scene[data-live]").length !== 1) missed.push(`${id} ${p}`);
+          }
+        }
+        return { missed, times };
+      });
+      // Diagnostics only. Machine load affects wall time even without changes to the reader.
+      console.log("Watch two-frame stops", version, pass, JSON.stringify({ layouts: await layouts() - before, ms: sample.times }));
+      expect(sample.missed).toEqual([]);
+    }
+  }
+});
+
 test("the common distance cancels on a reversible document clock", async ({ page }, info) => {
   await page.setViewportSize({ width: 1280, height: 850 });
   await open(page);

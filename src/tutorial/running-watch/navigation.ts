@@ -4,6 +4,10 @@ import { atCue, evidenceQuery, readEvidence, type Evidence, type Moment } from "
 import type { ReadingView } from "./reader.ts";
 import { watchAddress } from "./text.ts";
 
+// Firefox can lose history.state on reload. Keep presentation out of
+// both the exact versioned query and the evidence produced by Copy link.
+export const guidedInspectionHash = "#watch-guided";
+
 type Departure = { moment: Moment; offset: number; focus: string };
 
 function readDeparture(value: unknown): Departure | undefined {
@@ -56,7 +60,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     active = undefined;
   };
   function show(evidence: Evidence, push: boolean) {
-    const url = `?${evidenceQuery(evidence)}`;
+    const url = `?${evidenceQuery(evidence)}${guided ? guidedInspectionHash : ""}`;
     const view = viewAt(evidence.origin);
     if (active?.view !== view) {
       finish();
@@ -65,8 +69,8 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     }
     active = { view, evidence };
     view.present(evidence);
-    if (push) history.pushState({ watchInspection: true, guided }, "", url);
-    else history.replaceState({ watchInspection: true, guided }, "", url);
+    if (push) history.pushState({ watchInspection: true }, "", url);
+    else history.replaceState({ watchInspection: true }, "", url);
   }
   function enter(view: ReadingView, target: WatchTarget, focus: string) {
     const frame = view.current();

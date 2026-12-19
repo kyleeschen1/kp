@@ -5,7 +5,7 @@ import { RunningWatchGap } from "../ftc-running-watch.ts";
 import type { mountPassage } from "./reader.ts";
 import { teacherNotes, textAddress, textPassage, watchAddress } from "./text.ts";
 import { readEvidence } from "./evidence.ts";
-import { watchNavigation } from "./navigation.ts";
+import { guidedInspectionHash, watchNavigation } from "./navigation.ts";
 import { passages, score, type Passage } from "./score.ts";
 
 function bracket(passage: Passage) {
@@ -119,9 +119,7 @@ export async function mountRunningWatch(root: HTMLElement) {
       return dispose;
     }
     const { mountPassage } = await import("./reader.ts");
-    // The review setting stays in local history during inspection. Copied
-    // evidence keeps its exact canonical fields, even across a reload.
-    const guided = evidence ? win.history.state?.guided === true : query.get("attention") === "guided";
+    const guided = evidence ? win.location.hash === guidedInspectionHash : query.get("attention") === "guided";
     for (const passage of passages) {
       const section = root.querySelector<HTMLElement>(`[data-passage="${passage.id}"]`)!;
       views.push(mountPassage(section, passage, guided && passage.id === "watch"));

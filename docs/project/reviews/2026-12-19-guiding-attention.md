@@ -2,6 +2,54 @@
 
 19 December 2026 · [Charter](../strategy.md#three-promises-to-a-reader) · [Roadmap](../roadmap.md) · [Original watch](2026-12-18-running-watch-ftc.md#try-the-running-watch) · [Three ways back](#three-ways-back)
 
+## Compare the two readings
+
+**[Start with the guided reading](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=guided&cue=out&p=1)**.
+Scroll from the outgoing second until the next question appears. Then
+try [the original](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=out&p=1)
+from the same place. Where did you first have to choose between reading
+and watching? What would you tell someone who thought the runner had
+lost the distance in the middle?
+
+| Pause | Guided | Original |
+| --- | --- | --- |
+| Find C | [Shared distance](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=guided&cue=shared) | [Shared distance](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=shared) |
+| Watch the pair meet | [Midway](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=guided&cue=cancel&p=0.5) | [Midway](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=cancel&p=0.5) |
+| Compare the strips | [Settled](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=guided&cue=cancel&p=1) | [Settled](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=cancel&p=1) |
+
+At the midpoint choose **Shared area**, then **Resume**. You should
+return to the moving pair. **Copy link** carries the mathematical
+moment alone. The browser address also carries the guided preference
+during inspection so a reload can recover it. For a local restart run
+`npm run dev:client -- --host 127.0.0.1 --port 8196 --strictPort` in this checkout.
+
+**Recommendation for review.** Keep the page flat. In the first pass
+(`1c603a11b`), deferring the result and preview cleared competing prose.
+The brightly colored time ranges still drew the eye. The second pass
+(`6ca6d9dee`) quiets the meter, lets the overlap regain color as the two
+copies return, then brings the two edges forward. The definition moves
+beside C when the measured line fits. Otherwise it stays in the caption.
+See [the four cues](../../../src/tutorial/running-watch/guidance.ts).
+This required a local reader change. The math, native paths, palette,
+scroll distances and ordinary watch address remain intact.
+
+**What we checked.** In `npm run visual:running-watch`, both readings
+had matching cue positions at 390 and 1280 CSS pixels. At 320 × 620
+and at 125% text size the definition returned to the caption. In both
+Chromium and Firefox, inspecting at progress 0.531, reloading and resuming
+restored the moving pair and its emphasis. A deliberate selection had
+initially lost to the graph's resting fill. The guided version now gives
+that selection priority. These are browser observations, with no learner
+or physical phone study yet.
+
+The final 390 px Chromium sample visited 16 positions in the four cues.
+Both readings triggered 369 layouts on first traversal and 181 on replay.
+The slowest two-frame waits on the first pass were 59 ms for the original
+and 52 ms for the candidate. Treat these as local diagnostics only.
+Revisiting preparation cost remains worthwhile before a broader rollout.
+
+## Why this passage
+
 **Approved for one opt-in comparison through visual review.** The first
 watch review singled out the colors, smoothness and movement between
 geometry and notation. It also exposed a problem. At the very moment

@@ -2,7 +2,8 @@
   "id": "run-contract.kp.watch-salience-20261219",
   "kind": "run-contract",
   "title": "Guide the eye through one cancellation",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -46,7 +47,8 @@
     {
       "id": "review",
       "title": "Verify the comparison and present the review",
-      "status": "planned"
+      "summary": "HUMAN_CHECKPOINT. Compare guided and original on port 8196 using Compare the two readings. Follow the common distance from the graph into both totals and back. No other passage was changed or promoted.",
+      "status": "complete"
     }
   ]
 }

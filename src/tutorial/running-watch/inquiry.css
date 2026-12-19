@@ -35,6 +35,9 @@ html[data-watch-inspecting] { overflow-y: hidden; }
 .rw-scene[data-live=source-native] [data-endpoint=source] [data-kp-semantic-entity-id] { pointer-events: auto; cursor: pointer; }
 .rw-stage:not([data-cue=teacher], [data-cue=setting]) :is(.rw-metric, svg [data-mark]:not(.grid, .base, .trace)) { cursor: pointer; }
 .rw-plot path[data-selected] { stroke-width: 3; }
+/* In the comparison, the reader's selection must also outrank the
+ * resting graph's compound fill styles when story emphasis releases. */
+.rw-pin[data-guided] .rw-plot .fill[data-selected],
 .rw-plot .fill[data-selected] { fill-opacity: .52; stroke: currentColor; stroke-width: 1; opacity: 1; }
 .rw-plot text[data-selected], .rw-plot circle[data-selected] { opacity: 1; fill: var(--rw-in); }
 .rw-plot .leaving[data-selected] { opacity: 1; fill: var(--rw-out); }
