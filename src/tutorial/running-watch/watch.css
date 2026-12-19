@@ -60,6 +60,10 @@ html:has([data-running-watch]) {
 .rw-next { box-sizing: border-box; height: 5rem; color: var(--color-muted); padding: 1.6rem var(--edge) 0;
   transform: translateY(calc(-.7rem * var(--release, 0))); }
 .rw-next:not(:empty)::before { content: "↓"; margin-right: .6rem; }
+.rw-pin[data-guided] .rw-next:empty::before { content: "↓"; }
+.rw-pin[data-guided] .rw-next:not(:empty) {
+  opacity: clamp(0, calc(2 * var(--release, 0) - .75), 1);
+}
 .rw-gap { color: var(--rw-out); position: sticky; inset: 0; z-index: 3; background: var(--color-paper); }
 @media (max-height: 650px) {
   .rw-group { padding-block: .5rem; }

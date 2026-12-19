@@ -2,7 +2,7 @@
 
 19 December 2026 · [Charter](../strategy.md#three-promises-to-a-reader) · [Roadmap](../roadmap.md) · [Original watch](2026-12-18-running-watch-ftc.md#try-the-running-watch) · [Three ways back](#three-ways-back)
 
-**Direction agreed. One experiment proposed, awaiting a go.** The first
+**Approved for one opt-in comparison through visual review.** The first
 watch review singled out the colors, smoothness and movement between
 geometry and notation. It also exposed a problem. At the very moment
 the mathematics becomes interesting, the reader has to choose between
@@ -182,8 +182,8 @@ Propose one interactive round of roughly 1–3 hours, capped at four including
 the last 30 minutes reserved for checks and handoff. Finish early when
 the comparison is ready. Repair local regressions within this boundary.
 Stop for review, exhausted time, a missing rendering capability or a
-decision that would change the mathematics or scope. On approval create a
-separate Theseus record for execution. The original watch run remains closed.
+decision that would change the mathematics or scope. Execution belongs
+to `run-contract.kp.watch-salience-20261219`. The original watch run remains closed.
 
 ## After the first judgment
 

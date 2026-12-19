@@ -24,6 +24,45 @@ async function seek(page: Page, id: string, p: number) {
   await expect(page.locator(`.rw-pin[data-cue="${id}"]`)).toHaveCount(1);
 }
 
+test("guided cancellation preserves the original clock and gives the motion room", async ({ page }, info) => {
+  const positions = () => page.locator("[data-watch-cue]").evaluateAll(els =>
+    els.map(el => [el.getAttribute("data-start"), el.getAttribute("data-end")]));
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 850 });
+    await open(page, "&cue=cancel&p=0.5");
+    const original = await positions();
+    const pin = page.locator('[data-passage="watch"] .rw-pin');
+    const snap = async (name: string) => pin.screenshot({ path: info.outputPath(`watch-${width}-${name}.png`) });
+    await snap("original");
+    await open(page, "&attention=guided&cue=cancel&p=0.5");
+    expect(await positions()).toEqual(original);
+    const answer = pin.locator(".rw-answer");
+    const preview = pin.locator(".rw-next");
+    await expect(answer).toBeEmpty();
+    await expect(preview).toHaveCSS("opacity", "0");
+    await snap("middle");
+    for (const cue of ["out", "shared", "collect", "subtract", "cancel", "ten"]) {
+      await seek(page, cue, .5);
+      const active = cue !== "out" && cue !== "ten";
+      await expect(pin.locator(".rw-guide:visible")).toHaveCount(Number(active));
+      await expect(pin.locator(".rw-cue:visible")).toHaveCount(1);
+      if (!active) continue;
+      if (cue !== "shared") await expect(answer).toBeEmpty();
+      await snap(cue);
+      await seek(page, cue, 1);
+      if (cue === "cancel") {
+        await expect(answer).toContainText("0.60 m");
+        await expect(pin.locator(".rw-audible")).toContainText("subtracted");
+        await snap("settled");
+      }
+    }
+    await seek(page, "cancel", .5);
+    await expect(answer).toBeEmpty();
+    await expect(pin.locator(".rw-audible")).toBeEmpty();
+    expect(await positions()).toEqual(original);
+  }
+});
+
 test("the common distance cancels on a reversible document clock", async ({ page }, info) => {
   await page.setViewportSize({ width: 1280, height: 850 });
   await open(page);

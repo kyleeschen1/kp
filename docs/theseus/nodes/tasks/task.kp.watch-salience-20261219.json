@@ -1,0 +1,28 @@
+{
+  "id": "task.kp.watch-salience-20261219",
+  "kind": "task",
+  "title": "Guide the eye through one cancellation in the running watch",
+  "status": "ready",
+  "domain": "kp",
+  "summary": "User approved one opt-in visual comparison with the unchanged watch through review.",
+  "verification": [
+    "theseus workspace validate",
+    "npm run visual:running-watch"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T17:04:35.766Z",
+      "notes": "76 checks pass. New scoped proposal, active contract and dashboard agree."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"guided cancellation\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T17:04:37.021Z",
+      "notes": "Confirmed original versus guided scroll geometry across all cues at 390 and 1280. No premature answer or ten second preview in flight. Reversing clears the result. Typecheck and 36 watch tests passed."
+    }
+  ]
+}

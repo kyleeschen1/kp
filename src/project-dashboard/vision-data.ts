@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-running-watch",
-    title: "Why is my average speed falling when I’m speeding up?",
+    id: "kp-watch-salience",
+    title: "Guide the eye through one cancellation",
     approval: "approved",
-    contractId: "run-contract.kp.running-watch-ftc-20261218",
-    finish: "Connect a moving average to the Fundamental Theorem, follow a subtraction back to its strip and compare the same instant on a second watch. Stop for one visual review.",
-    source: { label: "Try the running watch", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
+    contractId: "run-contract.kp.watch-salience-20261219",
+    finish: "Compare one opt-in reading with the original watch at matching positions. Stop for visual judgment before changing any other passage.",
+    source: { label: "Compare one cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Consider the salience proposal. Can a reader follow the shared distance into both totals, see why it cancels and know where to look next? Keep the inverse detour review separate.",
+  nextJudgment: "Can a reader follow the shared distance into both totals, see why it cancels and know where to look next? Keep the inverse detour review separate.",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -83,11 +83,11 @@ export const projectVision: ProjectVision = {
       established: "The watch links a moving window, an equal-area strip and a tangent. Its two minus signs lead to different evidence with a return to second 72. The first review praised the colors and motion between graph and symbols. Competing text made it hard to choose where to look.",
       evidence: { label: "Running watch review and authoring notes", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" },
       outcome: {
-        authority: "proposed",
+        authority: "approved",
         id: "running-watch-salience", title: "Guide the eye through one cancellation",
         finish: "Compare one reversible treatment with the original watch. Follow the shared distance into both totals and back to the graph, then compare the two remaining strips. Stop for visual judgment.",
         excludes: "Other passages, new projections, a shared face system, renderer promotion, publication and claims of learning efficacy.",
-        source: { label: "Salience proposal and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+        source: { label: "Salience review and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
     {
@@ -984,6 +984,13 @@ export const projectVision: ProjectVision = {
       after: "Prioritize salience in the existing cancellation. One visual comparison is proposed. Preserve Unroll, Identify and Zoom out as future ways to revisit the same reasoning.",
       reason: "The reader could appreciate the motion and still have to decide which sentence mattered. Make that choice clear before adding another lesson or more ways to inspect it.",
       source: { label: "Guide the eye through one cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "approve-watch-salience", on: "2026-12-19",
+      before: "The first reading exposed several competing explanations during the same change.",
+      after: "One opt-in comparison is approved through visual judgment. Keep the original available and defer other passages.",
+      reason: "Test timing first and add emphasis only where the reader still has to hunt.",
+      source: { label: "Compare one cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

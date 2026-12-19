@@ -20,7 +20,7 @@ function readDeparture(value: unknown): Departure | undefined {
 }
 
 export function watchNavigation(root: HTMLElement, views: ReadingView[], signal: AbortSignal,
-  draw: () => void, fail: (error: unknown) => void) {
+  draw: () => void, fail: (error: unknown) => void, guided: boolean) {
   const doc = root.ownerDocument, win = doc.defaultView!, history = win.history;
   const prior = history.scrollRestoration;
   history.scrollRestoration = "manual";
@@ -44,7 +44,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     view.render(win.scrollY, reduced.matches, moment);
   };
   const readingUrl = (place: Departure) =>
-    `${watchAddress}&cue=${place.moment.cue}&p=${place.moment.p}`;
+    `${watchAddress}${guided ? "&attention=guided" : ""}&cue=${place.moment.cue}&p=${place.moment.p}`;
   function isolate(view?: ReadingView) {
     for (const item of root.querySelectorAll<HTMLElement>(".rw-article > *")) item.inert = !!view && item !== view.element;
     doc.documentElement.toggleAttribute("data-watch-inspecting", !!view);
@@ -65,8 +65,8 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     }
     active = { view, evidence };
     view.present(evidence);
-    if (push) history.pushState({ watchInspection: true }, "", url);
-    else history.replaceState({ watchInspection: true }, "", url);
+    if (push) history.pushState({ watchInspection: true, guided }, "", url);
+    else history.replaceState({ watchInspection: true, guided }, "", url);
   }
   function enter(view: ReadingView, target: WatchTarget, focus: string) {
     const frame = view.current();

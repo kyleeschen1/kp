@@ -1,0 +1,51 @@
+{
+  "id": "run-contract.kp.watch-salience-20261219",
+  "kind": "run-contract",
+  "title": "Guide the eye through one cancellation",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.watch-salience-20261219.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "User approved the interactive watch salience study on December 19"
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Interactive run with three ordered packages in the first watch passage. Preserve truth, history, inspection and scroll geometry. Commit verified changes per package, backup hourly. Focused checks then standard integration, one browser worker. Reserve from 20:29 UTC for verification and stop by 20:59 UTC Dec 19."
+  ],
+  "disallowedWork": [
+    "Stop for visual judgment, missing capability, authority or scope change. No new lessons, other passages, global styles, face systems, promotions, external spending or publication."
+  ],
+  "goal": "The reader sees which distance is shared, why it cancels, and which two strips still matter. Present the original and a single recommendation.",
+  "target": "task.kp.watch-salience-20261219",
+  "slices": [
+    {
+      "id": "text",
+      "title": "Compare the current reading and staged text",
+      "summary": "Opt-in reading stages the instructions for shared, collect, subtract and cancel. Both widths preserved their full reading positions. Bright interval readouts still draw attention during symbol transit.",
+      "status": "complete"
+    },
+    {
+      "id": "emphasis",
+      "title": "Resolve remaining visual competition when supported by observation",
+      "status": "planned"
+    },
+    {
+      "id": "review",
+      "title": "Verify the comparison and present the review",
+      "status": "planned"
+    }
+  ]
+}

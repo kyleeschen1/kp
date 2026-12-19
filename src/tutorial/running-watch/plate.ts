@@ -135,7 +135,7 @@ export function mountPlate(root: HTMLElement, passage: Passage) {
       else placeOrigins(surface, scales.curve);
       notation.invalidate();
     },
-    paint(frame: WatchFrame, enlarged = false) {
+    paint(frame: WatchFrame, enlarged = false, conclusion?: string) {
       root.dataset["cue"] = frame.id;
       root.dataset["focus"] = frame.focus.join(" ");
       ink.start();
@@ -145,7 +145,7 @@ export function mountPlate(root: HTMLElement, passage: Passage) {
         drawMinute(ink, scales, frame);
         setText(answer, enlarged ?
           `${amount(frame.comparison.change)} m over ${Number(frame.comparison.h.toFixed(2))} s · ${amount(frame.comparison.quotient)} m/s`
-          : result(frame));
+          : conclusion ?? result(frame));
       }
       ink.finish();
       notation.render(frame);

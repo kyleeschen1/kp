@@ -10,8 +10,8 @@ Last Updated: 2026-12-19
 [The watch](../reviews/2026-12-18-running-watch-ftc.md#try-the-running-watch)
 reached review under `run-contract.kp.running-watch-ftc-20261218`. The graph
 and symbols move well together. Competing text obscures where to look.
-[Explore salience](../reviews/2026-12-19-guiding-attention.md) first. Implementation
-awaits approval. Keep second 72 and the unassisted question as checks.
+[Explore salience](../reviews/2026-12-19-guiding-attention.md) in one cancellation
+under `run-contract.kp.watch-salience-20261219`. Keep second 72 and the unassisted question as checks.
 
 [The inverse return](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
 still awaits review under `run-contract.kp.connected-notebooks-20261218`.

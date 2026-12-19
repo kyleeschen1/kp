@@ -113,22 +113,25 @@ export async function mountRunningWatch(root: HTMLElement) {
   try {
     // Reject stale evidence before loading graph or compositor code, even
     // if a text-mode switch was appended to a versioned evidence link.
-    readEvidence(query);
+    const evidence = readEvidence(query);
     if (text) {
       root.dataset["runningWatch"] = "text";
       return dispose;
     }
     const { mountPassage } = await import("./reader.ts");
+    // The review setting stays in local history during inspection. Copied
+    // evidence keeps its exact canonical fields, even across a reload.
+    const guided = evidence ? win.history.state?.guided === true : query.get("attention") === "guided";
     for (const passage of passages) {
       const section = root.querySelector<HTMLElement>(`[data-passage="${passage.id}"]`)!;
-      views.push(mountPassage(section, passage));
+      views.push(mountPassage(section, passage, guided && passage.id === "watch"));
     }
     // Force the real native poses to request their fonts before measuring.
     root.getBoundingClientRect();
     await doc.fonts.ready;
     draw();
     if (!signal.aborted) {
-      navigation = watchNavigation(root, views, signal, draw, fail);
+      navigation = watchNavigation(root, views, signal, draw, fail, guided);
       if (!signal.aborted) root.dataset["runningWatch"] = "ready";
       for (const view of views) view.fonts.subscribe(resize);
       win.addEventListener("scroll", schedule, { passive: true, signal });

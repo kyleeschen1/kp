@@ -1,15 +1,25 @@
 import { mountInquiry } from "./inquiry.ts";
+import { cancellationGuide } from "./guidance.ts";
 import type { Evidence, Moment } from "./evidence.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { passageGeometry } from "./passage.ts";
 import { mountPlate, setText } from "./plate.ts";
 import { watchFrame, type CueId, type Passage } from "./score.ts";
 
-export function mountPassage(element: HTMLElement, passage: Passage) {
+export function mountPassage(element: HTMLElement, passage: Passage, guided: boolean) {
   const doc = element.ownerDocument;
   const pin = element.querySelector<HTMLElement>(".rw-pin")!;
   const stage = pin.querySelector<HTMLElement>(".rw-stage")!;
   const cues = [...pin.querySelectorAll<HTMLElement>(".rw-cue")];
+  // Keep the original cue boxes for scroll distance and font remeasurement.
+  // Only the active reading enters the accessibility tree.
+  const lead = guided ? doc.createElement("div") : undefined;
+  if (lead) {
+    lead.className = "rw-cue rw-guide";
+    lead.hidden = true;
+    lead.innerHTML = "<h3></h3><p></p>";
+    pin.querySelector(".rw-prompts")!.append(lead);
+  }
   const next = pin.querySelector<HTMLElement>(".rw-next")!;
   const plate = mountPlate(stage, passage);
   const inquiry = mountInquiry(pin, stage, plate, passage.id);
@@ -34,21 +44,33 @@ export function mountPassage(element: HTMLElement, passage: Passage) {
     if (exact?.cue === id) restored = { moment: exact, pos };
     else if (restored?.pos !== pos || restored.moment.cue !== id) restored = undefined;
     const p = restored?.moment.p ?? normal;
-    if (index !== previous) {
-      if (previous >= 0) cues[previous]!.setAttribute("aria-hidden", "true");
-      cues[index]!.removeAttribute("aria-hidden");
-      setText(next, id === "setting" ? "" : passage.cues[index + 1]?.question ?? "");
-      const row = geometry.rows[index]!;
-      pin.dataset["cue"] = id;
-      pin.dataset["from"] = String(origin + row.start);
-      pin.dataset["to"] = String(origin + row.end);
-    }
     if (p !== priorProgress || previous !== index) {
       const frame = watchFrame(id, p);
+      const guide = lead && cancellationGuide(frame);
+      if (index !== previous) {
+        if (previous >= 0) cues[previous]!.setAttribute("aria-hidden", "true");
+        if (lead) {
+          lead.hidden = !guide;
+          if (guide) {
+            setText(lead.querySelector("h3")!, guide.question);
+            setText(lead.querySelector("p")!, guide.detail ?? "");
+          }
+          pin.toggleAttribute("data-guided", !!guide);
+        }
+        if (!guide) cues[index]!.removeAttribute("aria-hidden");
+        const preview = id !== "setting" && (!guide || id === "cancel");
+        setText(next, preview ? passage.cues[index + 1]?.question ?? "" : "");
+        const row = geometry.rows[index]!;
+        pin.dataset["cue"] = id;
+        pin.dataset["from"] = String(origin + row.start);
+        pin.dataset["to"] = String(origin + row.end);
+      }
       current = frame;
       inquiry.reading(frame);
-      plate.paint(frame);
-      if ((p === 1 || reduced && p > 0) && y >= 0 && y <= geometry.length)
+      plate.paint(frame, false, guide?.result);
+      if (guide)
+        setText(checkpoint, p === 1 ? [guide.description, guide.result].filter(Boolean).join(" ") : "");
+      else if ((p === 1 || reduced && p > 0) && y >= 0 && y <= geometry.length)
         setText(checkpoint, stage.querySelector(".rw-answer")?.textContent ?? "");
       pin.dataset["progress"] = String(p);
       pin.dataset["time"] = String(frame.reading.end);
