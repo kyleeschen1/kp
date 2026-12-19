@@ -3,9 +3,9 @@
 Last Updated: 2026-12-19
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
-Current Commitment: `kp-watch-theater`
-Execution Contract: `run-contract.kp.watch-theater-20261219`
-Next Product Milestone: `running-watch-theater`
+Current Commitment: `kp-watch-cinema`
+Execution Contract: `run-contract.kp.watch-cinema-20261219`
+Next Product Milestone: `running-watch-cinema`
 Milestone Authority: approved
 
 ## Where we are going
@@ -15,10 +15,10 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Current approved commitment
 
-[Light the first bracket](reviews/2026-12-19-guiding-attention.md#light-the-first-bracket).
-Keep the [compact reading](reviews/2026-12-19-guiding-attention.md#enter-c-and-return-to-the-whole)
-for comparison. Can one moving light direct attention while colors
-identify the same objects throughout?
+[Bring the strips together](reviews/2026-12-19-guiding-attention.md#bring-the-strips-together).
+Can a learner see which second counts for more before seeing the numbers?
+Keep the [lit bracket](reviews/2026-12-19-guiding-attention.md#light-the-first-bracket)
+for comparison.
 [Unroll, Identify and Zoom out](reviews/2026-12-19-guiding-attention.md#three-ways-back)
 remain future directions.
 

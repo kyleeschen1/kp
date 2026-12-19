@@ -7,7 +7,7 @@ import type { Cue, CueId, Passage } from "./score.ts";
 
 /** One reversible document clock. A prose-only cue consumes just the space
  * of its paragraph. The act interval is independent of viewport size. */
-export function passageGeometry(passage: Passage, heights: readonly number[], height: number) {
+export function passageGeometry(passage: Passage, heights: readonly number[], height: number, compareEdges = false) {
   const { read, act } = documentPassageCadence(height);
   let cursor = 0;
   const operation = documentPassageOperation(0, 1000);
@@ -19,12 +19,15 @@ export function passageGeometry(passage: Passage, heights: readonly number[], he
     const top = cursor;
     const start = cue.action ? top + read : top;
     const end = cue.action ? start + act : top;
-    cursor = end + space;
+    // The runner stands still during this visual comparison. Leave the
+    // versioned moment at shared/1 and preserve the reading offset on Back.
+    const pairing = compareEdges && cue.id === "shared" ? 3 * act + read : 0;
+    cursor = end + pairing + space;
     const geometry = { stops: [
       { positionPx: start, progressPermille: 0 },
       { positionPx: end, progressPermille: 1000 }
     ] };
-    return { id: source.id, top, start, end, bottom: cursor, geometry };
+    return { id: source.id, top, start, end, bottom: cursor, geometry, pairing };
   });
   return {
     rows, length: cursor,
@@ -32,6 +35,7 @@ export function passageGeometry(passage: Passage, heights: readonly number[], he
       const row = rows.find(item => item.id === id);
       if (!row || !Number.isFinite(p) || p < 0 || p > 1)
         throw new RunningWatchGap("invalid-position", `No such moment in ${id}.`);
+      if (row.pairing) return row.top + row.pairing / 2;
       return row.start === row.end ? row.top : operation.seek(row.geometry, p).position;
     },
     sample(y: number, reduced = false) {
@@ -48,7 +52,8 @@ export function passageGeometry(passage: Passage, heights: readonly number[], he
       // first moving frame, while the native source is still.
       const readEnd = row.start === row.top ? row.bottom : row.start;
       const reading = reduced ? 1 : Math.max(0, Math.min(1, (y - row.top) / (readEnd - row.top)));
-      return { id: row.id, index, p, value, reading, release: reduced ? 0 :
+      const pairing = row.pairing ? Math.min(1, Math.max(0, (y - row.top) / row.pairing)) : 0;
+      return { id: row.id, index, p, value, reading, pairing, release: reduced ? 0 :
         Math.min(1, Math.max(0, (y - row.end) / (row.bottom - row.end))) };
     }
   };

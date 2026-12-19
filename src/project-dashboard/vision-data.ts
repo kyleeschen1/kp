@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-watch-theater",
-    title: "Light the first bracket",
+    id: "kp-watch-cinema",
+    title: "Bring the strips together",
     approval: "approved",
-    contractId: "run-contract.kp.watch-theater-20261219",
-    finish: "Compare the same compact passage with and without lighting inside the bracket. Stop for visual judgment.",
-    source: { label: "Light the first bracket", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.watch-cinema-20261219",
+    finish: "Compare two seconds in the same place and follow them home. Stop for visual judgment.",
+    source: { label: "Bring the strips together", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Can you follow one light from the sentence through the moving pair to the edges without losing the rest of the picture?",
+  nextJudgment: "Can you tell which second contributes more distance before the numbers appear?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,8 +84,8 @@ export const projectVision: ProjectVision = {
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "running-watch-theater", title: "Light the first bracket",
-        finish: "Keep color identity stable and compare the compact reading with a lit reading of one cancellation. Stop for visual review.",
+        id: "running-watch-cinema", title: "Bring the strips together",
+        finish: "Review one bracket on phone and desktop. Compare equal seconds on a common baseline and return to the watch.",
         excludes: "Other passages, new projections, a shared face system, renderer promotion, publication and claims of learning efficacy.",
         source: { label: "Salience review and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
@@ -1026,6 +1026,13 @@ export const projectVision: ProjectVision = {
       after: "A softer comparison is ready. Follow the two C’s back to the shared area, then watch the edges light up and the bracket return to daylight.",
       reason: "Judge whether a steady background and moving light direct the eye without making the explanation feel busy.",
       source: { label: "Compare the little theater", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "approve-watch-cinema", on: "2026-12-19",
+      before: "The moving light was visually interesting but the reader still had to search and catch up.",
+      after: "Keep the bracket. Bring two seconds to a common baseline and let the eye compare them before seeing the arithmetic.",
+      reason: "The reader wants one continuous focus and time to register each change on either screen size.",
+      source: { label: "Bring the strips together", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

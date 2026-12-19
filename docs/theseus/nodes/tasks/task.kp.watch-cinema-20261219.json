@@ -1,0 +1,35 @@
+{
+  "id": "task.kp.watch-cinema-20261219",
+  "kind": "task",
+  "title": "Bring the two running watch strips together",
+  "status": "ready",
+  "domain": "kp",
+  "summary": "Approved one reversible cinematic first bracket through visual review.",
+  "verification": [
+    "theseus workspace validate",
+    "npm run visual:running-watch"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T22:30:52.423Z",
+      "notes": "41 passed including common scale, exact endpoints, reversal, reduced motion and stable watch time."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T22:30:53.226Z",
+      "notes": "Scoped watch gate passed."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T22:30:53.840Z",
+      "notes": "76 passed and project orientation sources agree."
+    }
+  ]
+}

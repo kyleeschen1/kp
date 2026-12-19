@@ -2,6 +2,28 @@
 
 19 December 2026 · [Charter](../strategy.md#three-promises-to-a-reader) · [Roadmap](../roadmap.md) · [Original watch](2026-12-18-running-watch-ftc.md#try-the-running-watch) · [Three ways back](#three-ways-back)
 
+## Bring the strips together
+
+The moving light still left too many things to follow. A new sentence
+could arrive before the last change made sense. Keep the scroll, the
+brackets and the same arrangement on a phone and a wide screen.
+
+Try one short thought above one principal object. Start with the conflicting
+watch readings. Build up distance as area. See which second comes in and
+which falls away. Bring those pieces to the middle on one scale. Let the
+reader predict the sign, read the subtraction and follow both pieces
+home. Recover the claim about the watch and explain the shared minute
+with the original cancellation.
+
+Test the comparison without words or color. Can you see what changed,
+where it came from and which piece is larger? Scroll back and inspect a
+piece. The same evidence should return you to the same point.
+
+Only the first bracket of the running watch opts in via `attention=cinema`.
+Keep the FTC host, measured graph, native equations, score, evidence,
+earlier readings and later passages. Removing this option rolls back the
+study. Stop for visual review before reuse or promotion.
+
 ## Light the first bracket
 
 **[Enter the little theater](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=theater&cue=out&p=1)**.

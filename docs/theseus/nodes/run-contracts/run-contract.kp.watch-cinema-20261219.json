@@ -1,0 +1,46 @@
+{
+  "id": "run-contract.kp.watch-cinema-20261219",
+  "kind": "run-contract",
+  "title": "Bring the strips together",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.watch-cinema-20261219.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Approved single comparison through human visual review"
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Two interactive packages on one bracket. Focused then standard watch integration. Commit each verified package. One browser worker. Reserve from 00:56 until stop at 01:26 UTC on Dec 20."
+  ],
+  "disallowedWork": [
+    "Stop for review, missing capability or authority. No other passages, global renderer changes, promotion, spending or publication."
+  ],
+  "goal": "Read the loss from a common baseline and restore the original graph.",
+  "target": "task.kp.watch-cinema-20261219",
+  "slices": [
+    {
+      "id": "geometry",
+      "title": "Establish the truthful paired transformation",
+      "summary": "One scale projection and reversible measured comparison, not yet mounted. Preserve the original graph and evidence address.",
+      "status": "complete"
+    },
+    {
+      "id": "reading",
+      "title": "Verify the cinematic reading and prepare the comparison",
+      "status": "planned"
+    }
+  ]
+}

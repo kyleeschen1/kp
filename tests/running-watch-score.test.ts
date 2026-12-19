@@ -9,8 +9,57 @@ import { notationMoment } from "../src/tutorial/running-watch/notation.ts";
 import { RunningWatchGap } from "../src/tutorial/ftc-running-watch.ts";
 import { amount, pairDigits, seconds } from "../src/tutorial/running-watch/plot.ts";
 import { watchScales } from "../src/tutorial/running-watch/minute-graph.ts";
+import { compareStrips } from "../src/tutorial/running-watch/cinema-pair.ts";
 import { cancellationGuide, returnThought } from "../src/tutorial/running-watch/guidance.ts";
 import { watchLights } from "../src/tutorial/running-watch/lighting.ts";
+
+test("the two curved seconds share one scale and return to their own time bounds", () => {
+  const frame = watchFrame("shared", 1);
+  const c = frame.comparison;
+  for (const width of [260, 360, 560]) {
+    const scales = watchScales(width, 234);
+    const g = scales.curve;
+    const at = (p: number, reduced = false) => compareStrips(scales, c, p, reduced);
+    const home = at(0);
+    assert.equal(home.base, g.y(0));
+    for (const [mark, strip] of [[home.leaving, c.outgoing], [home.entering, c.incoming]] as const) {
+      assert.ok(Math.abs(mark.left - g.x(strip.start)) < 1e-9);
+      assert.ok(Math.abs(mark.right - g.x(strip.end)) < 1e-9);
+    }
+    for (let i = 0; i <= 100; i++) {
+      const { leaving, entering, base } = at(i / 100);
+      assert.equal(base, home.base);
+      assert.ok(leaving.left > 0 && leaving.right < entering.left && entering.right < width);
+      assert.ok(Math.abs(leaving.size - entering.size) < 1e-9);
+      assert.ok([0, 1].includes(at(i / 100, true).travel));
+    }
+    assert.deepEqual(at(1).leaving, home.leaving);
+    assert.deepEqual(at(1).entering, home.entering);
+    assert.equal(at(.4).travel, 1);
+    assert.equal(at(.4).step, "compare");
+    assert.deepEqual(at(.6), at(.6, true));
+    assert.ok(g.y(c.outgoing.mean) < g.y(c.incoming.mean));
+    assert.equal(c.change.toFixed(2), "-0.60");
+  }
+});
+
+test("the comparison uses ordinary scroll distance at a single stable evidence moment", () => {
+  const first = passages[0];
+  const heights = first.cues.map(() => 70);
+  for (const height of [580, 900]) {
+    const old = passageGeometry(first, heights, height);
+    const current = passageGeometry(first, heights, height, true);
+    const middle = current.seek("shared", 1);
+    assert.equal(current.seek("out", 1), old.seek("out", 1));
+    const duration = current.length - old.length;
+    assert.ok(duration > 0);
+    for (const fraction of [0, .5, .75, 1, .5, 0]) {
+      const { id, pairing, p } = current.sample(middle + duration * (fraction - .5));
+      assert.deepEqual([id, pairing, p], ["shared", fraction, 1]);
+    }
+    assert.equal(current.seek("collect", 0) - old.seek("collect", 0), duration);
+  }
+});
 
 test("the bracket darkens once while the light follows the reader's attention", () => {
   const at = (id: CueId, p: number, read = 1, release = 0) => {
