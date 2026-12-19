@@ -19,15 +19,17 @@ export function passageGeometry(passage: Passage, heights: readonly number[], he
     const top = cursor;
     const start = cue.action ? top + read : top;
     const end = cue.action ? start + act : top;
-    // The runner stands still during this visual comparison. Leave the
-    // versioned moment at shared/1 and preserve the reading offset on Back.
+    // Revisit the recorded average and compare the two seconds while the
+    // watch is stopped. Leave the versioned moments at puzzle/1 and shared/1
+    // and preserve the separate reading offset on Back.
+    const trace = compareEdges && cue.id === "puzzle" ? read + act : 0;
     const pairing = compareEdges && cue.id === "shared" ? 3 * act + read : 0;
-    cursor = end + pairing + space;
+    cursor = end + trace + pairing + space;
     const geometry = { stops: [
       { positionPx: start, progressPermille: 0 },
       { positionPx: end, progressPermille: 1000 }
     ] };
-    return { id: source.id, top, start, end, bottom: cursor, geometry, pairing };
+    return { id: source.id, top, start, end, bottom: cursor, geometry, pairing, trace };
   });
   return {
     rows, length: cursor,
@@ -36,6 +38,7 @@ export function passageGeometry(passage: Passage, heights: readonly number[], he
       if (!row || !Number.isFinite(p) || p < 0 || p > 1)
         throw new RunningWatchGap("invalid-position", `No such moment in ${id}.`);
       if (row.pairing) return row.top + row.pairing / 2;
+      if (row.trace) return row.top + row.trace;
       return row.start === row.end ? row.top : operation.seek(row.geometry, p).position;
     },
     sample(y: number, reduced = false) {
@@ -53,7 +56,9 @@ export function passageGeometry(passage: Passage, heights: readonly number[], he
       const readEnd = row.start === row.top ? row.bottom : row.start;
       const reading = reduced ? 1 : Math.max(0, Math.min(1, (y - row.top) / (readEnd - row.top)));
       const pairing = row.pairing ? Math.min(1, Math.max(0, (y - row.top) / row.pairing)) : 0;
-      return { id: row.id, index, p, value, reading, pairing, release: reduced ? 0 :
+      const trace = row.trace ? Math.min(1, Math.max(0, (y - row.top - read) / act)) : 1;
+      const average = reduced ? Math.round(trace) : trace;
+      return { id: row.id, index, p, value, reading, pairing, average, release: reduced ? 0 :
         Math.min(1, Math.max(0, (y - row.end) / (row.bottom - row.end))) };
     }
   };

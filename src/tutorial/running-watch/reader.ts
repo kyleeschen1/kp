@@ -3,6 +3,7 @@ import { cancellationGuide } from "./guidance.ts";
 import type { WatchReading } from "./navigation.ts";
 import { mountReturn } from "./return.ts";
 import type { mountTheater } from "./theater.ts";
+import type { mountCinema } from "./cinema.ts";
 import type { Evidence, Moment } from "./evidence.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { passageGeometry } from "./passage.ts";
@@ -10,7 +11,7 @@ import { mountPlate, setText } from "./plate.ts";
 import { watchFrame, type CueId, type Passage } from "./score.ts";
 
 export function mountPassage(element: HTMLElement, passage: Passage, mode: WatchReading,
-  lighting?: typeof mountTheater) {
+  lighting?: typeof mountTheater, compare?: typeof mountCinema) {
   const doc = element.ownerDocument;
   const pin = element.querySelector<HTMLElement>(".rw-pin")!;
   const stage = pin.querySelector<HTMLElement>(".rw-stage")!;
@@ -31,6 +32,9 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
   if (mode === "theater" && !lighting)
     throw new RunningWatchGap("unsupported-motion", "The lit reading requires the bracket lighting adapter.");
   const theater = mode === "theater" ? lighting?.(pin) : undefined;
+  const cinema = mode === "cinema" && lead ? compare?.(pin, lead) : undefined;
+  if (mode === "cinema" && !cinema)
+    throw new RunningWatchGap("unsupported-motion", "The cinematic reading requires the paired strips.");
   let ink: ReturnType<typeof plate.paint>;
   let viewing: Evidence | undefined;
   let current: ReturnType<typeof watchFrame> | undefined;
@@ -39,6 +43,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
   let origin = 0;
   let previous = -1;
   let priorProgress = -1;
+  let priorAverage = -1;
   let restored: { moment: Moment; pos: number } | undefined;
   const seek = (id: CueId, p: number) => {
     if (!passage.cues.some(c => c.id === id)) throw new RunningWatchGap("invalid-position", id);
@@ -47,18 +52,19 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
   const render = (pos: number, reduced: boolean, exact?: Moment) => {
     if (viewing) return;
     const y = pos - origin;
-    const { id, index, p: normal, release, reading } = geometry.sample(y, reduced);
+    const { id, index, p: normal, release, reading, pairing, average } = geometry.sample(y, reduced);
     // A semantic address can fall between two scroll pixels. Preserve it
     // through the browser's pending scroll event until the reader moves.
     if (exact?.cue === id) restored = { moment: exact, pos };
     else if (restored?.pos !== pos || restored.moment.cue !== id) restored = undefined;
     const p = restored?.moment.p ?? normal;
-    if (p !== priorProgress || previous !== index) {
+    const changed = p !== priorProgress || previous !== index || priorAverage !== average;
+    if (changed) {
       const frame = watchFrame(id, p);
-      const guide = lead && cancellationGuide(frame, !!direct);
+      const guide = lead && !cinema ? cancellationGuide(frame, !!direct) : undefined;
       if (index !== previous) {
         if (previous >= 0) cues[previous]!.setAttribute("aria-hidden", "true");
-        if (lead) {
+        if (lead && !cinema) {
           if (!guide && pin.hasAttribute("data-guided")) setText(checkpoint, "");
           lead.hidden = !guide;
           if (guide) {
@@ -67,7 +73,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
           }
           pin.toggleAttribute("data-guided", !!guide);
         }
-        if (!guide) cues[index]!.removeAttribute("aria-hidden");
+        if (!guide && !cinema) cues[index]!.removeAttribute("aria-hidden");
         const preview = id !== "setting" && (!guide || id === "cancel") && !(direct && id === "out");
         setText(next, preview ? passage.cues[index + 1]?.question ?? "" : "");
         const row = geometry.rows[index]!;
@@ -77,8 +83,9 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
       }
       current = frame;
       inquiry.reading(frame);
-      ink = plate.paint(frame, false, guide);
-      if (guide)
+      ink = plate.paint(frame, false, guide, average);
+      if (cinema && lead) lead.hidden = false;
+      else if (guide)
         setText(checkpoint, p === 1 && y >= 0 && y <= geometry.length
           ? [guide.description, guide.result].filter(Boolean).join(" ") : "");
       else if ((p === 1 || reduced && p > 0) && y >= 0 && y <= geometry.length)
@@ -92,9 +99,14 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
       const thought = direct(current, reading, index !== previous);
       theater?.paint(current, thought, release, ink, reduced);
     }
+    if (cinema && current && (changed || id === "shared")) {
+      const description = cinema(current, plate.scales(), pairing, average, reduced);
+      setText(checkpoint, p === 1 && average === 1 && y >= 0 && y <= geometry.length ? description : "");
+    }
     pin.style.setProperty("--release", String(release));
     previous = index;
     priorProgress = p;
+    priorAverage = average;
   };
   return {
     element, pin, stage, passage, inquiry, fonts: plate.fonts,
@@ -119,7 +131,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Watch
     },
     layout(viewport: number) {
       const heights = cues.map(el => el.offsetHeight);
-      geometry = passageGeometry(passage, heights, viewport);
+      geometry = passageGeometry(passage, heights, viewport, !!cinema);
       element.style.setProperty("--rw-travel", `${geometry.length}px`);
       const h = pin.offsetHeight;
       const top = Math.max(8, Math.round((viewport - h) * 0.45));

@@ -2,7 +2,7 @@
   "id": "task.kp.watch-cinema-20261219",
   "kind": "task",
   "title": "Bring the two running watch strips together",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "summary": "Approved one reversible cinematic first bracket through visual review.",
   "verification": [
@@ -30,6 +30,69 @@
       "scope": "focused",
       "checkedAt": "2026-12-19T22:30:53.840Z",
       "notes": "76 passed and project orientation sources agree."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep cinematic",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T22:38:13.378Z",
+      "notes": "The initial visual check allowed two stationary fills. Stronger width assertion exposed 4.42 px. CSS could not use an SVG matrix string. After changing to CSS translateX/scaleX the test also had to select the annotation instead of a formula with the same identity."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep cinematic",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T22:38:14.261Z",
+      "notes": "CSS translation and equal horizontal magnification verified including actual movement, label centers, grayscale captures and Back."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T22:38:14.973Z",
+      "notes": "The Playwright style handle was typed as Node, so remove was unavailable. Use parentNode.removeChild instead."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T22:38:15.637Z",
+      "notes": "Style handle cleanup type checks."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T22:40:22.475Z",
+      "notes": "41 passed including the time held during replay of the average, both fixed scales, reverse and reduced motion."
+    },
+    {
+      "command": "npm run visual:running-watch",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-12-19T22:40:23.405Z",
+      "notes": "29 watch and FTC checks passed in Chromium and Firefox. Reviewed actual narrow and wide screenshots, including two monochrome frames without words."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep cinematic",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T22:40:24.037Z",
+      "notes": "After the final label clearance adjustment, both Chromium and Firefox passed for widths 320, 390 and 1280 with checks for axis separation, moving interruption, reduced motion and exact return."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T22:40:24.680Z",
+      "notes": "76 passed with updated review links and orientation check."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T22:40:32.577Z",
+      "notes": "Verified task, events, run contract and closed context receipts."
     }
   ]
 }

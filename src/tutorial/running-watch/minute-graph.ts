@@ -23,7 +23,7 @@ function grid(ink: Ink, graph: Plot, ticks: number[]) {
   ink.tick("time-unit", x(b) + 14, y(0) + 20, "s");
 }
 
-function drawReadings(ink: Ink, g: Plot, reading: RunReading) {
+function drawReadings(ink: Ink, g: Plot, reading: RunReading, average: number) {
   const { x, y, quadratic } = g;
   const [first, last] = g.graph.xDomain;
   const low = g.graph.yDomain[0];
@@ -36,9 +36,10 @@ function drawReadings(ink: Ink, g: Plot, reading: RunReading) {
   }
   const mean = (t: number) => readingAt(t, reading.width).mean;
   for (const [role, value] of [["now", runSpeed], ["mean", mean]] as const) {
+    const end = role === "mean" ? interpolate(first, reading.end, average) : reading.end;
     ink.path(`${role}-preview`, `${role} trace prospect`, quadratic(first, last, value));
-    ink.path(`${role}-trace`, `${role} trace`, quadratic(first, reading.end, value));
-    ink.dot(role, role, x(reading.end), y(value(reading.end)), role === "now" ? 5 : 3.5);
+    ink.path(`${role}-trace`, `${role} trace`, quadratic(first, end, value));
+    ink.dot(role, role, x(end), y(value(end)), role === "now" ? 5 : 3.5);
   }
   const t = reading.end;
   ink.line("instant", "grid guide", x(t), y(3.5), x(t), y(low));
@@ -73,9 +74,9 @@ export function edge(ink: Ink, g: Plot, id: "left-edge" | "right-edge", t: numbe
   if (showValue) ink.tick(`${id}-value`, x(t), y(v) - 13, v.toFixed(digits), `result ${style}`);
 }
 
-export function drawMinute(ink: Ink, scales: Scales, frame: WatchFrame) {
+export function drawMinute(ink: Ink, scales: Scales, frame: WatchFrame, average = 1) {
   const { reading, comparison, id, p, refs } = frame;
-  if (id === "opening" || id === "puzzle") return drawReadings(ink, scales.opening, reading);
+  if (id === "opening" || id === "puzzle") return drawReadings(ink, scales.opening, reading, average);
   if (id === "rectangle") return drawRectangle(ink, scales.steady, p);
   const g = scales.curve;
   if (frame.illustration) {

@@ -93,7 +93,7 @@ export function mountInquiry(pin: HTMLElement, stage: HTMLElement, plate: Return
         delete pin.dataset["observedTime"];
         selectMarks(stage);
       }
-      const prominent = shortcuts(frame);
+      const prominent = pin.hasAttribute("data-cinema") ? [] : shortcuts(frame);
       list(picks, prominent);
       choose.hidden = available.length <= prominent.length;
       picks.hidden = !available.length;

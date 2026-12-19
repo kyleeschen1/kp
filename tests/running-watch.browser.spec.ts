@@ -24,6 +24,100 @@ async function seek(page: Page, id: string, p: number) {
   await expect(page.locator(`.rw-pin[data-cue="${id}"]`)).toHaveCount(1);
 }
 
+test("cinematic watch keeps both seconds on one scale through inspection, reversal and return", async ({ page }, info) => {
+  const pin = page.locator(".rw-pin[data-cinema]");
+  const strip = (id: string) => pin.locator(`.rw-plot [data-mark="${id}"]`);
+  const bounds = () => Promise.all(["leaving", "entering"].map(id => strip(id).boundingBox()));
+  const snap = (name: string) => pin.screenshot({ path: info.outputPath(`cinema-${name}.png`) });
+  for (const width of [390, 1280, 320]) {
+    await page.setViewportSize({ width, height: width === 320 ? 620 : 844 });
+    await open(page, "&attention=cinema&cue=shared");
+    await expect(pin).toHaveAttribute("data-pair", "distances");
+    const together = await bounds();
+    const [a, b] = together;
+    expect(a!.width).toBeCloseTo(b!.width, 1);
+    expect(a!.height).toBeGreaterThan(b!.height);
+    expect(a!.y + a!.height).toBeCloseTo(b!.y + b!.height, 1);
+    expect(a!.x + a!.width).toBeLessThan(b!.x);
+    // Equality alone also passes for two stationary one-second slivers.
+    expect(a!.width).toBeGreaterThan(45);
+    for (const [id, box] of [["out", a!], ["in", b!]] as const) {
+      const label = await pin.locator(`.rw-film [data-kp-focus-deck-annotation="${id}"]`).boundingBox();
+      expect(label!.x + label!.width / 2).toBeCloseTo(box.x + box.width / 2, 0);
+    }
+    await snap(width + "-side");
+    const scroll = async (offset: number) => page.evaluate(async dy => {
+      scrollBy(0, dy);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }, offset);
+    await scroll(105);
+    await expect(pin).toHaveAttribute("data-pair", "difference");
+    await expect(pin.locator(".rw-answer")).toContainText("−0.60 m");
+    await snap(width + "-diff");
+    await scroll(-105);
+    expect(await bounds()).toEqual(together);
+    if (width === 320) {
+      await open(page, "&attention=cinema&cue=puzzle");
+      await snap(width + "-puzzle");
+      const label = await pin.locator('.rw-film [data-mark="mean"]').boundingBox();
+      const tick = await strip("read-3.4").boundingBox();
+      expect(label!.x).toBeGreaterThan(tick!.x + tick!.width);
+      const current = await pin.locator('.rw-film [data-mark="right-value"]').boundingBox();
+      expect(label!.x + label!.width).toBeLessThan(current!.x);
+      continue;
+    }
+    await scroll(-255);
+    const moving = await bounds();
+    expect(moving[0]!.width).toBeLessThan(a!.width);
+    expect(moving[0]!.x).toBeLessThan(a!.x);
+    await strip("entering").click();
+    await expect(pin).toHaveAttribute("data-inspecting", "incoming");
+    await snap(width + "-inspect");
+    await page.keyboard.press("Escape");
+    await expect(pin).not.toHaveAttribute("data-inspecting");
+    await expect(pin.locator("button[data-choose]")).toBeFocused();
+    expect(await bounds()).toEqual(moving);
+    const hide = await page.addStyleTag({ content: `
+      .rw-pin { filter: grayscale(1); }
+      .rw-prompts, .rw-answer, .rw-tools, .rw-film span, .rw-plot text { visibility: hidden; }
+    ` });
+    await snap(width + "-silent-moving");
+    await scroll(145);
+    await snap(width + "-silent-pair");
+    await hide.evaluate(el => el.parentNode?.removeChild(el));
+    await scroll(110);
+    expect(await bounds()).toEqual(together);
+    for (const [id, p] of [["opening", .5], ["puzzle", 1], ["rectangle", 1], ["minute", 1],
+      ["in", 1], ["out", 1], ["collect", 0], ["subtract", .4], ["cancel", .55], ["cancel", 1], ["ten", .5]] as const) {
+      await seek(page, id, p);
+      if (id === "puzzle") {
+        const start = await strip("mean").getAttribute("cx");
+        await scroll(240);
+        expect(Number(await strip("mean").getAttribute("cx"))).toBeGreaterThan(Number(start));
+        await snap(width + "-crossing");
+        await scroll(140);
+      }
+      await snap(width + "-" + id + "-" + Math.round(100 * p));
+    }
+    await seek(page, "cancel", .45);
+    await pin.locator("button[data-choose]").press("Enter");
+    await pin.getByRole("button", { name: "Shared area" }).press("Enter");
+    await expect(pin).toHaveAttribute("data-inspecting", "common");
+    await page.keyboard.press("Escape");
+    await expect(pin).not.toHaveAttribute("data-inspecting");
+    await owner(page, "cancel", "material-scene");
+    await seek(page, "out", 1);
+    const home = await bounds();
+    expect(moving[0]!.width).toBeGreaterThan(home[0]!.width);
+    await seek(page, "collect", 0);
+    expect(await bounds()).toEqual(home);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "&attention=cinema&cue=shared");
+    expect(await bounds()).toEqual(together);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  }
+});
+
 test("guided cancellation preserves the original clock and gives the motion room", async ({ page }, info) => {
   const positions = () => page.locator("[data-watch-cue]").evaluateAll(els =>
     els.map(el => [el.getAttribute("data-start"), el.getAttribute("data-end")]));

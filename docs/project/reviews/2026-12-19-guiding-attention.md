@@ -4,6 +4,27 @@
 
 ## Bring the strips together
 
+[Start with the watch](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=cinema&cue=opening&p=0).
+Scroll normally. Follow the rising speed, then the falling average.
+When you see the two strips, try predicting the sign before the calculation.
+
+* [Just before they move](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=cinema&cue=out&p=1).
+  Watch the old second on the left. Can you keep track of it without
+  needing to remember its color?
+* [Side by side](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=cinema&cue=shared).
+  Scroll back a little, then forward. Tap a piece during the move and
+  resume. Keep going until both seconds are back on the graph.
+* [The cancellation](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=cinema&cue=cancel&p=0).
+  Can you recognize the same subtraction in the symbols?
+
+The [paired projection](../../../src/tutorial/running-watch/cinema-pair.ts)
+widens the real curved pieces equally along the time axis. The vertical
+speed scale and baseline stay fixed. The watch stays at the same evidence
+moment while the pieces travel. Back restores the reading offset. Copy
+link still shares the mathematical evidence independently of staging.
+The [reading](../../../src/tutorial/running-watch/cinema.ts) loads only on
+request. The scoped check is `npm run visual:running-watch`.
+
 The moving light still left too many things to follow. A new sentence
 could arrive before the last change made sense. Keep the scroll, the
 brackets and the same arrangement on a phone and a wide screen.

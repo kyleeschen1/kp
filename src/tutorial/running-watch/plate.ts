@@ -138,7 +138,7 @@ export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean)
       notation.invalidate();
       return fitLabel?.(scales.curve) ?? false;
     },
-    paint(frame: WatchFrame, enlarged = false, guide?: Guidance) {
+    paint(frame: WatchFrame, enlarged = false, guide?: Guidance, average = 1) {
       root.dataset["cue"] = frame.id;
       root.dataset["focus"] = frame.focus.join(" ");
       ink.start();
@@ -149,7 +149,7 @@ export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean)
           graph.style.setProperty("--rw-overlap", String(guide.overlap));
           graph.style.setProperty("--rw-strips", String(guide.strips));
         }
-        drawMinute(ink, scales, frame);
+        drawMinute(ink, scales, frame, average);
         setText(answer, enlarged ?
           `${amount(frame.comparison.change)} m over ${Number(frame.comparison.h.toFixed(2))} s · ${amount(frame.comparison.quotient)} m/s`
           : guide?.result ?? result(frame));
@@ -158,6 +158,7 @@ export function mountPlate(root: HTMLElement, passage: Passage, guided: boolean)
       return notation.render(frame);
     },
     curve: () => scales.curve,
+    scales: () => scales,
     dispose: notation.dispose
   };
 }

@@ -50,14 +50,19 @@ test("the comparison uses ordinary scroll distance at a single stable evidence m
     const old = passageGeometry(first, heights, height);
     const current = passageGeometry(first, heights, height, true);
     const middle = current.seek("shared", 1);
-    assert.equal(current.seek("out", 1), old.seek("out", 1));
-    const duration = current.length - old.length;
+    const cadence = documentPassageCadence(height);
+    const traceEnd = current.seek("puzzle", 1);
+    assert.equal(current.sample(traceEnd - cadence.act / 2).average, .5);
+    assert.equal(current.sample(traceEnd - cadence.act / 2).p, 1);
+    assert.equal(current.sample(traceEnd).average, 1);
+    assert.equal(current.seek("out", 1), old.seek("out", 1) + cadence.hold);
+    const duration = current.length - old.length - cadence.hold;
     assert.ok(duration > 0);
     for (const fraction of [0, .5, .75, 1, .5, 0]) {
       const { id, pairing, p } = current.sample(middle + duration * (fraction - .5));
       assert.deepEqual([id, pairing, p], ["shared", fraction, 1]);
     }
-    assert.equal(current.seek("collect", 0) - old.seek("collect", 0), duration);
+    assert.equal(current.seek("collect", 0) - old.seek("collect", 0), duration + cadence.hold);
   }
 });
 

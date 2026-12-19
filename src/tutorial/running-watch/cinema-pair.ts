@@ -20,7 +20,7 @@ export function compareStrips(scales: Scales, comparison: WatchComparison, progr
     const scale = size / (right - left);
     const shift = center - (left + right) * scale / 2;
     return { center, size, left: center - size / 2, right: center + size / 2,
-      transform: `matrix(${scale} 0 0 1 ${shift} 0)` };
+      transform: `translateX(${shift}px) scaleX(${scale})` };
   }
   const step = progress < .42 ? "compare" : progress < .55 ? "distances"
     : progress < .71 ? "difference" : progress < .99 ? "restore" : "common";

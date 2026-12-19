@@ -1,0 +1,54 @@
+/* The comparison moves the existing fills, so inspection can restore
+   the original graph simply by releasing this scope. */
+.rw-pin[data-cinema] {
+  .rw-prompts { position: relative; }
+  .rw-cue:not(.rw-guide) { position: absolute; inset-inline: 0; }
+  .rw-cue.rw-guide {
+    display: grid; align-content: center; text-align: center;
+    min-height: 4.6rem; padding: 0; margin-inline: auto;
+    max-width: 24rem;
+  }
+  .rw-guide h3 { margin: 0; }
+  .rw-guide p, .rw-next { display: none; }
+  .rw-stage { --plot-height: clamp(207px, 32svh, 292px); --math-height: 4rem; --result-height: 2.5rem; }
+  .rw-answer { text-wrap: balance; }
+  .rw-film { position: absolute; inset: 0; pointer-events: none; }
+  .rw-film .kp-focus-deck__annotation { transform: translate(-50%, -50%); white-space: nowrap; }
+  .rw-film .rw-expression { pointer-events: auto; }
+  .rw-film-line {
+    position: absolute; height: 0; border-top: 1px solid var(--color-muted);
+    transform: translateY(-.5px);
+  }
+  &[data-inspecting] { top: .5rem !important; }
+  &[data-inspecting] .rw-film { display: none; }
+}
+.rw-pin[data-cinema]:not([data-inspecting]) {
+  .rw-meter, .rw-plot .prospect, .rw-plot [data-mark="instant"] { display: none; }
+  .rw-plot .fill:is(.entering, .leaving) {
+    fill-opacity: .44; stroke: currentColor; stroke-width: 1.3;
+    vector-effect: non-scaling-stroke;
+  }
+  &[data-cue="opening"] .rw-plot .mean,
+  &:is([data-cue="in"], [data-cue="out"]) .rw-plot :is([data-mark^="annotation-"], [data-mark^="link-"]) {
+    display: none;
+  }
+  &[data-cue="puzzle"] .rw-plot .mean.trace { stroke-dasharray: 5 4; }
+  &[data-cue="shared"] {
+    .rw-plot [data-mark="leaving"] { transform: var(--rw-leaving); }
+    .rw-plot [data-mark="entering"] { transform: var(--rw-entering); }
+    .rw-plot [data-mark]:not([data-mark="entering"], [data-mark="leaving"]) {
+      opacity: var(--rw-context);
+    }
+    &:not([data-pair="common"]) .rw-plot [data-mark]:not([data-mark="entering"], [data-mark="leaving"]) {
+      pointer-events: none;
+    }
+    &:not([data-pair="common"]) .rw-notation { visibility: hidden; }
+  }
+  &:is([data-cue="subtract"], [data-cue="cancel"], [data-cue="collect"]) .rw-plot {
+    opacity: var(--rw-graph);
+  }
+  &:is([data-cue="ten"], [data-cue="five"]) .rw-notation { visibility: hidden; }
+}
+@media (max-height: 650px) {
+  .rw-pin[data-cinema] .rw-stage { --plot-height: 188px; }
+}
