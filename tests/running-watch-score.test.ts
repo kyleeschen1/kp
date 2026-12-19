@@ -7,6 +7,7 @@ import { attention, focusRefs, targetIds } from "../src/tutorial/running-watch/a
 import { oneEdge, precision } from "../src/tutorial/running-watch/one-edge.ts";
 import { notationMoment } from "../src/tutorial/running-watch/notation.ts";
 import { RunningWatchGap } from "../src/tutorial/ftc-running-watch.ts";
+import { amount, pairDigits, seconds } from "../src/tutorial/running-watch/plot.ts";
 import { watchScales } from "../src/tutorial/running-watch/minute-graph.ts";
 
 test("cue and correspondence identities stay distinct through both subtractions", () => {
@@ -93,4 +94,36 @@ test("the reader sees a finite positive strip until the last limit pose", () => 
   const end = oneEdge(watchFrame("limit", 1)).sample;
   assert.equal(end?.kind, "limit");
   assert.deepEqual(end, oneEdge(watchFrame("derivative", 0)).sample);
+});
+
+test("the displayed comparison cannot invent a tie before either crossing", () => {
+  for (let i = 0; i <= 280; i++) {
+    const { now, mean } = watchFrame("opening", i / 280).reading;
+    const digits = pairDigits(now, mean);
+    assert.equal(now.toFixed(digits) === mean.toFixed(digits), i === 140);
+    for (const cue of ["turn", "rise"] as const) {
+      const r = watchFrame(cue, i / 280).reading;
+      const precision = pairDigits(r.now, r.earlier);
+      const equal = r.end === 75;
+      assert.equal(seconds(r.end) === "75", equal);
+      assert.equal(r.now.toFixed(precision) === r.earlier.toFixed(precision), equal);
+      assert.equal(Number(amount(r.distanceRate).replace("−", "-")) === 0, equal);
+    }
+    for (const cue of ["ten", "five"] as const) {
+      const c = watchFrame(cue, i / 280).comparison;
+      const a = c.original.mean, b = c.next.mean;
+      const d = pairDigits(a, b);
+      assert.equal(a.toFixed(d) === b.toFixed(d), c.change === 0);
+    }
+  }
+});
+
+test("the right height is revealed with its derivative before the left", () => {
+  const stop = (p: number) => watchFrame("minus", p);
+  assert.deepEqual(notationMoment(stop(.42)), ["rates", 0]);
+  assert.deepEqual(stop(.66).focus, ["upper"]);
+  assert.deepEqual(stop(.8).focus, ["remove"]);
+  const geometry = passageGeometry(passages[2], passages[2].cues.map(() => 84), 790);
+  const reduced = geometry.sample(geometry.seek("minus", .5), true);
+  assert.deepEqual(notationMoment(stop(reduced.p)), ["rates", 0]);
 });

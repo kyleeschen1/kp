@@ -1,7 +1,7 @@
 import { interval } from "./cancellation.ts";
 import { readingAt, runDuration, runSpeed, runStrip, type RunReading } from "../ftc-running-watch.ts";
-import { interpolate, score, type WatchFrame } from "./score.ts";
-import { fixed, plot, seconds, type Ink, type Plot } from "./plot.ts";
+import { interpolate, rateAt, score, type WatchFrame } from "./score.ts";
+import { fixed, pairDigits, plot, seconds, type Ink, type Plot } from "./plot.ts";
 
 export function watchScales(w: number, h: number) {
   const size = [w - 54, h - 62] as const;
@@ -19,7 +19,7 @@ function grid(ink: Ink, graph: Plot, ticks: number[]) {
     ink.line(`grid-${value}`, "grid", x(a), y(value), x(b), y(value));
     ink.tick(`v-${value}`, x(a) - 9, y(value) + 4, String(value), "", "end");
   }
-  ink.tick("speed-unit", x(a), y(graph.graph.yDomain[1]) - 13, "m/s");
+  ink.tick("speed-unit", x(a) - 6, y(graph.graph.yDomain[1]) - 13, "m/s", "", "end");
   ink.tick("time-unit", x(b) + 14, y(0) + 20, "s");
 }
 
@@ -64,13 +64,13 @@ export function timeAxis(ink: Ink, g: Plot, start: number, end: number) {
 }
 
 export function edge(ink: Ink, g: Plot, id: "left-edge" | "right-edge", t: number,
-  color: string, showValue: boolean, focus = true) {
+  color: string, showValue: boolean, focus = true, digits = 2) {
   const { x, y } = g;
   const v = runSpeed(t);
   const style = `${color}${focus ? "" : " context"}`;
   ink.line(id, `edge ${style}`, x(t), y(v), x(t), y(0));
   ink.dot(`${id}-dot`, style, x(t), y(v));
-  if (showValue) ink.tick(`${id}-value`, x(t), y(v) - 13, fixed(v), `result ${style}`);
+  if (showValue) ink.tick(`${id}-value`, x(t), y(v) - 13, v.toFixed(digits), `result ${style}`);
 }
 
 export function drawMinute(ink: Ink, scales: Scales, frame: WatchFrame) {
@@ -103,11 +103,13 @@ export function drawMinute(ink: Ink, scales: Scales, frame: WatchFrame) {
   if (shift > 0) ink.path("entering", "fill entering", g.area(end, end + shift, runSpeed));
   if (removed > 0) ink.path("leaving", "fill leaving", g.area(start, start + removed, runSpeed));
   const labeled = two && id !== "return" && id !== "endpoints";
+  const rates = id === "minus" ? rateAt(p) : undefined;
+  const digits = pairDigits(reading.now, reading.earlier);
   const focusLeft = refs.includes("left-edge") || refs.includes("leaving");
   const focusRight = refs.includes("right-edge") || refs.includes("entering");
   edge(ink, g, "left-edge", start, id === "in" || id === "minute" ? "neutral" : "leaving",
-    labeled, !focusRight || focusLeft);
-  edge(ink, g, "right-edge", end, "entering", labeled, !focusLeft || focusRight);
+    labeled && (rates?.then ?? true), !focusRight || focusLeft, digits);
+  edge(ink, g, "right-edge", end, "entering", labeled && (rates?.now ?? true), !focusLeft || focusRight, digits);
   if (id === "in" || id === "out") {
     for (const [role, a, b, name] of [["entering", end, shift, "in"], ["leaving", start, removed, "out"]] as const) {
       if (!b) continue;

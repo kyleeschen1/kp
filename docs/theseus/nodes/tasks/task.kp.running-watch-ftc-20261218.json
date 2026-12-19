@@ -2,7 +2,7 @@
   "id": "task.kp.running-watch-ftc-20261218",
   "kind": "task",
   "title": "Teach the Fundamental Theorem through a runner and a moving average",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "summary": "User approved one opt-in lesson through its first visual review with sequential local checks and no further rollout",
   "verification": [
@@ -191,6 +191,83 @@
       "scope": "focused",
       "checkedAt": "2026-12-19T00:46:33.882Z",
       "notes": "The learner can distinguish time lookup from removal, vary a finite comparison through its limit and return to the original moment. Both Chromium and Firefox passed the 72 to 70 return. Chromium also passed touch, keyboard, resize, reload, stale evidence and the unassisted second watch. Full scoped command had 11 passes with only the dedicated return case scheduled on Firefox."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"phone chrome\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T01:02:50.901Z",
+      "notes": "A phone viewport height change spent the remaining 66 pixels of reading space. Preserve the offset and the action position independently."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"phone chrome|touch evidence|subpixel\"",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T01:02:52.066Z",
+      "notes": "Preservation of the remaining reading space, focus after resize, fresh touch session and subpixel addresses now passes."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T01:02:52.777Z",
+      "notes": "The reflow sampler needed an explicit empty return and five test functions no longer used Playwright metadata after browser selection moved into configuration."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T01:02:53.462Z",
+      "notes": "Final watch sources and browser tests pass focused TypeScript, including the restored pre-action reading interval."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T01:02:54.205Z",
+      "notes": "36 watch and original calculus checks pass. Includes display rounding at all 281 scroll positions around the crossover, turn and finite comparisons."
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/fractional-passage-progress.test.ts tests/fractional-theater-focus.test.ts tests/tutorial-cross-view-correspondence.test.ts tests/tutorial-cross-view-attention.test.ts tests/focus-deck-annotation.test.ts tests/semantic-reader-continuous-scroll-clock.test.ts tests/legacy-root-route.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T01:02:54.884Z",
+      "notes": "22 preservation tests pass across the original scroll clock, passage, fractional emphasis, native annotation, root routing and cross-view attention."
+    },
+    {
+      "command": "npm run check:architecture",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T01:02:55.570Z",
+      "notes": "Repository architecture checks pass including dependency direction, reader boundaries, equation authority and cross-domain conformance."
+    },
+    {
+      "command": "./node_modules/.bin/tsc --project config/typescript/tsconfig.app.json --noEmit --extendedDiagnostics",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T01:02:56.259Z",
+      "notes": "Entire application typechecked with incremental compiler data. Compiler reported 16.07 seconds and 1618552K memory."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T01:02:57.092Z",
+      "notes": "76 tests pass for the strategic review links, orientation and dashboard. The independent connected notebooks review remains open."
+    },
+    {
+      "command": "npm run --silent project:orientation",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T01:02:57.814Z",
+      "notes": "The current project entrypoint leads directly to the lesson proposal and its review links. The teaching effect is still an open question."
+    },
+    {
+      "command": "npm run visual:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T01:02:58.522Z",
+      "notes": "All 15 checks pass serially with no skips. Chromium reads all 31 cues at 390 px, tests the desktop, native equation motion, truth of area and slope, changed window, fresh links, resize, touch, keyboard, partial selections and the legacy tutorial. The Firefox return includes seven reverse stops through the derivation. This is discovery evidence for one lesson."
     }
   ]
 }

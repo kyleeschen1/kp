@@ -10,10 +10,10 @@ export const projectVision: ProjectVision = {
     approval: "approved",
     contractId: "run-contract.kp.running-watch-ftc-20261218",
     finish: "Connect a moving average to the Fundamental Theorem, follow a subtraction back to its strip and compare the same instant on a second watch. Stop for one visual review.",
-    source: { label: "Approved running watch lesson", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
+    source: { label: "Try the running watch", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Review one opt-in running watch lesson. Could a student point from the minus sign to the distance that just stopped counting? The earlier inverse detour still has its separate review.",
+  nextJudgment: "Review the running watch. Can a reader trace the outer minus back to the departing strip, recover second 72 and predict the second watch without hints? The earlier inverse detour retains its own review.",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -80,14 +80,14 @@ export const projectVision: ProjectVision = {
     {
       id: "reader", title: "Reader & presentation", horizon: "next",
       destination: "Organized mathematical reference pages reveal relationships among rules. Clicking a rule opens a reusable derivation that readers can replay and compose while retaining their place in the whole. Compact figures and fine lines support that experience.",
-      established: "The algebra reader supports a focused return. The earlier calculus tutorial links a finite strip to an average rate. Coordinated symbol motion, a moving time window and the teaching effect of the combined lesson still need demonstration.",
-      evidence: { label: "Earlier FTC tutorial and remaining gaps", href: "docs/project/reviews/2026-07-18-reviewable-ftc-tutorial-loop-closeout.md" },
+      established: "The opt-in watch connects a moving window, an equal-area strip and a tangent. The two minus signs lead to different evidence. A reader can inspect the original example and return to second 72. Visual judgment and evidence of learning remain open.",
+      evidence: { label: "Running watch review and authoring notes", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" },
       outcome: {
         authority: "approved",
         id: "running-watch-ftc", title: "Why is my average speed falling when I’m speeding up?",
         finish: "Scroll through one explanation, trace the minus sign to the outgoing strip, return to the same instant and predict what changes on a thirty-second watch. Stop for visual review.",
         excludes: "Follow-on lessons, a general editor, renderer promotion, live model calls, publication and claims of learning efficacy.",
-        source: { label: "The running watch · lesson plan", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
+        source: { label: "The running watch · first review", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
       }
     },
     {
@@ -970,6 +970,13 @@ export const projectVision: ProjectVision = {
       after: "One opt-in calculus lesson is approved through visual review. Keep the original tutorial available. The chain rule and e remain separate.",
       reason: "Try the three reader promises in one practical example whose symbols, geometry and timing can be checked together.",
       source: { label: "Approved lesson · The running watch", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
+    },
+    {
+      id: "review-running-watch-ftc", on: "2026-12-18",
+      before: "The original FTC tutorial linked a finite strip to a rate. The watch was approved for one opt-in round.",
+      after: "One lesson is ready for visual review. The same run supplies a second watch and a teacher question without hints. Both the effect on attention and transfer to an unfamiliar case await judgment.",
+      reason: "Review whether a reader can point back through a mathematical change and apply the reasoning before building another lesson.",
+      source: { label: "Try the running watch", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
     }
   ]
 };

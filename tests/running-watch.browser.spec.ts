@@ -25,7 +25,6 @@ async function seek(page: Page, id: string, p: number) {
 }
 
 test("the common distance cancels on a reversible document clock", async ({ page }, info) => {
-  test.skip(info.project.name !== "chromium");
   await page.setViewportSize({ width: 1280, height: 850 });
   await open(page);
   const snap = async (id: string) => page.screenshot({ path: info.outputPath(id + ".png") });
@@ -35,11 +34,23 @@ test("the common distance cancels on a reversible document clock", async ({ page
     await seek(page, name, 1);
     await snap(name);
   }
+  for (const [key, p] of [["prime", .4], ["first-speed", .66], ["two-speeds", .8]] as const) {
+    await seek(page, "minus", p);
+    await snap(key);
+    const pin = page.locator('.rw-pin[data-cue="minus"]');
+    const label = (side: string) => pin.locator(`[data-mark="${side}-edge-value"]:visible`);
+    await expect(label("right")).toHaveCount(key === "prime" ? 0 : 1);
+    await expect(label("left")).toHaveCount(key === "two-speeds" ? 1 : 0);
+    if (key === "first-speed") await expect(pin.locator(".rw-answer")).toContainText("3.44");
+    if (key === "two-speeds") await expect(pin.locator(".rw-answer")).toContainText("4.11");
+  }
   for (const name of ["minus", "endpoints", "cancel", "subtract", "collect", "cancel"]) {
     await seek(page, name, 0.5);
     await snap(name + "-mid");
-    await expect(page.locator(`.rw-pin[data-cue="${name}"] .rw-scene[data-live]`))
-      .toHaveAttribute("data-live", "material-scene");
+    const live = page.locator(`.rw-pin[data-cue="${name}"] .rw-scene[data-live]`);
+    await expect(live).toHaveAttribute("data-live", "material-scene");
+    if (name === "endpoints") await expect(live.locator('[data-kp-equation-material-semantic-entity-id="is"]'))
+      .toHaveCSS("opacity", "0");
   }
 });
 
@@ -59,8 +70,7 @@ async function owner(page: Page, name: string, state: "source-native" | "target-
   return paint.owners;
 }
 
-test("the two signed copies of C meet over their source and the outer minus survives", async ({ page }, info) => {
-  test.skip(info.project.name !== "chromium");
+test("the two signed copies of C meet over their source and the outer minus survives", async ({ page }) => {
   await open(page, "&cue=cancel&p=0.5");
   const copies = await owner(page, "cancel", "material-scene");
   const a = copies.find(item => item.id === "new-common")!;
@@ -81,6 +91,15 @@ test("the two signed copies of C meet over their source and the outer minus surv
     expect(await owner(page, name, "material-scene")).toEqual(moving);
     await seek(page, name, .25);
   }
+  for (const p of [.25, .55, .25]) {
+    await seek(page, "subtract", p);
+    const ink = (await owner(page, "subtract", "material-scene")).map(t => t.id);
+    expect(ink.includes("join-old")).toBe(p < .4);
+    expect(ink.includes("open-old")).toBe(p < .4);
+    expect(ink.includes("close-old")).toBe(p < .4);
+    expect(ink.includes("take-common")).toBe(p >= .4);
+    expect(ink).toContain("subtract");
+  }
   await seek(page, "cancel", .5);
   expect(await owner(page, "cancel", "material-scene")).toEqual(copies);
   await seek(page, "turn", .4);
@@ -88,19 +107,23 @@ test("the two signed copies of C meet over their source and the outer minus surv
 });
 
 test("one edge connects equal area, a quotient, and a tangent", async ({ page }, info) => {
-  test.skip(info.project.name !== "chromium");
   await page.setViewportSize({ width: 1280, height: 850 });
   await open(page, "&cue=total");
   for (const cue of ["total", "increment", "zoom", "level", "divide", "quotient", "secant", "narrow", "limit", "derivative"]) {
     for (const p of [.5, 1]) {
       await seek(page, cue, p);
+      if (p === .5 && ["derivative", "increment", "quotient"].includes(cue)) {
+        const parts = (await owner(page, cue, "material-scene")).map(item => item.id);
+        expect(parts).not.toContain("is");
+        if (cue === "quotient") expect(parts).toEqual(expect.arrayContaining(["gain","h","bar"]));
+        else expect(parts).toEqual(expect.arrayContaining(["f","open","close"]));
+      }
       await page.screenshot({ path: info.outputPath(cue + (p === .5 ? "-mid" : "") + ".png") });
     }
   }
 });
 
-test("text gives the calculation without starting a player and essential motion retains the stops", async ({ page }, info) => {
-  test.skip(info.project.name !== "chromium");
+test("text gives the calculation without starting a player and essential motion retains the stops", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", request => requests.push(request.url()));
   await page.setViewportSize({ width: 390, height: 844 });
@@ -127,8 +150,7 @@ test("text gives the calculation without starting a player and essential motion 
   }
 });
 
-test("the realized leveled roof keeps its area and gives the secant its actual slope", async ({ page }, info) => {
-  test.skip(info.project.name !== "chromium");
+test("the realized leveled roof keeps its area and gives the secant its actual slope", async ({ page }) => {
   await open(page, "&cue=level");
   const view = page.locator('[data-passage="one"]');
   const mean = 97 / 27;
@@ -178,7 +200,6 @@ test("the realized leveled roof keeps its area and gives the secant its actual s
 });
 
 test("a teacher can ask about the second watch before sharing any hints", async ({ page }, info) => {
-  test.skip(info.project.name !== "chromium");
   await page.setViewportSize({width: 390, height: 844});
   await open(page, "&cue=teacher");
   const pin = page.locator('[data-passage="two"] .rw-pin');
@@ -246,10 +267,17 @@ test("point at two different minuses, compare 70 with 72 and return in one step"
   await expect(pin.locator(".rw-inquiry")).toContainText("At the limit");
   await pin.getByRole("button", { name: "Resume" }).click();
   await expectReturn();
+  // Retrace the reasoning in the same session. Font-specific enclosure
+  // measurements can differ in the derivative and the cancellation.
+  for (const cue of ["minus", "derivative", "limit", "quotient", "divide", "subtract", "cancel"]) {
+    await seek(page, cue, .5);
+    await owner(page, cue, "material-scene");
+  }
+  await seek(page, "turn", .4);
+  await expectReturn();
 });
 
 test("touch evidence survives resize, reload and a fresh session without private text", async ({ browser }, info) => {
-  test.skip(info.project.name !== "chromium");
   const mobile = { viewport: {width: 390, height: 844}, hasTouch: true };
   const session = await browser.newContext(mobile);
   let copied = "";
@@ -305,8 +333,7 @@ test("touch evidence survives resize, reload and a fresh session without private
   } finally { await clean.close(); }
 });
 
-test("a shared edge asks which meaning to follow and a keyboard can leave mid-motion", async ({page}, info) => {
-  test.skip(info.project.name !== "chromium");
+test("a shared edge asks which meaning to follow and a keyboard can leave mid-motion", async ({page}) => {
   await open(page, "&cue=turn&p=0.4");
   const pin = page.locator('[data-passage="two"] .rw-pin');
   const choices = pin.locator(".rw-choices");
@@ -342,8 +369,7 @@ test("a shared edge asks which meaning to follow and a keyboard can leave mid-mo
   await healthy(page);
 });
 
-test("a subpixel address holds exactly until the next scroll and stale links offer a way back", async ({page}, info) => {
-  test.skip(info.project.name !== "chromium");
+test("a subpixel address holds exactly until the next scroll and stale links offer a way back", async ({page}) => {
   const p = "0.41321";
   await open(page, "&cue=turn&p=" + p);
   const pin = page.locator('[data-passage="two"] .rw-pin');
@@ -369,4 +395,103 @@ test("a subpixel address holds exactly until the next scroll and stale links off
   }
   await page.getByRole("link", {name: "Read the text version"}).click();
   await expect(page.locator("[data-running-watch]")).toHaveAttribute("data-running-watch", "text");
+});
+
+test("one phone reading keeps all three brackets in the document and the watch under the caption", async ({page}, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  await page.screenshot({path: info.outputPath("opening-phone.png")});
+  const report = await page.evaluate(async () => {
+    const issues: string[] = [], read: string[] = [], times: number[] = [];
+    const raf = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    for (const el of document.querySelectorAll<HTMLElement>("[data-watch-cue]")) {
+      const cue = el.getAttribute("data-watch-cue")!;
+      const pin = el.closest<HTMLElement>(".rw-pin")!;
+      const start = Number(el.getAttribute("data-start")), end = Number(el.getAttribute("data-end"));
+      const previous = performance.now();
+      scrollTo(0, (start + end) / 2);
+      await raf();
+      await raf();
+      times.push(performance.now() - previous);
+      if (pin.getAttribute("data-cue") !== cue || el.hasAttribute("aria-hidden")) issues.push("missing " + cue);
+      read.push(cue);
+      const rect = (selector: string) => pin.querySelector<HTMLElement>(selector)!.getBoundingClientRect();
+      const group = rect(".rw-group"), stage = rect(".rw-stage");
+      if (group.bottom > innerHeight || group.top < 0) issues.push(cue + " off-screen " + group.bottom);
+      if (el.getBoundingClientRect().bottom > stage.top + 1) issues.push("overlap " + cue);
+      if (document.body.scrollWidth > innerWidth) issues.push("overflow " + cue);
+      for (const item of pin.querySelectorAll<HTMLElement>(".rw-meter,.rw-answer,.rw-tools,.rw-next")) {
+        if (item.scrollWidth > item.clientWidth + 1) issues.push("wide " + cue + " " + item.className);
+      }
+      for (const expr of pin.querySelectorAll<HTMLElement>(".rw-scene[data-live] .rw-pose .katex-html")) {
+        const box = expr.getBoundingClientRect();
+        if (box.left < group.left || box.right > group.right) issues.push("formula outside " + cue);
+      }
+    }
+    return { issues, read, slow: times.flatMap((ms,i) => ms > 85 ? [[read[i], Math.round(ms)]] : []),
+      scrollContainers: [...document.querySelectorAll(".rw-article *")].filter(el => {
+        const style = getComputedStyle(el);
+        return ["auto","scroll"].includes(style.overflowY) && el.scrollHeight > el.clientHeight;
+      }).map(el => el.className) };
+  });
+  console.log("Phone traversal, two animation frames per stop", JSON.stringify(report));
+  await healthy(page);
+  expect(report.issues).toEqual([]);
+  expect(report.scrollContainers).toEqual([]);
+  for (const cue of ["out", "level", "limit", "derivative", "minus"]) {
+    await seek(page, cue, cue === "limit" ? .7 : 1);
+    await page.screenshot({path: info.outputPath(cue + "-phone.png")});
+  }
+});
+
+test("phone chrome resizing preserves reading space and the short-screen return controls", async ({page}, info) => {
+  await page.setViewportSize({width:390, height:844});
+  await open(page, "&cue=turn&p=0.4");
+  const pin = page.locator('[data-passage="two"] .rw-pin');
+  const hold = async () => Number(await pin.getAttribute("data-from")) - await page.evaluate(() => scrollY);
+  await page.evaluate(y => scrollTo(0, y - 66), Number(await pin.getAttribute("data-from")));
+  await expect(pin).toHaveAttribute("data-progress","0");
+  expect(await hold()).toBe(66);
+  const geometry = () => page.evaluate(() => new Promise<void>(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))));
+  await page.setViewportSize({width:390, height:690});
+  await geometry();
+  const after = await hold();
+  await seek(page, "turn", .4);
+  await pin.getByRole("button",{name:"Why subtract?"}).click();
+  await pin.getByRole("button",{name:"Where did this come from?"}).click();
+  await page.screenshot({path: info.outputPath("short-screen.png")});
+  await expect(pin.getByRole("button",{name:"Resume"})).toBeInViewport({ratio:.99});
+  await page.keyboard.press("Escape");
+  await expect(pin).toHaveAttribute("data-time", "72");
+  await expect(pin.getByRole("button",{name:"Why subtract?"})).toBeFocused();
+  expect(after).toBe(66);
+});
+
+test("the explanation follows the part of the second actually drawn on the graph", async ({page}) => {
+  await open(page, "&cue=in&p=0.5");
+  const pin = page.locator('[data-passage="watch"] .rw-pin');
+  for (const [cue, name, full] of [["in", "What enters?", "3.47"], ["out", "What leaves?", "4.07"]] as const) {
+    await seek(page, cue, .5);
+    const before = await page.evaluate(() => scrollY);
+    const amount = await pin.locator(`[data-mark="annotation-${cue}"]`).textContent();
+    const choice = pin.getByRole("button", { name });
+    await choice.press("Enter");
+    const panel = pin.locator(".rw-inquiry");
+    await expect(panel).toContainText(amount!.split(" ")[0]! + " metres");
+    await expect(panel).toContainText(full + " metres");
+    if (cue === "out") {
+      await pin.getByRole("button", { name: "Where did this come from?" }).click();
+      // At the first example both destinations are the same.
+      await expect(pin.getByRole("button", { name: "Earlier example" })).toHaveCount(0);
+      await expect(pin.getByRole("slider")).toBeFocused();
+      await pin.getByRole("slider").press("Home");
+      await expect(panel).toContainText("At the limit");
+    }
+    await pin.getByRole("button", { name: "Resume" }).click();
+    await expect(choice).toBeFocused();
+    await expect(pin).toHaveAttribute("data-progress","0.5");
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(before);
+  }
+  await healthy(page);
 });

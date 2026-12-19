@@ -24,8 +24,23 @@ export function plot(id: string, width: number, height: number, xDomain: Numeric
 export type Plot = ReturnType<typeof plot>;
 
 export const fixed = (v: number) => v.toFixed(2);
-export const seconds = (v: number) => String(Number(v.toFixed(1)));
-export const amount = (v: number) => (v < 0 ? "−" : v > 0 ? "+" : "") + fixed(Math.abs(v));
+export const seconds = (v: number) => String(Number(v.toFixed(2)));
+
+// Rounding must not move the turning point or announce a tie on a
+// neighboring frame. Keep the ordinary two digits away from close calls.
+export function pairDigits(x: number, y: number) {
+  let digits = 2;
+  if (x === y) return digits;
+  while (digits < 5 && (x.toFixed(digits) === y.toFixed(digits)
+    || Math.abs(x - y).toFixed(digits) === (0).toFixed(digits))) digits += 1;
+  return digits;
+}
+
+export function amount(v: number) {
+  const magnitude = Math.abs(v);
+  const value = magnitude > 0 && magnitude < .005 ? magnitude.toPrecision(2) : fixed(magnitude);
+  return (v < 0 ? "−" : v > 0 ? "+" : "") + value;
+}
 
 /** Stable SVG marks survive every seek. The projection supplies geometry,
  * never screen-derived values to the model. Axes use actual CSS pixels. */

@@ -48,7 +48,7 @@ export function mountPassage(element: HTMLElement, passage: Passage) {
       current = frame;
       inquiry.reading(frame);
       plate.paint(frame);
-      if (p === 1 && y >= 0 && y <= geometry.length)
+      if ((p === 1 || reduced && p > 0) && y >= 0 && y <= geometry.length)
         setText(checkpoint, stage.querySelector(".rw-answer")?.textContent ?? "");
       pin.dataset["progress"] = String(p);
       pin.dataset["time"] = String(frame.reading.end);
@@ -63,7 +63,13 @@ export function mountPassage(element: HTMLElement, passage: Passage) {
       if (!current) throw new RunningWatchGap("invalid-position", "The watch has no reading yet.");
       return current;
     },
-    contains(pos: number) { return pos >= origin && pos < origin + geometry.length; },
+    place(pos: number, reduced: boolean) {
+      if (pos < origin || pos >= origin + geometry.length) return;
+      const sample = geometry.sample(pos - origin, reduced);
+      const moment = restored?.pos === pos && restored.moment.cue === sample.id
+        ? restored.moment : { cue: sample.id, p: sample.p };
+      return { moment, offset: pos - seek(moment.cue, moment.p) };
+    },
     present(e: Evidence | undefined) {
       viewing = e;
       if (e) inquiry.present(e);
@@ -93,6 +99,11 @@ export function mountPassage(element: HTMLElement, passage: Passage) {
       }
     },
     seek,
+    atOffset(moment: Moment, offset: number) {
+      const start = seek(moment.cue, moment.p);
+      const row = geometry.rows.find(entry => entry.id === moment.cue)!;
+      return Math.max(origin + row.top, Math.min(start + offset, origin + row.bottom - 1));
+    },
     render,
     dispose: plate.dispose
   };

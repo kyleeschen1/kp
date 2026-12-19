@@ -1,7 +1,7 @@
 import { createKpSelectorAnnotatedLatex, type KpSelectorAnnotatedLatexSegment } from "../../rendering/selector-annotated-latex.ts";
 import { renderSelectorAnnotatedLatexToHtml } from "../../rendering/katex-adapter.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
-import { score, type WatchFrame } from "./score.ts";
+import { rateAt, score, type WatchFrame } from "./score.ts";
 
 export type Part = string | readonly [name: string, tex: string];
 export type Expression = readonly Part[];
@@ -18,10 +18,16 @@ const commonOld: Part = ["old-common", "C"];
 const bound: Expression = [["start", "t"], ["offset", "-"], ["duration", String(score.width)]];
 const end: Part = ["end", "t"];
 const left: Expression = [["window", "D"], ["at", "(t)"], ["is", "="]];
-const pair = (name: string): Expression => [
-  ["now-function", name], ["right-open", "("], end, ["right-close", ")"], subtract,
-  ["then-function", name], ["left-open", "("], ...bound, ["left-close", ")"]
-];
+const prime = "^{\\prime}";
+const pair = (name: "F" | "v", differentiate = false): Expression => {
+  const symbol = (side: "now" | "then"): Expression => differentiate
+    ? [[`${side}-function`, name], [`${side}-prime`, prime]]
+    : [[`${side}-function`, name]];
+  return [
+    ...symbol("now"), ["right-open", "("], end, ["right-close", ")"], subtract,
+    ...symbol("then"), ["left-open", "("], ...bound, ["left-close", ")"]
+  ];
+};
 
 const labels: Formula = [
   { at: "out", parts: [outgoing] }, { at: "common", parts: [["common", "C"]] },
@@ -35,10 +41,12 @@ const difference = line(...delta, incoming, subtract, outgoing);
 // travel from the integral to the two evaluations, including on phones.
 const integral = line(...left, "\\int_{\\textstyle ", ...bound, "}^{\\textstyle ", end, "}", ["speed", "v(s)\\,ds"]);
 const totals = line(...left, ...pair("F"));
-const rates = line(["window", "D"], ["prime", "^{\\prime}"], ["at", "(t)"], ["is", "="], ...pair("v"));
+const rate: Expression = [["window", "D"], ["prime", prime], ["at", "(t)"], ["is", "="]];
+const differentiated = line(...rate, ...pair("F", true));
+const rates = line(...rate, ...pair("v"));
 
 const variable: Part = ["x", "x"];
-const total: Expression = [["f", "F("], variable, ["close", ")"]];
+const total: Expression = [["f", "F"], ["open", "("], variable, ["close", ")"]];
 const added: Expression = [["next", "F(x+"], ["extra", "h"], ["next-close", ")"], ["less", "-"], ...total];
 const equals: Part = ["is", "="];
 const gain: Part = ["gain", "\\Delta F"];
@@ -71,8 +79,9 @@ export const transitions = {
   distribute: [grouped, expanded],
   cancel: [expanded, difference],
   bounds: [integral, totals],
-  rates: [totals, rates],
-  transfer: [withDuration(totals, score.transfer.width), withDuration(rates, score.transfer.width)]
+  primes: [totals, differentiated],
+  rates: [differentiated, rates],
+  transfer: [withDuration(differentiated, score.transfer.width), withDuration(rates, score.transfer.width)]
 } satisfies Record<string, readonly [Formula, Formula]>;
 
 export type NotationStep = keyof typeof transitions;
@@ -96,7 +105,10 @@ export function notationMoment({ id, p }: WatchFrame): [NotationStep, number] | 
     case "ten": case "five": return ["cancel", 1];
     case "return": return ["bounds", 0];
     case "endpoints": return ["bounds", p];
-    case "minus": return ["rates", p];
+    case "minus": {
+      const { part, fraction } = rateAt(p);
+      return [part, fraction];
+    }
     case "predict": case "turn": case "rise": return ["rates", 1];
     default: return undefined;
   }

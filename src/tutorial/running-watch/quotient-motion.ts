@@ -5,13 +5,16 @@ import { planKpEquationMotionPathBetweenPoints } from "../../rendering/equation-
 import type { KpEquationLayoutRect } from "../../rendering/equation-layout-types.ts";
 import type { KpNativeKatexPaintMeasuredSceneTrack } from "../../rendering/native-katex-base-scene-plan.ts";
 
-function route(track: KpNativeKatexPaintMeasuredSceneTrack, variant: "direct" | "arc-above" | "arc-below", clearance = track.startPaintRect.height) {
+export function route(track: KpNativeKatexPaintMeasuredSceneTrack, variant: "direct" | "arc-above" | "arc-below", clearance = track.startPaintRect.height) {
   const center = (r: KpEquationLayoutRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
   return planKpEquationMotionPathBetweenPoints({
     id: `watch.${track.id}`, start: center(track.startPaintRect), end: center(track.endPaintRect),
     variants: [variant], clearance
   }).selected;
 }
+
+// Distinguish a true statement from the parts of a new one in transit.
+export const endpointEquality = (p: number) => 1 - interval(p, 0, .07) + interval(p, .92, .96);
 
 /** Complete each bound's travel before its function and parentheses
  * enclose it. The bottom expression stays together and arrives second. */
@@ -22,11 +25,12 @@ export const boundsMotion = createKpNativeKatexTrackProjection({
     const first = new Set(["now-function", "right-open", "right-close"]);
     return tracks.map(track => {
       const id = target.atoms.find(atom => atom.id === track.targetAtomId)?.semanticEntityId;
+      if (id === "is") return { ...track, samplePaintPresence: endpointEquality };
       if (track.lifecycle === "eliminate")
-        return { ...track, sampleOpacityProgress: (p: number) => interval(p, 0, .15) };
+        return { ...track, sampleOpacityProgress: (p: number) => interval(p, .09, .18) };
       if (track.lifecycle === "introduce") return {
         ...track, sampleOpacityProgress: (p: number) =>
-          id && first.has(id) ? interval(p, .42, .58) : interval(p, .79, .96)
+          id && first.has(id) ? interval(p, .42, .58) : interval(p, .79, .92)
       };
       const later = !!id && lower.has(id);
       return { ...track, motionPath: route(track, "direct"),
@@ -35,17 +39,19 @@ export const boundsMotion = createKpNativeKatexTrackProjection({
   }
 });
 
-/** In the compact derivative the same x leaves its parentheses and
- * enters a new pair. Clear the old enclosure before moving its contents. */
+/** F(x) survives as a group. Introduce the prime once it is in place.
+ * Without the pause in equality, a reader could see F(x) = v(x). */
 export const recoverMotion = createKpNativeKatexTrackProjection({
   id: "watch.enclosure-change",
-  project({ tracks }) {
+  project({ tracks, target }) {
     return tracks.map(track => {
+      const id = target.atoms.find(atom => atom.id === track.targetAtomId)?.semanticEntityId;
+      if (id === "is") return { ...track, samplePaintPresence: endpointEquality };
       if (track.lifecycle === "eliminate") return {
-        ...track, sampleOpacityProgress: (p: number) => interval(p, 0, .22)
+        ...track, opacityScheduleAuthority: "semantic-choreography", sampleOpacityProgress: (p: number) => interval(p, .07, .22)
       };
       if (track.lifecycle === "introduce") return {
-        ...track, sampleOpacityProgress: (p: number) => interval(p, .78, .99)
+        ...track, opacityScheduleAuthority: "semantic-choreography", sampleOpacityProgress: (p: number) => interval(p, .78, .92)
       };
       return { ...track, motionPath: route(track, "direct"), sampleProgress: (p: number) => interval(p, .22, .78) };
     });
@@ -84,11 +90,13 @@ export const limitMotion = createKpNativeKatexTrackProjection({
     const line = Math.max(...numerator.map(t => t.startPaintRect.height));
     return tracks.map(track => {
       const id = target.atoms.find(atom => atom.id === track.targetAtomId)?.semanticEntityId;
+      if (id === "is") return { ...track, opacityScheduleAuthority: "semantic-choreography",
+        sampleOpacityProgress: (p: number) => interval(p, .92, .96) };
       if (id === "limit") return { ...track, sampleOpacityProgress: (p: number) => interval(p, .08, .36) };
       if (id === "point") return { ...track, motionPath: route(track, "arc-above", line),
         motionPathSampling: "canonical-clearance-lane", sampleProgress: (p: number) => interval(p, .09, .88) };
       if (track.lifecycle === "introduce") return {
-        ...track, sampleOpacityProgress: (p: number) => interval(p, .74, .96)
+        ...track, sampleOpacityProgress: (p: number) => interval(p, .75, .92)
       };
       // Keep the quotient intact while the second copy of x travels.
       return { ...track, motionPath: route(track, "direct"), sampleProgress: (p: number) => interval(p, .3, .69) };

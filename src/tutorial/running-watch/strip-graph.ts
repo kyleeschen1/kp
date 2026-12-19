@@ -53,8 +53,11 @@ export function drawStrip(ink: Ink, box: TraceBox, frame: WatchFrame, edge: OneE
   const zoom = (a: number, b: number) => interpolate(a, b, 1 - (1 - lens) ** 3);
   const start = zoom(0, x - 1), end = zoom(runDuration, x + score.close + 1);
   const base = zoom(0, 3.26), top = zoom(5, 3.93);
-  const hTop = dual ? h * .46 : h - meter;
-  const g = plot("detail", width, hTop - 50, [start, end], [base, top], left, (dual ? 0 : meter) + 20);
+  // Keep the same time positions while the strip moves up to make room
+  // for the corresponding distance graph. The axes keep their own units.
+  const lift = interval(edge.lift, 0, 1);
+  const hTop = interpolate(h - meter, h * .46, lift);
+  const g = plot("detail", width, hTop - 50, [start, end], [base, top], left, meter * (1 - lift) + 20);
   const past = x - score.width;
   tickRange(ink, g, "speed", lens === 0 ? [0, 2, 4] :
     [zoom(0, 3.4), zoom(2, 3.6), zoom(4, 3.8)], "m/s");
@@ -92,7 +95,7 @@ export function drawStrip(ink: Ink, box: TraceBox, frame: WatchFrame, edge: OneE
     if (leveling === 1) ink.dot("height", "mean", g.x((strip.start + strip.end) / 2), g.y(strip.mean));
   }
   ink.dot("at-x", "entering", g.x(x), g.y(edge.speed));
-  if (dual && sample) drawDistance(ink, box, edge, sample, frame.id === "secant" ? frame.p : 1);
+  if (dual && sample) drawDistance(ink, box, edge, sample, edge.secant);
 }
 
 function drawDistance(ink: Ink, box: TraceBox, edge: OneEdge, sample: NonNullable<OneEdge["sample"]>, p: number) {

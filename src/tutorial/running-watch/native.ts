@@ -5,12 +5,23 @@ import {
   compileKpCanonicalNativeKatexScenePlan, createKpCanonicalNativeKatexSceneSession
 } from "../../rendering/native-katex-scene-compositor.ts";
 import { boundsMotion, divideMotion, limitMotion, recoverMotion } from "./quotient-motion.ts";
+import {
+  derivativeMotion, distributeMotion, gatherMotion, incrementMotion, numeratorMotion, rateMotion
+} from "./statement-motion.ts";
 import { returnToOverlap } from "./cancellation.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { notationMoment, putFormula, transitions, type NotationStep } from "./notation.ts";
 import type { WatchFrame } from "./score.ts";
 
 type Session = ReturnType<typeof createKpCanonicalNativeKatexSceneSession>;
+
+// All fixed motions are explicitly declared. The cancellation alone needs
+// an additional measured target in the current graph.
+const motion = {
+  gather: gatherMotion, distribute: distributeMotion, add: incrementMotion,
+  divide: divideMotion, write: numeratorMotion, approach: limitMotion, recover: recoverMotion,
+  bounds: boundsMotion, primes: derivativeMotion, rates: rateMotion, transfer: rateMotion
+} satisfies Record<Exclude<NotationStep, "cancel">, ReturnType<typeof returnToOverlap>>;
 
 /** This host supplies the annotated native poses, including the graph labels.
  * The reader's measured compositor owns every atom, path and endpoint handoff. */
@@ -53,15 +64,15 @@ export function mountWatchNotation(surface: HTMLElement, steps: readonly Notatio
         fontReadiness: fonts, includeHiddenPaint: true,
         semanticEntityId: `watch.${name}`, presentationGroupId: `group.watch.${name}`
       });
-      const common = scenes.get("gather")?.stage.querySelector<HTMLElement>('[data-origin="common"]');
-      if (name === "cancel" && !common)
-        throw new RunningWatchGap("missing-target", "Cancellation requires the shared region on the graph.");
+      const projection = () => {
+        if (name !== "cancel") return motion[name];
+        const common = scenes.get("gather")?.stage.querySelector<HTMLElement>('[data-origin="common"]');
+        if (!common) throw new RunningWatchGap("missing-target", "Cancellation requires the shared region on the graph.");
+        return returnToOverlap(common);
+      };
       const plan = compileKpCanonicalNativeKatexScenePlan({
         source: observe("source"), target: observe("target"),
-        trackProjection: name === "cancel" && common
-          ? returnToOverlap(common)
-          : name === "bounds" ? boundsMotion : name === "recover" ? recoverMotion
-          : name === "divide" ? divideMotion : name === "approach" ? limitMotion : undefined,
+        trackProjection: projection(),
         relations: name === "gather" ? [{
           id: "shared-distance", relation: "split", sourceEntityIds: ["common"],
           targetEntityIds: ["new-common", "old-common"]

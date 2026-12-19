@@ -2,7 +2,8 @@
   "id": "run-contract.kp.running-watch-ftc-20261218",
   "kind": "run-contract",
   "title": "The running watch and the Fundamental Theorem of Calculus",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -57,7 +58,8 @@
     {
       "id": "review",
       "title": "Check the integrated reading and prepare one live review",
-      "status": "planned"
+      "summary": "HUMAN_CHECKPOINT. One opt-in running watch lesson is ready. Open Try the running watch in the proposal on port 8196. Scroll first, trace the outer minus at 72, then try the unassisted question. The two-field transfer uses the same curve and reviewed settings. The single exemplar still requires visual judgment. No learning claim, generalization or publication.",
+      "status": "complete"
     }
   ]
 }

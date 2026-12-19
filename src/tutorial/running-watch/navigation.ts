@@ -102,7 +102,8 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
         move(moment, place.offset);
         const pin = viewAt(moment).pin;
         const button = pin.querySelector<HTMLButtonElement>(`.rw-picks > [data-pick="${place.focus}"]:not([hidden])`) ??
-          pin.querySelector<HTMLButtonElement>("[data-choose]");
+          pin.querySelector<HTMLButtonElement>("button[data-choose]:not([hidden])") ??
+          pin.querySelector<HTMLButtonElement>(".rw-picks > button:not([hidden])");
         button?.focus({ preventScroll: true });
       } else move(moment);
     }
@@ -134,7 +135,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
       show({ ...active.evidence, visit: { kind: "comparison",
         example: example === "then" ? "then" : "here",
         hundredths: active.evidence.visit.kind === "comparison" ? active.evidence.visit.hundredths : 100 } }, false);
-      if (button.hidden) view.pin.querySelector<HTMLElement>('[data-example="here"]')!.focus({ preventScroll: true });
+      if (button.hidden) view.inquiry.focus();
     }
   }
   function adjust(event: Event) {
@@ -170,15 +171,19 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
   restore();
   return {
     current() {
-      if (active) return active.evidence.origin;
-      const view = views.find(v => v.contains(win.scrollY));
-      if (!view) return;
-      const frame = view.current();
-      return atCue(frame.id, frame.p);
+      if (active) return { moment: active.evidence.origin, offset: 0 };
+      for (const view of views) {
+        const reading = view.place(win.scrollY, reduced.matches);
+        if (reading) return reading;
+      }
+      return undefined;
     },
-    reflow(moment: Moment) {
-      win.scrollTo(0, position(moment));
-      if (!active) viewAt(moment).render(win.scrollY, reduced.matches, moment);
+    reflow({ moment, offset }: Pick<Departure, "moment" | "offset">) {
+      // On phones the browser may change height while the reader scrolls.
+      // Preserve unspent reading space as well as the normalized action.
+      const view = viewAt(moment);
+      win.scrollTo(0, view.atOffset(moment, offset));
+      if (!active) view.render(win.scrollY, reduced.matches, moment);
     }
   };
 }

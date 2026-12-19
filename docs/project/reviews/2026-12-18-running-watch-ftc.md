@@ -2,9 +2,8 @@
 
 ## Why is my average speed falling when I’m speeding up?
 
-**Approved · 18 December 2026 · One interactive round.**
-One lesson on the Fundamental Theorem of Calculus, through one
-visual review. Start with the [reader’s experience](#the-reading).
+**Ready for the first visual review · 18 December 2026.**
+[Open the lesson](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch) · [Review links and authoring notes](#try-the-running-watch) · [The reading](#the-reading)
 See also [the arithmetic](#check-the-watch), [pointing and return](#point-to-the-minus-sign)
 and [delivery](#delivery).
 
@@ -37,6 +36,28 @@ for linear algebra. The watch makes the practical question easier to judge
 and brings synchronized notation and geometry into the explanation early.
 The [connected notebooks trial](2026-12-18-connected-notebooks.md) retains
 its own open review.
+
+## Try the running watch
+
+**[Start the lesson](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch)** and scroll normally. The first time through, leave the controls alone. Try to answer the opening question before the first integral appears. Everything runs locally. To reopen the review server from this checkout, run `npm run dev:client -- --host 127.0.0.1 --port 8196 --strictPort`.
+
+| Place to enter | What to try |
+| --- | --- |
+| [Two seconds on opposite edges](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=out&p=1) | The two strips have the same width. Point to the one that covers more distance and say why that matters. |
+| [The middle cancels](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=cancel&p=0.5) | Reverse the scroll until the two copies of C go back into their own totals. Then follow the minus sign forward. |
+| [An area gives back a speed](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=level&p=0.25) | Follow the strip as it levels. Can you see why its width belongs under the fraction bar? |
+| [The limit](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=limit&p=0.5) | Match the height above to the slope below. See when the second point and the finite calculation disappear. |
+| [Second 72](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=turn&p=0.4) | Choose the outer minus or **Why subtract?** and follow **Where did this come from?** Then switch between **Earlier example** and **Use this instant**. Move the slider left. **Resume**, Escape or Back returns to 72. The minus inside the parentheses answers **Which time?** |
+| [The teacher’s question](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&cue=teacher) | Ask which way the average moves and which two times support the prediction. Scroll to reveal the answer. |
+| [Read as text](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&mode=text) | Use the same run, equations and prediction with the motion player unloaded. The answer is folded. |
+
+**What the author actually changed.** The second watch takes two values in the [score](../../../src/tutorial/running-watch/score.ts), `transfer.width` and `transfer.question`. With the same 70 s frame, changing the fixed duration from 60 to 30 moves the start from 10 to 40, changes the lower argument and reverses the sign. The calculation, graph, text answer, comparison and return use that choice. There is one speed curve and one drawing of a moving window.
+
+The first variation still required engineering. Three cues set up the unassisted question, show the interval changing and explain the answer. The neutral state suppresses the trend while the boundary moves. The derivative notation uses the selected duration. The model accepts just the two reviewed durations. Arbitrary windows, changing the underlying run and automatic writing of new explanations remain open. If a source or score changes, advance its revision so old evidence fails visibly.
+
+**How it holds together.** [The run](../../../src/tutorial/ftc-running-watch.ts) owns the arithmetic. [The opt-in host](../../../src/bootstrap.ts) mounts [one document](../../../src/tutorial/running-watch/entry.ts) before the studio loads. The original [July tutorial](http://127.0.0.1:8196/?view=ftc-tutorial) keeps its own player. The same [passage position](../../../src/tutorial/running-watch/passage.ts) drives measured native KaTeX motion and SVG geometry. [Evidence links](../../../src/tutorial/running-watch/evidence.ts) address an occurrence, the change and its origin separately from the view being inspected. The test uses a fresh session and excludes private text. A link names local content and requires a running host.
+
+**Review boundary.** The reading is ready for judgment. The strongest test is whether someone can use the second watch to explain an unfamiliar change with no prompt about the left edge. Passing geometry and return checks cannot tell us that. Keep this one exemplar reversible at the opt-in branch in `src/bootstrap.ts`. Preserve its math and score if the choreography needs another pass.
 
 ## The reading
 
@@ -274,10 +295,10 @@ equation path, keyboard and touch parity, and announcements at checkpoints.
 
 ### Authority and preservation
 
-- **Artifact.** One proposed, versioned running-watch score with an
+- **Artifact.** One versioned running-watch score with an
   illustrative speed model, questions and correspondence IDs. Keep the
   mathematical source independent of the reading. Use the existing
-  [FTC host](../../../src/main.ts) with an opt-in
+  [FTC address](../../../src/bootstrap.ts) with an opt-in
   `/?view=ftc-tutorial&lesson=running-watch`.
   Preserve the original tutorial, editor launcher, notebooks and older links.
 - **What exists.** The [July prototype](2026-07-18-reviewable-ftc-tutorial-loop-closeout.md)
@@ -320,7 +341,7 @@ human-readable plan.
 | 2 · Make subtraction visible | With 1, get the first bracket and the return’s minus sign moving on the real host. Resolve the hardest symbol and graph correspondence early. | High. One focused Chromium check in both directions. Inspect native endpoints, shared-area ownership, interruption and direct seek. |
 | 3 · Earn the theorem | With 2, finish the equal-area transformation, bounds, quotient, secant, tangent and return. The whole argument now reads by scrolling alone. | High. Check area during leveling, positive widths, continuity reasoning, finite versus limit states and an accessible static reading. |
 | 4 · Let a reader point back | With 3, add the two kinds of subtraction, a mid-motion comparison, exact return and the 30-second teacher question. | Medium. Exercise touch and keyboard, reload after reflow, a fresh link, stale evidence, focus restoration and the changed answer. |
-| 5 · Prepare one review | With 4, give the teacher and learner the same live lesson. Report which edits stayed in the score and where engineering was needed. | Standard integration. Focused types, FTC and reader tests, one proposed `npm run visual:running-watch` check at 1280 and 390 px, a Firefox return check and preservation of the original tutorial. |
+| 5 · Prepare one review | With 4, give the teacher and learner the same live lesson. Report which edits stayed in the score and where engineering was needed. | Standard integration. Focused types, FTC and reader tests, one `npm run visual:running-watch` check at 1280 and 390 px, a Firefox return check and preservation of the original tutorial. |
 
 A changed window should require only the selected duration and a reviewed
 question. The calculation, graphical marks, sign, timing and evidence links

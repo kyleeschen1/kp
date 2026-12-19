@@ -3,7 +3,7 @@ import { availableTargets, canCompare, type Evidence, witness } from "./evidence
 import { evidenceFrame, explanation } from "./explanation.ts";
 import { pickTargets, selectMarks, shortcuts, targetLabel } from "./picking.ts";
 import { setText, type mountPlate } from "./plate.ts";
-import type { WatchFrame } from "./score.ts";
+import { score, type WatchFrame } from "./score.ts";
 
 const buttons = targetIds.map(id => `<button type="button" data-pick="${id}">${targetLabel(id)}</button>`).join("");
 
@@ -13,7 +13,7 @@ export function mountInquiry(pin: HTMLElement, stage: HTMLElement, plate: Return
   const question = doc.createElement("div");
   question.className = "rw-inquiry";
   question.hidden = true;
-  question.innerHTML = `<h3 id="${name}"></h3><p></p>`;
+  question.innerHTML = `<h3 id="${name}"></h3><p id="${name}-body"></p>`;
   const prompts = pin.querySelector<HTMLElement>(".rw-prompts")!;
   prompts.append(question);
   const tools = doc.createElement("div");
@@ -51,7 +51,7 @@ export function mountInquiry(pin: HTMLElement, stage: HTMLElement, plate: Return
   const dismiss = (focus = false) => {
     choices.hidden = true;
     choose.setAttribute("aria-expanded", "false");
-    if (focus) choose.focus({ preventScroll: true });
+    if (focus) (choose.hidden ? find(".rw-picks > button:not([hidden])") : choose).focus({ preventScroll: true });
   };
   const showChoices = (options: readonly WatchTarget[]) => {
     list(choices, options);
@@ -64,7 +64,11 @@ export function mountInquiry(pin: HTMLElement, stage: HTMLElement, plate: Return
   return {
     dismiss,
     choosing: () => !choices.hidden,
-    focus() { (compare.hidden ? find("[data-resume]") : compare).focus({ preventScroll: true }); },
+    focus() {
+      const control = !compare.hidden ? compare : !examples.hidden ? find('[data-example][aria-pressed="true"]')
+        : !slider.hidden ? range : find("[data-resume]");
+      control.focus({ preventScroll: true });
+    },
     choose(frame: WatchFrame, event: MouseEvent) {
       const options = choose === event.target ? availableTargets(frame) : pickTargets(stage, event, frame);
       if (options.length === 1) return options[0];
@@ -73,7 +77,7 @@ export function mountInquiry(pin: HTMLElement, stage: HTMLElement, plate: Return
     },
     reading(frame: WatchFrame) {
       const available = availableTargets(frame);
-      const current = available.join(".");
+      const current = [frame.id, ...available].join(".");
       if (current === previous && question.hidden) return;
       previous = current;
       dismiss();
@@ -84,13 +88,14 @@ export function mountInquiry(pin: HTMLElement, stage: HTMLElement, plate: Return
         pin.removeAttribute("role");
         pin.removeAttribute("aria-modal");
         pin.removeAttribute("aria-labelledby");
+        pin.removeAttribute("aria-describedby");
         delete pin.dataset["inspecting"];
         delete pin.dataset["observedTime"];
         selectMarks(stage);
       }
       const prominent = shortcuts(frame);
       list(picks, prominent);
-      choose.hidden = !available.length;
+      choose.hidden = available.length <= prominent.length;
       picks.hidden = !available.length;
     },
     present(e: Evidence) {
@@ -103,6 +108,7 @@ export function mountInquiry(pin: HTMLElement, stage: HTMLElement, plate: Return
       pin.setAttribute("role", "dialog");
       pin.setAttribute("aria-modal", "true");
       pin.setAttribute("aria-labelledby", name);
+      pin.setAttribute("aria-describedby", `${name}-body`);
       question.hidden = false;
       controls.hidden = false;
       picks.hidden = true;
@@ -112,7 +118,8 @@ export function mountInquiry(pin: HTMLElement, stage: HTMLElement, plate: Return
       setText(question.querySelector("p")!, text.body);
       const comparing = e.visit.kind === "comparison";
       compare.hidden = !canCompare(e.target) || comparing;
-      slider.hidden = examples.hidden = !comparing;
+      slider.hidden = !comparing;
+      examples.hidden = !comparing || (w.source.reading.end === score.time && w.source.reading.width === score.width);
       if (e.visit.kind === "comparison") {
         for (const option of examples.querySelectorAll<HTMLElement>("[data-example]"))
           option.setAttribute("aria-pressed", String(option.dataset["example"] === e.visit.example));

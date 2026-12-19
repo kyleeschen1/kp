@@ -19,7 +19,8 @@ export function describeStrip(edge: OneEdge, frame: WatchFrame): string {
     case "zoom": return "The small graph keeps the entire area in view.";
     case "level": return `${fixed(strip.area)} metres in ${width}, all the way through the change.`;
     case "divide": case "quotient": return `${fixed(strip.area)} m ÷ ${width} ≈ ${fixed(sample.slope)} m/s`;
-    case "secant": return `Rise of ${fixed(strip.area)} m over ${width} · slope ≈ ${fixed(sample.slope)} m/s`;
+    case "secant": return !edge.dual ? "Keep your eye on the two ends of the strip."
+      : `Rise of ${fixed(strip.area)} m over ${width} · slope ≈ ${fixed(sample.slope)} m/s`;
     default: return `${width} · ${strip.lowerHeight.toFixed(digits)} ≤ ${sample.slope.toFixed(digits)} ≤ ${strip.upperHeight.toFixed(digits)} m/s`;
   }
 }
@@ -46,7 +47,7 @@ export function mountStripGraph(root: HTMLElement, plot: SVGSVGElement, ink: Ret
     paint(frame: WatchFrame, a: Metric, b: Metric, tick: (s: string) => void) {
       const edge = oneEdge(frame);
       const zoom = edge.enlargement > 0 || frame.id === "zoom";
-      header.style.visibility = edge.dual ? "hidden" : "visible";
+      header.style.visibility = edge.lift > 0 ? "hidden" : "visible";
       pair.hidden = !edge.dual;
       if (edge.dual && edge.sample) {
         const instant = edge.sample.kind === "limit";

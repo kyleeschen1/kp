@@ -1,6 +1,7 @@
 import { documentPassageOperation } from "../../reader/app/document-passage-progress.ts";
 import { documentPassageCadence } from "../../reader/preparation/public-api.ts";
 import { sampleKpReaderScrollProgress } from "../../reader/runtime/continuous-scroll-clock.ts";
+import { rateStops } from "./score.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import type { Cue, CueId, Passage } from "./score.ts";
 
@@ -41,7 +42,8 @@ export function passageGeometry(passage: Passage, heights: readonly number[], he
       const value = row.start === row.end ? 1 :
         operation.fraction(sampleKpReaderScrollProgress(y, row.geometry) * 1000);
       const stops = row.id === "opening" ? 2 : 1;
-      const p = reduced ? Math.round(value * stops) / stops : value;
+      const p = !reduced ? value : row.id === "minus" && value >= .3 && value < .7
+        ? rateStops.differentiated : Math.round(value * stops) / stops;
       return { id: row.id, index, p, value, release: reduced ? 0 :
         Math.min(1, Math.max(0, (y - row.end) / (row.bottom - row.end))) };
     }

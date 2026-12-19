@@ -7,9 +7,10 @@ Last Updated: 2026-12-18
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[The running watch](../reviews/2026-12-18-running-watch-ftc.md) is approved
-through its first visual review. Execution lives in
-`run-contract.kp.running-watch-ftc-20261218`.
+[The running watch](../reviews/2026-12-18-running-watch-ftc.md#try-the-running-watch)
+awaits visual review. Scroll through the cancellation, inspect the outer
+minus at 72 s and return. Does the second watch work as an unassisted
+question? Execution lives in `run-contract.kp.running-watch-ftc-20261218`.
 
 [The inverse return](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
 still awaits review under `run-contract.kp.connected-notebooks-20261218`.

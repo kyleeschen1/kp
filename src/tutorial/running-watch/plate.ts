@@ -1,10 +1,10 @@
 import { renderKpFocusDeckAnnotation } from "../focus-deck-annotation.ts";
 import { mountStripGraph } from "./strip-plate.ts";
 import { RunningWatchGap, runSpeed } from "../ftc-running-watch.ts";
-import { amount, fixed, plot, seconds, watchInk } from "./plot.ts";
+import { amount, fixed, pairDigits, plot, seconds, watchInk } from "./plot.ts";
 import { drawMinute, placeOrigins, watchScales } from "./minute-graph.ts";
 import { mountWatchNotation } from "./native.ts";
-import { score, type Passage, type WatchFrame } from "./score.ts";
+import { rateAt, score, type Passage, type WatchFrame } from "./score.ts";
 
 const metric = (name: string) => `<div class="rw-metric" data-metric="${name}">
   ${renderKpFocusDeckAnnotation({ entityId: name, text: name, role: "meta" })}
@@ -41,8 +41,9 @@ function watchMeter(root: HTMLElement) {
       tick("");
       b("Other watch", String(score.transfer.width), "s");
     } else if (comparing) {
-      a("Out", fixed(c.outgoing.area), "m", "leaving");
-      b("In", fixed(c.incoming.area), "m", "entering");
+      const digits = c.change === 0 ? 2 : pairDigits(c.outgoing.area, c.incoming.area);
+      a("Out", c.outgoing.area.toFixed(digits), "m", "leaving");
+      b("In", c.incoming.area.toFixed(digits), "m", "entering");
       tick(`${Number(c.h.toFixed(2))} s`);
       ink.start();
       for (const [name, x, interval] of [["leaving", 2, c.outgoing], ["entering", 82, c.incoming]] as const) {
@@ -61,19 +62,21 @@ function watchMeter(root: HTMLElement) {
       tick("−");
       b("Old minute", `${r.start}–${r.end}`, "s", "leaving");
     } else {
-      a("Speed now", fixed(r.now), "m/s ↑", "entering");
+      const digits = id === "opening" ? pairDigits(r.now, r.mean) : 2;
+      a("Speed now", r.now.toFixed(digits), "m/s ↑", "entering");
       tick(`${seconds(r.end)} s`);
-      b(`${r.width} s average`, fixed(r.mean), `m/s ${r.trend === "falling" ? "↓" : r.trend === "rising" ? "↑" : "→"}`, "mean");
+      b(`${r.width} s average`, r.mean.toFixed(digits), `m/s ${r.trend === "falling" ? "↓" : r.trend === "rising" ? "↑" : "→"}`, "mean");
     }
   } };
 }
 
 function result({ id, comparison: c, reading: r, illustration, p }: WatchFrame) {
+  const digits = pairDigits(r.now, r.earlier);
   switch (id) {
     case "opening":
     case "puzzle": return r.end < 65 ? "Your speed is climbing." : r.end === 65
       ? "Both readings match. The average is still falling." : "Your speed is above the average. The average is still falling.";
-    case "rectangle": return `3 m/s × ${seconds(2 * p)} s = ${seconds(6 * p)} m`;
+    case "rectangle": return `3 m/s × ${seconds(2 * p)} s ${Number(seconds(2 * p)) === 2 * p ? "=" : "≈"} ${seconds(6 * p)} m`;
     case "minute": return p < 1 ? "Each extra second adds a little more distance."
       : `${fixed(r.distance)} m ÷ ${r.width} s ≈ ${fixed(r.mean)} m/s`;
     case "in": return p === 1 ? `${fixed(c.incoming.area)} metres enter the minute.` : "The strip grows as you run.";
@@ -83,9 +86,11 @@ function result({ id, comparison: c, reading: r, illustration, p }: WatchFrame) 
     case "collect": return "Change in distance = new distance − old distance";
     case "subtract": return "The old minute contains two positive distances.";
     case "cancel": return `The watch counts ${fixed(-c.change)} m less. You’re still moving forward.`;
-    case "ten": case "five": return c.change === 0
-      ? `Same average at ${r.end} and ${c.next.end} s. Both read ${fixed(r.mean)} m/s.`
-      : `${fixed(r.mean)} → ${fixed(c.next.mean)} m/s over ${seconds(c.h)} s`;
+    case "ten": case "five": {
+      if (c.change === 0) return `Same average at ${r.end} and ${c.next.end} s. Both read ${fixed(r.mean)} m/s.`;
+      const precision = pairDigits(r.mean, c.next.mean);
+      return `${r.mean.toFixed(precision)} → ${c.next.mean.toFixed(precision)} m/s over ${seconds(c.h)} s`;
+    }
     case "teacher": return "Which two times would you compare?";
     case "setting": case "explain":
       return illustration ? "Two fixed settings. Time is standing still." :
@@ -93,8 +98,14 @@ function result({ id, comparison: c, reading: r, illustration, p }: WatchFrame) 
     case "return": return "The whole shaded minute moves with you.";
     case "endpoints": return "Distance up to now − distance up to one minute ago";
     case "minus": case "predict": case "turn": case "rise":
+      if (id === "minus") {
+        const { now, then } = rateAt(p);
+        if (!now) return "Take the rate of change on both sides.";
+        if (!then) return `At ${r.end} s, ${fixed(r.now)} m/s comes in.`;
+        if (p < .93) return `You lose distance at ${fixed(r.earlier)} m/s, your speed at ${r.start} s.`;
+      }
       return r.trend === "level" ? "Equal speeds. The average is level."
-        : `${fixed(r.now)} − ${fixed(r.earlier)} ≈ ${amount(r.distanceRate)} m/s`;
+        : `${r.now.toFixed(digits)} − ${r.earlier.toFixed(digits)} ≈ ${amount(r.distanceRate)} m/s`;
     default: throw new RunningWatchGap("invalid-score", `Missing watch reading at ${id}.`);
   }
 }
@@ -113,7 +124,7 @@ export function mountPlate(root: HTMLElement, passage: Passage) {
   const ink = watchInk(graph);
   const single = passage.id === "one" ? mountStripGraph(root, graph, ink) : undefined;
   const notation = mountWatchNotation(surface, single ? ["add", "divide", "write", "approach", "recover"] : passage.id === "watch" ?
-    ["gather", "distribute", "cancel", "rates"] : ["bounds", "rates", "transfer", "cancel"]);
+    ["gather", "distribute", "cancel", "rates"] : ["bounds", "primes", "rates", "transfer", "cancel"]);
   let scales: ReturnType<typeof watchScales>;
   return {
     fonts: notation.fonts,

@@ -15,9 +15,10 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Current approved commitment
 
-[The running watch](reviews/2026-12-18-running-watch-ftc.md) teaches the
-Fundamental Theorem of Calculus. Trace a minus sign to the distance leaving
-a moving average. Review one opt-in lesson before extending it.
+[Try the running watch](reviews/2026-12-18-running-watch-ftc.md#try-the-running-watch).
+The first visual review is open. Follow the minus at second 72 back to
+the departing distance, then try the teacher’s question without hints.
+Keep extensions on hold.
 
 The [connected notebooks](reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
 retain their separate inverse detour review. Two reading orders reuse the

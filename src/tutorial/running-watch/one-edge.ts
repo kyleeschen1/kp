@@ -13,8 +13,11 @@ export function oneEdge(frame: WatchFrame) {
   // An empty comparison before the strip is drawn carries no derivative claim.
   const sample = id === "total" || (id === "increment" && h === 0) ? undefined : accumulationAt(x, h);
   const cursor = id === "total" ? x * p : x;
-  const dual = ["secant", "narrow", "limit", "derivative"].includes(id);
-  return { x, h, sample, cursor, leveling, enlargement, dual, speed: runSpeed(x), distance: runDistance(x) };
+  const paired = ["narrow", "limit", "derivative"].includes(id);
+  const lift = id === "secant" ? Math.min(1, p / .32) : paired ? 1 : 0;
+  const secant = id === "secant" ? Math.max(0, (p - .32) / .68) : paired ? 1 : 0;
+  return { x, h, sample, cursor, leveling, enlargement, lift, secant, dual: lift === 1,
+    speed: runSpeed(x), distance: runDistance(x) };
 }
 export type OneEdge = ReturnType<typeof oneEdge>;
 

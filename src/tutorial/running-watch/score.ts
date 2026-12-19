@@ -23,6 +23,10 @@ export interface Cue {
   readonly action?: WatchMotion;
 }
 
+const firstSecond = compareWindows(score.time, score.width, score.short);
+const distanceLost = (-firstSecond.change).toFixed(2);
+const losingRate = (-firstSecond.original.distanceRate).toFixed(2);
+
 export const minute = [
   { id: "opening", question: "Scroll through the next ten seconds.",
     copy: "Follow your speed on the left. What happens to the one-minute average as you pass it?",
@@ -40,10 +44,10 @@ export const minute = [
     copy: "On the right, a little distance comes in. Its width is one second. Its area is how far you run in that second.",
     focus: ["incoming"], action: "arrive" },
   { id: "out", question: "Which second just stopped counting?",
-    copy: "Look left. A minute ago you were running at 4.11 m/s. That taller strip slips out. You lose more than you add.",
+    copy: `Look left. A minute ago you were running at ${firstSecond.original.earlier.toFixed(2)} m/s. That taller strip slips out. You lose more than you add.`,
     focus: ["outgoing"], action: "leave" },
   { id: "shared", question: "Most of the run counts both times.",
-    copy: "Call that shared distance C. To find the change in distance, ΔD, subtract the old minute from the new one.",
+    copy: "Call the distance in a minute D and the part they share C. The change, ΔD, is the new distance minus the old.",
     focus: ["common"] },
   { id: "collect", question: "Build the two minutes.",
     copy: "The new minute is C plus what comes in. The old minute is what goes out plus that same C.",
@@ -82,7 +86,7 @@ export const one = [
     copy: "ΔF stands for the new total minus the old one. The rectangle keeps the same height while we change how we write it.",
     focus: ["height"], action: "write" },
   { id: "secant", question: "Now look at distance instead of speed.",
-    copy: "The lower graph tracks the total. Join the two readings. The rise is ΔF and the run is h. So the line’s slope is the same average speed.",
+    copy: "Keep the same two times. Below, join the two distances. The line rises by ΔF over a time h. Its slope is the average speed.",
     focus: ["height", "width"], action: "secant" },
   { id: "narrow", question: "Bring five seconds down to one.",
     copy: "An average can’t be below the slowest speed or above the fastest. Watch those two bounds close in on the height.",
@@ -104,13 +108,13 @@ export const back = [
     copy: "Take all the distance up to now. Subtract everything before the start of the minute.",
     focus: ["upper", "lower"], action: "bounds" },
   { id: "minus", question: "What does each edge contribute?",
-    copy: "Both times advance one second per second. Each total gives back its speed. The subtraction stays.",
+    copy: "Both edges advance one second per second. Each F′ gives back the speed at its own edge. Watch the right, then the left.",
     focus: ["remove"], action: "rates" },
   { id: "predict", question: "When will the average stop falling?",
-    copy: "At 70 seconds, you’re losing more than you gain. Dividing by a fixed 60 keeps that direction. Watch the two heights.",
+    copy: `The minute loses ${distanceLost} m over a whole second. Right now it’s losing ${losingRate} m/s. Dividing by 60 keeps that sign. What would make the loss stop?`,
     focus: ["upper", "lower"] },
-  { id: "turn", question: "Look for two equal heights.",
-    copy: "Follow both ends of the minute. When the speeds match, the watch gains and loses distance at the same rate.",
+  { id: "turn", question: "Follow the next few seconds.",
+    copy: "Look for two equal heights. When the speeds match, the watch gains and loses distance at the same rate.",
     focus: ["upper", "lower"], action: "turn" },
   { id: "rise", question: "Keep going.",
     copy: "The right edge overtakes the left. The average starts rising. Its lowest point was at second 75.",
@@ -144,6 +148,18 @@ export function interpolate(a: number, b: number, p: number) {
   return a + (b - a) * p;
 }
 
+// The substitution and the corresponding plotted height use one clock.
+// Local positions follow the handoff from adding all three primes.
+export const rateStops = { differentiated: .42, right: .24, left: .61 } as const;
+export function rateAt(p: number) {
+  const { differentiated, right, left } = rateStops;
+  const part = p < differentiated ? "primes" : "rates";
+  const fraction = part === "primes" ? p / differentiated : (p - differentiated) / (1 - differentiated);
+  const now = part === "rates" && fraction >= right;
+  const then = part === "rates" && fraction >= left;
+  return { part, fraction, now, then } as const;
+}
+
 export function watchFrame(id: CueId, progress: number) {
   if (!(progress >= 0 && progress <= 1))
     throw new RunningWatchGap("invalid-position", "Choose a position within the current cue.");
@@ -165,7 +181,9 @@ export function watchFrame(id: CueId, progress: number) {
   const h = id === "ten" ? interpolate(short, long, p)
     : id === "five" ? interpolate(long, close, p) : short;
   const focus: readonly WatchTarget[] = transfer ? ["upper", "lower"] : id === "opening" && t >= 65 ? ["average"]
-    : id === "cancel" && p >= 0.7 ? ["incoming", "outgoing"] : cue.focus;
+    : id === "cancel" && p >= 0.7 ? ["incoming", "outgoing"]
+    : id === "minus" ? rateAt(p).then ? ["remove"] : rateAt(p).now ? ["upper"] : ["upper", "lower"]
+    : id === "endpoints" ? [p < .56 ? "upper" : "lower"] : cue.focus;
   return { id, cue, p, reading, illustration, comparison: compareWindows(t, reading.width, h),
     focus, refs: focus.flatMap(focusRefs) };
 }
