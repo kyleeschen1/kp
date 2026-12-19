@@ -1,0 +1,28 @@
+{
+  "id": "task.kp.running-watch-ftc-20261218",
+  "kind": "task",
+  "title": "Teach the Fundamental Theorem through a runner and a moving average",
+  "status": "ready",
+  "domain": "kp",
+  "summary": "User approved one opt-in lesson through its first visual review with sequential local checks and no further rollout",
+  "verification": [
+    "theseus workspace validate",
+    "npm run visual:running-watch"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:02:54.674Z",
+      "notes": "Project vision source checks for the approved watch and retained connected notebooks review. All 76 pass."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:02:57.738Z",
+      "notes": "The speed trace and both windows share exact interval means and strip bounds. The finite and limit states are distinct. All 26 checks pass including independent area and trend checks, the original FTC tests and the 75 second turn. Focused TypeScript diagnostics clean."
+    }
+  ]
+}

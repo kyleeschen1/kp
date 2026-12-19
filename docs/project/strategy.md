@@ -82,7 +82,7 @@ relationship or change for people and machines, exactly where and when.
 
 Authors guide attention. Readers point back. Both use the same references
 to quote a change as precisely as a sentence. [The running watch](reviews/2026-12-18-running-watch-ftc.md)
-is our proposed first test.
+is our first test.
 
 ## What KP contributes alongside an LLM
 

@@ -25,6 +25,21 @@ export interface KpFtcFiniteStripFrame {
   readonly selectorIds: readonly string[];
 }
 
+/** Area bounds and mean-height bounds must refer to the same positive width. */
+export function ftcStripBounds(deltaX: number, lowerHeight: number, upperHeight: number) {
+  if (!Number.isFinite(deltaX) || !(deltaX > 0) || !Number.isFinite(lowerHeight)
+    || !Number.isFinite(upperHeight) || lowerHeight > upperHeight) {
+    throw new RangeError("A finite strip needs a positive width and ordered extrema.");
+  }
+  return {
+    lowerHeight, upperHeight,
+    lowerAreaBound: lowerHeight * deltaX,
+    upperAreaBound: upperHeight * deltaX,
+    quotientLowerBound: lowerHeight,
+    quotientUpperBound: upperHeight
+  };
+}
+
 export function sampleKpFtcFiniteStrip(input: {
   readonly lensId: KpFtcFunctionLensId;
   readonly x: number;
@@ -61,12 +76,7 @@ export function sampleKpFtcFiniteStrip(input: {
     deltaX,
     nextX,
     exactAreaChange: atNextX.accumulatedArea - atX.accumulatedArea,
-    lowerHeight,
-    upperHeight,
-    lowerAreaBound: lowerHeight * deltaX,
-    upperAreaBound: upperHeight * deltaX,
-    quotientLowerBound: lowerHeight,
-    quotientUpperBound: upperHeight,
+    ...ftcStripBounds(deltaX, lowerHeight, upperHeight),
     stripPolygon: [[x, 0], ...top, [nextX, 0]],
     lowerRectangle: rectangle(x, nextX, lowerHeight),
     upperRectangle: rectangle(x, nextX, upperHeight),

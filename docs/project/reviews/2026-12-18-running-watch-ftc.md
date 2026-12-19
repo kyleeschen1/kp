@@ -2,8 +2,8 @@
 
 ## Why is my average speed falling when I’m speeding up?
 
-**Selected direction · 18 December 2026 · Implementation awaits a go.**
-One proposed lesson on the Fundamental Theorem of Calculus, through one
+**Approved · 18 December 2026 · One interactive round.**
+One lesson on the Fundamental Theorem of Calculus, through one
 visual review. Start with the [reader’s experience](#the-reading).
 See also [the arithmetic](#check-the-watch), [pointing and return](#point-to-the-minus-sign)
 and [delivery](#delivery).
@@ -277,8 +277,8 @@ equation path, keyboard and touch parity, and announcements at checkpoints.
 - **Artifact.** One proposed, versioned running-watch score with an
   illustrative speed model, questions and correspondence IDs. Keep the
   mathematical source independent of the reading. Use the existing
-  [FTC host](../../../src/main.ts) with a proposed opt-in
-  `/?view=ftc-tutorial&lesson=running-watch`. This variant does not exist yet.
+  [FTC host](../../../src/main.ts) with an opt-in
+  `/?view=ftc-tutorial&lesson=running-watch`.
   Preserve the original tutorial, editor launcher, notebooks and older links.
 - **What exists.** The [July prototype](2026-07-18-reviewable-ftc-tutorial-loop-closeout.md)
   has a [semantic tutorial](../../../src/tutorial/ftc-tutorial-module.ts),
@@ -307,10 +307,10 @@ equation path, keyboard and touch parity, and announcements at checkpoints.
   place and history handling where compatible, without depending on a matrix
   notebook address. Avoid document rewrites while scrolling.
 
-### What a go would authorize
+### Approved scope
 
-One interactive round through the first review. After approval create a
-bounded Theseus record referring here. Preserve the existing connected
+One interactive round through the first review. Execution belongs to
+`run-contract.kp.running-watch-ftc-20261218`. Preserve the existing connected
 notebooks contract and its unreviewed interaction. Keep this as the only
 human-readable plan.
 

@@ -7,16 +7,14 @@ Last Updated: 2026-12-18
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[Try the return and see the authoring comparison](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks).
-Can a reader use their prediction and the restored column to explain what
-changed? Keep the new interaction opt-in.
-Execution lives in `run-contract.kp.connected-notebooks-20261218`.
+[The running watch](../reviews/2026-12-18-running-watch-ftc.md) is approved
+through its first visual review. Execution lives in
+`run-contract.kp.running-watch-ftc-20261218`.
+
+[The inverse return](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
+still awaits review under `run-contract.kp.connected-notebooks-20261218`.
 The [roadmap’s earlier commitments](../roadmap.md#earlier-commitments)
 retain each November review. Matrix insertion remains deferred.
-
-[The running watch](../reviews/2026-12-18-running-watch-ftc.md) is proposed.
-Use the Fundamental Theorem of Calculus to explain a falling average.
-Implementation awaits approval.
 
 Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.md),
 [saved evidence](../reviews/2026-11-08-saved-reading-and-motion.md) and

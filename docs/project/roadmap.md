@@ -3,27 +3,26 @@
 Last Updated: 2026-12-18
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
-Current Commitment: `kp-connected-notebooks`
-Execution Contract: `run-contract.kp.connected-notebooks-20261218`
+Current Commitment: `kp-running-watch`
+Execution Contract: `run-contract.kp.running-watch-ftc-20261218`
 Next Product Milestone: `running-watch-ftc`
-Milestone Authority: proposed
+Milestone Authority: approved
 
 ## Where we are going
 
 [Educational charter](strategy.md) · Applied mathematics, expert attention
 and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expert-attention.md).
 
-[The running watch](reviews/2026-12-18-running-watch-ftc.md) is the
-proposed first lesson. Trace a minus sign back to the distance leaving a
-moving average. [The mixer](reviews/2026-12-18-silent-channel.md) stays parked.
-
 ## Current approved commitment
 
+[The running watch](reviews/2026-12-18-running-watch-ftc.md) teaches the
+Fundamental Theorem of Calculus. Trace a minus sign to the distance leaving
+a moving average. Review one opt-in lesson before extending it.
+
 The [connected notebooks](reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
-link information loss, measurement and local approximation. Two reading
-orders reuse the same Jacobian passages. Review the opt-in inverse detour
-before extending it. Can readers recover their question and explain the
-zero? Judge practice and authoring separately. Matrix insertion stays deferred.
+retain their separate inverse detour review. Two reading orders reuse the
+same Jacobian passages. Matrix insertion and [the mixer](reviews/2026-12-18-silent-channel.md)
+stay deferred.
 
 ## Earlier commitments
 

@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-connected-notebooks",
-    title: "Connect explanations and recover a learner's original question",
+    id: "kp-running-watch",
+    title: "Why is my average speed falling when I’m speeding up?",
     approval: "approved",
-    contractId: "run-contract.kp.connected-notebooks-20261218",
-    finish: "Follow a matrix detour, restore the exact evidence, and test reuse in calculus and measurement. Preserve private attempts, author control and the human review boundary.",
-    source: { label: "Approved connected notebooks trial", href: "docs/project/reviews/2026-12-18-connected-notebooks.md" }
+    contractId: "run-contract.kp.running-watch-ftc-20261218",
+    finish: "Connect a moving average to the Fundamental Theorem, follow a subtraction back to its strip and compare the same instant on a second watch. Stop for one visual review.",
+    source: { label: "Approved running watch lesson", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Review the running watch proposal. Could a student point from the minus sign to the distance that just stopped counting? The earlier inverse detour still has its separate review.",
+  nextJudgment: "Review one opt-in running watch lesson. Could a student point from the minus sign to the distance that just stopped counting? The earlier inverse detour still has its separate review.",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -83,10 +83,10 @@ export const projectVision: ProjectVision = {
       established: "The algebra reader supports a focused return. The earlier calculus tutorial links a finite strip to an average rate. Coordinated symbol motion, a moving time window and the teaching effect of the combined lesson still need demonstration.",
       evidence: { label: "Earlier FTC tutorial and remaining gaps", href: "docs/project/reviews/2026-07-18-reviewable-ftc-tutorial-loop-closeout.md" },
       outcome: {
-        authority: "proposed",
+        authority: "approved",
         id: "running-watch-ftc", title: "Why is my average speed falling when I’m speeding up?",
         finish: "Scroll through one explanation, trace the minus sign to the outgoing strip, return to the same instant and predict what changes on a thirty-second watch. Stop for visual review.",
-        excludes: "Starting before approval, follow-on lessons, a general editor, renderer promotion, live model calls, publication and claims of learning efficacy.",
+        excludes: "Follow-on lessons, a general editor, renderer promotion, live model calls, publication and claims of learning efficacy.",
         source: { label: "The running watch · lesson plan", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
       }
     },
@@ -963,6 +963,13 @@ export const projectVision: ProjectVision = {
       after: "The running watch is the proposed flagship. The same run with a shorter averaging window tests adaptation. The chain rule and the origin of e are later directions. The mixer remains available for linear algebra. Implementation awaits a go.",
       reason: "Students and teachers can judge a familiar puzzle immediately. The moving average gives us a way to connect the geometry, the symbolic derivation and a question about one particular minus sign.",
       source: { label: "Proposed lesson · The running watch", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
+    },
+    {
+      id: "approve-running-watch-ftc", on: "2026-12-18",
+      before: "The user selected the running watch for planning. The connected notebook return still awaits its own review.",
+      after: "One opt-in calculus lesson is approved through visual review. Keep the original tutorial available. The chain rule and e remain separate.",
+      reason: "Try the three reader promises in one practical example whose symbols, geometry and timing can be checked together.",
+      source: { label: "Approved lesson · The running watch", href: "docs/project/reviews/2026-12-18-running-watch-ftc.md" }
     }
   ]
 };
