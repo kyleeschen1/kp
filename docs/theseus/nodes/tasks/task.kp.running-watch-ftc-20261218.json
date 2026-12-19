@@ -51,6 +51,55 @@
       "scope": "focused",
       "checkedAt": "2026-12-19T00:16:50.949Z",
       "notes": "Chromium on the opt-in FTC address shows the two signed C copies reconvening on their measured shared area. Verified native endpoints, exclusive material ownership, direct seek, interruption and reversal across five transitions. First bracket and returning sign only. The single visual review remains ahead."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"one edge\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:27:56.297Z",
+      "notes": "First graph pass rejected a duplicate time and distance unit identity. Different coordinate labels now have distinct marks and both graphs are exercised."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:27:57.228Z",
+      "notes": "First integration missed a guard for unsupported readings and retained an unused import. The corrected routing fails explicitly when requested outside its presentation."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep \"one edge\"",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:27:57.879Z",
+      "notes": "An early motion crossed a parenthesis as x traveled into the instantaneous speed. The corrected semantic projection uses the measured native numerator and the shared clearance lane to keep the fraction intact."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:27:58.554Z",
+      "notes": "Strict focused TypeScript checks include both static and animated reading plus tests."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:27:59.235Z",
+      "notes": "All 30 watch and FTC tests including the displayed bounds at every native CSS pixel of the limit action."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:27:59.901Z",
+      "notes": "Desktop and 390 px reduced motion and text route, plus both directions of native motion."
+    },
+    {
+      "command": "npm run visual:running-watch -- --project=chromium --grep realized",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-19T00:28:02.182Z",
+      "notes": "Reconstructed the drawn area at four stages of leveling and read slopes from actual SVG geometry. Chromium verifies finite strip removal at the limit and single paint ownership in division. The theorem, signed extension and other direction can also be read without the animation runtime."
     }
   ]
 }

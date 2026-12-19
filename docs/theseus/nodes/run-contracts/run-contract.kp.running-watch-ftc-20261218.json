@@ -45,7 +45,8 @@
     {
       "id": "theorem",
       "title": "Connect strip, quotient, tangent and two moving endpoints",
-      "status": "planned"
+      "summary": "Reconstructed the drawn area at four stages of leveling and read slopes from actual SVG geometry. Chromium verifies finite strip removal at the limit and single paint ownership in division. The theorem, signed extension and other direction can also be read without the animation runtime.",
+      "status": "complete"
     },
     {
       "id": "point",

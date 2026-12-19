@@ -3,6 +3,7 @@ import { observeKpNativeKatexRenderedScene } from "../../rendering/native-katex-
 import {
   compileKpCanonicalNativeKatexScenePlan, createKpCanonicalNativeKatexSceneSession
 } from "../../rendering/native-katex-scene-compositor.ts";
+import { divideMotion, limitMotion } from "./quotient-motion.ts";
 import { returnToOverlap } from "./cancellation.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { notationMoment, putFormula, transitions, type NotationStep } from "./notation.ts";
@@ -50,10 +51,14 @@ export function mountWatchNotation(surface: HTMLElement, steps: readonly Notatio
       const plan = compileKpCanonicalNativeKatexScenePlan({
         source: observe("source"), target: observe("target"),
         trackProjection: name === "cancel"
-          ? returnToOverlap(surface.querySelector<HTMLElement>('[data-origin="common"]')!) : undefined,
+          ? returnToOverlap(surface.querySelector<HTMLElement>('[data-origin="common"]')!)
+          : name === "divide" ? divideMotion : name === "approach" ? limitMotion : undefined,
         relations: name === "gather" ? [{
           id: "shared-distance", relation: "split", sourceEntityIds: ["common"],
           targetEntityIds: ["new-common", "old-common"]
+        }] : name === "approach" ? [{
+          id: "same-instant", relation: "split", sourceEntityIds: ["x"],
+          targetEntityIds: ["limit-x", "point"]
         }] : []
       });
       const playback = createKpCanonicalNativeKatexSceneSession(plan);

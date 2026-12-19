@@ -37,7 +37,29 @@ const integral = line(...left, "\\int_{\\textstyle ", ...bound, "}^{\\textstyle 
 const totals = line(...left, ...pair("F"));
 const rates = line(["window", "D"], ["prime", "^{\\prime}"], ["at", "(t)"], ["is", "="], ...pair("v"));
 
+const variable: Part = ["x", "x"];
+const total: Expression = [["f", "F("], variable, ["close", ")"]];
+const added: Expression = [["next", "F(x+"], ["extra", "h"], ["next-close", ")"], ["less", "-"], ...total];
+const equals: Part = ["is", "="];
+const gain: Part = ["gain", "\\Delta F"];
+const width: Part = ["h", "h"];
+const accumulation = line(...total, equals, "\\int_{", ["zero", "0"], "}^{\\textstyle ", ["top", "x"], "}", ["past", "v(s)\\,ds"]);
+const change = line(gain, equals, ...added);
+const dimension: Formula = [...change, { at: "width", parts: [width] }];
+const ratio = (...parts: Part[]): Expression => ["\\frac{", ...parts, "}{", width, "}"];
+const height = line(...ratio(gain), ["height-is", "="], ["average", "\\text{average speed}"]);
+const quotient = line(...ratio(...added));
+const speed: Expression = [equals, ["v", "v("], ["point", "x"], ["at-close", ")"]];
+const limiting = line(["limit", "\\lim_{h\\to 0}"], ...ratio(...added.map(part =>
+  part === variable ? ["limit-x", "x"] as const : part)), ...speed);
+const derivative = line(["f", "F"], ["prime", "^{\\prime}"], ["open", "("], ["limit-x", "x"], ["close", ")"], ...speed);
+
 export const transitions = {
+  add: [accumulation, change],
+  divide: [dimension, height],
+  write: [height, quotient],
+  approach: [quotient, limiting],
+  recover: [limiting, derivative],
   gather: [labels, grouped],
   distribute: [grouped, expanded],
   cancel: [expanded, difference],
@@ -48,6 +70,15 @@ export const transitions = {
 export type NotationStep = keyof typeof transitions;
 export function notationMoment({ id, p }: WatchFrame): [NotationStep, number] | undefined {
   switch (id) {
+    case "total": return ["add", 0];
+    case "increment": return ["add", p];
+    case "zoom": return p === 1 ? ["divide", 0] : ["add", 1];
+    case "level": return ["divide", 0];
+    case "divide": return ["divide", p];
+    case "quotient": return ["write", p];
+    case "secant": case "narrow": return ["write", 1];
+    case "limit": return ["approach", p];
+    case "derivative": return ["recover", p];
     case "shared": return ["gather", 0];
     case "collect": return ["gather", p];
     case "subtract": return ["distribute", p];

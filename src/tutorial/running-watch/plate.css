@@ -69,3 +69,38 @@
   .rw-digit { font-size: 1.35rem; }
   .rw-metric [data-kp-focus-deck-type] { font-size: .82rem; }
 }
+.rw-stage[data-case=one] {
+  --plot-height: calc(clamp(180px, 25svh, 222px) + 4.7rem);
+  --math-height: 5rem;
+  position: relative;
+}
+.rw-stage[data-case=one] .rw-meter { position: absolute; width: 100%; top: 0; }
+.rw-stage[data-case=one] .rw-mini,
+.rw-stage [data-lens=true] .rw-metric:first-child,
+.rw-stage [data-lens=false] .rw-whole { display: none; }
+.rw-stage [data-lens=true] { grid-template-columns: 50% 1fr; }
+.rw-whole { position: absolute; width: 50%; top: 0; left: 0; height: 100%; }
+.rw-stage svg .frame { stroke: var(--rw-in); stroke-dasharray: 2 2; }
+.rw-stage svg .reference { opacity: .65; stroke-dasharray: 3 4; }
+.rw-stage .rw-plot .dimension { stroke: var(--rw-in); stroke-width: 1; }
+.rw-stage .rw-plot .guide.mean { stroke: currentColor; }
+.rw-stage [data-kp-semantic-entity-id="h"],
+.rw-stage [data-kp-semantic-entity-id="gain"],
+.rw-stage [data-kp-semantic-entity-id="top"],
+.rw-stage [data-kp-semantic-entity-id="point"] { color: var(--rw-in); }
+.rw-stage [data-kp-semantic-entity-id="average"] { color: var(--rw-mean); }
+.rw-stage .rw-expression[data-origin="width"] {
+  left: var(--width-x); top: calc(var(--plot-height) - 15px);
+  background: var(--color-paper); padding-inline: .25em;
+}
+.rw-stage[data-case=one] .rw-expression { font-size: clamp(.9rem, 4cqi, 1.25rem); }
+@media (max-height: 650px) {
+  .rw-stage[data-case=one] { --plot-height: 223px; --math-height: 4.45rem; }
+}
+.rw-agreement { position: absolute; width: 100%; height: var(--plot-height); inset: 0; pointer-events: none; }
+.rw-agreement .kp-focus-deck__annotation { left: 3rem; top: 0; color: var(--rw-mean); }
+.rw-agreement .kp-focus-deck__annotation + .kp-focus-deck__annotation { top: 46%; }
+.rw-agreement[data-instant=true] .kp-focus-deck__annotation { color: var(--rw-in); }
+.rw-stage .rw-plot .rise { stroke-width: 1.3; stroke: var(--rw-mean); }
+.rw-stage .rw-plot .line-of-slope { stroke-width: 2.1; }
+.rw-stage .rw-plot .fill.bounds { fill-opacity: .12; }

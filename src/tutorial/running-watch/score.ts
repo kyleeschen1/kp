@@ -8,6 +8,7 @@ export const score = {
 } as const;
 
 export type WatchMotion = "readouts" | "steady" | "area" | "arrive" | "leave" | "gather" |
+  "accumulate" | "add" | "enlarge" | "level" | "divide" | "write" | "secant" | "shorten" | "approach" | "recover" |
   "distribute" | "cancel" | "widen" | "narrow" | "bounds" | "rates" | "turn" | "overtake";
 
 export interface Cue {
@@ -57,6 +58,39 @@ export const minute = [
     focus: ["outgoing"], action: "narrow" }
 ] as const satisfies readonly Cue[];
 
+export const one = [
+  { id: "total", question: "How far have you run since the start?",
+    copy: "Call the time now x. The area up to x is your total distance, F(x). As we count it, s runs through the past and v(s) gives your speed then.",
+    focus: ["upper"], action: "accumulate" },
+  { id: "increment", question: "Give yourself five more seconds.",
+    copy: "Call that extra time h. Your total goes from F(x) to F(x + h). The difference, ΔF, is just the little strip on the right.",
+    focus: ["strip"], action: "add" },
+  { id: "zoom", question: "Look closely at the top of the strip.",
+    copy: "The strip gets taller as you speed up. How fast would a steady runner have to go to cover exactly the same distance?",
+    focus: ["strip", "width"], action: "enlarge" },
+  { id: "level", question: "Level the top without losing any area.",
+    copy: "Let the high side fill the low side. Keep the original curve in sight. Same distance, same time, now at a steady speed.",
+    focus: ["height"], action: "level" },
+  { id: "divide", question: "How high is that rectangle?",
+    copy: "Its area is ΔF. Its width is h. Divide the distance by the time and you get the height, your average speed.",
+    focus: ["width", "height"], action: "divide" },
+  { id: "quotient", question: "Write out the distance you gained.",
+    copy: "ΔF stands for the new total minus the old one. The rectangle keeps the same height while we change how we write it.",
+    focus: ["height"], action: "write" },
+  { id: "secant", question: "Now look at distance instead of speed.",
+    copy: "The lower graph tracks the total. Join the two readings. The rise is ΔF and the run is h. So the line’s slope is the same average speed.",
+    focus: ["height", "width"], action: "secant" },
+  { id: "narrow", question: "Bring five seconds down to one.",
+    copy: "An average can’t be below the slowest speed or above the fastest. Watch those two bounds close in on the height.",
+    focus: ["height"], action: "shorten" },
+  { id: "limit", question: "What happens as the time gets tiny?",
+    copy: "Your speed changes continuously. On a short enough strip, every speed is close to the one at x. The average must be close too.",
+    focus: ["limit", "upper"], action: "approach" },
+  { id: "derivative", question: "The two points have become one.",
+    copy: "The line joining them was a secant. Its limiting position is the tangent. We call this limiting slope the derivative of F at x.",
+    focus: ["limit"], action: "recover" }
+] as const satisfies readonly Cue[];
+
 export const back = [
   { id: "return", question: "Back to second 70. Why is the average falling?",
     copy: "We just found the rate at one moving edge. The watch has two. Call the distance in the last minute D.",
@@ -80,6 +114,7 @@ export const back = [
 
 export const passages = [
   { id: "watch", title: "Which second are you replacing?", cues: minute },
+  { id: "one", title: "How does an area give back a speed?", cues: one },
   { id: "two", title: "Bring back the minute", cues: back }
 ] as const;
 export type Passage = typeof passages[number];

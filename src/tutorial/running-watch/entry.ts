@@ -1,7 +1,9 @@
 import "katex/dist/katex.min.css";
 import "./watch.css";
+import { renderLatexToHtml } from "../../rendering/katex-adapter.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
-import { mountPassage } from "./reader.ts";
+import type { mountPassage } from "./reader.ts";
+import { teacherNotes, textAddress, textPassage, watchAddress } from "./text.ts";
 import { cueById, passages, score, type Passage } from "./score.ts";
 
 function bracket(passage: Passage) {
@@ -13,25 +15,41 @@ function bracket(passage: Passage) {
             <h3>${cue.question}</h3><p>${cue.copy}</p></div>`).join("")}
         </div>
         <div class="rw-stage" aria-hidden="true"></div>
+        <span class="rw-audible" role="status" aria-atomic="true"></span>
       </div>
       <p class="rw-next" aria-hidden="true"></p>
     </div>
   </section>`;
 }
 
-function documentHtml() {
+function documentHtml(text: boolean) {
+  const render = text ? textPassage : bracket;
   return `<article class="rw-article">
     <header class="rw-intro">
-      <div class="rw-brand">Kinetic Press <span>Calculus</span></div>
+      <div class="rw-brand">Kinetic Press <span>Calculus</span><a href="${text ? watchAddress : textAddress}">${text ? "Read with motion" : "Read as text"}</a></div>
       <h1>${score.title}</h1>
-      <p>You’ve picked up speed. Your watch says your average over the last minute is still falling. Can both be right?</p>
+      <p>You’re a minute into a run. One number on your watch tells you how fast you’re going now. The other remembers just the last minute.</p>
     </header>
-    ${bracket(passages[0])}
+    ${render(passages[0])}
     <div class="rw-prose"><h2>How short a comparison do we need?</h2>
     <p>Ten seconds hid the dip. Five seconds caught it. We want to know what’s happening <em>right now</em>.</p></div>
-    ${bracket(passages[1])}
+    <div class="rw-prose rw-transition"><h2>Follow just one edge</h2>
+      <p>Leave the old second on the left for a moment. Stay with the new distance on the right. How can an area tell us a speed?</p></div>
+    ${render(passages[1])}
+    <section class="rw-prose rw-theorem">
+      <h2>The Fundamental Theorem of Calculus</h2>
+      <p>Start with a continuous speed. Accumulate it to find the distance. Ask how fast that distance is changing and you get the original speed back.</p>
+      ${renderLatexToHtml("F(x)=\\int_0^x v(s)\\,ds \\quad\\Longrightarrow\\quad F'(x)=v(x)", { output: "htmlAndMathml" })}
+      <p>The argument works just behind the marked time too. Going back reverses both the change in distance and the change in time. Their ratio is still an average speed. We never divide by zero.</p>
+      <h2>One useful shortcut</h2>
+      <p>Suppose you already know a function <i>G</i> whose derivative is <i>v</i>. Then <i>G</i> and <i>F</i> differ by a constant, since the slope of their difference is zero. Subtract the endpoints and that constant disappears.</p>
+      ${renderLatexToHtml("\\int_a^b v(s)\\,ds=G(b)-G(a)", { output: "htmlAndMathml" })}
+      <p>That gives us the distance between times <i>a</i> and <i>b</i>, with <i>a</i> earlier. For a rate that can change sign, the same calculation gives the net change. Area below the axis counts against area above it.</p>
+    </section>
+    ${render(passages[2])}
     <footer class="rw-prose"><h2>It was the other edge.</h2>
       <p>Every second brings in a new piece of distance and lets another go. Compare your speed now with your speed one minute ago.</p>
+      ${teacherNotes()}
     </footer>
   </article>`;
 }
@@ -45,7 +63,16 @@ export async function mountRunningWatch(root: HTMLElement) {
   doc.documentElement.dataset["kpTheme"] = "light";
   doc.title = `${score.title} · Kinetic Press`;
   root.dataset["runningWatch"] = "preparing";
-  root.innerHTML = documentHtml();
+  const query = new URLSearchParams(win.location.search);
+  const text = query.get("mode") === "text";
+  root.innerHTML = documentHtml(text);
+  if (text) {
+    root.dataset["runningWatch"] = "text";
+    return () => {
+      if (theme === undefined) delete doc.documentElement.dataset["kpTheme"];
+      else doc.documentElement.dataset["kpTheme"] = theme;
+    };
+  }
   const views: ReturnType<typeof mountPassage>[] = [];
   const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
@@ -58,6 +85,10 @@ export async function mountRunningWatch(root: HTMLElement) {
     message.className = "rw-gap";
     message.textContent = `${gap.code} · ${gap.message}`;
     message.setAttribute("role", "alert");
+    const link = doc.createElement("a");
+    link.href = textAddress;
+    link.textContent = "Read the text version";
+    message.append(" ", link);
     root.prepend(message);
     console.error(cause);
   };
@@ -76,6 +107,7 @@ export async function mountRunningWatch(root: HTMLElement) {
   const schedule = () => { if (!frame && !signal.aborted) frame = win.requestAnimationFrame(draw); };
   const resize = () => { measure = true; schedule(); };
   try {
+    const { mountPassage } = await import("./reader.ts");
     for (const passage of passages) {
       const section = root.querySelector<HTMLElement>(`[data-passage="${passage.id}"]`)!;
       views.push(mountPassage(section, passage));
@@ -85,7 +117,6 @@ export async function mountRunningWatch(root: HTMLElement) {
     await doc.fonts.ready;
     draw();
     if (!signal.aborted) {
-      const query = new URLSearchParams(win.location.search);
       const key = query.get("cue");
       if (key) {
         const cue = cueById(key);

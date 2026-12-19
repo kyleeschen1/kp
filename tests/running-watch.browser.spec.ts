@@ -86,3 +86,93 @@ test("the two signed copies of C meet over their source and the outer minus surv
   await seek(page, "turn", .4);
   await expect(page.locator('.rw-pin[data-cue="turn"]')).toHaveAttribute("data-time", "72");
 });
+
+test("one edge connects equal area, a quotient, and a tangent", async ({ page }, info) => {
+  test.skip(info.project.name !== "chromium");
+  await page.setViewportSize({ width: 1280, height: 850 });
+  await open(page, "&cue=total");
+  for (const cue of ["total", "increment", "zoom", "level", "divide", "quotient", "secant", "narrow", "limit", "derivative"]) {
+    for (const p of [.5, 1]) {
+      await seek(page, cue, p);
+      await page.screenshot({ path: info.outputPath(cue + (p === .5 ? "-mid" : "") + ".png") });
+    }
+  }
+});
+
+test("text gives the calculation without starting a player and essential motion retains the stops", async ({ page }, info) => {
+  test.skip(info.project.name !== "chromium");
+  const requests: string[] = [];
+  page.on("request", request => requests.push(request.url()));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(url + "&mode=text");
+  await expect(page.locator("[data-running-watch]")).toHaveAttribute("data-running-watch", "text");
+  await expect(page.locator(".rw-stage, .katex-error")).toHaveCount(0);
+  await expect(page.getByText(/minimum of 3.08/)).toBeVisible();
+  expect(await page.locator(".rw-article math").count()).toBeGreaterThan(9);
+  expect(requests.some(resource => /native-katex-scene-compositor|running-watch\/reader\.ts/.test(resource))).toBe(false);
+  await page.locator(".rw-notes").evaluate(el => el.setAttribute("open", ""));
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBe(390);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("link", { name: "Read with motion" }).click();
+  await expect(page.locator("[data-running-watch]")).toHaveAttribute("data-running-watch", /ready|repair-required/);
+  await healthy(page);
+  await seek(page, "opening", .5);
+  await expect(page.locator(".rw-pin").first()).toHaveAttribute("data-time", "65");
+  for (const cue of ["collect", "cancel", "divide", "quotient", "limit", "endpoints", "minus"]) {
+    await seek(page, cue, .35);
+    await owner(page, cue, "source-native");
+    await seek(page, cue, .7);
+    await owner(page, cue, "target-native");
+  }
+});
+
+test("the realized leveled roof keeps its area and gives the secant its actual slope", async ({ page }, info) => {
+  test.skip(info.project.name !== "chromium");
+  await open(page, "&cue=level");
+  const view = page.locator('[data-passage="one"]');
+  const mean = 97 / 27;
+  for (const progress of [0, .5, 1, .25]) {
+    await seek(page, "level", progress);
+    const roof = await view.evaluate(el => {
+      const line = (key: string) => el.querySelector<SVGPathElement>(`[data-mark="${key}"]`)!;
+      const lo = line("speed-g0").getPointAtLength(0).y;
+      const hi = line("speed-g2").getPointAtLength(0).y;
+      const profile = line("detail-profile");
+      const samples = Array.from({ length: 65 }, (_, i) => {
+        const { x, y } = profile.getPointAtLength(i / 64 * profile.getTotalLength());
+        return { x, v: 3.4 + (lo - y) * .4 / (lo - hi) };
+      });
+      const width = samples.at(-1)!.x - samples[0]!.x;
+      const area = samples.slice(1).reduce((a, right, i) => a + (right.v + samples[i]!.v) *
+        (right.x - samples[i]!.x) * 2.5 / width, 0);
+      return { area, v0: samples[0]!.v, v1: samples.at(-1)!.v };
+    });
+    expect(roof.area).toBeCloseTo(5 * mean, 2);
+    expect(roof.v0).toBeCloseTo((1 - progress) * 31 / 9 + progress * mean, 3);
+    expect(roof.v1).toBeCloseTo((1 - progress) * 3.75 + progress * mean, 3);
+  }
+  await seek(page, "divide", .5);
+  const material = await owner(page, "divide", "material-scene");
+  expect(material.find(item => item.id === "gain")!.y).toBeLessThan(material.find(item => item.id === "h")!.y);
+  expect(material.some(item => item.id === "is" || item.id === "height-is")).toBe(false);
+  await seek(page, "divide", 1);
+  await owner(page, "divide", "target-native");
+  for (const [cue, progress, h] of [["secant", 1, 5], ["narrow", 1, 1], ["limit", .5, .5], ["limit", 1, 0]] as const) {
+    await seek(page, cue, progress);
+    const observed = await view.evaluate(el => {
+      const line = (key: string) => el.querySelector<SVGPathElement>(`[data-mark="${key}"]`)!;
+      const slope = line("slope");
+      const a = slope.getPointAtLength(0), b = slope.getPointAtLength(slope.getTotalLength());
+      const unit = (line("total-g0").getPointAtLength(0).y - line("total-g2").getPointAtLength(0).y) / 20;
+      const has = (key: string) => getComputedStyle(line(key)).display !== "none";
+      return { slope: (a.y - b.y) / unit / 7, finite: has("detail-strip") && has("rise-run") && has("bounds"),
+        labels: [...el.querySelectorAll(".rw-agreement span")].map(n => n.textContent!) };
+    });
+    // Average of 11/4+(25+s)^2/900 on 0..h, with the limit explicit.
+    expect(observed.slope).toBeCloseTo(31 / 9 + (25 * h + h * h / 3) / 900, 3);
+    expect(observed.finite).toBe(h !== 0);
+    expect(observed.labels[0]!.match(/[\d.]+/)![0]).toBe(observed.labels[1]!.match(/[\d.]+/)![0]);
+    if (h === 0) expect(observed.labels[1]).toMatch(/Tangent/);
+  }
+});

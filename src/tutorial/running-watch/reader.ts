@@ -10,6 +10,7 @@ export function mountPassage(element: HTMLElement, passage: Passage) {
   const cues = [...pin.querySelectorAll<HTMLElement>(".rw-cue")];
   const next = pin.querySelector<HTMLElement>(".rw-next")!;
   const plate = mountPlate(stage, passage);
+  const checkpoint = pin.querySelector<HTMLElement>(".rw-audible")!;
   let geometry: ReturnType<typeof passageGeometry>;
   let origin = 0;
   let previous = -1;
@@ -29,6 +30,8 @@ export function mountPassage(element: HTMLElement, passage: Passage) {
     if (p !== priorProgress || previous !== index) {
       const frame = watchFrame(id, p);
       plate.paint(frame);
+      if (p === 1 && y >= 0 && y <= geometry.length)
+        setText(checkpoint, stage.querySelector(".rw-answer")?.textContent ?? "");
       pin.dataset["progress"] = String(p);
       pin.dataset["time"] = String(frame.reading.end);
     }

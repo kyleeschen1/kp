@@ -1,5 +1,6 @@
 import { renderKpFocusDeckAnnotation } from "../focus-deck-annotation.ts";
-import { runSpeed } from "../ftc-running-watch.ts";
+import { mountStripGraph } from "./strip-plate.ts";
+import { RunningWatchGap, runSpeed } from "../ftc-running-watch.ts";
 import { amount, fixed, plot, seconds, watchInk } from "./plot.ts";
 import { drawMinute, placeOrigins, watchScales } from "./minute-graph.ts";
 import { mountWatchNotation } from "./native.ts";
@@ -24,14 +25,14 @@ function readout(root: HTMLElement) {
   };
 }
 
-function meter(root: HTMLElement) {
+function watchMeter(root: HTMLElement) {
   const a = readout(root.querySelector('[data-metric="first"]')!);
   const b = readout(root.querySelector('[data-metric="second"]')!);
   const middle = root.querySelector<HTMLElement>(".rw-clock")!;
   const tick = (value: string) => setText(middle, value);
   const graph = root.querySelector<SVGSVGElement>(".rw-mini")!;
   const ink = watchInk(graph);
-  return (frame: WatchFrame) => {
+  return { a, b, tick, paint(frame: WatchFrame) {
     const { id, reading: r, comparison: c, p } = frame;
     const comparing = id === "ten" || id === "five";
     root.dataset["compare"] = String(comparing);
@@ -58,9 +59,9 @@ function meter(root: HTMLElement) {
     } else {
       a("Speed now", fixed(r.now), "m/s ↑", "entering");
       tick(`${seconds(r.end)} s`);
-      b(`Last ${r.width} s`, fixed(r.mean), `m/s ${r.trend === "falling" ? "↓" : r.trend === "rising" ? "↑" : "→"}`, "mean");
+      b(`${r.width} s average`, fixed(r.mean), `m/s ${r.trend === "falling" ? "↓" : r.trend === "rising" ? "↑" : "→"}`, "mean");
     }
-  };
+  } };
 }
 
 function result({ id, comparison: c, reading: r, p }: WatchFrame) {
@@ -86,6 +87,7 @@ function result({ id, comparison: c, reading: r, p }: WatchFrame) {
     case "minus": case "predict": case "turn": case "rise":
       return r.trend === "level" ? "Equal speeds. The average is level."
         : `${fixed(r.now)} − ${fixed(r.earlier)} ≈ ${amount(r.distanceRate)} m/s`;
+    default: throw new RunningWatchGap("invalid-score", `Missing watch reading at ${id}.`);
   }
 }
 
@@ -95,12 +97,14 @@ export function mountPlate(root: HTMLElement, passage: Passage) {
     ${metric("second")}</div>
     <div class="rw-canvas"><svg class="rw-plot"></svg><div class="rw-notation"></div>
     <div class="rw-answer"></div></div>`;
-  const header = meter(root.querySelector(".rw-meter")!);
+  root.dataset["case"] = passage.id;
+  const header = watchMeter(root.querySelector(".rw-meter")!);
   const graph = root.querySelector<SVGSVGElement>(".rw-plot")!;
   const surface = root.querySelector<HTMLElement>(".rw-notation")!;
   const answer = root.querySelector<HTMLElement>(".rw-answer")!;
   const ink = watchInk(graph);
-  const notation = mountWatchNotation(surface, passage.id === "watch" ?
+  const single = passage.id === "one" ? mountStripGraph(root, graph, ink) : undefined;
+  const notation = mountWatchNotation(surface, single ? ["add", "divide", "write", "approach", "recover"] : passage.id === "watch" ?
     ["gather", "distribute", "cancel"] : ["bounds", "rates"]);
   let scales: ReturnType<typeof watchScales>;
   return {
@@ -108,18 +112,22 @@ export function mountPlate(root: HTMLElement, passage: Passage) {
     measure() {
       const { width, height } = graph.getBoundingClientRect();
       scales = watchScales(width, height);
-      placeOrigins(surface, scales.curve);
+      if (single) single.measure();
+      else placeOrigins(surface, scales.curve);
       notation.invalidate();
     },
     paint(frame: WatchFrame) {
       root.dataset["cue"] = frame.id;
       root.dataset["focus"] = frame.focus.join(" ");
-      header(frame);
       ink.start();
-      drawMinute(ink, scales, frame);
+      if (single) setText(answer, single.paint(frame, header.a, header.b, header.tick));
+      else {
+        header.paint(frame);
+        drawMinute(ink, scales, frame);
+        setText(answer, result(frame));
+      }
       ink.finish();
       notation.render(frame);
-      setText(answer, result(frame));
     },
     dispose: notation.dispose
   };

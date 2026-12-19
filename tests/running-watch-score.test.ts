@@ -4,6 +4,7 @@ import { documentPassageCadence } from "../src/reader/preparation/public-api.ts"
 import { passageGeometry } from "../src/tutorial/running-watch/passage.ts";
 import { allCues, cueById, passages, watchFrame, type Cue } from "../src/tutorial/running-watch/score.ts";
 import { attention, focusRefs, targetIds } from "../src/tutorial/running-watch/attention.ts";
+import { oneEdge, precision } from "../src/tutorial/running-watch/one-edge.ts";
 import { notationMoment } from "../src/tutorial/running-watch/notation.ts";
 import { RunningWatchGap } from "../src/tutorial/ftc-running-watch.ts";
 import { watchScales } from "../src/tutorial/running-watch/minute-graph.ts";
@@ -41,7 +42,8 @@ test("each real operation has native distance on both viewports and a reversible
         const { id, p } = geometry.sample(y);
         assert.equal(id, row.id);
         assert.ok(Math.abs(value - p) < 1e-12);
-        assert.deepEqual(geometry.sample(y), geometry.sample(y));
+        geometry.sample(geometry.length);
+        assert.equal(geometry.sample(y).p, p);
       }
     }
     assert.throws(() => geometry.sample(Infinity), RunningWatchGap);
@@ -66,4 +68,27 @@ test("the signed distance, trace, and return keep the same time and fixed durati
   const g = watchScales(330, 174).curve;
   assert.ok(g.x(71) - g.x(70) < 4);
   assert.ok(g.y(opened.reading.earlier) < g.y(opened.reading.now));
+});
+
+test("the reader sees a finite positive strip until the last limit pose", () => {
+  const begin = oneEdge(watchFrame("increment", 0));
+  assert.equal(begin.sample, undefined);
+  const constant = oneEdge(watchFrame("level", 0)).sample;
+  for (const p of [0, 0.1, 0.5, 1, .24]) {
+    const edge = oneEdge(watchFrame("level", p));
+    assert.deepEqual(edge.sample, constant);
+    assert.equal(edge.leveling, p);
+  }
+  for (let i = 0; i < 280; i++) {
+    const { sample } = oneEdge(watchFrame("limit", i / 280));
+    assert.ok(sample?.kind === "finite");
+    const { mean, lowerHeight, upperHeight } = sample.strip;
+    const digits = precision(sample);
+    assert.notEqual(mean.toFixed(digits), upperHeight.toFixed(digits));
+    assert.notEqual(mean.toFixed(digits), lowerHeight.toFixed(digits));
+    assert.ok(oneEdge(watchFrame("limit", (i + 1) / 280)).sample!.slope < sample.slope);
+  }
+  const end = oneEdge(watchFrame("limit", 1)).sample;
+  assert.equal(end?.kind, "limit");
+  assert.deepEqual(end, oneEdge(watchFrame("derivative", 0)).sample);
 });

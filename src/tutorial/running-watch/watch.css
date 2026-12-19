@@ -67,3 +67,20 @@ html:has([data-running-watch]) {
   .rw-intro { padding-block: .8rem; }
   .rw-brand { margin-bottom: .6rem; }
 }
+.rw-brand a { float: right; color: var(--color-muted); text-underline-offset: .22em; }
+.rw-audible {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  white-space: nowrap; clip-path: inset(50%);
+}
+.rw-notes { margin-top: 1.8rem; }
+.rw-notes summary { color: var(--rw-in); }
+.rw-notes summary + p { margin-top: 1rem; }
+.rw-prose .katex-display { white-space: normal; }
+.rw-prose .katex-display > .katex { white-space: normal; }
+.rw-prose h2:not(:first-child) { margin-top: 1.5rem; }
+.rw-prose + .rw-prose { padding-top: 0; }
+[data-running-watch=text] .rw-article { padding-bottom: 3rem; }
+[data-running-watch=text] .rw-prose { padding-block: 1rem; }
+@media (max-width: 460px) {
+  .rw-prose .katex-display { font-size: clamp(.72rem, 3.7vw, 1rem); }
+}
