@@ -251,6 +251,30 @@ moment and the question that made it matter. See the
    the falling average when the first graph returns? Record where you
    had to look twice. Prefer the simpler reading in a tie.
 
+### Lift a card and return
+
+**Approved for the watch only** · 19 December 2026 ·
+`run-contract.kp.watch-lift-20261219`. The author wanted a slight diagonal
+stagger and a small popup on phones too. Keep the [two returns](#then-test-a-return-through-two-levels).
+Older sheets recede into the left gutter. The front sheet keeps the full
+reading width. Avoid tilted type, translucent paragraphs and a deck shuffle
+that asks the reader to follow the navigation itself.
+
+Start at the [partly shaded minute](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437).
+Choose **Why area?** and open **Why do the seconds cancel?** when the
+factors meet. Does each sheet feel connected to the question you chose?
+Press Escape or touch the exposed edge. Does your eye find the interrupted
+step as the sheet recedes? Repeat on a narrow phone. A fresh link shows
+the settled view. Reduced motion retains the stagger without the lift.
+
+The watch owns a single live graph and equation. A browser view transition
+briefly captures the two faces, with the initiating button as the origin.
+Where snapshots are unavailable, move just the live face. Keep the effect
+local and removable without changing history, scroll or mathematical time.
+If a later inspector opens directly from a symbol, revisit the idea of
+returning emphasis to that precise occurrence. If the visible edges stop
+explaining the chain of questions, revisit [Zoom out](#three-ways-back).
+
 ### Then test a return through two levels
 
 **Approved through the second visual review** · 19 December 2026 ·

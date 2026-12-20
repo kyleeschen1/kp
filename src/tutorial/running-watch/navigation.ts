@@ -3,7 +3,7 @@ import { isWatchTarget, type WatchTarget } from "./attention.ts";
 import { atCue, evidenceQuery, readEvidence, type Evidence, type Moment } from "./evidence.ts";
 import type { ReadingView } from "./reader.ts";
 import type { mountCloser } from "./closer.ts";
-import type { ProductPlace } from "./closer-score.ts";
+import type { ProductPlace, Study } from "./closer-score.ts";
 import { watchAddress } from "./text.ts";
 
 // Firefox can lose history.state on reload. Keep presentation out of
@@ -39,6 +39,11 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
   const prior = history.scrollRestoration;
   history.scrollRestoration = "manual";
   const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
+  const turn = closer?.lift;
+  function changeStudy(level: Study | undefined, update: () => void) {
+    if (!turn) return update();
+    turn(level, guard(update));
+  }
   let active: { view: ReadingView; evidence: Evidence } | undefined;
   const viewAt = ({ cue }: Moment) => {
     const found = views.find(v => v.passage.cues.some(c => c.id === cue));
@@ -83,9 +88,9 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     else history.replaceState({ watchInspection: true }, "", url);
   }
   function enter(view: ReadingView, target: WatchTarget, focus: string) {
-    const frame = view.current();
-    const moment = atCue(frame.id, frame.p);
-    const place = { moment, offset: win.scrollY - position(moment), focus };
+    const departure = view.departure();
+    const moment = atCue(departure.moment.cue, departure.moment.p);
+    const place = { moment, offset: departure.offset, focus };
     history.replaceState({ watchPlace: place }, "", readingUrl(place));
     show({ origin: moment, target, visit: { kind: "mark" } }, true);
     view.inquiry.focus();
@@ -172,16 +177,16 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
         const place = closer.productPlace();
         if (place) {
           saveProductDeparture(place);
-          closer.open(reduced.matches, "seconds");
+          changeStudy("seconds", () => closer.open(reduced.matches, "seconds"));
         }
       }
       return;
     }
     if (!active) {
       if (closer && button?.hasAttribute("data-why-area") && view.current().id === "minute") {
-        const moment = atCue("minute", view.current().p);
-        saveAreaDeparture(moment, win.scrollY - position(moment));
-        closer.open(reduced.matches);
+        const { moment, offset } = view.departure();
+        saveAreaDeparture(atCue("minute", moment.p), offset);
+        changeStudy("area", () => closer.open(reduced.matches));
         return;
       }
       if (button?.hasAttribute("data-dismiss")) return view.inquiry.dismiss(true);
@@ -214,7 +219,9 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
   }
   function keyboard(event: KeyboardEvent) {
     if (event.key === "Escape") {
-      if (active || closer?.active()) {
+      // During a capture the new history entry already exists even if
+      // the old sheet is still painted. Never unwind past the main reading.
+      if (active || (closer && (history.state?.watchWhy || history.state?.watchSeconds))) {
         event.preventDefault();
         if (!event.repeat) history.back();
       }
@@ -229,13 +236,17 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
       }
     }
   }
-  const guard = <T>(fn: (input: T) => void) => (input: T) => {
-    try { fn(input); } catch (err) { finish(); fail(err); }
+  const guard = <Args extends unknown[]>(fn: (...args: Args) => void) => (...args: Args) => {
+    try { fn(...args); } catch (err) { finish(); fail(err); }
   };
   root.addEventListener("click", guard(click), { signal });
   root.addEventListener("input", guard(adjust), { signal });
   win.addEventListener("keydown", guard(keyboard), { signal });
-  win.addEventListener("popstate", guard(restore), { signal });
+  win.addEventListener("popstate", guard(() => {
+    const level = win.location.hash === "#why-area" ? "area"
+      : win.location.hash === "#why-seconds" ? "seconds" : undefined;
+    changeStudy(level, restore);
+  }), { signal });
   signal.addEventListener("abort", () => {
     if (closer?.active()) closer.close();
     finish();

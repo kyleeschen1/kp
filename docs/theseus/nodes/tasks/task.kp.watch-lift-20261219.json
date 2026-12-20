@@ -1,0 +1,72 @@
+{
+  "id": "task.kp.watch-lift-20261219",
+  "kind": "task",
+  "title": "Lift a watch explanation and return to its origin",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Two watch sheets ready for visual judgment, with exact return and reduced motion.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run visual:running-watch -- --grep gutter --timeout=15000",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:03:11.332Z",
+      "notes": "The first snapshot trial showed the parent prose peeking behind the question in transit. Trim the top of the receding sheet before the new edge settles."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:03:12.702Z",
+      "notes": "10 passed. Chromium resumed at scroll 2350 while showing the moment at 2483 after a quick reopen. Capturing the rendered offset with the rendered moment prevents a 133 pixel mismatch. New interruption coverage exercises both levels."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:03:13.665Z",
+      "notes": "The presentation, browser checks and single-frame return state typecheck."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:03:14.689Z",
+      "notes": "45 passed including both return offsets, cadence and canonical geometry."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:03:15.664Z",
+      "notes": "76 passed with the current lift review and prior two-card checkpoint retained."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:03:16.833Z",
+      "notes": "Roadmap and active thread point to the same scoped review."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:04:20.739Z",
+      "notes": "13 passed in Chromium and Firefox, one worker. Both lift directions captured, 320 to 1280 viewport layouts, reduced motion, exact return at both levels even between paints, reload and text equivalence. No physical phone test."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:04:24.564Z",
+      "notes": "Scoped record and receipt validated."
+    }
+  ]
+}

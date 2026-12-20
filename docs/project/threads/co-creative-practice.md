@@ -7,8 +7,9 @@ Last Updated: 2026-12-19
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[Return through two explanations](../reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels)
-under `run-contract.kp.watch-cards-20261219`. Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards).
+[Lift a card and return](../reviews/2026-12-19-guiding-attention.md#lift-a-card-and-return)
+under `run-contract.kp.watch-lift-20261219`. Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
+and [both returns](../reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Preserve second 72 and the unassisted question.
 
 [The inverse return](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)

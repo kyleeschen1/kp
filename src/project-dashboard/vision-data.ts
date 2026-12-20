@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-watch-cards",
-    title: "Return through two explanations",
+    id: "kp-watch-lift",
+    title: "Lift a card and return",
     approval: "approved",
-    contractId: "run-contract.kp.watch-cards-20261219",
-    finish: "Read why seconds cancel. Return to the moving product and then to the interrupted minute. Stop for reader judgment.",
+    contractId: "run-contract.kp.watch-lift-20261219",
+    finish: "Judge the diagonal stack and both returns on the same watch, including a narrow phone.",
     source: { label: "Captions and stacked cards", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "After the seconds cancel, can you say why the area measures distance and which two seconds the watch compares?",
+  nextJudgment: "Does the returning sheet lead your eye back to the product and then to the interrupted minute?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,8 +84,8 @@ export const projectVision: ProjectVision = {
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "running-watch-cards", title: "Return through two explanations",
-        finish: "Review two stacked explanations on the watch with prose above and a precise return through both levels.",
+        id: "running-watch-lift", title: "Lift a card and return",
+        finish: "Review the origin and return of each sheet without shrinking the active reading column.",
         excludes: "Arbitrary nesting, shared navigation, other passages, publication and claims of learning efficacy.",
         source: { label: "Salience review and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
@@ -1061,6 +1061,13 @@ export const projectVision: ProjectVision = {
       after: "Keep prose above the graph. Try two levels of explanation in that reading.",
       reason: "The author preferred the top text. The next question is whether the reader recognizes the suspended thought after each return.",
       source: { label: "Return through two levels", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "lift-watch-cards", on: "2026-12-19",
+      before: "Two questions opened in the watch with a centered edge above the active reading.",
+      after: "Keep the two explanations. Try a diagonal stack and let each sheet lift from its question.",
+      reason: "The reader should be able to feel the depth of an explanation and find the interrupted thought again on a phone.",
+      source: { label: "Lift a card and return", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

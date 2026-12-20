@@ -124,6 +124,110 @@ test("essay area and ordinary inspection keep separate controls and remeasure th
   await expect(why).toBeFocused();
 });
 
+test("essay area cards lift and recede within the phone gutter", async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "&attention=essay&cue=minute&p=.437");
+  const pin = page.locator(".rw-pin[data-essay]");
+  const why = pin.locator("[data-why-area]");
+  const edge = pin.locator("[data-area-back]");
+  const width = (await pin.locator(".rw-group").boundingBox())!.width;
+  const settled = async () => {
+    await expect(page.locator("html")).not.toHaveAttribute("data-watch-lift", /./);
+    await healthy(page);
+  };
+  const capture = async (name: string) => {
+    await page.screenshot({ path: info.outputPath(name + ".png") });
+  };
+  const native = await page.evaluate(() => typeof document.startViewTransition === "function");
+  if (native) {
+    // Pause the actual browser snapshots to inspect both directions without
+    // relying on a timer or introducing a different production timeline.
+    await page.addStyleTag({ content: `
+      :root[data-watch-lift]::view-transition-old(watch-front),
+      :root[data-watch-lift]::view-transition-new(watch-front),
+      :root[data-watch-lift]::view-transition-old(watch-parent),
+      :root[data-watch-lift]::view-transition-new(watch-parent) {
+        animation-play-state: paused !important;
+      }` });
+  }
+  async function inspect(direction: "open" | "return") {
+    if (!native) return;
+    await expect(page.locator("html")).toHaveAttribute("data-watch-lift", direction);
+    await page.waitForFunction(() => document.getAnimations().some(a =>
+      a instanceof CSSAnimation && a.animationName === "watch-lift"));
+    const names = await page.evaluate(time => {
+      const sheets = document.getAnimations().filter((a): a is CSSAnimation =>
+        a instanceof CSSAnimation && ["watch-lift", "watch-recede"].includes(a.animationName));
+      for (const sheet of sheets) sheet.currentTime = Number(sheet.effect!.getTiming().duration) * time;
+      return sheets.map(a => a.animationName).sort();
+    }, direction === "open" ? .25 : .75);
+    expect(names).toEqual(["watch-lift", "watch-recede"]);
+    await capture("during-" + direction);
+    await page.evaluate(() => {
+      for (const animation of document.getAnimations())
+        if (animation instanceof CSSAnimation && animation.animationName.startsWith("watch-")) animation.finish();
+    });
+  }
+  await why.click();
+  await inspect("open");
+  await expect(edge).toBeFocused();
+  await settled();
+  await capture("one-sheet");
+  await page.keyboard.press("Escape");
+  await inspect("return");
+  await expect(why).toBeFocused();
+  await settled();
+  await expect(pin).toHaveAttribute("data-progress", "0.437");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await why.click();
+  await advance(page, 620);
+  await pin.locator("[data-why-seconds]").click();
+  await expect(edge).toHaveAccessibleName(/Back to the product/);
+  await settled();
+  for (const size of [{ width: 320, height: 620 }, { width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+    await page.setViewportSize(size);
+    await advance(page, 0);
+    const front = (await pin.locator(".rw-group").boundingBox())!;
+    const parent = (await edge.boundingBox())!;
+    expect(parent.x).toBeLessThan(front.x);
+    expect(parent.x).toBeGreaterThan(0);
+    expect(parent.y).toBeLessThan(front.y);
+    expect(front.x + front.width).toBeLessThanOrEqual(size.width);
+    expect(front.width).toBe((await pin.boundingBox())!.width);
+    if (size.width === 390) expect(front.width).toBe(width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width);
+    await capture("stack-" + size.width);
+  }
+});
+
+test("essay area saves the visible moment if focus scrolls before the next paint", async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 730 });
+  await open(page, "&attention=essay&cue=minute&p=1");
+  const pin = page.locator(".rw-pin[data-essay]");
+  const why = pin.locator("button[data-why-area]");
+  const seconds = pin.locator("button[data-why-seconds]");
+  const interrupt = (button: typeof why) => button.evaluate(el => {
+    const shown = scrollY;
+    scrollBy(0, -133);
+    if (!(el instanceof HTMLButtonElement)) throw new Error("Expected a question button");
+    el.click();
+    return shown;
+  });
+  const minute = await interrupt(why);
+  await expect(pin.locator("[data-area-back]")).toBeFocused();
+  await advance(page, 620);
+  const product = await interrupt(seconds);
+  await expect(pin).toHaveAttribute("data-card", "seconds");
+  await page.keyboard.press("Escape");
+  await expect(seconds).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(product);
+  await page.keyboard.press("Escape");
+  await expect(why).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(minute);
+  await advance(page, 200);
+  await expect(pin).toHaveAttribute("data-cue", "in");
+});
+
 test("essay area cards return through the product to the interrupted minute", async ({ page }, info) => {
   const minute = "&attention=essay&cue=minute&p=0.437";
   const pin = page.locator(".rw-pin[data-essay]");

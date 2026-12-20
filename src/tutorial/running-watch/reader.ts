@@ -46,6 +46,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Passa
   let priorProgress = -1;
   let priorAverage = -1;
   let priorPause: EssayPause;
+  let paintedPosition = 0;
   let restored: { moment: Moment; pos: number } | undefined;
   const seek = (id: CueId, p: number) => {
     if (!passage.cues.some(c => c.id === id)) throw new RunningWatchGap("invalid-position", id);
@@ -107,6 +108,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Passa
       setText(checkpoint, p === 1 && average === 1 && y >= 0 && y <= geometry.length ? description : "");
     }
     pin.style.setProperty("--release", String(release));
+    paintedPosition = pos;
     previous = index;
     priorProgress = p;
     priorAverage = average;
@@ -118,6 +120,13 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Passa
     current() {
       if (!current) throw new RunningWatchGap("invalid-position", "The watch has no reading yet.");
       return current;
+    },
+    departure() {
+      // Focusing a control can scroll the page before the next animation
+      // frame. Pair the visible cue with the position that painted it.
+      if (!current) throw new RunningWatchGap("invalid-position", "The watch has no reading yet.");
+      const moment = { cue: current.id, p: current.p };
+      return { moment, offset: paintedPosition - seek(current.id, current.p) };
     },
     place(pos: number, reduced: boolean) {
       if (pos < origin || pos >= origin + geometry.length) return;

@@ -8,6 +8,7 @@ import { drawMinute, timeAxis, type Scales } from "./minute-graph.ts";
 import { setText } from "./plate.ts";
 import { fixed, type Ink } from "./plot.ts";
 import type { ReadingView } from "./reader.ts";
+import { cardLift } from "./card-lift.ts";
 
 function drawStudy(ink: Ink, scales: Scales, sample: AreaSample) {
   const { frame, partition } = sample;
@@ -41,7 +42,7 @@ function caption(sample: AreaSample) {
   return "";
 }
 
-export function mountCloser(view: ReadingView, reading: EssayReading) {
+export function mountCloser(view: ReadingView, reading: EssayReading, signal: AbortSignal) {
   const { pin, stage, inquiry } = view;
   const doc = pin.ownerDocument, win = doc.defaultView!;
   const article = pin.closest<HTMLElement>(".rw-article")!;
@@ -89,6 +90,7 @@ export function mountCloser(view: ReadingView, reading: EssayReading) {
   let clock = areaClock(win.innerHeight);
   let study: Study | undefined;
   let previous: AreaSample | undefined;
+  let paintedPosition = 0;
   function paint(resize: boolean, reduced: boolean, entry?: { product?: unknown }) {
     if (resize) {
       clock = areaClock(win.innerHeight, study);
@@ -99,7 +101,8 @@ export function mountCloser(view: ReadingView, reading: EssayReading) {
       pin.style.top = `${Math.max(8, Math.round((win.innerHeight - pin.offsetHeight) * .45))}px`;
       previous = undefined;
     }
-    const sample = clock.sample(win.scrollY, reduced);
+    paintedPosition = win.scrollY;
+    const sample = clock.sample(paintedPosition, reduced);
     const { id, p, frame, measure, partition } = sample;
     if (previous?.id === id && previous.p === p && previous.partition === partition) return;
     if (previous?.id !== id) {
@@ -120,8 +123,9 @@ export function mountCloser(view: ReadingView, reading: EssayReading) {
     previous = sample;
   }
   return {
+    lift: stack ? cardLift(pin, signal) : undefined,
     active: () => study !== undefined,
-    productPlace: () => stack && study === "area" ? clock.productPlace(win.scrollY) : undefined,
+    productPlace: () => stack && study === "area" ? clock.productPlace(paintedPosition) : undefined,
     paint,
     open(reduced: boolean, level: Study = "area", product?: unknown) {
       study = level;
