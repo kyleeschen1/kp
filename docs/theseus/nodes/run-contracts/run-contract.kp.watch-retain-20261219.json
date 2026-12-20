@@ -2,7 +2,8 @@
   "id": "run-contract.kp.watch-retain-20261219",
   "kind": "run-contract",
   "title": "Follow the evidence into two watch cards",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -40,7 +41,8 @@
     {
       "id": "economy",
       "title": "Reduce competing marks during the seconds explanation",
-      "status": "planned"
+      "summary": "HUMAN_CHECKPOINT. Two-level watch and simpler cancellation ready for visual review. No promotion.",
+      "status": "complete"
     }
   ]
 }

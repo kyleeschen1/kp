@@ -15,6 +15,28 @@ import { areaClock, distanceBounds } from "../src/tutorial/running-watch/closer-
 import { cancellationGuide, returnThought } from "../src/tutorial/running-watch/guidance.ts";
 import { watchLights } from "../src/tutorial/running-watch/lighting.ts";
 
+test("the rectangle withdraws during unit cancellation only after the factors arrive", () => {
+  for (const viewport of [568, 844]) {
+    const child = areaClock(viewport, "seconds");
+    const parent = areaClock(viewport);
+    for (const reduced of [false, true]) {
+      let focused = false;
+      for (let y = 0; y <= child.length; y++) {
+        const { id, measure, cancel, lift } = child.sample(y, reduced);
+        assert.equal(parent.sample(y, reduced).lift, 0);
+        if (lift > 0) {
+          assert.equal(id, "units");
+          assert.equal(measure, 1);
+        }
+        if (id === "units" && cancel > 0 && cancel < 1) assert.equal(lift, 1);
+        if (lift === 1) focused = true;
+      }
+      assert.ok(focused);
+      assert.equal(child.sample(child.length, reduced).lift, 0);
+    }
+  }
+});
+
 test("a second explanation preserves the interrupted reading pause or action at either width", () => {
   const parent = areaClock(844), resized = areaClock(620), child = areaClock(620, "seconds");
   for (const row of parent.rows) {

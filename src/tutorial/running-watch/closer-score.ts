@@ -3,6 +3,7 @@ import { documentPassageCadence } from "../../reader/preparation/public-api.ts";
 import { sampleKpReaderScrollProgress } from "../../reader/runtime/continuous-scroll-clock.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { areaSteps, unitSteps } from "./essay-copy.ts";
+import { interval } from "./cancellation.ts";
 import { displayedBounds, rectangles } from "./essay-strips.ts";
 import { watchFrame } from "./score.ts";
 
@@ -58,7 +59,13 @@ export function areaClock(viewport: number, study: Study = "area") {
         : id === "units" || id === "distance" ? 1 : undefined;
       const partition = id === "bounds" ? partitions[0]
         : id === "refine" ? partitions[Math.round(value * (partitions.length - 1))] : undefined;
-      return { id, p, frame, measure, partition };
+      // Wait for the factors to arrive at their native product before
+      // lifting it. Put it back before revealing the two distances.
+      const units = study === "seconds" && id === "units";
+      const lift = !units ? 0 : reduced ? 1
+        : interval(p, 0, .24) * (1 - interval(p, .74, 1));
+      const cancel = units ? interval(p, .24, .74) : interval(p, .08, .72);
+      return { id, p, frame, measure, partition, lift, cancel };
     }
   };
 }

@@ -8,19 +8,30 @@ import { linkClaim } from "./essay.ts";
 import { mountWatchNotation } from "./native.ts";
 import { drawMinute, timeAxis, watchScales, type Scales } from "./minute-graph.ts";
 import { setText } from "./plate.ts";
-import { fixed, watchInk, type Ink } from "./plot.ts";
+import { fixed, plot, watchInk, type Ink } from "./plot.ts";
 import type { ReadingView } from "./reader.ts";
 import { cardLift } from "./card-lift.ts";
+
+function drawTrips(ink: Ink, { steady: g }: Scales, sample: AreaSample) {
+  const { x, y } = g;
+  ink.path("steady", "fill entering", g.area(0, 2, () => 3));
+  ink.line("guide-1", "trip-divider", x(1), y(0), x(1), y(3));
+  for (const second of [0, 1]) {
+    const center = x(second + .5);
+    if (sample.id === "product" && sample.p < .16) {
+      // Clear the path before the moving factors cross the lower edge.
+      const width = ink.tick(`duration-${second}`, center, y(0) + 20, "1 s");
+      width.setAttribute("opacity", String(1 - interval(sample.p, 0, .16)));
+    }
+    if (sample.id === "distance")
+      ink.tick(`trip-${second}`, center, y(1.5) + 5, "3 m", "result");
+  }
+}
 
 function drawStudy(ink: Ink, scales: Scales, sample: AreaSample) {
   const { frame, partition } = sample;
   if (!partition) {
     drawMinute(ink, scales, frame);
-    if (sample.id === "distance") {
-      const { x, y } = scales.steady;
-      for (const second of [0, 1])
-        ink.tick(`trip-${second}`, x(second + .5), y(1.5) + 5, "3 m", "result");
-    }
     return;
   }
   const g = scales.curve;
@@ -115,6 +126,12 @@ function mountSheet(pin: HTMLElement, level: Study, stack: boolean, back: HTMLBu
         const { width, height } = graph.getBoundingClientRect();
         if (!scales || scales.w !== width || scales.h !== height || revision !== notation.fonts.revision) {
           scales = watchScales(width, height);
+          if (nested) {
+            // Keep each second as wide as in the parent. Center just
+            // those two seconds and use the same scale for the symbols.
+            const span = scales.steady.x(2) - scales.steady.x(0);
+            scales.steady = plot("two-seconds", span, height - 62, [0, 2], [0, 4], (width - span) / 2, 32);
+          }
           const g = scales.steady;
           surface.style.setProperty("--pace-x", `${g.x(.5)}px`);
           surface.style.setProperty("--pace-y", `${g.y(1.5)}px`);
@@ -126,7 +143,7 @@ function mountSheet(pin: HTMLElement, level: Study, stack: boolean, back: HTMLBu
         }
       }
       const { id, p, frame, partition } = sample;
-      if (previous?.id === id && previous.p === p && previous.partition === partition) return;
+      if (previous?.id === id && previous.p === p && previous.partition === partition && previous.lift === sample.lift) return;
       if (previous?.id !== id) {
         group.dataset["areaStep"] = id;
         if (prose.contains(doc.activeElement) || doc.activeElement === resume)
@@ -137,9 +154,11 @@ function mountSheet(pin: HTMLElement, level: Study, stack: boolean, back: HTMLBu
         }
         resume.hidden = id !== "finish" && id !== "distance";
       }
-      group.style.setProperty("--area-cancel", String(interval(p, .08, .72)));
+      group.style.setProperty("--area-cancel", String(sample.cancel));
+      if (nested) group.style.setProperty("--units-focus", String(sample.lift));
       ink.start();
-      drawStudy(ink, scales, sample);
+      if (nested) drawTrips(ink, scales, sample);
+      else drawStudy(ink, scales, sample);
       ink.finish();
       notation.render(frame, sample.measure);
       const text = caption(sample);

@@ -125,6 +125,10 @@
   }
 }
 .rw-pin[data-essay] .rw-group[hidden] { display: none; }
-.rw-group[data-area-step="distance"] .rw-plot [data-mark="guide-1"] {
-  stroke: var(--color-paper); stroke-width: 2; stroke-dasharray: none;
+.rw-group[data-sheet="seconds"] {
+  .rw-plot .trip-divider { stroke: var(--color-paper); stroke-width: 2; }
+  .rw-plot { opacity: calc(1 - var(--units-focus)); }
+  .rw-notation {
+    translate: 0 calc(-.62 * var(--plot-height) * var(--units-focus));
+  }
 }

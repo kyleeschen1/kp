@@ -2,7 +2,7 @@
   "id": "task.kp.watch-retain-20261219",
   "kind": "task",
   "title": "Follow a claim into a retained card",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "sourceRefs": [
     {
@@ -80,6 +80,48 @@
       "scope": "focused",
       "checkedAt": "2026-12-20T01:42:56.692Z",
       "notes": "45 watch and FTC checks passed."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:46:25.431Z",
+      "notes": "Full rerun after the placement repair and visual simplification. 17 passed across Chromium and Firefox, including retained token identity, reversal, exact returns, reduced motion and restored plot geometry."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:46:26.450Z",
+      "notes": "Integrated watch types passed."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:46:27.114Z",
+      "notes": "46 passed, including cancellation ownership across the complete excursion clock."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:46:27.800Z",
+      "notes": "76 passed with the linked review."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:46:28.497Z",
+      "notes": "The roadmap and active thread both route to the approved example."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:46:31.825Z",
+      "notes": "Both receipts and the integrated checks validated."
     }
   ]
 }

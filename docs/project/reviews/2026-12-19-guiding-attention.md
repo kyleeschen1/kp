@@ -289,6 +289,23 @@ changes together before extending to any other lesson. Can a reader
 recognize where to enter, keep sight of the evidence and recover the
 interrupted thought? The review cannot establish learning efficacy.
 
+**Try the candidate.** Follow “the area under the curve gives the
+distance” and then “The seconds cancel” during multiplication. Or
+[open the two columns directly](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437#why-seconds).
+Scroll until the product stands alone. Do you follow the seconds as
+they cancel? Do the two three-metre labels explain where the six came
+from? Follow the two return links, once at the end and once using ×
+midway. The exact interrupted product belongs to a visit from the
+parent. A fresh link goes back to the explanation of units.
+
+The watch retains at most three sheets including the original minute.
+Each additional sheet mounts one measurement equation and a small SVG
+on first use. The exercise shares the document clock and existing
+renderer. The child's diagram omits the axes, keeping the original
+width of each second. Reduced motion switches directly between states.
+Compare against `e274b2219` to isolate the simpler diagram and lifted
+product from the changes to reading and navigation.
+
 **When linking a symbol**, revisit [Identify](#three-ways-back). Could the
 same reference lead from prose and the corresponding occurrence in the
 graph? Compare an underline with a small sheet mark. Delay distinct
