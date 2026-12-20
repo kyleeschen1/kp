@@ -1,6 +1,6 @@
 import { mountInquiry } from "./inquiry.ts";
 import { cancellationGuide } from "./guidance.ts";
-import type { WatchReading } from "./navigation.ts";
+import type { PassageReading } from "./navigation.ts";
 import { mountReturn } from "./return.ts";
 import type { mountTheater } from "./theater.ts";
 import type { mountCinema } from "./cinema.ts";
@@ -10,7 +10,7 @@ import { passageGeometry, type EssayPause } from "./passage.ts";
 import { mountPlate, setText } from "./plate.ts";
 import { watchFrame, type CueId, type Passage } from "./score.ts";
 
-export function mountPassage(element: HTMLElement, passage: Passage, mode: WatchReading,
+export function mountPassage(element: HTMLElement, passage: Passage, mode: PassageReading,
   lighting?: typeof mountTheater, compare?: typeof mountCinema) {
   const doc = element.ownerDocument;
   const pin = element.querySelector<HTMLElement>(".rw-pin")!;

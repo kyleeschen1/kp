@@ -6,7 +6,7 @@ import type { mountPassage } from "./reader.ts";
 import type { mountCloser } from "./closer.ts";
 import { teacherNotes, textAddress, textPassage, watchAddress } from "./text.ts";
 import { readEvidence } from "./evidence.ts";
-import { watchReading, watchNavigation } from "./navigation.ts";
+import { watchReading, watchNavigation, type EssayReading } from "./navigation.ts";
 import { passages, score, type Passage } from "./score.ts";
 
 function bracket(passage: Passage) {
@@ -25,11 +25,11 @@ function bracket(passage: Passage) {
   </section>`;
 }
 
-function documentHtml(text: boolean, essay: boolean, story?: typeof import("./essay-copy.ts")) {
+function documentHtml(text: boolean, essay: EssayReading | undefined, story?: typeof import("./essay-copy.ts")) {
   const render = text ? (p: Passage) => textPassage(p, story) : bracket;
   return `<article class="rw-article">
     <header class="rw-intro">
-      <div class="rw-brand">Kinetic Press <span>Calculus</span><a href="${text ? watchAddress : textAddress}${essay ? "&attention=essay" : ""}">${text ? "Read with motion" : "Read as text"}</a></div>
+      <div class="rw-brand">Kinetic Press <span>Calculus</span><a href="${text ? watchAddress : textAddress}${essay ? "&attention=" + essay : ""}">${text ? "Read with motion" : "Read as text"}</a></div>
       <h1>${score.title}</h1>
       <p>You’re a minute into a run. One number on your watch tells you how fast you’re going now. The other remembers just the last minute.</p>
     </header>
@@ -121,7 +121,9 @@ export async function mountRunningWatch(root: HTMLElement) {
     // if a text-mode switch was appended to a versioned evidence link.
     const evidence = readEvidence(query);
     const reading = watchReading(query, evidence ? win.location.hash : undefined);
-    const essay = reading === "essay";
+    // Placement travels with the review URL. All three read the same essay clock.
+    const mode = reading === "caption" || reading === "hybrid" ? "essay" : reading;
+    const essay = reading === "essay" || reading === "caption" || reading === "hybrid" ? reading : undefined;
     const story = text && essay ? await import("./essay-copy.ts") : undefined;
     root.innerHTML = documentHtml(text, essay, story);
     if (text) {
@@ -131,11 +133,11 @@ export async function mountRunningWatch(root: HTMLElement) {
     const { mountPassage } = await import("./reader.ts");
     if (reading === "return" || reading === "theater") await import("./return.css");
     const lighting = reading === "theater" ? (await import("./theater.ts")).mountTheater : undefined;
-    const cinema = essay ? (await import("./essay.ts")).mountEssay
+    const cinema = essay ? (await import("./essay.ts")).essayPlacement(essay)
       : reading === "cinema" ? (await import("./cinema.ts")).mountCinema : undefined;
     for (const passage of passages) {
       const section = root.querySelector<HTMLElement>(`[data-passage="${passage.id}"]`)!;
-      views.push(mountPassage(section, passage, passage.id === "watch" ? reading : undefined, lighting, cinema));
+      views.push(mountPassage(section, passage, passage.id === "watch" ? mode : undefined, lighting, cinema));
     }
     if (essay) closer = (await import("./closer.ts")).mountCloser(views[0]!);
     // Force the real native poses to request their fonts before measuring.

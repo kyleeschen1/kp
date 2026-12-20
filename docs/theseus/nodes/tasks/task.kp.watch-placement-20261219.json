@@ -1,0 +1,79 @@
+{
+  "id": "task.kp.watch-placement-20261219",
+  "kind": "task",
+  "title": "Compare three reading orders on the running watch",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Three first-bracket readings ready for reader judgment. No selection assumed.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:13:00.572Z",
+      "notes": "6 passed. Firefox returned a height difference of 0.000015 pixels after moving the plot. Compare dimensions to thousandths of a pixel while keeping the area path, prose and timeline exact."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:13:01.901Z",
+      "notes": "Scoped check of the shared essay timing and additional review URLs."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:13:03.028Z",
+      "notes": "44 tests passed including the watch clock, evidence and area reasoning."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:14:03.071Z",
+      "notes": "6 passed. Firefox also propagated the measured plot-height difference of 0.000015 pixels into the SVG path coordinates on hybrid. Compare numeric geometry with Playwright closeTo at three decimals, keeping path commands, prose and distances exact."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:14:04.374Z",
+      "notes": "Type checked the revised geometry comparisons and URL coverage."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:14:05.313Z",
+      "notes": "76 passed including source-linked placement milestone."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:14:06.329Z",
+      "notes": "The active thread and roadmap point to prose placement. Stacked cards follow the reader choice."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:15:05.124Z",
+      "notes": "7 passed in Chromium and Firefox with one worker. Matched three layouts at 320, 390 and 1280, including reduced motion, reversal, exact return, text links and inspection reload. Stable equation space below the graph makes the caption gap more apparent on empty frames."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:15:12.817Z",
+      "notes": "Validated the approved watch placement record and closed context receipt."
+    }
+  ]
+}

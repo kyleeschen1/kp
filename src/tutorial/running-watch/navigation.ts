@@ -7,11 +7,14 @@ import { watchAddress } from "./text.ts";
 
 // Firefox can lose history.state on reload. Keep presentation out of
 // both the exact versioned query and the evidence produced by Copy link.
-export type WatchReading = "guided" | "return" | "theater" | "cinema" | "essay" | undefined;
+export type EssayReading = "essay" | "caption" | "hybrid";
+type WatchReading = "guided" | "return" | "theater" | "cinema" | EssayReading | undefined;
+export type PassageReading = Exclude<WatchReading, EssayReading> | "essay";
 export function watchReading(query: URLSearchParams, inspectionHash?: string): WatchReading {
   const name = inspectionHash === undefined ? query.get("attention")
     : inspectionHash.startsWith("#watch-") ? inspectionHash.slice(7) : undefined;
-  return name === "guided" || name === "return" || name === "theater" || name === "cinema" || name === "essay" ? name : undefined;
+  return name === "guided" || name === "return" || name === "theater" || name === "cinema" ||
+    name === "essay" || name === "caption" || name === "hybrid" ? name : undefined;
 }
 
 type Departure = { moment: Moment; offset: number; focus: string };

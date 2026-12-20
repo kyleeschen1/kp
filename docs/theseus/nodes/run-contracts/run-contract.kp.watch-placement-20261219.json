@@ -1,0 +1,42 @@
+{
+  "id": "run-contract.kp.watch-placement-20261219",
+  "kind": "run-contract",
+  "title": "Compare watch prose placement",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.watch-placement-20261219.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Approved prose comparison through first visual checkpoint."
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep essay",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Interactive first checkpoint. One reversible watch comparison including focused tests and evidence. One browser worker with closeout reserved after discovery."
+  ],
+  "disallowedWork": [
+    "Stop for reader choice. No nested cards before selection, shared renderer change, new host, publication or learner efficacy claim."
+  ],
+  "goal": "Judge where to read while following the same moving minute.",
+  "target": "task.kp.watch-placement-20261219",
+  "slices": [
+    {
+      "id": "placement",
+      "title": "Compare above, below and the held question",
+      "summary": "HUMAN_CHECKPOINT. Compare above, below, and question above plus prose below before trying a deeper return.",
+      "status": "complete"
+    }
+  ]
+}

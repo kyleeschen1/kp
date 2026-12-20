@@ -31,6 +31,75 @@ async function advance(page: Page, distance: number) {
   }, distance);
 }
 
+test("essay area keeps the same drawing and reading distances across prose placements", async ({ page }, info) => {
+  const pin = page.locator(".rw-pin[data-essay]");
+  const paragraph = pin.locator(".rw-essay-prose:visible p:not([aria-hidden])");
+  const held = pin.locator(".rw-held-question");
+  const plot = pin.locator(".rw-plot");
+  for (const width of [390, 1280, 320]) {
+    const height = width === 320 ? 620 : 844;
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: width === 320 ? "reduce" : "no-preference" });
+    let control;
+    for (const layout of ["essay", "caption", "hybrid"]) {
+      await open(page, `&attention=${layout}&cue=minute&p=0.437`);
+      const rect = (await plot.boundingBox())!;
+      const prose = (await paragraph.boundingBox())!;
+      // Firefox rounds viewport edges independently as the plot moves.
+      // Coordinates inherit that noise from the measured plot height.
+      const area = (await plot.locator('[data-mark="overlap"]').getAttribute("d"))!;
+      const snapshot = {
+        copy: await paragraph.innerText(), commands: area.match(/[A-Za-z]/g),
+        geometry: [rect.width, rect.height, ...area.match(/-?\d+(?:\.\d+)?/g)!.map(Number)],
+        distances: await pin.locator("[data-watch-cue]").evaluateAll(cues => {
+          const start = Number(cues[0]!.getAttribute("data-start"));
+          return cues.map(c => ["data-start", "data-end"].map(key => Number(c.getAttribute(key)) - start));
+        })
+      };
+      control ??= snapshot;
+      expect(snapshot).toEqual({
+        ...control, geometry: control.geometry.map(value => expect.closeTo(value, 3))
+      });
+      if (layout === "essay") expect(prose.y + prose.height).toBeLessThanOrEqual(rect.y);
+      else expect(prose.y).toBeGreaterThanOrEqual(rect.y + rect.height);
+      if (layout === "hybrid") {
+        const box = (await held.boundingBox())!;
+        expect(box.y + box.height).toBeLessThanOrEqual(rect.y);
+      } else await expect(held).toHaveCount(0);
+      await pin.screenshot({ path: info.outputPath(`${layout}-${width}-placement.png`) });
+      expect((await pin.boundingBox())!.height).toBeLessThan(height);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      if (layout === "essay") continue;
+      const why = pin.locator("[data-why-area]");
+      await why.click();
+      await expect(held).toBeHidden();
+      await expect(page).toHaveURL(new RegExp("attention=" + layout + ".*#why-area$"));
+      await page.keyboard.press("Escape");
+      await expect(why).toBeFocused();
+      await expect(pin).toHaveAttribute("data-progress", "0.437");
+      await expect(paragraph).toHaveText(snapshot.copy);
+      await seek(page, "cancel", .45);
+      await pin.screenshot({ path: info.outputPath(`${layout}-${width}-cancel.png`) });
+      await seek(page, "out", 1);
+      expect((await plot.boundingBox())!.y).toBeCloseTo(rect.y, 0);
+      await pin.screenshot({ path: info.outputPath(`${layout}-${width}-out.png`) });
+      if (width === 390 && layout === "hybrid") {
+        await seek(page, "minute", 1);
+        await pin.locator("button[data-choose]").click();
+        await pin.getByRole("button", { name: "Distance" }).click();
+        await expect(page).toHaveURL(/#watch-hybrid$/);
+        await page.reload();
+        await expect(pin).toHaveAttribute("data-inspecting", "window");
+        await page.keyboard.press("Escape");
+        await expect(held).toBeVisible();
+        await expect(pin).toHaveAttribute("data-essay", "shaded");
+      }
+      await page.getByRole("link", { name: "Read as text" }).click();
+      await expect(page.getByRole("link", { name: "Read with motion" })).toHaveAttribute("href", new RegExp("attention=" + layout + "$"));
+    }
+  }
+});
+
 test("essay area and ordinary inspection keep separate controls and remeasure the same minute", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, "&attention=essay&cue=minute&p=.437");

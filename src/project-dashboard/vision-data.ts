@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-watch-resolution",
-    title: "One explanation at two resolutions",
+    id: "kp-watch-placement",
+    title: "Compare three reading orders",
     approval: "approved",
-    contractId: "run-contract.kp.watch-resolution-20261219",
-    finish: "Read the watch as a connected argument, open the area explanation and return to the same moment. Stop for visual judgment.",
-    source: { label: "One explanation at two resolutions", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.watch-placement-20261219",
+    finish: "Compare the same minute with prose above, below or below a persistent question. Stop for a reading choice before stacked explanations.",
+    source: { label: "Captions and stacked cards", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Does the main reading stand alone, and does opening the area explanation make the next second easier to understand?",
+  nextJudgment: "Where do you notice the new sentence and still see which second leaves the minute?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,9 +84,9 @@ export const projectVision: ProjectVision = {
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "running-watch-resolution", title: "One explanation at two resolutions",
-        finish: "Review one connected reading and a local explanation of why area measures distance on phone and desktop.",
-        excludes: "Other passages, an adaptive engine, a shared face system, renderer promotion, publication and claims of learning efficacy.",
+        id: "running-watch-placement", title: "Compare three reading orders",
+        finish: "Choose a prose position for the same graph, sentences and timing on phone and desktop.",
+        excludes: "Nested explanations before selection, other passages, renderer promotion, publication and claims of learning efficacy.",
         source: { label: "Salience review and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
@@ -1047,6 +1047,13 @@ export const projectVision: ProjectVision = {
       after: "Keep the comparison and try one complete reading with an optional closer look at the area.",
       reason: "An author can give one unfamiliar step more room while letting a reader who understands it continue scrolling.",
       source: { label: "One explanation at two resolutions", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "compare-watch-placement", on: "2026-12-19",
+      before: "The connected essay and optional area explanation made the argument easier for the first reader to follow.",
+      after: "Keep both resolutions and compare the placement of the same prose before trying nested cards.",
+      reason: "A paragraph can prepare the eye for a change or explain a graph already in view. A persistent question may help recall or compete for attention.",
+      source: { label: "Captions and stacked cards", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

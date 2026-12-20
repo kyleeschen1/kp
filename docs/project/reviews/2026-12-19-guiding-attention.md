@@ -184,9 +184,26 @@ Require separate approval and a different example before sharing a mechanism.
 
 ## Captions and stacked cards
 
-**Proposed · awaiting go** · 19 December 2026 · Discussion after trying
-[the two readings](#try-the-two-readings). This proposal leaves the
-approved watch experiment and its review status intact.
+**Approved · first review at the choice of reading order** · 19 December
+2026 · Discussion after trying [the two readings](#try-the-two-readings).
+The first checkpoint belongs to `run-contract.kp.watch-placement-20261219`.
+Keep the stack for after the reader chooses a layout.
+
+Start at the same partially shaded minute in each reading. First read the
+paragraph, then let the new second enter and the oldest one leave. Where
+do your eyes go when the prose changes? Try going back to **Why area?**
+and returning to the interrupted shading.
+
+* [A · Prose above](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437)
+* [B · Caption below](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=caption&cue=minute&p=0.437)
+* [C · Question above and caption below](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=hybrid&cue=minute&p=0.437)
+
+The caption stays below the space reserved for the equation. Does that
+separation help you anticipate where to read, or make the words feel
+detached from the graph? For the full argument, start at
+[A](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay),
+[B](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=caption)
+or [C](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=hybrid).
 
 The author found the fuller reading much easier to follow. Two questions
 remain open. Does the prose read more naturally above the picture, like

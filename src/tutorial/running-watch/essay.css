@@ -33,6 +33,20 @@
     visibility: hidden;
   }
 }
+/* Reorder only the main reading. The area study and inspection keep
+   their own layout, including while the study measures its first frame. */
+.rw-held-question { display: none; }
+.rw-article:not([data-area-study]) .rw-pin[data-essay][data-placement]:not([data-inspecting]) {
+  .rw-group { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .rw-held-question {
+    display: block; order: -2; text-align: center; font-style: italic;
+    margin-bottom: var(--kp-document-paragraph-gap);
+  }
+  .rw-stage { order: -1; }
+  /* Mirror the gap without changing the measured reading distance. */
+  .rw-guide.rw-cue { padding-block: var(--kp-document-paragraph-gap) 0; }
+  .rw-essay-prose { align-items: start; }
+}
 @media (max-height: 680px) {
   .rw-pin[data-cinema][data-essay] .rw-stage { --plot-height: 168px; --math-height: 3.4rem; }
 }
