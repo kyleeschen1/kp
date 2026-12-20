@@ -23,6 +23,7 @@ Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.m
 
 ## Named retrieval
 
+- When changing watch prose placement or explanation depth, revisit [captions and stacked cards](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards).
 - **Reference direction:** [organized rules, composable derivations and repeated return](../decisions/2026-11-26-compact-question-led-vignettes.md).
 - **Scroll pacing on phones and embeds:** [fraction diagnosis](../reviews/2026-11-26-fraction-notebook-scroll-diagnosis.md)
   and [viewport-independent cadence](../reviews/2026-11-26-viewport-independent-scroll.md).

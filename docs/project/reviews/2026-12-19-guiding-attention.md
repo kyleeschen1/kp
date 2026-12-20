@@ -182,6 +182,89 @@ you explain what the watch will forget and why it matters? A browser
 test can verify position and focus. Those judgments need a reader.
 Require separate approval and a different example before sharing a mechanism.
 
+## Captions and stacked cards
+
+**Proposed · awaiting go** · 19 December 2026 · Discussion after trying
+[the two readings](#try-the-two-readings). This proposal leaves the
+approved watch experiment and its review status intact.
+
+The author found the fuller reading much easier to follow. Two questions
+remain open. Does the prose read more naturally above the picture, like
+a title, or below, like a caption? Could explanations open as stacked
+cards, letting readers go several levels deep and close them in order
+without losing their place? We have one reader's impression. We have
+yet to compare positions or observe anyone returning through two levels.
+
+The design hypothesis is that **scrolling advances the argument, depth
+explains a step, and returning lets the reader use that step**. Keep
+the ordinary reading complete for someone who only scrolls. The reader
+who needs another reason should be able to recover both the precise
+moment and the question that made it matter. See the
+[three promises](../strategy.md#three-promises-to-a-reader).
+
+### First compare prose placement
+
+1. Keep the [running watch](#try-the-two-readings) as the sole exemplar.
+   Compare the same passage from the fixed sixty seconds through the
+   rectangle, shaded minute, two exchanged seconds and cancellation of C.
+   Use the [existing host](../../../src/tutorial/running-watch/entry.ts),
+   [essay](../../../src/tutorial/running-watch/essay.ts), shared copy,
+   watch score and run model. Keep the measured SVG, native KaTeX, scroll
+   distances, timing, plot size and optional **Why area?** unchanged.
+   Use review links to the same bracket. Keep the default as the control.
+2. Compare **above** and **below** first. Above invites the reader to
+   read, then look for evidence. Below may let the eye stay with a
+   familiar graph, but the reader could miss the sentence that explains
+   what to look for. In both, introduce the thought before the action and
+   keep it available through the result. Position and timing are separate
+   choices. Preserve one substantial thought at a time and a stable graph.
+3. Try a **hybrid** separately. Hold the watch's opening question above
+   the graph for the whole argument, with the changing paragraph below.
+   This adds a memory cue, so it tests more than position. The question
+   lasts across many thoughts, the paragraph for one thought, and a
+   local label for one movement. Drop the extra line if it competes for
+   attention, crowds a phone or makes the reader scan three places.
+4. Check the same moments at phone and desktop widths, including reverse,
+   reduced motion, text reading and the existing detour. Use focused
+   running-watch tests, typecheck and single-worker browser checks.
+   Keep the variants removable independently of the authored score.
+   Stop for **reader judgment**. Can you say why the rectangle appears,
+   notice which second leaves without hunting for new prose, and explain
+   the falling average when the first graph returns? Record where you
+   had to look twice. Prefer the simpler reading in a tie.
+
+### Then test a return through two levels
+
+**When a reading has been chosen**, try a second, independently removable
+experiment on that reading. The author proposed the stack. The following
+interaction and example are suggestions for review.
+
+* Interrupt the [partly shaded minute](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437).
+  Open **Why area?**. At the product, open **Why do the seconds cancel?**
+  Follow three metres per second for two seconds into six metres. Reuse
+  the existing units explanation. Keep required reasoning on the main path.
+* Keep one full-width reading active. A quiet paper edge, slight recession
+  and the parent's question could show where it came from. Compress older
+  edges on phones. Avoid cumulative shrinking, competing animations and
+  the [rejected workspace shuffle](2026-11-25-recency-window-stack.md).
+  Keep a clear return action even with depth effects disabled.
+* Back, Escape or the visible parent edge should unwind one level. Restore
+  each parent’s object, cue, progress, sentence, scroll offset and focus.
+  Preserve link restoration, accessible text and keyboard navigation.
+  Check closing mid-motion, resizing and reopening, including Firefox.
+  First return to the product, then to the same partly shaded minute.
+  Can the reader explain why the area measures distance and predict which
+  two seconds to compare next? Restoring pixels alone cannot answer that.
+
+**When readers lose the larger question despite a precise return**,
+revisit [Zoom out](#three-ways-back) and show the chain of suspended
+questions. When readers need to compare successive sentences, try
+[holding the premise or unrolling the reasoning](#one-thought-at-a-time).
+When inspection grows beyond this example, revisit identifying a symbol
+in context, scoped glossaries and pointing to an exact occurrence inside
+a detour. Defer arbitrary depth, shared navigation infrastructure and the
+[Fourier example](#what-to-revisit) until the local return earns them.
+
 ## Bring the strips together
 
 [Start with the watch](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=cinema&cue=opening&p=0).
