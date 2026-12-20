@@ -1,0 +1,85 @@
+{
+  "id": "task.kp.watch-retain-20261219",
+  "kind": "task",
+  "title": "Follow a claim into a retained card",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:41:37.427Z",
+      "notes": "Inline anchor routing initially widened the selected node to Element. A stale plate Ink import remained."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:41:38.932Z",
+      "notes": "The guarded anchor and button routing and study-specific ink ownership now typecheck."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'gutter|resting|interrupted minute' --project chromium",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:41:39.958Z",
+      "notes": "The old live equation selector also found the suspended parent. Scoped paint assertions to the foreground and added a retained-token test."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:41:41.097Z",
+      "notes": "Two placement selectors assumed only one graph, even after mounting another sheet. All 15 other checks passed."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:41:42.216Z",
+      "notes": "76 project vision checks passed."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:41:43.228Z",
+      "notes": "Roadmap and trigger in the active thread point to the approved watch review."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:42:54.555Z",
+      "notes": "The foreground selectors revealed a 122 pixel jump in comparison readings. The caption grid selector overrode hidden on the retired card. 15 other cases passed."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep placements",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:42:55.440Z",
+      "notes": "Restricted reordering to the minute sheet, checked closed sheets are hidden, and verified geometry across placements in Chromium and Firefox. Full rerun due after economy."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:42:56.070Z",
+      "notes": "Scoped types passed after comparison layout fix."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:42:56.692Z",
+      "notes": "45 watch and FTC checks passed."
+    }
+  ]
+}

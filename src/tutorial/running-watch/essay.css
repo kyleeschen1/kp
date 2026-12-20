@@ -37,7 +37,7 @@
    their own layout, including while the study measures its first frame. */
 .rw-held-question { display: none; }
 .rw-article:not([data-area-study]) .rw-pin[data-essay][data-placement]:not([data-inspecting]) {
-  .rw-group { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .rw-group[data-sheet="minute"] { display: grid; grid-template-columns: minmax(0, 1fr); }
   .rw-held-question {
     display: block; order: -2; text-align: center; font-style: italic;
     margin-bottom: var(--kp-document-paragraph-gap);

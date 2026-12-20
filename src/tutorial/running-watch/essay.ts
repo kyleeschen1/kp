@@ -1,12 +1,24 @@
 import "./essay.css";
 import { mountCinema } from "./cinema.ts";
-import { essay, definition, isThought, type Thought } from "./essay-copy.ts";
+import { claims, essay, definition, isThought, type Thought } from "./essay-copy.ts";
+import { watchAddress } from "./text.ts";
 import { putFormula } from "./notation.ts";
 import { setText } from "./plate.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import type { WatchFrame } from "./score.ts";
 import type { EssayPause } from "./passage.ts";
 import type { EssayReading } from "./navigation.ts";
+
+export function linkClaim(p: HTMLElement, key: keyof typeof claims) {
+  const { before, words, after } = claims[key];
+  const link = p.ownerDocument.createElement("a");
+  const area = key === "minute" || key === "shaded";
+  link.setAttribute(area ? "data-why-area" : "data-why-seconds", "");
+  link.className = "rw-claim";
+  link.textContent = words;
+  p.replaceChildren(before, link, after);
+  return link;
+}
 
 function thoughtAt(frame: WatchFrame, pause: EssayPause, pair?: string): Thought {
   if (pause) return pause;
@@ -44,9 +56,12 @@ const mountEssay: typeof mountCinema = (pin, lead) => {
   const copy = doc.createElement("div");
   copy.className = "rw-essay-prose";
   const paragraphs = new Map<string, HTMLElement>();
+  const entrances = new Map<string, HTMLAnchorElement>();
   for (const [key, text] of Object.entries(essay)) {
     const p = doc.createElement("p");
     p.textContent = text;
+    if (!pin.hasAttribute("data-placement") && (key === "minute" || key === "shaded"))
+      entrances.set(key, linkClaim(p, key));
     p.setAttribute("aria-hidden", "true");
     paragraphs.set(key, p);
     copy.append(p);
@@ -62,6 +77,8 @@ const mountEssay: typeof mountCinema = (pin, lead) => {
     const explanation = cinema(frame, scales, progress, average, reduced, pause);
     const key = thoughtAt(frame, pause, pin.dataset["pair"]);
     const active = paragraphs.get(key)!;
+    const link = entrances.get(key);
+    if (link) link.href = `${watchAddress}&attention=essay&cue=minute&p=${frame.p}#why-area`;
     if (prior !== active) {
       prior?.setAttribute("aria-hidden", "true");
       active.removeAttribute("aria-hidden");

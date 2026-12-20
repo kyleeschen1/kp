@@ -107,6 +107,12 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     history.pushState({ watchSeconds: true }, "", "#why-seconds");
   }
   function restore() {
+    // Between child cards the minute stays suspended. Re-entering the
+    // document here would remeasure and repaint the very thing we retain.
+    if (closer?.active() && reading === "essay") {
+      if (win.location.hash === "#why-area") return closer.open(reduced.matches, "area", history.state?.product);
+      if (win.location.hash === "#why-seconds") return closer.open(reduced.matches, "seconds");
+    }
     const remeasure = closer && (!!active || closer.active());
     finish();
     if (closer?.active()) closer.close();
@@ -153,7 +159,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
           const parent = viewAt(moment);
           const point = parent.atOffset(moment, place.offset);
           move(moment, point - position(moment));
-          parent.pin.querySelector<HTMLButtonElement>("button[data-why-area]")!.focus({ preventScroll: true });
+          parent.pin.querySelector<HTMLElement>("button[data-why-area], p:not([aria-hidden]) [data-why-area]")!.focus({ preventScroll: true });
           return;
         }
         move(moment, place.offset);
@@ -170,7 +176,11 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     const selected = event.target;
     const view = views.find(v => v.pin.contains(selected));
     if (!view) return;
-    const button = selected.closest("button");
+    const button = selected.closest<HTMLElement>("button, a.rw-claim");
+    if (button instanceof HTMLAnchorElement) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+    }
     if (closer?.active()) {
       if (button?.hasAttribute("data-study-return")) return history.back();
       if (button?.hasAttribute("data-why-seconds")) {
@@ -198,7 +208,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
       if (target) enter(view, target, target);
       return;
     }
-    if (!button) return;
+    if (!(button instanceof HTMLButtonElement)) return;
     if (button.hasAttribute("data-resume")) return history.back();
     if (button.hasAttribute("data-copy")) {
       void view.inquiry.copy(new URL(`?${evidenceQuery(active.evidence)}`, win.location.origin).href);
@@ -219,8 +229,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
   }
   function keyboard(event: KeyboardEvent) {
     if (event.key === "Escape") {
-      // During a capture the new history entry already exists even if
-      // the old sheet is still painted. Never unwind past the main reading.
+      // A held Escape must never unwind past the main reading.
       if (active || (closer && (history.state?.watchWhy || history.state?.watchSeconds))) {
         event.preventDefault();
         if (!event.repeat) history.back();

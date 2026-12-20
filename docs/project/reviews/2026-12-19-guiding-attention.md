@@ -251,6 +251,57 @@ moment and the question that made it matter. See the
    the falling average when the first graph returns? Record where you
    had to look twice. Prefer the simpler reading in a tie.
 
+### Follow a claim into a retained card
+
+**Approved for the watch** · 19 December 2026 · Author and assistant
+discussion after [centering the cards](#center-the-cards-and-show-the-way-back).
+The author saw snaps in the diagonal stack, wanted the actual HTML to
+persist and wanted to encounter an explanation while reading the claim.
+Looking down for a separate question adds competition on the stage.
+The previous single plate saved resources but repainted each parent.
+The hypothesis is that uncovering the same paper will feel continuous.
+The perceived cause of the snaps has yet to be isolated.
+
+**Plan and review.** Start at the [partly shaded minute](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437).
+Use only the top-prose running watch in the FTC reader.
+
+1. Retain the actual paragraph, SVG and KaTeX of each suspended reading.
+   Mount children on demand, keep only the front interactive and running,
+   and let the motion reverse if interrupted. Preserve the diagonal,
+   centered rest, parent question and ×. The cost is more mounted content.
+2. Underline the inference where a reader might hesitate. Prefer the
+   claim that area measures distance to the bare noun “area”. Enter the
+   cancellation from the units in the multiplication. Use one quiet cue.
+   Put the named return with the conclusion. Preserve accessible text,
+   Back, Escape, direct links and one native scroll owner.
+3. The author suggested equal halves with prose above and evidence below.
+   Try bringing them toward the middle, leaving spare space outside.
+   Strict centering in each half could leave a short sentence too far
+   from the diagram. Hold the coordinate system steady as copy changes.
+4. Separately try showing less. Lead from the two columns to the product,
+   keep the handoff visible, allow the seconds to cancel and bring the
+   six metres back into the rectangle. Remove competing marks before
+   reducing label size. Keep this last treatment independently reversible.
+
+Check the identity of suspended elements, both exact returns, interruption,
+resize, reduced motion, keyboard use and narrow screens. Review the two
+changes together before extending to any other lesson. Can a reader
+recognize where to enter, keep sight of the evidence and recover the
+interrupted thought? The review cannot establish learning efficacy.
+
+**When linking a symbol**, revisit [Identify](#three-ways-back). Could the
+same reference lead from prose and the corresponding occurrence in the
+graph? Compare an underline with a small sheet mark. Delay distinct
+treatments for definitions, inferences, derivations, alternative views,
+inspection and applications until readers need to distinguish them.
+
+**When another passage needs this**, test whether passage, moment, prose,
+stage, inline reference, stack and return suffice for a textbook, generated
+tutorial, reference or flashcard. Follow the [reference direction](../decisions/2026-11-26-compact-question-led-vignettes.md).
+Measure retained memory before choosing a policy for deeper ancestors.
+Could expensive resources be released while retaining HTML and place?
+Keep unopened descendants unmounted. No general stack API in this trial.
+
 ### Center the cards and show the way back
 
 **Approved for one watch review** · 19 December 2026 ·

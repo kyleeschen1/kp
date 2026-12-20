@@ -1,0 +1,46 @@
+{
+  "id": "run-contract.kp.watch-retain-20261219",
+  "kind": "run-contract",
+  "title": "Follow the evidence into two watch cards",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.watch-retain-20261219.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Retain watch passages and simplify the nested explanation through review."
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep essay",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "One top-prose watch exemplar. Independently reversible visual economy. One browser worker. Preserve the clock and evidence."
+  ],
+  "disallowedWork": [
+    "Stop for visual judgment after both changes. No generalization, new scroll owner, other lesson or publication."
+  ],
+  "goal": "Enter from the inference and uncover the original evidence.",
+  "target": "task.kp.watch-retain-20261219",
+  "slices": [
+    {
+      "id": "retain",
+      "title": "Retain real cards and balance the prose and stage",
+      "summary": "Retained sheets and inline entrances checked. Both corrected comparison cases passed. Rerun the full essay suite with the economy experiment.",
+      "status": "complete"
+    },
+    {
+      "id": "economy",
+      "title": "Reduce competing marks during the seconds explanation",
+      "status": "planned"
+    }
+  ]
+}

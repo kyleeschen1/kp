@@ -7,6 +7,18 @@ const r = c.original;
 const start = readingAt(score.width, score.width);
 const n = (v: number) => v.toFixed(2);
 
+// The link belongs to an authored inference. Keep the same complete
+// sentence in the unrolled reading, without matching words at runtime.
+function claim(before: string, words: string, after: string) {
+  return { before, words, after, text: before + words + after };
+}
+export const claims = {
+  minute: claim("On your run, speed varies. Add up the distances in short intervals, each estimated by a narrow rectangle. As the rectangles get thinner, ", "the area under the curve gives the distance", "."),
+  shaded: claim("That shaded area is ", "the distance your watch counts", `. You’re at second ${r.end}, so the last minute stretches from second ${r.start} to second ${r.end}.`),
+  product: claim("The rectangle is three metres per second high and two seconds wide. Multiply height by width. ", "The seconds cancel", ", leaving six metres."),
+  units: claim("The units tell you why this area measures distance. ", "The seconds cancel", " because the width is in seconds and the speed is in metres per second. That leaves metres.")
+};
+
 // The unrolled reading and the bracket use the same sentences. Keep
 // numerical evidence next to its claim in the absence of the graph.
 export const essay = {
@@ -14,8 +26,8 @@ export const essay = {
   puzzle: "Meanwhile, your one-minute average is falling. It keeps falling even after your speed overtakes it.",
   definition: "Your watch divides the distance you ran in the last minute by sixty seconds. The sixty stays the same. So the watch must be counting less distance, even as you keep running forward.",
   rectangle: "On a speed graph, height tells you how fast you ran and width tells you for how long. Multiply them to get distance. At three metres per second for two seconds, the rectangle represents six metres.",
-  minute: "On your run, speed varies. Over a brief interval, speed times time gives a close estimate of distance. Add up those narrow rectangles. As they get thinner, the sum approaches the area under the curve.",
-  shaded: `That shaded area is the distance your watch counts. You’re at second ${r.end}, so the last minute stretches from second ${r.start} to second ${r.end}.`,
+  minute: claims.minute.text,
+  shaded: claims.shaded.text,
   in: `Let one more second pass. The watch gains the distance you run from second ${r.end} to ${c.next.end}. That’s the narrow strip on the right.`,
   out: `But the watch still remembers just sixty seconds. To make room for the new second, it drops the oldest one, from second ${r.start} to ${c.next.start}.`,
   shared: "Each strip is one second wide. Put them side by side. In which second did you cover more ground?",
@@ -48,8 +60,8 @@ export function areaEvidence(step: AreaStep) {
 
 export const areaCopy: Record<AreaStep, string> = {
   steady: "At a steady three metres per second, you cover three metres in the first second and another three in the next. Each column represents one of those seconds.",
-  product: "The two columns form a rectangle. Its height is your speed, three metres per second. Its width is two seconds. The same two numbers give you its area and the distance you ran.",
-  units: "The units tell you why this area measures distance. The seconds in the width cancel the seconds in the denominator of the speed. That leaves metres.",
+  product: claims.product.text,
+  units: claims.units.text,
   bounds: "Back on your run, imagine holding your slowest speed in each interval. You’d count too little distance. Use your fastest speed and you’d count too much. The dark bands show the gap.",
   refine: "Halve each interval. Now there’s less room for your speed to vary. Both the shaded area and the distance you ran lie between the two estimates. Watch the gap narrow.",
   finish: "Since your speed changes continuously, shorter intervals can make the gap as small as we like. The shaded area and the distance you ran both fit in that gap. They must be equal."

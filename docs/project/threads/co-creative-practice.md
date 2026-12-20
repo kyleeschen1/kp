@@ -7,8 +7,8 @@ Last Updated: 2026-12-19
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[Center the cards and show the way back](../reviews/2026-12-19-guiding-attention.md#center-the-cards-and-show-the-way-back)
-under `run-contract.kp.watch-paper-20261219`. Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
+[Follow a claim](../reviews/2026-12-19-guiding-attention.md#follow-a-claim-into-a-retained-card)
+under `run-contract.kp.watch-retain-20261219`. Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
 and [both returns](../reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Preserve second 72 and the unassisted question.
 
@@ -23,6 +23,7 @@ Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.m
 
 ## Named retrieval
 
+- When linking symbols, revisit [retained cards](../reviews/2026-12-19-guiding-attention.md#follow-a-claim-into-a-retained-card).
 - When a reader recovers the exact moment but loses the question, revisit [Zoom out](../reviews/2026-12-19-guiding-attention.md#three-ways-back).
 - **Reference direction:** [organized rules, composable derivations and repeated return](../decisions/2026-11-26-compact-question-led-vignettes.md).
 - **Scroll pacing on phones and embeds:** [fraction diagnosis](../reviews/2026-11-26-fraction-notebook-scroll-diagnosis.md)

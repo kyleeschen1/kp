@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-watch-paper",
-    title: "Center the cards and show the way back",
+    id: "kp-watch-retain",
+    title: "Follow a claim into a retained card",
     approval: "approved",
-    contractId: "run-contract.kp.watch-paper-20261219",
-    finish: "Review both explanations in one resting position and both ways out on a narrow phone and desktop.",
+    contractId: "run-contract.kp.watch-retain-20261219",
+    finish: "Follow two claims from the prose and uncover the original evidence on a phone and desktop.",
     source: { label: "Captions and stacked cards", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Can you tell when each explanation is complete and what you will return to?",
+  nextJudgment: "Does the link appear where you need the explanation, and can you recognize the same evidence on return?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,8 +84,8 @@ export const projectVision: ProjectVision = {
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "running-watch-paper", title: "Center the cards and show the way back",
-        finish: "Judge the motion, optional questions and explicit returns to the rectangle and the minute.",
+        id: "running-watch-retain", title: "Follow a claim into a retained card",
+        finish: "Review the balance of prose and evidence, the two real parent sheets and the focus on cancellation.",
         excludes: "Arbitrary nesting, shared navigation, other passages, publication and claims of learning efficacy.",
         source: { label: "Salience review and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
@@ -1075,6 +1075,13 @@ export const projectVision: ProjectVision = {
       after: "Settle both cards in one place. Mark optional questions and offer a named return at each ending.",
       reason: "The author found the depth clearer but wanted to recognize an invitation, a conclusion and a way back at a glance.",
       source: { label: "Center the cards and show the way back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "retain-watch-cards", on: "2026-12-19",
+      before: "Centered cards shared one surface. Questions appeared below the graph.",
+      after: "Keep the interrupted sheets mounted. Link directly from claims, bring prose closer to the evidence and try fewer competing marks.",
+      reason: "The author noticed snaps and unwanted scanning. Readers should be able to explore an inference without losing the argument.",
+      source: { label: "Follow a claim into a retained card", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

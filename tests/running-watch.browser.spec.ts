@@ -33,9 +33,9 @@ async function advance(page: Page, distance: number) {
 
 test("essay area keeps the same drawing and reading distances across prose placements", async ({ page }, info) => {
   const pin = page.locator(".rw-pin[data-essay]");
-  const paragraph = pin.locator(".rw-essay-prose:visible p:not([aria-hidden])");
+  const paragraph = pin.locator(".rw-group:not([inert]) .rw-essay-prose:visible p:not([aria-hidden])");
   const held = pin.locator(".rw-held-question");
-  const plot = pin.locator(".rw-plot");
+  const plot = pin.locator('[data-sheet="minute"] .rw-plot');
   for (const width of [390, 1280, 320]) {
     const height = width === 320 ? 620 : 844;
     await page.setViewportSize({ width, height });
@@ -70,12 +70,13 @@ test("essay area keeps the same drawing and reading distances across prose place
       expect((await pin.boundingBox())!.height).toBeLessThan(height);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       if (layout === "essay") continue;
-      const why = pin.locator("[data-why-area]");
+      const why = pin.locator("button[data-why-area], p:not([aria-hidden]) [data-why-area]");
       await why.click();
       await expect(held).toBeHidden();
       await expect(page).toHaveURL(new RegExp("attention=" + layout + ".*#why-area$"));
       await page.keyboard.press("Escape");
       await expect(why).toBeFocused();
+      await expect(pin.locator('[data-sheet="area"]')).toBeHidden();
       await expect(pin).toHaveAttribute("data-progress", "0.437");
       await expect(paragraph).toHaveText(snapshot.copy);
       await seek(page, "cancel", .45);
@@ -104,7 +105,7 @@ test("essay area and ordinary inspection keep separate controls and remeasure th
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, "&attention=essay&cue=minute&p=.437");
   const pin = page.locator(".rw-pin[data-essay]");
-  const why = pin.locator("[data-why-area]");
+  const why = pin.locator("button[data-why-area], p:not([aria-hidden]) [data-why-area]");
   await pin.locator("button[data-choose]").click();
   await pin.getByRole("button", { name: "Distance" }).click();
   await expect(pin).toHaveAttribute("data-inspecting", "window");
@@ -128,46 +129,35 @@ test("essay area cards lift and recede within the phone gutter", async ({ page }
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, "&attention=essay&cue=minute&p=.437");
   const pin = page.locator(".rw-pin[data-essay]");
-  const why = pin.locator("[data-why-area]");
+  const why = pin.locator("button[data-why-area], p:not([aria-hidden]) [data-why-area]");
   const edge = pin.locator("[data-area-back]");
-  const width = (await pin.locator(".rw-group").boundingBox())!.width;
+  const width = (await pin.locator(".rw-group:not([inert])").boundingBox())!.width;
   const settled = async () => {
-    await expect(page.locator("html")).not.toHaveAttribute("data-watch-lift", /./);
+    await page.waitForFunction(() => !document.querySelector("[data-leaving]") &&
+      !document.querySelector(".rw-pin[data-essay]")!.getAnimations({ subtree: true }).length);
     await healthy(page);
   };
   const capture = async (name: string) => {
     await page.screenshot({ path: info.outputPath(name + ".png") });
   };
-  const native = await page.evaluate(() => typeof document.startViewTransition === "function");
-  if (native) {
-    // Pause the actual browser snapshots to inspect both directions without
-    // relying on a timer or introducing a different production timeline.
-    await page.addStyleTag({ content: `
-      :root[data-watch-lift]::view-transition-old(watch-front),
-      :root[data-watch-lift]::view-transition-new(watch-front),
-      :root[data-watch-lift]::view-transition-old(watch-parent),
-      :root[data-watch-lift]::view-transition-new(watch-parent) {
-        animation-play-state: paused !important;
-      }` });
-  }
-  async function inspect(direction: "open" | "return") {
-    if (!native) return;
-    await expect(page.locator("html")).toHaveAttribute("data-watch-lift", direction);
-    await page.waitForFunction(() => document.getAnimations().some(a =>
-      a instanceof CSSAnimation && a.animationName === "watch-lift"));
-    const names = await page.evaluate(time => {
-      const sheets = document.getAnimations().filter((a): a is CSSAnimation =>
-        a instanceof CSSAnimation && ["watch-lift", "watch-recede"].includes(a.animationName));
-      for (const sheet of sheets) sheet.currentTime = Number(sheet.effect!.getTiming().duration) * time;
-      return sheets.map(a => a.animationName).sort();
-    }, direction === "open" ? .25 : .75);
-    expect(names).toEqual(["watch-lift", "watch-recede"]);
-    await capture("during-" + direction);
-    await page.evaluate(() => {
-      for (const animation of document.getAnimations())
-        if (animation instanceof CSSAnimation && animation.animationName.startsWith("watch-")) animation.finish();
+  // Pause the actual live elements, including on engines without snapshot support.
+  const inspect = async (direction: "open" | "return") => {
+    const names = await pin.evaluate(el => {
+      const moving = [];
+      for (const animation of el.getAnimations({ subtree: true })) {
+        animation.pause();
+        animation.currentTime = Number(animation.effect!.getTiming().duration) * .25;
+      }
+      for (const sheet of el.querySelectorAll<HTMLElement>("[data-sheet]"))
+        if (sheet.getAnimations().length) moving.push(sheet.dataset["sheet"]);
+      return moving;
     });
-  }
+    expect(names).toEqual(["minute", "area"]);
+    await capture("during-" + direction);
+    await pin.evaluate(el => {
+      for (const animation of el.getAnimations({ subtree: true })) animation.finish();
+    });
+  };
   await why.click();
   await inspect("open");
   await expect(edge).toBeFocused();
@@ -181,13 +171,13 @@ test("essay area cards lift and recede within the phone gutter", async ({ page }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await why.click();
   await advance(page, 620);
-  await pin.locator("[data-why-seconds]").click();
+  await pin.locator("p:not([aria-hidden]) [data-why-seconds]").click();
   await expect(edge).toHaveAccessibleName(/Back to the product/);
   await settled();
   for (const size of [{ width: 320, height: 620 }, { width: 390, height: 844 }, { width: 1280, height: 800 }]) {
     await page.setViewportSize(size);
     await advance(page, 0);
-    const front = (await pin.locator(".rw-group").boundingBox())!;
+    const front = (await pin.locator(".rw-group:not([inert])").boundingBox())!;
     const parent = (await edge.boundingBox())!;
     expect(parent.x).toBeLessThan(front.x);
     expect(parent.x).toBeGreaterThan(0);
@@ -200,14 +190,56 @@ test("essay area cards lift and recede within the phone gutter", async ({ page }
   }
 });
 
+test("essay area keeps the original elements suspended through interruption and reverse", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "&attention=essay&cue=minute&p=.437");
+  const pin = page.locator(".rw-pin[data-essay]");
+  const sheets = pin.locator("[data-sheet]");
+  const first = pin.locator('p:not([aria-hidden]) a[data-why-area]');
+  const second = pin.locator('p:not([aria-hidden]) a[data-why-seconds]');
+  await expect(sheets).toHaveCount(1);
+  const minute = await first.elementHandle();
+  const curve = await pin.locator('.rw-plot [data-mark="overlap"]').elementHandle();
+  await expect(first).toHaveAttribute("href", /p=0.437#why-area$/);
+  await first.click();
+  await expect(sheets).toHaveCount(2);
+  await advance(page, 620);
+  const factor = pin.locator('[data-sheet="area"] [data-live="material-scene"] [data-kp-equation-material-owner-id]').first();
+  const token = await factor.elementHandle();
+  const pose = await factor.evaluate(el => el.outerHTML);
+  await second.press("Enter");
+  await expect(sheets).toHaveCount(3);
+  await expect(pin.locator("[data-sheet]:not([inert])")).toHaveCount(1);
+  await expect(pin.locator('[data-sheet="area"]')).toHaveAttribute("inert", "");
+  await expect(first).not.toBeFocused();
+  await advance(page, 500);
+  expect(await token!.evaluate(el => el.outerHTML)).toBe(pose);
+  await page.keyboard.press("Escape");
+  await expect(second).toBeFocused();
+  expect(await factor.evaluate((el, saved) => el === saved, token!)).toBe(true);
+  // Reopen before the previous sheet has finished retreating.
+  await second.press("Enter");
+  await expect(pin).toHaveAttribute("data-card", "seconds");
+  await page.keyboard.press("Escape");
+  await expect(second).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(first).toBeFocused();
+  await expect(pin.locator("[data-leaving]")).toHaveCount(0);
+  expect(await first.evaluate((el, saved) => el === saved, minute!)).toBe(true);
+  expect(await pin.locator('[data-sheet="minute"] .rw-plot [data-mark="overlap"]')
+    .evaluate((el, saved) => el === saved, curve!)).toBe(true);
+  await expect(sheets).toHaveCount(3);
+  await healthy(page);
+});
+
 test("essay area cards share a resting place and offer a return at each conclusion", async ({ page }, info) => {
   const pin = page.locator(".rw-pin[data-essay]");
-  const why = pin.locator("[data-why-area]");
-  const seconds = pin.locator("[data-why-seconds]");
+  const why = pin.locator("button[data-why-area], p:not([aria-hidden]) [data-why-area]");
+  const seconds = pin.locator("p:not([aria-hidden]) [data-why-seconds]");
   const close = pin.getByRole("button", { name: /^Close and return/ });
   const resume = pin.getByRole("button", { name: /^↖ Return/ });
   const layout = async () => {
-    const front = (await pin.locator(".rw-group").boundingBox())!;
+    const front = (await pin.locator(".rw-group:not([inert])").boundingBox())!;
     const corner = (await close.boundingBox())!;
     const { width, height } = page.viewportSize()!;
     expect(corner.width).toBeGreaterThanOrEqual(44);
@@ -217,7 +249,7 @@ test("essay area cards share a resting place and offer a return at each conclusi
     if (top > 8) expect(Math.abs(front.y + front.height / 2 - height / 2)).toBeLessThan(1);
     expect(top).toBeGreaterThanOrEqual(0);
     expect(front.y + front.height).toBeLessThanOrEqual(height);
-    return { front, corner, plot: await pin.locator(".rw-plot").boundingBox() };
+    return { front, corner, plot: await pin.locator(".rw-group:not([inert]) .rw-plot").boundingBox() };
   };
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const [width, height] of [[320, 568], [375, 667], [390, 844], [1280, 800]] as const) {
@@ -261,12 +293,12 @@ test("essay area saves the visible moment if focus scrolls before the next paint
   await page.setViewportSize({ width: 412, height: 730 });
   await open(page, "&attention=essay&cue=minute&p=1");
   const pin = page.locator(".rw-pin[data-essay]");
-  const why = pin.locator("button[data-why-area]");
-  const seconds = pin.locator("button[data-why-seconds]");
+  const why = pin.locator("p:not([aria-hidden]) [data-why-area]");
+  const seconds = pin.locator("p:not([aria-hidden]) [data-why-seconds]");
   const interrupt = (button: typeof why) => button.evaluate(el => {
     const shown = scrollY;
     scrollBy(0, -133);
-    if (!(el instanceof HTMLButtonElement)) throw new Error("Expected a question button");
+    if (!(el instanceof HTMLAnchorElement)) throw new Error("Expected a claim link");
     el.click();
     return shown;
   });
@@ -288,10 +320,10 @@ test("essay area saves the visible moment if focus scrolls before the next paint
 test("essay area cards return through the product to the interrupted minute", async ({ page }, info) => {
   const minute = "&attention=essay&cue=minute&p=0.437";
   const pin = page.locator(".rw-pin[data-essay]");
-  const why = pin.locator("[data-why-area]");
-  const seconds = pin.getByRole("button", { name: "Why do the seconds cancel?" });
+  const why = pin.locator("button[data-why-area], p:not([aria-hidden]) [data-why-area]");
+  const seconds = pin.getByRole("link", { name: "The seconds cancel" });
   const edge = pin.locator("[data-area-back]");
-  const copy = pin.locator(".rw-essay-prose:visible p:not([aria-hidden])");
+  const copy = pin.locator(".rw-group:not([inert]) .rw-essay-prose:visible p:not([aria-hidden])");
   const capture = async (name: string) => {
     await expect(copy).toHaveCount(1);
     const bounds = (await pin.boundingBox())!;
@@ -368,15 +400,15 @@ test("essay area cards return through the product to the interrupted minute", as
 
 test("essay area detour carries both factors and gives back the exact interrupted minute", async ({ page }, info) => {
   const pin = page.locator(".rw-pin[data-essay]");
-  const why = page.getByRole("button", { name: "Why area?" });
+  const why = pin.locator("p:not([aria-hidden]) a[data-why-area]");
   const back = page.getByRole("button", { name: "Back to the minute" });
-  const outline = pin.locator('.rw-plot [data-mark="overlap"]');
+  const outline = pin.locator('[data-sheet="minute"] .rw-plot [data-mark="overlap"]');
   const minute = "&attention=essay&cue=minute&p=";
   const study = async (name: string, y: number, width: number) => {
     await advance(page, y - await page.evaluate(() => window.scrollY));
     await healthy(page);
     await expect(pin).toHaveAttribute("data-area-step", name);
-    await expect(pin.locator(".rw-essay-prose:visible p:not([aria-hidden])")).toHaveCount(1);
+    await expect(pin.locator(".rw-group:not([inert]) .rw-essay-prose:visible p:not([aria-hidden])")).toHaveCount(1);
     await pin.screenshot({ path: info.outputPath(`essay-${width}-${name}-${y}.png`) });
   };
   for (const width of [390, 1280, 320]) {
@@ -403,7 +435,7 @@ test("essay area detour carries both factors and gives back the exact interrupte
     await study("bounds", 1300, width);
     await study("refine", 1770, width);
     await study("finish", 1900, width);
-    await expect(pin.locator(".rw-answer")).toContainText("186.67");
+    await expect(pin.locator('[data-sheet="area"] .rw-answer')).toContainText("186.67");
     await study("product", 620, width);
     expect(await owner(page, "minute", "material-scene")).toEqual(moving);
     await page.keyboard.press("Escape");
@@ -448,7 +480,7 @@ test("essay area detour carries both factors and gives back the exact interrupte
 test("essay connects the fixed denominator to area and returns to the original readings", async ({ page }, info) => {
   const pin = page.locator(".rw-pin[data-essay]");
   const plot = pin.locator(".rw-plot");
-  const paragraph = pin.locator(".rw-essay-prose:visible p:not([aria-hidden])");
+  const paragraph = pin.locator(".rw-group:not([inert]) .rw-essay-prose:visible p:not([aria-hidden])");
   for (const width of [390, 320, 1280]) {
     const height = width === 320 ? 620 : 844;
     await page.setViewportSize({ width, height });
@@ -493,7 +525,16 @@ test("essay connects the fixed denominator to area and returns to the original r
     await expect(pin.locator(".rw-answer")).toContainText("−0.60 m");
   }
   const prose = await pin.locator(".rw-essay-prose:visible p").allTextContents();
-  const area = await pin.locator(".rw-essay-prose[hidden] p").allTextContents();
+  await seek(page, "minute", .5);
+  await pin.locator("a[data-why-area]:visible").click();
+  await advance(page, 620);
+  await pin.locator("a[data-why-seconds]:visible").click();
+  const area = await pin.locator(".rw-group[data-area-step] .rw-essay-prose p").allTextContents();
+  expect(area).toHaveLength(9);
+  await page.keyboard.press("Escape");
+  await expect(pin).toHaveAttribute("data-card", "area");
+  await page.keyboard.press("Escape");
+  await expect(pin).not.toHaveAttribute("data-card", /./);
   await page.getByRole("link", { name: "Read as text" }).click();
   await expect(page.locator("[data-running-watch]")).toHaveAttribute("data-running-watch", "text");
   const text = await page.locator(".rw-article").innerText();
@@ -981,7 +1022,7 @@ test("the common distance cancels on a reversible document clock", async ({ page
 });
 
 async function owner(page: Page, name: string, state: "source-native" | "target-native" | "material-scene") {
-  const live = page.locator(`.rw-pin[data-cue="${name}"] .rw-scene[data-live]`);
+  const live = page.locator(`.rw-pin[data-cue="${name}"] .rw-group:not([inert]) .rw-scene[data-live]`);
   await expect(live).toHaveAttribute("data-live", state);
   const paint = await live.evaluate(el => ({
     roots: [...el.querySelectorAll(".rw-pose")].map(node => Number(getComputedStyle(node).opacity)),

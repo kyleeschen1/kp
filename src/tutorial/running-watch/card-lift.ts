@@ -1,89 +1,93 @@
 import type { Study } from "./closer-score.ts";
 
-/** Take a short-lived picture of the departing face, never a second live
- * graph. History and the watch still own the two endpoints of the move. */
+/** Move the real sheets. Measure on navigation only, after the document
+ * has sought to its new reading. The playhead never waits for motion. */
 export function cardLift(pin: HTMLElement, signal: AbortSignal) {
-  const doc = pin.ownerDocument, win = doc.defaultView!, root = doc.documentElement;
-  const face = pin.querySelector<HTMLElement>(".rw-group")!;
+  const win = pin.ownerDocument.defaultView!;
   const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
-  let current: ViewTransition | undefined;
+  const faces = () => [...pin.querySelectorAll<HTMLElement>("[data-sheet]")];
+  const animations = new Set<Animation>();
+  let departing: HTMLElement | undefined;
   let restingY: number | undefined;
-  let accent: Animation | undefined;
-  function release() {
-    current = undefined;
+  function settle() {
+    for (const animation of animations) animation.cancel();
+    animations.clear();
+    if (departing) {
+      departing.hidden = true;
+      delete departing.dataset["leaving"];
+      departing = undefined;
+    }
     restingY = undefined;
-    face.style.removeProperty("view-transition-name");
-    root.removeAttribute("data-watch-lift");
-    root.style.removeProperty("--watch-origin");
   }
-  function cancel() {
-    accent?.cancel();
-    if (!current) return;
-    current.skipTransition();
-    release();
-  }
-  signal.addEventListener("abort", cancel, { once: true });
-  // Skipping still commits the requested change. A new navigation, on
-  // the other hand, supersedes a pending capture entirely.
-  const skip = () => {
-    current?.skipTransition();
-    accent?.cancel();
-  };
-  win.addEventListener("resize", skip, { signal });
+  signal.addEventListener("abort", settle, { once: true });
+  win.addEventListener("resize", settle, { signal });
   win.addEventListener("scroll", () => {
-    // The navigation itself seeks to the new reading. Only subsequent
-    // scrolling should dismiss the snapshot and expose the live clock.
-    if (restingY !== undefined && win.scrollY !== restingY) skip();
+    if (restingY !== undefined && win.scrollY !== restingY) settle();
   }, { signal, passive: true });
-  win.addEventListener("wheel", skip, { signal, passive: true });
-  win.addEventListener("touchmove", skip, { signal, passive: true });
-  reduced.addEventListener("change", skip, { signal });
+  reduced.addEventListener("change", settle, { signal });
 
   return (destination: Study | undefined, update: () => void) => {
-    cancel();
     const prior = pin.dataset["card"];
-    if (prior === destination || reduced.matches || doc.hidden) return update();
-    const entering = !prior || destination === "seconds";
-    const nested = prior === "seconds" || destination === "seconds";
-    const source = pin.querySelector<HTMLButtonElement>(nested ? "[data-why-seconds]" : "[data-why-area]")!;
-    const anchor = entering ? source.getBoundingClientRect() : face.getBoundingClientRect();
-    const highlight = () => {
-      if (entering || reduced.matches || !source.getClientRects().length) return;
-      accent = source.animate([
-        { backgroundColor: "var(--rw-faint)", borderRadius: ".3rem" },
-        { backgroundColor: "transparent", borderRadius: ".3rem" }
-      ], { duration: 530, easing: "ease-out" });
-    };
-    if (!doc.startViewTransition) {
-      update();
-      accent = face.animate([
-        { transform: entering ? "translate(4px, 10px)" : "translate(-4px, -10px)" },
-        { transform: "none" }
-      ], { duration: 200, easing: "ease-out" });
-      if (!entering) accent.onfinish = highlight;
-      return;
+    if (prior === destination || reduced.matches || pin.ownerDocument.hidden) {
+      settle();
+      return update();
     }
-    root.dataset["watchLift"] = entering ? "open" : "return";
-    face.style.viewTransitionName = entering ? "watch-parent" : "watch-front";
-    const transition = doc.startViewTransition(() => {
-      if (current !== transition || signal.aborted) return;
-      update();
-      if (signal.aborted) return;
-      restingY = win.scrollY;
-      face.style.viewTransitionName = entering ? "watch-front" : "watch-parent";
-      const sheet = entering ? face.getBoundingClientRect() : anchor;
-      const button = entering ? anchor : source.getBoundingClientRect();
-      const x = button.left + button.width / 2 - sheet.left;
-      const y = button.top + button.height / 2 - sheet.top;
-      root.style.setProperty("--watch-origin", `${x}px ${y}px`);
-    });
-    current = transition;
-    // A skipped capture rejects ready, but still commits the navigation.
-    void transition.ready.catch(() => undefined);
-    void transition.finished.then(() => {
-      if (current !== transition) return;
-      release();
-      highlight();
-    }, () => { if (current === transition) release(); });
+    // Sample interrupted motion before cancelling it. Reversing at any
+    // point should start at the current pixels, even halfway through a lift.
+    const before = new Map(faces().filter(el => !el.hidden).map(el => {
+      const prose = getComputedStyle(el.querySelector(".rw-prompts")!);
+      return [el, { rect: el.getBoundingClientRect(), opacity: getComputedStyle(el).opacity,
+        ink: prose.visibility === "hidden" ? 0 : Number(prose.opacity) }];
+    }));
+    const previous = faces().find(el => !el.inert);
+    settle();
+    update();
+    if (signal.aborted) return;
+    restingY = win.scrollY;
+    const entering = !prior || destination === "seconds";
+    if (!entering && previous?.hidden) {
+      departing = previous;
+      departing.dataset["leaving"] = "";
+      departing.hidden = false;
+    }
+    const x = Math.min(15, pin.clientWidth * .023);
+    const y = Math.min(26, pin.clientHeight * .042);
+    function play(node: HTMLElement, frames: Keyframe[]) {
+      const animation = node.animate(frames, { duration: 310, easing: "ease-in-out" });
+      animations.add(animation);
+      animation.onfinish = () => {
+        if (animations.delete(animation) && !animations.size) settle();
+      };
+    }
+    for (const face of faces()) {
+      if (face.hidden) continue;
+      const from = before.get(face);
+      const to = face.getBoundingClientRect();
+      const dx = from ? from.rect.left - to.left : 0;
+      const dy = from ? from.rect.top - to.top : 0;
+      const start = { translate: `${dx}px ${dy}px`, opacity: from?.opacity ?? 0 };
+      const rest = { translate: "0px 0px", opacity: 1 };
+      if (face === departing) {
+        play(face, [start, { translate: `${x}px ${dy + y}px`, opacity: 0, offset: .6 }, { opacity: 0 }]);
+      } else if (!from) {
+        play(face, [start, { opacity: 0, offset: .16 }, { translate: `${x}px ${y}px`, opacity: 1, offset: .5 }, rest]);
+      } else if (dx || dy || from.opacity !== "1") {
+        play(face, [start, rest]);
+      }
+      // Leave the paper visible but never superimpose two paragraphs.
+      if (from && (entering ? face === previous : !face.inert)) {
+        for (const part of face.querySelectorAll<HTMLElement>(":scope > :is(.rw-prompts, .rw-stage, .rw-tools, .rw-card-close)")) {
+          play(part, entering
+            ? [{ opacity: from.ink, visibility: "visible" }, { opacity: 0, offset: .24 }, { opacity: 0 }]
+            : [{ opacity: from.ink }, { opacity: from.ink, offset: .55 }, { opacity: 1 }]);
+        }
+      }
+    }
+    const edge = pin.querySelector<HTMLElement>("[data-area-back]")!;
+    if (!edge.hidden) play(edge, [{ opacity: 0 }, { opacity: 1 }]);
+    if (!entering) {
+      const source = pin.querySelector<HTMLElement>(".rw-claim:focus");
+      if (source) play(source, [{ backgroundColor: "var(--rw-faint)" }, { backgroundColor: "transparent" }]);
+    }
   };
 }
