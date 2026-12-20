@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-watch-lift",
-    title: "Lift a card and return",
+    id: "kp-watch-paper",
+    title: "Center the cards and show the way back",
     approval: "approved",
-    contractId: "run-contract.kp.watch-lift-20261219",
-    finish: "Judge the diagonal stack and both returns on the same watch, including a narrow phone.",
+    contractId: "run-contract.kp.watch-paper-20261219",
+    finish: "Review both explanations in one resting position and both ways out on a narrow phone and desktop.",
     source: { label: "Captions and stacked cards", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Does the returning sheet lead your eye back to the product and then to the interrupted minute?",
+  nextJudgment: "Can you tell when each explanation is complete and what you will return to?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,8 +84,8 @@ export const projectVision: ProjectVision = {
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "running-watch-lift", title: "Lift a card and return",
-        finish: "Review the origin and return of each sheet without shrinking the active reading column.",
+        id: "running-watch-paper", title: "Center the cards and show the way back",
+        finish: "Judge the motion, optional questions and explicit returns to the rectangle and the minute.",
         excludes: "Arbitrary nesting, shared navigation, other passages, publication and claims of learning efficacy.",
         source: { label: "Salience review and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
@@ -1068,6 +1068,13 @@ export const projectVision: ProjectVision = {
       after: "Keep the two explanations. Try a diagonal stack and let each sheet lift from its question.",
       reason: "The reader should be able to feel the depth of an explanation and find the interrupted thought again on a phone.",
       source: { label: "Lift a card and return", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "center-watch-cards", on: "2026-12-19",
+      before: "A diagonal stack exposed the parent question. Each card found its own height.",
+      after: "Settle both cards in one place. Mark optional questions and offer a named return at each ending.",
+      reason: "The author found the depth clearer but wanted to recognize an invitation, a conclusion and a way back at a glance.",
+      source: { label: "Center the cards and show the way back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

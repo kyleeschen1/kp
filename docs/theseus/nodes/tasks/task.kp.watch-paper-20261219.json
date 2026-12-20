@@ -1,0 +1,65 @@
+{
+  "id": "task.kp.watch-paper-20261219",
+  "kind": "task",
+  "title": "Center the two watch cards and show when to return",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Watch exemplar delivered for visual review. Preserve the two-level scope.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:22:40.866Z",
+      "notes": "Watch types checked."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:22:42.553Z",
+      "notes": "45 watch and FTC tests passed."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:22:43.395Z",
+      "notes": "76 tests passed for the revised direction and sources."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:22:44.451Z",
+      "notes": "Roadmap, thread and strategy agree."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep resting",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:22:45.428Z",
+      "notes": "Chromium and Firefox kept the graph, corner and card in the same place across levels from 320 by 568 to desktop. End actions and the corner restored parent focus."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:23:05.503Z",
+      "notes": "15 scoped checks across Chromium and Firefox with one worker. Inspected the moving sheets, entry cues, settled paragraph and both ending states. Physical phones and subjective judgment remain open."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T01:23:09.007Z",
+      "notes": "Scoped record and receipt validated."
+    }
+  ]
+}

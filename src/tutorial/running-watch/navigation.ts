@@ -172,7 +172,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     if (!view) return;
     const button = selected.closest("button");
     if (closer?.active()) {
-      if (button?.hasAttribute("data-area-back")) history.back();
+      if (button?.hasAttribute("data-study-return")) return history.back();
       if (button?.hasAttribute("data-why-seconds")) {
         const place = closer.productPlace();
         if (place) {

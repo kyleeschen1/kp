@@ -36,7 +36,7 @@ export const unitSteps = ["product", "units", "distance"] as const;
 export const unitCopy: Record<typeof unitSteps[number], string> = {
   product: "At three metres per second, you cover three metres in one second. The width of the rectangle tells you how many of those one-second trips to count.",
   units: "Two seconds divided by one second gives two. The units cancel because a second divided by a second is one. The number two still matters.",
-  distance: "Count the two columns. Each stands for three metres, so together they give six metres. That’s why the area here measures a distance."
+  distance: "Each second contributes three metres. Together the two seconds account for six metres. That’s what the area of the rectangle measures."
 };
 
 export function areaEvidence(step: AreaStep) {
@@ -52,7 +52,7 @@ export const areaCopy: Record<AreaStep, string> = {
   units: "The units tell you why this area measures distance. The seconds in the width cancel the seconds in the denominator of the speed. That leaves metres.",
   bounds: "Back on your run, imagine holding your slowest speed in each interval. You’d count too little distance. Use your fastest speed and you’d count too much. The dark bands show the gap.",
   refine: "Halve each interval. Now there’s less room for your speed to vary. Both the shaded area and the distance you ran lie between the two estimates. Watch the gap narrow.",
-  finish: "Your speed changes continuously. With short enough intervals we can make the gap as small as we like. The distance and the area fit between the same two totals. They must be equal."
+  finish: "Since your speed changes continuously, shorter intervals can make the gap as small as we like. The shaded area and the distance you ran both fit in that gap. They must be equal."
 };
 
 export function isThought(id: string): id is Thought {

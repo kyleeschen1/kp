@@ -251,6 +251,41 @@ moment and the question that made it matter. See the
    the falling average when the first graph returns? Record where you
    had to look twice. Prefer the simpler reading in a tie.
 
+### Center the cards and show the way back
+
+**Approved for one watch review** · 19 December 2026 ·
+`run-contract.kp.watch-paper-20261219`. The [diagonal lift](#lift-a-card-and-return)
+helped. The author still had to infer which questions opened cards, when a
+card had finished and how to return. Opening a question creates an
+expectation of return. The last sentence should give the reader something
+to take back to the interrupted argument.
+
+Start at the [partly shaded minute](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437).
+Look for two small sheets beside **Why area?**. Open it, scroll until
+the rectangle's factors meet and choose **Why do the seconds cancel?**
+
+* The older sheet moves up and left. The new one separates down and
+  right, then settles in the same central position. Can you keep your
+  eyes on the rectangle? Both cards reserve the same space for prose,
+  graph and controls. On short phones the parent question takes priority
+  over perfect centering. With reduced motion, go straight to the result.
+* A down arrow invites more scrolling. A question offers another layer.
+  At six metres the closing sentence names what the rectangle measured.
+  **Return to the rectangle** takes you to the interrupted multiplication.
+  The first card ends by connecting the bounds to the shaded minute.
+  Scroll back to reconsider either ending. Reaching it never closes it.
+* Try the corner **×** halfway through. Like the parent question,
+  Escape and Back, it returns one level. Can you recognize both the
+  question and the precise point where you left off?
+
+Keep this reversible as a single change to the watch cards. Preserve
+the single live graph, existing clock, text reading and deep links.
+Judge the timing and cues here before trying another lesson. When
+inspection starts at a symbol, revisit attaching the sheet cue to that
+occurrence on focus and returning emphasis there. If the first lift feels
+disconnected, try giving the original bracket a paper surface during
+the excursion and letting it dissolve on the last return.
+
 ### Lift a card and return
 
 **Approved for the watch only** · 19 December 2026 ·

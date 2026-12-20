@@ -3,9 +3,9 @@
 Last Updated: 2026-12-19
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
-Current Commitment: `kp-watch-lift`
-Execution Contract: `run-contract.kp.watch-lift-20261219`
-Next Product Milestone: `running-watch-lift`
+Current Commitment: `kp-watch-paper`
+Execution Contract: `run-contract.kp.watch-paper-20261219`
+Next Product Milestone: `running-watch-paper`
 Milestone Authority: approved
 
 ## Where we are going
@@ -15,10 +15,10 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Current approved commitment
 
-[Lift a card and return](reviews/2026-12-19-guiding-attention.md#lift-a-card-and-return)
+[Center the cards and show the way back](reviews/2026-12-19-guiding-attention.md#center-the-cards-and-show-the-way-back)
 through [two explanations](reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Keep [prose above](reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards).
-After cancelling seconds, can readers recover the product and the interrupted minute?
+Can readers recognize each ending and recover the interrupted argument?
 Preserve the [cinematic reading](reviews/2026-12-19-guiding-attention.md#bring-the-strips-together).
 [Unroll, Identify and Zoom out](reviews/2026-12-19-guiding-attention.md#three-ways-back)
 remain future directions.

@@ -38,6 +38,18 @@
   }
 }
 
+.rw-pin[data-essay]:not([data-placement]) .rw-tools button:is([data-why-area], [data-why-seconds]) {
+  /* The same two sheets appear at both points of entry. */
+  &::before {
+    content: ""; display: inline-block; vertical-align: -.08em;
+    width: .78em; height: .92em; margin-inline: .22em .52em;
+    border: 1px solid currentColor; border-radius: .12em;
+    background: var(--color-paper);
+    box-shadow: -.2em -.2em 0 -1px var(--color-paper), -.2em -.2em currentColor;
+  }
+  &:active { background: var(--rw-faint); border-radius: .3rem; }
+}
+
 /* The exposed edge is a real return button. Only the current sheet owns
    the graph, so neither its scale nor its hit targets shrink with depth. */
 .rw-pin[data-card] {
@@ -46,6 +58,7 @@
   --step-x: clamp(5px, 1.65vw, 14px);
   --lip: clamp(7px, 1.2vw, 12px);
   --sheet-line: color-mix(in srgb, var(--color-border) 52%, transparent);
+  padding-top: var(--lip);
   isolation: isolate;
   &::before, &[data-card="seconds"]::after {
     content: ""; position: absolute; pointer-events: none;
@@ -53,12 +66,10 @@
     box-shadow: 0 1px 3px var(--color-shadow), 0 4px 12px var(--color-shadow);
   }
   &::before {
-    z-index: -1; inset: 0 calc(1.5 * var(--step-x)) 1rem calc(-1 * var(--step-x));
+    z-index: -1; inset: var(--lip) calc(1.5 * var(--step-x)) 1rem calc(-1 * var(--step-x));
     background: color-mix(in srgb, var(--color-paper) 96%, var(--color-ink));
   }
   &[data-card="seconds"] {
-    padding-top: var(--lip);
-    &::before { top: var(--lip); }
     &::after {
       z-index: -2; inset: 0 calc(2.4 * var(--step-x)) 2rem calc(-1.65 * var(--step-x));
       background: color-mix(in srgb, var(--color-paper) 90%, var(--color-ink));
@@ -81,8 +92,27 @@
     box-shadow: 0 0 0 1px var(--sheet-line), -1px 2px 5px var(--color-shadow), 0 9px 24px var(--color-shadow);
   }
   .kp-caption-frame { display: none; }
-  button[data-why-seconds]:not([hidden]) {
-    display: block; margin-inline: auto; color: var(--color-ink); text-decoration: underline;
+  .rw-card-close {
+    position: absolute; z-index: 1; top: 0; right: 0;
+    width: 2.75rem; height: 2.75rem; padding: 0;
+    font-size: 1.5rem; line-height: 1; color: var(--color-muted);
+    background: none; border: none; border-radius: .28rem;
+    &:hover, &:focus-visible { color: var(--color-ink); background: var(--rw-faint); }
+    &:focus-visible { outline-offset: -4px; }
+  }
+  /* Wrap only the opening lines around the close target. */
+  & .rw-guide .rw-essay-prose {
+    align-items: start;
+    > p::before {
+      content: ""; float: right; width: max(0px, 3.25rem - var(--edge)); height: 2rem;
+    }
+  }
+  .rw-tools {
+    min-height: 2.75rem; display: grid; place-items: center;
+    button { min-height: 2.75rem; color: var(--color-ink); text-decoration: underline; }
+    &:has([data-why-seconds][hidden]):has([data-study-return][hidden])::after {
+      content: "↓" / ""; color: var(--color-muted);
+    }
   }
 }
 
@@ -90,16 +120,15 @@
    would also animate the change of scroll position behind the sheet. */
 :root[data-watch-lift] {
   view-transition-name: none;
-  --lift-time: 260ms;
-  --lift-y: clamp(10px, 2.5vw, 22px);
-  --lift-x: clamp(4px, 1.2vw, 12px);
-  @media (max-width: 540px) { --lift-time: 220ms; }
+  --lift-time: 320ms;
+  --lift-y: clamp(15px, 4vw, 30px);
+  --lift-x: clamp(5px, 1.7vw, 16px);
   &::view-transition { pointer-events: none; }
   &::view-transition-group(watch-front) { z-index: 2; }
   &::view-transition-group(watch-parent) { z-index: 1; }
   &::view-transition-new(watch-front), &::view-transition-old(watch-front) {
     transform-origin: var(--watch-origin);
-    animation: watch-lift var(--lift-time) cubic-bezier(.2,.72,.22,1) both;
+    animation: watch-lift var(--lift-time) ease-out both;
   }
   &::view-transition-old(watch-parent), &::view-transition-new(watch-parent) {
     animation: watch-recede var(--lift-time) ease-out both;
@@ -109,14 +138,19 @@
   }
 }
 @keyframes watch-lift {
-  from { transform: translate(var(--lift-x), var(--lift-y)) scale(.965); opacity: 0; }
-  30% { opacity: 1; filter: drop-shadow(0 4px 7px var(--color-shadow)); }
+  from { transform: translate(0, .35rem) scale(.94); opacity: 0; }
+  18% { opacity: 1; }
+  28% {
+    transform: translate(var(--lift-x), var(--lift-y)) scale(.974);
+    opacity: 1; filter: drop-shadow(0 6px 9px var(--color-shadow));
+    animation-timing-function: cubic-bezier(.24,.65,.24,1);
+  }
   to { transform: none; opacity: 1; filter: none; }
 }
 /* Clear the departing sentence before the exposed question takes its
    place. Keep the lower edge in sight a little longer as it recedes. */
 @keyframes watch-recede {
   from { transform: none; opacity: 1; clip-path: inset(0); }
-  20% { clip-path: inset(5rem 0 0); }
-  48%, to { transform: translate(calc(-1 * var(--lift-x)), -1rem) scale(.982); opacity: 0; clip-path: inset(5rem 0 0); }
+  24% { transform: translate(calc(-1 * var(--lift-x)), -1rem); opacity: .45; clip-path: inset(5rem 0 0); }
+  55%, to { transform: translate(calc(-1 * var(--lift-x)), -2rem); opacity: 0; clip-path: inset(5rem 0 0); }
 }

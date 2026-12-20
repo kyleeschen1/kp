@@ -200,6 +200,63 @@ test("essay area cards lift and recede within the phone gutter", async ({ page }
   }
 });
 
+test("essay area cards share a resting place and offer a return at each conclusion", async ({ page }, info) => {
+  const pin = page.locator(".rw-pin[data-essay]");
+  const why = pin.locator("[data-why-area]");
+  const seconds = pin.locator("[data-why-seconds]");
+  const close = pin.getByRole("button", { name: /^Close and return/ });
+  const resume = pin.getByRole("button", { name: /^↖ Return/ });
+  const layout = async () => {
+    const front = (await pin.locator(".rw-group").boundingBox())!;
+    const corner = (await close.boundingBox())!;
+    const { width, height } = page.viewportSize()!;
+    expect(corner.width).toBeGreaterThanOrEqual(44);
+    expect(corner.height).toBeGreaterThanOrEqual(44);
+    expect(Math.abs(front.x + front.width / 2 - width / 2)).toBeLessThan(1);
+    const top = (await pin.boundingBox())!.y;
+    if (top > 8) expect(Math.abs(front.y + front.height / 2 - height / 2)).toBeLessThan(1);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(front.y + front.height).toBeLessThanOrEqual(height);
+    return { front, corner, plot: await pin.locator(".rw-plot").boundingBox() };
+  };
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [width, height] of [[320, 568], [375, 667], [390, 844], [1280, 800]] as const) {
+    await page.setViewportSize({ width, height });
+    await open(page, "&attention=essay&cue=minute&p=.437");
+    const minute = await page.evaluate(() => scrollY);
+    await why.click();
+    await expect(close).toBeVisible();
+    const resting = await layout();
+    await advance(page, 620);
+    await expect(resume).toBeHidden();
+    await seconds.click();
+    await expect(close).toHaveAccessibleName(/rectangle/);
+    expect(await layout()).toEqual(resting);
+    await advance(page, 2000);
+    await expect(resume).toContainText("Return to the rectangle");
+    expect(await layout()).toEqual(resting);
+    await page.screenshot({ path: info.outputPath(`return-${width}.png`) });
+    await resume.click();
+    await expect(seconds).toBeFocused();
+    expect(await page.evaluate(() => scrollY)).toBe(620);
+    await seconds.click();
+    await close.click();
+    await expect(seconds).toBeFocused();
+    await advance(page, 2000);
+    await expect(resume).toContainText("Return to the minute");
+    expect(await layout()).toEqual(resting);
+    await resume.focus();
+    await advance(page, -200);
+    await expect(resume).toBeHidden();
+    await expect(pin.locator("[data-area-back]")).toBeFocused();
+    await advance(page, 200);
+    await resume.press("Enter");
+    await expect(why).toBeFocused();
+    expect(await page.evaluate(() => scrollY)).toBe(minute);
+    await expect(close).toBeHidden();
+  }
+});
+
 test("essay area saves the visible moment if focus scrolls before the next paint", async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 730 });
   await open(page, "&attention=essay&cue=minute&p=1");

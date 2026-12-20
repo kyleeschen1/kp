@@ -1,0 +1,42 @@
+{
+  "id": "run-contract.kp.watch-paper-20261219",
+  "kind": "run-contract",
+  "title": "Center the watch explanations",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.watch-paper-20261219.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Refine two watch cards through visual review."
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep essay",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Watch essay only. One reversible presentation checkpoint. One browser worker. Protect existing semantic and scroll behavior."
+  ],
+  "disallowedWork": [
+    "Stop for visual judgment. No new depth, new scroll owner, other lesson, renderer promotion or publication."
+  ],
+  "goal": "A reader can recognize an optional question, follow both cards in one position and recognize the way back.",
+  "target": "task.kp.watch-paper-20261219",
+  "slices": [
+    {
+      "id": "paper",
+      "title": "Center the two watch cards and clarify entering and returning",
+      "summary": "HUMAN_CHECKPOINT. Centered watch cards ready for judgment. Test both endings and exact return before reuse.",
+      "status": "complete"
+    }
+  ]
+}

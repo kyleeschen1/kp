@@ -55,6 +55,7 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
   const back = doc.createElement("button");
   back.type = "button";
   back.setAttribute("data-area-back", "");
+  back.setAttribute("data-study-return", "");
   back.hidden = true;
   const stack = reading === "essay";
   const group = pin.querySelector<HTMLElement>(".rw-group")!;
@@ -65,7 +66,20 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
   seconds.setAttribute("data-why-seconds", "");
   seconds.textContent = unitQuestion;
   seconds.hidden = true;
-  if (stack) picks.after(seconds);
+  const close = doc.createElement("button");
+  close.type = "button";
+  close.setAttribute("data-study-return", "");
+  close.className = "rw-card-close";
+  close.textContent = "×";
+  close.hidden = true;
+  const resume = doc.createElement("button");
+  resume.type = "button";
+  resume.setAttribute("data-study-return", "");
+  resume.hidden = true;
+  if (stack) {
+    group.prepend(close);
+    picks.after(seconds, resume);
+  }
   const guide = pin.querySelector<HTMLElement>(".rw-guide")!;
   const parentCopy = guide.querySelector<HTMLElement>(".rw-essay-prose")!;
   const answer = stage.querySelector<HTMLElement>(".rw-answer")!;
@@ -81,12 +95,13 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
       const p = doc.createElement("p");
       p.textContent = text;
       p.setAttribute("aria-hidden", "true");
-      return { id, p };
+      return { study, id, p };
     });
   }
-  const area = copyFor("area");
-  let sentences = area;
-  detail.append(...area.map(line => line.p));
+  // Both readings share one grid cell. Let the browser reserve the tallest
+  // paragraph at this width, including when fonts or line breaks change.
+  const sentences = stack ? [...copyFor("area"), ...copyFor("seconds")] : copyFor("area");
+  detail.append(...sentences.map(line => line.p));
   let clock = areaClock(win.innerHeight);
   let study: Study | undefined;
   let previous: AreaSample | undefined;
@@ -98,7 +113,10 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
       // Restore travel before scrolling from a shorter card into a longer one.
       if (entry) win.scrollTo(0, entry.product === undefined ? 0 : clock.restoreProduct(entry.product));
       view.measureArea();
-      pin.style.top = `${Math.max(8, Math.round((win.innerHeight - pin.offsetHeight) * .45))}px`;
+      // Center the active paper, leaving room for the exposed edge on short screens.
+      const top = stack ? (win.innerHeight - group.offsetHeight) / 2 - group.offsetTop
+        : (win.innerHeight - pin.offsetHeight) * .45;
+      pin.style.top = `${Math.max(8, Math.round(top))}px`;
       previous = undefined;
     }
     paintedPosition = win.scrollY;
@@ -108,10 +126,13 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
     if (previous?.id !== id) {
       pin.dataset["areaStep"] = id;
       const offer = stack && study === "area" && (id === "product" || id === "units");
-      if (!offer && doc.activeElement === seconds) back.focus({ preventScroll: true });
+      const done = stack && (id === "finish" || id === "distance");
+      if ((!offer && doc.activeElement === seconds) || (!done && doc.activeElement === resume))
+        back.focus({ preventScroll: true });
       seconds.hidden = !offer;
+      resume.hidden = !done;
       for (const sentence of sentences) {
-        if (sentence.id === id) sentence.p.removeAttribute("aria-hidden");
+        if (sentence.study === study && sentence.id === id) sentence.p.removeAttribute("aria-hidden");
         else sentence.p.setAttribute("aria-hidden", "true");
       }
     }
@@ -137,8 +158,9 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
       const question = nested ? "Why does area give distance?" : "Why is my average falling?";
       back.textContent = stack ? "← " + question : label;
       back.setAttribute("aria-label", stack ? label + ". " + question : label);
-      sentences = nested ? copyFor("seconds") : area;
-      detail.replaceChildren(...sentences.map(line => line.p));
+      close.hidden = !stack;
+      close.setAttribute("aria-label", nested ? "Close and return to the rectangle" : "Close and return to the minute");
+      resume.textContent = nested ? "↖ Return to the rectangle" : "↖ Return to the minute";
       picks.hidden = parentCopy.hidden = true;
       back.hidden = detail.hidden = false;
       seconds.hidden = true;
@@ -153,7 +175,7 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
       delete pin.dataset["areaStep"];
       pin.style.removeProperty("--area-cancel");
       picks.hidden = parentCopy.hidden = false;
-      seconds.hidden = back.hidden = detail.hidden = true;
+      close.hidden = resume.hidden = seconds.hidden = back.hidden = detail.hidden = true;
       previous = undefined;
     }
   };
