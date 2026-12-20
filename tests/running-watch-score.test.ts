@@ -15,6 +15,33 @@ import { areaClock, distanceBounds } from "../src/tutorial/running-watch/closer-
 import { cancellationGuide, returnThought } from "../src/tutorial/running-watch/guidance.ts";
 import { watchLights } from "../src/tutorial/running-watch/lighting.ts";
 
+test("a second explanation preserves the interrupted reading pause or action at either width", () => {
+  const parent = areaClock(844), resized = areaClock(620), child = areaClock(620, "seconds");
+  for (const row of parent.rows) {
+    for (const y of [row.start, row.start + 24, row.start + 222, row.end - 1]) {
+      const place = parent.productPlace(y);
+      if (row.id !== "product" && row.id !== "units") assert.equal(place, undefined);
+      else {
+        assert.equal(resized.restoreProduct(place), y);
+        assert.deepEqual(resized.sample(resized.restoreProduct(place), false), parent.sample(y, false));
+      }
+      assert.equal(child.productPlace(y), undefined);
+    }
+  }
+  for (const offset of [-1, Infinity, NaN, parent.rows[0]!.end])
+    assert.throws(() => parent.restoreProduct({ step: "units", offset }), RunningWatchGap);
+  assert.throws(() => parent.restoreProduct({ step: "bounds", offset: 0 }), RunningWatchGap);
+  assert.throws(() => child.restoreProduct({ step: "product", offset: 0 }), RunningWatchGap);
+  for (const reduced of [true, false]) {
+    assert.equal(child.sample(0, reduced).measure, 0);
+    const last = child.sample(child.length, reduced);
+    assert.equal(last.id, "distance");
+    assert.equal(last.measure, 1);
+    assert.equal(last.p, 1);
+    assert.equal(last.frame.id, "rectangle");
+  }
+});
+
 test("the area excursion is reversible and every displayed interval still contains the true distance", () => {
   const clock = areaClock(620);
   const r = watchFrame("minute", 1).reading;

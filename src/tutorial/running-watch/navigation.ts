@@ -3,6 +3,7 @@ import { isWatchTarget, type WatchTarget } from "./attention.ts";
 import { atCue, evidenceQuery, readEvidence, type Evidence, type Moment } from "./evidence.ts";
 import type { ReadingView } from "./reader.ts";
 import type { mountCloser } from "./closer.ts";
+import type { ProductPlace } from "./closer-score.ts";
 import { watchAddress } from "./text.ts";
 
 // Firefox can lose history.state on reload. Keep presentation out of
@@ -94,6 +95,12 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     history.replaceState({ watchPlace: place }, "", readingUrl(place));
     history.pushState({ watchWhy: true }, "", readingUrl(place) + "#why-area");
   }
+  function saveProductDeparture(place: ProductPlace) {
+    // The reader can stop partway through gathering the two factors.
+    // Store that offset on the parent entry, including for browser Back.
+    history.replaceState({ watchWhy: true, product: place }, "", "#why-area");
+    history.pushState({ watchSeconds: true }, "", "#why-seconds");
+  }
   function restore() {
     const remeasure = closer && (!!active || closer.active());
     finish();
@@ -122,10 +129,17 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
       if (query.getAll("cue").length !== 1 || query.getAll("p").length > 1 || query.get("p")?.trim() === "")
         throw new RunningWatchGap("invalid-position", "Choose one cue and one reading position.");
       const moment = atCue(key, Number(query.get("p") ?? 0));
-      if (closer && win.location.hash === "#why-area" && moment.cue === "minute") {
-        if (!history.state?.watchWhy) saveAreaDeparture(moment, 0);
+      const nested = reading === "essay" && win.location.hash === "#why-seconds";
+      if (closer && (win.location.hash === "#why-area" || nested) && moment.cue === "minute") {
+        // A fresh deep link needs both return destinations. Reloading an
+        // existing entry must not insert extra copies of the parent.
+        if (nested && !history.state?.watchSeconds) {
+          saveAreaDeparture(moment, 0);
+          saveProductDeparture({ step: "units", offset: 0 });
+        } else if (!nested && !history.state?.watchWhy) saveAreaDeparture(moment, 0);
         move(moment);
-        closer.open(reduced.matches);
+        if (nested) closer.open(reduced.matches, "seconds");
+        else closer.open(reduced.matches, "area", history.state?.product);
         return;
       }
       const place = readDeparture(history.state);
@@ -154,6 +168,13 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
     const button = selected.closest("button");
     if (closer?.active()) {
       if (button?.hasAttribute("data-area-back")) history.back();
+      if (button?.hasAttribute("data-why-seconds")) {
+        const place = closer.productPlace();
+        if (place) {
+          saveProductDeparture(place);
+          closer.open(reduced.matches, "seconds");
+        }
+      }
       return;
     }
     if (!active) {
@@ -193,7 +214,10 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
   }
   function keyboard(event: KeyboardEvent) {
     if (event.key === "Escape") {
-      if (active || closer?.active()) { event.preventDefault(); history.back(); }
+      if (active || closer?.active()) {
+        event.preventDefault();
+        if (!event.repeat) history.back();
+      }
       else for (const view of views) if (view.inquiry.choosing()) view.inquiry.dismiss(true);
     }
     if (active && event.key === "Tab") {

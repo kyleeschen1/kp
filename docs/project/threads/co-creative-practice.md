@@ -7,9 +7,9 @@ Last Updated: 2026-12-19
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[Compare three reading orders](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
-under `run-contract.kp.watch-placement-20261219`. Preserve [both resolutions](../reviews/2026-12-19-guiding-attention.md#one-explanation-at-two-resolutions),
-second 72 and the unassisted question. Choose a reading before nesting.
+[Return through two explanations](../reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels)
+under `run-contract.kp.watch-cards-20261219`. Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards).
+Preserve second 72 and the unassisted question.
 
 [The inverse return](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
 still awaits review under `run-contract.kp.connected-notebooks-20261218`.
@@ -22,7 +22,7 @@ Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.m
 
 ## Named retrieval
 
-- When a watch reading is chosen, revisit [stacked cards and exact return](../reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
+- When a reader recovers the exact moment but loses the question, revisit [Zoom out](../reviews/2026-12-19-guiding-attention.md#three-ways-back).
 - **Reference direction:** [organized rules, composable derivations and repeated return](../decisions/2026-11-26-compact-question-led-vignettes.md).
 - **Scroll pacing on phones and embeds:** [fraction diagnosis](../reviews/2026-11-26-fraction-notebook-scroll-diagnosis.md)
   and [viewport-independent cadence](../reviews/2026-11-26-viewport-independent-scroll.md).

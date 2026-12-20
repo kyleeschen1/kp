@@ -184,10 +184,12 @@ Require separate approval and a different example before sharing a mechanism.
 
 ## Captions and stacked cards
 
-**Approved · first review at the choice of reading order** · 19 December
-2026 · Discussion after trying [the two readings](#try-the-two-readings).
+**Selected · A, prose above** · 19 December 2026. After trying
+[the two readings](#try-the-two-readings) and the placement comparison,
+the author chose top text. Keep the comparison links for reference.
 The first checkpoint belongs to `run-contract.kp.watch-placement-20261219`.
-Keep the stack for after the reader chooses a layout.
+This is one reader's preference. The choice leaves open whether a
+persistent question helps in a longer argument.
 
 Start at the same partially shaded minute in each reading. First read the
 paragraph, then let the new second enter and the oldest one leave. Where
@@ -206,11 +208,10 @@ detached from the graph? For the full argument, start at
 or [C](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=hybrid).
 
 The author found the fuller reading much easier to follow. Two questions
-remain open. Does the prose read more naturally above the picture, like
+motivated this comparison. Does the prose read more naturally above the picture, like
 a title, or below, like a caption? Could explanations open as stacked
 cards, letting readers go several levels deep and close them in order
-without losing their place? We have one reader's impression. We have
-yet to compare positions or observe anyone returning through two levels.
+without losing their place?
 
 The design hypothesis is that **scrolling advances the argument, depth
 explains a step, and returning lets the reader use that step**. Keep
@@ -252,9 +253,25 @@ moment and the question that made it matter. See the
 
 ### Then test a return through two levels
 
-**When a reading has been chosen**, try a second, independently removable
-experiment on that reading. The author proposed the stack. The following
-interaction and example are suggestions for review.
+**Approved through the second visual review** · 19 December 2026 ·
+`run-contract.kp.watch-cards-20261219`. The author selected prose above
+and proposed stacked cards. The comparison readings retain the earlier
+single excursion. The ordinary essay still works by scrolling alone.
+
+Open [the area card](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437#why-area)
+and scroll until the rectangle's height and width start moving. Choose
+**Why do the seconds cancel?** while the factors are still moving. On
+[the second card](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437#why-seconds),
+notice which part of “two seconds” survives. Use the exposed question
+above the card, Escape or browser Back twice. A direct link starts a fresh
+explanation with a return to the units step. Opening from the product
+retains its exact interrupted position. The [text reading](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&mode=text)
+offers both questions as nested disclosures.
+
+The two cards share the watch graph, measured product and scroll cadence.
+The original question and then the area question appear on the exposed
+edges. The whole argument still needs to make sense without opening either
+card. Try these checks before considering wider reuse.
 
 * Interrupt the [partly shaded minute](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437).
   Open **Why area?**. At the product, open **Why do the seconds cancel?**

@@ -26,7 +26,7 @@
      exponents attached to the factors during this handoff. */
   &[data-area-step="product"]:has([data-step="measure"][data-live="material-scene"])
     .rw-plot text[data-mark^="steady-"] { visibility: hidden; }
-  &[data-area-step="units"] [data-step="measure"][data-live="target-native"] [data-endpoint="target"]
+  &:is([data-area-step="units"], [data-area-step="distance"]) [data-step="measure"][data-live="target-native"] [data-endpoint="target"]
     :is([data-kp-semantic-entity-id="per-second"], [data-kp-semantic-entity-id="unit-second"])::after {
     content: ""; position: absolute; width: 150%; height: 1px; left: -25%; top: 50%;
     background: var(--rw-out); transform: rotate(-55deg) scaleX(var(--area-cancel));
@@ -36,3 +36,40 @@
     bottom: calc(var(--math-height) * .5);
   }
 }
+
+/* The exposed edge is a real return button. Only the current sheet owns
+   the graph, so neither its scale nor its hit targets shrink with depth. */
+.rw-pin[data-card] {
+  --sheet-line: color-mix(in srgb, var(--color-border) 55%, transparent);
+  &[data-area-step="distance"] .rw-plot [data-mark="guide-1"] {
+    stroke: var(--color-paper); stroke-width: 2; stroke-dasharray: none;
+  }
+  button[data-area-back]:not([hidden]) {
+    width: calc(100% - 1.3rem); min-height: 2.8rem; padding: .45rem .65rem .6rem;
+    border: 1px solid var(--sheet-line); border-bottom: 0; border-radius: .48rem .48rem 0 0;
+    background: color-mix(in srgb, var(--color-paper) 95%, var(--color-ink));
+    font-size: var(--kp-document-body-size); font-style: italic; line-height: 1.3;
+    color: var(--color-muted); box-shadow: 0 -2px 9px var(--color-shadow);
+    &:hover, &:focus-visible { color: var(--color-ink); text-decoration: underline; }
+    &:focus-visible { outline-offset: -4px; }
+  }
+  &[data-card="seconds"]::before {
+    content: ""; display: block; width: calc(100% - 2.6rem); margin-inline: auto;
+    height: .52rem; border-radius: .45rem .45rem 0 0; border: 1px solid var(--sheet-line);
+    background: color-mix(in srgb, var(--color-paper) 90%, var(--color-ink));
+  }
+  .rw-group {
+    background: var(--color-paper); border-radius: .45rem;
+    box-shadow: 0 0 0 1px var(--sheet-line), 0 -4px 12px var(--color-shadow), 0 12px 32px var(--color-shadow);
+  }
+  .kp-caption-frame { display: none; }
+  button[data-why-seconds]:not([hidden]) {
+    display: block; margin-inline: auto; color: var(--color-ink); text-decoration: underline;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-card="area"] .rw-group { animation: rw-area-sheet .18s ease-out; }
+    &[data-card="seconds"] .rw-group { animation: rw-units-sheet .18s ease-out; }
+  }
+}
+@keyframes rw-area-sheet { from { transform: translateY(.55rem); } }
+@keyframes rw-units-sheet { from { transform: translateY(.55rem); } }

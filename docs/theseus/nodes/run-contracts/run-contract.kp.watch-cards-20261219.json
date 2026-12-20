@@ -1,0 +1,42 @@
+{
+  "id": "run-contract.kp.watch-cards-20261219",
+  "kind": "run-contract",
+  "title": "Two stacked watch explanations",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.watch-cards-20261219.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Approved second watch checkpoint after selecting top prose."
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep essay",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Interactive watch essay and equivalent text reading. One reversible verified checkpoint, single browser worker. Reserve closeout before reader review."
+  ],
+  "disallowedWork": [
+    "Stop for reader judgment on the two levels. No arbitrary stack, new host, other lesson, renderer promotion or publication."
+  ],
+  "goal": "Recover the product and the interrupted minute, one question at a time.",
+  "target": "task.kp.watch-cards-20261219",
+  "slices": [
+    {
+      "id": "cards",
+      "title": "Read through two levels and recover both thoughts",
+      "summary": "HUMAN_CHECKPOINT. Review the two exposed questions, the surviving units and the restored minute before wider reuse.",
+      "status": "complete"
+    }
+  ]
+}

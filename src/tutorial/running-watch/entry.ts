@@ -139,7 +139,7 @@ export async function mountRunningWatch(root: HTMLElement) {
       const section = root.querySelector<HTMLElement>(`[data-passage="${passage.id}"]`)!;
       views.push(mountPassage(section, passage, passage.id === "watch" ? mode : undefined, lighting, cinema));
     }
-    if (essay) closer = (await import("./closer.ts")).mountCloser(views[0]!);
+    if (essay) closer = (await import("./closer.ts")).mountCloser(views[0]!, essay);
     // Force the real native poses to request their fonts before measuring.
     root.getBoundingClientRect();
     await doc.fonts.ready;

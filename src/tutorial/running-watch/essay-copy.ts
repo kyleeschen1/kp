@@ -31,6 +31,13 @@ export const essay = {
 export type Thought = keyof typeof essay;
 export const areaSteps = ["steady", "product", "units", "bounds", "refine", "finish"] as const;
 export type AreaStep = typeof areaSteps[number];
+export const unitQuestion = "Why do the seconds cancel?";
+export const unitSteps = ["product", "units", "distance"] as const;
+export const unitCopy: Record<typeof unitSteps[number], string> = {
+  product: "At three metres per second, you cover three metres in one second. The width of the rectangle tells you how many of those one-second trips to count.",
+  units: "Two seconds divided by one second gives two. The units cancel because a second divided by a second is one. The number two still matters.",
+  distance: "Count the two columns. Each stands for three metres, so together they give six metres. That’s why the area here measures a distance."
+};
 
 export function areaEvidence(step: AreaStep) {
   const count = step === "bounds" ? 4 : step === "refine" ? 128 : undefined;

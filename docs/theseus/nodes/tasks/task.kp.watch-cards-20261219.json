@@ -1,0 +1,72 @@
+{
+  "id": "task.kp.watch-cards-20261219",
+  "kind": "task",
+  "title": "Return through two explanations on the watch",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Two watch cards ready for visual review. No general stack or claimed learning result.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run visual:running-watch -- --grep cards",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:49:35.202Z",
+      "notes": "Chromium and Firefox passed the first local card experiment. Captures showed the two equal distances needed clearer separation."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:49:36.490Z",
+      "notes": "Eight passed. Text test selected both nested details elements when reading the outer explanation. Scope that assertion to the parent and check the inner disclosure separately."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:49:37.393Z",
+      "notes": "The study sampling, history and test changes typecheck."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:49:38.312Z",
+      "notes": "45 passed including valid offsets, invalid history, reduced motion and resuming in either the reading pause or the moving product."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:49:39.121Z",
+      "notes": "76 passed. The review now points from the selected top prose to the two-level watch."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:49:40.062Z",
+      "notes": "Roadmap, active thread and vision agree. Recover Zoom out if the suspended question is lost."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:50:41.942Z",
+      "notes": "9 passed. Chromium and Firefox on phone and desktop widths. Both returns, exposed edge, reverse motion, keyboard focus, direct link, reload, resize, second traversal, two labelled distances and text disclosures covered across the suite."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-20T00:50:51.335Z",
+      "notes": "Validated the scoped contract and context closure."
+    }
+  ]
+}

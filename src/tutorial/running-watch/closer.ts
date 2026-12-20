@@ -1,16 +1,25 @@
 import "./closer.css";
 import { interval } from "./cancellation.ts";
-import { areaClock, distanceBounds, type AreaSample } from "./closer-score.ts";
-import { areaCopy, areaSteps } from "./essay-copy.ts";
+import { areaClock, distanceBounds, type AreaSample, type Study } from "./closer-score.ts";
+import { areaCopy, areaSteps, unitCopy, unitQuestion, unitSteps } from "./essay-copy.ts";
+import type { EssayReading } from "./navigation.ts";
 import { rectanglePath } from "./essay-strips.ts";
 import { drawMinute, timeAxis, type Scales } from "./minute-graph.ts";
 import { setText } from "./plate.ts";
 import { fixed, type Ink } from "./plot.ts";
 import type { ReadingView } from "./reader.ts";
 
-function drawBounds(ink: Ink, scales: Scales, sample: AreaSample) {
+function drawStudy(ink: Ink, scales: Scales, sample: AreaSample) {
   const { frame, partition } = sample;
-  if (!partition) return drawMinute(ink, scales, frame);
+  if (!partition) {
+    drawMinute(ink, scales, frame);
+    if (sample.id === "distance") {
+      const { x, y } = scales.steady;
+      for (const second of [0, 1])
+        ink.tick(`trip-${second}`, x(second + .5), y(1.5) + 5, "3 m", "result");
+    }
+    return;
+  }
   const g = scales.curve;
   const { start, end } = frame.reading;
   timeAxis(ink, g, start, end);
@@ -32,7 +41,7 @@ function caption(sample: AreaSample) {
   return "";
 }
 
-export function mountCloser(view: ReadingView) {
+export function mountCloser(view: ReadingView, reading: EssayReading) {
   const { pin, stage, inquiry } = view;
   const doc = pin.ownerDocument, win = doc.defaultView!;
   const article = pin.closest<HTMLElement>(".rw-article")!;
@@ -45,9 +54,17 @@ export function mountCloser(view: ReadingView) {
   const back = doc.createElement("button");
   back.type = "button";
   back.setAttribute("data-area-back", "");
-  back.textContent = "Back to the minute";
   back.hidden = true;
-  picks.after(back);
+  const stack = reading === "essay";
+  const group = pin.querySelector<HTMLElement>(".rw-group")!;
+  if (stack) group.before(back);
+  else picks.after(back);
+  const seconds = doc.createElement("button");
+  seconds.type = "button";
+  seconds.setAttribute("data-why-seconds", "");
+  seconds.textContent = unitQuestion;
+  seconds.hidden = true;
+  if (stack) picks.after(seconds);
   const guide = pin.querySelector<HTMLElement>(".rw-guide")!;
   const parentCopy = guide.querySelector<HTMLElement>(".rw-essay-prose")!;
   const answer = stage.querySelector<HTMLElement>(".rw-answer")!;
@@ -56,20 +73,28 @@ export function mountCloser(view: ReadingView) {
   detail.className = "rw-essay-prose";
   detail.hidden = true;
   guide.append(detail);
-  const sentences = areaSteps.map(id => {
-    const p = doc.createElement("p");
-    p.textContent = areaCopy[id];
-    p.setAttribute("aria-hidden", "true");
-    detail.append(p);
-    return { id, p };
-  });
+  function copyFor(study: Study) {
+    const lines = study === "area" ? areaSteps.map(id => ({ id, text: areaCopy[id] }))
+      : unitSteps.map(id => ({ id, text: unitCopy[id] }));
+    return lines.map(({ id, text }) => {
+      const p = doc.createElement("p");
+      p.textContent = text;
+      p.setAttribute("aria-hidden", "true");
+      return { id, p };
+    });
+  }
+  const area = copyFor("area");
+  let sentences = area;
+  detail.append(...area.map(line => line.p));
   let clock = areaClock(win.innerHeight);
-  let active = false;
+  let study: Study | undefined;
   let previous: AreaSample | undefined;
-  function paint(resize: boolean, reduced: boolean) {
+  function paint(resize: boolean, reduced: boolean, entry?: { product?: unknown }) {
     if (resize) {
-      clock = areaClock(win.innerHeight);
+      clock = areaClock(win.innerHeight, study);
       article.style.setProperty("--area-travel", `${clock.length}px`);
+      // Restore travel before scrolling from a shorter card into a longer one.
+      if (entry) win.scrollTo(0, entry.product === undefined ? 0 : clock.restoreProduct(entry.product));
       view.measureArea();
       pin.style.top = `${Math.max(8, Math.round((win.innerHeight - pin.offsetHeight) * .45))}px`;
       previous = undefined;
@@ -79,39 +104,52 @@ export function mountCloser(view: ReadingView) {
     if (previous?.id === id && previous.p === p && previous.partition === partition) return;
     if (previous?.id !== id) {
       pin.dataset["areaStep"] = id;
+      const offer = stack && study === "area" && (id === "product" || id === "units");
+      if (!offer && doc.activeElement === seconds) back.focus({ preventScroll: true });
+      seconds.hidden = !offer;
       for (const sentence of sentences) {
         if (sentence.id === id) sentence.p.removeAttribute("aria-hidden");
         else sentence.p.setAttribute("aria-hidden", "true");
       }
     }
     pin.style.setProperty("--area-cancel", String(interval(p, .08, .72)));
-    view.explainArea(frame, measure, (ink, scales) => drawBounds(ink, scales, sample));
+    view.explainArea(frame, measure, (ink, scales) => drawStudy(ink, scales, sample));
     const text = caption(sample);
     setText(answer, text);
     setText(audible, text);
     previous = sample;
   }
   return {
-    active: () => active,
+    active: () => study !== undefined,
+    productPlace: () => stack && study === "area" ? clock.productPlace(win.scrollY) : undefined,
     paint,
-    open(reduced: boolean) {
-      active = true;
+    open(reduced: boolean, level: Study = "area", product?: unknown) {
+      study = level;
       inquiry.dismiss();
-      article.setAttribute("data-area-study", "");
+      article.dataset["areaStudy"] = study;
+      if (stack) pin.dataset["card"] = study;
+      const nested = study === "seconds";
+      const label = nested ? "Back to the product" : "Back to the minute";
+      const question = nested ? "Why does area give distance?" : "Why is my average falling?";
+      back.textContent = stack ? "← " + question : label;
+      back.setAttribute("aria-label", stack ? label + ". " + question : label);
+      sentences = nested ? copyFor("seconds") : area;
+      detail.replaceChildren(...sentences.map(line => line.p));
       picks.hidden = parentCopy.hidden = true;
       back.hidden = detail.hidden = false;
-      win.scrollTo(0, 0);
-      paint(true, reduced);
-      back.focus({ preventScroll: true });
+      seconds.hidden = true;
+      paint(true, reduced, { product });
+      (product === undefined ? back : seconds).focus({ preventScroll: true });
     },
     close() {
-      active = false;
+      study = undefined;
       article.removeAttribute("data-area-study");
+      delete pin.dataset["card"];
       article.style.removeProperty("--area-travel");
       delete pin.dataset["areaStep"];
       pin.style.removeProperty("--area-cancel");
       picks.hidden = parentCopy.hidden = false;
-      back.hidden = detail.hidden = true;
+      seconds.hidden = back.hidden = detail.hidden = true;
       previous = undefined;
     }
   };

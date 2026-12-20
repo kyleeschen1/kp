@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-watch-placement",
-    title: "Compare three reading orders",
+    id: "kp-watch-cards",
+    title: "Return through two explanations",
     approval: "approved",
-    contractId: "run-contract.kp.watch-placement-20261219",
-    finish: "Compare the same minute with prose above, below or below a persistent question. Stop for a reading choice before stacked explanations.",
+    contractId: "run-contract.kp.watch-cards-20261219",
+    finish: "Read why seconds cancel. Return to the moving product and then to the interrupted minute. Stop for reader judgment.",
     source: { label: "Captions and stacked cards", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Where do you notice the new sentence and still see which second leaves the minute?",
+  nextJudgment: "After the seconds cancel, can you say why the area measures distance and which two seconds the watch compares?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,9 +84,9 @@ export const projectVision: ProjectVision = {
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "running-watch-placement", title: "Compare three reading orders",
-        finish: "Choose a prose position for the same graph, sentences and timing on phone and desktop.",
-        excludes: "Nested explanations before selection, other passages, renderer promotion, publication and claims of learning efficacy.",
+        id: "running-watch-cards", title: "Return through two explanations",
+        finish: "Review two stacked explanations on the watch with prose above and a precise return through both levels.",
+        excludes: "Arbitrary nesting, shared navigation, other passages, publication and claims of learning efficacy.",
         source: { label: "Salience review and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
@@ -1054,6 +1054,13 @@ export const projectVision: ProjectVision = {
       after: "Keep both resolutions and compare the placement of the same prose before trying nested cards.",
       reason: "A paragraph can prepare the eye for a change or explain a graph already in view. A persistent question may help recall or compete for attention.",
       source: { label: "Captions and stacked cards", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "choose-watch-top", on: "2026-12-19",
+      before: "Three positions for the same prose were open for comparison.",
+      after: "Keep prose above the graph. Try two levels of explanation in that reading.",
+      reason: "The author preferred the top text. The next question is whether the reader recognizes the suspended thought after each return.",
+      source: { label: "Return through two levels", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };
