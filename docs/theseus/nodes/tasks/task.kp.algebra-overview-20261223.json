@@ -1,0 +1,99 @@
+{
+  "id": "task.kp.algebra-overview-20261223",
+  "kind": "task",
+  "title": "Distinguish seeing the whole from opening a deeper explanation in Isolate x",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:39.933Z",
+      "notes": "Initial check found a missing explicit return for an offscreen landmark. Repaired before rerun."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x --project chromium",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:40.721Z",
+      "notes": "First focused reference subset exposed an unfocusable incoming tab panel on the first frame. Delay hiding only the outgoing panel. Focused regression passed on rerun."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'isolate-x (overview|reference)'",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:41.273Z",
+      "notes": "Both browsers painted reduced motion at the source as designed. Corrected the new test to check the painted endpoint and then the retained fraction after enabling motion."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'isolate-x overview'",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:41.825Z",
+      "notes": "Four focused checks passed. Paused and reversed from measured title and math poses. Switched slides, resized and toggled reduced motion."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:42.376Z",
+      "notes": "53 reader checks passed."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:42.935Z",
+      "notes": "Scoped TypeScript rerun including the new motion and tests passed."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:43.484Z",
+      "notes": "All 20 passed in Chromium and Firefox including fast keyboard input, exact return, nested balance, repeated equations, narrow screens, scroll positions and interruption. Visual judgment remains open."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:44.037Z",
+      "notes": "76 passed. Preserved the previous completed navigation milestone and sourced the approved overview separately."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:44.584Z",
+      "notes": "The roadmap, strategy and practice thread agree."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'isolate-x reference' --project chromium",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:51.073Z",
+      "notes": "Correction to the earlier Chromium failure entry. This was the exact original filter. The broader Chromium-only suite was not run separately. The full two-browser rerun passed."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'isolate-x (overview|reference keeps)' --project chromium",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:51.644Z",
+      "notes": "Two passed after the incoming keyboard focus repair, followed by the complete green two-browser run."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:51:54.565Z",
+      "notes": "Checked execution records before closing overview."
+    }
+  ]
+}

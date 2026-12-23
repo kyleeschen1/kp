@@ -21,6 +21,14 @@
     button { min-height: 2.75rem; }
     button:first-child { color: var(--rw-in); }
   }
+  /* Only a deeper explanation exposes a second sheet behind it. */
+  &[data-reading-stack][data-card="reference"] {
+    button[data-parent-card] { left: 0; }
+    .rw-group[data-sheet="solve"][inert] {
+      transform: none; opacity: 0; background: var(--color-paper);
+      > * { visibility: visible; }
+    }
+  }
   [data-sheet="reference"] {
     .rw-prompts {
       position: absolute; inset: 0; display: flex; flex-direction: column;
@@ -42,9 +50,20 @@
     }
     label { cursor: pointer; min-height: 2.75rem; box-sizing: border-box; }
     input { accent-color: var(--rw-in); margin: 0; width: 1rem; height: 1rem; }
+    .ix-views { position: relative; overflow: clip; flex: 1; min-height: 0; }
     [role="tabpanel"] {
-      flex: 1; overflow: auto; overscroll-behavior: contain;
+      position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain;
       padding-inline: var(--edge); scroll-padding-block: 5rem 1rem;
+    }
+    [role="tabpanel"][inert] { visibility: hidden; }
+    #ix-outline[inert] { translate: -100% 0; }
+    #ix-table[inert] { translate: 100% 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      /* Incoming rows must accept keyboard focus even on the very first frame. */
+      [role="tabpanel"] {
+        transition: translate 280ms cubic-bezier(.25,.7,.22,1), visibility 0s;
+        &[inert] { transition-delay: 0s, 280ms; }
+      }
     }
     [data-visit], summary {
       text-align: left; width: 100%; min-height: 2.75rem;

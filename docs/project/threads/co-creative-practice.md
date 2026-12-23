@@ -9,6 +9,7 @@ Last Updated: 2026-12-23
 
 [Sections accepted](../reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x).
 [Lesson and Compare](../reviews/2026-12-19-guiding-attention.md#review-lesson-and-compare) checked.
+Review [overview motion](../reviews/2026-12-19-guiding-attention.md#review-overview-motion).
 Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
 and [both returns](../reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Preserve second 72 and the unassisted question.

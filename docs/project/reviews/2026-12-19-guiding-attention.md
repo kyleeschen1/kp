@@ -253,17 +253,18 @@ view, test which frame stays fixed before adding another effect.
 
 ##### First motion proposal for Isolate x
 
-**Proposed · awaiting go** · One reversible presentation change to the
+**Approved 23 December 2026** · One reversible presentation change to the
 existing [algebra reading](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=0.437).
+Execution belongs to `run-contract.kp.algebra-overview-20261223`.
 The earlier [outline experiment](#return-cues-for-other-organizations)
 comes due now. We have a working lift for comparison and three separate
 occurrences of 2ˣ = 16 to test whether the movement tells the truth.
 
-1. **Keep the destination independent of the trip.** Today the
-   [passage](../../../src/tutorial/isolate-x/passage.ts) calls the same
+1. **Keep the destination independent of the trip.** Previously the
+   [passage](../../../src/tutorial/isolate-x/passage.ts) called the same
    [lift](../../../src/tutorial/reading-cards/card-lift.ts) for the
    reference and the balance explanation. The [tabs](../../../src/tutorial/isolate-x/reference-card.ts)
-   switch panels immediately. Leave the nested lift alone. Use the
+   switched panels immediately. Leave the nested lift alone. Use the
    existing score, cue, landing phase, history and clock. The reader
    must still work with instant navigation. Preserve the text alternative.
 2. **Pull back to Lesson.** Let the reading recede slightly inside the
@@ -302,6 +303,35 @@ still return to the same moving x? If the equation competes with the
 title, keep only the title. If the overview is harder to follow than the
 simple lift, retain the baseline. No new page, global motion rules or
 second lesson in this proposal.
+
+##### Review overview motion
+
+23 December 2026 · Candidate for visual judgment. Try these in order,
+including on a phone.
+
+1. At [the subtraction result](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=sixteen&p=1),
+   tap **Exponential equations**. The title should find the section and
+   the equation should shrink into **Cancel the threes**. Try [the same
+   equation later](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=restore&p=1).
+   Does the second landing make **Undo the division** easy to find?
+2. At [the interrupted logarithm](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=0.437),
+   press **C**. Only the heading travels. Switch to **Compare** and back
+   using the tabs or arrow keys. The contents slide sideways within the
+   paper. Try Escape halfway through the opening and check the moving x.
+3. Open [the earlier subtraction](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=subtract&p=0.437)
+   and follow **both sides**. Does the familiar diagonal lift feel like
+   entering a deeper explanation? Which overview was easier to follow,
+   the one with two landmarks or the one with the heading alone?
+
+The [local motion](../../../src/tutorial/isolate-x/overview-motion.ts)
+measures visible endpoints during navigation. A temporary, inert copy
+of the static label or KaTeX carries the eye while both originals are
+suppressed. A hidden or clipped destination gets no traveling copy.
+The tabs retain two laid-out panels with one interactive at a time.
+These costs are local to the reader. No new math player or scroll clock.
+Reduced motion goes directly to the chosen view and keeps the precise
+reading position. Revisit the [simpler lift](#review-lesson-and-compare)
+if the trip draws attention away from the landing.
 
 ##### When to revisit the other movements
 

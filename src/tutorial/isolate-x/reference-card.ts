@@ -17,12 +17,14 @@ export function referenceCard(pin: HTMLElement, entry: Place, current: Place, ch
   paper.innerHTML = `<button type="button" class="rw-card-close" data-study-return aria-label="Close and return to the lesson">×</button>
     <div class="rw-prompts">
       <div role="tablist" aria-label="Find a step">
-        <button role="tab" id="ix-lesson" aria-controls="ix-outline">Lesson</button>
+        <button role="tab" id="ix-lesson" aria-controls="ix-outline"><span>Lesson</span></button>
         <button role="tab" id="ix-compare" aria-controls="ix-table">Compare</button>
       </div>
       <div class="ix-context"></div>
-      <div role="tabpanel" id="ix-outline" aria-labelledby="ix-lesson"></div>
-      <div role="tabpanel" id="ix-table" aria-labelledby="ix-compare"></div>
+      <div class="ix-views">
+        <div role="tabpanel" id="ix-outline" aria-labelledby="ix-lesson"></div>
+        <div role="tabpanel" inert id="ix-table" aria-labelledby="ix-compare"></div>
+      </div>
       <label><input type="checkbox"> Show all worked steps</label>
     </div>`;
   const tabs = [...paper.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
@@ -66,7 +68,8 @@ export function referenceCard(pin: HTMLElement, entry: Place, current: Place, ch
     const group = element("details", outline);
     group.open = steps.includes(model.step);
     const summary = element("summary", group);
-    element("span", summary, "0" + (i + 1) + "  " + title);
+    const name = element("span", summary, "0" + (i + 1) + "  ");
+    element("span", name, title).dataset["chapter"] = steps[0]!.section ?? "linear";
     if (group.open) summary.setAttribute("aria-current", "location");
     math(summary, steps[0]!);
     for (const cue of steps) {
@@ -112,7 +115,8 @@ export function referenceCard(pin: HTMLElement, entry: Place, current: Place, ch
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-selected", String(i === index));
       tab.tabIndex = i === index ? 0 : -1;
-      panels[i]!.hidden = i !== index;
+      // Keep both scrollports laid out. Only the destination can receive input.
+      panels[i]!.inert = i !== index;
     });
     tabs[index]!.focus({ preventScroll: true });
   }

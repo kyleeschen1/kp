@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-algebra-reference",
-    title: "Lesson and Compare in Isolate x",
+    id: "kp-algebra-overview",
+    title: "Moving between a step and the whole",
     approval: "approved",
-    contractId: "run-contract.kp.algebra-reference-20261223",
-    finish: "Review how a reader finds the earlier division by remembering the 16, compares the two outcomes and returns to the interrupted logarithm.",
-    source: { label: "Review Lesson and Compare", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.algebra-overview-20261223",
+    finish: "Review the pullback to Lesson and the lateral slide to Compare alongside the familiar nested explanation in Isolate x.",
+    source: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Should the reading pull back to reveal its outline, with a sideways move to Compare and the existing lift reserved for deeper explanations?",
+  nextJudgment: "Does following the equation into the outline help locate the step, or is the heading alone clearer?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -83,11 +83,11 @@ export const projectVision: ProjectVision = {
       established: "The author accepted the watch stack and the moving section titles in Isolate x. Lesson and Compare received positive feedback. The newcomer reading and evidence of learning remain open.",
       evidence: { label: "Review Lesson and Compare", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
-        authority: "proposed",
+        authority: "approved",
         id: "algebra-overview-motion", title: "Moving between a step and the whole",
         finish: "In Isolate x, distinguish going deeper from seeing the outline and switching to Compare. Return to the exact interrupted step.",
         excludes: "Tool drawers, annotation entry, a new page, changes to the nested lift, wider rollout and efficacy claims.",
-        source: { label: "First motion proposal for Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+        source: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
     {
@@ -1162,6 +1162,13 @@ export const projectVision: ProjectVision = {
       after: "Keep the checked navigation. A proposed visual experiment would pull back to the outline and move sideways between peer views.",
       reason: "The author wants readers to feel the difference between going deeper into a claim and seeing where it fits in the whole.",
       source: { label: "Moving between a step and the whole", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-algebra-overview-motion", on: "2026-12-23",
+      before: "The author liked Lesson and Compare and raised a distinction between opening a deeper explanation and seeing the whole.",
+      after: "The author approved one algebra experiment. Review the title alone at the moving logarithm and the title with the equation at a settled subtraction.",
+      reason: "A settled expression can identify a specific step. Showing a completed equation midway through an operation could reveal an answer too soon.",
+      source: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

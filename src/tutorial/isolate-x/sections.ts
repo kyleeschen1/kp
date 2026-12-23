@@ -61,7 +61,9 @@ export function mountSections(paper: HTMLElement, clock: Clock) {
     const button = doc.createElement("button");
     button.type = "button";
     button.dataset["openLesson"] = "";
-    button.textContent = label;
+    const text = doc.createElement("span");
+    text.textContent = label;
+    button.append(text);
     button.title = "Open Lesson and Compare (C)";
     button.setAttribute("aria-keyshortcuts", "c");
     return button;

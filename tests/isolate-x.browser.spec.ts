@@ -329,6 +329,7 @@ test("isolate-x reference connects two occurrences of 16 and returns to the movi
     await page.screenshot({ path: info.outputPath("outline-" + width + ".png") });
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("tab", { name: "Compare" })).toHaveAttribute("aria-selected", "true");
+    await expect.poll(() => card.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
     await page.screenshot({ path: info.outputPath("compare-" + width + ".png") });
     const panel = page.locator("#ix-table");
     for (const id of ["twice", "sixteen", "eight", "smaller"] as const)
@@ -431,4 +432,98 @@ test("isolate-x reference preserves the reading hold, both claims and browser hi
   await expect(active).toHaveAttribute("data-sheet", "reference");
   await page.goBack();
   await expect(active).toHaveAttribute("data-cue", "power");
+});
+
+test("isolate-x overview carries a settled result and never completes a moving equation", async ({ page }, info) => {
+  const pin = page.locator(".rw-pin");
+  const mark = pin.locator("[data-landmark]");
+  const settle = () => expect.poll(() => pin.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  for (const [cue, p, width] of [["sixteen", "1", 390], ["log", "0.437", 320], ["restore", "1", 920], ["power", "0", 390]] as const) {
+    await page.setViewportSize({ width, height: width === 320 ? 568 : 800 });
+    await open(page, "&cue=" + cue + "&p=" + p);
+    await pin.evaluate(el => {
+      el.querySelector<HTMLButtonElement>('h2:not([hidden]) button')!.click();
+      for (const animation of el.getAnimations({ subtree: true })) animation.pause();
+    });
+    await expect(pin.locator('[data-landmark="title"]')).toHaveText("Exponential equations");
+    await expect(mark).toHaveCount(cue === "log" ? 1 : 2);
+    await expect(pin.locator('#ix-outline [aria-current="step"]')).toHaveAttribute("data-visit", cue);
+    for (const fraction of [.25, .5, .75]) {
+      await pin.evaluate((el, t) => {
+        for (const animation of el.getAnimations({ subtree: true }))
+          animation.currentTime = Number(animation.effect!.getTiming().duration) * t;
+      }, fraction);
+      await page.screenshot({ path: info.outputPath("overview-" + cue + "-" + fraction + ".png") });
+    }
+    // Reverse before the landmark has landed.
+    await page.keyboard.press("Escape");
+    await expect(page.locator(front)).toHaveAttribute("data-cue", cue);
+    await settle();
+    await expect(mark).toHaveCount(0);
+    await expect(page.locator(front)).toHaveAttribute("data-progress", p);
+  }
+});
+
+test("isolate-x overview slides only peer views, preserves each scroll and cancels cleanly", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "&cue=log&p=0.437");
+  const pin = page.locator(".rw-pin");
+  const outline = page.locator("#ix-outline");
+  const table = page.locator("#ix-table");
+  const settle = () => expect.poll(() => pin.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await page.keyboard.press("c");
+  await settle();
+  await page.getByRole("checkbox").check();
+  await outline.locator("summary").first().click();
+  const scrollTop = await outline.evaluate(el => { el.scrollTop = 130; return el.scrollTop; });
+  expect(scrollTop).toBeGreaterThan(0);
+  const tabs = page.getByRole("tablist");
+  const initial = await tabs.boundingBox();
+  await page.getByRole("tab", { name: "Compare" }).focus();
+  const moving = await pin.evaluate(el => {
+    el.querySelector<HTMLButtonElement>("#ix-compare")!.click();
+    const panels = [...el.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    for (const panel of panels) {
+      for (const a of panel.getAnimations()) {
+        a.pause();
+        a.currentTime = Number(a.effect!.getTiming().duration) / 2;
+      }
+    }
+    return panels.map(panel => panel.getBoundingClientRect().left);
+  });
+  expect(moving[0]).toBeLessThan(0);
+  expect(moving[1]).toBeGreaterThan(10);
+  expect(await tabs.boundingBox()).toEqual(initial);
+  await expect(outline).toHaveAttribute("inert", "");
+  await page.keyboard.press("ArrowLeft");
+  await settle();
+  await page.keyboard.press("ArrowRight");
+  await settle();
+  const comparison = await table.evaluate(el => { el.scrollTop = 90; return el.scrollTop; });
+  expect(comparison).toBeGreaterThan(0);
+  await page.keyboard.press("ArrowLeft");
+  await settle();
+  expect(await outline.evaluate(el => el.scrollTop)).toBe(scrollTop);
+  await expect(outline.locator("details[open]")).toHaveCount(2);
+  await expect(page.getByRole("checkbox")).toBeChecked();
+  await page.keyboard.press("ArrowRight");
+  await settle();
+  expect(await table.evaluate(el => el.scrollTop)).toBe(comparison);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(front)).toHaveAttribute("data-progress", "0.437");
+  await settle();
+  await page.keyboard.press("c");
+  await page.setViewportSize({ width: 320, height: 568 });
+  await expect(pin.locator("[data-landmark]")).toHaveCount(0);
+  await expect(page.locator(front)).toHaveAttribute("data-sheet", "reference");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.keyboard.press("ArrowRight");
+  await expect(outline).toHaveAttribute("inert", "");
+  expect(await pin.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await page.keyboard.press("Escape");
+  // Reduced motion paints an endpoint, while history keeps the fractional place.
+  await expect(page.locator(front)).toHaveAttribute("data-progress", "0");
+  await expect(page.locator(front + " [data-live]")).toHaveAttribute("data-live", "source-native");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator(front)).toHaveAttribute("data-progress", "0.437");
 });

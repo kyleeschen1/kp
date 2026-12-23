@@ -1,6 +1,7 @@
 import { cardReturns, centerPaper, enterReading, inlineClaim, retainedCards } from "../reading-cards/stack.ts";
 import { AlgebraGap, lesson, balance, latex, type Cue } from "./score.ts";
 import { lessonClock, type Place } from "./clock.ts";
+import { overviewMotion } from "./overview-motion.ts";
 import { referenceCard } from "./reference-card.ts";
 import { mountSections } from "./sections.ts";
 import { mountEquations } from "./notation.ts";
@@ -113,6 +114,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
   const primary = sheet(pin, lesson, false, signal);
   primary.paper.tabIndex = -1;
   const cards = retainedCards(pin, primary.paper, signal);
+  const overview = overviewMotion(pin, primary.paper, signal);
   let child: ReturnType<typeof sheet> | undefined;
   let front = primary;
   let reference: ReturnType<typeof referenceCard> | undefined;
@@ -184,7 +186,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
     const state = { ...parent(visible), focus, introY: win.scrollY < origin ? win.scrollY : undefined };
     enterReading(history, { url: path, state }, { url: path + "#lesson",
       state: { equation: visible, reference: history.state?.visit?.boundary ?? visible } });
-    cards.lift("reference", restore);
+    navigate();
   }
   function showReference(place: Place) {
     const boundary: Place = history.state?.reference ?? place;
@@ -200,11 +202,11 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
       };
       const visit = { boundary, from: place.cue };
       history.replaceState({ equation: destination, visit }, "", url(destination));
-      cards.lift(undefined, restore);
       if (landing === "both-sides") {
+        restore();
         remember(destination);
         cards.lift("balance", visitBalance);
-      }
+      } else navigate();
     }));
     cards.show([reference.paper], "Close reference", "Back · " + lesson.find(c => c.id === place.cue)!.label);
     article.setAttribute("data-visiting", "");
@@ -322,8 +324,13 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
       cards.lift("balance", visitBalance);
     });
   }, { signal });
-  win.addEventListener("popstate", () => guard(() => {
+  function navigate() {
     const hash = win.location.hash;
-    cards.lift(hash === "#both-sides" ? "balance" : hash === "#lesson" ? "reference" : undefined, restore);
-  }), { signal });
+    if (hash === "#lesson" && !browsing()) {
+      // Finish any departing claim before measuring the reading.
+      cards.lift(undefined, () => overview(true, restore));
+    } else if (browsing() && hash !== "#lesson") overview(false, restore);
+    else cards.lift(hash === "#both-sides" ? "balance" : undefined, restore);
+  }
+  win.addEventListener("popstate", () => guard(navigate), { signal });
 }

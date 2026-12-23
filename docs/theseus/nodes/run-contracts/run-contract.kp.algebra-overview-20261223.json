@@ -1,0 +1,42 @@
+{
+  "id": "run-contract.kp.algebra-overview-20261223",
+  "kind": "run-contract",
+  "title": "Overview motion in Isolate x",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.algebra-overview-20261223.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Approved First motion proposal for Isolate x."
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep isolate-x",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Interactive single reversible presentation change, scoped checks, review and checkpoint."
+  ],
+  "disallowedWork": [
+    "No shared rollout, nested lift changes, new page or tooling. Stop for visual judgment."
+  ],
+  "goal": "Keep a reader oriented when opening Lesson, changing perspective and returning to the exact step.",
+  "target": "task.kp.algebra-overview-20261223",
+  "slices": [
+    {
+      "id": "overview",
+      "title": "Review title, settled equation and sideways tabs in one algebra reader",
+      "summary": "HUMAN_CHECKPOINT. Review the subtraction result traveling into its exact row, the heading alone at the moving logarithm and peer view slides. Preserve the deeper claim lift. No generalization.",
+      "status": "complete"
+    }
+  ]
+}
