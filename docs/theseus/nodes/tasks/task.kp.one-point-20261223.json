@@ -2,7 +2,7 @@
   "id": "task.kp.one-point-20261223",
   "kind": "task",
   "title": "One percentage point in a lifetime",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "sourceRefs": [
     {
@@ -45,6 +45,83 @@
       "scope": "focused",
       "checkedAt": "2026-12-23T22:04:01.596Z",
       "notes": "Checked execution records before closing model."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep one-point --project firefox",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:23:03.304Z",
+      "notes": "Firefox showed the endpoint label crossing the right edge partway into the annual zoom. Keep the label gutter until its ink has retired. Chromium also exposed tight controls at 320px. Both have bounds tests."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:23:05.230Z",
+      "notes": "Indexing mixed frame values as numbers in the new assertion failed. Compare complete handoffs and check the equation step separately."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep one-point",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:23:06.236Z",
+      "notes": "An early arrival of the stationary replacement base contacted departing fraction ink. The compositor refused the scene. Let the fraction leave before introducing the new base. Keep the transit check and assert the base stays below the graph."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep one-point --project chromium",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:23:07.170Z",
+      "notes": "Checked the repaired equation boundary in both directions and reviewed the in-motion base on the smaller viewport."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:23:08.168Z",
+      "notes": "76 checks on strategic projection and source linkage."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:23:09.065Z",
+      "notes": "Roadmap, thread and approved outcome agree. Nested controls parked for the integrated reading."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:24:23.080Z",
+      "notes": "60 reader and model tests. Both routes meet at every handoff. Model checked for all cutoffs and starting incomes."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:24:24.139Z",
+      "notes": "Reader, math and browser cohort including the final entrance schedule."
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test tests/legacy-root-route.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:24:24.854Z",
+      "notes": "Three bootstrap and compatibility checks."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep one-point",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:24:25.489Z",
+      "notes": "Final combined grep also included isolate-x pointing follows and cinematic watch. All 10 passed in Chromium and Firefox. Inspected 320, 390 and desktop captures, including the repaired material transition. Covered precise return and reduced motion, reverse scrubbing, controls, short and text readings. Phone viewport simulation only."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:24:37.469Z",
+      "notes": "Checked execution records before closing encounter."
     }
   ]
 }

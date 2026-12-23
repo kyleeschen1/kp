@@ -1,4 +1,4 @@
-[data-isolate-x] .rw-group {
+:is([data-isolate-x], [data-one-point]) .rw-group {
   &[data-explorable]:not([data-point]) .rw-stage:is([data-nearby], [data-discover]) [data-live] :is([data-kp-semantic-entity-id="base"], [data-kp-semantic-entity-id="unknown"],
     [data-kp-equation-material-semantic-entity-id="base"], [data-kp-equation-material-semantic-entity-id="unknown"]) {
     background: repeating-linear-gradient(to right, var(--color-muted) 0 2px, transparent 2px 4px) left bottom / 100% 1px no-repeat;

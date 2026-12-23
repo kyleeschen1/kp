@@ -576,6 +576,38 @@ output per person of the first within a lifetime? Ask for an estimate.
   under another duration before revealing the result. No empirical
   forecast or policy claim is implied.
 
+###### Review One percentage point
+
+**Local candidate · 23 December.** [Start here](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=one-point).
+Give a newcomer just the instruction to scroll. Pause at ten years and
+ask for a prediction. At the end ask them to describe what happens when
+both countries grow at 2%. Listen for the difference between a fixed
+percentage lead and a widening dollar gap. Record where the explanation
+first needed a narrator. A working interaction alone cannot settle this.
+
+- [Pause during the logarithm](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=one-point&cue=log&p=0.437).
+  Open “logarithm” and close the example with Escape or ×. Does the
+  smaller example help you see why the target here is 2 and the base is r?
+  The same sheet should still hold the exponent in transit.
+- [Change the duration](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=one-point&cue=try).
+  Compare ten and twenty years in both units. Scroll down to match
+  the chosen duration to the exponent. Try doubling the common income.
+  Which part of your prediction survives?
+- [Read the shorter version](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=one-point&route=graphs).
+  Eight of the fourteen steps remain. The annual comparison introduces
+  the threshold directly. Check whether this is a better first encounter.
+
+The authored model, sequence, words, projections and transition choices
+live in `src/tutorial/one-point/`. The graph uses the watch’s Graph2D
+projection. The stack, measured equation surfaces and logarithm motion
+are reused. The detour takes its actual algebra from *Isolate x* with
+a new explanation connecting x to t. The text route and the shorter
+reading use the same source. The browser computes the variations.
+AI assisted development. There is no live generation or evidence yet
+of learning, production cost at scale or readiness for release.
+Roll back the encounter independently by removing its bootstrap route.
+Keep both existing lessons and the checked model. Review this one first.
+
 **When this becomes a candidate for external review**, first check that
 an unprompted visitor can explain what changed. Then show the author
 changing one assumption or explanation once and trace its consequences

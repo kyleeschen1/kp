@@ -7,7 +7,8 @@ import { type logReading, meanings, symbolAnchor, type Point } from "./pointing.
 import "./inspect.css";
 
 export function mountInspection(pin: HTMLElement, signal: AbortSignal, media: MediaQueryList,
-  scene: ReturnType<typeof logReading>, cards: ReturnType<typeof retainedCards>, fail: (cause: unknown) => void) {
+  scene: ReturnType<typeof logReading>, cards: ReturnType<typeof retainedCards>, fail: (cause: unknown) => void,
+  context?: { question: string; copy: string }) {
   const doc = pin.ownerDocument, win = doc.defaultView!;
   const paper = doc.createElement("div");
   paper.className = "rw-group";
@@ -97,8 +98,8 @@ export function mountInspection(pin: HTMLElement, signal: AbortSignal, media: Me
       selected = point;
       paper.dataset["point"] = point;
       title.textContent = meanings[point].title;
-      copy.textContent = meanings[point].copy;
-      cards.show([paper], "Back to the equation", scene.step.label);
+      copy.textContent = context?.copy ?? meanings[point].copy;
+      cards.show([paper], "Back to the equation", context?.question ?? scene.step.label);
       paint(media.matches ? Math.round(p) : p);
       destination = position === 0 ? 1 : 0;
       label();
@@ -129,7 +130,7 @@ export function mountInspection(pin: HTMLElement, signal: AbortSignal, media: Me
       }
       if (media.matches || paper.hidden) return;
       const rect = paper.getBoundingClientRect();
-      const parent = pin.querySelector<HTMLElement>('[data-sheet="solve"]')!;
+      const parent = pin.querySelector<HTMLElement>('[data-depth="0"]')!;
       const anchor = leaving && symbolAnchor(parent.querySelector<HTMLElement>(".rw-stage")!, leaving);
       const box = origin ?? anchor?.mark;
       if (!box) return;

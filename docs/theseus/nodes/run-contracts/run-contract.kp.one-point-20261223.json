@@ -2,7 +2,8 @@
   "id": "run-contract.kp.one-point-20261223",
   "kind": "run-contract",
   "title": "One percentage point",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -40,7 +41,8 @@
     {
       "id": "encounter",
       "title": "Review the complete scroll encounter, reuse and variations",
-      "status": "planned"
+      "summary": "HUMAN_CHECKPOINT. One percentage point connects the scroll comparison, measured equations, algebra return, adjustable duration and two prepared readings. Review the unaided prediction and explanation before promotion. No external release.",
+      "status": "complete"
     }
   ]
 }

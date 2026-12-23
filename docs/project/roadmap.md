@@ -3,9 +3,9 @@
 Last Updated: 2026-12-23
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
-Current Commitment: `kp-algebra-scope`
-Execution Contract: `run-contract.kp.algebra-scope-20261223`
-Next Product Milestone: `algebra-scope`
+Current Commitment: `kp-one-point`
+Execution Contract: `run-contract.kp.one-point-20261223`
+Next Product Milestone: `one-point`
 Milestone Authority: approved
 
 ## Where we are going
@@ -15,7 +15,7 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Recommended next
 
-[Review nested meanings](reviews/2026-12-19-guiding-attention.md#from-the-base-to-the-expression). Keep [newcomer review](reviews/2026-12-19-guiding-attention.md#review-isolate-x) open.
+[Review One percentage point](reviews/2026-12-19-guiding-attention.md#review-one-percentage-point). Keep [newcomer review](reviews/2026-12-19-guiding-attention.md#review-isolate-x) open.
 
 ## Current approved commitment
 

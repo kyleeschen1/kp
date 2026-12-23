@@ -1,0 +1,38 @@
+[data-one-point] .rw-article[data-visiting] > footer { display: none; }
+[data-one-point] .rw-pin[data-reading-stack] [data-sheet=growth] {
+  .rw-prompts { grid-template-rows: 1fr auto; align-self: stretch; padding-top: .6rem; }
+  .rw-cue { grid-area: 2 / 1; }
+  h2 { align-self: start; font-size: var(--kp-document-heading-size, 1.125rem); padding-bottom: .8rem; }
+  .rw-essay-prose > p[data-exchanging] { visibility: inherit; }
+  .rw-stage {
+    --plot-height: clamp(8rem, 24svh, 13rem);
+    --math-height: clamp(6.1rem, 12svh, 6.75rem);
+    position: relative; height: calc(var(--plot-height) + var(--math-height) + 1.25rem);
+  }
+  [data-kp-semantic-entity-id=early] { color: var(--rw-out); }
+  [data-kp-semantic-entity-id=steady], [data-kp-semantic-entity-id=unknown] { color: var(--rw-in); }
+  .rw-expression { font-size: clamp(1.14rem, 5.5cqi, 1.5rem); }
+  .growth-values, .growth-test {
+    position: absolute; inset-inline: 0; top: var(--plot-height); height: var(--math-height);
+    display: grid; align-items: center; justify-content: center;
+  }
+  .growth-values {
+    pointer-events: none; text-align: center;
+    > * { grid-area: 1 / 1; }
+    .kp-focus-deck__annotation { position: static; display: inline; }
+    .growth-pair {
+      display: flex; gap: clamp(1rem, 6cqi, 3rem);
+      .kp-focus-deck__annotation { display: block; color: var(--color-muted); }
+    }
+  }
+  .growth-test {
+    grid-template-columns: min-content min-content minmax(0, 1fr); gap: 0 clamp(.3rem, 2cqi, .75rem); padding-top: .45rem;
+    label { white-space: nowrap; grid-column: span 2; }
+    input { min-width: 0; width: 100%; margin: 0; accent-color: var(--rw-out); min-height: 2rem; }
+    button { border: none; padding: 0; min-height: 2.75rem; background: none; }
+    button[aria-pressed=true] { color: var(--rw-in); text-decoration: underline; text-underline-offset: .24em; }
+    output { justify-self: end; text-align: right; line-height: 1.25; }
+    output span { display: block; }
+    strong { display: inline-block; min-width: 1.3em; text-align: right; font-weight: 500; }
+  }
+}

@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-algebra-scope",
-    title: "From the base to the expression",
+    id: "kp-one-point",
+    title: "One percentage point",
     approval: "approved",
-    contractId: "run-contract.kp.algebra-scope-20261223",
-    finish: "Review switching between the base, operator and whole logarithmic expression in one popup without moving the lesson.",
-    source: { label: "From the base to the expression", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.one-point-20261223",
+    finish: "Review one scroll reading where the same growth comparison drives the graph, algebra, return and counterfactual.",
+    source: { label: "One percentage point", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Can a reader discover the little 2, follow how it contributes to the expression and find it again without losing the question?",
+  nextJudgment: "Can a reader explain unaided why a constant percentage lead can coincide with a growing dollar gap?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,9 +84,9 @@ export const projectVision: ProjectVision = {
       evidence: { label: "A definition beside the mark", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "algebra-scope", title: "From the base to the expression",
-        finish: "Preview and choose three nested meanings on the settled logarithm. Keep the equation still, the popup local and the trace optional.",
-        excludes: "A generic inspector, saved questions, a practice generator, external demonstrations, model calls and efficacy claims.",
+        id: "one-point", title: "One percentage point",
+        finish: "Compare 2% and 3% growth, follow the ratio through the logarithm, then change how long the advantage lasts in two prepared readings.",
+        excludes: "Public release, outreach, application work, live model calls, generalizing the reader and claims about learning.",
         source: { label: "The demo we want", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
@@ -1202,6 +1202,13 @@ export const projectVision: ProjectVision = {
       after: "Review moving between the base, operator and expression in that popup.",
       reason: "Readers can choose the extent of their question without filling the equation with controls.",
       source: { label: "From the base to the expression", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-one-point", on: "2026-12-23",
+      before: "The popup worked for the author. The controls for nested meanings proved unintuitive.",
+      after: "Park those controls and review an economics question across two readings of the same material.",
+      reason: "A prediction about growth gives a newcomer a reason to follow the algebra and return to a changed assumption.",
+      source: { label: "One percentage point", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

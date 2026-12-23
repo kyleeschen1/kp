@@ -93,6 +93,12 @@ async function bootstrap(): Promise<void> {
       // popstate owner. The original tutorial retains its existing studio host.
       const params = new URLSearchParams(window.location.search);
       if (window.location.pathname === "/" && params.get("view") === "ftc-tutorial"
+          && params.get("lesson") === "one-point") {
+        const growth = await import("./tutorial/one-point/entry.ts");
+        registerPagehide(await growth.mountGrowth(root));
+        return;
+      }
+      if (window.location.pathname === "/" && params.get("view") === "ftc-tutorial"
           && params.get("lesson") === "isolate-x") {
         const algebra = await import("./tutorial/isolate-x/entry.ts");
         registerPagehide(await algebra.mountIsolateX(root));

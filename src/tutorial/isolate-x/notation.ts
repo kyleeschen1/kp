@@ -26,7 +26,7 @@ function replacementTravel(tracks: readonly KpNativeKatexPaintMeasuredSceneTrack
 
 const exchangeBoth = (p: number) => interval(p, .34, .66);
 
-function movement(cue: Cue, timing: ReturnType<typeof notationTiming>) {
+export function movement(cue: Cue, timing: ReturnType<typeof notationTiming>) {
   const action = cue.action;
   if (!action) throw new AlgebraGap("invalid-score", "A reading pause cannot own a transition.");
   return createKpNativeKatexTrackProjection({
