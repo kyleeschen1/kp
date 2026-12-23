@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Math layout lab · Kinetic Press</title>
+    <link rel="icon" href="data:,">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="mast"><span>Kinetic Press</span><span>Experiments</span></div>
+        <h1>Math layout lab</h1>
+        <p>One expression, three renderings. Compare the spacing around a sign, the reach of a bracket and the space a missing term leaves behind.</p>
+        <details class="notes">
+          <summary>How to read the comparison</summary>
+          <p>Each row starts from one notation tree. The KP prototype places glyphs and rules in SVG using KaTeX’s font files and metrics. KaTeX renders HTML and MathJax renders SVG in New Computer Modern from the same TeX. All use the selected em size. Differences in letter shapes can come from the fonts.</p>
+          <p>Guides show the baseline and each layout box. The numbers are width, ascent and depth in em, measured after rendering. They describe reserved space, including padding. Overlay places a coral copy of KP at each reference’s left edge and baseline. A missing KP result means this experiment cannot lay out that case.</p>
+        </details>
+      </header>
+      <div class="sticky">
+        <form aria-label="Comparison controls">
+          <div class="styles">
+            <label><input type="radio" name="style" value="display" checked>Display</label>
+            <label><input type="radio" name="style" value="text">Inline</label>
+          </div>
+          <label class="size">Size <input type="range" id="size" min="18" max="44" value="30" step="1"><output for="size">30 px</output></label>
+          <div class="toggles">
+            <label><input type="checkbox" id="guides">Guides</label>
+            <label><input type="checkbox" id="overlay">Overlay KP</label>
+            <label><input type="checkbox" id="source">TeX</label>
+          </div>
+        </form>
+        <div class="columns heading" aria-hidden="true">
+          <span id="count"></span><span>KP prototype</span><span>KaTeX</span><span>MathJax</span>
+        </div>
+      </div>
+      <div id="sheet" aria-busy="true"></div>
+      <div role="status" id="status">Preparing the reference engines…</div>
+      <template id="motion">
+        <details class="motion">
+          <summary>Test the numerator slot</summary>
+          <div class="demo">
+            <div>
+              <h3>Lift first, then close the space</h3>
+              <p>Scrub to <b>Hold</b>. The denominator, bar and neighbors should stay put. Continue to <b>Release</b> and watch the bar contract. This is a KP geometry test. The incomplete fraction is a temporary view.</p>
+            </div>
+            <div class="transport">
+              <div class="motion-ink" role="img" aria-label="The numerator a times b plus c lifts away from a fraction with denominator d plus one."></div>
+              <div class="scrub">
+                <button type="button" class="play">Play</button>
+                <div>
+                  <input type="range" min="0" max="1000" value="0" aria-label="Move the numerator and release space">
+                  <div class="stops">
+                    <button type="button" data-stop="0">Original</button>
+                    <button type="button" data-stop="0.5">Hold</button>
+                    <button type="button" data-stop="1">Release</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slot-checks"></div>
+        </details>
+      </template>
+    </main>
+    <script type="module" src="/src/experiments/math-layout/entry.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "incremental": true,
+    "tsBuildInfoFile": "./tmp/codex/tsbuildinfo/math-layout.tsbuildinfo",
+    "types": ["vite/client", "node"]
+  },
+  "include": [
+    "src/experiments/math-layout", "tests/math-layout*.ts",
+    "vite.math-layout.config.ts", "playwright.math-layout.config.ts"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "run-contract.kp.math-layout-lab",
+  "kind": "run-contract",
+  "title": "Adversarial math layout comparison",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.math-layout-lab.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-23-math-layout-lab.md"
+    }
+  ],
+  "verification": [
+    "npm run test:math-layout",
+    "npm run visual:math-layout",
+    "npm run typecheck:math-layout"
+  ],
+  "allowedWork": [
+    "Isolated local math layout page, dev dependency, measurements and focused checks. Stop at visual review."
+  ],
+  "disallowedWork": [
+    "No production integration, full typesetter, general animation engine or release"
+  ],
+  "goal": "One reviewable local comparison page with real renderings and a reversible slot test",
+  "target": "task.kp.math-layout-lab",
+  "slices": [
+    {
+      "id": "comparison",
+      "title": "Compare layout on desktop and phone",
+      "summary": "Development page and checks delivered. Stop for review of placement and motion.",
+      "status": "complete"
+    }
+  ]
+}

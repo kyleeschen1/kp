@@ -1,0 +1,80 @@
+{
+  "id": "task.kp.math-layout-lab",
+  "kind": "task",
+  "title": "Compare adversarial notation in the KP layout experiment, KaTeX and MathJax",
+  "status": "resolved",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-23-math-layout-lab.md"
+    }
+  ],
+  "dependsOn": {
+    "preferred": [
+      "next-action.kp.semantic-glyph-reconciliation-experiment-v0"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T23:51:37.639Z"
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T23:51:38.185Z"
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T23:51:38.723Z"
+    },
+    {
+      "command": "npm run check:architecture",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-12-23T23:51:39.265Z"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-12-23T23:51:39.803Z"
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "Comparison available for visual review. Two references render every case in both styles. The prototype identifies one bracket limit. Production unchanged."
+  },
+  "expectedLearning": [
+    "Which notation stresses expose placement differences from both reference engines?"
+  ],
+  "allowedWork": [
+    "Single development comparison page, fixtures and checks"
+  ],
+  "disallowedWork": [
+    "Production adoption, publication, or general typesetting"
+  ],
+  "criteria": [
+    {
+      "id": "same-source-real-renderings",
+      "weight": "high"
+    },
+    {
+      "id": "reserved-slot-reversal",
+      "weight": "high"
+    }
+  ]
+}

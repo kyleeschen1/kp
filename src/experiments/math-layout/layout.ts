@@ -1,0 +1,193 @@
+import metricData from "katex/src/fontMetricsData.js";
+import type { CharacterMetricsTuple } from "katex/src/types/fonts.ts";
+import type { Notation } from "./cases.ts";
+
+// All lengths are in em. Positive y runs down from the local baseline.
+// The metrics module contains numbers only. No DOM or rendered TeX is read.
+type Face = "Main-Regular" | "Math-Italic" | "Size1-Regular" | "Size2-Regular" | "Size3-Regular" | "Size4-Regular";
+type Tables = Record<Face, Record<number, CharacterMetricsTuple>>;
+
+// KaTeX ships the metrics as an ES default in a CommonJS package. Bundler
+// and NodeNext consumers can see different module wrappers around the table.
+function fontTables(data: Tables | { default: Tables }): Tables {
+  return "Main-Regular" in data ? data : data.default;
+}
+const metrics = fontTables(metricData);
+type Style = "display" | "text" | "script" | "small";
+const scale = { display: 1, text: 1, script: .7, small: .5 };
+const script = (s: Style) => s === "small" || s === "script" ? "small" : "script";
+const axis = .25;
+export const thickness = .04;
+const sizes: Face[] = ["Main-Regular", "Size1-Regular", "Size2-Regular", "Size3-Regular", "Size4-Regular"];
+
+export type Mark = { id: string; x: number; y: number; size: number } &
+  ({ kind: "glyph"; face: Face; char: string } | { kind: "rule"; width: number });
+export type Box = { width: number; rise: number; depth: number; marks: Mark[] };
+
+export class LayoutGap extends Error {
+  readonly kind = "math-layout-gap";
+  readonly path: string;
+  constructor(path: string, reason: string) {
+    super(reason);
+    this.path = path;
+  }
+}
+
+function glyph(id: string, char: string, face: Face = /[a-z]/i.test(char) ? "Math-Italic" : "Main-Regular") {
+  const m = metrics[face][char.charCodeAt(0)];
+  if (!m) throw new LayoutGap(id, "Missing " + face + " metrics for " + char);
+  const [depth, rise, correction, , advance] = m;
+  const mark: Mark = { kind: "glyph", id, face, char, x: 0, y: 0, size: 1 };
+  return { width: advance + correction, rise, depth, marks: [mark] };
+}
+
+function rule(id: string, width: number): Box {
+  return { width, rise: thickness / 2, depth: thickness / 2,
+    marks: [{ id, kind: "rule", x: 0, y: 0, width, size: 1 }] };
+}
+
+function scaled(box: Box, k: number): Box {
+  if (k === 1) return box;
+  return {
+    width: k * box.width, rise: k * box.rise, depth: k * box.depth,
+    marks: box.marks.map(m => ({ ...m, size: k * m.size, x: k * m.x, y: k * m.y }))
+  };
+}
+
+type Placement = [box: Box, x: number, y: number];
+function pack(width: number, placements: Placement[]): Box {
+  let rise = 0, depth = 0;
+  const marks: Mark[] = [];
+  for (const [box, x, y] of placements) {
+    rise = Math.max(rise, box.rise - y);
+    depth = Math.max(depth, box.depth + y);
+    for (const m of box.marks) marks.push({ ...m, x: x + m.x, y: y + m.y });
+  }
+  return { width, rise, depth, marks };
+}
+
+function sized(id: string, char: string, extent: number): Box {
+  for (const face of sizes) {
+    const candidate = glyph(id, char, face);
+    if (candidate.rise + candidate.depth >= extent) return candidate;
+  }
+  throw new LayoutGap(id, "Unsupported above 3 em. This size needs an assembled delimiter.");
+}
+
+function fenced(id: string, pair: "()" | "[]", inner: Box) {
+  // Balance the fences on the math axis even for an asymmetric body.
+  const span = 2 * Math.max(inner.rise - axis, inner.depth + axis);
+  const extent = Math.max(span * .901, span - .5);
+  const l = sized(id + ".left", pair[0]!, extent), r = sized(id + ".right", pair[1]!, extent);
+  const x = l.width + inner.width;
+  return pack(x + r.width, [[l, 0, 0], [inner, l.width, 0], [r, x, 0]]);
+}
+
+function fraction(id: string, top: Box, bottom: Box, display: boolean) {
+  const w = Math.max(top.width, bottom.width);
+  const gap = thickness * (display ? 3.5 : 1.5);
+  const up = Math.max(display ? .677 : .394, top.depth + axis + gap);
+  const down = Math.max(display ? .686 : .345, bottom.rise - axis + gap);
+  const center = (b: Box) => .12 + (w - b.width) / 2;
+  return pack(w + .24, [[top, center(top), -up], [bottom, center(bottom), down],
+    [rule(id + ".bar", w), .12, -axis]]);
+}
+
+function radical(id: string, body: Box, index: Box | undefined, display: boolean) {
+  const gap = display ? .15 : .08;
+  const hook = sized(id + ".hook", "√", body.rise + body.depth + gap);
+  const extra = hook.rise + hook.depth - body.rise - body.depth - gap;
+  const roof = body.rise + gap + extra / 2;
+  const overhang = index ? Math.max(0, index.width - .52) : 0;
+  const x = overhang + hook.width;
+  const parts: Placement[] = [[hook, overhang, hook.rise - roof], [body, x, 0],
+    [rule(id + ".roof", body.width + .03), x - .03, -roof + thickness / 2]];
+  if (index) parts.push([index, overhang + .52 - index.width, -roof + .38 * (hook.rise + hook.depth)]);
+  return pack(x + body.width, parts);
+}
+
+function scripts(base: Box, sup: Box | undefined, sub: Box | undefined, display: boolean) {
+  const first = base.marks[0];
+  const correction = base.marks.length === 1 && first?.kind === "glyph"
+    ? metrics[first.face][first.char.charCodeAt(0)]![2] : 0;
+  const up = Math.max(display ? .413 : .363, base.rise - .38, (sup?.depth ?? 0) + .11);
+  const down = Math.max(sup ? .247 : .15, base.depth + .05,
+    sup && sub ? sub.rise + sup.depth + .16 - up : 0);
+  const parts: Placement[] = [[base, 0, 0]];
+  if (sup) parts.push([sup, base.width, -up]);
+  if (sub) parts.push([sub, base.width - correction, down]);
+  return pack(base.width + Math.max(sup?.width ?? 0, (sub?.width ?? 0) - correction) + .05, parts);
+}
+
+function matrix(id: string, rows: Box[][]) {
+  const first = rows[0];
+  if (!first?.length || rows.some(r => r.length !== first.length))
+    throw new LayoutGap(id, "Expected a nonempty rectangular matrix.");
+  const widths = first.map((_, j) => Math.max(...rows.map(r => r[j]!.width)));
+  const parts: Placement[] = [];
+  let y = 0;
+  for (const cells of rows) {
+    y += Math.max(.84, ...cells.map(b => b.rise));
+    let x = 0;
+    cells.forEach((b, j) => {
+      parts.push([b, x + (widths[j]! - b.width) / 2, y]);
+      x += widths[j]! + 1;
+    });
+    y += Math.max(.36, ...cells.map(b => b.depth));
+  }
+  const center = y / 2 + axis;
+  const body = pack(widths.reduce((a, b) => a + b + 1), parts.map(([b, x, v]) => [b, x, v - center]));
+  return fenced(id, "[]", { ...body, rise: center, depth: y - center });
+}
+
+function sequence(items: Notation[], style: Style, path: string): Box {
+  const atoms = items.flatMap<Notation>(item => typeof item === "string" ? [...item] : [item]);
+  const parts: Placement[] = [];
+  let x = 0, previous = "start";
+  atoms.forEach((atom, i) => {
+    const id = path + "." + i;
+    const box = typeof atom === "string" ? glyph(id, atom === "-" ? "−" : atom) : layout(atom, style, id);
+    const next = atoms[i + 1];
+    // At a group boundary or after another operator, a sign is unary.
+    const cls = atom === "=" ? "relation" : atom === "(" ? "open" :
+      (atom === "-" || atom === "+") && previous === "ordinary" && next && next !== ")" && next !== "="
+        ? "binary" : typeof atom !== "string" && "sumFrom" in atom ? "operator" : "ordinary";
+    if (i && scale[style] === 1) {
+      const pair = [previous, cls];
+      x += pair.includes("relation") ? 5 / 18 : pair.includes("binary") ? 4 / 18 :
+        pair.includes("operator") ? 3 / 18 : 0;
+    }
+    parts.push([box, x, 0]);
+    x += box.width;
+    previous = cls;
+  });
+  return pack(x, parts);
+}
+
+export function layout(n: Notation, style: Style = "display", path = "root"): Box {
+  const display = style === "display";
+  const child = (name: string, part: Notation, target: Style = style) =>
+    scaled(layout(part, target, path + "." + name), scale[target] / scale[style]);
+  if (typeof n === "string" || "row" in n)
+    return sequence(typeof n === "string" ? [n] : n.row, style, path);
+  if ("numerator" in n) {
+    const inner = display ? "text" : script(style);
+    return fraction(path, child("top", n.numerator, inner), child("bottom", n.denominator, inner), display);
+  }
+  if ("root" in n) return radical(path, child("body", n.root),
+    n.index ? child("index", n.index, "small") : undefined, display);
+  if ("phantom" in n) return { ...child("space", n.phantom), marks: [] };
+  if ("parentheses" in n) return fenced(path, "()", child("inside", n.parentheses));
+  if ("matrix" in n) return matrix(path, n.matrix.map((r, i) =>
+    r.map((cell, j) => child("cell" + i + "." + j, cell, "text"))));
+  if ("base" in n) return scripts(child("base", n.base),
+    n.sup ? child("sup", n.sup, script(style)) : undefined,
+    n.sub ? child("sub", n.sub, script(style)) : undefined, display);
+  const sign = glyph(path + ".sum", "∑", display ? "Size2-Regular" : "Size1-Regular");
+  const upper = child("upper", n.to, script(style)), lower = child("lower", n.sumFrom, script(style));
+  if (!display) return scripts(sign, upper, lower, false);
+  const w = Math.max(upper.width, lower.width, sign.width);
+  return pack(w, [[sign, (w - sign.width) / 2, 0],
+    [upper, (w - upper.width) / 2, -sign.rise - upper.depth - .14],
+    [lower, (w - lower.width) / 2, sign.depth + lower.rise + .17]]);
+}
