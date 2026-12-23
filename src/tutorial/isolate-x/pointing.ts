@@ -1,4 +1,4 @@
-import { AlgebraGap, type Cue, type LessonCue } from "./score.ts";
+import { AlgebraGap, logarithmParts, type Cue, type LessonCue } from "./score.ts";
 
 export const meanings = {
   base: {
@@ -18,6 +18,23 @@ export type Point = keyof typeof meanings;
 export function isPoint(id: unknown): id is Point {
   return id === "base" || id === "unknown";
 }
+
+const scopeReadings = [
+  { id: "base", label: "Base 2", ...meanings.base },
+  { id: "operator", label: "Logarithm to base 2", title: "The operator",
+    detail: "Which power of 2 gives the input?" },
+  { id: "expression", label: "Logarithm of 16 to base 2", title: "The expression",
+    detail: "The input is 16. The power is 4." }
+] as const;
+
+export const logScopes = scopeReadings.map(reading => {
+  const parts = logarithmParts[reading.id];
+  return {
+    ...reading,
+    tex: parts.map(part => typeof part === "string" ? part : part[1]).join(""),
+    members: parts.flatMap(part => typeof part === "string" ? [] : [part[0]])
+  };
+});
 
 // The linear coefficient is also called "base" in the score. Bind the
 // interpretation to this inverse reading and its two neighboring holds.

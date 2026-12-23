@@ -1,8 +1,9 @@
+import { logScope } from "./log-scope.ts";
 import { type Cue } from "./score.ts";
 import { type logReading, meanings, pickSymbol, symbolAnchor, type Point } from "./pointing.ts";
 
 export function symbolNote(paper: HTMLElement, signal: AbortSignal, scene: ReturnType<typeof logReading>,
-  expand: (point: Point, origin: DOMRect) => void) {
+  expand: (point: Point, origin: DOMRect) => void, fail: (cause: unknown) => void) {
   const doc = paper.ownerDocument, win = doc.defaultView!;
   const stage = paper.querySelector<HTMLElement>(".rw-stage")!;
   // The live KaTeX paint changes owners and is aria-hidden. Keep the two
@@ -17,11 +18,16 @@ export function symbolNote(paper: HTMLElement, signal: AbortSignal, scene: Retur
   note.innerHTML = `<p id="ix-definition"><strong></strong> <span></span></p>
     <button type="button" aria-describedby="ix-definition"></button>`;
   const more = note.querySelector("button")!;
+  more.className = "ix-expand";
+  const simple = note.querySelector("p")!;
   const title = note.querySelector("strong")!, definition = note.querySelector("span")!;
+  let scope: ReturnType<typeof logScope> | undefined;
   paper.append(keys, note);
+  let complete = false;
   let current: Point | undefined;
   let hovered: Point | undefined;
   let timer = 0;
+  let cueTimer = 0;
   let returning = false;
   let readingY = win.scrollY;
   const pinned = () => note.hasAttribute("data-pinned");
@@ -40,6 +46,8 @@ export function symbolNote(paper: HTMLElement, signal: AbortSignal, scene: Retur
     const previous = current;
     current = undefined;
     note.hidden = true;
+    scope?.hide();
+    note.removeAttribute("data-scoped");
     note.getAnimations().forEach(animation => animation.cancel());
     note.removeAttribute("data-pinned");
     if (previous) {
@@ -60,8 +68,15 @@ export function symbolNote(paper: HTMLElement, signal: AbortSignal, scene: Retur
     const item = meanings[point];
     title.textContent = item.title + ".";
     definition.textContent = pin ? item.detail : item.hint;
+    const scoped = pin && point === "base" && complete;
+    if (scoped) {
+      try { (scope ??= logScope(stage, note)).show(); } catch (cause) { fail(cause); return; }
+    } else scope?.hide();
+    simple.hidden = scoped;
+    note.toggleAttribute("data-scoped", scoped);
+    more.setAttribute("aria-describedby", scoped ? "ix-reading" : "ix-definition");
     more.hidden = !pin;
-    more.textContent = "Follow " + (point === "base" ? "the 2" : "x") + " ↗";
+    more.textContent = scoped ? "Follow 2 ↗" : "Follow " + (point === "base" ? "the 2" : "x") + " ↗";
     note.toggleAttribute("data-adjacent", anchor.adjacent);
     note.toggleAttribute("data-pinned", pin);
     note.hidden = false;
@@ -104,6 +119,7 @@ export function symbolNote(paper: HTMLElement, signal: AbortSignal, scene: Retur
   stage.addEventListener("pointermove", event => {
     if (keys.hidden || pinned() || event.pointerType !== "mouse" || event.buttons) return;
     const point = pickSymbol(stage, event.clientX, event.clientY);
+    stage.toggleAttribute("data-nearby", true);
     if (hovered === point) return;
     dismiss();
     if (!point) return;
@@ -113,7 +129,10 @@ export function symbolNote(paper: HTMLElement, signal: AbortSignal, scene: Retur
     paper.dataset["point"] = point;
     timer = win.setTimeout(() => show(point, false), 260);
   }, { signal });
-  stage.addEventListener("pointerleave", () => { if (!pinned() && hovered) dismiss(); }, { signal });
+  stage.addEventListener("pointerleave", () => {
+    stage.removeAttribute("data-nearby");
+    if (!pinned() && hovered) dismiss();
+  }, { signal });
   stage.addEventListener("click", event => {
     if (keys.hidden || paper.inert || event.button !== 0) return;
     const point = pickSymbol(stage, event.clientX, event.clientY);
@@ -139,16 +158,33 @@ export function symbolNote(paper: HTMLElement, signal: AbortSignal, scene: Retur
       dismiss();
     }
   }, { passive: true, signal });
-  signal.addEventListener("abort", () => win.clearTimeout(timer), { once: true });
+  function stopDiscovery() {
+    win.clearTimeout(cueTimer);
+    stage.removeAttribute("data-discover");
+  }
+  signal.addEventListener("abort", () => {
+    stopDiscovery();
+    win.clearTimeout(timer);
+  }, { once: true });
 
   return {
     focus, dismiss,
-    reading(cue: Cue, p: number) {
-      const available = scene.position(cue, p) !== undefined;
-      if (available === !keys.hidden) return;
+    reading(cue: Cue, requested: number, shown: number) {
+      // Only seekable occurrences can open a trace. Reduced motion may
+      // show its final notation earlier, but cannot extend the visit.
+      const available = scene.position(cue, requested) !== undefined;
+      const settled = available && scene.position(cue, shown) === 1;
+      if (available === !keys.hidden && complete === settled) return;
+      complete = settled;
       if (!available) {
+        stage.removeAttribute("data-nearby");
         if (keys.contains(doc.activeElement) || note.contains(doc.activeElement)) paper.focus({ preventScroll: true });
         dismiss();
+      }
+      stopDiscovery();
+      if (available && win.matchMedia("(hover: none)").matches) {
+        stage.setAttribute("data-discover", "");
+        cueTimer = win.setTimeout(stopDiscovery, 3200);
       }
       keys.hidden = !available;
       paper.toggleAttribute("data-explorable", available);

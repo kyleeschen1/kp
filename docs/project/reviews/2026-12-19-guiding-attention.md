@@ -435,6 +435,38 @@ The [deeper card](../../../src/tutorial/isolate-x/inspect.ts) retains
 the existing shareable address and renders just the logarithm transition
 on demand. Opening the address directly leaves the trace paused.
 
+##### From the base to the expression
+
+23 December · The author liked the popup and approved the next experiment
+in *Isolate x*. Keep the [popup and card](#a-definition-beside-the-mark).
+Let readers change how much of the mathematics they are asking about,
+without adding controls to the lesson. Start with the base, the logarithm
+operator and the expression including its argument. Preview each extent
+on the actual equation, select to change the explanation in place, then
+return to the part. Try contextual discovery cues on desktop and touch.
+
+Use the same score, native KaTeX and reader. Only offer the enclosing
+levels once the logarithm is present. Keep ordinary scroll, x, the
+optional trace and exact return. Check the local example on phone and
+desktop with keyboard, pointer, touch and reduced motion. One reversible
+change through a visual review. Keep containment distinct from other
+relationships. Revisit sibling navigation, multiple memberships such as
+matrix rows and columns, and inherited explanations after this example.
+
+At [the logarithm](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=1)
+try finding the little 2 without prompting. Select it. Hover across the
+three expressions to preview what each includes, then click or tap one.
+Right and Up widen the selection. Left and Down narrow it. The words
+change on selection while the equation and popup stay still. Does it
+become clear what the operator asks and what supplying 16 tells us?
+**Follow 2** retains the original detour. Scroll to leave the popup.
+
+The [score](../../../src/tutorial/isolate-x/score.ts) supplies both
+the notation and the membership of each group. The [scope control](../../../src/tutorial/isolate-x/log-scope.ts)
+measures that occurrence once when pinned. [During the transformation](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=0.437)
+the individual marks remain available. Compare the temporary touch cue
+with approaching the equation by mouse. Discoverability remains open.
+
 ##### Short term — finish one learner encounter
 
 **When the first pointing interaction is readable**, try [Unroll](#three-ways-back)

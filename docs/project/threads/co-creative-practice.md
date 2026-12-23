@@ -7,7 +7,7 @@ Last Updated: 2026-12-23
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[Review symbol definitions](../reviews/2026-12-19-guiding-attention.md#a-definition-beside-the-mark).
+[Review nested meanings](../reviews/2026-12-19-guiding-attention.md#from-the-base-to-the-expression).
 Accepted [sections](../reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x)
 and [overview motion](../reviews/2026-12-19-guiding-attention.md#review-overview-motion).
 Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)

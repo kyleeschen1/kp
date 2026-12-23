@@ -1,0 +1,42 @@
+{
+  "id": "run-contract.kp.algebra-scope-20261223",
+  "kind": "run-contract",
+  "title": "From the base to the expression",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.algebra-scope-20261223.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Approved scope navigation within the existing algebra popup."
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep isolate-x",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Local Isolate x example, charter principle and checks."
+  ],
+  "disallowedWork": [
+    "No universal hierarchy, other lessons or external work. Stop at visual review."
+  ],
+  "goal": "Let readers explore nested meanings without leaving the equation.",
+  "target": "task.kp.algebra-scope-20261223",
+  "slices": [
+    {
+      "id": "scope",
+      "title": "Review three levels on one logarithm",
+      "summary": "HUMAN_CHECKPOINT. Review the little 2, its operator and the full logarithm within the pinned note. Judge the discovery cue and the ease of moving between scopes. No general rollout.",
+      "status": "complete"
+    }
+  ]
+}

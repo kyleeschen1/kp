@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { entrance, lessonClock } from "../src/tutorial/isolate-x/clock.ts";
-import { logReading } from "../src/tutorial/isolate-x/pointing.ts";
+import { logReading, logScopes } from "../src/tutorial/isolate-x/pointing.ts";
 import { lessonReference } from "../src/tutorial/isolate-x/reference.ts";
 import { AlgebraGap, balance, latex, lesson, partsOf, productLine } from "../src/tutorial/isolate-x/score.ts";
 
@@ -187,4 +187,13 @@ test("a symbol belongs to this reading of the power, not every printed 2", () =>
   }
   assert.throws(() => logReading(lesson.filter(c => c.id !== "name")), AlgebraGap);
   assert.throws(() => logReading(lesson.map(c => c.id === "log" ? { ...c, action: "reset" } : c)), AlgebraGap);
+});
+
+test("logarithm scopes grow by containment and spell the existing right side", () => {
+  assert.deepEqual(logScopes.map(({ id, tex, members }) => [id, tex, members]), [
+    ["base", "2", ["base"]],
+    ["operator", "\\log_{2}", ["log", "base"]],
+    ["expression", "\\log_{2}16", ["log", "base", "remainder"]]
+  ]);
+  assert.equal("x=" + logScopes.at(-1)!.tex, latex("log"));
 });

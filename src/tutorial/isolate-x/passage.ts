@@ -120,7 +120,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
   const overview = overviewMotion(pin, primary.paper, signal);
   const log = logReading(lesson);
   const inspection = mountInspection(pin, signal, media, log, cards, fail);
-  const note = symbolNote(primary.paper, signal, log, (point, origin) => guard(() => inspect(point, origin)));
+  const note = symbolNote(primary.paper, signal, log, (point, origin) => guard(() => inspect(point, origin)), fail);
   let child: ReturnType<typeof sheet> | undefined;
   let front = primary;
   let reference: ReturnType<typeof referenceCard> | undefined;
@@ -165,7 +165,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
     visible = requested;
     y = win.scrollY;
     const p = media.matches ? Math.round(requested.p) : requested.p;
-    if (front === primary) note.reading(row.cue, requested.p);
+    if (front === primary) note.reading(row.cue, requested.p, p);
     front.headings?.paint(front.clock.seek(requested), media.matches);
     front.paint(row.index, p, url(requested) + "#both-sides", cards.back, media.matches ? undefined : prose);
   }

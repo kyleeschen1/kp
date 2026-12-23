@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-algebra-popover",
-    title: "A definition beside the mark",
+    id: "kp-algebra-scope",
+    title: "From the base to the expression",
     approval: "approved",
-    contractId: "run-contract.kp.algebra-popover-20261223",
-    finish: "Review reading a definition beside 2 or x, following the symbol on a stacked card and returning to the same instant.",
-    source: { label: "A definition beside the mark", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.algebra-scope-20261223",
+    finish: "Review switching between the base, operator and whole logarithmic expression in one popup without moving the lesson.",
+    source: { label: "From the base to the expression", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Can a reader recognize a symbol, decide how much explanation to open and keep the original question in mind?",
+  nextJudgment: "Can a reader discover the little 2, follow how it contributes to the expression and find it again without losing the question?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -80,12 +80,12 @@ export const projectVision: ProjectVision = {
     {
       id: "reader", title: "Reader & presentation", horizon: "next",
       destination: "Organized mathematical reference pages reveal relationships among rules. Readers can open a derivation, expand one unfamiliar correspondence between words, symbols and geometry, then return to the same place. Compact figures and fine lines support that experience.",
-      established: "The author particularly liked the persistence across views in Isolate x. The newcomer reading and evidence of learning remain open.",
-      evidence: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
+      established: "The author liked the popup and the persistence across views in Isolate x. The newcomer reading and evidence of learning remain open.",
+      evidence: { label: "A definition beside the mark", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "algebra-popover", title: "A definition beside the mark",
-        finish: "Try a brief definition on hover or focus, pin it with a tap and open the full trace only on request. Preserve normal scrolling and exact return.",
+        id: "algebra-scope", title: "From the base to the expression",
+        finish: "Preview and choose three nested meanings on the settled logarithm. Keep the equation still, the popup local and the trace optional.",
         excludes: "A generic inspector, saved questions, a practice generator, external demonstrations, model calls and efficacy claims.",
         source: { label: "The demo we want", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
@@ -1195,6 +1195,13 @@ export const projectVision: ProjectVision = {
       after: "Try a brief definition near the selected mark with an optional card for its motion.",
       reason: "Keep the original question available while the reader decides whether to explore.",
       source: { label: "A definition beside the mark", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-algebra-scope", on: "2026-12-23",
+      before: "The author liked opening a definition beside the symbol.",
+      after: "Review moving between the base, operator and expression in that popup.",
+      reason: "Readers can choose the extent of their question without filling the equation with controls.",
+      source: { label: "From the base to the expression", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

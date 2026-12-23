@@ -1,0 +1,57 @@
+{
+  "id": "task.kp.algebra-scope-20261223",
+  "kind": "task",
+  "title": "From the base to the logarithm in Isolate x",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:28:19.198Z",
+      "notes": "55 tests including LaTeX spelling and membership of the nested base, operator and expression."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:28:20.254Z",
+      "notes": "Type-checked lesson and scoped tests."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:28:20.804Z",
+      "notes": "76 checks for the linked project vision."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:28:21.579Z",
+      "notes": "Roadmap, charter and active thread remain aligned."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:30:34.194Z",
+      "notes": "36 passed in Chromium and Firefox. Checked range against active ink geometry, stable position, hover preview, selection and dismissal, support for touch and keyboard, reduced motion, text reading and the existing lesson. Physical phone and learner discovery remain untested."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:30:37.686Z",
+      "notes": "Checked execution records before closing scope."
+    }
+  ]
+}

@@ -1,7 +1,16 @@
 [data-isolate-x] .rw-group {
-  &[data-explorable] [data-live] :is([data-kp-semantic-entity-id="base"], [data-kp-semantic-entity-id="unknown"],
+  &[data-explorable]:not([data-point]) .rw-stage:is([data-nearby], [data-discover]) [data-live] :is([data-kp-semantic-entity-id="base"], [data-kp-semantic-entity-id="unknown"],
     [data-kp-equation-material-semantic-entity-id="base"], [data-kp-equation-material-semantic-entity-id="unknown"]) {
     background: repeating-linear-gradient(to right, var(--color-muted) 0 2px, transparent 2px 4px) left bottom / 100% 1px no-repeat;
+  }
+  .ix-field {
+    position: absolute; pointer-events: none; border-radius: .15rem;
+    background: color-mix(in srgb, var(--rw-in) 10%, transparent);
+    box-shadow: 0 2px var(--rw-in);
+    @media (prefers-reduced-motion: no-preference) {
+      transition: left 160ms ease, top 160ms ease, width 160ms ease, height 160ms ease;
+    }
+    @media (forced-colors: active) { outline: 2px solid Highlight; }
   }
   .ix-note {
     position: absolute; z-index: 2; width: max-content; max-width: min(18rem, 100% - 12px);
@@ -16,7 +25,36 @@
       background: var(--color-paper); box-shadow: -1px -1px var(--sheet-line);
     }
     strong { font-weight: var(--kp-document-heading-weight); }
-    button {
+    &[data-scoped]:not([hidden]) {
+      display: grid; width: min(19rem, 100% - 12px); max-width: none;
+      grid-template-columns: 1fr auto; padding: .6rem .75rem .22rem; align-items: center;
+      .ix-readings {
+        display: grid; grid-area: 1 / 1 / 2 / -1;
+        p { grid-area: 1 / 1; }
+        [aria-hidden="true"] { visibility: hidden; }
+      }
+      .ix-path {
+        display: flex; align-items: center; grid-area: 2 / 1;
+        button {
+          position: relative; border: none; background: none; color: inherit;
+          padding: 0 .32rem; min-height: 2.75rem; min-width: 2.5rem;
+          &[aria-checked="true"] { color: var(--rw-in); }
+          &[aria-checked="true"]::after {
+            content: ""; position: absolute; bottom: .1rem; inset-inline: .32rem;
+            border-bottom: 2px solid currentColor;
+          }
+          &:hover { color: var(--rw-in); }
+          &:focus-visible { outline-offset: -2px; }
+          & + button { margin-left: .75rem; }
+          & + button::before {
+            content: "›" / ""; color: var(--color-muted); position: absolute;
+            right: 100%; width: .75rem; top: 50%; transform: translateY(-50%);
+          }
+        }
+      }
+      .ix-expand { grid-area: 2 / 2; margin: 0; min-height: 2.75rem; }
+    }
+    .ix-expand:not([hidden]) {
       display: block; padding: .4rem 0; margin: .2rem 0 -.4rem; border: none;
       color: var(--rw-in); background: none; min-height: 2.5rem;
       text-decoration: underline; text-decoration-color: var(--rw-faint); text-underline-offset: .2em;
@@ -41,7 +79,7 @@
   }
   /* Paint onto the active owner only. An underline remains distinct when
      the selected x is already drawn in the theme's emphasis color. */
-  &[data-point="base"] [data-live] :is([data-kp-semantic-entity-id="base"], [data-kp-equation-material-semantic-entity-id="base"]),
+  &[data-point="base"] .rw-stage:not([data-show-scope]) [data-live] :is([data-kp-semantic-entity-id="base"], [data-kp-equation-material-semantic-entity-id="base"]),
   &[data-point="unknown"] [data-live] :is([data-kp-semantic-entity-id="unknown"], [data-kp-equation-material-semantic-entity-id="unknown"]) {
     @media (forced-colors: active) { outline: 2px solid Highlight; }
     border-radius: .1em;
@@ -50,7 +88,7 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     .ix-note:not([hidden]) { animation: ix-read-symbol 145ms ease-out; }
-    .ix-note[data-pinned] button { animation: ix-read-symbol 170ms ease-out; }
+    .ix-note[data-pinned] :is(.ix-expand, .ix-path) { animation: ix-read-symbol 170ms ease-out; }
   }
   @media (forced-colors: active) {
     .ix-note { outline: 1px solid CanvasText; }

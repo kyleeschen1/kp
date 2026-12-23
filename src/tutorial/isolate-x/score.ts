@@ -45,6 +45,12 @@ export function productLine(lhs: Expression, factors: readonly Expression[]) {
   return { parts: [...lhs, eq, ...parts], factors: { order, count: factors.length } };
 }
 
+// The same parts spell the equation and its nested readings. The operator
+// includes its base, and the complete expression also takes an argument.
+const operator: Expression = [["log", "\\log"], "_{", base, "}"];
+const logarithm: Expression = [...operator, sixteen];
+export const logarithmParts = { base: [base], operator, expression: logarithm } as const;
+
 const lines = {
   factor: [...factor, ...plus, eq, nineteen],
   subtract: subtract(factor),
@@ -59,8 +65,8 @@ const lines = {
   smaller: [...power(x, ["minus-one", "-"], ["one", "1"]), eq, eight],
   count: productLine(raised, ["first", "second", "third", "fourth"].map(id => [[id, "2"]])),
   match: [...raised, eq, ["first", "2"], "^{", four, "}"],
-  log: [x, eq, ["log", "\\log"], "_{", base, "}", sixteen],
-  answer: [x, eq, ["log", "\\log"], "_{", base, "}", sixteen, ["value", "="], four],
+  log: [x, eq, ...logarithm],
+  answer: [x, eq, ...logarithm, ["value", "="], four],
   checkFour: [...power(four), ...plus, eq, nineteen],
   predict: [["new-base", "3"], "^{", x, "}", ["new-plus", "+"], ["five", "5"], ["new-equals", "="], ["new-total", "32"]],
   equal: [["left", "19"], eq, nineteen],

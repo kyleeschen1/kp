@@ -551,6 +551,7 @@ test("isolate-x pointing follows the same 2 and x, then restores the precise occ
     expect(await page.evaluate(() => scrollY)).toBe(before);
     expect(new URL(page.url()).hash).toBe("");
     await expect.poll(() => note.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+    await expect(note.getByRole("radio")).toHaveCount(p === "1" && role === "base" ? 3 : 0);
     const bubble = (await note.boundingBox())!;
     expect(bubble.y).toBeGreaterThan(ink.y + ink.height);
     expect(bubble.y + bubble.height).toBeLessThanOrEqual(height);
@@ -585,7 +586,7 @@ test("isolate-x pointing follows the same 2 and x, then restores the precise occ
 
 test.describe("isolate-x pointing with touch", () => {
   test.use({ hasTouch: true });
-  test("only the indicated marks on the logarithm step respond", async ({ page }) => {
+  test("only the indicated marks on the logarithm step respond", async ({ page }, info) => {
     await page.setViewportSize({ width: 320, height: 568 });
     const card = page.locator(front);
     async function tap(id: string, outside = false) {
@@ -598,6 +599,7 @@ test.describe("isolate-x pointing with touch", () => {
     await expect(card.getByRole("button", { name: "Inspect 2" })).toHaveCount(0);
     await expect(card.locator(".ix-note")).toBeHidden();
     await open(page, "&cue=log&p=1");
+    await expect(card.locator(".rw-stage")).toHaveAttribute("data-discover", "");
     await tap("remainder");
     await tap("base", true);
     await expect(card.locator(".ix-note")).toBeHidden();
@@ -608,8 +610,25 @@ test.describe("isolate-x pointing with touch", () => {
     await tap("base");
     // Locator.tap may scroll a sticky target to the viewport centre,
     // which is a request to dismiss. Tap the actual visible coordinates.
-    const follow = card.locator(".ix-note button");
+    const follow = card.locator(".ix-note .ix-expand");
     await expect.poll(() => follow.evaluate(el => el.parentElement!.getAnimations({ subtree: true }).length)).toBe(0);
+    const path = card.getByRole("radiogroup");
+    const popup = card.locator(".ix-note");
+    const before = (await popup.boundingBox())!;
+    for (const [index, phrase] of [[1, "The operator"], [2, "The expression"], [0, "The base"]] as const) {
+      const option = path.getByRole("radio").nth(index);
+      const box = (await option.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(40);
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(option).toBeChecked();
+      await expect(card.locator('.ix-readings [aria-hidden="false"]')).toContainText(phrase);
+      expect(await popup.boundingBox()).toEqual(before);
+      if (index === 2) {
+        await expect.poll(() => card.locator(".ix-field").evaluate(el => el.getAnimations().length)).toBe(0);
+        await page.screenshot({ path: info.outputPath("scope-touch.png") });
+      }
+    }
+    expect(await popup.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     const link = (await follow.boundingBox())!;
     expect(link.y + link.height).toBeLessThan(568);
     await page.touchscreen.tap(link.x + link.width / 2, link.y + link.height / 2);
@@ -631,7 +650,7 @@ test("isolate-x pointing with keys, direct entry, reduced motion and plain text"
   await control.focus();
   await expect(card.locator(".ix-note")).toContainText("The missing exponent");
   await page.keyboard.press("Enter");
-  await expect(card.locator(".ix-note button")).toBeFocused();
+  await expect(card.locator(".ix-note .ix-expand")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(card.getByRole("button", { name: "Close and return to the equation" })).toBeFocused();
   await expect(card.locator("[data-live]")).toHaveAttribute("data-live", "source-native");
@@ -654,6 +673,7 @@ test("isolate-x pointing with keys, direct entry, reduced motion and plain text"
   await open(page, "&mode=text#log");
   await page.getByText("What does 2 mean here?").click();
   await expect(page.locator("#log details p").first()).toBeVisible();
+  await expect(page.locator("#log details summary annotation")).toHaveText(["\\log_{2}", "\\log_{2}16"]);
   await page.goto(url + "&cue=factor#inspect-base");
   await expect(page.locator(".rw-gap")).toHaveAttribute("data-problem", "invalid-position");
 });
@@ -669,7 +689,7 @@ test("isolate-x pointing restores an ordinary scroll hold even when the trace re
   const before = await read.boundingBox();
   const two = card.getByRole("button", { name: "Inspect 2" });
   await two.press("Enter");
-  await expect(card.locator(".ix-note button")).toBeFocused();
+  await expect(card.locator(".ix-note .ix-expand")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(card.locator("[data-live]")).toHaveAttribute("data-live", "material-scene");
   await card.getByRole("button", { name: /Follow 2 forward/ }).click();
@@ -693,7 +713,7 @@ test("isolate-x pointing previews on dwell and dismisses without taking over rea
   const x = b.x + b.width / 2, y = b.y + b.height / 2;
   await page.mouse.move(x, y);
   await expect(note).toBeVisible();
-  await expect(note.locator("button")).toBeHidden();
+  await expect(note.locator(".ix-expand")).toBeHidden();
   await expect.poll(() => note.evaluate(el => el.getAnimations().length)).toBe(0);
   await page.screenshot({ path: info.outputPath("hover-390.png") });
   await page.mouse.move(10, 10);
@@ -702,7 +722,7 @@ test("isolate-x pointing previews on dwell and dismisses without taking over rea
   await expect(note).toBeVisible();
   await page.mouse.click(x, y);
   await page.mouse.move(10, 10);
-  await expect(note.locator("button")).toBeVisible();
+  await expect(note.locator(".ix-expand")).toBeVisible();
   await expect(note).toContainText("We raise 2 to a power to get 16.");
   await page.keyboard.press("Escape");
   await expect(note).toBeHidden();
@@ -735,4 +755,82 @@ test("isolate-x pointing keeps Follow reachable on a short screen and drops a pe
   await page.mouse.wheel(0, -24);
   await expect(card).not.toHaveAttribute("data-point", /.+/);
   await expect(note).toBeHidden();
+});
+
+test("isolate-x scopes preview a group, commit its meaning and return without moving the original", async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "&cue=log&p=1");
+  const card = page.locator(front);
+  const ink = (id: string) => card.locator('[data-live="target-native"] [data-endpoint="target"] [data-kp-semantic-entity-id="' + id + '"]').first();
+  const base = (await ink("base").boundingBox())!;
+  const op = (await ink("log").boundingBox())!;
+  const input = (await ink("remainder").boundingBox())!;
+  const field = card.locator(".ix-field");
+  const note = card.locator(".ix-note");
+  const radios = note.getByRole("radio");
+  const words = note.locator('.ix-readings [aria-hidden="false"]');
+  const before = await page.evaluate(() => scrollY);
+  await page.mouse.move(2, 2);
+  await expect(ink("base")).toHaveCSS("background-image", "none");
+  await page.mouse.move(base.x, base.y + 15);
+  await expect(ink("base")).toHaveCSS("background-image", /gradient/);
+  await page.mouse.click(base.x + base.width / 2, base.y + base.height / 2);
+  await expect(radios).toHaveCount(3);
+  await expect.poll(() => note.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  const spot = await note.boundingBox();
+  async function checkRange(start: number, end: number) {
+    await expect.poll(async () => {
+      const box = (await field.boundingBox())!;
+      return Math.max(Math.abs(box.x - start), Math.abs(box.x + box.width - end));
+    }).toBeLessThan(1);
+    expect(await ink("base").boundingBox()).toEqual(base);
+    expect(await note.boundingBox()).toEqual(spot);
+    expect(await page.evaluate(() => scrollY)).toBe(before);
+  }
+  await checkRange(base.x, base.x + base.width);
+  const middle = (await radios.nth(1).boundingBox())!;
+  await page.mouse.move(middle.x + 10, middle.y + 10);
+  await checkRange(op.x, base.x + base.width);
+  await expect(words).toContainText("The base");
+  await page.mouse.move(2, 2);
+  await checkRange(base.x, base.x + base.width);
+  await page.mouse.click(middle.x + 10, middle.y + 10);
+  await expect(words).toContainText("The operator");
+  await page.mouse.move(2, 2);
+  await checkRange(op.x, base.x + base.width);
+  await page.screenshot({ path: info.outputPath("scope-operator.png") });
+  await page.keyboard.press("ArrowUp");
+  await expect(radios.nth(2)).toBeFocused();
+  await expect(words).toContainText("The expression");
+  await checkRange(op.x, input.x + input.width);
+  await page.screenshot({ path: info.outputPath("scope-expression.png") });
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowLeft");
+  await expect(radios.first()).toBeChecked();
+  await checkRange(base.x, base.x + base.width);
+  await page.keyboard.press("Escape");
+  await expect(note).toBeHidden();
+  await expect(field).toBeHidden();
+  await expect(card.getByRole("button", { name: "Inspect 2" })).toBeFocused();
+  expect(new URL(page.url()).hash).toBe("");
+});
+
+test("isolate-x scopes respect the displayed endpoint, adjacent hold and reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [where, count] of [["name&p=1", 0], ["log&p=0.437", 0], ["log&p=0.7", 3], ["answer&p=0", 3]] as const) {
+    await open(page, "&cue=" + where);
+    const card = page.locator(front);
+    await card.getByRole("button", { name: "Inspect 2" }).press("Enter");
+    await expect(card.getByRole("radio")).toHaveCount(count);
+    if (count) {
+      await page.keyboard.press("ArrowRight");
+      await expect(card.getByRole("radio").nth(1)).toBeChecked();
+      expect(await card.locator(".ix-field").evaluate(el => el.getAnimations().length)).toBe(0);
+    }
+    await page.keyboard.press("Escape");
+    await expect(card.locator(".ix-note")).toBeHidden();
+  }
+  // A rounded view of the next action is outside the navigable log hold.
+  await open(page, "&cue=answer&p=0.1");
+  await expect(page.locator(front).getByRole("button", { name: "Inspect 2" })).toHaveCount(0);
 });

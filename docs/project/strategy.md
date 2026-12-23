@@ -1,6 +1,6 @@
 # Kinetic Press educational charter
 
-Last Updated: 2026-12-19
+Last Updated: 2026-12-23
 Direction: `authoring-expert-attention-v1`
 
 **Kinetic Press exists to expand the range of mathematical thought in which
@@ -54,13 +54,13 @@ system, reading its notation, choosing a valid operation, estimating and calcula
 
 **Teach the correspondence.** Explain why words, symbols and geometry
 describe the same thing. [Author more detail than you show](reviews/2026-12-19-guiding-attention.md#one-thought-at-a-time).
-Give one thought the context it needs. Help readers compress and expand
-understanding at will.
+Let readers choose their level of detail.
 
-**Design for hermeneutic return.** [Open a part](reviews/2026-12-19-guiding-attention.md#what-to-revisit),
-then reread the whole. Revisit eigenvectors through populations, vibrations
-and random walks. Recover earlier predictions and uncertainties. Preserve
-how an idea grew in someone's life.
+**Design for hermeneutic return.** [Give each part a path to the whole](reviews/2026-12-19-guiding-attention.md#from-the-base-to-the-expression)
+and each whole a path to its parts.
+[Revisit](reviews/2026-12-19-guiding-attention.md#what-to-revisit) eigenvectors through populations,
+vibrations and random walks. Recover earlier predictions and uncertainties.
+Preserve how an idea grew in someone's life.
 
 **Preserve the craft of calculation.** Work by hand to notice patterns,
 judge signs and scale, and find a method's limits. Revisit examples
