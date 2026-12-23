@@ -13,7 +13,7 @@ export const projectVision: ProjectVision = {
     source: { label: "Captions and stacked cards", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Can a newcomer see where the three went and explain what KP made easier?",
+  nextJudgment: "Can a learner explain which operation isolates x and what the animation made easier to see?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,8 +84,8 @@ export const projectVision: ProjectVision = {
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "proposed",
-        id: "algebra-first-encounter", title: "Where did the three go?",
-        finish: "Review a single reversible equation, the missing subtraction step and an unassisted prediction.",
+        id: "algebra-first-encounter", title: "Isolate x",
+        finish: "Review one short example of isolating x and invite the learner to predict the next move.",
         excludes: "A new solver, a general card framework, the longer powers and logarithms journey, publication and efficacy claims.",
         source: { label: "A first encounter with algebra", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
@@ -1089,6 +1089,13 @@ export const projectVision: ProjectVision = {
       after: "Keep the watch for depth. Propose a familiar algebraic rearrangement as a first encounter.",
       reason: "A newcomer struggled to follow the watch. The author recalls immediate recognition from seeing a missing algebra step made visible.",
       source: { label: "What the first encounter should accomplish", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "propose-direct-algebra-opening", on: "2026-12-23",
+      before: "The original proposal asked where a three went during one fractional equation.",
+      after: "Name the skill directly. Consider contrasting an unknown factor with an unknown exponent.",
+      reason: "The author wants immediate practical value for learners with different levels of fluency. The choice of first example remains open.",
+      source: { label: "Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

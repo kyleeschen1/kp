@@ -29,15 +29,49 @@ only see that the symbols changed places. Make that missing operation
 perceptible before introducing a second representation. This gives
 [one thought at a time](#one-thought-at-a-time) a concrete first test.
 
-### One candidate for review
+### Isolate x
 
-1. **Start with the gap.** Show `x/2 + 3 = 7` and ask “Where did the
-   three go?” Let the reader scroll immediately. No introduction to KP,
+**Revision during discussion, 23 December.** The author prefers a direct
+statement of the foundational skill. “Where did the three go?” names a
+possible confusion for us to watch for. It should not be the opening
+pitch. Save more synthetic storytelling for a reader who wants the
+connections. The author suspects exponents and logs may be where familiar
+algebra first becomes opaque. The starting point remains open. The aim
+is to demonstrate value at different levels of fluency.
+
+**Current recommendation to discuss.** Try one short contrast, shown
+sequentially. “Our goal is to isolate x. That means getting x alone on
+one side of the equation.” In `2x + 3 = 19` subtract three on both sides,
+then divide by two. Verify eight. Return to the starting line and raise
+the x to form a *new problem*, `2^x + 3 = 19`. Make the change of problem
+explicit. Subtraction still works. At `2^x = 16`, division would give
+`2^(x−1) = 8`, leaving x in the exponent. Four factors of two give
+sixteen. Read `x = log₂ 16 = 4` as naming the exponent. Let a fluent
+viewer enter at the second problem. Can a first-time viewer explain
+why the second move changed? Keep the same visual and access checks
+as the original candidate below. Review this contrast before adding
+graphs, further examples or a practice system.
+
+**When testing the value of practice**, try one fresh variation before
+promising instant generation. Change one feature at a time, allow a
+prediction and reveal only the requested step. Check every operation,
+the original equation, visual continuity and time to first playable
+frame on a phone. The [generated examples](../../../src/semantic/generated-algebra-tutorial-fixture.ts)
+include parameterized linear solves and integer exponent exercises.
+The [log adapter](../../../src/animation/log-exponent-adapter.ts) uses a
+fixed example. These do not establish instant arbitrary animated solves.
+When a reader sees the exponent by inspection, introduce a nearby
+non-power so the logarithm does work the reader needs.
+
+### Original fractional candidate for comparison
+
+1. **State the goal.** Show `x/2 + 3 = 7` and explain that we want
+   x alone on one side. Let the reader scroll immediately. No introduction to KP,
    mode choice, graph or required detour. Aim for a recognizable insight
    in the first thirty seconds at the viewer's pace. Use the
    [fractional teaching brief](../authoring/fractional-equation-teaching-brief.md)
-   and [checked reading](2026-11-09-fractional-reading.md). This is the
-   assistant's recommended proxy for the remembered demo. The fraction
+   and [checked reading](2026-11-09-fractional-reading.md). This was the
+   assistant's initial proxy for the remembered demo. The fraction
    adds one prerequisite but the existing six operations let us test the
    teaching quickly.
 2. **Expose the usually omitted line.** Keep the original three still.
