@@ -4,8 +4,77 @@
 
 ## A first encounter with algebra
 
-**Proposed · awaiting go** · 23 December 2026 · Author's weekend report
-and subsequent discussion of first impressions, algebra and reusable cards.
+23 December 2026 · Author's weekend report and subsequent discussion
+of first impressions, algebra and reusable cards.
+
+### One card design across lessons
+
+**Committed direction · 23 December 2026.** The author explicitly chose
+the card approach. Previous demos accumulated separate page designs,
+duplicated CSS and scattered design decisions. A new explanation should
+add content to the reader without inventing another webpage style.
+Use the [retained watch cards](#follow-a-claim-into-a-retained-card)
+as the visual and interaction reference, including for the root passage.
+This settles the presentation direction. Implementation awaits approval.
+
+The same paper, typography, palette, margins, corners, shadow, responsive
+geometry and scroll behavior should have one owner. Keep prose above the
+stage, inline entrances, the gentle diagonal lift and the centered resting
+position. A root has no parent question or ×. It scrolls away with the
+document. A nested visit adds the exposed parent question, × and named
+return. Keep the parent mounted and inert during a detour. The author's
+Smalltalk analogy belongs here. The same passage can be entered directly
+or reached from another passage. Its authored identity stays stable and
+the reading position belongs to each visit.
+
+**Review rule for future lessons.** Confirm which existing reader and
+card implementation render the lesson. Open it beside the watch and
+trace both to the same card code and style definitions. A matching
+screenshot alone is insufficient. No new standalone demo page, custom
+header, copied stylesheet, lesson-specific theme or duplicate navigation.
+Allow domain-specific drawing and mathematical motion inside the stage.
+When a new lesson needs a presentation capability, first identify the
+gap in the shared card and test the smallest change with both lessons.
+Preserve text, print and other projections. This decision does not
+require a catalogue migration.
+
+### Proposed delivery
+
+**Proposed · awaiting go.** One algebra passage, one optional detour and
+one familiar reader. The first reuse costs more than copying the watch,
+but the next lesson should have fewer design decisions to make.
+
+1. **Start at the watch.** Its [root](../../../src/tutorial/running-watch/entry.ts)
+   still draws brackets. [Sheet mounting](../../../src/tutorial/running-watch/closer.ts),
+   [paper styles](../../../src/tutorial/running-watch/closer.css) and
+   [motion](../../../src/tutorial/running-watch/card-lift.ts) are local to
+   the watch. Make the top-prose minute use the existing paper surface
+   at rest too. Preserve the mathematics, timing, inspection and both
+   returns. Review this one reversible visual change on desktop and a
+   narrow phone before applying it to algebra.
+2. **Share only what the two passages use.** Move the common card frame,
+   styles and entry/return behavior to one reader implementation. Keep
+   watch calculations, algebra operations and native KaTeX rendering
+   with their existing owners. Use an existing reader entry and a
+   lesson selection or deep link. Check the actual host, equation
+   assets and supported transitions before editing. Surface any missing
+   capability explicitly. No new site or general framework.
+3. **Teach [Isolate x](#isolate-x).** One root card carries both problems
+   in sequence. Reveal the operation on both sides, simplify and check.
+   Label the change of problem before raising x. Give the second problem
+   a direct entry. Link “both sides” to one short explanation of why the
+   step is reversible. Return to the exact equation, progress and focus.
+   Scrolling alone must suffice. End with an unprompted prediction of
+   the next operation. Review before extending to another family.
+4. **Verify the reader and the teaching separately.** Compare watch and
+   algebra on phone and desktop. Check for duplicated page styles,
+   clipping, layout jumps and changes to the original watch. Exercise
+   forward and reverse scroll, rapid reopening, resize, Back, Escape,
+   keyboard focus, deep links, reduced motion and the text reading.
+   Confirm the actual equation endpoints and intermediate operations.
+   Ask a newcomer what changed between the two equations and why
+   division alone no longer isolates x. Preserve the earlier reading
+   and keep the algebra binding removable independently.
 
 ### What the first encounter should accomplish
 
@@ -39,7 +108,7 @@ connections. The author suspects exponents and logs may be where familiar
 algebra first becomes opaque. The starting point remains open. The aim
 is to demonstrate value at different levels of fluency.
 
-**Current recommendation to discuss.** Try one short contrast, shown
+**Recommended example.** Try one short contrast, shown
 sequentially. “Our goal is to isolate x. That means getting x alone on
 one side of the equation.” In `2x + 3 = 19` subtract three on both sides,
 then divide by two. Verify eight. Return to the starting line and raise
@@ -48,8 +117,7 @@ explicit. Subtraction still works. At `2^x = 16`, division would give
 `2^(x−1) = 8`, leaving x in the exponent. Four factors of two give
 sixteen. Read `x = log₂ 16 = 4` as naming the exponent. Let a fluent
 viewer enter at the second problem. Can a first-time viewer explain
-why the second move changed? Keep the same visual and access checks
-as the original candidate below. Review this contrast before adding
+why the second move changed? Review this contrast before adding
 graphs, further examples or a practice system.
 
 **When testing the value of practice**, try one fresh variation before
@@ -60,10 +128,20 @@ frame on a phone. The [generated examples](../../../src/semantic/generated-algeb
 include parameterized linear solves and integer exponent exercises.
 The [log adapter](../../../src/animation/log-exponent-adapter.ts) uses a
 fixed example. These do not establish instant arbitrary animated solves.
-When a reader sees the exponent by inspection, introduce a nearby
-non-power so the logarithm does work the reader needs.
+When a reader sees the exponent by inspection, try `2^x + 3 = 18`.
+Now `x = log₂ 15 ≈ 3.907`. Only then consider a graph and the natural-log
+derivation. When a learner wants more practice, revisit “Another example”,
+“Try one yourself” and “Show a harder version” inside the same card.
+Try `3^(x+2) = 81`, `5^(2x−1) = 125` and `4^(x+1) = 20`. Test whether
+local generation can supply checked moves while an optional assistant
+selects difficulty and explains a misconception. No practice system
+or model call is part of the first showing.
 
 ### Original fractional candidate for comparison
+
+Earlier proposal retained as an alternative if the opening contrast
+proves too demanding. Its reader is evidence for the operations.
+The [card decision](#one-card-design-across-lessons) governs presentation.
 
 1. **State the goal.** Show `x/2 + 3 = 7` and explain that we want
    x alone on one side. Let the reader scroll immediately. No introduction to KP,
@@ -143,12 +221,9 @@ learning or the size of the audience follows from a single showing.
   **When revisiting the watch**, locate the first lost inference among
   speed, accumulation, area, moving windows and comparison. Test it in
   isolation before deciding what to simplify.
-* **When a second lesson needs nested cards**, revisit the author's
-  Smalltalk analogy. Treat the original bracket as a card too. Can the
-  same passage be a root, a child and an exact return destination? Try
-  the same paper, corners, size and shadow, with × and parent question
-  only for children. Let the root scroll away with the document. Preserve
-  the [retained-card experiment](#follow-a-claim-into-a-retained-card).
+* **When extending beyond two lessons**, revisit the
+  [card decision](#one-card-design-across-lessons). Can the same passage
+  be a root, a child and an exact return destination?
   Keep shared authored identity, prose, objects, choreography and references
   separate from presentation and each visit's playhead, history and
   preferences. Test one source as an inline reading, standalone lesson,
@@ -156,7 +231,7 @@ learning or the size of the audience follows from a single showing.
   → matrix product → dot product → projection detour could pressure-test
   opening independently, bookmarking an instant, scheduling, requesting
   examples, inspecting dependencies, deriving, embedding or making a
-  retrieval exercise. Defer a general framework and the watch restyle.
+  retrieval exercise. Defer a general framework.
 
 ## One thought at a time
 
@@ -468,7 +543,8 @@ graph? Compare an underline with a small sheet mark. Delay distinct
 treatments for definitions, inferences, derivations, alternative views,
 inspection and applications until readers need to distinguish them.
 
-**When another passage needs this**, test whether passage, moment, prose,
+**Revisited on 23 December** in the [card decision](#one-card-design-across-lessons).
+When another projection needs this, test whether passage, moment, prose,
 stage, inline reference, stack and return suffice for a textbook, generated
 tutorial, reference or flashcard. Follow the [reference direction](../decisions/2026-11-26-compact-question-led-vignettes.md).
 Measure retained memory before choosing a policy for deeper ancestors.

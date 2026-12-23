@@ -23,9 +23,10 @@ Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.m
 
 ## Named retrieval
 
-- When choosing a flagship, revisit [algebra](../reviews/2026-12-19-guiding-attention.md#a-first-encounter-with-algebra).
+- When adding lessons, revisit [shared cards](../reviews/2026-12-19-guiding-attention.md#one-card-design-across-lessons).
+- Flagship [algebra](../reviews/2026-12-19-guiding-attention.md#isolate-x).
 - When linking symbols, revisit [retained cards](../reviews/2026-12-19-guiding-attention.md#follow-a-claim-into-a-retained-card).
-- When a reader recovers the exact moment but loses the question, revisit [Zoom out](../reviews/2026-12-19-guiding-attention.md#three-ways-back).
+- When readers lose the question, revisit [Zoom out](../reviews/2026-12-19-guiding-attention.md#three-ways-back).
 - **Reference direction:** [organized rules, composable derivations and repeated return](../decisions/2026-11-26-compact-question-led-vignettes.md).
 - **Scroll pacing on phones and embeds:** [fraction diagnosis](../reviews/2026-11-26-fraction-notebook-scroll-diagnosis.md)
   and [viewport-independent cadence](../reviews/2026-11-26-viewport-independent-scroll.md).

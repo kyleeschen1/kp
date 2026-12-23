@@ -15,7 +15,8 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Recommended next
 
-[First encounter with algebra](reviews/2026-12-19-guiding-attention.md#a-first-encounter-with-algebra) · Proposed, awaiting go.
+[Shared cards](reviews/2026-12-19-guiding-attention.md#one-card-design-across-lessons) are settled.
+[Algebra](reviews/2026-12-19-guiding-attention.md#proposed-delivery) awaits go.
 
 ## Current approved commitment
 

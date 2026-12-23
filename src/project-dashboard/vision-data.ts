@@ -85,8 +85,8 @@ export const projectVision: ProjectVision = {
       outcome: {
         authority: "proposed",
         id: "algebra-first-encounter", title: "Isolate x",
-        finish: "Review one short example of isolating x and invite the learner to predict the next move.",
-        excludes: "A new solver, a general card framework, the longer powers and logarithms journey, publication and efficacy claims.",
+        finish: "Review the root watch card, then teach isolating x in that same reader with one inline detour and an exact return.",
+        excludes: "A new page style, copied card code, a general framework, generated practice, publication and efficacy claims.",
         source: { label: "A first encounter with algebra", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
@@ -1096,6 +1096,13 @@ export const projectVision: ProjectVision = {
       after: "Name the skill directly. Consider contrasting an unknown factor with an unknown exponent.",
       reason: "The author wants immediate practical value for learners with different levels of fluency. The choice of first example remains open.",
       source: { label: "Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "commit-to-shared-lesson-cards", on: "2026-12-23",
+      before: "The watch retained its parent sheets. The root bracket and the next lesson's presentation were still open questions.",
+      after: "The author chose the watch card design for root and nested passages across lessons. The algebra implementation remains proposed.",
+      reason: "Separate demo pages multiplied CSS and design choices. New lessons should reuse the same reader and card behavior.",
+      source: { label: "One card design across lessons", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };
