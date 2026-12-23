@@ -8,12 +8,12 @@ export const projectVision: ProjectVision = {
     id: "kp-algebra-cards",
     title: "Isolate x in the same cards as the running watch",
     approval: "approved",
-    contractId: "run-contract.kp.algebra-continuity-20261223",
-    finish: "Review the explanation, subtraction and practice question transitions within the existing algebra card before the newcomer reading.",
-    source: { label: "Review continuity in Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.algebra-sections-20261223",
+    finish: "Review the two roles of x, the gradual product expansion and the handoff to independent practice in the existing algebra card.",
+    source: { label: "Review section changes in Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Can you track the replacement without losing the equation, and tell when the lesson starts a new problem?",
+  nextJudgment: "Do you have time to see what changed about x before solving again, and recognize when to try a new problem yourself?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -1124,6 +1124,13 @@ export const projectVision: ProjectVision = {
       after: "Review ordinary transitions in Isolate x before testing the final question with a newcomer. Broader reuse awaits review.",
       reason: "The author found sudden changes distracting even when the mathematics needed no special choreography.",
       source: { label: "Review continuity in Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-algebra-sections", on: "2026-12-23",
+      before: "The author preferred the smoother replacements. Some signs still flashed and new instructions flowed straight into a new task.",
+      after: "Review the comparison and section headings in Isolate x. Let the score supply factors and the reader time their appearance.",
+      reason: "A change of task deserves a moment of orientation. Authors should be able to specify a product without scheduling each sign.",
+      source: { label: "Review section changes in Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

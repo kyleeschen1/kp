@@ -195,6 +195,43 @@ html:has([data-reading-cards]) {
   .rw-group[data-continue]::after { opacity: var(--continue-opacity, 1); }
 }
 
+/* A reference and the live equation share the same native baseline.
+   Only the historical copy leaves it. Headings stay in document type. */
+[data-isolate-x] [data-sheet="solve"] {
+  .rw-section-titles {
+    position: absolute; inset: 0 var(--edge); pointer-events: none; z-index: 1;
+    h2 {
+      position: absolute; width: max-content; max-width: 100%; margin: 0;
+      font-size: var(--kp-document-heading-size, 1.125rem);
+      line-height: var(--kp-document-heading-leading, 1.3);
+      top: calc(7% + var(--center) * 30%); left: calc(var(--center) * 50%);
+      transform: translateX(calc(var(--center) * -50%)) scale(calc(1 + var(--center) * .25));
+      &[data-section="practice"] { top: calc(7% + var(--center) * 39%); }
+      &[data-section="compare"] {
+        left: 50%; transform: translateX(-50%); text-align: center;
+        font-size: var(--kp-document-title-size, 1.3rem);
+      }
+    }
+  }
+  .rw-prompts { grid-template-rows: 1fr; }
+  .rw-guide { display: grid; align-self: stretch; align-items: end; }
+  .rw-prompts:has([data-section="exponent"]:not([hidden])) .rw-guide:has([data-exchanging]) {
+    mask-image: linear-gradient(transparent 3.5rem, black 5rem);
+  }
+  .rw-stage {
+    --separation: clamp(6.75rem, 16svh, 8.75rem);
+    --label-top: calc(var(--math-height) / 2 - 3.6rem);
+  }
+  .rw-factor-reference {
+    position: absolute; inset: 0; pointer-events: none;
+    translate: 0 calc(-1 * var(--split) * var(--separation));
+  }
+  [data-kp-focus-deck-annotation] {
+    width: 100%; text-align: center; top: var(--label-top);
+    &[data-kp-focus-deck-annotation="factor"] { top: calc(var(--label-top) - var(--separation)); }
+  }
+}
+
 /* With no plot the equation sits just below the prose. Leave room for
    the division rules even when the only ink is a single line. */
 .rw-pin[data-reading-stack] .rw-stage[data-equation-only] {

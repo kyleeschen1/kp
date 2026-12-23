@@ -1,0 +1,64 @@
+{
+  "id": "task.kp.algebra-sections-20261223",
+  "kind": "task",
+  "title": "Help readers distinguish a factor, an exponent and a new task",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T16:14:55.132Z",
+      "notes": "TypeScript reported TS7022 inferring the new test delta. Gave the difference of adjacent opacity samples an explicit numeric type."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T16:14:56.051Z",
+      "notes": "Rechecked the scoped reader and test types after annotating the delta."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T16:14:56.606Z",
+      "notes": "51 checks including occurrence grouping, forward and reverse sequence timing, minimum sign transition, preserved equations and seeks."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T16:14:57.156Z",
+      "notes": "All ten checks passed in Chromium and Firefox. Inspected comparison, product, heading and invitation, including 320px and 390px viewports. Checked reduced motion, text alternative and detour returns. Phone hardware not exercised."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T16:14:57.717Z",
+      "notes": "All 76 checks passed, including review links."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T16:14:58.270Z",
+      "notes": "Roadmap and active thread agree with the section review."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T16:15:07.636Z",
+      "notes": "Checked execution records before closing sections."
+    }
+  ]
+}

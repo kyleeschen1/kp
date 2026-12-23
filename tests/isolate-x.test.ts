@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { lessonClock } from "../src/tutorial/isolate-x/clock.ts";
-import { AlgebraGap, balance, latex, lesson, lines } from "../src/tutorial/isolate-x/score.ts";
+import { entrance, lessonClock } from "../src/tutorial/isolate-x/clock.ts";
+import { AlgebraGap, balance, latex, lesson, partsOf, productLine } from "../src/tutorial/isolate-x/score.ts";
 
 test("each authored operation, check and change of problem has a distinct readable endpoint", () => {
   assert.deepEqual(lesson.map(cue => latex(cue.line)), [
@@ -27,7 +27,7 @@ test("each authored operation, check and change of problem has a distinct readab
         if (i > 0) assert.equal(cue.line, sequence[i - 1]!.line);
       }
       if (cue.claim) assert.equal(cue.copy, cue.claim.join("both sides"));
-      const symbols = lines[cue.line].flatMap(p => typeof p === "string" ? [] : [p[0]]);
+      const symbols = partsOf(cue.line).flatMap(p => typeof p === "string" ? [] : [p[0]]);
       assert.equal(new Set(symbols).size, symbols.length);
     }
   }
@@ -59,13 +59,18 @@ test("the explanation changes only over the shared equation between operations",
   for (const cues of [lesson, balance]) {
     const clock = lessonClock(cues, 568);
     for (const row of clock.rows) {
-      const reading = row.cue.action ? row.start : row.top + clock.readingOffset;
+      const reading = row.start;
       assert.equal(clock.sample(reading).prose, undefined);
       if (!row.index) continue;
+      if (row.cue.section) {
+        assert.equal(clock.sample(row.top).prose, undefined);
+        assert.ok(row.start - row.top >= row.bottom - row.end);
+        continue;
+      }
       const previous = clock.rows[row.index - 1]!;
       assert.equal(clock.sample(row.top).prose?.next, row.index);
       let lastSlide = 0, lastMix = 0;
-      for (let y = previous.bottom - clock.readingOffset; y <= reading; y++) {
+      for (let y = previous.end; y <= reading; y++) {
         const { prose, place } = clock.sample(y);
         if (!prose) continue;
         assert.equal(prose.next, row.index);
@@ -78,6 +83,53 @@ test("the explanation changes only over the shared equation between operations",
         lastMix = prose.mix;
       }
       assert.ok(lastMix > .9 && lastSlide > .9);
+    }
+  }
+});
+
+test("a factor owns all its marks, including its leading multiplication sign", () => {
+  const { factors } = productLine([["lhs", "90"]], [
+    [["a", "10"]], [["b", "3"], "^{", ["square", "2"], "}"]
+  ]);
+  assert.deepEqual([...factors.order], [["a", 0], ["times-b", 1], ["b", 1], ["square", 1]]);
+  assert.throws(() => productLine([], [[["a", "2"]], [["a", "2"]]]), AlgebraGap);
+  assert.throws(() => productLine([], [[["a", "2"]], []]), AlgebraGap);
+});
+
+test("products build and fold by occurrence, with the relation withheld through partial arithmetic", () => {
+  const { rows } = lessonClock(lesson, 568);
+  const build = rows.find(row => row.cue.id === "count")!.timing;
+  const fold = rows.find(row => row.cue.id === "match")!.timing;
+  for (const [timing, ids] of [[build, ["first", "second", "third", "fourth"]],
+    [fold, ["fourth", "third", "second"]]] as const) {
+    const leaving = timing === fold;
+    const starts = ids.map(id => {
+      const change = timing.presence(leaving, id);
+      const dot = id === "first" ? undefined : timing.presence(leaving, "times-" + id);
+      let first = -1, steps = 0;
+      for (let y = 0; y <= timing.duration; y++) {
+        const p = y / timing.duration;
+        const amount = change(p);
+        if (dot) assert.equal(dot(p), amount);
+        if (amount > 0 && amount < 1) {
+          assert.equal(timing.relation!(p), 0);
+          if (first < 0) first = y;
+          steps++;
+        }
+      }
+      assert.ok(steps >= entrance - 1);
+      return first;
+    });
+    assert.ok(starts.every((y, i) => !i || y > starts[i - 1]!));
+    assert.throws(() => timing.presence(leaving, "unbound"), AlgebraGap);
+  }
+  for (const { timing } of rows) {
+    if (!timing.relation) continue;
+    assert.equal(timing.relation(0), 1);
+    assert.equal(timing.relation(1), 1);
+    for (let y = 1; y <= timing.duration; y++) {
+      const delta: number = timing.relation(y / timing.duration) - timing.relation((y - 1) / timing.duration);
+      assert.ok(Math.abs(delta) <= 1.5 / entrance);
     }
   }
 });

@@ -27,7 +27,25 @@ function divide(lhs: Expression): Expression {
     "\\dfrac{", sixteen, "}{", ["divisor-right", "2"], "}"];
 }
 
-export const lines = {
+// A multiplication sign belongs to the factor it introduces. Keep a whole
+// factor together even if its notation has multiple atoms or a script.
+export function productLine(lhs: Expression, factors: readonly Expression[]) {
+  const order = new Map<string, number>();
+  if (factors.length < 2) throw new AlgebraGap("invalid-score", "A product needs at least two factors.");
+  const parts = factors.flatMap((factor, i) => {
+    const head = factor.find(part => typeof part !== "string");
+    if (!head) throw new AlgebraGap("invalid-score", "A factor needs identifiable ink.");
+    const group: Expression = i ? [["times-" + head[0], "\\cdot"], ...factor] : factor;
+    for (const part of group) if (typeof part !== "string") {
+      if (order.has(part[0])) throw new AlgebraGap("invalid-score", "Each factor needs distinct occurrences.");
+      order.set(part[0], i);
+    }
+    return group;
+  });
+  return { parts: [...lhs, eq, ...parts], factors: { order, count: factors.length } };
+}
+
+const lines = {
   factor: [...factor, ...plus, eq, nineteen],
   subtract: subtract(factor),
   twice: [...factor, eq, sixteen],
@@ -39,8 +57,7 @@ export const lines = {
   sixteen: [...raised, eq, sixteen],
   halve: divide(raised),
   smaller: [...power(x, ["minus-one", "-"], ["one", "1"]), eq, eight],
-  count: [...raised, eq, ["first", "2"], times, ["second", "2"], ["again", "\\cdot"],
-    ["third", "2"], ["last", "\\cdot"], ["fourth", "2"]],
+  count: productLine(raised, ["first", "second", "third", "fourth"].map(id => [[id, "2"]])),
   match: [...raised, eq, ["first", "2"], "^{", four, "}"],
   log: [x, eq, ["log", "\\log"], "_{", base, "}", sixteen],
   answer: [x, eq, ["log", "\\log"], "_{", base, "}", sixteen, ["value", "="], four],
@@ -52,16 +69,34 @@ export const lines = {
   balanced: [["remaining", "16"], eq, sixteen],
   undo: [["remaining", "16"], ["add-left", "+"], ["undo-left", "3"], eq, sixteen,
     ["add-right", "+"], ["undo-right", "3"]]
-} as const satisfies Record<string, Expression>;
+} as const satisfies Record<string, Expression | ReturnType<typeof productLine>>;
 
 export type Line = keyof typeof lines;
+export function partsOf(line: Line): Expression {
+  const expression = lines[line];
+  return "parts" in expression ? expression.parts : expression;
+}
+
+export function factorsOf(line: Line) {
+  const expression = lines[line];
+  return "factors" in expression ? expression.factors : undefined;
+}
+
 export function latex(line: Line) {
-  return lines[line].map(part => typeof part === "string" ? part : part[1]).join("");
+  return partsOf(line).map(part => typeof part === "string" ? part : part[1]).join("");
 }
 
 type Action = "balance" | "cancel-sum" | "cancel-factor" | "evaluate-both"
   | "reduce" | "check" | "reset" | "raise" | "expand" | "read-log" | "evaluate" | "new-problem";
+export const sections = {
+  compare: { title: "Two kinds of equations", reference: "factor",
+    before: "x is a factor", after: "x is an exponent" },
+  exponent: { title: "Exponential equations" },
+  practice: { title: "Your turn" }
+} as const;
+
 export type Cue = {
+  section?: keyof typeof sections;
   id: string; copy: string; line: Line; action?: Action; claim?: readonly [string, string];
 };
 const same = (id: string, line: "subtract" | "take", before: string): Cue => ({
@@ -78,8 +113,8 @@ export const lesson: readonly Cue[] = [
   { id: "eight", action: "cancel-factor", line: "eight", copy: "Half of twice our number is the number itself. Half of 16 is 8. We’ve isolated x." },
   { id: "check-eight", action: "check", line: "checkEight", copy: "Check 8 in the original equation. Twice 8 is 16, and adding 3 gives 19." },
   { id: "original", action: "reset", line: "factor", copy: "Here’s the equation we just solved. Notice where x sits. Next to the 2, it tells us what to double." },
-  { id: "raise", action: "raise", line: "power", copy: "Now try a new problem. We’ll change just one thing. Raise the x so it becomes the exponent." },
-  { id: "power", line: "power", copy: "This time, 2 is raised to an unknown power. We still want x alone. For example, a power of 3 would mean multiplying three twos together." },
+  { id: "raise", section: "compare", action: "raise", line: "power", copy: "In the first equation, x is a factor. In the second, x is an exponent." },
+  { id: "power", section: "exponent", line: "power", copy: "Now x is the exponent. For example, if x is 3, we multiply three twos together. We still want to get x alone." },
   same("take", "take", "The last operation is still adding 3. Just as before, subtract 3 from "),
   { id: "sixteen", action: "cancel-sum", line: "sixteen", copy: "The threes cancel on the left, and 19 minus 3 is 16. Which power of 2 gives 16?" },
   { id: "halve", action: "balance", line: "halve", copy: "Last time, we divided by 2. We can still divide both sides by 2. Let’s see what that does." },
@@ -91,7 +126,7 @@ export const lesson: readonly Cue[] = [
   { id: "log", action: "read-log", line: "log", copy: "Read this as “x is the logarithm of 16 to base 2.” The little 2 tells us the base. The logarithm tells us what power of that base gives 16." },
   { id: "answer", action: "evaluate", line: "answer", copy: "We already know that power. The logarithm of 16 to base 2 is 4." },
   { id: "check-four", action: "check", line: "checkFour", copy: "Put 4 back in the exponent. Two to the fourth power is 16. Add 3 and we get 19, just as required." },
-  { id: "predict", action: "new-problem", line: "predict", copy: "Try a new equation. What would you do first? Then how would you get x alone?" }
+  { id: "predict", section: "practice", action: "new-problem", line: "predict", copy: "What would you do first? Then how would you get x alone?" }
 ];
 
 export const balance: readonly Cue[] = [

@@ -1,6 +1,7 @@
 import { cardReturns, centerPaper, enterReading, inlineClaim, retainedCards } from "../reading-cards/stack.ts";
 import { AlgebraGap, lesson, balance, latex, type Cue } from "./score.ts";
 import { lessonClock, type Place } from "./clock.ts";
+import { mountSections } from "./sections.ts";
 import { mountEquations } from "./notation.ts";
 import { renderLatexToHtml } from "../../rendering/katex-adapter.ts";
 
@@ -34,9 +35,10 @@ function sheet(pin: HTMLElement, cues: readonly Cue[], child: boolean, signal: A
     resume.hidden = false;
   }
   pin.append(paper);
-  const notation = mountEquations(paper.querySelector(".rw-notation")!, cues);
-  signal.addEventListener("abort", () => notation.dispose(), { once: true });
   const clock = lessonClock(cues, doc.defaultView!.innerHeight);
+  const headings = child ? undefined : mountSections(paper, clock);
+  const notation = mountEquations(paper.querySelector(".rw-notation")!, clock);
+  signal.addEventListener("abort", () => notation.dispose(), { once: true });
   let pair: { next: number; height: number } | undefined;
   function clearPair() {
     if (!pair) return;
@@ -45,13 +47,13 @@ function sheet(pin: HTMLElement, cues: readonly Cue[], child: boolean, signal: A
       p.removeAttribute("data-exchanging");
       p.style.opacity = p.style.translate = "";
     }
-    paper.style.removeProperty("--continue-opacity");
+    if (child) paper.style.removeProperty("--continue-opacity");
     pair = undefined;
   }
   let active = -1;
   let spoken = "";
   return {
-    paper, clock, notation, paragraphs, clearPair,
+    paper, clock, notation, paragraphs, clearPair, headings,
     paint(index: number, p: number, href: string, back: HTMLElement,
       handoff: ReturnType<typeof clock.sample>["prose"]) {
       const cue = cues[index]!;
@@ -71,7 +73,7 @@ function sheet(pin: HTMLElement, cues: readonly Cue[], child: boolean, signal: A
         paper.dataset["cue"] = cue.id;
       }
       const ending = handoff?.next === cues.length - 1;
-      paper.toggleAttribute("data-continue", ending || index !== cues.length - 1);
+      if (child) paper.toggleAttribute("data-continue", ending || index !== cues.length - 1);
       if (pair?.next !== handoff?.next) clearPair();
       if (handoff) {
         const { next, slide, mix } = handoff;
@@ -138,6 +140,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
     visible = requested;
     y = win.scrollY;
     const p = media.matches ? Math.round(requested.p) : requested.p;
+    front.headings?.paint(front.clock.seek(requested), media.matches);
     front.paint(row.index, p, url(requested) + "#both-sides", cards.back, media.matches ? undefined : prose);
   }
   function focusParent(place: Place) {
@@ -175,7 +178,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
         query.getAll("p").length > 1 || query.get("p")?.trim() === "" || (!target.action && p !== 0))
       throw new AlgebraGap("invalid-position", "This link does not identify an equation in the reading.");
     const offset = state?.cue === cue && state.p === p && Number.isFinite(state.offset)
-      ? state.offset : !target.action && target !== lesson[0] ? primary.clock.readingOffset : 0;
+      ? state.offset : primary.clock.readingOffset(target);
     const place = { cue, p, offset };
     primary.clock.seek(place);
     if (!nested || front === primary) {

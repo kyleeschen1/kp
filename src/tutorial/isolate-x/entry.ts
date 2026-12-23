@@ -2,7 +2,7 @@ import "katex/dist/katex.min.css";
 import "../reading-cards/reader.css";
 import { renderLatexToHtml } from "../../rendering/katex-adapter.ts";
 import { readingHeader } from "../reading-cards/stack.ts";
-import { AlgebraGap, lesson, balance, latex, type Cue } from "./score.ts";
+import { AlgebraGap, lesson, balance, sections, latex, type Cue } from "./score.ts";
 
 const address = "?view=ftc-tutorial&lesson=isolate-x";
 const textAddress = address + "&mode=text";
@@ -10,7 +10,11 @@ const textAddress = address + "&mode=text";
 function textReading() {
   const paragraph = (cue: Cue) => `<p>${cue.copy}</p>${renderLatexToHtml(latex(cue.line),
     { displayMode: true, output: "htmlAndMathml", throwOnError: true })}`;
-  return lesson.map(cue => `<section class="rw-prose" id="${cue.id}">${paragraph(cue)}
+  return lesson.map(cue => `<section class="rw-prose" id="${cue.id}">
+    ${cue.section ? `<h2>${sections[cue.section].title}</h2>` : ""}
+    ${cue.section === "compare" ? renderLatexToHtml(latex(sections.compare.reference),
+      { displayMode: true, output: "htmlAndMathml", throwOnError: true }) : ""}
+    ${paragraph(cue)}
     ${cue.claim ? `<details class="rw-area-note"><summary>Why both sides?</summary>
       ${balance.map(paragraph).join("")}</details>` : ""}</section>`).join("");
 }

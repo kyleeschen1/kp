@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { lessonClock } from "../src/tutorial/isolate-x/clock.ts";
-import { lesson, balance, latex, lines } from "../src/tutorial/isolate-x/score.ts";
+import { lesson, balance, latex, partsOf } from "../src/tutorial/isolate-x/score.ts";
 
 const url = "/?view=ftc-tutorial&lesson=isolate-x";
 const front = ".rw-group:not([inert], [hidden])";
@@ -51,7 +51,7 @@ test("isolate-x reads the actual equation poses and material in both directions"
       const live = active.locator(".rw-scene[data-live]");
       await expect(live).toHaveAttribute("data-live", row.cue.action ? "target-native" : "source-native");
       const pose = live.locator(row.cue.action ? '[data-endpoint="target"]' : '[data-endpoint="source"]');
-      const expected: string[] = lines[row.cue.line].flatMap(part => typeof part === "string" ? [] : [part[0]]);
+      const expected: string[] = partsOf(row.cue.line).flatMap(part => typeof part === "string" ? [] : [part[0]]);
       const owners = await pose.locator("[data-kp-semantic-entity-id]").evaluateAll(els =>
         els.map(el => el.getAttribute("data-kp-semantic-entity-id")).sort());
       if (id === "divide" || id === "halve") expected.push("left-rule", "right-rule");
@@ -142,9 +142,13 @@ test("isolate-x returns to the exact claim through history, resize and reduced m
   await expect(link).toBeFocused();
   await open(page, "&cue=power");
   await expect(active).toHaveAttribute("data-cue", "power");
+  await expect(active.getByRole("heading", { name: "Exponential equations" })).toHaveCSS("opacity", "1");
+  await expect(active.locator(".rw-guide")).toHaveCSS("opacity", "1");
   await page.getByRole("link", { name: "Read as text" }).click();
   await expect(page.locator("[data-isolate-x]")).toHaveAttribute("data-isolate-x", "text");
   await expect(page.locator(".rw-notation")).toHaveCount(0);
+  await expect(page.locator("#raise annotation")).toHaveText([latex("factor"), latex("power")]);
+  await expect(page.locator(".rw-prose h2")).toHaveText(["Two kinds of equations", "Exponential equations", "Your turn"]);
   await expect(page.locator("#answer annotation")).toHaveText(latex("answer"));
   await page.goto(url + "&cue=log&p=2");
   await expect(page.locator(".rw-gap")).toHaveAttribute("data-problem", "invalid-position");
@@ -163,7 +167,7 @@ test("isolate-x continuity survives pausing, reversal and switching cards", asyn
     });
   for (const [cue, p, from, to] of [
     ["twice", .28, "total", "remainder"], ["eight", .28, "remainder", "eight"],
-    ["sixteen", .28, "total", "remainder"], ["predict", .5, "equals", "new-equals"]
+    ["sixteen", .28, "total", "remainder"]
   ] as const) {
     const row = rows.find(r => r.cue.id === cue)!;
     const middle = Math.round(row.start + (row.end - row.start) * p);
@@ -183,6 +187,20 @@ test("isolate-x continuity survives pausing, reversal and switching cards", asyn
     await scroll(page, middle);
     expect(await ink(to)).toEqual(next);
     expect(await ink(from)).toEqual(old);
+  }
+
+  const final = rows.at(-1)!;
+  for (const [id, p, direction] of [["equals", .1, -1], ["new-equals", .76, 1]] as const) {
+    const at = Math.round(final.start + (final.end - final.start) * p);
+    await scroll(page, at);
+    const half = await ink(id);
+    expect(half.opacity).toBeGreaterThan(0);
+    expect(half.opacity).toBeLessThan(1);
+    await scroll(page, at + 1);
+    expect(((await ink(id)).opacity - half.opacity) * direction).toBeGreaterThan(0);
+    await scroll(page, final.end);
+    await scroll(page, at);
+    expect(await ink(id)).toEqual(half);
   }
 
   const seam = rows[1]!.top;
@@ -225,4 +243,72 @@ test("isolate-x continuity survives pausing, reversal and switching cards", asyn
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(copy).toHaveCount(0);
   await expect(card.locator("[data-algebra-cue]:not([inert])")).toHaveCSS("opacity", "1");
+});
+
+test("isolate-x sections keep a reference while the unknown changes roles", async ({ page }, info) => {
+  for (const [width, height] of [[320, 568], [390, 844], [1280, 800]] as const) {
+    await page.setViewportSize({ width, height });
+    await open(page, "&cue=raise&p=0.5");
+    const card = page.locator(front);
+    const { rows } = lessonClock(lesson, height);
+    const row = (id: string) => rows.find(r => r.cue.id === id)!;
+    const contrast = row("raise"), power = row("power"), practice = row("predict");
+    const shot = async (name: string, y: number) => {
+      await scroll(page, Math.round(y));
+      await page.screenshot({ path: info.outputPath(name + "-" + width + ".png") });
+    };
+    const title = card.locator('[data-section="exponent"]');
+    const copy = card.locator(".rw-guide");
+    const example = card.locator(".rw-factor-reference");
+    await shot("two-kinds", contrast.start - 4);
+    await expect(example).toHaveCSS("opacity", "1");
+    await expect(copy).toHaveCSS("opacity", "0");
+    await shot("roles", contrast.end);
+    const factor = example.locator(".katex-html");
+    const live = card.locator('[data-live] [data-endpoint="target"] .katex-html');
+    const above = (await factor.boundingBox())!;
+    const below = (await live.boundingBox())!;
+    expect(above.y + above.height).toBeLessThan(below.y);
+    await expect(factor).toHaveText("2x+3=19");
+    await expect(card.locator("[data-kp-focus-deck-annotation]")).toHaveCount(2);
+    await shot("title", (power.top + power.start) / 2);
+    await expect(example).toHaveCSS("opacity", "0");
+    await expect(title).toHaveCSS("opacity", "1");
+    const mainTitle = await title.elementHandle();
+    const announced = (await title.boundingBox())!;
+    await shot("settled", power.start);
+    expect(await title.evaluate((node, saved) => node === saved, mainTitle)).toBe(true);
+    await expect(copy).toHaveCSS("opacity", "1");
+    const settled = (await title.boundingBox())!;
+    expect(settled.y).toBeLessThan(announced.y);
+    expect(settled.width).toBeLessThan(announced.width);
+    const text = card.locator('[data-algebra-cue="power"]');
+    const paragraph = (await text.boundingBox())!;
+    const equation = (await card.locator('[data-live] [data-endpoint="source"] .katex-html').boundingBox())!;
+    expect(settled.y + settled.height).toBeLessThan(paragraph.y);
+    expect(paragraph.y + paragraph.height).toBeLessThan(equation.y);
+    await shot("into-take", row("take").top - 10);
+    const guide = (await copy.boundingBox())!;
+    expect(guide.y).toBeLessThan(settled.y);
+    await shot("logarithm", row("log").end);
+    await shot("invitation", (practice.start + practice.end) / 2);
+    const ink = card.locator("[data-live] [data-kp-equation-material-owner-id]");
+    expect(await ink.evaluateAll(nodes => nodes.every(node => Number(getComputedStyle(node).opacity) === 0))).toBe(true);
+    await expect(card.getByRole("heading", { name: "Your turn" })).toBeVisible();
+    await expect(copy).toHaveCSS("opacity", "0");
+    await shot("try", practice.end);
+    await expect(copy).toHaveCSS("opacity", "1");
+    await scroll(page, contrast.end);
+    expect(await factor.boundingBox()).toEqual(above);
+    expect(await live.boundingBox()).toEqual(below);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "&cue=predict&p=0.5");
+  const active = page.locator(front);
+  await expect(active.getByRole("heading", { name: "Your turn" })).toHaveCSS("opacity", "1");
+  await expect(active.locator(".rw-stage")).toHaveCSS("opacity", "0");
+  await expect(active.locator("[data-live=material-scene]")).toHaveCount(0);
+  await open(page, "&cue=predict&p=1");
+  await expect(active.locator(".rw-stage")).toHaveCSS("opacity", "1");
+  await expect(active.locator(".rw-guide")).toHaveCSS("opacity", "1");
 });

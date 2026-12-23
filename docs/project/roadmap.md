@@ -4,7 +4,7 @@ Last Updated: 2026-12-23
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
 Current Commitment: `kp-algebra-cards`
-Execution Contract: `run-contract.kp.algebra-continuity-20261223`
+Execution Contract: `run-contract.kp.algebra-sections-20261223`
 Next Product Milestone: `algebra-first-encounter`
 Milestone Authority: approved
 
@@ -15,7 +15,7 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Recommended next
 
-Review [continuity](reviews/2026-12-19-guiding-attention.md#review-continuity-in-isolate-x), then [Isolate x](reviews/2026-12-19-guiding-attention.md#review-isolate-x) with a newcomer.
+Review [section changes](reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x), then [Isolate x](reviews/2026-12-19-guiding-attention.md#review-isolate-x) with a newcomer.
 
 ## Current approved commitment
 

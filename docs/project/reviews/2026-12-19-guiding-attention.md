@@ -96,6 +96,43 @@ The card styling, placement and checks can be reverted together without
 touching the watch score, native notation, scroll cadence or saved links.
 Use `npm run visual:running-watch -- --grep essay` for the focused check.
 
+### Review section changes in Isolate x
+
+**Approved trial · 23 December 2026 · `run-contract.kp.algebra-sections-20261223`.**
+The author preferred the smoother exchanges. Some marks still seemed
+instantaneous and new instructions ran straight into new mathematics.
+Borrow two things from slideshows. Build a sequence in reading order.
+Give the learner a moment to recognize when the task changes.
+
+1. [Return to the first equation](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=original&p=1).
+   Scroll until the two equations are visible. Can you tell which role
+   changed? [Pause with both labels](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=raise&p=1),
+   then watch the lower equation stay put. The title settles above the
+   next explanation. Is there enough time to read before subtracting?
+2. [Build the product](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=count&p=0).
+   Scroll in both directions. Can you count the factors without having
+   to follow the dots separately? Continue to the power notation.
+3. [Finish the check](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=check-four&p=1).
+   The old equation leaves before [Your turn](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=predict&p=0.5)
+   takes the stage. The new problem arrives before the prompt. Can you
+   identify which question is yours without being given a solving hint?
+
+The [score](../../../src/tutorial/isolate-x/score.ts) supplies ordered
+factors and section intent. The [clock](../../../src/tutorial/isolate-x/clock.ts)
+gives a factor and its leading sign one entrance and gives a rebuilt
+relation room to leave and return. Longer products get more scroll
+distance. A fast gesture can still skip intermediate frames. The
+[section treatment](../../../src/tutorial/isolate-x/sections.ts) retains
+the heading and a separately identified reference on the existing card.
+The [text reading](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&mode=text#raise)
+keeps the headings and the comparison.
+
+Review this as one reversible algebra change. Preserve the original math,
+native endpoints, reader controls, detour and watch. Confirm the reading
+with a newcomer before extending the lesson. Before sharing the treatment,
+test another structure, such as a sum of compound terms. A heading could
+later be the same destination in a table of contents or a bookmark.
+
 ### Review continuity in Isolate x
 
 **Approved trial · 23 December 2026 · `run-contract.kp.algebra-continuity-20261223`.**
@@ -111,8 +148,9 @@ the existing paths for the base and exponent, and the scroll distances.
    Follow 19 − 3 into 16 before the left side closes up. Compare
    [the fraction](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=eight&p=0.28).
    Can you read the answer without mistaking the outgoing ink for another term?
-3. [Reverse into the final check](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=predict&p=0.5).
-   Does the last question feel independent even while both lines are visible?
+3. The first trial exchanged two full equations at once. The
+   [section trial](#review-section-changes-in-isolate-x) separates them
+   so the learner can recognize the switch to independent work.
 
 Review before reusing. The rollback unit is the algebra exchange and
 its scoped card styles. Leave the watch alone. If these transitions feel

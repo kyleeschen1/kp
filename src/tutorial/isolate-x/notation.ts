@@ -4,8 +4,8 @@ import { planKpEquationMotionPathBetweenPoints } from "../../rendering/equation-
 import type { KpEquationLayoutRect } from "../../rendering/equation-layout-types.ts";
 import { renderCardFormula } from "../reading-cards/formula.ts";
 import { mountCardNotation } from "../reading-cards/native.ts";
-import { AlgebraGap, lines, type Cue } from "./score.ts";
-import { interval } from "./clock.ts";
+import { AlgebraGap, partsOf, type Cue, type Line } from "./score.ts";
+import { interval, practiceWindow, type lessonClock, type notationTiming } from "./clock.ts";
 
 const center = (r: KpEquationLayoutRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
 
@@ -24,10 +24,9 @@ function replacementTravel(tracks: readonly KpNativeKatexPaintMeasuredSceneTrack
   return 1.35 * (downward ? bottom(incoming) - top(outgoing) : top(incoming) - bottom(outgoing));
 }
 
-const exchangeQuestion = (p: number) => interval(p, .16, .84);
 const exchangeBoth = (p: number) => interval(p, .34, .66);
 
-function movement(cue: Cue) {
+function movement(cue: Cue, timing: ReturnType<typeof notationTiming>) {
   const action = cue.action;
   if (!action) throw new AlgebraGap("invalid-score", "A reading pause cannot own a transition.");
   return createKpNativeKatexTrackProjection({
@@ -52,8 +51,10 @@ function movement(cue: Cue) {
         if (track.lifecycle === "eliminate" || track.lifecycle === "introduce") {
           const leaving = track.lifecycle === "eliminate";
           if (question) {
-            // Complementary easing leaves the two lines a constant distance
-            // apart, including when a reader stops halfway or scrolls back.
+            // Leave the stage empty for the invitation between problems.
+            // Never present the completed check as the learner's assignment.
+            const exchangeQuestion = leaving ? (p: number) => interval(p, 0, practiceWindow.withdraw)
+              : (p: number) => interval(p, practiceWindow.introduce, practiceWindow.settled);
             const shift = (r: KpEquationLayoutRect) => ({ ...r, top: r.top + (leaving ? travel : -travel) });
             return {
               ...track, ...(leaving
@@ -92,11 +93,8 @@ function movement(cue: Cue) {
               sampleProgress: (p: number) => arithmetic ? interval(p, .1, .5) : interval(p, .02, .24),
               sampleOpacityProgress: arithmetic ? exchangeBoth : (p: number) => interval(p, .16, .4) };
           }
-          const stagger = action === "expand" && !leaving
-            ? ["first", "times", "second", "again", "third", "last", "fourth"].indexOf(to ?? "") : -1;
-          const start = leaving ? .06 : stagger >= 0 ? .42 + .065 * stagger : action === "balance" ? .52 : .69;
           return { ...track, opacityScheduleAuthority: "semantic-choreography",
-            sampleOpacityProgress: (p: number) => interval(p, start, start + (stagger >= 0 ? .14 : .22)) };
+            sampleOpacityProgress: timing.presence(leaving, leaving ? from : to) };
         }
         const moving = cancelSum || cancelFactor ? [.55, .94] as const
           : action === "balance" ? [0, .5] as const
@@ -112,35 +110,41 @@ function movement(cue: Cue) {
         }).selected;
         // Preserve the relation through paired operations and the single
         // role change. Withhold it when operands are being rebuilt.
-        if (from === "equals" && to === "equals" && !arithmetic && !cancelSum && !cancelFactor &&
-            action !== "balance" && action !== "raise" && action !== "evaluate")
-          return { ...track, motionPath,
-          samplePaintPresence: (p: number) => 1 - interval(p, 0, .07) + interval(p, .92, .99) };
+        if (from === "equals" && to === "equals" && timing.relation)
+          return { ...track, motionPath, sampleProgress: timing.body, samplePaintPresence: timing.relation };
         if (path !== "direct") return { ...track, motionPath,
           motionPathSampling: "canonical-clearance-lane",
-          sampleProgress: (p: number) => interval(p, .07, .74) };
-        return { ...track, motionPath, sampleProgress: (p: number) => interval(p, moving[0], moving[1]) };
+          sampleProgress: (p: number) => interval(timing.body(p), .07, .74) };
+        return { ...track, motionPath, sampleProgress: (p: number) => interval(timing.body(p), moving[0], moving[1]) };
       });
     }
   });
 }
 
-export function mountEquations(surface: HTMLElement, cues: readonly Cue[]) {
+export function drawLine(root: HTMLElement, line: Line, namespace: string) {
+  const bars = line === "divide" || line === "halve" ? ["left-rule", "right-rule"] : undefined;
+  renderCardFormula(root, [{ parts: partsOf(line) }], namespace, AlgebraGap, bars);
+  for (const symbol of root.querySelectorAll<HTMLElement>("[data-kp-semantic-entity-id]")) {
+    const id = symbol.dataset["kpSemanticEntityId"]!;
+    if (id === "unknown") symbol.dataset["cardInk"] = "variable";
+    else if (operation.has(id)) symbol.dataset["cardInk"] = "operation";
+  }
+}
+
+export function mountEquations(surface: HTMLElement, clock: ReturnType<typeof lessonClock>) {
+  const cues = clock.rows.map(row => row.cue);
   const steps = new Map(cues.flatMap((cue, i) => cue.action ? [[cue.id, i] as const] : []));
   const notation = mountCardNotation(surface, {
     namespace: "isolate." + cues[0]!.id, steps: new Set(steps.keys()), Gap: AlgebraGap,
     pose(root, id, endpoint) {
       const i = steps.get(id)!;
       const line = cues[i - 1 + endpoint]!.line;
-      const bars = line === "divide" || line === "halve" ? ["left-rule", "right-rule"] : undefined;
-      renderCardFormula(root, [{ parts: lines[line] }], "isolate", AlgebraGap, bars);
-      for (const symbol of root.querySelectorAll<HTMLElement>("[data-kp-semantic-entity-id]")) {
-        const id = symbol.dataset["kpSemanticEntityId"]!;
-        if (id === "unknown") symbol.dataset["cardInk"] = "variable";
-        else if (operation.has(id)) symbol.dataset["cardInk"] = "operation";
-      }
+      drawLine(root, line, "isolate");
     },
-    motion(id) { return { trackProjection: movement(cues[steps.get(id)!]!), relations: [] }; }
+    motion(id) {
+      const { cue, timing } = clock.rows[steps.get(id)!]!;
+      return { trackProjection: movement(cue, timing), relations: [] };
+    }
   });
   return {
     ...notation,
