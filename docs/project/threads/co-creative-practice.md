@@ -7,9 +7,8 @@ Last Updated: 2026-12-23
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[Sections accepted](../reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x).
-[Lesson and Compare](../reviews/2026-12-19-guiding-attention.md#review-lesson-and-compare) checked.
-Review [overview motion](../reviews/2026-12-19-guiding-attention.md#review-overview-motion).
+Accepted [sections](../reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x)
+and [overview motion](../reviews/2026-12-19-guiding-attention.md#review-overview-motion).
 Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
 and [both returns](../reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Preserve second 72 and the unassisted question.
@@ -25,7 +24,7 @@ Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.m
 ## Named retrieval
 
 - When adding lessons, revisit [shared cards](../reviews/2026-12-19-guiding-attention.md#one-card-design-across-lessons).
-- Flagship [algebra](../reviews/2026-12-19-guiding-attention.md#isolate-x).
+- When planning demos or funding, revisit [algebra](../reviews/2026-12-19-guiding-attention.md#isolate-x), [pointing](../reviews/2026-12-19-guiding-attention.md#the-demo-we-want) and [Emergent Ventures](../reviews/2026-12-19-guiding-attention.md#a-demonstration-for-emergent-ventures).
 - When changing navigation, tools or annotations, revisit [card motion](../reviews/2026-12-19-guiding-attention.md#moving-between-a-step-and-the-whole).
 - Glossaries and review · [many TOCs](../reviews/2026-12-19-guiding-attention.md#many-tables-of-contents-for-one-moment).
 - When linking symbols, revisit [retained cards](../reviews/2026-12-19-guiding-attention.md#follow-a-claim-into-a-retained-card).
@@ -80,10 +79,8 @@ Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.m
   Working manuscript, bounded revision command and preserved version-1 reader.
   [Trial evidence](../reviews/2026-11-09-fractional-reading.md) separates support
   engineering, source-only revision, automated preservation and editorial judgment.
-- **Parallel ownership:** [parallel-development skill](../../../.agents/skills/kp-parallel-development/SKILL.md).
-  Coordinate boundaries; preserve other checkouts and UI ownership.
-- **Vocabulary:** [system terms](../principles/system-vocabulary.md) and
-  [passage terms](../principles/motion-passage-vocabulary.md).
+- [Parallel development](../../../.agents/skills/kp-parallel-development/SKILL.md). Preserve checkout and UI ownership.
+- [System](../principles/system-vocabulary.md) and [passage](../principles/motion-passage-vocabulary.md) vocabulary.
 - **Earlier practice rationale:** [October practice decision](../decisions/2026-10-28-co-creative-practice-priority.md).
   Retained aspiration, with authoring now the first product center.
 - **Historical commitments:** [prior thread](co-creative-practice.history-2026-11-08.md).

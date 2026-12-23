@@ -333,6 +333,178 @@ Reduced motion goes directly to the chosen view and keeps the precise
 reading position. Revisit the [simpler lift](#review-lesson-and-compare)
 if the trip draws attention away from the landing.
 
+#### The demo we want
+
+23 December 2026 · After the [overview review](#review-overview-motion)
+the author particularly liked the persistence. Keep it. The author
+asked for the learner demonstration at three resolutions and added a
+goal of impressing Tyler Cowen at Emergent Ventures, seeking funding
+and a business partner. The author would welcome Cowen's involvement
+in both. The sequence, economics example and partner role below are
+assistant proposals. We have no indication of his interest or preferred
+role, no costed request and no results from the [newcomer reading](#review-isolate-x).
+
+**Proposed · awaiting go** · The immediate proposal is the one encounter
+under **Now**. The other horizons describe what would make the encounter
+worth extending. They carry no execution, spending or outreach authority.
+
+**The scene to work toward.** Someone stops a changing equation, points
+at a mark they cannot name, asks why it moved, follows a short explanation,
+sees how the steps fit together and comes back to precisely that mark.
+Then they close KP and make the right move on unfamiliar material. The
+last act happens outside the interface. It gives the [charter](../strategy.md#quality-and-learning)
+an observable test. A successful demonstration of the software and an
+observation of learning deserve separate records.
+
+##### Now — point before naming
+
+1. Start at [the logarithm](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=1)
+   in the existing *Isolate x* card. Try selecting the small 2, then
+   [the moving 2](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=0.437).
+   Keep ordinary scrolling sufficient. Offer touch, mouse, keyboard
+   and a readable text route. A near miss must leave the reader oriented.
+2. Make the first explanation small and local. “The 2 is the base.
+   We know the result, 16. We're asking which power of 2 gives it.”
+   Show the same 2 in `2^x = 16` and `x = log₂ 16`. Let the reader
+   follow it back. Contrast selecting x, the missing exponent. Check
+   that selecting a coefficient in the linear problem never gives the
+   base explanation. The same printed 2 can have several jobs.
+3. Reuse the [score](../../../src/tutorial/isolate-x/score.ts),
+   [measured native KaTeX motion](../../../src/tutorial/isolate-x/notation.ts)
+   and [reading history](../../../src/tutorial/isolate-x/passage.ts).
+   The current score uses the key `base` even for the linear coefficient.
+   Resolve meaning by step and occurrence. Test the actual visible ink,
+   including the moving material, against that identity. Check the
+   [watch inquiry](../../../src/tutorial/running-watch/inquiry.ts)
+   and [prior object return](2026-11-27-section-context-return.md)
+   before introducing machinery. Keep the explanation authored and
+   local. This one inspection is the reversible unit.
+4. Close by keyboard, Back or touch. Restore the same occurrence, focus,
+   question, progress and reading offset. Test reversal, resize, a small
+   phone, reduced motion and unassisted “Your turn”. Preserve the
+   existing card, tab motion, math, scroll, disclosure and other lessons.
+   Use focused reader tests and the scoped Isolate x browser checks.
+   **Stop for visual review.** Can someone who does not know the term
+   locate the explanation, return and tell us what the 2 contributes?
+   If selecting tiny moving ink is unreliable, test one quiet inspection
+   affordance before multiplying targets. No general inspector, glossary,
+   chat, saved annotations or new lesson in this first change.
+
+##### Short term — finish one learner encounter
+
+**When the first pointing interaction is readable**, try [Unroll](#three-ways-back)
+as a peer view beside Lesson and Compare. Lay out the derivation with
+reasons, follow x across lines, fold familiar moves and revisit one
+transition. This is the least expensive proposed test of what a structured
+reading adds to video. Retain the detour through division as an optional
+comparison. A failed strategy must never read as a required step.
+
+**When a real learner wants to ask something else**, let a private
+question retain the exact symbol and moment. “Why does dividing make
+the exponent smaller?” Can a teacher reopen the intended change and
+help the learner sharpen the question? Revisit [attachments](#when-to-revisit-the-other-movements)
+then. A personal note, an authored answer and a future tutor response
+need distinct provenance. Keep the basic trip usable without a model call.
+
+**When testing transfer**, first observe the present unassisted ending
+without coaching or showing the demo technique. Then change one feature
+on paper. Try `2^x + 3 = 18` to remove the familiar integer answer.
+Can they choose and explain a method even without calculating the logarithm?
+Record first attempts, help requested, the learner's own words and what
+they can do again later. If they only recognize the animation, revise
+the explanation. One observation can change our design. It cannot
+establish effectiveness. Keep a short, honest account of where people
+get stuck as well as where they succeed.
+
+##### Medium term — prove that the craft accumulates
+
+**When the encounter works**, have another author use the same material
+to show why `2³ · 2⁴ = 2⁷`, grouping repeated factors before connecting
+the product rule for logarithms to the exponent law. State positive
+arguments and a positive base other than one. Connect to a graph when
+it explains something the algebra leaves unclear. Reuse an existing
+explanation by reference. Make one meaningful revision and show which
+uses change. Measure time, repairs, custom code and reader cost. Preserve
+the [authoring proof](../roadmap.md#first-product-proof--approved).
+Consolidate only what these two examples demonstrate about objects,
+occurrences, score projections, navigation, card motion and published
+dependencies. If every example still needs hand engineering, report that
+constraint before adding a library.
+
+**When a tutor wants a second example**, try `3^x + 7 = 88` with a
+prediction, one requested step and a full explanation. Start with one
+checked variation, then a bounded generator. Validate the mathematics
+and timing before optional model selection of difficulty or explanation.
+Revisit the [practice candidates and existing fixtures](#isolate-x).
+Later test whether saved questions enable useful review, spaced retrieval
+or an adaptive tutor. Keep assessment of confusion, calculation and
+transfer separate.
+
+##### A demonstration for Emergent Ventures
+
+**Independent goal, shared product.** Give Cowen a consequential prediction
+to make, an assumption to challenge and a reason to believe that other
+people could build on the result. Rehearse first with someone technically
+curious who has never used KP. The compact first encounter matters more
+than showing the whole stack. This audience can enter through economics
+while the algebra-first route stays available to a novice. Keep the
+running watch in reserve for depth. Avoid a separate showcase site.
+
+**A proposed 90-second live encounter.** In a toy model, two economies
+start at the same real output per person. One grows at 2% annually, the
+other at 3%. Can a one-percentage-point edge give the second twice the
+output per person of the first within a lifetime? Ask for an estimate.
+
+- **First 20 seconds.** Show the two paths, then compare their ratio.
+  Point at the gap. Make the denominator and the meaning of “twice”
+  clear. Neither a percentage-point difference nor the faster economy's
+  own doubling time answers the question.
+- **Next 35 seconds.** Follow the same quantity from the graph into
+  `(1.03 / 1.02)^t = 2`. The ratio is the base. The 2 is the target
+  this time. Open the familiar algebra explanation if needed, then return.
+  The threshold is about 71.05 years under fractional interpolation.
+  At annual observations the ratio is 1.9991 after 71 years and 2.0187
+  after 72. Keep the distinction visible on inspection.
+- **Last 35 seconds.** Let the visitor end the advantage after ten years.
+  Ask what disappears. Both now grow at 2%. The relative lead stays
+  near 10.25% while the absolute gap keeps growing. Switch between
+  levels and ratios to see why both statements hold. Ask for a prediction
+  under another duration before revealing the result. No empirical
+  forecast or policy claim is implied.
+
+**When this becomes a candidate for external review**, first check that
+an unprompted visitor can explain what changed. Then show the author
+changing one assumption or explanation once and trace its consequences
+in the graph, symbols, reference and practice. Show a real measured reuse
+cost, including any manual intervention. If the tour needs a narrator,
+shorten it. If the second example is still costly, make that the next
+experiment. Prepare a reliable direct link and a clearly labeled fallback
+recording only under separate release approval.
+
+**When deciding what support to pursue**, separate three outcomes.
+
+1. A grant could buy a finite pilot with an instructor, a second author
+   and learners returning to a new problem. Cost the work, name what
+   would be learned and decide what result would change the plan.
+2. Explore whether Cowen wants a direct strategic role. A concrete
+   alternative is an introduction to a hands-on nonprofit operating
+   partner who can recruit educators, develop distribution and raise
+   support. Test a collaboration on one pilot before resolving roles.
+   Keep recruiting independently. A grant is distinct from a partnership.
+3. Track educational value, voluntary repeat use, production economics
+   and sustainability separately, as the [relational learning handoff](../inbox/kinetic_press_relational_learning_codex_handoff.md#34-positioning-without-unsupported-exclusivity)
+   advises. Use permissioned evidence. No public learner records.
+
+[Mercatus](https://www.mercatus.org/emergent-ventures) describes a
+fellowship and grant program interested in original ideas that can scale.
+[Cowen's 54th cohort](https://marginalrevolution.com/marginalrevolution/2026/05/emergent-ventures-winners-54th-cohort.html)
+includes math education and economics video projects. That makes the
+category plausible. It tells us little about his response to KP.
+The program currently limits AI use on applications to proofreading.
+Keep this internal product plan separate. The applicant must independently
+prepare the application and recheck current rules before submission.
+No application, contact, publication or partner commitment is implied.
+
 ##### When to revisit the other movements
 
 - **When adding another peer view**, try a glossary, an unrolled

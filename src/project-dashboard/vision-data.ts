@@ -13,7 +13,7 @@ export const projectVision: ProjectVision = {
     source: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Does following the equation into the outline help locate the step, or is the heading alone clearer?",
+  nextJudgment: "Can a learner point at the little 2 without knowing its name, explain what it does and resume at the exact occurrence?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -80,14 +80,14 @@ export const projectVision: ProjectVision = {
     {
       id: "reader", title: "Reader & presentation", horizon: "next",
       destination: "Organized mathematical reference pages reveal relationships among rules. Readers can open a derivation, expand one unfamiliar correspondence between words, symbols and geometry, then return to the same place. Compact figures and fine lines support that experience.",
-      established: "The author accepted the watch stack and the moving section titles in Isolate x. Lesson and Compare received positive feedback. The newcomer reading and evidence of learning remain open.",
-      evidence: { label: "Review Lesson and Compare", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
+      established: "The author particularly liked the persistence across views in Isolate x. The newcomer reading and evidence of learning remain open.",
+      evidence: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
-        authority: "approved",
-        id: "algebra-overview-motion", title: "Moving between a step and the whole",
-        finish: "In Isolate x, distinguish going deeper from seeing the outline and switching to Compare. Return to the exact interrupted step.",
-        excludes: "Tool drawers, annotation entry, a new page, changes to the nested lift, wider rollout and efficacy claims.",
-        source: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+        authority: "proposed",
+        id: "algebra-pointing", title: "Point before naming",
+        finish: "Select the base in the logarithm or in motion, trace its role in the power and return to the same step. Distinguish it from the unknown and the linear coefficient.",
+        excludes: "A generic inspector, saved questions, a practice generator, external demonstrations, model calls and efficacy claims.",
+        source: { label: "The demo we want", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
     {
@@ -118,6 +118,11 @@ export const projectVision: ProjectVision = {
     }
   ],
   completed: [
+    {
+      title: "Moving between a step and the whole",
+      scope: "The algebra-overview-motion milestone distinguishes the pullback to Lesson, the slide to Compare and the deeper explanation. The author approved the persistence. Transfer remains untested.",
+      source: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
     {
       title: "Two ways back into Isolate x",
       scope: "The algebra-reference-navigation milestone linked Lesson and Compare to the same steps. Browser checks cover finding the earlier division and returning to the interrupted logarithm. Whether the table teaches the contrast remains open.",
@@ -1169,6 +1174,13 @@ export const projectVision: ProjectVision = {
       after: "The author approved one algebra experiment. Review the title alone at the moving logarithm and the title with the equation at a settled subtraction.",
       reason: "A settled expression can identify a specific step. Showing a completed equation midway through an operation could reveal an answer too soon.",
       source: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "propose-algebra-pointing", on: "2026-12-23",
+      before: "The reader can find an explanation by its title or equation and return to an interrupted step.",
+      after: "The proposed next step lets a learner point before knowing a symbol’s name. A future applied demonstration for Emergent Ventures would draw on the same explanations.",
+      reason: "Give the learner, a second author and a potential supporter independent ways to judge understanding, reuse and the value of further work.",
+      source: { label: "The demo we want", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };
