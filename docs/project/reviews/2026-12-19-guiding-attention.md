@@ -15,7 +15,7 @@ duplicated CSS and scattered design decisions. A new explanation should
 add content to the reader without inventing another webpage style.
 Use the [retained watch cards](#follow-a-claim-into-a-retained-card)
 as the visual and interaction reference, including for the root passage.
-This settles the presentation direction. Implementation awaits approval.
+The author approved [delivery](#proposed-delivery) on 23 December.
 
 The same paper, typography, palette, margins, corners, shadow, responsive
 geometry and scroll behavior should have one owner. Keep prose above the
@@ -40,12 +40,13 @@ require a catalogue migration.
 
 ### Proposed delivery
 
-**Proposed · awaiting go.** One algebra passage, one optional detour and
+**Approved · 23 December 2026 · `run-contract.kp.algebra-cards-20261223`.**
+One algebra passage, one optional detour and
 one familiar reader. The first reuse costs more than copying the watch,
 but the next lesson should have fewer design decisions to make.
 
 1. **Start at the watch.** Its [root](../../../src/tutorial/running-watch/entry.ts)
-   still draws brackets. [Sheet mounting](../../../src/tutorial/running-watch/closer.ts),
+   originally drew brackets. [Sheet mounting](../../../src/tutorial/running-watch/closer.ts),
    [paper styles](../../../src/tutorial/running-watch/closer.css) and
    [motion](../../../src/tutorial/running-watch/card-lift.ts) are local to
    the watch. Make the top-prose minute use the existing paper surface
@@ -75,6 +76,23 @@ but the next lesson should have fewer design decisions to make.
    Ask a newcomer what changed between the two equations and why
    division alone no longer isolates x. Preserve the earlier reading
    and keep the algebra binding removable independently.
+
+### Review the opening card
+
+Open the [partly shaded minute](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437)
+on desktop and at phone width. Follow “the area under the curve gives
+the distance”, scroll to “The seconds cancel” and follow that link.
+Return twice with × or Escape. Does it feel like the same stack all the
+way back to the same half-drawn rectangles? Continue through the five-second
+comparison. The minute should scroll away with the article.
+
+This first review concerns only the top-prose opening passage. The
+caption and hybrid comparisons retain their brackets. The retained
+minute sets the minimum space its graph and prose need in the stack.
+The card styling, placement and checks can be reverted together without
+touching the watch score, native notation, scroll cadence or saved links.
+Use `npm run visual:running-watch -- --grep essay` for the focused check.
+Review the feel of the return before sharing the code with algebra.
 
 ### What the first encounter should accomplish
 

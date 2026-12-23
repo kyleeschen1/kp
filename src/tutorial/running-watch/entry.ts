@@ -9,10 +9,11 @@ import { readEvidence } from "./evidence.ts";
 import { watchReading, watchNavigation, type EssayReading } from "./navigation.ts";
 import { passages, score, type Passage } from "./score.ts";
 
-function bracket(passage: Passage) {
+function motionPassage(passage: Passage, essay?: EssayReading) {
+  const card = passage.id === "watch" && essay === "essay";
   return `<section class="rw-passage" data-passage="${passage.id}" aria-label="${passage.title}">
     <div class="rw-pin">
-      <div class="rw-group"><div class="kp-caption-frame" aria-hidden="true"></div>
+      <div class="rw-group">${card ? "" : '<div class="kp-caption-frame" aria-hidden="true"></div>'}
         <div class="rw-prompts" aria-live="polite" aria-atomic="true">
           ${passage.cues.map((cue, i) => `<div class="rw-cue" ${i ? 'aria-hidden="true"' : ""}>
             <h3>${cue.question}</h3><p>${cue.copy}</p></div>`).join("")}
@@ -26,7 +27,7 @@ function bracket(passage: Passage) {
 }
 
 function documentHtml(text: boolean, essay: EssayReading | undefined, story?: typeof import("./essay-copy.ts")) {
-  const render = text ? (p: Passage) => textPassage(p, story) : bracket;
+  const render = (p: Passage) => text ? textPassage(p, story) : motionPassage(p, essay);
   return `<article class="rw-article">
     <header class="rw-intro">
       <div class="rw-brand">Kinetic Press <span>Calculus</span><a href="${text ? watchAddress : textAddress}${essay ? "&attention=" + essay : ""}">${text ? "Read with motion" : "Read as text"}</a></div>

@@ -3,10 +3,10 @@
 Last Updated: 2026-12-23
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
-Current Commitment: `kp-watch-retain`
-Execution Contract: `run-contract.kp.watch-retain-20261219`
+Current Commitment: `kp-algebra-cards`
+Execution Contract: `run-contract.kp.algebra-cards-20261223`
 Next Product Milestone: `algebra-first-encounter`
-Milestone Authority: proposed
+Milestone Authority: approved
 
 ## Where we are going
 
@@ -15,13 +15,12 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Recommended next
 
-[Shared cards](reviews/2026-12-19-guiding-attention.md#one-card-design-across-lessons) are settled.
-[Algebra](reviews/2026-12-19-guiding-attention.md#proposed-delivery) awaits go.
+Review the [watch stack](reviews/2026-12-19-guiding-attention.md#review-the-opening-card) before [algebra](reviews/2026-12-19-guiding-attention.md#proposed-delivery).
 
 ## Current approved commitment
 
-[Follow a claim into a retained card](reviews/2026-12-19-guiding-attention.md#follow-a-claim-into-a-retained-card)
-through [two explanations](reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
+[Isolate x](reviews/2026-12-19-guiding-attention.md#isolate-x) in [shared cards](reviews/2026-12-19-guiding-attention.md#one-card-design-across-lessons).
+Preserve [both returns](reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Keep [prose above](reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards).
 Keep the watch as a demonstration of depth.
 Preserve the [cinematic reading](reviews/2026-12-19-guiding-attention.md#bring-the-strips-together).

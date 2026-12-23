@@ -14,6 +14,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Passa
   lighting?: typeof mountTheater, compare?: typeof mountCinema) {
   const doc = element.ownerDocument;
   const pin = element.querySelector<HTMLElement>(".rw-pin")!;
+  const group = pin.querySelector<HTMLElement>(".rw-group")!;
   const stage = pin.querySelector<HTMLElement>(".rw-stage")!;
   const cues = [...pin.querySelectorAll<HTMLElement>(".rw-cue")];
   // Keep the original cue boxes for scroll distance and font remeasurement.
@@ -114,8 +115,18 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Passa
     priorAverage = average;
     priorPause = pause;
   };
+  // Center the paper itself. The space above it belongs to the parent
+  // question even when reading the minute with no parent exposed.
+  function positionPin(viewport: number) {
+    const inset = mode === "essay" && !pin.hasAttribute("data-placement")
+      ? (viewport - group.offsetHeight) / 2 - group.offsetTop
+      : (viewport - pin.offsetHeight) * .45;
+    const top = Math.max(8, Math.round(inset));
+    pin.style.top = `${top}px`;
+    return top;
+  }
   return {
-    element, pin, stage, passage, inquiry, fonts: plate.fonts,
+    element, pin, stage, passage, inquiry, positionPin, fonts: plate.fonts,
     current() {
       if (!current) throw new RunningWatchGap("invalid-position", "The watch has no reading yet.");
       return current;
@@ -147,9 +158,7 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Passa
       const heights = cues.map(el => essayHeight ?? el.offsetHeight);
       geometry = passageGeometry(passage, heights, viewport, mode === "essay" ? "essay" : !!cinema);
       element.style.setProperty("--rw-travel", `${geometry.length}px`);
-      const h = pin.offsetHeight;
-      const top = Math.max(8, Math.round((viewport - h) * 0.45));
-      pin.style.top = `${top}px`;
+      const top = positionPin(viewport);
       origin = Math.round(element.getBoundingClientRect().top + doc.defaultView!.scrollY) - top;
       const localLabel = plate.measure();
       if (theater) theater.measure(plate.curve());

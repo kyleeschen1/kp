@@ -1,0 +1,51 @@
+{
+  "id": "run-contract.kp.algebra-cards-20261223",
+  "kind": "run-contract",
+  "title": "Teach isolating x with the retained watch cards",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.algebra-cards-20261223.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Two visual checkpoints for one shared card design."
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep essay",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Watch top prose only before first visual judgment. Preserve mathematical ownership, accessible text, same browser host and scroll clock. Single browser worker."
+  ],
+  "disallowedWork": [
+    "No generalization or algebra before visual approval of the watch root. No standalone page design, theme, copied CSS, general framework, publication or generated practice."
+  ],
+  "goal": "A single reader with cards at both depths and an algebra contrast.",
+  "target": "task.kp.algebra-cards-20261223",
+  "slices": [
+    {
+      "id": "root",
+      "title": "Make the watch minute a card and stop for visual review",
+      "summary": "HUMAN_CHECKPOINT. The minute, area and seconds share paper and bounds. Review the first entry and last return before sharing with algebra.",
+      "status": "complete"
+    },
+    {
+      "id": "share",
+      "title": "After root acceptance share only the reader behavior needed by both lessons",
+      "status": "planned"
+    },
+    {
+      "id": "algebra",
+      "title": "Teach isolating x and verify return in the same cards then stop for judgment",
+      "status": "planned"
+    }
+  ]
+}

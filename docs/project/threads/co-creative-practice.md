@@ -7,8 +7,8 @@ Last Updated: 2026-12-23
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[Follow a claim](../reviews/2026-12-19-guiding-attention.md#follow-a-claim-into-a-retained-card)
-under `run-contract.kp.watch-retain-20261219`. Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
+[Review the watch](../reviews/2026-12-19-guiding-attention.md#review-the-opening-card) before algebra
+under `run-contract.kp.algebra-cards-20261223`. Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
 and [both returns](../reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Preserve second 72 and the unassisted question.
 

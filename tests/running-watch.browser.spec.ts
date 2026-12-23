@@ -43,6 +43,7 @@ test("essay area keeps the same drawing and reading distances across prose place
     let control;
     for (const layout of ["essay", "caption", "hybrid"]) {
       await open(page, `&attention=${layout}&cue=minute&p=0.437`);
+      await expect(pin.locator(".kp-caption-frame")).toHaveCount(layout === "essay" ? 0 : 1);
       const rect = (await plot.boundingBox())!;
       const prose = (await paragraph.boundingBox())!;
       // Firefox rounds viewport edges independently as the plot moves.
@@ -110,6 +111,9 @@ test("essay area and ordinary inspection keep separate controls and remeasure th
   await pin.getByRole("button", { name: "Distance" }).click();
   await expect(pin).toHaveAttribute("data-inspecting", "window");
   await expect(why).toBeHidden();
+  const sheet = pin.locator('[data-sheet="minute"]');
+  expect((await sheet.boundingBox())!.y).toBe((await pin.boundingBox())!.y);
+  await expect(sheet.locator("[data-resume]")).toBeInViewport();
   await page.setViewportSize({ width: 412, height: 700 });
   await advance(page, 0);
   await healthy(page);
@@ -238,8 +242,14 @@ test("essay area cards share a resting place and offer a return at each conclusi
   const seconds = pin.locator("p:not([aria-hidden]) [data-why-seconds]");
   const close = pin.getByRole("button", { name: /^Close and return/ });
   const resume = pin.getByRole("button", { name: /^↖ Return/ });
+  const paper = () => pin.locator(".rw-group:not([inert])").evaluate(el => {
+    const { backgroundColor, borderRadius, boxShadow } = getComputedStyle(el);
+    const { x, y, width, height } = el.getBoundingClientRect();
+    return { front: { x, y, width, height }, backgroundColor, borderRadius, boxShadow };
+  });
   const layout = async () => {
-    const front = (await pin.locator(".rw-group:not([inert])").boundingBox())!;
+    const surface = await paper();
+    const { front } = surface;
     const corner = (await close.boundingBox())!;
     const { width, height } = page.viewportSize()!;
     expect(corner.width).toBeGreaterThanOrEqual(44);
@@ -249,16 +259,22 @@ test("essay area cards share a resting place and offer a return at each conclusi
     if (top > 8) expect(Math.abs(front.y + front.height / 2 - height / 2)).toBeLessThan(1);
     expect(top).toBeGreaterThanOrEqual(0);
     expect(front.y + front.height).toBeLessThanOrEqual(height);
-    return { front, corner, plot: await pin.locator(".rw-group:not([inert]) .rw-plot").boundingBox() };
+    return { surface, corner, plot: await pin.locator(".rw-group:not([inert]) .rw-plot").boundingBox() };
   };
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const [width, height] of [[320, 568], [375, 667], [390, 844], [1280, 800]] as const) {
     await page.setViewportSize({ width, height });
     await open(page, "&attention=essay&cue=minute&p=.437");
     const minute = await page.evaluate(() => scrollY);
+    const root = await paper();
+    expect(root.boxShadow).not.toBe("none");
+    await expect(close).toBeHidden();
+    await expect(pin.locator("[data-area-back]")).toBeHidden();
+    await page.screenshot({ path: info.outputPath(`minute-${width}.png`) });
     await why.click();
     await expect(close).toBeVisible();
     const resting = await layout();
+    expect(resting.surface).toEqual(root);
     await advance(page, 620);
     await expect(resume).toBeHidden();
     await seconds.click();
@@ -286,6 +302,19 @@ test("essay area cards share a resting place and offer a return at each conclusi
     await expect(why).toBeFocused();
     expect(await page.evaluate(() => scrollY)).toBe(minute);
     await expect(close).toBeHidden();
+    expect(await paper()).toEqual(root);
+    // The root still belongs to the document. It leaves with the end
+    // of the passage and comes back on the same scroll clock.
+    await seek(page, "five", 1);
+    const next = page.getByRole("heading", { name: "How short a comparison do we need?" });
+    await next.evaluate(el => el.scrollIntoView({ block: "center" }));
+    const heading = (await next.boundingBox())!;
+    const released = (await paper()).front;
+    expect(released.y).toBeLessThan(root.front.y);
+    expect(released.y + released.height).toBeLessThan(heading.y);
+    await page.screenshot({ path: info.outputPath(`release-${width}.png`) });
+    await seek(page, "minute", .437);
+    expect(await paper()).toEqual(root);
   }
 });
 

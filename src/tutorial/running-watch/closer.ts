@@ -210,10 +210,7 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
       clock = areaClock(win.innerHeight, current.level);
       article.style.setProperty("--area-travel", `${clock.length}px`);
       if (entry) win.scrollTo(0, entry.product === undefined ? 0 : clock.restoreProduct(entry.product));
-      const group = current.group;
-      const top = stack ? (win.innerHeight - group.offsetHeight) / 2 - group.offsetTop
-        : (win.innerHeight - pin.offsetHeight) * .45;
-      pin.style.top = `${Math.max(8, Math.round(top))}px`;
+      view.positionPin(win.innerHeight);
     }
     const sample = clock.sample(win.scrollY, reduced);
     if (pin.dataset["areaStep"] !== sample.id) pin.dataset["areaStep"] = sample.id;

@@ -1,0 +1,57 @@
+{
+  "id": "task.kp.algebra-cards-20261223",
+  "kind": "task",
+  "title": "Use the same reader cards for the watch and isolating x",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:03:24.401Z",
+      "notes": "Reader and scoped browser tests type-check."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:03:25.786Z",
+      "notes": "46 watch and FTC tests passed."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:03:26.835Z",
+      "notes": "76 checks passed for the approved milestone and review boundary."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:03:27.671Z",
+      "notes": "Roadmap, strategy and active thread agree."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:04:50.899Z",
+      "notes": "17 passed in Chromium and Firefox with one worker. Identical resting paper and bounds through two returns at widths 320, 375, 390 and 1280. Checked article release, inspection, reduced motion, interruption, placement controls and scroll timing. Physical devices and aesthetic judgment remain outside this check."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:04:59.716Z",
+      "notes": "Validated the work and verification records before the review checkpoint."
+    }
+  ]
+}

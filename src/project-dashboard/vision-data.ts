@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-watch-retain",
-    title: "Follow a claim into a retained card",
+    id: "kp-algebra-cards",
+    title: "Isolate x in the same cards as the running watch",
     approval: "approved",
-    contractId: "run-contract.kp.watch-retain-20261219",
-    finish: "Follow two claims from the prose and uncover the original evidence on a phone and desktop.",
-    source: { label: "Captions and stacked cards", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.algebra-cards-20261223",
+    finish: "Review the opening watch card, then compare an unknown factor and exponent in one algebra passage with a return to the same equation.",
+    source: { label: "One card design across lessons", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Can a learner explain which operation isolates x and what the animation made easier to see?",
+  nextJudgment: "Does the watch feel like one continuous stack through both explanations and back to the original minute?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -83,7 +83,7 @@ export const projectVision: ProjectVision = {
       established: "The watch links a moving window, an equal-area strip and a tangent. Its two minus signs lead to different evidence with a return to second 72. The author found the retained cards more continuous. One newcomer struggled to follow the argument.",
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
-        authority: "proposed",
+        authority: "approved",
         id: "algebra-first-encounter", title: "Isolate x",
         finish: "Review the root watch card, then teach isolating x in that same reader with one inline detour and an exact return.",
         excludes: "A new page style, copied card code, a general framework, generated practice, publication and efficacy claims.",
@@ -1103,6 +1103,13 @@ export const projectVision: ProjectVision = {
       after: "The author chose the watch card design for root and nested passages across lessons. The algebra implementation remains proposed.",
       reason: "Separate demo pages multiplied CSS and design choices. New lessons should reuse the same reader and card behavior.",
       source: { label: "One card design across lessons", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "approve-algebra-in-reader-cards", on: "2026-12-23",
+      before: "The retained explanations had a paper surface. The opening minute still had brackets.",
+      after: "The author approved a watch review first, then Isolate x in the same reader. Ask a newcomer which operation changes and why.",
+      reason: "Review continuity at the first entry and final return before sharing the card implementation with a second lesson.",
+      source: { label: "Review the opening card", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };
