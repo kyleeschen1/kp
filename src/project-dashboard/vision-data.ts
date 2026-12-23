@@ -13,14 +13,14 @@ export const projectVision: ProjectVision = {
     source: { label: "Captions and stacked cards", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Does the link appear where you need the explanation, and can you recognize the same evidence on return?",
+  nextJudgment: "Can a newcomer see where the three went and explain what KP made easier?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
     { title: "Practice and retrieve", outcome: "Connected problems, feedback and flashcards develop the same instructional distinctions." },
     { title: "Grow the library", outcome: "Authors and AI assistants can recombine carefully crafted passages into journeys across disciplines." }
   ],
-  reviewedOn: "2026-12-19",
+  reviewedOn: "2026-12-23",
   northStar: "Expand the range of mathematical thought in which a person can fluently participate.",
   productProof: "Teach applied mathematics from high school through undergraduate study. Guide the eye across symbols and graphs. Let readers point back to the same moment, recover their question after a detour and recognize the idea elsewhere without cues.",
   productSource: { label: "Educational charter and first-year priorities", href: "docs/project/strategy.md" },
@@ -80,14 +80,14 @@ export const projectVision: ProjectVision = {
     {
       id: "reader", title: "Reader & presentation", horizon: "next",
       destination: "Organized mathematical reference pages reveal relationships among rules. Readers can open a derivation, expand one unfamiliar correspondence between words, symbols and geometry, then return to the same place. Compact figures and fine lines support that experience.",
-      established: "The watch links a moving window, an equal-area strip and a tangent. Its two minus signs lead to different evidence with a return to second 72. The first review praised the colors and motion between graph and symbols. Competing text made it hard to choose where to look.",
+      established: "The watch links a moving window, an equal-area strip and a tangent. Its two minus signs lead to different evidence with a return to second 72. The author found the retained cards more continuous. One newcomer struggled to follow the argument.",
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
-        authority: "approved",
-        id: "running-watch-retain", title: "Follow a claim into a retained card",
-        finish: "Review the balance of prose and evidence, the two real parent sheets and the focus on cancellation.",
-        excludes: "Arbitrary nesting, shared navigation, other passages, publication and claims of learning efficacy.",
-        source: { label: "Salience review and three ways back", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+        authority: "proposed",
+        id: "algebra-first-encounter", title: "Where did the three go?",
+        finish: "Review a single reversible equation, the missing subtraction step and an unassisted prediction.",
+        excludes: "A new solver, a general card framework, the longer powers and logarithms journey, publication and efficacy claims.",
+        source: { label: "A first encounter with algebra", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
     {
@@ -1082,6 +1082,13 @@ export const projectVision: ProjectVision = {
       after: "Keep the interrupted sheets mounted. Link directly from claims, bring prose closer to the evidence and try fewer competing marks.",
       reason: "The author noticed snaps and unwanted scanning. Readers should be able to explore an inference without losing the argument.",
       source: { label: "Follow a claim into a retained card", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "propose-first-algebra-encounter", on: "2026-12-23",
+      before: "The running watch showed how to recover an interrupted argument across two detours.",
+      after: "Keep the watch for depth. Propose a familiar algebraic rearrangement as a first encounter.",
+      reason: "A newcomer struggled to follow the watch. The author recalls immediate recognition from seeing a missing algebra step made visible.",
+      source: { label: "What the first encounter should accomplish", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

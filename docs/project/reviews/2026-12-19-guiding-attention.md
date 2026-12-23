@@ -2,6 +2,128 @@
 
 19 December 2026 · [Charter](../strategy.md#three-promises-to-a-reader) · [Roadmap](../roadmap.md) · [Original watch](2026-12-18-running-watch-ftc.md#try-the-running-watch) · [Three ways back](#three-ways-back)
 
+## A first encounter with algebra
+
+**Proposed · awaiting go** · 23 December 2026 · Author's weekend report
+and subsequent discussion of first impressions, algebra and reusable cards.
+
+### What the first encounter should accomplish
+
+**“Oh. I wish I’d had this in school.”** The assistant suggested this
+reaction and the author identified it as the most important goal right
+now. Keep it out of the demo and the interview. We want to hear in a
+viewer's own words which old difficulty has just become easier.
+
+The author found the [retained watch](#follow-a-claim-into-a-retained-card)
+much more continuous. It beautifully shows how far KP could go. A newcomer
+struggled to follow it, and the author judges its conceptual density to
+obscure KP's value on first contact. A simple symbolic rearrangement
+produced the clearest immediate recognition the author recalls from
+someone with a similar background. We do not know the exact rearrangement,
+the point where the watch lost the reader or whether either experience
+generalizes. Keep the watch as the demonstration of depth.
+
+The author's hypothesis is that algebra is a widely recognized difficulty.
+An expert sees a reversible operation between two lines. A beginner may
+only see that the symbols changed places. Make that missing operation
+perceptible before introducing a second representation. This gives
+[one thought at a time](#one-thought-at-a-time) a concrete first test.
+
+### One candidate for review
+
+1. **Start with the gap.** Show `x/2 + 3 = 7` and ask “Where did the
+   three go?” Let the reader scroll immediately. No introduction to KP,
+   mode choice, graph or required detour. Aim for a recognizable insight
+   in the first thirty seconds at the viewer's pace. Use the
+   [fractional teaching brief](../authoring/fractional-equation-teaching-brief.md)
+   and [checked reading](2026-11-09-fractional-reading.md). This is the
+   assistant's recommended proxy for the remembered demo. The fraction
+   adds one prerequisite but the existing six operations let us test the
+   teaching quickly.
+2. **Expose the usually omitted line.** Keep the original three still.
+   Show matching subtractions, `x/2 + 3 − 3 = 7 − 3`. Hold long enough
+   to see where each three came from. Cancel the left pair, leave
+   `x/2 = 7 − 3` readable, then simplify to `x/2 = 4`. Scrub back to
+   see why the shorthand works. Never suggest that crossing the equals
+   sign changes a number's sign.
+3. **Hand the move to the reader.** “If half is four, what is the
+   whole?” Double both sides, settle at eight and check it in the original
+   sentence. Give an optional inline “why both sides?” at the subtraction.
+   Equal quantities stay equal and adding three back recovers the original
+   condition. A return should uncover the precise interrupted line.
+   The entire main path must work on scroll alone.
+4. **Return to ordinary algebra.** Set the familiar abbreviated lines
+   next to one another after the motion. Offer `x/3 + 2 = 6` without
+   highlights or an answer cue. Ask for the first move and its reason.
+   Accept any justified reversible route, including tripling both
+   complete sides. No quiz system.
+5. **Stop at one working example.** Use the existing fractional reader,
+   semantic operation IDs and native KaTeX compositor. Confirm the visible
+   host and asset before editing. Keep previous versions, the watch and
+   default reader intact. Make this one reversible reading. Report any
+   missing motion or return capability explicitly. Check native endpoints,
+   forward and reverse motion, interruption, exact return, readable static
+   and reduced-motion states and a narrow phone viewport. Review with the
+   author before extending the approach.
+
+For a first viewing, give only the instruction to scroll. Observe where
+the viewer pauses. Ask “What happened to the three?” and “Was there a
+step you wish you could have seen like this before?” Ask the latter only
+after an open invitation to describe the experience. Record spontaneous
+recognition separately from prompted preference and from explaining a new
+case. A correct eight alone tells us little. Later, compare motion with
+the same ordinary lines shown first to fresh viewers. No claim about
+learning or the size of the audience follows from a single showing.
+
+### Where to return after the first showing
+
+* **If the fraction itself gets in the way**, try `3(x+2)=15`. Divide
+  first, rewind, then distribute and compare effort. Both paths reach
+  three. If the whole-side rule is unclear, revisit doubling the original
+  fraction equation first. Leaving the added three untouched gives eleven,
+  which fails substitution. The [earlier distribution work](2026-10-13-rich-algebra-authoring-test.md)
+  is a precedent, not certification of the new equation.
+* **When the first move lands**, return to the author's exponents and
+  logarithms idea. The assistant's “Where is the x?” keeps the symbols
+  almost identical. Compare `2x=8`, `x²=8` and `2^x=8`. Follow the
+  unknown as factor, base and exponent. Undo with division, roots and
+  logarithms. Expand the square into a product before showing a square
+  of area eight. Length is positive, while the real equation has both
+  signs. Unfold eight into three twos, then track base, result and
+  exponent between `2³=8` and `log₂ 8=3`. End with a compact comparison.
+  Can the viewer predict which question a change in position asks?
+* **When the viewer understands three doublings**, change eight to seven.
+  Four and eight bound the answer between two and three. Now earn the
+  graph by needing a fractional input. Follow the horizontal line at
+  seven to the curve and down to `log₂ 7 ≈ 2.807`. Return to roots by
+  combining two half powers, `2^(1/2) × 2^(1/2) = 2`. Ask what number
+  times itself gives two. Explore negatives and reciprocals, inverse
+  functions, calculator change of base, growth and compound interest
+  only when the reader asks the corresponding question. The existing
+  [log example](../../../src/architecture/log-exponent-exemplar-contract.ts)
+  uses natural logs and the power law. Verify direct rearrangement separately.
+* **When geometry needs its own showcase**, try “Why do circles produce
+  waves?” Follow [circle coordinates](2026-11-27-circle-trig.md) through
+  the right triangle, `x²+y²=1`, `cos²θ+sin²θ=1` and the periodic graphs.
+  Can the viewer identify the same length through all these changes?
+  **When revisiting the watch**, locate the first lost inference among
+  speed, accumulation, area, moving windows and comparison. Test it in
+  isolation before deciding what to simplify.
+* **When a second lesson needs nested cards**, revisit the author's
+  Smalltalk analogy. Treat the original bracket as a card too. Can the
+  same passage be a root, a child and an exact return destination? Try
+  the same paper, corners, size and shadow, with × and parent question
+  only for children. Let the root scroll away with the document. Preserve
+  the [retained-card experiment](#follow-a-claim-into-a-retained-card).
+  Keep shared authored identity, prose, objects, choreography and references
+  separate from presentation and each visit's playhead, history and
+  preferences. Test one source as an inline reading, standalone lesson,
+  reference, static derivation, flashcard, chat or notebook. An eigenvector
+  → matrix product → dot product → projection detour could pressure-test
+  opening independently, bookmarking an instant, scheduling, requesting
+  examples, inspecting dependencies, deriving, embedding or making a
+  retrieval exercise. Defer a general framework and the watch restyle.
+
 ## One thought at a time
 
 **One thought at a time, with as much context as the thought requires.**

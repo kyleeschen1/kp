@@ -1,24 +1,28 @@
 # KP roadmap
 
-Last Updated: 2026-12-19
+Last Updated: 2026-12-23
 Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
 Current Commitment: `kp-watch-retain`
 Execution Contract: `run-contract.kp.watch-retain-20261219`
-Next Product Milestone: `running-watch-retain`
-Milestone Authority: approved
+Next Product Milestone: `algebra-first-encounter`
+Milestone Authority: proposed
 
 ## Where we are going
 
 [Educational charter](strategy.md) · Applied mathematics, expert attention
 and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expert-attention.md).
 
+## Recommended next
+
+[First encounter with algebra](reviews/2026-12-19-guiding-attention.md#a-first-encounter-with-algebra) · Proposed, awaiting go.
+
 ## Current approved commitment
 
 [Follow a claim into a retained card](reviews/2026-12-19-guiding-attention.md#follow-a-claim-into-a-retained-card)
 through [two explanations](reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Keep [prose above](reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards).
-Can readers follow an inference and return without losing the evidence?
+Keep the watch as a demonstration of depth.
 Preserve the [cinematic reading](reviews/2026-12-19-guiding-attention.md#bring-the-strips-together).
 [Unroll, Identify and Zoom out](reviews/2026-12-19-guiding-attention.md#three-ways-back)
 remain future directions.
