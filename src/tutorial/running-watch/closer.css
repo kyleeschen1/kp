@@ -38,90 +38,11 @@
   }
 }
 
-/* The main passage keeps its original graph scale and measured prose
-   cadence. Only the spare space above those words changes. */
-.rw-pin[data-essay]:not([data-placement]) {
-  --step-x: clamp(5px, 1.65vw, 14px);
-  --lip: clamp(7px, 1.2vw, 12px);
-  --sheet-line: color-mix(in srgb, var(--color-border) 52%, transparent);
-  isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr);
-  /* Inspection needs the full viewport for its own controls. */
-  &:not([data-inspecting]) { padding-top: calc(var(--lip) + 2.75rem); }
-  .rw-claim {
-    color: inherit; text-decoration: underline;
-    text-decoration-thickness: 1px; text-underline-offset: .19em;
-    text-decoration-color: var(--rw-middle);
-    &:hover, &:focus-visible { background: var(--rw-faint); text-decoration-color: currentColor; }
-    &:focus-visible { outline-offset: 1px; }
-  }
-  /* The minute stays in the same grid cell, including while inert. Its
-     measured text and plot reserve room for both directions of the lift. */
-  .rw-group {
-    grid-area: 1 / 1; box-sizing: border-box;
-    background: var(--color-paper); border-radius: .32rem;
-    box-shadow: 0 0 0 1px var(--sheet-line), -1px 2px 5px var(--color-shadow), 0 9px 24px var(--color-shadow);
-  }
-  &:not([data-inspecting]) .rw-group:not([hidden]) {
-    display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0, 1fr);
-    min-height: clamp(29.5rem, 68svh, 36rem);
-    .rw-prompts { align-content: end; }
-  }
-  &[data-card] {
-    button[data-area-back] {
-      position: absolute; top: var(--lip); left: calc(-1 * var(--step-x));
-      width: 100%; min-height: 2.75rem; padding: .4rem .55rem; z-index: 4;
-      border: 0; background: transparent; font-style: italic;
-      font-size: var(--kp-document-body-size); line-height: 1.3; color: var(--color-muted);
-      &:hover, &:focus-visible { color: var(--color-ink); text-decoration: underline; }
-      &:focus-visible { outline-offset: -4px; }
-    }
-    .rw-group[inert]:not([data-leaving]) {
-      overflow: clip; transform: translate(calc(-1 * var(--step-x)), -2.75rem);
-      background: color-mix(in srgb, var(--color-paper) 96%, var(--color-ink));
-      > * { visibility: hidden; }
-    }
-    &[data-card="seconds"] .rw-group[data-sheet="minute"][inert] {
-      transform: translate(calc(-1.65 * var(--step-x)), calc(-2.75rem - var(--lip)));
-      background: color-mix(in srgb, var(--color-paper) 91%, var(--color-ink));
-    }
-  }
-  .rw-group[data-leaving] { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
-  .rw-group[data-sheet="area"] { z-index: 1; }
-  .rw-group[data-sheet="seconds"] { z-index: 2; }
-  .rw-group[data-area-step]:not([hidden]) {
-    padding-bottom: clamp(.5rem, 6svh - 2rem, 2.25rem);
-    .rw-stage {
-      --plot-height: clamp(148px, 25svh, 222px);
-      --math-height: clamp(3.4rem, 8svh, 4rem);
-      --result-height: 2rem;
-    }
-    .rw-guide { padding-bottom: .75rem; }
-    .rw-essay-prose {
-      align-items: end;
-      > p::before {
-        content: ""; float: right; width: max(0px, 3.25rem - var(--edge)); height: 2rem;
-      }
-    }
-    .rw-resume {
-      justify-self: start; padding: 0; min-height: 2.75rem;
-      background: none; border: 0; color: var(--color-ink);
-      text-decoration: underline; text-underline-offset: .2rem;
-    }
-    &:is([data-area-step="finish"], [data-area-step="distance"]) .rw-essay-prose > p[aria-hidden] {
-      display: none;
-    }
-    &:not(:is([data-area-step="finish"], [data-area-step="distance"]))::after {
-      content: "↓" / ""; color: var(--color-muted); position: absolute;
-      bottom: .5rem; left: 50%; transform: translateX(-50%);
-    }
-  }
-  .rw-card-close {
-    position: absolute; z-index: 1; top: 0; right: 0;
-    width: 2.75rem; height: 2.75rem; padding: 0;
-    font-size: 1.5rem; line-height: 1; color: var(--color-muted);
-    background: none; border: none; border-radius: .28rem;
-    &:hover, &:focus-visible { color: var(--color-ink); background: var(--rw-faint); }
-    &:focus-visible { outline-offset: -4px; }
+.rw-pin[data-reading-stack] .rw-group[data-area-step]:not([hidden]) {
+  .rw-stage {
+    --plot-height: clamp(148px, 25svh, 222px);
+    --math-height: clamp(3.4rem, 8svh, 4rem);
+    --result-height: 2rem;
   }
 }
 .rw-pin[data-essay] .rw-group[hidden] { display: none; }

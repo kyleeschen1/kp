@@ -10,7 +10,7 @@ import { drawMinute, timeAxis, watchScales, type Scales } from "./minute-graph.t
 import { setText } from "./plate.ts";
 import { fixed, plot, watchInk, type Ink } from "./plot.ts";
 import type { ReadingView } from "./reader.ts";
-import { cardLift } from "./card-lift.ts";
+import { cardReturns, retainedCards } from "../reading-cards/stack.ts";
 
 function drawTrips(ink: Ink, { steady: g }: Scales, sample: AreaSample) {
   const { x, y } = g;
@@ -85,22 +85,8 @@ function mountSheet(pin: HTMLElement, level: Study, stack: boolean, back: HTMLBu
     prose.append(p);
     return [id, p];
   }));
-  const resume = doc.createElement("button");
-  resume.type = "button";
-  resume.setAttribute("data-study-return", "");
-  resume.className = "rw-resume";
-  resume.textContent = "↖ Return to " + target;
-  resume.hidden = true;
-  if (stack) {
-    const close = doc.createElement("button");
-    close.type = "button";
-    close.setAttribute("data-study-return", "");
-    close.className = "rw-card-close";
-    close.textContent = "×";
-    close.setAttribute("aria-label", "Close and return to " + target);
-    group.prepend(close);
-    prose.after(resume);
-  } else {
+  const resume = stack ? cardReturns(group, prose, target) : undefined;
+  if (!stack) {
     const tools = doc.createElement("div");
     tools.className = "rw-tools";
     tools.append(back);
@@ -152,7 +138,7 @@ function mountSheet(pin: HTMLElement, level: Study, stack: boolean, back: HTMLBu
           if (key === id) paragraph.removeAttribute("aria-hidden");
           else paragraph.setAttribute("aria-hidden", "true");
         }
-        resume.hidden = id !== "finish" && id !== "distance";
+        if (resume) resume.hidden = id !== "finish" && id !== "distance";
       }
       group.style.setProperty("--area-cancel", String(sample.cancel));
       if (nested) group.style.setProperty("--units-focus", String(sample.lift));
@@ -183,12 +169,12 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
     why.textContent = "Why area?";
     main.querySelector(".rw-picks")!.prepend(why);
   }
-  const back = doc.createElement("button");
+  const cards = stack ? retainedCards(pin, main, signal) : undefined;
+  const back = cards?.back ?? doc.createElement("button");
   back.type = "button";
   back.setAttribute("data-area-back", "");
   back.setAttribute("data-study-return", "");
   back.hidden = true;
-  if (stack) main.before(back);
   type Sheet = ReturnType<typeof mountSheet>;
   const sheets = new Map<Study, Sheet>();
   function sheet(level: Study) {
@@ -216,10 +202,9 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
     if (pin.dataset["areaStep"] !== sample.id) pin.dataset["areaStep"] = sample.id;
     current.paint(sample, win.scrollY, resize);
   }
-  function select(active?: Sheet) {
-    current = active;
+  function selectComparison(active?: Sheet) {
     main.inert = !!active;
-    main.hidden = !stack && !!active;
+    main.hidden = !!active;
     for (const card of sheets.values()) {
       card.group.hidden = !active || (card.level === "seconds" && active !== card);
       card.group.inert = active !== card;
@@ -227,22 +212,26 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
     back.hidden = !active;
   }
   return {
-    lift: stack ? cardLift(pin, signal) : undefined,
+    lift: cards?.lift,
     active: () => !!current,
     productPlace: () => current && clock.productPlace(current.position()),
     paint,
     open(reduced: boolean, level: Study = "area", product?: unknown) {
       inquiry.dismiss();
       article.dataset["areaStudy"] = level;
-      pin.dataset["card"] = level;
       const nested = level === "seconds";
       const label = nested ? "Back to the product" : "Back to the minute";
       const question = nested ? "Why does area give distance?" : "Why is my average falling?";
-      back.textContent = stack ? "← " + question : label;
-      back.setAttribute("aria-label", stack ? label + ". " + question : label);
       const needsParent = nested && !sheets.has("area");
       const area = sheet("area");
-      select(nested ? sheet("seconds") : area);
+      current = nested ? sheet("seconds") : area;
+      if (cards) cards.show(nested ? [area.group, current.group] : [area.group], label, question);
+      else {
+        pin.dataset["card"] = level;
+        back.textContent = label;
+        back.setAttribute("aria-label", label);
+        selectComparison(current);
+      }
       // A fresh deep link has no painted parent yet. Give it the same
       // units moment as its synthetic history entry.
       if (needsParent) {
@@ -255,7 +244,9 @@ export function mountCloser(view: ReadingView, reading: EssayReading, signal: Ab
       (product !== undefined && origin ? origin : back).focus({ preventScroll: true });
     },
     close() {
-      select();
+      current = undefined;
+      if (cards) cards.show([]);
+      else selectComparison();
       article.removeAttribute("data-area-study");
       delete pin.dataset["card"];
       article.style.removeProperty("--area-travel");

@@ -1,12 +1,7 @@
-import { createKpSelectorAnnotatedLatex, type KpSelectorAnnotatedLatexSegment } from "../../rendering/selector-annotated-latex.ts";
-import { renderSelectorAnnotatedLatexToHtml } from "../../rendering/katex-adapter.ts";
+import { renderCardFormula, line, type Part, type Formula, type Expression } from "../reading-cards/formula.ts";
+export { line, type Part, type Formula, type Expression };
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { rateAt, score, type WatchFrame } from "./score.ts";
-
-export type Part = string | readonly [name: string, tex: string];
-export type Expression = readonly Part[];
-export type Formula = readonly { at?: string; parts: Expression }[];
-export function line(...parts: Part[]): Formula { return [{ parts }]; }
 
 const delta: Expression = [["distance", "\\Delta D"], ["is", "="]];
 const plus: Part = ["join", "+"];
@@ -121,39 +116,6 @@ export function notationMoment({ id, p }: WatchFrame): [NotationStep, number] | 
   }
 }
 
-/** Trusted data attributes come only from KP's checked selector serializer.
- * KaTeX itself produces structural ink such as the fraction rule and ∫. */
 export function putFormula(root: HTMLElement, formula: Formula) {
-  const ids = new Set<string>();
-  for (const { at, parts } of formula) {
-    const segments: KpSelectorAnnotatedLatexSegment[] = parts.map(part => {
-      if (typeof part === "string") return { kind: "latex", latex: part };
-      if (ids.has(part[0])) throw new RunningWatchGap("invalid-score", `Repeated symbol ${part[0]}.`);
-      ids.add(part[0]);
-      return { kind: "selector", selectorId: part[0], latex: part[1] };
-    });
-    const annotated = createKpSelectorAnnotatedLatex({
-      id: "watch", expectedSelectorIds: segments.flatMap(s => s.kind === "selector" ? [s.selectorId] : []), segments
-    });
-    const row = root.ownerDocument.createElement("span");
-    row.className = "rw-expression";
-    if (at) row.dataset["origin"] = at;
-    row.innerHTML = renderSelectorAnnotatedLatexToHtml(annotated);
-    root.append(row);
-    if (row.querySelector(".katex-error")) throw new RunningWatchGap("invalid-score", `Bad notation ${annotated.rawLatex}.`);
-    for (const { selectorId, motionId } of annotated.annotations) {
-      const mark = row.querySelector<HTMLElement>(`[data-kp-motion-id="${motionId}"]`);
-      if (!mark) throw new RunningWatchGap("missing-target", `No mark for ${motionId}.`);
-      own(mark, selectorId);
-    }
-    const rules = row.querySelectorAll<HTMLElement>(".frac-line");
-    if (rules.length > 1) throw new RunningWatchGap("unsupported-motion", "One quotient per watch expression.");
-    if (rules.length) own(rules[0]!, "bar");
-    for (const sign of row.querySelectorAll<HTMLElement>(".op-symbol")) own(sign, "integral");
-  }
-}
-
-function own(mark: HTMLElement, id: string) {
-  mark.dataset["kpSemanticEntityId"] = id;
-  mark.dataset["kpPresentationGroupId"] = `group.${id}`;
+  renderCardFormula(root, formula, "watch", RunningWatchGap);
 }

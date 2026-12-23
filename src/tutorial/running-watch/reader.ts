@@ -1,3 +1,4 @@
+import { centerPaper } from "../reading-cards/stack.ts";
 import { mountInquiry } from "./inquiry.ts";
 import { cancellationGuide } from "./guidance.ts";
 import type { PassageReading } from "./navigation.ts";
@@ -115,13 +116,9 @@ export function mountPassage(element: HTMLElement, passage: Passage, mode: Passa
     priorAverage = average;
     priorPause = pause;
   };
-  // Center the paper itself. The space above it belongs to the parent
-  // question even when reading the minute with no parent exposed.
   function positionPin(viewport: number) {
-    const inset = mode === "essay" && !pin.hasAttribute("data-placement")
-      ? (viewport - group.offsetHeight) / 2 - group.offsetTop
-      : (viewport - pin.offsetHeight) * .45;
-    const top = Math.max(8, Math.round(inset));
+    if (pin.hasAttribute("data-reading-stack")) return centerPaper(pin, group, viewport);
+    const top = Math.max(8, Math.round((viewport - pin.offsetHeight) * .45));
     pin.style.top = `${top}px`;
     return top;
   }

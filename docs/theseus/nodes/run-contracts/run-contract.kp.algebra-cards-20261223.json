@@ -40,7 +40,8 @@
     {
       "id": "share",
       "title": "After root acceptance share only the reader behavior needed by both lessons",
-      "status": "planned"
+      "summary": "Watch root accepted by author. Extracted the paper, controls, lift, return history and native KaTeX stage. Retained the watch score, document clock and comparison readings.",
+      "status": "complete"
     },
     {
       "id": "algebra",

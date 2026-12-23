@@ -1,5 +1,3 @@
-import type { Study } from "./closer-score.ts";
-
 /** Move the real sheets. Measure on navigation only, after the document
  * has sought to its new reading. The playhead never waits for motion. */
 export function cardLift(pin: HTMLElement, signal: AbortSignal) {
@@ -26,7 +24,7 @@ export function cardLift(pin: HTMLElement, signal: AbortSignal) {
   }, { signal, passive: true });
   reduced.addEventListener("change", settle, { signal });
 
-  return (destination: Study | undefined, update: () => void) => {
+  return (destination: string | undefined, update: () => void) => {
     const prior = pin.dataset["card"];
     if (prior === destination || reduced.matches || pin.ownerDocument.hidden) {
       settle();
@@ -39,12 +37,13 @@ export function cardLift(pin: HTMLElement, signal: AbortSignal) {
       return [el, { rect: el.getBoundingClientRect(), opacity: getComputedStyle(el).opacity,
         ink: prose.visibility === "hidden" ? 0 : Number(prose.opacity) }];
     }));
-    const previous = faces().find(el => !el.inert);
+    const previous = faces().find(el => !el.inert && !el.hidden);
     settle();
     update();
     if (signal.aborted) return;
     restingY = win.scrollY;
-    const entering = !prior || destination === "seconds";
+    const front = faces().find(el => !el.inert && !el.hidden);
+    const entering = Number(front?.dataset["depth"]) > Number(previous?.dataset["depth"]);
     if (!entering && previous?.hidden) {
       departing = previous;
       departing.dataset["leaving"] = "";
@@ -83,7 +82,7 @@ export function cardLift(pin: HTMLElement, signal: AbortSignal) {
         }
       }
     }
-    const edge = pin.querySelector<HTMLElement>("[data-area-back]")!;
+    const edge = pin.querySelector<HTMLElement>("[data-parent-card]")!;
     if (!edge.hidden) play(edge, [{ opacity: 0 }, { opacity: 1 }]);
     if (!entering) {
       const source = pin.querySelector<HTMLElement>(".rw-claim:focus");

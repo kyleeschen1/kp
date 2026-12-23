@@ -70,6 +70,7 @@ export async function mountRunningWatch(root: HTMLElement) {
   root.dataset["runningWatch"] = "preparing";
   const query = new URLSearchParams(win.location.search);
   const text = query.get("mode") === "text";
+  root.dataset["readingCards"] = text ? "text" : "motion";
   const views: ReturnType<typeof mountPassage>[] = [];
   const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
   let navigation: ReturnType<typeof watchNavigation> | undefined;
@@ -159,6 +160,7 @@ export async function mountRunningWatch(root: HTMLElement) {
     life.abort();
     if (frame) win.cancelAnimationFrame(frame);
     for (const view of views) view.dispose();
+    delete root.dataset["readingCards"];
     if (theme === undefined) delete doc.documentElement.dataset["kpTheme"];
     else doc.documentElement.dataset["kpTheme"] = theme;
   }

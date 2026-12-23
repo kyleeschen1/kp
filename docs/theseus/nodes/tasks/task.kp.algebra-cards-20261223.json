@@ -52,6 +52,34 @@
       "scope": "focused",
       "checkedAt": "2026-12-23T15:04:59.716Z",
       "notes": "Validated the work and verification records before the review checkpoint."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:11:14.243Z",
+      "notes": "The extracted retained cards and measured notation type-check with the watch."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:11:15.303Z",
+      "notes": "All 46 watch and FTC tests passed after extraction."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep essay",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:12:13.246Z",
+      "notes": "All 17 watch checks passed in Chromium and Firefox after extraction, including reverse, interrupted motion, both nested returns and comparison readings."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:12:16.312Z",
+      "notes": "Checked execution records before closing share."
     }
   ]
 }

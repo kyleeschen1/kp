@@ -1,3 +1,4 @@
+import { enterReading } from "../reading-cards/stack.ts";
 import { RunningWatchGap } from "../ftc-running-watch.ts";
 import { isWatchTarget, type WatchTarget } from "./attention.ts";
 import { atCue, evidenceQuery, readEvidence, type Evidence, type Moment } from "./evidence.ts";
@@ -97,14 +98,14 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
   }
   function saveAreaDeparture(moment: Moment, offset: number) {
     const place = { moment, offset, focus: "why-area" };
-    history.replaceState({ watchPlace: place }, "", readingUrl(place));
-    history.pushState({ watchWhy: true }, "", readingUrl(place) + "#why-area");
+    enterReading(history, { state: { watchPlace: place }, url: readingUrl(place) },
+      { state: { watchWhy: true }, url: readingUrl(place) + "#why-area" });
   }
   function saveProductDeparture(place: ProductPlace) {
     // The reader can stop partway through gathering the two factors.
     // Store that offset on the parent entry, including for browser Back.
-    history.replaceState({ watchWhy: true, product: place }, "", "#why-area");
-    history.pushState({ watchSeconds: true }, "", "#why-seconds");
+    enterReading(history, { state: { watchWhy: true, product: place }, url: "#why-area" },
+      { state: { watchSeconds: true }, url: "#why-seconds" });
   }
   function restore() {
     // Between child cards the minute stays suspended. Re-entering the
@@ -182,7 +183,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
       event.preventDefault();
     }
     if (closer?.active()) {
-      if (button?.hasAttribute("data-study-return")) return history.back();
+      if (!turn && button?.hasAttribute("data-study-return")) return history.back();
       if (button?.hasAttribute("data-why-seconds")) {
         const place = closer.productPlace();
         if (place) {
@@ -230,7 +231,7 @@ export function watchNavigation(root: HTMLElement, views: ReadingView[], signal:
   function keyboard(event: KeyboardEvent) {
     if (event.key === "Escape") {
       // A held Escape must never unwind past the main reading.
-      if (active || (closer && (history.state?.watchWhy || history.state?.watchSeconds))) {
+      if (active || (!turn && closer?.active())) {
         event.preventDefault();
         if (!event.repeat) history.back();
       }

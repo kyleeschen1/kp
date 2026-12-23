@@ -44,18 +44,6 @@
 .rw-answer { position: absolute; inset-inline: 0; bottom: 0; text-align: center; display: grid; place-items: center;
   line-height: 1.35; font-size: var(--kp-document-body-size); min-height: var(--result-height); }
 .rw-canvas:not(:has([data-live])) .rw-answer { bottom: calc(var(--math-height) * .5); }
-.rw-notation, .rw-scene, .rw-pose, .rw-scene [data-kp-editor-equation-material-layer] {
-  position: absolute; inset: 0; pointer-events: none;
-}
-.rw-scene { opacity: 0; }
-.rw-scene[data-live] { opacity: 1; }
-.rw-scene:not([data-live]) .rw-pose { pointer-events: none !important; }
-.rw-expression {
-  display: grid; place-items: center; position: absolute; inset-inline: 0; top: var(--plot-height);
-  height: var(--math-height); font-size: clamp(1rem, 4.25cqi, 1.32rem); white-space: nowrap;
-  font-variant-numeric: normal;
-}
-.rw-expression .katex-display { margin: 0; }
 .rw-expression[data-origin] { inset: auto; height: auto; transform: translate(-50%,-50%); }
 .rw-expression[data-origin="in"] { left: var(--in-x); top: var(--in-y); }
 .rw-expression[data-origin="out"] { left: var(--out-x); top: var(--out-y); }

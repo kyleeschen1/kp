@@ -1,3 +1,4 @@
+import { inlineClaim } from "../reading-cards/stack.ts";
 import "./essay.css";
 import { mountCinema } from "./cinema.ts";
 import { claims, essay, definition, isThought, type Thought } from "./essay-copy.ts";
@@ -11,12 +12,9 @@ import type { EssayReading } from "./navigation.ts";
 
 export function linkClaim(p: HTMLElement, key: keyof typeof claims) {
   const { before, words, after } = claims[key];
-  const link = p.ownerDocument.createElement("a");
+  const link = inlineClaim(p, before, words, after);
   const area = key === "minute" || key === "shaded";
   link.setAttribute(area ? "data-why-area" : "data-why-seconds", "");
-  link.className = "rw-claim";
-  link.textContent = words;
-  p.replaceChildren(before, link, after);
   return link;
 }
 
