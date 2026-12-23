@@ -8,8 +8,8 @@ Last Updated: 2026-12-23
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
 [Sections accepted](../reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x).
-Review [Lesson and Compare](../reviews/2026-12-19-guiding-attention.md#review-lesson-and-compare)
-under `run-contract.kp.algebra-reference-20261223`. Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
+[Lesson and Compare](../reviews/2026-12-19-guiding-attention.md#review-lesson-and-compare) checked.
+Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
 and [both returns](../reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Preserve second 72 and the unassisted question.
 
@@ -25,7 +25,8 @@ Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.m
 
 - When adding lessons, revisit [shared cards](../reviews/2026-12-19-guiding-attention.md#one-card-design-across-lessons).
 - Flagship [algebra](../reviews/2026-12-19-guiding-attention.md#isolate-x).
-- When designing navigation, glossaries or review, revisit [many TOCs](../reviews/2026-12-19-guiding-attention.md#many-tables-of-contents-for-one-moment).
+- When changing navigation, tools or annotations, revisit [card motion](../reviews/2026-12-19-guiding-attention.md#moving-between-a-step-and-the-whole).
+- Glossaries and review · [many TOCs](../reviews/2026-12-19-guiding-attention.md#many-tables-of-contents-for-one-moment).
 - When linking symbols, revisit [retained cards](../reviews/2026-12-19-guiding-attention.md#follow-a-claim-into-a-retained-card).
 - Lost question? [Zoom out](../reviews/2026-12-19-guiding-attention.md#three-ways-back).
 - **Reference direction:** [organized rules, composable derivations and repeated return](../decisions/2026-11-26-compact-question-led-vignettes.md).
@@ -71,8 +72,7 @@ Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.m
   Preserve native history/domain ownership. Motions remain parked; MathML declined.
 - **Accepted reading/attention:** [reader evidence](../reviews/2026-11-08-reader-attention.md).
   Preserve the existing document reader, rich prose and separate annotation moments.
-- **What was actually gained:** [explanation-first evidence](../reviews/2026-11-08-explanation-first.md).
-  Readings and scripted return are bounded integration. Learning remains unproved.
+- [Explanation-first evidence](../reviews/2026-11-08-explanation-first.md). Scripted return works. Learning remains unproved.
 - **Authoring a supported artifact:** [generation entrypoint](../authoring/llm-generation-entrypoint.md).
   Inspect the exact domain packet and existing owner before inventing a workflow.
 - **Next teaching source:** [fractional-equation brief](../authoring/fractional-equation-teaching-brief.md).

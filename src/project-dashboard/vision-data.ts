@@ -13,7 +13,7 @@ export const projectVision: ProjectVision = {
     source: { label: "Review Lesson and Compare", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Could the same step be found by its place in the lesson or by remembering the 16, with a precise return to the interrupted explanation?",
+  nextJudgment: "Should the reading pull back to reveal its outline, with a sideways move to Compare and the existing lift reserved for deeper explanations?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -80,14 +80,14 @@ export const projectVision: ProjectVision = {
     {
       id: "reader", title: "Reader & presentation", horizon: "next",
       destination: "Organized mathematical reference pages reveal relationships among rules. Readers can open a derivation, expand one unfamiliar correspondence between words, symbols and geometry, then return to the same place. Compact figures and fine lines support that experience.",
-      established: "The author accepted the watch stack and the section changes in Isolate x, especially the title settling into a corner. The newcomer reading and evidence of learning remain open.",
-      evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
+      established: "The author accepted the watch stack and the moving section titles in Isolate x. Lesson and Compare received positive feedback. The newcomer reading and evidence of learning remain open.",
+      evidence: { label: "Review Lesson and Compare", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
-        authority: "approved",
-        id: "algebra-reference-navigation", title: "Two ways back into Isolate x",
-        finish: "Find the earlier division through a generated outline or a comparison table, see why the role of x matters and return to the same moment in the logarithm.",
-        excludes: "A separate page, a curriculum-wide glossary, a storyboard, generated practice, a shared framework and efficacy claims.",
-        source: { label: "Many tables of contents for one moment", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+        authority: "proposed",
+        id: "algebra-overview-motion", title: "Moving between a step and the whole",
+        finish: "In Isolate x, distinguish going deeper from seeing the outline and switching to Compare. Return to the exact interrupted step.",
+        excludes: "Tool drawers, annotation entry, a new page, changes to the nested lift, wider rollout and efficacy claims.",
+        source: { label: "First motion proposal for Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
     {
@@ -118,6 +118,11 @@ export const projectVision: ProjectVision = {
     }
   ],
   completed: [
+    {
+      title: "Two ways back into Isolate x",
+      scope: "The algebra-reference-navigation milestone linked Lesson and Compare to the same steps. Browser checks cover finding the earlier division and returning to the interrupted logarithm. Whether the table teaches the contrast remains open.",
+      source: { label: "Review Lesson and Compare", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
     {
       title: "Isolate x in the accepted watch cards",
       scope: "The algebra-first-encounter milestone brought an unknown factor and exponent into the same reader, with an inline detour and exact return. The author accepted the section changes. Whether newcomers can solve the final problem independently remains open.",
@@ -1150,6 +1155,13 @@ export const projectVision: ProjectVision = {
       after: "The author approved a single reference card in Isolate x. Review Lesson and Compare before extending either view.",
       reason: "Test whether comparing the two equations teaches something about division while preserving the original question and the exact place to resume.",
       source: { label: "Review Lesson and Compare", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "propose-algebra-overview-motion", on: "2026-12-23",
+      before: "The outline and a nested explanation both lift a sheet. Lesson and Compare switch instantly.",
+      after: "Keep the checked navigation. A proposed visual experiment would pull back to the outline and move sideways between peer views.",
+      reason: "The author wants readers to feel the difference between going deeper into a claim and seeing where it fits in the whole.",
+      source: { label: "Moving between a step and the whole", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

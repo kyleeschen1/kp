@@ -5,8 +5,8 @@ Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
 Current Commitment: `kp-algebra-reference`
 Execution Contract: `run-contract.kp.algebra-reference-20261223`
-Next Product Milestone: `algebra-reference-navigation`
-Milestone Authority: approved
+Next Product Milestone: `algebra-overview-motion`
+Milestone Authority: proposed
 
 ## Where we are going
 
@@ -15,11 +15,11 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Recommended next
 
-Review [Lesson and Compare](reviews/2026-12-19-guiding-attention.md#review-lesson-and-compare). Keep the [newcomer reading](reviews/2026-12-19-guiding-attention.md#review-isolate-x) open.
+Consider [overview motion](reviews/2026-12-19-guiding-attention.md#first-motion-proposal-for-isolate-x). Keep the [newcomer reading](reviews/2026-12-19-guiding-attention.md#review-isolate-x) open.
 
 ## Current approved commitment
 
-[Isolate x navigation](reviews/2026-12-19-guiding-attention.md#many-tables-of-contents-for-one-moment) in [shared cards](reviews/2026-12-19-guiding-attention.md#one-card-design-across-lessons).
+[Isolate x navigation](reviews/2026-12-19-guiding-attention.md#review-lesson-and-compare) checked in [shared cards](reviews/2026-12-19-guiding-attention.md#one-card-design-across-lessons).
 [Section changes accepted](reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x).
 Preserve [both returns](reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Keep [prose above](reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards).

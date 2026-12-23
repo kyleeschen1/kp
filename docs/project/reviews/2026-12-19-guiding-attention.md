@@ -218,13 +218,119 @@ this algebra reader are one reversible unit. Keep the accepted section
 motion, the shared stack and the text reading independent. Broader reuse
 and any claim about learning await separate evidence.
 
+#### Moving between a step and the whole
+
+23 December 2026 · Discussion after [reviewing Lesson and Compare](#review-lesson-and-compare)
+at `73784c0c8`. The author said the result “looks good” and asked whether
+to pop out a card or slide something in from the side. Going “in” to an
+explanation and zooming out to the TOC might deserve different motion.
+The author also raised settings, editing a card, asking a question and
+annotating. The author agreed with exploring the distinction. This is
+positive feedback on the baseline. We have no observation yet of a
+newcomer recognizing the motion or learning from the table.
+
+**Working principle.** The assistant proposed that the card determines
+what something is and the relationship determines how we arrive there.
+This extends the author's [Smalltalk analogy](#one-card-design-across-lessons).
+A logarithm definition could appear in a nested explanation, a glossary
+row, a standalone reading, an editable notebook, a flashcard or a
+conversation. Keep its identity across those uses. Each visit has its own
+place and purpose. The important test is whether readers can predict what
+opening and closing will do without learning a vocabulary of effects.
+
+| Reader's intention | Candidate motion and meaning |
+| --- | --- |
+| Go deeper into “Why both sides?” | Keep the accepted diagonal lift. The actual parent remains visible at the edge with the question suspended. |
+| See where a step fits | Pull back from the current reading. Let its heading find its section in the argument. A second raised sheet can imply another detour. |
+| Look at the same material another way | Slide the contents sideways within stationary paper. Lesson and Compare are peers. A side entrance for the entire TOC could obscure the change of scale. |
+| Work on the object | Try tools entering from the right, keeping the target recognizable. A tool changes what the reader can do. |
+| Attach a thought | Let a small writing surface grow from the selected occurrence and leave a discreet mark when dismissed. |
+| Return | Reverse the relevant movement when the source is still present. Restore the question, focus and precise place even without motion. |
+
+These are hypotheses. Depth, sideways movement and emergence from an
+object may be enough. If learners cannot distinguish a tool from a peer
+view, test which frame stays fixed before adding another effect.
+
+##### First motion proposal for Isolate x
+
+**Proposed · awaiting go** · One reversible presentation change to the
+existing [algebra reading](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=0.437).
+The earlier [outline experiment](#return-cues-for-other-organizations)
+comes due now. We have a working lift for comparison and three separate
+occurrences of 2ˣ = 16 to test whether the movement tells the truth.
+
+1. **Keep the destination independent of the trip.** Today the
+   [passage](../../../src/tutorial/isolate-x/passage.ts) calls the same
+   [lift](../../../src/tutorial/reading-cards/card-lift.ts) for the
+   reference and the balance explanation. The [tabs](../../../src/tutorial/isolate-x/reference-card.ts)
+   switch panels immediately. Leave the nested lift alone. Use the
+   existing score, cue, landing phase, history and clock. The reader
+   must still work with instant navigation. Preserve the text alternative.
+2. **Pull back to Lesson.** Let the reading recede slightly inside the
+   existing bounds. Keep the section title in view as it settles into
+   its outline heading, then reveal the rows around the marked step.
+   Keep the return label and close control legible without suggesting a
+   new sheet piled above the reader. When the opening has only “Lesson”,
+   take that control to the Lesson tab. Keep one clear object to follow.
+3. **Test the equation as a second landmark.** At a settled
+   [subtraction result](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=sixteen&p=1),
+   try shrinking the whole KaTeX expression into its own visible row.
+   Keep it only if it helps locate the step. At the moving logarithm,
+   carry the title alone. Distinguish the last established equation
+   from the unfinished step. Never finish the math on behalf of the
+   reader, reveal hidden ink or fly to another occurrence with identical
+   symbols. Use only the heading when a row lacks a matching visible pose.
+4. **Move across and back.** Keep the paper, tabs and return point fixed
+   while the body slides toward Compare and back. Keep each panel's scroll
+   position, folds and disclosure choice for the visit. A selected step
+   opens directly at its own destination. Closing without choosing reverses
+   the overview. Returning from division goes straight to the suspended
+   logarithm. Preserve “Continue here” and the existing Back sequence.
+5. **Check one exemplar and stop.** Use scoped reader tests and the
+   Isolate x browser checks on desktop and narrow phone layouts. Try a
+   fast reversal, repeated tab changes, resize, keyboard, Escape, browser
+   history, direct entry, reduced motion, both subtraction branches and
+   a reading hold. Check exact progress, hold offset and focus, one
+   interactive surface, no duplicate visible ink or extra scroll distance.
+   Keep later answers concealed and “Your turn” unassisted. The motion
+   should be removable without changing destinations or the shared stack.
+
+**Visual decision.** Compare “Why both sides?”, opening Lesson halfway
+through the logarithm, and moving to Compare. Can you tell which went
+deeper, which showed the whole and which changed perspective? Can you
+still return to the same moving x? If the equation competes with the
+title, keep only the title. If the overview is harder to follow than the
+simple lift, retain the baseline. No new page, global motion rules or
+second lesson in this proposal.
+
+##### When to revisit the other movements
+
+- **When adding another peer view**, try a glossary, an unrolled
+  derivation alongside its animation, symbolic and graphical views, two
+  worked examples or alternative explanations. Does shifting within the
+  same frame preserve the point of comparison? Revisit [three ways back](#three-ways-back).
+- **When settings, inspection or editing return**, compare a right-hand
+  drawer with shifting the current contents slightly to make room. On a
+  phone, can tools fill the card and still make the target clear? For
+  editing, revisit the [indirect buffer beside its running result](2026-11-24-focused-buffer-next-step-review.md).
+  Can the author retain the playhead and draft? The [rejected workspace
+  overlay](2026-11-25-overlay-chat.md) remains retired.
+- **When a learner first asks about a selected symbol**, revisit the
+  [promise of pointing](../strategy.md#three-promises-to-a-reader).
+  Select the exponent mid-motion and ask “Why did this become that?”
+  Can a person and a machine recover the card, object occurrences, exact
+  time, representation and, where available, the reasoning that led there?
+  Try the same attachment for a note, bookmark or flashcard. Can a reader
+  find the mark again without distracting someone just scrolling?
+- **Before sharing a motion rule**, try the same definition reached from
+  a second context. Can the relationship change while the source stays
+  shared and the two visits keep independent return points?
+
 #### Return cues for other organizations
 
-- **When testing the first outline**, compare a simple lift with the
-  heading traveling into the selected row as the card recedes. Does a
-  representative equation shrinking into the outline and expanding at
-  the destination clarify the trip? Preserve a direct reduced-motion
-  route. Consider a persistent desktop pane only if repeated opening
+- **When testing the first outline**, use the [motion proposal](#first-motion-proposal-for-isolate-x)
+  to judge the earlier idea of shrinking an equation into the outline
+  and expanding it at the destination. Consider a persistent desktop pane only if repeated opening
   interrupts reading. Try keyboard sibling jumps, branch folding, search,
   bookmarks and zoom from journey to lesson, section, beat, derivation
   and object. A phone should still need only the existing card.
