@@ -13,7 +13,7 @@ export const projectVision: ProjectVision = {
     source: { label: "One card design across lessons", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Does the watch feel like one continuous stack through both explanations and back to the original minute?",
+  nextJudgment: "What would a newcomer do with the last equation, and can they explain why the second move changed?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -80,7 +80,7 @@ export const projectVision: ProjectVision = {
     {
       id: "reader", title: "Reader & presentation", horizon: "next",
       destination: "Organized mathematical reference pages reveal relationships among rules. Readers can open a derivation, expand one unfamiliar correspondence between words, symbols and geometry, then return to the same place. Compact figures and fine lines support that experience.",
-      established: "The watch links a moving window, an equal-area strip and a tangent. Its two minus signs lead to different evidence with a return to second 72. The author found the retained cards more continuous. One newcomer struggled to follow the argument.",
+      established: "The author accepted the watch stack. Its two minus signs still return to second 72. Isolate x uses the same cards to compare an unknown factor and an unknown exponent. A newcomer’s understanding remains open.",
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
@@ -1110,6 +1110,13 @@ export const projectVision: ProjectVision = {
       after: "The author approved a watch review first, then Isolate x in the same reader. Ask a newcomer which operation changes and why.",
       reason: "Review continuity at the first entry and final return before sharing the card implementation with a second lesson.",
       source: { label: "Review the opening card", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-isolate-x", on: "2026-12-23",
+      before: "The author wanted to review the opening minute before sharing its card design.",
+      after: "The author accepted the watch card. Review the factor and exponent together in Isolate x, including a prediction without hints.",
+      reason: "A familiar algebra step tests whether a newcomer sees a practical use for moving symbols. The watch remains the example of depth.",
+      source: { label: "Review Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

@@ -87,3 +87,12 @@ export function enterReading(history: History, parent: { url: string; state: obj
   history.replaceState(parent.state, "", parent.url);
   history.pushState(child.state, "", child.url);
 }
+
+/** Static lesson copy only. Reading URLs come from the lesson, never the query string. */
+export function readingHeader(subject: string, title: string, description: string, alternate: string, text: boolean) {
+  return `<header class="rw-intro">
+    <div class="rw-brand">Kinetic Press <span>${subject}</span><a href="${alternate}">${text ? "Read with motion" : "Read as text"}</a></div>
+    <h1>${title}</h1>
+    <p>${description}</p>
+  </header>`;
+}

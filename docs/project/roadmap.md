@@ -15,7 +15,7 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Recommended next
 
-Review the [watch stack](reviews/2026-12-19-guiding-attention.md#review-the-opening-card) before [algebra](reviews/2026-12-19-guiding-attention.md#proposed-delivery).
+Review [Isolate x](reviews/2026-12-19-guiding-attention.md#review-isolate-x) with a newcomer.
 
 ## Current approved commitment
 

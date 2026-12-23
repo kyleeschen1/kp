@@ -5,7 +5,6 @@
 @import "../../reader/app/document-theater.css";
 @import "../focus-deck-typography.css";
 
-
 html:has([data-reading-cards]) {
   background: var(--color-paper);
   color: var(--color-ink);
@@ -68,6 +67,8 @@ html:has([data-reading-cards]) {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   white-space: nowrap; clip-path: inset(50%);
 }
+.rw-area-note { margin-block: var(--kp-document-paragraph-gap); padding-inline-start: 1rem; border-left: 1px solid var(--rw-faint); }
+.rw-area-note summary { color: var(--rw-in); margin-bottom: var(--kp-document-paragraph-gap); }
 .rw-prose .katex-display { white-space: normal; }
 .rw-prose .katex-display > .katex { white-space: normal; }
 .rw-prose h2:not(:first-child) { margin-top: 1.5rem; }
@@ -157,10 +158,10 @@ html:has([data-reading-cards]) {
     &:has(.rw-resume:not([hidden])) .rw-essay-prose > p[aria-hidden] {
       display: none;
     }
-    &:not(:has(.rw-resume:not([hidden])))::after {
-      content: "↓" / ""; color: var(--color-muted); position: absolute;
-      bottom: .5rem; left: 50%; transform: translateX(-50%);
-    }
+  }
+  .rw-group:is([data-continue], [data-depth]:not([data-depth="0"]):has(.rw-resume[hidden]))::after {
+    content: "↓" / ""; color: var(--color-muted); position: absolute;
+    bottom: .5rem; left: 50%; transform: translateX(-50%);
   }
   .rw-card-close {
     position: absolute; z-index: 1; top: 0; right: 0;
@@ -184,3 +185,20 @@ html:has([data-reading-cards]) {
   font-variant-numeric: normal;
 }
 .rw-expression .katex-display { margin: 0; }
+
+/* With no plot the equation sits just below the prose. Leave room for
+   the division rules even when the only ink is a single line. */
+.rw-pin[data-reading-stack] .rw-stage[data-equation-only] {
+  position: relative; container-type: inline-size;
+  --plot-height: 0px; --math-height: clamp(8rem, 18svh, 10rem);
+  height: clamp(13rem, 32svh, 17rem);
+  .rw-expression { font-size: clamp(1.25rem, 7.25cqi, 2rem); }
+  [data-card-ink="variable"] { color: var(--rw-in); }
+  [data-card-ink="operation"] { color: var(--rw-out); }
+}
+.rw-article[data-single-passage] {
+  padding-bottom: 0;
+  .rw-passage { min-height: calc(100dvh + var(--reading-distance)); }
+  .rw-passage::after { display: none; }
+  &[data-visiting] > .rw-intro { display: none; }
+}

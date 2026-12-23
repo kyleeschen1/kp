@@ -1,0 +1,102 @@
+import type { Expression, Part } from "../reading-cards/formula.ts";
+
+export class AlgebraGap extends Error {
+  readonly status = "repair-required";
+  readonly code: "invalid-score" | "invalid-position" | "missing-target" | "unsupported-motion";
+  constructor(code: AlgebraGap["code"], message: string) {
+    super(message);
+    this.code = code;
+  }
+}
+
+const base: Part = ["base", "2"], x: Part = ["unknown", "x"], eq: Part = ["equals", "="];
+const plus: Expression = [["plus", "+"], ["three", "3"]];
+const nineteen: Part = ["total", "19"], sixteen: Part = ["remainder", "16"];
+const eight: Part = ["eight", "8"], four: Part = ["four", "4"];
+const times: Part = ["times", "\\cdot"];
+const power = (...exponent: Part[]): Expression => [base, "^{", ...exponent, "}"];
+const factor = [base, x], raised = power(x);
+
+function subtract(lhs: Expression): Expression {
+  return [...lhs, ...plus, ["minus-left", "-"], ["take-left", "3"], eq,
+    nineteen, ["minus-right", "-"], ["take-right", "3"]];
+}
+
+function divide(lhs: Expression): Expression {
+  return ["\\dfrac{", ...lhs, "}{", ["divisor-left", "2"], "}", eq,
+    "\\dfrac{", sixteen, "}{", ["divisor-right", "2"], "}"];
+}
+
+export const lines = {
+  factor: [...factor, ...plus, eq, nineteen],
+  subtract: subtract(factor),
+  twice: [...factor, eq, sixteen],
+  divide: divide(factor),
+  eight: [x, eq, eight],
+  checkEight: [base, times, eight, ...plus, eq, nineteen],
+  power: [...raised, ...plus, eq, nineteen],
+  take: subtract(raised),
+  sixteen: [...raised, eq, sixteen],
+  halve: divide(raised),
+  smaller: [...power(x, ["minus-one", "-"], ["one", "1"]), eq, eight],
+  count: [...raised, eq, ["first", "2"], times, ["second", "2"], ["again", "\\cdot"],
+    ["third", "2"], ["last", "\\cdot"], ["fourth", "2"]],
+  match: [...raised, eq, ["first", "2"], "^{", four, "}"],
+  log: [x, eq, ["log", "\\log"], "_{", base, "}", sixteen],
+  answer: [x, eq, ["log", "\\log"], "_{", base, "}", sixteen, ["value", "="], four],
+  checkFour: [...power(four), ...plus, eq, nineteen],
+  predict: [["new-base", "3"], "^{", x, "}", ["new-plus", "+"], ["five", "5"], eq, ["new-total", "32"]],
+  equal: [["left", "19"], eq, nineteen],
+  both: [["left", "19"], ["minus-left", "-"], ["take-left", "3"], eq, nineteen,
+    ["minus-right", "-"], ["take-right", "3"]],
+  balanced: [["remaining", "16"], eq, sixteen],
+  undo: [["remaining", "16"], ["add-left", "+"], ["undo-left", "3"], eq, sixteen,
+    ["add-right", "+"], ["undo-right", "3"]]
+} as const satisfies Record<string, Expression>;
+
+export type Line = keyof typeof lines;
+export function latex(line: Line) {
+  return lines[line].map(part => typeof part === "string" ? part : part[1]).join("");
+}
+
+type Action = "balance" | "reduce" | "check" | "reset" | "raise" | "expand" | "read-log" | "evaluate" | "new-problem";
+export type Cue = {
+  id: string; copy: string; line: Line; action?: Action; claim?: readonly [string, string];
+};
+const same = (id: string, line: "subtract" | "take", before: string): Cue => ({
+  id, line, action: "balance", copy: before + "both sides of the equation.", claim: [before, " of the equation."]
+});
+
+// A pause reads the last endpoint. "reset" and "raise" explicitly change
+// the problem, and a check substitutes the proposed value in the original.
+export const lesson: readonly Cue[] = [
+  { id: "factor", line: "factor", copy: "Our goal is to isolate x. That means getting x alone on one side of the equation. Here we doubled x, then added 3. We’ll undo those steps in reverse order." },
+  same("subtract", "subtract", "The last step was adding 3. To undo it and keep the two sides equal, subtract 3 from "),
+  { id: "twice", action: "reduce", line: "twice", copy: "On the left, adding 3 and subtracting 3 cancel each other. On the right, 19 minus 3 leaves 16." },
+  { id: "divide", action: "balance", line: "divide", copy: "Now twice our number is 16. To undo the doubling, divide each side by 2." },
+  { id: "eight", action: "reduce", line: "eight", copy: "Half of twice our number is the number itself. Half of 16 is 8. We’ve isolated x." },
+  { id: "check-eight", action: "check", line: "checkEight", copy: "Check 8 in the original equation. Twice 8 is 16, and adding 3 gives 19." },
+  { id: "original", action: "reset", line: "factor", copy: "Here’s the equation we just solved. Notice where x sits. Next to the 2, it tells us what to double." },
+  { id: "raise", action: "raise", line: "power", copy: "Now try a new problem. We’ll change just one thing. Raise the x so it becomes the exponent." },
+  { id: "power", line: "power", copy: "This time, 2 is raised to an unknown power. We still want x alone. For example, a power of 3 would mean multiplying three twos together." },
+  same("take", "take", "The last operation is still adding 3. Just as before, subtract 3 from "),
+  { id: "sixteen", action: "reduce", line: "sixteen", copy: "The threes cancel on the left, and 19 minus 3 is 16. Which power of 2 gives 16?" },
+  { id: "halve", action: "balance", line: "halve", copy: "Last time, we divided by 2. We can still divide both sides by 2. Let’s see what that does." },
+  { id: "smaller", action: "reduce", line: "smaller", copy: "Dividing by 2 removes one factor of 2. The exponent drops by one, but x is still up there." },
+  { id: "restore", action: "reset", line: "sixteen", copy: "Go back one step to the power we wanted. We need to find the exponent itself." },
+  { id: "count", action: "expand", line: "count", copy: "Write 16 as a product of twos. Two times two is four. Double that to get eight, then double once more to get sixteen." },
+  { id: "match", action: "reduce", line: "match", copy: "Count the twos. There are four, so 16 is 2 to the fourth power. The missing exponent is 4." },
+  { id: "name", action: "reset", line: "sixteen", copy: "We found the exponent by counting. There’s a way to ask for it directly, even when the answer isn’t a whole number." },
+  { id: "log", action: "read-log", line: "log", copy: "Read this as “x is the logarithm of 16 to base 2.” The little 2 tells us the base. The logarithm tells us what power of that base gives 16." },
+  { id: "answer", action: "evaluate", line: "answer", copy: "We already know that power. The logarithm of 16 to base 2 is 4." },
+  { id: "check-four", action: "check", line: "checkFour", copy: "Put 4 back in the exponent. Two to the fourth power is 16. Add 3 and we get 19, just as required." },
+  { id: "predict", action: "new-problem", line: "predict", copy: "Try a new equation. What would you do first? Then how would you get x alone?" }
+];
+
+export const balance: readonly Cue[] = [
+  { id: "equal", line: "equal", copy: "The equals sign says the two expressions have the same value. In our problem, each side is worth 19. Imagine writing that value on both sides." },
+  { id: "both", line: "both", action: "balance", copy: "If we took 3 from just one side, we’d be claiming that 16 equals 19. Take 3 from each side instead." },
+  { id: "balanced", line: "balanced", action: "reduce", copy: "Both sides are now worth 16. They’re still equal. Could this step have changed which number works for x?" },
+  { id: "undo", line: "undo", action: "balance", copy: "We can run the step backward. Add 3 to each side." },
+  { id: "return", line: "equal", action: "reduce", copy: "We’re back at 19 on both sides. Any solution that worked before still works afterward, and any solution afterward works when we go back." }
+];

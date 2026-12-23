@@ -2,7 +2,7 @@
   "id": "task.kp.algebra-cards-20261223",
   "kind": "task",
   "title": "Use the same reader cards for the watch and isolating x",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "sourceRefs": [
     {
@@ -80,6 +80,90 @@
       "scope": "focused",
       "checkedAt": "2026-12-23T15:12:16.312Z",
       "notes": "Checked execution records before closing share."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:26:54.289Z",
+      "notes": "First pass rejected a mathml-only option unsupported by the KaTeX adapter. Switched to the supported HTML and MathML reading."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x --project chromium",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:26:55.682Z",
+      "notes": "The first full pass rejected the smaller exponent. The diagnostic rerun measured rounded 22 and 16 pixel line boxes for 24.2 and 16.94 pixel math fonts."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:26:56.606Z",
+      "notes": "Measured protection rejected the direct crossing between exponent and base in the logarithm. The detour passed."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'actual equation'",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:26:58.807Z",
+      "notes": "Planned curves still conflicted early. Switching to the canonical clearance lanes cleared the crossing. Desktop Chromium then required separate ascent and descent evidence for the base subscript, measured at 46 and 31 pixels. Both rounded heights now require exact canvas corroboration."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:27:02.392Z",
+      "notes": "Type checked watch, shared cards, algebra and the two browser suites."
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/native-katex-rendered-scene.test.ts tests/native-katex-endpoint-typography-v2.test.ts tests/native-katex-operation-choreography.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:27:03.794Z",
+      "notes": "75 focused compositor, typography and operation checks passed after the metric repair."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:27:32.276Z",
+      "notes": "48 tests passed including exact algebra lines, substitutions, every scroll pixel and invalid cues."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:27:33.278Z",
+      "notes": "76 checks passed for the teaching review and retained watch decision."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:27:34.052Z",
+      "notes": "Orientation sources agree and point to the algebra review."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:27:34.832Z",
+      "notes": "Six checks passed for the metric and route repairs across both engines. Midpoint visual inspection then prompted preserving the equals sign and result during cancellation, and a direct exchange at the final prediction."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'isolate-x|essay'",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:28:18.873Z",
+      "notes": "23/23 final Chromium and Firefox cases passed with one worker. Verified both lessons in the same host, all algebra endpoints, operations, the two rules, inverse reading and responsive role changes, reading and history returns, reduced motion, error handling and text. Device and learner judgment remain open."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:28:22.343Z",
+      "notes": "Checked execution records before closing algebra."
     }
   ]
 }

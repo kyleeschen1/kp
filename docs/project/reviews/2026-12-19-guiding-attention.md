@@ -79,6 +79,9 @@ but the next lesson should have fewer design decisions to make.
 
 ### Review the opening card
 
+**Accepted by the author · 23 December 2026.** The opening card in
+`cb94287fd` is the reference. The shared reader was extracted in `fd3d46ae8`.
+
 Open the [partly shaded minute](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=running-watch&attention=essay&cue=minute&p=0.437)
 on desktop and at phone width. Follow “the area under the curve gives
 the distance”, scroll to “The seconds cancel” and follow that link.
@@ -92,7 +95,43 @@ minute sets the minimum space its graph and prose need in the stack.
 The card styling, placement and checks can be reverted together without
 touching the watch score, native notation, scroll cadence or saved links.
 Use `npm run visual:running-watch -- --grep essay` for the focused check.
-Review the feel of the return before sharing the code with algebra.
+
+### Review Isolate x
+
+Start with [the two equations](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x).
+Ask a newcomer to scroll through once. Give them time to decide what
+they would do on the last card. Ask “What would you do first, and why?”
+and “What did you see change between the first two problems?” Listen for
+what the motion clarified or obscured before explaining our intention.
+Someone comfortable with linear equations can [start at the exponent](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=power).
+
+For a closer review, reverse through [the change of problem](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=raise&p=0.5).
+Try [both sides during subtraction](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=subtract&p=0.65).
+Return by ×, Escape or Back. The link, equation and unfinished operation
+should be where you left them. Compare the [logarithm](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=1)
+with the [text reading](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&mode=text).
+
+The [existing host](../../../src/bootstrap.ts) selects the watch or algebra.
+Both use [the same card stack](../../../src/tutorial/reading-cards/stack.ts),
+[paper and typography](../../../src/tutorial/reading-cards/reader.css)
+and [measured KaTeX stage](../../../src/tutorial/reading-cards/native.ts).
+The [algebra score](../../../src/tutorial/isolate-x/score.ts) supplies both
+readings and owns the contrast, checks and prediction. Its [motion](../../../src/tutorial/isolate-x/notation.ts)
+keeps a base and exponent identifiable as they trade places. The separate
+fixed natural-log example solves a different problem. Remove the algebra
+binding independently of the shared watch reader.
+
+When testing future symbol motion, stop midway as well as at each endpoint.
+The first subtraction briefly left only the left operand, and a direct
+swap of base and exponent collided. The revised subtraction carries the
+result beside the equals sign. The inverse reading gives each symbol a
+separate path. Chromium also rounded the ascent and descent of script
+glyphs separately. The compositor checks both line boxes against canvas
+metrics before accepting the font ratio in that case.
+
+Run `npm run visual:running-watch -- --grep 'isolate-x|essay'` for this
+comparison. Browser checks cannot tell us whether the learner can choose
+an operation independently. Return to [practice](#isolate-x) after that review.
 
 ### What the first encounter should accomplish
 

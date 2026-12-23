@@ -89,9 +89,15 @@ async function bootstrap(): Promise<void> {
       return;
     }
     case "internal-studio-fallback": {
-      // The watch uses the FTC address without booting an editor or a second
+      // Card readings use the FTC address without booting an editor or a second
       // popstate owner. The original tutorial retains its existing studio host.
       const params = new URLSearchParams(window.location.search);
+      if (window.location.pathname === "/" && params.get("view") === "ftc-tutorial"
+          && params.get("lesson") === "isolate-x") {
+        const algebra = await import("./tutorial/isolate-x/entry.ts");
+        registerPagehide(await algebra.mountIsolateX(root));
+        return;
+      }
       if (window.location.pathname === "/" && params.get("view") === "ftc-tutorial"
           && params.get("lesson") === "running-watch") {
         const watch = await import("./tutorial/running-watch/entry.ts");

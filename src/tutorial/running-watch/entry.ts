@@ -1,3 +1,4 @@
+import { readingHeader } from "../reading-cards/stack.ts";
 import "katex/dist/katex.min.css";
 import "./watch.css";
 import { renderLatexToHtml } from "../../rendering/katex-adapter.ts";
@@ -29,11 +30,9 @@ function motionPassage(passage: Passage, essay?: EssayReading) {
 function documentHtml(text: boolean, essay: EssayReading | undefined, story?: typeof import("./essay-copy.ts")) {
   const render = (p: Passage) => text ? textPassage(p, story) : motionPassage(p, essay);
   return `<article class="rw-article">
-    <header class="rw-intro">
-      <div class="rw-brand">Kinetic Press <span>Calculus</span><a href="${text ? watchAddress : textAddress}${essay ? "&attention=" + essay : ""}">${text ? "Read with motion" : "Read as text"}</a></div>
-      <h1>${score.title}</h1>
-      <p>You’re a minute into a run. One number on your watch tells you how fast you’re going now. The other remembers just the last minute.</p>
-    </header>
+    ${readingHeader("Calculus", score.title,
+      "You’re a minute into a run. One number on your watch tells you how fast you’re going now. The other remembers just the last minute.",
+      (text ? watchAddress : textAddress) + (essay ? "&attention=" + essay : ""), text)}
     ${render(passages[0])}
     <div class="rw-prose"><h2>How short a comparison do we need?</h2>
     <p>Ten seconds hid the dip. Five seconds caught it. We want to know what’s happening <em>right now</em>.</p></div>

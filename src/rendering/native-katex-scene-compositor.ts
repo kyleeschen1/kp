@@ -2277,12 +2277,33 @@ function resolveEquivalentGlyphTypographyScale(input: {
     !Number.isFinite(layoutScaleY) ||
     symmetricScaleRatio(layoutScaleX / fontScale) >
       input.maximumScaleDrift ||
-    symmetricScaleRatio(layoutScaleY / fontScale) > input.maximumScaleDrift
+    (symmetricScaleRatio(layoutScaleY / fontScale) > input.maximumScaleDrift &&
+      !roundedFontBoxesAgree(input.source.element, input.target.element, sourceStyle, targetStyle,
+        sourceLayout.height, targetLayout.height, fontScale))
   ) return undefined;
   // Canvas ink bounds are font-size hinted in some engines. When the same
   // glyph, font metrics, and DOM text box prove a uniform CSS role change,
   // the computed font ratio is the stable scale authority for the clone.
   return fontScale;
+}
+
+// Chromium rounds ascent and descent separately at each script size. When
+// the width and glyph agree, require independent canvas evidence for both
+// line boxes. Each sum can differ by at most one CSS pixel before scaling.
+function roundedFontBoxesAgree(
+  source: HTMLElement, target: HTMLElement, from: CSSStyleDeclaration, to: CSSStyleDeclaration,
+  height: number, nextHeight: number, scale: number
+): boolean {
+  if (scale === 1 || scale <= 0 || !Number.isInteger(height) || !Number.isInteger(nextHeight) ||
+      Math.abs(height - scale * nextHeight) > 1 + scale) return false;
+  const context = source.ownerDocument.createElement("canvas").getContext("2d");
+  if (!context) return false;
+  const fontHeight = (node: HTMLElement, style: CSSStyleDeclaration) => {
+    context.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(" ");
+    const metrics = context.measureText(node.textContent?.trim() ?? "");
+    return metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent;
+  };
+  return fontHeight(source, from) === height && fontHeight(target, to) === nextHeight;
 }
 
 function directTextLayoutRect(element: HTMLElement): DOMRect {

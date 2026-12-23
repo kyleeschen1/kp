@@ -2,7 +2,8 @@
   "id": "run-contract.kp.algebra-cards-20261223",
   "kind": "run-contract",
   "title": "Teach isolating x with the retained watch cards",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -46,7 +47,8 @@
     {
       "id": "algebra",
       "title": "Teach isolating x and verify return in the same cards then stop for judgment",
-      "status": "planned"
+      "summary": "HUMAN_CHECKPOINT. Isolate x is ready in the same reading cards as the accepted watch. Review both operations, the inline return and the final prediction with a newcomer before expanding scope.",
+      "status": "complete"
     }
   ]
 }

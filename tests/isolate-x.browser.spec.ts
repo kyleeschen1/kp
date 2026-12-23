@@ -1,0 +1,145 @@
+import { expect, test, type Page } from "@playwright/test";
+import { lessonClock } from "../src/tutorial/isolate-x/clock.ts";
+import { lesson, balance, latex, lines } from "../src/tutorial/isolate-x/score.ts";
+
+const url = "/?view=ftc-tutorial&lesson=isolate-x";
+const front = ".rw-group:not([inert], [hidden])";
+async function open(page: Page, suffix = "") {
+  page.on("pageerror", e => console.log(e.message));
+  page.on("console", m => { if (m.type() === "error") console.log(m.text()); });
+  await page.goto(url + suffix);
+  const root = page.locator("[data-isolate-x]");
+  await expect(root).toHaveAttribute("data-isolate-x", /ready|text|repair-required/, { timeout: 15000 });
+  await expect(page.locator(".rw-gap")).toHaveCount(0);
+}
+async function scroll(page: Page, local: number) {
+  await page.evaluate(async y => {
+    const pin = document.querySelector<HTMLElement>(".rw-pin")!;
+    const origin = Math.max(0, Math.round(pin.parentElement!.getBoundingClientRect().top + scrollY) - parseFloat(pin.style.top));
+    scrollTo(0, origin + y);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  }, local);
+  await expect(page.locator(".rw-gap")).toHaveCount(0);
+}
+
+test("isolate-x reads the actual equation poses and material in both directions", async ({ page }, info) => {
+  test.setTimeout(65000);
+  for (const width of [320, 390, 1280]) {
+    const height = width === 320 ? 568 : width === 390 ? 844 : 800;
+    await page.setViewportSize({ width, height });
+    await open(page);
+    const active = page.locator(front);
+    await page.screenshot({ path: info.outputPath("start-" + width + ".png") });
+    const { rows } = lessonClock(lesson, height);
+    for (const row of rows) {
+      const id = row.cue.id;
+      if (row.cue.action) {
+        await scroll(page, (row.start + row.end) / 2);
+        await expect(active).toHaveAttribute("data-cue", id);
+        await expect(active.locator('[data-live="material-scene"] [data-kp-equation-material-owner-id]').first()).toBeAttached();
+        if (id === "twice" || id === "sixteen") {
+          const ink = (role: string) => active.locator('[data-live] [data-kp-equation-material-semantic-entity-id="' + role + '"]');
+          const equals = (await ink("equals").boundingBox())!;
+          const result = (await ink("remainder").first().boundingBox())!;
+          expect(result.x).toBeGreaterThan(equals.x + equals.width);
+        }
+        if (width === 390 || ["raise", "log", "divide", "subtract"].includes(id))
+          await page.screenshot({ path: info.outputPath(id + "-motion-" + width + ".png") });
+      }
+      await scroll(page, row.end + 1);
+      await expect(active).toHaveAttribute("data-cue", id);
+      const live = active.locator(".rw-scene[data-live]");
+      await expect(live).toHaveAttribute("data-live", row.cue.action ? "target-native" : "source-native");
+      const pose = live.locator(row.cue.action ? '[data-endpoint="target"]' : '[data-endpoint="source"]');
+      const expected: string[] = lines[row.cue.line].flatMap(part => typeof part === "string" ? [] : [part[0]]);
+      const owners = await pose.locator("[data-kp-semantic-entity-id]").evaluateAll(els =>
+        els.map(el => el.getAttribute("data-kp-semantic-entity-id")).sort());
+      if (id === "divide" || id === "halve") expected.push("left-rule", "right-rule");
+      expect(owners, id).toEqual(expected.sort());
+      const box = (await pose.locator(".katex-html").boundingBox())!;
+      const card = (await active.boundingBox())!;
+      expect(box.x, id).toBeGreaterThan(card.x);
+      expect(box.x + box.width, id).toBeLessThan(card.x + card.width);
+      expect(box.height).toBeGreaterThan(10);
+      expect(card.y + card.height).toBeLessThanOrEqual(height);
+      expect(await active.locator(".rw-audible annotation").textContent()).toBe(latex(row.cue.line));
+      if (width === 320 || ["factor","divide","log","count","subtract"].includes(id))
+        await page.screenshot({ path: info.outputPath(id + "-" + width + ".png") });
+    }
+    await scroll(page, rows.find(r => r.cue.id === "raise")!.start);
+    await expect(active.locator(".rw-scene[data-live]")).toHaveAttribute("data-live", "source-native");
+    await expect(active.locator(".rw-audible annotation")).toHaveText(latex("factor"));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test("isolate-x keeps the measured exponent and base through script size changes", async ({ page }) => {
+  await open(page, "&cue=raise&p=0.5");
+  const { rows } = lessonClock(lesson, 740);
+  const paper = page.locator(front);
+  for (const width of [360, 375, 412, 430, 480, 768]) {
+    await page.setViewportSize({ width, height: 740 });
+    for (const cue of ["raise", "log", "check-four", "log", "raise"]) {
+      const row = rows.find(r => r.cue.id === cue)!;
+      await scroll(page, (row.start + row.end) / 2);
+      await expect(paper).toHaveAttribute("data-cue", cue);
+      const layer = paper.locator('[data-live="material-scene"]');
+      for (const id of ["base", cue === "check-four" ? "four" : "unknown"]) {
+        const glyph = layer.locator('[data-kp-equation-material-semantic-entity-id="' + id + '"]');
+        await expect(glyph).toHaveCount(1);
+        await expect(glyph).toBeVisible();
+      }
+    }
+  }
+});
+
+test("isolate-x returns to the exact claim through history, resize and reduced motion", async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "&cue=subtract&p=0.437");
+  const active = page.locator(front);
+  const link = page.getByRole("link", { name: "both sides", exact: true });
+  const resume = page.getByRole("button", { name: /↖ Return/ });
+  const back = page.locator("[data-parent-card]");
+  const x = page.getByRole("button", { name: /^Close and return/ });
+  const paper = await active.elementHandle();
+  await link.press("Enter");
+  await expect(back).toBeFocused();
+  await expect(page).toHaveURL(/#both-sides$/);
+  await expect(page.locator('[data-sheet="solve"]')).toHaveAttribute("inert", "");
+  await page.keyboard.press("Escape");
+  await expect(link).toBeFocused();
+  await expect(active).toHaveAttribute("data-progress", "0.437");
+  await link.click();
+  await page.setViewportSize({ width: 320, height: 568 });
+  const { rows } = lessonClock(balance, 568);
+  for (const row of rows) {
+    await scroll(page, row.end + 1);
+    await expect(active).toHaveAttribute("data-cue", row.cue.id);
+  }
+  await page.screenshot({ path: info.outputPath("balance.png") });
+  await resume.click();
+  await expect(link).toBeFocused();
+  await expect(active).toHaveAttribute("data-progress", "0.437");
+  expect(await active.evaluate((el, saved) => el === saved, paper)).toBe(true);
+  await page.goForward();
+  await expect(x).toBeVisible();
+  await page.goBack();
+  await expect(link).toBeFocused();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await link.click();
+  await x.click();
+  await expect(active).toHaveAttribute("data-progress", "0");
+  await expect(active.locator("[data-live=material-scene]")).toHaveCount(0);
+  await open(page, "&cue=take&p=0.6#both-sides");
+  await back.click();
+  await expect(active).toHaveAttribute("data-cue", "take");
+  await expect(link).toBeFocused();
+  await open(page, "&cue=power");
+  await expect(active).toHaveAttribute("data-cue", "power");
+  await page.getByRole("link", { name: "Read as text" }).click();
+  await expect(page.locator("[data-isolate-x]")).toHaveAttribute("data-isolate-x", "text");
+  await expect(page.locator(".rw-notation")).toHaveCount(0);
+  await expect(page.locator("#answer annotation")).toHaveText(latex("answer"));
+  await page.goto(url + "&cue=log&p=2");
+  await expect(page.locator(".rw-gap")).toHaveAttribute("data-problem", "invalid-position");
+});
