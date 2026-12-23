@@ -7,15 +7,15 @@ Last Updated: 2026-12-23
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[Sections accepted](../reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x)
-under `run-contract.kp.algebra-sections-20261223`. Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
+[Sections accepted](../reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x).
+Review [Lesson and Compare](../reviews/2026-12-19-guiding-attention.md#review-lesson-and-compare)
+under `run-contract.kp.algebra-reference-20261223`. Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
 and [both returns](../reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Preserve second 72 and the unassisted question.
 
 [The inverse return](../reviews/2026-12-18-connected-notebooks.md#try-the-connected-notebooks)
 still awaits review under `run-contract.kp.connected-notebooks-20261218`.
-The [roadmap’s earlier commitments](../roadmap.md#earlier-commitments)
-retain each November review. Matrix insertion remains deferred.
+[November reviews](../roadmap.md#earlier-commitments). Matrix insertion remains deferred.
 
 Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.md),
 [saved evidence](../reviews/2026-11-08-saved-reading-and-motion.md) and

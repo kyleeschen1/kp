@@ -1,6 +1,7 @@
 import { cardReturns, centerPaper, enterReading, inlineClaim, retainedCards } from "../reading-cards/stack.ts";
 import { AlgebraGap, lesson, balance, latex, type Cue } from "./score.ts";
 import { lessonClock, type Place } from "./clock.ts";
+import { referenceCard } from "./reference-card.ts";
 import { mountSections } from "./sections.ts";
 import { mountEquations } from "./notation.ts";
 import { renderLatexToHtml } from "../../rendering/katex-adapter.ts";
@@ -114,6 +115,21 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
   const cards = retainedCards(pin, primary.paper, signal);
   let child: ReturnType<typeof sheet> | undefined;
   let front = primary;
+  let reference: ReturnType<typeof referenceCard> | undefined;
+  const strip = doc.createElement("div");
+  strip.className = "ix-visit";
+  strip.hidden = true;
+  strip.innerHTML = '<button>← Return</button><button>Continue here</button>';
+  pin.append(strip);
+  const [resume, stay] = strip.querySelectorAll("button");
+  resume!.onclick = () => history.back();
+  stay!.onclick = () => {
+    if (!visible) return;
+    history.replaceState({ equation: visible }, "", url(visible));
+    strip.hidden = true;
+    primary.paper.focus({ preventScroll: true });
+  };
+  const browsing = () => pin.dataset["card"] === "reference";
   let origin = 0;
   let frame = 0;
   let y = -1;
@@ -126,11 +142,12 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
   }, { once: true });
   const url = (place: Place) => address + "&cue=" + place.cue + "&p=" + place.p;
   function layout() {
-    article.style.setProperty("--reading-distance", front.clock.length + "px");
+    article.style.setProperty("--reading-distance", (browsing() ? 0 : front.clock.length) + "px");
     const top = centerPaper(pin, primary.paper, win.innerHeight);
     origin = Math.max(0, Math.round(pin.parentElement!.getBoundingClientRect().top + win.scrollY) - top);
   }
   function paint(exact?: Place) {
+    if (browsing()) return;
     const local = Math.max(0, win.scrollY - origin);
     const { row, place, prose } = front.clock.sample(local);
     // A URL can name a fractional scroll pixel. Preserve the requested
@@ -151,12 +168,57 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
     win.scrollTo(0, origin + front.clock.seek(place));
     paint(place);
   }
+  // Keep the exact parent in its own history entry. A destination replaces
+  // the outline, so Back from a visit goes straight to the suspended frame.
+  function parent(place: Place) {
+    return { equation: place, visit: history.state?.visit };
+  }
+  function openReference() {
+    if (front !== primary || browsing()) return;
+    paint();
+    if (!visible) return;
+    const path = url(visible);
+    const opener = doc.activeElement;
+    const focus = opener === resume ? "return" : opener === stay ? "stay"
+      : opener?.matches(".rw-claim") ? "claim" : "title";
+    const state = { ...parent(visible), focus, introY: win.scrollY < origin ? win.scrollY : undefined };
+    enterReading(history, { url: path, state }, { url: path + "#lesson",
+      state: { equation: visible, reference: history.state?.visit?.boundary ?? visible } });
+    cards.lift("reference", restore);
+  }
+  function showReference(place: Place) {
+    const boundary: Place = history.state?.reference ?? place;
+    primary.clock.seek(boundary);
+    if (!history.state?.reference) {
+      enterReading(history, { url: url(place), state: { equation: place, focus: "title" } },
+        { url: url(place) + "#lesson", state: { equation: place, reference: boundary } });
+    }
+    reference?.paper.remove();
+    reference = referenceCard(pin, boundary, place, (cue, landing) => guard(() => {
+      const destination = {
+        cue: cue.id, p: landing === "result" ? 1 : 0, offset: primary.clock.readingOffset(cue)
+      };
+      const visit = { boundary, from: place.cue };
+      history.replaceState({ equation: destination, visit }, "", url(destination));
+      cards.lift(undefined, restore);
+      if (landing === "both-sides") {
+        remember(destination);
+        cards.lift("balance", visitBalance);
+      }
+    }));
+    cards.show([reference.paper], "Close reference", "Back · " + lesson.find(c => c.id === place.cue)!.label);
+    article.setAttribute("data-visiting", "");
+    layout();
+    win.scrollTo(0, 0);
+    reference.open();
+  }
   function remember(place: Place) {
     const path = url(place);
-    enterReading(history, { url: path, state: { equation: place } },
-      { url: path + "#both-sides", state: { balance: true } });
+    enterReading(history, { url: path, state: parent(place) },
+      { url: path + "#both-sides", state: { balance: true, equation: place } });
   }
-  function visit() {
+  function visitBalance() {
+    strip.hidden = true;
     child ??= sheet(pin, balance, true, signal);
     front = child;
     cards.show([child.paper], "Back to the equation", "Why subtract from both sides?");
@@ -181,18 +243,34 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
       ? state.offset : primary.clock.readingOffset(target);
     const place = { cue, p, offset };
     primary.clock.seek(place);
+    const outline = win.location.hash === "#lesson";
+    const from = lesson.find(c => c.id === history.state?.visit?.from);
+    strip.hidden = !from || nested || outline;
+    if (from) resume!.setAttribute("aria-label", "Return · " + from.label);
     if (!nested || front === primary) {
       front = primary;
       cards.show([]);
       article.removeAttribute("data-visiting");
       layout();
-      if (query.has("cue")) travel(place);
+      if (Number.isFinite(history.state?.introY)) {
+        win.scrollTo(0, Math.min(origin, history.state.introY));
+        paint(place);
+      } else if (query.has("cue")) travel(place);
       else paint();
-      if (!nested && target.claim) focusParent(place);
+      if (outline) return showReference(place);
+      if (!nested) {
+        if (history.state?.focus === "return") resume!.focus({ preventScroll: true });
+        else if (history.state?.focus === "stay") stay!.focus({ preventScroll: true });
+        else if (history.state?.focus === "title")
+          primary.paper.querySelector<HTMLElement>(".rw-section-titles > button:not([hidden]), h2:not([hidden]) button")
+            ?.focus({ preventScroll: true });
+        else if (target.claim) focusParent(place);
+        else if (from) primary.paper.focus({ preventScroll: true });
+      }
     }
     if (nested) {
       if (!history.state?.balance) remember(place);
-      visit();
+      visitBalance();
     }
   }
   function guard(fn: () => void) {
@@ -208,6 +286,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
       primary.notation.invalidate();
       child?.notation.invalidate();
       layout();
+      if (browsing()) return;
       if (saved && reading) travel(saved);
       else paint();
     });
@@ -222,17 +301,29 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
   win.addEventListener("scroll", () => {
     if (!frame) frame = win.requestAnimationFrame(() => { frame = 0; guard(() => paint()); });
   }, { passive: true, signal });
+  win.addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === "Escape" && !strip.hidden) {
+      event.preventDefault();
+      history.back();
+    } else if (event.key.toLowerCase() === "c" && front === primary && !browsing()) {
+      event.preventDefault();
+      guard(openReference);
+    }
+  }, { signal });
   pin.addEventListener("click", event => {
+    if (event.target instanceof Element && event.target.closest("[data-open-lesson]")) return guard(openReference);
     if (!(event.target instanceof Element) || !event.target.closest(".rw-claim") || front !== primary ||
         event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     guard(() => {
       if (!visible || !lesson.find(cue => cue.id === visible?.cue)?.claim) return;
       remember(visible);
-      cards.lift("balance", visit);
+      cards.lift("balance", visitBalance);
     });
   }, { signal });
   win.addEventListener("popstate", () => guard(() => {
-    cards.lift(win.location.hash === "#both-sides" ? "balance" : undefined, restore);
+    const hash = win.location.hash;
+    cards.lift(hash === "#both-sides" ? "balance" : hash === "#lesson" ? "reference" : undefined, restore);
   }), { signal });
 }

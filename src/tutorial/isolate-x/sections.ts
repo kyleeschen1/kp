@@ -57,9 +57,20 @@ export function mountSections(paper: HTMLElement, clock: Clock) {
   const titles = doc.createElement("div");
   titles.className = "rw-section-titles";
   prompts.prepend(titles);
+  function trigger(label: string) {
+    const button = doc.createElement("button");
+    button.type = "button";
+    button.dataset["openLesson"] = "";
+    button.textContent = label;
+    button.title = "Open Lesson and Compare (C)";
+    button.setAttribute("aria-keyshortcuts", "c");
+    return button;
+  }
+  const menu = trigger("Lesson");
+  titles.append(menu);
   function heading(name: keyof typeof sections) {
     const h = doc.createElement("h2");
-    h.textContent = sections[name].title;
+    h.append(trigger(sections[name].title));
     h.dataset["section"] = name;
     titles.append(h);
     return (opacity: number, settled: number) => {
@@ -87,6 +98,7 @@ export function mountSections(paper: HTMLElement, clock: Clock) {
       compare(state.comparison, 1);
       lesson(state.lesson, state.settle);
       practice(state.practice, state.invite);
+      menu.hidden = state.comparison + state.lesson + state.practice > 0;
       guide.style.opacity = String(state.copy);
       stage.style.opacity = state.hideEquation ? "0" : "";
       if (!state.copy && !state.comparison) guide.setAttribute("aria-hidden", "true");

@@ -5,12 +5,12 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-algebra-cards",
-    title: "Isolate x in the same cards as the running watch",
+    id: "kp-algebra-reference",
+    title: "Lesson and Compare in Isolate x",
     approval: "approved",
-    contractId: "run-contract.kp.algebra-sections-20261223",
-    finish: "Review the two roles of x, the gradual product expansion and the handoff to independent practice in the existing algebra card.",
-    source: { label: "Review section changes in Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.algebra-reference-20261223",
+    finish: "Review how a reader finds the earlier division by remembering the 16, compares the two outcomes and returns to the interrupted logarithm.",
+    source: { label: "Review Lesson and Compare", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
   nextJudgment: "Could the same step be found by its place in the lesson or by remembering the 16, with a precise return to the interrupted explanation?",
@@ -83,7 +83,7 @@ export const projectVision: ProjectVision = {
       established: "The author accepted the watch stack and the section changes in Isolate x, especially the title settling into a corner. The newcomer reading and evidence of learning remain open.",
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
-        authority: "proposed",
+        authority: "approved",
         id: "algebra-reference-navigation", title: "Two ways back into Isolate x",
         finish: "Find the earlier division through a generated outline or a comparison table, see why the role of x matters and return to the same moment in the logarithm.",
         excludes: "A separate page, a curriculum-wide glossary, a storyboard, generated practice, a shared framework and efficacy claims.",
@@ -1143,6 +1143,13 @@ export const projectVision: ProjectVision = {
       after: "The author accepted the section changes. A generated outline and a comparison table in the same card are proposed, awaiting approval.",
       reason: "The author wants several organizations of one moment for navigation and hermeneutic review. A reader might remember a mathematical landmark more readily than a heading.",
       source: { label: "Many tables of contents for one moment", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-algebra-reference", on: "2026-12-23",
+      before: "The accepted moving titles gave the reader a sense of where a section began.",
+      after: "The author approved a single reference card in Isolate x. Review Lesson and Compare before extending either view.",
+      reason: "Test whether comparing the two equations teaches something about division while preserving the original question and the exact place to resume.",
+      source: { label: "Review Lesson and Compare", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

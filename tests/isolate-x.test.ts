@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { entrance, lessonClock } from "../src/tutorial/isolate-x/clock.ts";
+import { lessonReference } from "../src/tutorial/isolate-x/reference.ts";
 import { AlgebraGap, balance, latex, lesson, partsOf, productLine } from "../src/tutorial/isolate-x/score.ts";
 
 test("each authored operation, check and change of problem has a distinct readable endpoint", () => {
@@ -132,4 +133,44 @@ test("products build and fold by occurrence, with the relation withheld through 
       assert.ok(Math.abs(delta) <= 1.5 / entrance);
     }
   }
+});
+
+test("algebra navigation preserves every occurrence, section and disclosure boundary", () => {
+  const clock = lessonClock(lesson, 800);
+  for (const [i, cue] of lesson.entries()) {
+    for (const p of cue.action ? [0, .437, 1] : [0]) {
+      const place = { cue: cue.id, p, offset: clock.readingOffset(cue) };
+      const ref = lessonReference(lesson, place);
+      const all = ref.groups.flatMap(group => group.steps);
+      assert.deepEqual(all, lesson);
+      assert.equal(ref.step, cue);
+      assert.equal(ref.established, lesson[cue.action && p < 1 ? i - 1 : i]);
+      assert.deepEqual(all.filter(ref.known), lesson.slice(0, lesson.indexOf(ref.established) + 1));
+      assert.equal(clock.sample(clock.seek(place)).row.cue, cue);
+    }
+  }
+  const origin = { cue: "log", p: .437, offset: 0 };
+  const ref = lessonReference(lesson, origin);
+  assert.deepEqual(ref.groups[2]!.steps.filter(cue => cue.line === "sixteen").map(cue => cue.id),
+    ["sixteen", "restore", "name"]);
+  assert.deepEqual(ref.pairs.map(row => row.cells.map(c => c.cue.id)), [
+    ["factor", "power"], ["twice", "sixteen"], ["original", "power"], ["eight", "smaller"], ["divide", "log"]
+  ]);
+  for (const { cells } of ref.pairs) for (const cell of cells) {
+    const place = { cue: cell.id, p: cell.result ? 1 : 0, offset: clock.readingOffset(cell.cue) };
+    assert.equal(clock.sample(clock.seek(place)).row.cue, cell.cue);
+  }
+});
+
+test("reference resolves by cue after reordering and rejects stale or ambiguous links", () => {
+  const place = { cue: "name", p: 1, offset: 0 };
+  const reordered = [...lesson];
+  reordered.splice(3, 0, reordered.splice(4, 1)[0]!);
+  const ref = lessonReference(reordered, place);
+  assert.equal(ref.groups[0]!.steps[3]!.id, "eight");
+  assert.equal(ref.pairs[3]!.cells[0]!.cue, reordered[3]);
+  assert.throws(() => lessonReference(lesson.filter(c => c.id !== "divide"), place), { code: "missing-target" });
+  assert.throws(() => lessonReference(lesson, { ...place, cue: "old" }), { code: "missing-target" });
+  assert.throws(() => lessonReference([...lesson, lesson[0]!], place), { code: "invalid-score" });
+  assert.throws(() => lessonReference(lesson.filter(c => c.id !== "raise"), place), { code: "invalid-score" });
 });

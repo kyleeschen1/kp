@@ -1,0 +1,42 @@
+{
+  "id": "run-contract.kp.algebra-reference-20261223",
+  "kind": "run-contract",
+  "title": "Lesson and Compare in Isolate x",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.algebra-reference-20261223.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Accepted Lesson and Compare plan within the single algebra card."
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep isolate-x",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Interactive, one algebra reader exemplar, scoped verification, review notes. Commit at the visual checkpoint."
+  ],
+  "disallowedWork": [
+    "No workbench, new page, curriculum framework, practice solution or watch migration. Stop for visual review."
+  ],
+  "goal": "Generate an outline and mathematical reference from the algebra score and visit an explanation without losing the original moment.",
+  "target": "task.kp.algebra-reference-20261223",
+  "slices": [
+    {
+      "id": "reference",
+      "title": "Review one reversible reference sheet and exact return",
+      "summary": "HUMAN_CHECKPOINT. Review Lesson and Compare at the logarithm. Both worked equations and both balance claims resolve through the original algebra clock. Decide whether division teaches the contrast and return feels exact. No promotion.",
+      "status": "complete"
+    }
+  ]
+}

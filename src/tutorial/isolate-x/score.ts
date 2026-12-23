@@ -99,34 +99,37 @@ export type Cue = {
   section?: keyof typeof sections;
   id: string; copy: string; line: Line; action?: Action; claim?: readonly [string, string];
 };
-const same = (id: string, line: "subtract" | "take", before: string): Cue => ({
-  id, line, action: "balance", copy: before + "both sides of the equation.", claim: [before, " of the equation."]
+export type LessonCue = Cue & { label: string; preview?: string };
+export const opening = "Linear equations";
+
+const same = (id: string, line: "subtract" | "take", before: string): LessonCue => ({
+  id, label: "Subtract 3", preview: "Undo the addition", line, action: "balance", copy: before + "both sides of the equation.", claim: [before, " of the equation."]
 });
 
 // A pause reads the last endpoint. "reset" and "raise" explicitly change
 // the problem, and a check substitutes the proposed value in the original.
-export const lesson: readonly Cue[] = [
-  { id: "factor", line: "factor", copy: "Our goal is to isolate x. That means getting x alone on one side of the equation. Here we doubled x, then added 3. We’ll undo those steps in reverse order." },
+export const lesson: readonly LessonCue[] = [
+  { id: "factor", label: "Isolate x", line: "factor", copy: "Our goal is to isolate x. That means getting x alone on one side of the equation. Here we doubled x, then added 3. We’ll undo those steps in reverse order." },
   same("subtract", "subtract", "The last step was adding 3. To undo it and keep the two sides equal, subtract 3 from "),
-  { id: "twice", action: "cancel-sum", line: "twice", copy: "On the left, adding 3 and subtracting 3 cancel each other. On the right, 19 minus 3 leaves 16." },
-  { id: "divide", action: "balance", line: "divide", copy: "Now twice our number is 16. To undo the doubling, divide each side by 2." },
-  { id: "eight", action: "cancel-factor", line: "eight", copy: "Half of twice our number is the number itself. Half of 16 is 8. We’ve isolated x." },
-  { id: "check-eight", action: "check", line: "checkEight", copy: "Check 8 in the original equation. Twice 8 is 16, and adding 3 gives 19." },
-  { id: "original", action: "reset", line: "factor", copy: "Here’s the equation we just solved. Notice where x sits. Next to the 2, it tells us what to double." },
-  { id: "raise", section: "compare", action: "raise", line: "power", copy: "In the first equation, x is a factor. In the second, x is an exponent." },
-  { id: "power", section: "exponent", line: "power", copy: "Now x is the exponent. For example, if x is 3, we multiply three twos together. We still want to get x alone." },
+  { id: "twice", label: "Cancel the threes", action: "cancel-sum", line: "twice", copy: "On the left, adding 3 and subtracting 3 cancel each other. On the right, 19 minus 3 leaves 16." },
+  { id: "divide", label: "Divide by 2", preview: "Undo the doubling", action: "balance", line: "divide", copy: "Now twice our number is 16. To undo the doubling, divide each side by 2." },
+  { id: "eight", label: "Simplify the quotients", preview: "Simplify", action: "cancel-factor", line: "eight", copy: "Half of twice our number is the number itself. Half of 16 is 8. We’ve isolated x." },
+  { id: "check-eight", label: "Check the solution", action: "check", line: "checkEight", copy: "Check 8 in the original equation. Twice 8 is 16, and adding 3 gives 19." },
+  { id: "original", label: "Locate x", action: "reset", line: "factor", copy: "Here’s the equation we just solved. Notice where x sits. Next to the 2, it tells us what to double." },
+  { id: "raise", label: "Move x into the exponent", preview: "Compare the equations", section: "compare", action: "raise", line: "power", copy: "In the first equation, x is a factor. In the second, x is an exponent." },
+  { id: "power", label: "Read the power", section: "exponent", line: "power", copy: "Now x is the exponent. For example, if x is 3, we multiply three twos together. We still want to get x alone." },
   same("take", "take", "The last operation is still adding 3. Just as before, subtract 3 from "),
-  { id: "sixteen", action: "cancel-sum", line: "sixteen", copy: "The threes cancel on the left, and 19 minus 3 is 16. Which power of 2 gives 16?" },
-  { id: "halve", action: "balance", line: "halve", copy: "Last time, we divided by 2. We can still divide both sides by 2. Let’s see what that does." },
-  { id: "smaller", action: "reduce", line: "smaller", copy: "Dividing by 2 removes one factor of 2. The exponent drops by one, but x is still up there." },
-  { id: "restore", action: "reset", line: "sixteen", copy: "Go back one step to the power we wanted. We need to find the exponent itself." },
-  { id: "count", action: "expand", line: "count", copy: "Write 16 as a product of twos. Two times two is four. Double that to get eight, then double once more to get sixteen." },
-  { id: "match", action: "reduce", line: "match", copy: "Count the twos. There are four, so 16 is 2 to the fourth power. The missing exponent is 4." },
-  { id: "name", action: "reset", line: "sixteen", copy: "We found the exponent by counting. There’s a way to ask for it directly, even when the answer isn’t a whole number." },
-  { id: "log", action: "read-log", line: "log", copy: "Read this as “x is the logarithm of 16 to base 2.” The little 2 tells us the base. The logarithm tells us what power of that base gives 16." },
-  { id: "answer", action: "evaluate", line: "answer", copy: "We already know that power. The logarithm of 16 to base 2 is 4." },
-  { id: "check-four", action: "check", line: "checkFour", copy: "Put 4 back in the exponent. Two to the fourth power is 16. Add 3 and we get 19, just as required." },
-  { id: "predict", section: "practice", action: "new-problem", line: "predict", copy: "What would you do first? Then how would you get x alone?" }
+  { id: "sixteen", label: "Cancel the threes", action: "cancel-sum", line: "sixteen", copy: "The threes cancel on the left, and 19 minus 3 is 16. Which power of 2 gives 16?" },
+  { id: "halve", label: "Try dividing by 2", preview: "Try the earlier method", action: "balance", line: "halve", copy: "Last time, we divided by 2. We can still divide both sides by 2. Let’s see what that does." },
+  { id: "smaller", label: "Reduce the power", preview: "See what changed", action: "reduce", line: "smaller", copy: "Dividing by 2 removes one factor of 2. The exponent drops by one, but x is still up there." },
+  { id: "restore", label: "Undo the division", preview: "Go back a step", action: "reset", line: "sixteen", copy: "Go back one step to the power we wanted. We need to find the exponent itself." },
+  { id: "count", label: "Write a product of twos", preview: "Rewrite the number", action: "expand", line: "count", copy: "Write 16 as a product of twos. Two times two is four. Double that to get eight, then double once more to get sixteen." },
+  { id: "match", label: "Match the exponents", preview: "Find the exponent", action: "reduce", line: "match", copy: "Count the twos. There are four, so 16 is 2 to the fourth power. The missing exponent is 4." },
+  { id: "name", label: "Ask for the exponent", action: "reset", line: "sixteen", copy: "We found the exponent by counting. There’s a way to ask for it directly, even when the answer isn’t a whole number." },
+  { id: "log", label: "Read the logarithm", preview: "Name the operation", action: "read-log", line: "log", copy: "Read this as “x is the logarithm of 16 to base 2.” The little 2 tells us the base. The logarithm tells us what power of that base gives 16." },
+  { id: "answer", label: "Evaluate", action: "evaluate", line: "answer", copy: "We already know that power. The logarithm of 16 to base 2 is 4." },
+  { id: "check-four", label: "Check the solution", action: "check", line: "checkFour", copy: "Put 4 back in the exponent. Two to the fourth power is 16. Add 3 and we get 19, just as required." },
+  { id: "predict", label: "Try a new equation", section: "practice", action: "new-problem", line: "predict", copy: "What would you do first? Then how would you get x alone?" }
 ];
 
 export const balance: readonly Cue[] = [

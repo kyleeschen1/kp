@@ -312,3 +312,123 @@ test("isolate-x sections keep a reference while the unknown changes roles", asyn
   await expect(active.locator(".rw-stage")).toHaveCSS("opacity", "1");
   await expect(active.locator(".rw-guide")).toHaveCSS("opacity", "1");
 });
+
+test("isolate-x reference connects two occurrences of 16 and returns to the moving logarithm", async ({ page }, info) => {
+  for (const width of [390, 1280, 320]) {
+    await page.setViewportSize({ width, height: width === 320 ? 568 : 800 });
+    await open(page, "&cue=log&p=0.437");
+    const title = page.getByRole("button", { name: "Exponential equations" });
+    const original = await page.evaluate(() => scrollY);
+    await title.click();
+    const card = page.locator(front);
+    await expect(card).toHaveAttribute("data-sheet", "reference");
+    await expect.poll(() => card.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+    await expect(card.locator("details")).toHaveCount(4);
+    await expect(card.locator('details [aria-current="step"]')).toHaveAttribute("data-visit", "log");
+    await expect(card.locator(".ix-context annotation")).toHaveText(latex("sixteen"));
+    await page.screenshot({ path: info.outputPath("outline-" + width + ".png") });
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("tab", { name: "Compare" })).toHaveAttribute("aria-selected", "true");
+    await page.screenshot({ path: info.outputPath("compare-" + width + ".png") });
+    const panel = page.locator("#ix-table");
+    for (const id of ["twice", "sixteen", "eight", "smaller"] as const)
+      await expect(panel.locator('[data-visit="' + id + '"] annotation')).toHaveText(latex(id));
+    expect(await panel.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    await panel.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await page.screenshot({ path: info.outputPath("outcomes-" + width + ".png") });
+    await panel.locator('[data-visit="divide"]').click();
+    await expect(card).toHaveAttribute("data-cue", "divide");
+    await expect.poll(() => card.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+    await page.screenshot({ path: info.outputPath("visit-" + width + ".png") });
+    await page.getByRole("button", { name: "Return · Read the logarithm" }).click();
+    await expect(card).toHaveAttribute("data-cue", "log");
+    await expect(card).toHaveAttribute("data-progress", "0.437");
+    await expect(title).toBeFocused();
+    expect(await page.evaluate(() => scrollY)).toBe(original);
+  }
+});
+
+test("isolate-x reference keeps the entry boundary through disclosure, tabs and visits", async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await open(page);
+  const first = page.getByRole("button", { name: "Lesson", exact: true });
+  await first.click();
+  const outline = page.locator("#ix-outline");
+  await expect(outline).toBeVisible();
+  await expect.poll(() => page.locator(front).evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await page.screenshot({ path: info.outputPath("entry.png") });
+  const worked = page.getByRole("checkbox");
+  await expect(worked).not.toBeChecked();
+  const solution = outline.locator('[data-visit="eight"] .katex');
+  await expect(solution).toBeHidden();
+  await expect(outline.getByText("Divide by 2", { exact: true })).toBeHidden();
+  await page.getByRole("tab", { name: "Compare" }).click();
+  await expect(page.locator("#ix-table .katex:visible")).toHaveCount(1);
+  await worked.check();
+  await expect(page.locator("#ix-table .katex:visible")).toHaveCount(6);
+  await page.getByRole("tab", { name: "Lesson" }).click();
+  await expect(solution).toBeVisible();
+  for (const summary of (await outline.locator("summary").all()).slice(1)) {
+    await summary.click();
+  }
+  const practice = outline.locator("details").last();
+  await expect(practice.getByRole("button")).toHaveCount(1);
+  await expect(practice.locator("button annotation")).toHaveText(latex("predict"));
+  await expect(outline.locator("button:not(.ix-branch)")).toHaveCount(lesson.length);
+  expect(await outline.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  await page.keyboard.press("Escape");
+  await expect(first).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await page.keyboard.press("c");
+  await page.getByRole("tab", { name: "Compare" }).press("Enter");
+  await page.locator('#ix-table [data-visit="power"]').first().press("Enter");
+  await expect(page.locator(front)).toHaveAttribute("data-cue", "power");
+  await page.keyboard.press("c");
+  await expect(outline.locator('[aria-current="step"]')).toHaveAttribute("data-visit", "power");
+  await expect(worked).not.toBeChecked();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#ix-table .katex:visible")).toHaveCount(1);
+  await page.goBack();
+  await page.getByRole("button", { name: "Continue here" }).click();
+  await expect(page.locator(".ix-visit")).toBeHidden();
+  await page.keyboard.press("c");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#ix-table .katex:visible")).toHaveCount(4);
+});
+
+test("isolate-x reference preserves the reading hold, both claims and browser history", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "&cue=power");
+  const active = page.locator(front);
+  const { rows } = lessonClock(lesson, 844);
+  const y = rows.find(row => row.cue.id === "power")!.start + 25;
+  await scroll(page, y);
+  const saved = await page.evaluate(() => scrollY);
+  for (const id of ["take", "subtract"]) {
+    await page.keyboard.press("c");
+    await expect(page.locator(front)).toHaveAttribute("data-sheet", "reference");
+    expect(await page.locator(front).evaluate(el => el.getAnimations().length)).toBe(0);
+    if (id === "subtract") await page.locator("#ix-outline summary").first().click();
+    await page.locator('#ix-outline .ix-branch[data-visit="' + id + '"]').click();
+    await expect(active).toHaveAttribute("data-sheet", "balance");
+    await page.keyboard.press("Escape");
+    await expect(active).toHaveAttribute("data-cue", id);
+    await expect(page.getByRole("link", { name: "both sides" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(active).toHaveAttribute("data-cue", "power");
+    expect(await page.evaluate(() => scrollY)).toBe(saved);
+    await page.goForward();
+    await expect(active).toHaveAttribute("data-cue", id);
+    await page.goBack();
+    await expect(active).toHaveAttribute("data-cue", "power");
+  }
+  await page.keyboard.press("c");
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.getByRole("button", { name: /Close and return/ }).click();
+  await expect(active).toHaveAttribute("data-cue", "power");
+  await page.goForward();
+  await expect(active).toHaveAttribute("data-sheet", "reference");
+  await page.goBack();
+  await expect(active).toHaveAttribute("data-cue", "power");
+});

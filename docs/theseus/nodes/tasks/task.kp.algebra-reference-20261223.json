@@ -1,0 +1,57 @@
+{
+  "id": "task.kp.algebra-reference-20261223",
+  "kind": "task",
+  "title": "Find a step by its place or by the mathematics and return precisely",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:14:48.137Z",
+      "notes": "53 checks passed including score order, repeated expressions, missing destinations, pair ownership and disclosure."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:14:49.057Z",
+      "notes": "Scoped TypeScript checks passed."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:14:49.639Z",
+      "notes": "76 checks passed with approved reference milestone and previous decision history."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:14:50.228Z",
+      "notes": "Roadmap, charter and active thread agree."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:14:50.822Z",
+      "notes": "16 passed across Chromium and Firefox. Checked same fractional pose and scroll offset, keyboard, 320 and 390 pixel layouts, desktop, nested claims, reduced motion, disclosure, resizing, history and existing sections and text reading. Human review remains open."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T18:14:57.415Z",
+      "notes": "Checked execution records before closing reference."
+    }
+  ]
+}
