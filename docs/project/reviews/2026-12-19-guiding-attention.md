@@ -534,6 +534,26 @@ than showing the whole stack. This audience can enter through economics
 while the algebra-first route stays available to a novice. Keep the
 running watch in reserve for depth. Avoid a separate showcase site.
 
+##### One percentage point
+
+**Approved pivot · 23 December.** Park the [nested controls](#from-the-base-to-the-expression).
+The author liked the preceding popup and found the hierarchy unintuitive.
+Its implementation remains available for comparison. Move the economics
+encounter forward so the next decision rests on an integrated explanation.
+
+Build one reversible exemplar at `?view=ftc-tutorial&lesson=one-point`.
+Use the shared retained cards, watch plot projection, measured native
+KaTeX motion and an authored growth model. First check the model against
+independent annual arithmetic. Then connect question, graph, derivation
+and counterfactual in one scroll reading. Verify an optional visit to
+the existing algebra and a changed assumption with a second reading
+assembled from the same material. Show what was authored and reused.
+Disclose AI assistance and distinguish a prepared alternate reading
+from live generation. Stay local. No paid turns, deployment, outreach,
+application work, new editor or generalization beyond this example.
+Stop at a visual review after focused math, reader, type, orientation
+and phone/desktop browser checks. Keep the original lessons accessible.
+
 **A proposed 90-second live encounter.** In a toy model, two economies
 start at the same real output per person. One grows at 2% annually, the
 other at 3%. Can a one-percentage-point edge give the second twice the

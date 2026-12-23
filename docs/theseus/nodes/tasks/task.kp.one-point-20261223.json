@@ -1,0 +1,50 @@
+{
+  "id": "task.kp.one-point-20261223",
+  "kind": "task",
+  "title": "One percentage point in a lifetime",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:03:55.982Z",
+      "notes": "Initial model used a constructor parameter property unsupported by the Node strip-only runtime."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:03:56.891Z",
+      "notes": "TS1294. Changed the parameter property to an explicitly assigned readonly field."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:03:57.746Z",
+      "notes": "58 tests including independent compounding over all 73 cutoffs by 73 annual observations at three starts."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:03:58.445Z",
+      "notes": "Reader cohort and growth arithmetic."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T22:04:01.596Z",
+      "notes": "Checked execution records before closing model."
+    }
+  ]
+}

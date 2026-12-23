@@ -1,0 +1,46 @@
+{
+  "id": "run-contract.kp.one-point-20261223",
+  "kind": "run-contract",
+  "title": "One percentage point",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.one-point-20261223.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Approved economics demonstration and authoring proof."
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep one-point",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "One local economics lesson, focused reusable pieces, checks, review and checkpoint."
+  ],
+  "disallowedWork": [
+    "No external release, application, paid model calls or unrelated work. Stop at visual review."
+  ],
+  "goal": "A reader can predict and explain which gap grows, change one assumption and revisit the algebra.",
+  "target": "task.kp.one-point-20261223",
+  "slices": [
+    {
+      "id": "model",
+      "title": "Validate the annual model and comparison",
+      "summary": "Validated the common-income model against independent yearly compounding, including finite advantage, zero years and annual versus interpolated doubling.",
+      "status": "complete"
+    },
+    {
+      "id": "encounter",
+      "title": "Review the complete scroll encounter, reuse and variations",
+      "status": "planned"
+    }
+  ]
+}
