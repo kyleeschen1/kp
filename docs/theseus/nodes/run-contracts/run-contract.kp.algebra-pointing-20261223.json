@@ -1,0 +1,42 @@
+{
+  "id": "run-contract.kp.algebra-pointing-20261223",
+  "kind": "run-contract",
+  "title": "Point before naming in Isolate x",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.algebra-pointing-20261223.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Approved Now encounter in The demo we want."
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep isolate-x",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Interactive, one algebra reader exemplar, tests, review notes and checkpoint."
+  ],
+  "disallowedWork": [
+    "No new lesson, generic inspector, saved questions, model calls or outreach. Stop for visual review."
+  ],
+  "goal": "Select a 2 or x on the actual equation, see its role and follow it back without losing the moment.",
+  "target": "task.kp.algebra-pointing-20261223",
+  "slices": [
+    {
+      "id": "point",
+      "title": "Review one reversible algebra interaction and exact return",
+      "summary": "HUMAN_CHECKPOINT. The local Isolate x card now resolves the visible 2 or x in the logarithm, traces it through the same native motion and restores the reading. Review discoverability, explanation and exact return before any extension. No promotion.",
+      "status": "complete"
+    }
+  ]
+}

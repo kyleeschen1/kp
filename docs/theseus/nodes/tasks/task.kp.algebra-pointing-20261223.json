@@ -1,0 +1,64 @@
+{
+  "id": "task.kp.algebra-pointing-20261223",
+  "kind": "task",
+  "title": "Point before naming in Isolate x",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T19:49:57.768Z",
+      "notes": "54 checks including identity by reading and occurrence and malformed logarithm sequence."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T19:49:59.075Z",
+      "notes": "Reader, pointing code and tests typecheck."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T19:50:00.024Z",
+      "notes": "76 vision checks."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T19:50:00.830Z",
+      "notes": "Roadmap and active thread agree on the approved pointing exemplar."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T19:50:01.590Z",
+      "notes": "During focused discovery the phone heading overlapped text. Moved the explanation into the prose cell and added clearance and stationary ink assertions. The touch test included hidden earlier prose in the practice assertion. Changed it to verify the actual accessible practice prompt and hidden tools. Full scope rerun follows."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T19:51:35.109Z",
+      "notes": "Full run passed 28 checks across Chromium and Firefox after correcting the focused pointing subset (--grep isolate-x pointing). Actual ink, emulated touch, keyboard, Back and Forward, mid-trace reversal, exact reading hold, resize, reduced motion, text, practice and the existing overview. Physical phone and learner judgment remain open."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T19:51:41.985Z",
+      "notes": "Checked execution records before closing point."
+    }
+  ]
+}

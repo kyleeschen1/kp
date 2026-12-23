@@ -344,9 +344,9 @@ in both. The sequence, economics example and partner role below are
 assistant proposals. We have no indication of his interest or preferred
 role, no costed request and no results from the [newcomer reading](#review-isolate-x).
 
-**Proposed · awaiting go** · The immediate proposal is the one encounter
-under **Now**. The other horizons describe what would make the encounter
-worth extending. They carry no execution, spending or outreach authority.
+**Approved direction · 23 December** · Build the one encounter under
+**Now** and [review it](#review-pointing). The author endorsed the
+roadmap. Later horizons carry no execution, spending or outreach authority.
 
 **The scene to work toward.** Someone stops a changing equation, points
 at a mark they cannot name, asks why it moved, follows a short explanation,
@@ -389,6 +389,23 @@ observation of learning deserve separate records.
    If selecting tiny moving ink is unreliable, test one quiet inspection
    affordance before multiplying targets. No general inspector, glossary,
    chat, saved annotations or new lesson in this first change.
+
+##### Review pointing
+
+In [Isolate x](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=1),
+try the little 2 without telling a reader what it is called. Follow it
+back to the power. Close with ×, Escape or Back. Try x. Repeat
+[partway through the change](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=0.437).
+The original card, question, scroll position and mathematical instant
+should return. Are the two marks easy to find? Can the reader explain
+what the little 2 still tells us when x moves? Keep that judgment open.
+
+The [local inspection](../../../src/tutorial/isolate-x/inspect.ts)
+reuses the score and equation renderer. The two labelled controls
+give small targets a second route. [Read as text](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&mode=text#log)
+offers the same authored explanations. The [meaning](../../../src/tutorial/isolate-x/pointing.ts)
+is specific to this step. No other equation, practice hint or model call
+is part of this review. Keep the newcomer reading separate.
 
 ##### Short term — finish one learner encounter
 
@@ -441,6 +458,13 @@ or an adaptive tutor. Keep assessment of confusion, calculation and
 transfer separate.
 
 ##### A demonstration for Emergent Ventures
+
+**Author's direction, 23 December.** Work here is solely for building
+a compelling demo. KP is an LLM-based product and the author will
+fully disclose AI assistance with the demo. The author will prepare
+the application independently, with no AI assistance. Before returning
+to this demo, consult the local audience note at
+`docs/project/ev-demo.md.local` if present.
 
 **Independent goal, shared product.** Give Cowen a consequential prediction
 to make, an assumption to challenge and a reason to believe that other

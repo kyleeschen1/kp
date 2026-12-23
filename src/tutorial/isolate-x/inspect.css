@@ -1,0 +1,45 @@
+[data-isolate-x] .rw-group[data-sheet="solve"] {
+  /* The explanation occupies the prose cell. Keep the equation in its
+     original row so the symbol stays under the reader’s finger. */
+  .rw-prompts { grid-area: 1 / 1; }
+  .rw-stage { grid-area: 2 / 1; }
+  .ix-inspect:not([hidden]) {
+    position: absolute; grid-area: 2 / 1; bottom: 2rem; inset-inline: 0;
+    display: flex; justify-content: center; gap: .5rem; align-items: center;
+    color: var(--color-muted);
+    button {
+      font: inherit; color: var(--rw-in); border: none; background: none;
+      padding: .25rem .45rem; min-width: 2.75rem; min-height: 2.75rem;
+      text-decoration: underline; text-underline-offset: .23em;
+      text-decoration-color: var(--rw-faint);
+      &:hover, &:focus-visible { text-decoration-color: currentColor; }
+    }
+  }
+  .ix-insight:not([hidden]) {
+    grid-area: 1 / 1; display: grid; align-content: end;
+    h2 {
+      position: absolute; top: 7%; left: var(--edge); margin: 0;
+      font-size: var(--kp-document-heading-size, 1.125rem);
+    }
+    p { line-height: 1.5; text-wrap: pretty; margin: 0; }
+  }
+  &[data-studying] {
+    .rw-prompts { visibility: hidden; }
+    .ix-inspect > :not(.ix-follow) { display: none; }
+    &::after { display: none; }
+  }
+  /* Paint onto the active owner only. An underline remains distinct when
+     the selected x is already drawn in the theme's emphasis color. */
+  &[data-point="base"] [data-live] :is([data-kp-semantic-entity-id="base"], [data-kp-equation-material-semantic-entity-id="base"]),
+  &[data-point="unknown"] [data-live] :is([data-kp-semantic-entity-id="unknown"], [data-kp-equation-material-semantic-entity-id="unknown"]) {
+    border-radius: .1em;
+    box-shadow: 0 2px var(--rw-in);
+    background: color-mix(in srgb, var(--rw-in) 10%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ix-insight:not([hidden]) :is(h2,p) { animation: ix-read-symbol 200ms ease-out; }
+  }
+}
+@keyframes ix-read-symbol {
+  from { opacity: 0; translate: 0 .45rem; }
+}

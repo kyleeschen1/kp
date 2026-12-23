@@ -1,6 +1,7 @@
 import "katex/dist/katex.min.css";
 import "../reading-cards/reader.css";
 import { renderLatexToHtml } from "../../rendering/katex-adapter.ts";
+import { meanings } from "./pointing.ts";
 import { readingHeader } from "../reading-cards/stack.ts";
 import { AlgebraGap, lesson, balance, sections, latex, type Cue } from "./score.ts";
 
@@ -15,6 +16,9 @@ function textReading() {
     ${cue.section === "compare" ? renderLatexToHtml(latex(sections.compare.reference),
       { displayMode: true, output: "htmlAndMathml", throwOnError: true }) : ""}
     ${paragraph(cue)}
+    ${cue.id === "log" ? Object.values(meanings).map(({ symbol, title, copy }) =>
+      `<details class="rw-area-note"><summary>What does ${symbol} mean here?</summary>
+      <p><strong>${title}.</strong> ${copy}</p></details>`).join("") : ""}
     ${cue.claim ? `<details class="rw-area-note"><summary>Why both sides?</summary>
       ${balance.map(paragraph).join("")}</details>` : ""}</section>`).join("");
 }

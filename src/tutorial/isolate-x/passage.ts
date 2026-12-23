@@ -3,6 +3,8 @@ import { AlgebraGap, lesson, balance, latex, type Cue } from "./score.ts";
 import { lessonClock, type Place } from "./clock.ts";
 import { overviewMotion } from "./overview-motion.ts";
 import { referenceCard } from "./reference-card.ts";
+import { mountInspection } from "./inspect.ts";
+import { isPoint, logReading, type Point } from "./pointing.ts";
 import { mountSections } from "./sections.ts";
 import { mountEquations } from "./notation.ts";
 import { renderLatexToHtml } from "../../rendering/katex-adapter.ts";
@@ -115,6 +117,9 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
   primary.paper.tabIndex = -1;
   const cards = retainedCards(pin, primary.paper, signal);
   const overview = overviewMotion(pin, primary.paper, signal);
+  const log = logReading(lesson);
+  const inspection = mountInspection(primary.paper, signal, media, log, primary.notation.draw,
+    point => guard(() => inspect(point)), fail);
   let child: ReturnType<typeof sheet> | undefined;
   let front = primary;
   let reference: ReturnType<typeof referenceCard> | undefined;
@@ -144,12 +149,12 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
   }, { once: true });
   const url = (place: Place) => address + "&cue=" + place.cue + "&p=" + place.p;
   function layout() {
-    article.style.setProperty("--reading-distance", (browsing() ? 0 : front.clock.length) + "px");
+    article.style.setProperty("--reading-distance", (browsing() || inspection.active ? 0 : front.clock.length) + "px");
     const top = centerPaper(pin, primary.paper, win.innerHeight);
     origin = Math.max(0, Math.round(pin.parentElement!.getBoundingClientRect().top + win.scrollY) - top);
   }
   function paint(exact?: Place) {
-    if (browsing()) return;
+    if (browsing() || inspection.active) return;
     const local = Math.max(0, win.scrollY - origin);
     const { row, place, prose } = front.clock.sample(local);
     // A URL can name a fractional scroll pixel. Preserve the requested
@@ -159,6 +164,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
     visible = requested;
     y = win.scrollY;
     const p = media.matches ? Math.round(requested.p) : requested.p;
+    if (front === primary) inspection.reading(row.cue, requested.p);
     front.headings?.paint(front.clock.seek(requested), media.matches);
     front.paint(row.index, p, url(requested) + "#both-sides", cards.back, media.matches ? undefined : prose);
   }
@@ -174,6 +180,15 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
   // the outline, so Back from a visit goes straight to the suspended frame.
   function parent(place: Place) {
     return { equation: place, visit: history.state?.visit };
+  }
+  function inspect(point: Point) {
+    if (front !== primary || browsing() || inspection.active || !visible) return;
+    const cue = lesson.find(item => item.id === visible?.cue);
+    if (!cue || log.position(cue, visible.p) === undefined) return;
+    const path = url(visible);
+    enterReading(history, { url: path, state: { ...parent(visible), focus: point } },
+      { url: path + "#inspect-" + point, state: { equation: visible, inspection: point } });
+    navigate();
   }
   function openReference() {
     if (front !== primary || browsing()) return;
@@ -245,7 +260,10 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
       ? state.offset : primary.clock.readingOffset(target);
     const place = { cue, p, offset };
     primary.clock.seek(place);
-    const outline = win.location.hash === "#lesson";
+    const hash = win.location.hash;
+    const point = hash.startsWith("#inspect-") ? hash.slice("#inspect-".length) : undefined;
+    const outline = hash === "#lesson";
+    inspection.clear();
     const from = lesson.find(c => c.id === history.state?.visit?.from);
     strip.hidden = !from || nested || outline;
     if (from) resume!.setAttribute("aria-label", "Return · " + from.label);
@@ -260,8 +278,24 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
       } else if (query.has("cue")) travel(place);
       else paint();
       if (outline) return showReference(place);
+      if (point !== undefined) {
+        const progress = log.position(target, p);
+        if (!isPoint(point) || progress === undefined)
+          throw new AlgebraGap("invalid-position", "This symbol is outside the logarithm step.");
+        if (history.state?.inspection !== point) {
+          enterReading(history, { url: url(place), state: { equation: place, focus: point } },
+            { url: url(place) + hash, state: { equation: place, inspection: point } });
+        }
+        strip.hidden = true;
+        article.setAttribute("data-visiting", "");
+        inspection.open(point, progress);
+        layout();
+        win.scrollTo(0, 0);
+        return;
+      }
       if (!nested) {
-        if (history.state?.focus === "return") resume!.focus({ preventScroll: true });
+        if (isPoint(history.state?.focus)) inspection.focus(history.state.focus);
+        else if (history.state?.focus === "return") resume!.focus({ preventScroll: true });
         else if (history.state?.focus === "stay") stay!.focus({ preventScroll: true });
         else if (history.state?.focus === "title")
           primary.paper.querySelector<HTMLElement>(".rw-section-titles > button:not([hidden]), h2:not([hidden]) button")
@@ -288,6 +322,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
       primary.notation.invalidate();
       child?.notation.invalidate();
       layout();
+      if (inspection.active) return inspection.refresh();
       if (browsing()) return;
       if (saved && reading) travel(saved);
       else paint();
@@ -305,10 +340,10 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
   }, { passive: true, signal });
   win.addEventListener("keydown", event => {
     if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.metaKey || event.ctrlKey) return;
-    if (event.key === "Escape" && !strip.hidden) {
+    if (event.key === "Escape" && (inspection.active || !strip.hidden)) {
       event.preventDefault();
       history.back();
-    } else if (event.key.toLowerCase() === "c" && front === primary && !browsing()) {
+    } else if (event.key.toLowerCase() === "c" && front === primary && !browsing() && !inspection.active) {
       event.preventDefault();
       guard(openReference);
     }

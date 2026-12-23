@@ -527,3 +527,131 @@ test("isolate-x overview slides only peer views, preserves each scroll and cance
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(page.locator(front)).toHaveAttribute("data-progress", "0.437");
 });
+
+test("isolate-x pointing follows the same 2 and x, then restores the precise occurrence", async ({ page }, info) => {
+  const card = page.locator(front);
+  const buttons = card.locator(".ix-inspect");
+  const hit = (id: string) => card.locator(
+    '[data-live="source-native"] [data-endpoint="source"] [data-kp-semantic-entity-id="' + id + '"], ' +
+    '[data-live="target-native"] [data-endpoint="target"] [data-kp-semantic-entity-id="' + id + '"], ' +
+    '[data-live="material-scene"] [data-kp-equation-material-semantic-entity-id="' + id + '"]'
+  ).first();
+  for (const [width, height, p, role] of [
+    [390, 844, "1", "base"], [320, 568, "0.437", "base"], [1024, 780, "0.437", "unknown"]
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await open(page, "&cue=log&p=" + p);
+    const before = await page.evaluate(() => scrollY);
+    const ink = (await hit(role).boundingBox())!;
+    await page.screenshot({ path: info.outputPath("pointer-" + width + ".png") });
+    await page.mouse.click(ink.x + ink.width / 2, ink.y + ink.height / 2);
+    await expect(card).toHaveAttribute("data-studying", "");
+    await expect(card).toHaveAttribute("data-point", role);
+    await expect(card.getByRole("heading")).toHaveText(role === "base" ? "The base" : "The missing exponent");
+    await expect.poll(() => card.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+    expect(await hit(role).boundingBox()).toEqual(ink);
+    const heading = (await card.getByRole("heading").boundingBox())!;
+    const copy = (await card.locator("#ix-meaning").boundingBox())!;
+    expect(heading.y + heading.height).toBeLessThan(copy.y);
+    expect(copy.y + copy.height).toBeLessThan(ink.y);
+    await page.screenshot({ path: info.outputPath("inspect-" + width + ".png") });
+    const follow = card.getByRole("button", { name: /Follow .* back/ });
+    await follow.click();
+    await expect(card.locator("[data-live]")).toHaveAttribute("data-live", "source-native");
+    await page.screenshot({ path: info.outputPath("back-" + width + ".png") });
+    await card.getByRole("button", { name: /Follow .* forward/ }).click();
+    await expect(card.locator("[data-live]")).toHaveAttribute("data-live", "material-scene");
+    await page.keyboard.press("Escape");
+    await expect(card).not.toHaveAttribute("data-studying", "");
+    await expect(buttons.getByRole("button", { name: role === "base" ? "Inspect 2" : "Inspect x" })).toBeFocused();
+    await expect(card).toHaveAttribute("data-progress", p);
+    expect(await page.evaluate(() => scrollY)).toBe(before);
+    expect(await hit(role).boundingBox()).toEqual(ink);
+  }
+});
+
+test.describe("isolate-x pointing with touch", () => {
+  test.use({ hasTouch: true });
+  test("only the indicated marks on the logarithm step respond", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    const card = page.locator(front);
+    async function tap(id: string, outside = false) {
+      const mark = card.locator('[data-live="target-native"] [data-endpoint="target"] [data-kp-semantic-entity-id="' + id + '"]');
+      const b = (await mark.first().boundingBox())!;
+      await page.touchscreen.tap(b.x + b.width / 2, b.y + (outside ? b.height + 22 : b.height / 2));
+    }
+    await open(page, "&cue=twice&p=1");
+    await tap("base");
+    await expect(card.locator(".ix-inspect")).toBeHidden();
+    await expect(card).not.toHaveAttribute("data-studying", "");
+    await open(page, "&cue=log&p=1");
+    await tap("remainder");
+    await tap("base", true);
+    await expect(card).not.toHaveAttribute("data-studying", "");
+    await tap("base");
+    await expect(card.getByRole("heading")).toHaveText("The base");
+    await card.getByRole("button", { name: "Close and return to the equation" }).tap();
+    await expect(card.getByRole("button", { name: "Inspect 2" })).toBeFocused();
+    await open(page, "&cue=predict&p=1");
+    await expect(card.locator(".ix-inspect")).toBeHidden();
+    await expect(card.locator(".ix-insight")).toBeHidden();
+    await expect(card.locator(".rw-essay-prose p:not([inert])")).toHaveText("What would you do first? Then how would you get x alone?");
+  });
+});
+
+test("isolate-x pointing with keys, direct entry, reduced motion and plain text", async ({ page }) => {
+  const card = page.locator(front);
+  await open(page, "&cue=log&p=0.437");
+  const control = card.getByRole("button", { name: "Inspect x" });
+  await control.focus();
+  await page.keyboard.press("Enter");
+  await expect(card.getByRole("button", { name: "Close and return to the equation" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(card.locator("[data-live]")).toHaveAttribute("data-live", "source-native");
+  await page.setViewportSize({ width: 375, height: 667 });
+  await expect(card.getByRole("heading")).toHaveText("The missing exponent");
+  await page.goBack();
+  await expect(control).toBeFocused();
+  await expect(card).toHaveAttribute("data-progress", "0.437");
+  await page.goForward();
+  await expect(card).toHaveAttribute("data-point", "unknown");
+  await expect(card.locator("[data-live]")).toHaveAttribute("data-live", "material-scene");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "&cue=log&p=1#inspect-base");
+  await card.getByRole("button", { name: /Follow 2 back/ }).click();
+  await expect(card.locator("[data-live]")).toHaveAttribute("data-live", "source-native");
+  await card.getByRole("button", { name: /Follow 2 forward/ }).click();
+  await expect(card.locator("[data-live]")).toHaveAttribute("data-live", "target-native");
+  await page.keyboard.press("Escape");
+  await expect(card.getByRole("button", { name: "Inspect 2" })).toBeFocused();
+  await open(page, "&mode=text#log");
+  await page.getByText("What does 2 mean here?").click();
+  await expect(page.locator("#log details p").first()).toBeVisible();
+  await page.goto(url + "&cue=factor#inspect-base");
+  await expect(page.locator(".rw-gap")).toHaveAttribute("data-problem", "invalid-position");
+});
+
+test("isolate-x pointing restores an ordinary scroll hold even when the trace reverses and closes in flight", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  const log = lessonClock(lesson, 844).rows.find(row => row.cue.id === "log")!;
+  await scroll(page, log.end + Math.round((log.bottom - log.end) / 2));
+  const card = page.locator(front);
+  const y = await page.evaluate(() => scrollY);
+  const read = card.locator('[data-algebra-cue="log"]');
+  const before = await read.boundingBox();
+  const two = card.getByRole("button", { name: "Inspect 2" });
+  await two.click();
+  await card.getByRole("button", { name: /Follow 2 back/ }).click();
+  await expect(card.locator("[data-live]")).toHaveAttribute("data-live", "material-scene");
+  await card.getByRole("button", { name: /Follow 2 forward/ }).click();
+  await page.keyboard.press("Escape");
+  await expect(two).toBeFocused();
+  await expect(card).toHaveAttribute("data-cue", "log");
+  expect(await page.evaluate(() => scrollY)).toBe(y);
+  expect(await read.boundingBox()).toEqual(before);
+  await scroll(page, log.bottom + 500);
+  await expect(card.locator(".ix-inspect")).toBeHidden();
+  await expect(card).not.toHaveAttribute("data-point", /.+/);
+});

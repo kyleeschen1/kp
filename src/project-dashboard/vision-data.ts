@@ -5,12 +5,12 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-algebra-overview",
-    title: "Moving between a step and the whole",
+    id: "kp-algebra-pointing",
+    title: "Point before naming",
     approval: "approved",
-    contractId: "run-contract.kp.algebra-overview-20261223",
-    finish: "Review the pullback to Lesson and the lateral slide to Compare alongside the familiar nested explanation in Isolate x.",
-    source: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.algebra-pointing-20261223",
+    finish: "Review pointing at 2 or x during the logarithm step, following the symbol back and returning to the same instant.",
+    source: { label: "Review pointing", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
   nextJudgment: "Can a learner point at the little 2 without knowing its name, explain what it does and resume at the exact occurrence?",
@@ -83,7 +83,7 @@ export const projectVision: ProjectVision = {
       established: "The author particularly liked the persistence across views in Isolate x. The newcomer reading and evidence of learning remain open.",
       evidence: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
-        authority: "proposed",
+        authority: "approved",
         id: "algebra-pointing", title: "Point before naming",
         finish: "Select the base in the logarithm or in motion, trace its role in the power and return to the same step. Distinguish it from the unknown and the linear coefficient.",
         excludes: "A generic inspector, saved questions, a practice generator, external demonstrations, model calls and efficacy claims.",
@@ -1181,6 +1181,13 @@ export const projectVision: ProjectVision = {
       after: "The proposed next step lets a learner point before knowing a symbol’s name. A future applied demonstration for Emergent Ventures would draw on the same explanations.",
       reason: "Give the learner, a second author and a potential supporter independent ways to judge understanding, reuse and the value of further work.",
       source: { label: "The demo we want", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-algebra-pointing", on: "2026-12-23",
+      before: "The overview preserves the reader’s place across views.",
+      after: "Review selecting a symbol in the changing equation and returning to the same moment in Isolate x.",
+      reason: "A learner can recognize the mark that puzzles them before they know what to call it.",
+      source: { label: "Review pointing", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

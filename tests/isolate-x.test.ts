@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { entrance, lessonClock } from "../src/tutorial/isolate-x/clock.ts";
+import { logReading } from "../src/tutorial/isolate-x/pointing.ts";
 import { lessonReference } from "../src/tutorial/isolate-x/reference.ts";
 import { AlgebraGap, balance, latex, lesson, partsOf, productLine } from "../src/tutorial/isolate-x/score.ts";
 
@@ -173,4 +174,17 @@ test("reference resolves by cue after reordering and rejects stale or ambiguous 
   assert.throws(() => lessonReference(lesson, { ...place, cue: "old" }), { code: "missing-target" });
   assert.throws(() => lessonReference([...lesson, lesson[0]!], place), { code: "invalid-score" });
   assert.throws(() => lessonReference(lesson.filter(c => c.id !== "raise"), place), { code: "invalid-score" });
+});
+
+test("a symbol belongs to this reading of the power, not every printed 2", () => {
+  const log = logReading(lesson);
+  for (const cue of lesson) {
+    for (const p of [0, 0.437, 1]) {
+      const expected = cue.id === "log" ? p : cue.id === "name" && p === 1 ? 0 :
+        cue.id === "answer" && p === 0 ? 1 : undefined;
+      assert.equal(log.position(cue, p), expected);
+    }
+  }
+  assert.throws(() => logReading(lesson.filter(c => c.id !== "name")), AlgebraGap);
+  assert.throws(() => logReading(lesson.map(c => c.id === "log" ? { ...c, action: "reset" } : c)), AlgebraGap);
 });
