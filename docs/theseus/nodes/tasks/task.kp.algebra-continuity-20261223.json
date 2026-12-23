@@ -1,0 +1,113 @@
+{
+  "id": "task.kp.algebra-continuity-20261223",
+  "kind": "task",
+  "title": "Smooth ordinary replacements in Isolate x",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run visual:running-watch -- --grep 'actual equation' --project chromium",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:45:39.810Z",
+      "notes": "Initial discovery kept the previous equation probes green. A single paragraph fade could leave a blank hold. Replaced it with separated paragraphs."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'isolate-x continuity' --project chromium",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:45:41.194Z",
+      "notes": "The DOM line boxes included leading. The visible ink was separate but too faint at the exchange. Compared centers and strengthened the handoff."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'isolate-x continuity'",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:45:42.128Z",
+      "notes": "Both browsers identified a protected transit collision for the tall fraction on a downward exit. Moved the old ink clear sooner without weakening the compositor."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'isolate-x continuity' --project chromium",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:45:43.162Z",
+      "notes": "Rechecked measured transit, reversal, nested returns and the practice question in Chromium."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'essay area cards share a resting place' --project chromium",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:45:44.155Z",
+      "notes": "The shared reader retains the watch conclusion and return on a phone viewport."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:45:45.215Z",
+      "notes": "49 checks including algebra endpoints, clock reversal and prose exchanges during shared native holds."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:45:46.613Z",
+      "notes": "TypeScript check of the scoped reader project."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:45:48.075Z",
+      "notes": "76 checks of the project view and its source links."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:45:50.211Z",
+      "notes": "Roadmap, active thread and dashboard identify the same review."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:47:28.201Z",
+      "notes": "After a prior eight-test pass, Firefox scrolled from 562 to 954 while bringing an already visible link into view after Escape. Replaced persistent overflow clipping with a paint clip only during prose exchange."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'isolate-x returns' --project firefox --repeat-each 4",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:47:29.533Z",
+      "notes": "The unchanged Firefox history, return, resize and reduced-motion check passed four consecutive times after scoping clipping to moving copy."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:48:46.486Z",
+      "notes": "A full rerun reproduced the Firefox jump, ruling out clipping as the cause. Playwright cycles scrollIntoView options on retries when the link is still moving. Check exact focus and wait for the real lift to finish before checking scrollY and clicking again."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:49:39.643Z",
+      "notes": "All eight checks in Chromium and Firefox. Reviewed paused arithmetic, prose, final equation and nested return on a 320px viewport. Exact scroll after lift and second click verified."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T15:49:42.910Z",
+      "notes": "Checked execution records before closing smooth."
+    }
+  ]
+}

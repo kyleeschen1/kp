@@ -96,6 +96,29 @@ The card styling, placement and checks can be reverted together without
 touching the watch score, native notation, scroll cadence or saved links.
 Use `npm run visual:running-watch -- --grep essay` for the focused check.
 
+### Review continuity in Isolate x
+
+**Approved trial · 23 December 2026 · `run-contract.kp.algebra-continuity-20261223`.**
+The author liked the algebra lesson and found the sudden exchanges
+jarring. Try [visual continuity by default](../principles/motif-composition-contracts.md#visual-continuity-by-default-meaningful-motion-by-design)
+in this one score. Preserve the reader, its typography, the mathematics,
+the existing paths for the base and exponent, and the scroll distances.
+
+1. [Start with the factor](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=factor).
+   Scroll until the next paragraph comes in. Stop, then reverse.
+   Can you follow the explanation while the equation stays put?
+2. [Pause at the subtraction](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=twice&p=0.28).
+   Follow 19 − 3 into 16 before the left side closes up. Compare
+   [the fraction](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=eight&p=0.28).
+   Can you read the answer without mistaking the outgoing ink for another term?
+3. [Reverse into the final check](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=predict&p=0.5).
+   Does the last question feel independent even while both lines are visible?
+
+Review before reusing. The rollback unit is the algebra exchange and
+its scoped card styles. Leave the watch alone. If these transitions feel
+quiet, test a different caller before extracting a default. Revisit a
+check for undeclared cuts then. Continue with the newcomer review below.
+
 ### Review Isolate x
 
 Start with [the two equations](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x).

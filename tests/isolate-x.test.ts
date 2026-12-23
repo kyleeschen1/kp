@@ -54,3 +54,30 @@ test("reading holds, exact visits and motion are reversible on the same clock at
     assert.throws(() => phone.seek({ cue: "absent", p: 0, offset: 0 }), AlgebraGap);
   }
 });
+
+test("the explanation changes only over the shared equation between operations", () => {
+  for (const cues of [lesson, balance]) {
+    const clock = lessonClock(cues, 568);
+    for (const row of clock.rows) {
+      const reading = row.cue.action ? row.start : row.top + clock.readingOffset;
+      assert.equal(clock.sample(reading).prose, undefined);
+      if (!row.index) continue;
+      const previous = clock.rows[row.index - 1]!;
+      assert.equal(clock.sample(row.top).prose?.next, row.index);
+      let lastSlide = 0, lastMix = 0;
+      for (let y = previous.bottom - clock.readingOffset; y <= reading; y++) {
+        const { prose, place } = clock.sample(y);
+        if (!prose) continue;
+        assert.equal(prose.next, row.index);
+        assert.equal(place.p, y < row.top && previous.cue.action ? 1 : 0);
+        assert.deepEqual(clock.sample(clock.seek(place)).prose, prose);
+        for (const [now, last] of [[prose.slide, lastSlide], [prose.mix, lastMix]] as const) {
+          assert.ok(now >= last && now - last < .1);
+        }
+        lastSlide = prose.slide;
+        lastMix = prose.mix;
+      }
+      assert.ok(lastMix > .9 && lastSlide > .9);
+    }
+  }
+});

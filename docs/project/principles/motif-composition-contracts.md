@@ -16,6 +16,22 @@ roles, their dependencies, permissible contact, handoffs and adaptation limits.
 Renderer measurements locate those roles; they do not infer mathematical intent.
 Hosts consume the canonical binding rather than inventing local choreography.
 
+## Visual continuity by default, meaningful motion by design
+
+A reader should be able to follow an ordinary replacement without having
+to rediscover what changed. The author names the operation and what
+survives. A supported treatment supplies a continuous entrance, exit or
+exchange on the same playhead. Preserve the visual distinction between
+a mathematical transformation and introducing a different question.
+
+Keep deliberate cuts explicit. Navigation, reduced motion and native
+endpoint handoffs can settle immediately. Unknown operations still need
+a typed repair. A dissolve cannot stand in for missing mathematics.
+
+The [Isolate x trial](../reviews/2026-12-19-guiding-attention.md#review-continuity-in-isolate-x)
+tests this principle. Review its timing and a structurally different
+caller before enforcing a shared treatment.
+
 ## Shared laws
 
 1. **Identity continuity:** persistent mathematical objects remain trackable.

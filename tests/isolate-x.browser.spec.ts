@@ -102,6 +102,7 @@ test("isolate-x returns to the exact claim through history, resize and reduced m
   const back = page.locator("[data-parent-card]");
   const x = page.getByRole("button", { name: /^Close and return/ });
   const paper = await active.elementHandle();
+  const originalY = await page.evaluate(() => scrollY);
   await link.press("Enter");
   await expect(back).toBeFocused();
   await expect(page).toHaveURL(/#both-sides$/);
@@ -109,7 +110,12 @@ test("isolate-x returns to the exact claim through history, resize and reduced m
   await page.keyboard.press("Escape");
   await expect(link).toBeFocused();
   await expect(active).toHaveAttribute("data-progress", "0.437");
+  // Focus returns at the start of the lift. A Playwright click retry on
+  // moving text forces scrollIntoView and advances the lesson in Firefox.
+  await expect.poll(() => active.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  expect(await page.evaluate(() => scrollY)).toBe(originalY);
   await link.click();
+  await expect(back).toBeFocused();
   await page.setViewportSize({ width: 320, height: 568 });
   const { rows } = lessonClock(balance, 568);
   for (const row of rows) {
@@ -142,4 +148,81 @@ test("isolate-x returns to the exact claim through history, resize and reduced m
   await expect(page.locator("#answer annotation")).toHaveText(latex("answer"));
   await page.goto(url + "&cue=log&p=2");
   await expect(page.locator(".rw-gap")).toHaveAttribute("data-problem", "invalid-position");
+});
+
+test("isolate-x continuity survives pausing, reversal and switching cards", async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await open(page);
+  const card = page.locator(front);
+  const { rows } = lessonClock(lesson, 568);
+  const capture = (name: string) => page.screenshot({ path: info.outputPath(name + ".png") });
+  const ink = (id: string) => card.locator('[data-live] [data-kp-equation-material-semantic-entity-id="' + id + '"]')
+    .first().evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return { opacity: Number(getComputedStyle(el).opacity), top: rect.top, bottom: rect.bottom };
+    });
+  for (const [cue, p, from, to] of [
+    ["twice", .28, "total", "remainder"], ["eight", .28, "remainder", "eight"],
+    ["sixteen", .28, "total", "remainder"], ["predict", .5, "equals", "new-equals"]
+  ] as const) {
+    const row = rows.find(r => r.cue.id === cue)!;
+    const middle = Math.round(row.start + (row.end - row.start) * p);
+    await scroll(page, middle);
+    await capture(cue + "-exchange");
+    const old = await ink(from), next = await ink(to);
+    expect(old.opacity).toBeGreaterThan(0);
+    expect(next.opacity).toBeGreaterThan(0);
+    // The DOM boxes include font leading. Compare centers, not line-box edges.
+    const center = (old.top + old.bottom) / 2;
+    if (cue === "eight") expect(center).toBeGreaterThan(next.bottom);
+    else expect(center).toBeLessThan(next.top);
+    await scroll(page, middle + 1);
+    expect((await ink(from)).opacity).toBeLessThan(old.opacity);
+    expect((await ink(to)).opacity).toBeGreaterThan(next.opacity);
+    await scroll(page, row.end);
+    await scroll(page, middle);
+    expect(await ink(to)).toEqual(next);
+    expect(await ink(from)).toEqual(old);
+  }
+
+  const seam = rows[1]!.top;
+  await scroll(page, seam);
+  await capture("text-exchange");
+  const copy = card.locator("[data-exchanging]");
+  const positions = () => copy.evaluateAll(els => els.map(el => {
+    const { top, bottom } = el.getBoundingClientRect();
+    return { top, bottom, opacity: Number(getComputedStyle(el).opacity), visible: getComputedStyle(el).visibility };
+  }));
+  const before = await positions();
+  expect(before).toHaveLength(2);
+  expect(before[0]!.bottom).toBeLessThan(before[1]!.top);
+  for (const part of before) {
+    expect(part.opacity).toBeGreaterThan(0);
+    expect(part.visible).toBe("visible");
+  }
+  await expect(card.locator("[data-algebra-cue]:not([aria-hidden], [inert])")).toHaveCount(1);
+  await scroll(page, seam - 1);
+  expect((await positions())[1]!.opacity).toBeLessThan(before[1]!.opacity);
+  await scroll(page, seam);
+  expect(await positions()).toEqual(before);
+  await page.getByRole("link", { name: "both sides", exact: true }).press("Enter");
+  await expect(card).toHaveAttribute("data-sheet", "balance");
+  const child = lessonClock(balance, 568);
+  for (const row of child.rows.filter(r => r.cue.action === "evaluate-both")) {
+    await scroll(page, (row.start + row.end) / 2);
+    await capture(row.cue.id + "-exchange");
+    expect((await ink("remainder")).opacity).toBeGreaterThan(0);
+    expect((await ink("total")).opacity).toBeGreaterThan(0);
+  }
+  await scroll(page, child.rows.at(-1)!.top);
+  await capture("return-copy");
+  const arrow = await card.evaluate(el => Number(getComputedStyle(el, "::after").opacity));
+  expect(arrow).toBeGreaterThan(0);
+  expect(arrow).toBeLessThan(1);
+  await page.keyboard.press("Escape");
+  await expect(card).toHaveAttribute("data-sheet", "solve");
+  await expect.poll(positions).toEqual(before);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(copy).toHaveCount(0);
+  await expect(card.locator("[data-algebra-cue]:not([inert])")).toHaveCSS("opacity", "1");
 });

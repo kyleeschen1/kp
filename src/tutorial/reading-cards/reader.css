@@ -155,7 +155,7 @@ html:has([data-reading-cards]) {
       background: none; border: 0; color: var(--color-ink);
       text-decoration: underline; text-underline-offset: .2rem;
     }
-    &:has(.rw-resume:not([hidden])) .rw-essay-prose > p[aria-hidden] {
+    &:has(.rw-guide > .rw-resume:not([hidden])) .rw-essay-prose > p[aria-hidden] {
       display: none;
     }
   }
@@ -185,6 +185,15 @@ html:has([data-reading-cards]) {
   font-variant-numeric: normal;
 }
 .rw-expression .katex-display { margin: 0; }
+
+/* Keep moving copy above the ink. The second paragraph is visual only
+   and inherits the sheet's visibility when the stack parks its parent. */
+[data-isolate-x] .rw-pin[data-reading-stack] {
+  .rw-prompts:has([data-exchanging]) { clip-path: inset(0 -.75rem -.75rem); }
+  .rw-essay-prose > p[data-exchanging] { visibility: inherit; }
+  .rw-essay-prose .rw-resume { display: block; }
+  .rw-group[data-continue]::after { opacity: var(--continue-opacity, 1); }
+}
 
 /* With no plot the equation sits just below the prose. Leave room for
    the division rules even when the only ink is a single line. */

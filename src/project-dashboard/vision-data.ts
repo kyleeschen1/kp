@@ -8,12 +8,12 @@ export const projectVision: ProjectVision = {
     id: "kp-algebra-cards",
     title: "Isolate x in the same cards as the running watch",
     approval: "approved",
-    contractId: "run-contract.kp.algebra-cards-20261223",
-    finish: "Review the opening watch card, then compare an unknown factor and exponent in one algebra passage with a return to the same equation.",
-    source: { label: "One card design across lessons", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.algebra-continuity-20261223",
+    finish: "Review the explanation, subtraction and practice question transitions within the existing algebra card before the newcomer reading.",
+    source: { label: "Review continuity in Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "What would a newcomer do with the last equation, and can they explain why the second move changed?",
+  nextJudgment: "Can you track the replacement without losing the equation, and tell when the lesson starts a new problem?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -1117,6 +1117,13 @@ export const projectVision: ProjectVision = {
       after: "The author accepted the watch card. Review the factor and exponent together in Isolate x, including a prediction without hints.",
       reason: "A familiar algebra step tests whether a newcomer sees a practical use for moving symbols. The watch remains the example of depth.",
       source: { label: "Review Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-algebra-continuity", on: "2026-12-23",
+      before: "The mathematical moves were deliberate, but several replacements happened in one frame.",
+      after: "Review ordinary transitions in Isolate x before testing the final question with a newcomer. Broader reuse awaits review.",
+      reason: "The author found sudden changes distracting even when the mathematics needed no special choreography.",
+      source: { label: "Review continuity in Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

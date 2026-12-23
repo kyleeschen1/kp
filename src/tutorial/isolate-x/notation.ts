@@ -1,18 +1,31 @@
 import { createKpNativeKatexTrackProjection } from "../../rendering/native-katex-track-projection.ts";
+import type { KpNativeKatexPaintMeasuredSceneTrack } from "../../rendering/native-katex-base-scene-plan.ts";
 import { planKpEquationMotionPathBetweenPoints } from "../../rendering/equation-motion-path-planner.ts";
 import type { KpEquationLayoutRect } from "../../rendering/equation-layout-types.ts";
 import { renderCardFormula } from "../reading-cards/formula.ts";
 import { mountCardNotation } from "../reading-cards/native.ts";
 import { AlgebraGap, lines, type Cue } from "./score.ts";
+import { interval } from "./clock.ts";
 
-function interval(p: number, a: number, b: number) {
-  const u = Math.max(0, Math.min(1, (p - a) / (b - a)));
-  return u * u * (3 - 2 * u);
-}
 const center = (r: KpEquationLayoutRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
 
 const operation = new Set(["minus-left", "take-left", "minus-right", "take-right", "minus-one", "one",
   "divisor-left", "divisor-right", "add-left", "undo-left", "add-right", "undo-right"]);
+
+// Move a whole operand by one measured distance. A fraction needs the
+// open space below the equation so its numerator stays clear of the prose.
+function replacementTravel(tracks: readonly KpNativeKatexPaintMeasuredSceneTrack[], downward: boolean) {
+  const outgoing = tracks.filter(t => t.lifecycle === "eliminate").map(t => t.startPaintRect);
+  const incoming = tracks.filter(t => t.lifecycle === "introduce").map(t => t.endPaintRect);
+  if (!outgoing.length || !incoming.length)
+    throw new AlgebraGap("missing-target", "A replacement needs both old and new ink.");
+  const bottom = (rects: KpEquationLayoutRect[]) => Math.max(...rects.map(r => r.top + r.height));
+  const top = (rects: KpEquationLayoutRect[]) => Math.min(...rects.map(r => r.top));
+  return 1.35 * (downward ? bottom(incoming) - top(outgoing) : top(incoming) - bottom(outgoing));
+}
+
+const exchangeQuestion = (p: number) => interval(p, .16, .84);
+const exchangeBoth = (p: number) => interval(p, .34, .66);
 
 function movement(cue: Cue) {
   const action = cue.action;
@@ -20,12 +33,17 @@ function movement(cue: Cue) {
   return createKpNativeKatexTrackProjection({
     id: "isolate." + cue.id,
     project({ tracks, source, target }) {
-      const cancelSum = cue.line === "twice" || (cue.line === "sixteen" && action === "reduce");
-      const cancelFactor = cue.line === "eight";
-      const arithmetic = cue.line === "balanced" || cue.line === "equal";
+      const cancelSum = action === "cancel-sum";
+      const cancelFactor = action === "cancel-factor";
+      const arithmetic = action === "evaluate-both";
+      const question = action === "new-problem";
       const equality = tracks.find(track =>
         source.atoms.some(atom => atom.id === track.sourceAtomId && atom.semanticEntityId === "equals"));
       if (!equality) throw new AlgebraGap("missing-target", "A solve step needs its relation.");
+      const travel = question || arithmetic || cancelFactor || cancelSum
+        ? replacementTravel(tracks, cancelFactor) : 0;
+      if (question && tracks.some(t => t.lifecycle !== "introduce" && t.lifecycle !== "eliminate"))
+        throw new AlgebraGap("invalid-score", "An independent question cannot inherit ink from its predecessor.");
       return tracks.map(track => {
         const from = source.atoms.find(a => a.id === track.sourceAtomId)?.semanticEntityId;
         const to = target.atoms.find(a => a.id === track.targetAtomId)?.semanticEntityId;
@@ -33,14 +51,21 @@ function movement(cue: Cue) {
         // room. Remove cancelled terms before the survivors close the gap.
         if (track.lifecycle === "eliminate" || track.lifecycle === "introduce") {
           const leaving = track.lifecycle === "eliminate";
-          // A new question has no mathematical continuity with the last
-          // check. Exchange the complete statements in one frame. Apply
-          // the same rule to the two *equal* numerical evaluations.
-          if (action === "new-problem" || arithmetic) return {
-            ...track, opacityScheduleAuthority: "semantic-choreography",
-            sampleOpacityProgress: (p: number) => Number(p >= .5)
-          };
-          if (cancelSum || cancelFactor) {
+          if (question) {
+            // Complementary easing leaves the two lines a constant distance
+            // apart, including when a reader stops halfway or scrolls back.
+            const shift = (r: KpEquationLayoutRect) => ({ ...r, top: r.top + (leaving ? travel : -travel) });
+            return {
+              ...track, ...(leaving
+                ? { endRect: shift(track.startRect), endPaintRect: shift(track.startPaintRect) }
+                : { startRect: shift(track.endRect), startPaintRect: shift(track.endPaintRect) }),
+              opacityScheduleAuthority: "semantic-choreography",
+              sampleProgress: exchangeQuestion, sampleOpacityProgress: exchangeQuestion
+            };
+          }
+          if (arithmetic || cancelSum || cancelFactor) {
+            if (!leaving && arithmetic) return { ...track, opacityScheduleAuthority: "semantic-choreography",
+              sampleOpacityProgress: exchangeBoth };
             if (!leaving) {
               // Read the result beside the existing equals sign first.
               // Only then can the two travel together as the line shortens.
@@ -49,19 +74,23 @@ function movement(cue: Cue) {
               return { ...track, startRect: shift(track.endRect), startPaintRect: shift(track.endPaintRect),
                 motionAxisConstraint: "horizontal", opacityScheduleAuthority: "semantic-choreography",
                 sampleProgress: (p: number) => interval(p, .55, .94),
-                sampleOpacityProgress: (p: number) => Number(p >= .28) };
+                sampleOpacityProgress: (p: number) => interval(p, .18, .38) };
             }
             // First resolve the arithmetic on the right. Hold the inverse
             // pair on the left long enough to see exactly what disappears.
             const left = cancelSum
               ? ["plus", "three", "minus-left", "take-left"]
               : ["base", "left-rule", "divisor-left"];
-            if (from && left.includes(from)) return {
+            if (!arithmetic && from && left.includes(from)) return {
               ...track, opacityScheduleAuthority: "semantic-choreography",
               sampleOpacityProgress: (p: number) => interval(p, .35, .58)
             };
-            return { ...track, opacityScheduleAuthority: "semantic-choreography",
-              sampleOpacityProgress: (p: number) => Number(p >= .28) };
+            // Move the entire old operand clear of the stationary answer.
+            const lift = (r: KpEquationLayoutRect) => ({ ...r, top: r.top + travel });
+            return { ...track, endRect: lift(track.startRect), endPaintRect: lift(track.startPaintRect),
+              opacityScheduleAuthority: "semantic-choreography",
+              sampleProgress: (p: number) => arithmetic ? interval(p, .1, .5) : interval(p, .02, .24),
+              sampleOpacityProgress: arithmetic ? exchangeBoth : (p: number) => interval(p, .16, .4) };
           }
           const stagger = action === "expand" && !leaving
             ? ["first", "times", "second", "again", "third", "last", "fourth"].indexOf(to ?? "") : -1;
@@ -83,8 +112,6 @@ function movement(cue: Cue) {
         }).selected;
         // Preserve the relation through paired operations and the single
         // role change. Withhold it when operands are being rebuilt.
-        if (from === "equals" && to === "equals" && action === "new-problem")
-          return { ...track, motionPath, sampleProgress: (p: number) => Number(p >= .5) };
         if (from === "equals" && to === "equals" && !arithmetic && !cancelSum && !cancelFactor &&
             action !== "balance" && action !== "raise" && action !== "evaluate")
           return { ...track, motionPath,
