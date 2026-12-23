@@ -13,7 +13,7 @@ export const projectVision: ProjectVision = {
     source: { label: "Review section changes in Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Do you have time to see what changed about x before solving again, and recognize when to try a new problem yourself?",
+  nextJudgment: "Could the same step be found by its place in the lesson or by remembering the 16, with a precise return to the interrupted explanation?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -80,14 +80,14 @@ export const projectVision: ProjectVision = {
     {
       id: "reader", title: "Reader & presentation", horizon: "next",
       destination: "Organized mathematical reference pages reveal relationships among rules. Readers can open a derivation, expand one unfamiliar correspondence between words, symbols and geometry, then return to the same place. Compact figures and fine lines support that experience.",
-      established: "The author accepted the watch stack. Its two minus signs still return to second 72. Isolate x uses the same cards to compare an unknown factor and an unknown exponent. A newcomer’s understanding remains open.",
+      established: "The author accepted the watch stack and the section changes in Isolate x, especially the title settling into a corner. The newcomer reading and evidence of learning remain open.",
       evidence: { label: "Original watch and guided cancellation", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
-        authority: "approved",
-        id: "algebra-first-encounter", title: "Isolate x",
-        finish: "Review the root watch card, then teach isolating x in that same reader with one inline detour and an exact return.",
-        excludes: "A new page style, copied card code, a general framework, generated practice, publication and efficacy claims.",
-        source: { label: "A first encounter with algebra", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+        authority: "proposed",
+        id: "algebra-reference-navigation", title: "Two ways back into Isolate x",
+        finish: "Find the earlier division through a generated outline or a comparison table, see why the role of x matters and return to the same moment in the logarithm.",
+        excludes: "A separate page, a curriculum-wide glossary, a storyboard, generated practice, a shared framework and efficacy claims.",
+        source: { label: "Many tables of contents for one moment", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
     },
     {
@@ -118,6 +118,11 @@ export const projectVision: ProjectVision = {
     }
   ],
   completed: [
+    {
+      title: "Isolate x in the accepted watch cards",
+      scope: "The algebra-first-encounter milestone brought an unknown factor and exponent into the same reader, with an inline detour and exact return. The author accepted the section changes. Whether newcomers can solve the final problem independently remains open.",
+      source: { label: "Review section changes in Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
     {
       title: "Six editable mathematical starters checked",
       scope: "Six examples across four notebook families support editing, undo and return. Four import paths passed in isolated Chromium. The product preview runs a separate checkout. Connected guides and learning transfer remain open.",
@@ -1131,6 +1136,13 @@ export const projectVision: ProjectVision = {
       after: "Review the comparison and section headings in Isolate x. Let the score supply factors and the reader time their appearance.",
       reason: "A change of task deserves a moment of orientation. Authors should be able to specify a product without scheduling each sign.",
       source: { label: "Review section changes in Isolate x", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "propose-algebra-reference-navigation", on: "2026-12-23",
+      before: "The previous review asked whether the two roles of x were clear and the change to independent practice recognizable.",
+      after: "The author accepted the section changes. A generated outline and a comparison table in the same card are proposed, awaiting approval.",
+      reason: "The author wants several organizations of one moment for navigation and hermeneutic review. A reader might remember a mathematical landmark more readily than a heading.",
+      source: { label: "Many tables of contents for one moment", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

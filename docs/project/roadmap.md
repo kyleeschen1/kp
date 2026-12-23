@@ -5,8 +5,8 @@ Direction: `authoring-expert-attention-v1`
 Active Thread: `threads/co-creative-practice.md`
 Current Commitment: `kp-algebra-cards`
 Execution Contract: `run-contract.kp.algebra-sections-20261223`
-Next Product Milestone: `algebra-first-encounter`
-Milestone Authority: approved
+Next Product Milestone: `algebra-reference-navigation`
+Milestone Authority: proposed
 
 ## Where we are going
 
@@ -15,11 +15,12 @@ and hermeneutic return. [November rationale](decisions/2026-11-08-authoring-expe
 
 ## Recommended next
 
-Review [section changes](reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x), then [Isolate x](reviews/2026-12-19-guiding-attention.md#review-isolate-x) with a newcomer.
+Consider [one outline and comparison](reviews/2026-12-19-guiding-attention.md#many-tables-of-contents-for-one-moment). Keep the [newcomer reading](reviews/2026-12-19-guiding-attention.md#review-isolate-x) open.
 
 ## Current approved commitment
 
 [Isolate x](reviews/2026-12-19-guiding-attention.md#isolate-x) in [shared cards](reviews/2026-12-19-guiding-attention.md#one-card-design-across-lessons).
+[Section changes accepted](reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x).
 Preserve [both returns](reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Keep [prose above](reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards).
 Keep the watch as a demonstration of depth.

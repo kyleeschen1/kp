@@ -7,7 +7,7 @@ Last Updated: 2026-12-23
 
 [Charter](../strategy.md) · [Roadmap](../roadmap.md) · [Decision](../decisions/2026-11-08-authoring-expert-attention.md)
 
-[Review section changes in Isolate x](../reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x)
+[Sections accepted](../reviews/2026-12-19-guiding-attention.md#review-section-changes-in-isolate-x)
 under `run-contract.kp.algebra-sections-20261223`. Keep [prose above](../reviews/2026-12-19-guiding-attention.md#captions-and-stacked-cards)
 and [both returns](../reviews/2026-12-19-guiding-attention.md#then-test-a-return-through-two-levels).
 Preserve second 72 and the unassisted question.
@@ -25,12 +25,13 @@ Preserve editor ownership, [handoff](../reviews/2026-11-08-project-orientation.m
 
 - When adding lessons, revisit [shared cards](../reviews/2026-12-19-guiding-attention.md#one-card-design-across-lessons).
 - Flagship [algebra](../reviews/2026-12-19-guiding-attention.md#isolate-x).
+- When designing navigation, glossaries or review, revisit [many TOCs](../reviews/2026-12-19-guiding-attention.md#many-tables-of-contents-for-one-moment).
 - When linking symbols, revisit [retained cards](../reviews/2026-12-19-guiding-attention.md#follow-a-claim-into-a-retained-card).
-- When readers lose the question, revisit [Zoom out](../reviews/2026-12-19-guiding-attention.md#three-ways-back).
+- Lost question? [Zoom out](../reviews/2026-12-19-guiding-attention.md#three-ways-back).
 - **Reference direction:** [organized rules, composable derivations and repeated return](../decisions/2026-11-26-compact-question-led-vignettes.md).
 - **Scroll pacing on phones and embeds:** [fraction diagnosis](../reviews/2026-11-26-fraction-notebook-scroll-diagnosis.md)
   and [viewport-independent cadence](../reviews/2026-11-26-viewport-independent-scroll.md).
-- **Prior reorientation:** [authoring walkthrough proposal](../reviews/2026-11-26-next-step-review.md).
+- [Prior walkthrough](../reviews/2026-11-26-next-step-review.md).
   The [left-ridge candidate](../reviews/2026-11-26-fraction-original-ridge.md) is superseded below.
 - **Fraction notebook:** [default scrolling restored](../reviews/2026-11-26-fraction-default-restored.md)
   from `7b545a9ba`: original brackets, centered stage and pacing; saved drafts intact.
