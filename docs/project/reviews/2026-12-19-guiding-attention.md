@@ -392,6 +392,8 @@ observation of learning deserve separate records.
 
 ##### Review pointing
 
+First pass at `4fd420c9d`, superseded by [a definition beside the mark](#a-definition-beside-the-mark).
+
 In [Isolate x](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=1),
 try the little 2 without telling a reader what it is called. Follow it
 back to the power. Close with ×, Escape or Back. Try x. Repeat
@@ -406,6 +408,32 @@ give small targets a second route. [Read as text](http://127.0.0.1:8196/?view=ft
 offers the same authored explanations. The [meaning](../../../src/tutorial/isolate-x/pointing.ts)
 is specific to this step. No other equation, practice hint or model call
 is part of this review. Keep the newcomer reading separate.
+
+##### A definition beside the mark
+
+23 December · The author found the first inspection felt like a separate
+tool and approved trying a popup that can grow into a card. Keep the
+precise return. Unlike the [fraction tooltip](2026-11-26-fraction-object-comment.md),
+this is optional help requested by the reader. Keep the lesson prose in
+place and scroll freely. The later attention stops were the [slow trial](2026-11-26-fraction-flow.md).
+
+Use the same two marks, score, KaTeX motion and reader in *Isolate x*.
+Remove the visible Inspect row. Hover or focus to identify a mark, click
+or tap to keep the explanation near it, then choose to follow it on a
+retained sheet. Dismiss the popup on outside interaction or scroll.
+Return to the original symbol, time and question. One reversible reader
+change with focused phone, keyboard, motion, history and lesson checks.
+Stop to judge discoverability and continuity before another caller.
+
+Try [the little 2](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=1)
+and [x in motion](http://127.0.0.1:8196/?view=ftc-tutorial&lesson=isolate-x&cue=log&p=0.437).
+Are the dotted marks discoverable without the old row? On a phone,
+tap one and keep reading. On desktop, compare hovering with clicking.
+Only **Follow** starts a trace. Check the return with × or Back. The
+[popup](../../../src/tutorial/isolate-x/symbol-note.ts) is transient.
+The [deeper card](../../../src/tutorial/isolate-x/inspect.ts) retains
+the existing shareable address and renders just the logarithm transition
+on demand. Opening the address directly leaves the trace paused.
 
 ##### Short term — finish one learner encounter
 

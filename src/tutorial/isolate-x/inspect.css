@@ -1,45 +1,61 @@
-[data-isolate-x] .rw-group[data-sheet="solve"] {
-  /* The explanation occupies the prose cell. Keep the equation in its
-     original row so the symbol stays under the reader’s finger. */
-  .rw-prompts { grid-area: 1 / 1; }
-  .rw-stage { grid-area: 2 / 1; }
-  .ix-inspect:not([hidden]) {
-    position: absolute; grid-area: 2 / 1; bottom: 2rem; inset-inline: 0;
-    display: flex; justify-content: center; gap: .5rem; align-items: center;
-    color: var(--color-muted);
+[data-isolate-x] .rw-group {
+  &[data-explorable] [data-live] :is([data-kp-semantic-entity-id="base"], [data-kp-semantic-entity-id="unknown"],
+    [data-kp-equation-material-semantic-entity-id="base"], [data-kp-equation-material-semantic-entity-id="unknown"]) {
+    background: repeating-linear-gradient(to right, var(--color-muted) 0 2px, transparent 2px 4px) left bottom / 100% 1px no-repeat;
+  }
+  .ix-note {
+    position: absolute; z-index: 2; width: max-content; max-width: min(18rem, 100% - 12px);
+    box-sizing: border-box; padding: .55rem .85rem; border-radius: .42rem;
+    background: var(--color-paper); line-height: 1.35; text-wrap: pretty;
+    box-shadow: 0 0 0 1px var(--sheet-line), 0 5px 18px var(--color-shadow);
+    transform-origin: var(--tip) top;
+    &:not([data-pinned]) { pointer-events: none; }
+    &[data-adjacent]::before {
+      content: ""; position: absolute; top: -.36rem; left: var(--tip);
+      width: .7rem; height: .7rem; transform: translateX(-50%) rotate(45deg);
+      background: var(--color-paper); box-shadow: -1px -1px var(--sheet-line);
+    }
+    strong { font-weight: var(--kp-document-heading-weight); }
     button {
-      font: inherit; color: var(--rw-in); border: none; background: none;
-      padding: .25rem .45rem; min-width: 2.75rem; min-height: 2.75rem;
-      text-decoration: underline; text-underline-offset: .23em;
+      display: block; padding: .4rem 0; margin: .2rem 0 -.4rem; border: none;
+      color: var(--rw-in); background: none; min-height: 2.5rem;
+      text-decoration: underline; text-decoration-color: var(--rw-faint); text-underline-offset: .2em;
+      &:hover { text-decoration-color: currentColor; }
+    }
+    button[hidden] { display: none; }
+  }
+  &[data-sheet="symbol"] {
+    .rw-prompts { grid-area: 1 / 1; }
+    h2 {
+      position: absolute; top: 7%; left: var(--edge);
+      font-size: var(--kp-document-heading-size, 1.125rem);
+    }
+    p { line-height: 1.5; text-wrap: pretty; }
+    .ix-follow {
+      position: absolute; grid-area: 2 / 1; bottom: 2rem; justify-self: center;
+      padding: .25rem .45rem; min-height: 2.75rem; border: none; background: none;
+      color: var(--rw-in); text-decoration: underline; text-underline-offset: .23em;
       text-decoration-color: var(--rw-faint);
       &:hover, &:focus-visible { text-decoration-color: currentColor; }
     }
-  }
-  .ix-insight:not([hidden]) {
-    grid-area: 1 / 1; display: grid; align-content: end;
-    h2 {
-      position: absolute; top: 7%; left: var(--edge); margin: 0;
-      font-size: var(--kp-document-heading-size, 1.125rem);
-    }
-    p { line-height: 1.5; text-wrap: pretty; margin: 0; }
-  }
-  &[data-studying] {
-    .rw-prompts { visibility: hidden; }
-    .ix-inspect > :not(.ix-follow) { display: none; }
-    &::after { display: none; }
   }
   /* Paint onto the active owner only. An underline remains distinct when
      the selected x is already drawn in the theme's emphasis color. */
   &[data-point="base"] [data-live] :is([data-kp-semantic-entity-id="base"], [data-kp-equation-material-semantic-entity-id="base"]),
   &[data-point="unknown"] [data-live] :is([data-kp-semantic-entity-id="unknown"], [data-kp-equation-material-semantic-entity-id="unknown"]) {
+    @media (forced-colors: active) { outline: 2px solid Highlight; }
     border-radius: .1em;
     box-shadow: 0 2px var(--rw-in);
     background: color-mix(in srgb, var(--rw-in) 10%, transparent);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .ix-insight:not([hidden]) :is(h2,p) { animation: ix-read-symbol 200ms ease-out; }
+    .ix-note:not([hidden]) { animation: ix-read-symbol 145ms ease-out; }
+    .ix-note[data-pinned] button { animation: ix-read-symbol 170ms ease-out; }
+  }
+  @media (forced-colors: active) {
+    .ix-note { outline: 1px solid CanvasText; }
   }
 }
 @keyframes ix-read-symbol {
-  from { opacity: 0; translate: 0 .45rem; }
+  from { opacity: 0; transform: translateY(-.18rem) scale(.98); }
 }

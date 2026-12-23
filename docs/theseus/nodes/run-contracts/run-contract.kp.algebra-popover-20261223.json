@@ -1,0 +1,42 @@
+{
+  "id": "run-contract.kp.algebra-popover-20261223",
+  "kind": "run-contract",
+  "title": "A definition beside the mark",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.algebra-popover-20261223.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md",
+      "summary": "Approved local definition and card review."
+    }
+  ],
+  "verification": [
+    "npm run test:running-watch",
+    "npm run typecheck:running-watch",
+    "npm run visual:running-watch -- --grep isolate-x",
+    "npm run test:project-vision",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "One reversible Isolate x interaction and evidence."
+  ],
+  "disallowedWork": [
+    "Stop at visual review. No other lessons, promotion or external presentation."
+  ],
+  "goal": "Keep the original question visible until a learner asks to follow the mark.",
+  "target": "task.kp.algebra-popover-20261223",
+  "slices": [
+    {
+      "id": "peek",
+      "title": "Review the logarithm popup and expansion on one reader",
+      "summary": "HUMAN_CHECKPOINT. Review the on-demand definition and optional retained trace at the logarithm in Isolate x. Original question remains visible during pointing. Await human review before any expansion.",
+      "status": "complete"
+    }
+  ]
+}

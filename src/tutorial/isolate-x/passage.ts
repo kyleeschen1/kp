@@ -3,6 +3,7 @@ import { AlgebraGap, lesson, balance, latex, type Cue } from "./score.ts";
 import { lessonClock, type Place } from "./clock.ts";
 import { overviewMotion } from "./overview-motion.ts";
 import { referenceCard } from "./reference-card.ts";
+import { symbolNote } from "./symbol-note.ts";
 import { mountInspection } from "./inspect.ts";
 import { isPoint, logReading, type Point } from "./pointing.ts";
 import { mountSections } from "./sections.ts";
@@ -118,8 +119,8 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
   const cards = retainedCards(pin, primary.paper, signal);
   const overview = overviewMotion(pin, primary.paper, signal);
   const log = logReading(lesson);
-  const inspection = mountInspection(primary.paper, signal, media, log, primary.notation.draw,
-    point => guard(() => inspect(point)), fail);
+  const inspection = mountInspection(pin, signal, media, log, cards, fail);
+  const note = symbolNote(primary.paper, signal, log, (point, origin) => guard(() => inspect(point, origin)));
   let child: ReturnType<typeof sheet> | undefined;
   let front = primary;
   let reference: ReturnType<typeof referenceCard> | undefined;
@@ -164,7 +165,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
     visible = requested;
     y = win.scrollY;
     const p = media.matches ? Math.round(requested.p) : requested.p;
-    if (front === primary) inspection.reading(row.cue, requested.p);
+    if (front === primary) note.reading(row.cue, requested.p);
     front.headings?.paint(front.clock.seek(requested), media.matches);
     front.paint(row.index, p, url(requested) + "#both-sides", cards.back, media.matches ? undefined : prose);
   }
@@ -181,14 +182,14 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
   function parent(place: Place) {
     return { equation: place, visit: history.state?.visit };
   }
-  function inspect(point: Point) {
+  function inspect(point: Point, origin: DOMRect) {
     if (front !== primary || browsing() || inspection.active || !visible) return;
     const cue = lesson.find(item => item.id === visible?.cue);
     if (!cue || log.position(cue, visible.p) === undefined) return;
     const path = url(visible);
     enterReading(history, { url: path, state: { ...parent(visible), focus: point } },
       { url: path + "#inspect-" + point, state: { equation: visible, inspection: point } });
-    navigate();
+    navigate(origin);
   }
   function openReference() {
     if (front !== primary || browsing()) return;
@@ -263,6 +264,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
     const hash = win.location.hash;
     const point = hash.startsWith("#inspect-") ? hash.slice("#inspect-".length) : undefined;
     const outline = hash === "#lesson";
+    note.dismiss();
     inspection.clear();
     const from = lesson.find(c => c.id === history.state?.visit?.from);
     strip.hidden = !from || nested || outline;
@@ -294,7 +296,7 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
         return;
       }
       if (!nested) {
-        if (isPoint(history.state?.focus)) inspection.focus(history.state.focus);
+        if (isPoint(history.state?.focus)) note.focus(history.state.focus);
         else if (history.state?.focus === "return") resume!.focus({ preventScroll: true });
         else if (history.state?.focus === "stay") stay!.focus({ preventScroll: true });
         else if (history.state?.focus === "title")
@@ -322,7 +324,9 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
       primary.notation.invalidate();
       child?.notation.invalidate();
       layout();
-      if (inspection.active) return inspection.refresh();
+      note.dismiss();
+      inspection.refresh();
+      if (inspection.active) return;
       if (browsing()) return;
       if (saved && reading) travel(saved);
       else paint();
@@ -359,12 +363,14 @@ export async function mountPassage(root: HTMLElement, address: string, signal: A
       cards.lift("balance", visitBalance);
     });
   }, { signal });
-  function navigate() {
+  function navigate(origin?: DOMRect) {
     const hash = win.location.hash;
     if (hash === "#lesson" && !browsing()) {
       // Finish any departing claim before measuring the reading.
       cards.lift(undefined, () => overview(true, restore));
     } else if (browsing() && hash !== "#lesson") overview(false, restore);
+    else if (inspection.active || hash.startsWith("#inspect-"))
+      inspection.lift(hash.startsWith("#inspect-") ? "symbol" : undefined, restore, origin);
     else cards.lift(hash === "#both-sides" ? "balance" : undefined, restore);
   }
   win.addEventListener("popstate", () => guard(navigate), { signal });

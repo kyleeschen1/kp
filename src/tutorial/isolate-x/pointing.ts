@@ -3,10 +3,14 @@ import { AlgebraGap, type Cue, type LessonCue } from "./score.ts";
 export const meanings = {
   base: {
     symbol: "2", title: "The base",
+    hint: "The number we raise to a power.",
+    detail: "We raise 2 to a power to get 16.",
     copy: "To get 16, we raise 2 to a power. The little 2 tells us how to read the logarithm. It asks, “What power of 2 gives 16?”"
   },
   unknown: {
     symbol: "x", title: "The missing exponent",
+    hint: "The power we’re looking for.",
+    detail: "Which power of 2 gives 16?",
     copy: "The x sits above the 2 because it stands for the power we need. The logarithm asks for that power, so we can write x on its own."
   }
 } as const;
@@ -41,6 +45,20 @@ const owners = [
   '[data-live="target-native"] [data-endpoint="target"] [data-kp-semantic-entity-id]',
   '[data-live="material-scene"] [data-kp-equation-material-semantic-entity-id]'
 ].join(",");
+
+// Measure only on intent. Stay below the whole line even if x is
+// travelling above the base. Scrolling dismisses the note instead of tracking it.
+export function symbolAnchor(stage: HTMLElement, point: Point) {
+  let mark: DOMRect | undefined, bottom = -Infinity;
+  for (const node of stage.querySelectorAll<HTMLElement>(owners)) {
+    const box = node.getBoundingClientRect();
+    if (!box.width || !box.height) continue;
+    bottom = Math.max(bottom, box.bottom);
+    const id = node.dataset["kpEquationMaterialSemanticEntityId"] ?? node.dataset["kpSemanticEntityId"];
+    if (id === point) mark = box;
+  }
+  return mark && { mark, bottom, adjacent: bottom - mark.bottom < 20 };
+}
 
 export function pickSymbol(stage: HTMLElement, x: number, y: number) {
   let closest = Infinity;

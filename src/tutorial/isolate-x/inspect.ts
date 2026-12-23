@@ -1,74 +1,54 @@
 import { renderLatexToHtml } from "../../rendering/katex-adapter.ts";
-import { latex, type Cue } from "./score.ts";
-import { type logReading, meanings, pickSymbol, type Point } from "./pointing.ts";
+import type { retainedCards } from "../reading-cards/stack.ts";
+import { lessonClock } from "./clock.ts";
+import { mountEquations } from "./notation.ts";
+import { latex } from "./score.ts";
+import { type logReading, meanings, symbolAnchor, type Point } from "./pointing.ts";
 import "./inspect.css";
 
-export function mountInspection(paper: HTMLElement, signal: AbortSignal, media: MediaQueryList,
-  scene: ReturnType<typeof logReading>, draw: (index: number, p: number) => void, choose: (point: Point) => void, fail: (cause: unknown) => void) {
-  const doc = paper.ownerDocument, win = doc.defaultView!;
-  const stage = paper.querySelector<HTMLElement>(".rw-stage")!;
-  const prompts = paper.querySelector<HTMLElement>(".rw-prompts")!;
-  const audible = paper.querySelector<HTMLElement>(".rw-audible")!;
-  const info = doc.createElement("div");
-  info.className = "ix-insight";
-  info.hidden = true;
-  info.innerHTML = `<h2 id="ix-term"></h2><p id="ix-meaning"></p>
-    <button class="rw-card-close" aria-label="Close and return to the equation">×</button>
+export function mountInspection(pin: HTMLElement, signal: AbortSignal, media: MediaQueryList,
+  scene: ReturnType<typeof logReading>, cards: ReturnType<typeof retainedCards>, fail: (cause: unknown) => void) {
+  const doc = pin.ownerDocument, win = doc.defaultView!;
+  const paper = doc.createElement("div");
+  paper.className = "rw-group";
+  paper.dataset["sheet"] = "symbol";
+  paper.hidden = true;
+  paper.inert = true;
+  paper.innerHTML = `<div class="rw-prompts"><h2 id="ix-term"></h2><p id="ix-meaning"></p></div>
+    <button class="rw-card-close" data-study-return aria-label="Close and return to the equation"
+      aria-describedby="ix-term ix-meaning">×</button>
+    <div class="rw-stage" data-equation-only aria-hidden="true"><div class="rw-notation"></div></div>
+    <button class="ix-follow"></button>
     <span class="rw-audible" role="status"></span>`;
-  const title = info.querySelector("h2")!, copy = info.querySelector("p")!;
-  const status = info.querySelector("span")!;
-  const close = info.querySelector("button")!;
-  close.setAttribute("aria-describedby", "ix-term ix-meaning");
-  close.onclick = () => win.history.back();
-  const tools = doc.createElement("div");
-  tools.className = "ix-inspect";
-  tools.hidden = true;
-  tools.innerHTML = `<span>Inspect</span><button data-inspect="base" aria-label="Inspect 2">2</button>
-    <button data-inspect="unknown" aria-label="Inspect x">x</button><button class="ix-follow" hidden></button>`;
-  const follow = tools.querySelector<HTMLButtonElement>(".ix-follow")!;
-  paper.append(info, tools);
+  pin.append(paper);
+  const title = paper.querySelector("h2")!, copy = paper.querySelector("p")!;
+  const status = paper.querySelector("span")!, close = paper.querySelector("button")!;
+  const follow = paper.querySelector<HTMLButtonElement>(".ix-follow")!;
+  // Leave the suspended equation untouched. Only the single log transition
+  // needs a second surface, created on first expansion and reused on return.
+  function mountTrace() {
+    const clock = lessonClock([{ id: "power", line: scene.before.line, copy: scene.before.copy }, scene.step], win.innerHeight);
+    const trace = mountEquations(paper.querySelector(".rw-notation")!, clock);
+    signal.addEventListener("abort", () => trace.dispose(), { once: true });
+    return trace;
+  }
+  let trace: ReturnType<typeof mountTrace> | undefined;
+  let reveal: Animation | undefined;
+  let delay = 0;
   let selected: Point | undefined;
   let position = 0;
   let frame = 0;
   let destination: 0 | 1 = 0;
 
-  function light(point?: Point) {
-    if (paper.dataset["point"] === point) return;
-    if (point) paper.dataset["point"] = point;
-    else delete paper.dataset["point"];
-  }
-  function control(point: Point) {
-    return tools.querySelector<HTMLButtonElement>('[data-inspect="' + point + '"]')!;
-  }
-  function bind(point: Point) {
-    const button = control(point);
-    button.onclick = () => choose(point);
-    button.onfocus = () => light(point);
-    button.onblur = () => light(selected);
-  }
-  bind("base");
-  bind("unknown");
-  stage.addEventListener("click", event => {
-    if (tools.hidden || selected || paper.inert || event.button !== 0) return;
-    const point = pickSymbol(stage, event.clientX, event.clientY);
-    if (point) choose(point);
-  }, { signal });
-  stage.addEventListener("pointermove", event => {
-    if (tools.hidden || selected || event.pointerType !== "mouse") return;
-    const point = pickSymbol(stage, event.clientX, event.clientY);
-    stage.style.cursor = point ? "pointer" : "";
-    light(point);
-  }, { signal });
-  stage.addEventListener("pointerleave", () => light(selected), { signal });
-
   function stop() {
+    win.clearTimeout(delay);
     win.cancelAnimationFrame(frame);
     frame = 0;
   }
   signal.addEventListener("abort", stop, { once: true });
   function paint(p: number) {
     position = p;
-    draw(scene.index, p);
+    (trace ??= mountTrace()).draw(1, p);
     if (p === 0 || p === 1 || !status.hasChildNodes()) {
       const cue = p === 1 ? scene.step : scene.before;
       status.innerHTML = renderLatexToHtml(latex(cue.line), { output: "htmlAndMathml", throwOnError: true });
@@ -81,7 +61,7 @@ export function mountInspection(paper: HTMLElement, signal: AbortSignal, media: 
   }
   // Only sample the original log transition. The document clock stays
   // suspended at the exact occurrence, even when this motion reverses.
-  follow.onclick = () => {
+  function play() {
     stop();
     const start = position, end = destination;
     destination = end === 0 ? 1 : 0;
@@ -100,30 +80,25 @@ export function mountInspection(paper: HTMLElement, signal: AbortSignal, media: 
       } catch (cause) { fail(cause); }
     }
     frame = win.requestAnimationFrame(advance);
-  };
+  }
+  follow.onclick = play;
+  function settle() {
+    reveal?.cancel();
+    reveal = undefined;
+  }
+  signal.addEventListener("abort", settle, { once: true });
+  win.addEventListener("resize", settle, { signal });
+  media.addEventListener("change", settle, { signal });
+
   return {
     get active() { return !!selected; },
-    reading(cue: Cue, p: number) {
-      const available = scene.position(cue, p) !== undefined;
-      if (available === !tools.hidden) return;
-      tools.hidden = !available;
-      if (!available) {
-        stage.style.cursor = "";
-        light();
-        if (tools.contains(doc.activeElement)) paper.focus({ preventScroll: true });
-      }
-    },
     open(point: Point, p: number) {
-      stop();
+      status.replaceChildren();
       selected = point;
-      paper.setAttribute("data-studying", "");
-      prompts.inert = true;
-      audible.hidden = true;
+      paper.dataset["point"] = point;
       title.textContent = meanings[point].title;
       copy.textContent = meanings[point].copy;
-      info.hidden = tools.hidden = follow.hidden = false;
-      stage.style.cursor = "";
-      light(point);
+      cards.show([paper], "Back to the equation", scene.step.label);
       paint(media.matches ? Math.round(p) : p);
       destination = position === 0 ? 1 : 0;
       label();
@@ -131,20 +106,42 @@ export function mountInspection(paper: HTMLElement, signal: AbortSignal, media: 
     },
     refresh() {
       stop();
+      trace?.invalidate();
+      if (!selected) return;
       paint(media.matches ? Math.round(position) : position);
       destination = position === 0 ? 1 : 0;
       label();
     },
     clear() {
-      if (!selected) return;
+      settle();
       stop();
       selected = undefined;
-      paper.removeAttribute("data-studying");
-      prompts.inert = audible.hidden = false;
-      info.hidden = follow.hidden = true;
-      status.replaceChildren();
-      light();
     },
-    focus(point: Point) { control(point).focus({ preventScroll: true }); }
+    lift(destination: string | undefined, update: () => void, origin?: DOMRect) {
+      const leaving = selected;
+      cards.lift(destination, update);
+      if (signal.aborted) return;
+      // History restores the paused pose. Only an explicit Follow gesture
+      // requests playback after the sheet has arrived.
+      if (origin && selected) {
+        if (media.matches) play();
+        else delay = win.setTimeout(play, 360);
+      }
+      if (media.matches || paper.hidden) return;
+      const rect = paper.getBoundingClientRect();
+      const parent = pin.querySelector<HTMLElement>('[data-sheet="solve"]')!;
+      const anchor = leaving && symbolAnchor(parent.querySelector<HTMLElement>(".rw-stage")!, leaving);
+      const box = origin ?? anchor?.mark;
+      if (!box) return;
+      // The parent is itself sliding back into place. Use local coordinates
+      // for the returning mark so that shift is not counted twice.
+      const frame = origin ? rect : parent.getBoundingClientRect();
+      const inset = [box.top - frame.top, frame.right - box.right, frame.bottom - box.bottom, box.left - frame.left];
+      const small = { clipPath: "inset(" + inset.map(n => n + "px").join(" ") + " round .4rem)" };
+      const full = { clipPath: "inset(0px 0px 0px 0px round .32rem)" };
+      reveal = paper.animate(origin ? [small, full] : [full, small], {
+        duration: origin ? 310 : 205, easing: "ease-in-out"
+      });
+    }
   };
 }

@@ -5,15 +5,15 @@ import type { ProjectVision } from "./vision-model.ts";
 export const projectVision: ProjectVision = {
   directionId: "authoring-expert-attention-v1",
   commitment: {
-    id: "kp-algebra-pointing",
-    title: "Point before naming",
+    id: "kp-algebra-popover",
+    title: "A definition beside the mark",
     approval: "approved",
-    contractId: "run-contract.kp.algebra-pointing-20261223",
-    finish: "Review pointing at 2 or x during the logarithm step, following the symbol back and returning to the same instant.",
-    source: { label: "Review pointing", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    contractId: "run-contract.kp.algebra-popover-20261223",
+    finish: "Review reading a definition beside 2 or x, following the symbol on a stacked card and returning to the same instant.",
+    source: { label: "A definition beside the mark", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
   },
   uncertainty: "A working return and correct mathematics can support learning. Whether learners recognize a structure later without cues requires separate evidence.",
-  nextJudgment: "Can a learner point at the little 2 without knowing its name, explain what it does and resume at the exact occurrence?",
+  nextJudgment: "Can a reader recognize a symbol, decide how much explanation to open and keep the original question in mind?",
   progression: [
     { title: "Create and revise", outcome: "Authors develop exceptional explanations and attention choreography through a responsive workflow." },
     { title: "Adapt and interpret", outcome: "Learners customize an explanation and show what they understand with context intact." },
@@ -84,8 +84,8 @@ export const projectVision: ProjectVision = {
       evidence: { label: "Review overview motion", href: "docs/project/reviews/2026-12-19-guiding-attention.md" },
       outcome: {
         authority: "approved",
-        id: "algebra-pointing", title: "Point before naming",
-        finish: "Select the base in the logarithm or in motion, trace its role in the power and return to the same step. Distinguish it from the unknown and the linear coefficient.",
+        id: "algebra-popover", title: "A definition beside the mark",
+        finish: "Try a brief definition on hover or focus, pin it with a tap and open the full trace only on request. Preserve normal scrolling and exact return.",
         excludes: "A generic inspector, saved questions, a practice generator, external demonstrations, model calls and efficacy claims.",
         source: { label: "The demo we want", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
       }
@@ -1188,6 +1188,13 @@ export const projectVision: ProjectVision = {
       after: "Review selecting a symbol in the changing equation and returning to the same moment in Isolate x.",
       reason: "A learner can recognize the mark that puzzles them before they know what to call it.",
       source: { label: "Review pointing", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
+    },
+    {
+      id: "review-algebra-popover", on: "2026-12-23",
+      before: "The first inspection replaced the lesson prose and felt like a separate tool.",
+      after: "Try a brief definition near the selected mark with an optional card for its motion.",
+      reason: "Keep the original question available while the reader decides whether to explore.",
+      source: { label: "A definition beside the mark", href: "docs/project/reviews/2026-12-19-guiding-attention.md" }
     }
   ]
 };

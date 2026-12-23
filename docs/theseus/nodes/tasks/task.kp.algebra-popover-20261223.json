@@ -1,0 +1,71 @@
+{
+  "id": "task.kp.algebra-popover-20261223",
+  "kind": "task",
+  "title": "A definition beside the mark in Isolate x",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-19-guiding-attention.md"
+    }
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run visual:running-watch -- --grep 'isolate-x pointing' --project chromium",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:00:50.417Z",
+      "notes": "During discovery the 320px note exceeded the card and tap via locator scrolled the page before activation. Shortened pinned copy and used physical coordinates for the tap. Focused touch rerun passed both browsers."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep 'isolate-x pointing'",
+      "status": "failed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:00:52.089Z",
+      "notes": "Firefox ordinary scroll-hold check mixed a keyboard opener and a locator click that scrolled the pinned note away. Exercise Enter twice for the keyboard route and physical mouse coordinates for pointer activation. Verify dismissal separately using a wheel."
+    },
+    {
+      "command": "npm run test:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:00:52.867Z",
+      "notes": "54 checks including identifying the exact log reading."
+    },
+    {
+      "command": "npm run typecheck:running-watch",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:00:53.618Z",
+      "notes": "The lesson and test cohort typecheck."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:00:54.456Z",
+      "notes": "76 checks."
+    },
+    {
+      "command": "npm run --silent project:orientation -- --check",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:00:55.152Z",
+      "notes": "Roadmap, review and active thread aligned."
+    },
+    {
+      "command": "npm run visual:running-watch -- --grep isolate-x",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:02:48.181Z",
+      "notes": "32 checks in Chromium and Firefox, including the repaired focused cases. Actual glyph click and tap, keyboard, scroll, preview and pinned modes, constrained viewport, return from the stacked card including reversal and reduced motion. Emulation only for touch."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-23T21:02:51.625Z",
+      "notes": "Checked execution records before closing peek."
+    }
+  ]
+}
