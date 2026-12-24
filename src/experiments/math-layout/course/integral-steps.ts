@@ -2,7 +2,7 @@ import { denominator, numerators, separate } from "../night/substitution.ts";
 import type { Notation as N } from "../cases.ts";
 import { LayoutGap } from "../layout-values.ts";
 import { distributionMs, splitMs } from "../lesson-time.ts";
-import { row, part, fraction, type Proof } from "./proof-motion.ts";
+import { row, part, fraction, type Proof } from "./proof-tracks.ts";
 
 const example=separate(numerators[2]);
 if(example.a!==1 || example.r!==1 || example.input.m!==2 || example.input.b!==3)

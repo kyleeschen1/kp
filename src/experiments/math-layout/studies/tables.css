@@ -1,0 +1,31 @@
+.rule-table :is(.keys,#pinned,#rule) .study-math{font-size:1.45rem;padding:10px 0}
+.rule-table #choose{margin-top:18px}
+.rule-table select{max-width:100%}
+.rule-table #pinned{align-items:center;gap:26px}
+.rule-table #pinned h3{text-align:center}
+.rule-table #difference p+p{margin-top:5px}
+.rule-table #difference [data-change=added] strong{color:var(--accent)}
+.rule-table #difference [data-change=removed] strong{color:var(--relation)}
+.rule-table table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:18px}
+.rule-table thead th:first-child{width:20%}
+.rule-table th,.rule-table td{border-block:1px solid var(--rule);padding:10px 0}
+.rule-table td.stage,.rule-table .stage td{border:none;padding:0}
+.rule-table .stage{vertical-align:top}
+.rule-table .study-math{padding:3px 0}
+.rule-table .proof-stage{border-top:none;padding-bottom:15px}
+.rule-table #rule p,.rule-table #practice{margin-top:10px}
+.rule-table :is(#pattern,#fixed){display:flex;gap:10px;justify-content:center;align-items:center;align-self:center}
+.questions{max-width:720px;margin:auto}
+.questions label,.questions input{cursor:text}
+.questions input{background:var(--surface);border:1px solid var(--axis);border-radius:3px;padding:7px 9px;width:7em}
+.questions .controls,.questions #given,.questions p{margin-block:18px}
+.questions #solution{text-align:center}
+.questions [aria-invalid=true]{border-color:var(--accent)}
+@media(max-width:620px){
+  .rule-table .keys{gap:0}
+  .rule-table :is(.keys,#pinned) .study-math{font-size:1.28rem}
+  .rule-table thead th:first-child{width:26%}
+  .rule-table thead th,.rule-table tbody button{font-size:var(--label)}
+  .rule-table tbody th button{padding:6px 4px}
+  .rule-table tbody tr:not(.stage) .study-math{font-size:1.25rem}
+}

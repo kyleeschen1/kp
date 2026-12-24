@@ -3,7 +3,7 @@ import { createKpStructuredExpression, type KpStructuredSymbolNode } from "../..
 import { bindKpStructuredExpressionRoles, type KpStructuredExpressionRoleBindings } from "../../semantic/structured-expression-role-binding.ts";
 import { kpDistributionRewriteRoleIds as roles, kpDistributionRewriteRoleSpecs,
   verifyKpDistributionRewrite } from "../../semantic/structured-expression-rewrite.ts";
-import { LayoutGap } from "./layout.ts";
+import { LayoutGap } from "./layout-values.ts";
 
 // The two products get distinct occurrences even though both factors
 // denote the same symbol. The unchanged fraction belongs to slotExpression.

@@ -210,7 +210,8 @@
     {
       "id": "tables",
       "title": "Reference diffs and practice",
-      "status": "planned"
+      "summary": "Two numerators support integration and the derivative check. Only the active row animates while the pinned result and calculated changes stay available. All four proofs replay in reverse and match settled ink. Finite differences, reveal boundaries, matched returns and the three authoring routes without KaTeX or MathJax passed. Practice checks numbers including a signed remainder, not general symbolic equivalence.",
+      "status": "complete"
     },
     {
       "id": "books",

@@ -1,4 +1,4 @@
-import { LayoutGap } from "../layout.ts";
+import { LayoutGap } from "../layout-values.ts";
 
 export const denominator = {
   id: "positive-quadratic.1",
