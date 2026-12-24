@@ -69,6 +69,7 @@ export async function assertKpSemanticReaderConformance(input: {
   }
   if (input.delivery === "production") {
     await expect(page.locator("[data-kp-dev-review-shell]")).toHaveCount(0);
+    await expect(page.locator("[data-kp-dev-toolbar]")).toHaveCount(0);
     await expect(page.getByRole("complementary", { name: "Development tools" })).toHaveCount(0);
   } else {
     await expect(page.locator("body")).toHaveAttribute("data-kp-dev-review-ready", "true");
@@ -80,8 +81,24 @@ export async function assertKpSemanticReaderConformance(input: {
     const toolbar = page.getByRole("complementary", {
       name: "Development tools"
     });
+    // A closed Options disclosure hides its contents from the accessibility
+    // tree. Exercise the actual launcher in either host, including its slot.
+    const slot = page.locator("[data-kp-reader-options-development]");
+    const options = page.locator("details").filter({ has: slot }).locator(":scope > summary");
+    const inOptions = (await slot.count()) > 0;
+    await expect(page.locator("[data-kp-dev-toolbar]")).toHaveCount(1);
+    if (inOptions) {
+      await expect(slot.locator("[data-kp-dev-toolbar]")).toHaveCount(1);
+      await expect(toolbar).toHaveCount(0);
+      await expect(options).toHaveText("Options");
+      await options.click();
+    }
     await expect(toolbar).toHaveCount(1);
     await expect(toolbar.getByRole("button", { name: "Review" })).toBeVisible();
+    if (inOptions) {
+      await options.click();
+      await expect(toolbar).toHaveCount(0);
+    }
     await expect(reviewShell).toHaveAttribute(
       "data-kp-dev-review-placement",
       /^(left-prose-rail|captured-moment-sheet)$/

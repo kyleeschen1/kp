@@ -1074,6 +1074,48 @@
       "scope": "review",
       "checkedAt": "2026-12-24T14:14:12.528Z",
       "notes": "All existing reader route budgets passed with unchanged ceilings."
+    },
+    {
+      "command": "npm run test:browser:reader-conformance",
+      "status": "failed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:18:18.328Z",
+      "notes": "16 of 17 passed before the test repair. The shared harness expected a visible landmark through the fractional reader’s intentionally closed Options menu. Review loader and separate fractional checks confirm this host contract."
+    },
+    {
+      "command": "npm run test:browser:reader-conformance",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:18:19.634Z",
+      "notes": "17 passed after exercising open and close through the host disclosure. All development routes mount exactly one toolbar, hide the duplicate shell launcher and expose a visible Review button in its proper host."
+    },
+    {
+      "command": "npm run visual:reader-production",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:18:20.568Z",
+      "notes": "13 built reader checks passed twice, including the stronger absence check for a hidden toolbar in the second pass. No runtime changes for this correction."
+    },
+    {
+      "command": "npm run typecheck:tests",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:18:21.715Z",
+      "notes": "Final host-aware test harness type check passed."
+    },
+    {
+      "command": "npm run visual:linear-equation",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:18:23.104Z",
+      "notes": "Captured 39 existing states on desktop and phone."
+    },
+    {
+      "command": "npm run test:equation-surface-preservation",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:18:24.399Z",
+      "notes": "11 existing preservation checks passed."
     }
   ],
   "progress": {
