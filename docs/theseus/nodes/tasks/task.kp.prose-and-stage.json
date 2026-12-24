@@ -416,11 +416,39 @@
       "scope": "optical",
       "checkedAt": "2026-12-24T11:48:24.167Z",
       "notes": "Register real cubic masters for x, o and 2. Compare scaled versus optical powers, degree-to-coefficient fan-out and bounded axes. Test paths, native advances, reversal, 101 levels and opposite axis extrema. Chromium normalized-master coverage deviation under 0.044%. Audit all 246 base families at 9, 13.5, 18 and 27 pixels. Topology warnings are inspection cues, not readability judgments."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'inspect either live occurrence|read implicit application|foreground prose|working copy and permanent|list, explanation'",
+      "status": "passed",
+      "scope": "syntax",
+      "checkedAt": "2026-12-24T11:55:07.346Z",
+      "notes": "Inspect written or traveling glyphs and implied applications or powers with pronunciation, scope, binding, expansion and numerical interpretation. Both branches trace through the validated fan-out to the same first use. Ambiguous taps offer a choice. Hidden and stale addresses fail. Keyboard and pointer checks preserve the record and pause state."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'inspect either live occurrence|read implicit application'",
+      "status": "passed",
+      "scope": "syntax",
+      "checkedAt": "2026-12-24T11:55:08.271Z",
+      "notes": "Inspect written or traveling glyphs and implied applications or powers with pronunciation, scope, binding, expansion and numerical interpretation. Both branches trace through the validated fan-out to the same first use. Ambiguous taps offer a choice. Hidden and stale addresses fail. Keyboard and pointer checks preserve the record and pause state."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "syntax",
+      "checkedAt": "2026-12-24T11:55:08.963Z",
+      "notes": "Inspect written or traveling glyphs and implied applications or powers with pronunciation, scope, binding, expansion and numerical interpretation. Both branches trace through the validated fan-out to the same first use. Ambiguous taps offer a choice. Hidden and stale addresses fail. Keyboard and pointer checks preserve the record and pause state."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "syntax",
+      "checkedAt": "2026-12-24T11:55:09.567Z",
+      "notes": "Inspect written or traveling glyphs and implied applications or powers with pronunciation, scope, binding, expansion and numerical interpretation. Both branches trace through the validated fan-out to the same first use. Ambiguous taps offer a choice. Hidden and stale addresses fail. Keyboard and pointer checks preserve the record and pause state."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Register real cubic masters for x, o and 2. Compare scaled versus optical powers, degree-to-coefficient fan-out and bounded axes. Test paths, native advances, reversal, 101 levels and opposite axis extrema. Chromium normalized-master coverage deviation under 0.044%. Audit all 246 base families at 9, 13.5, 18 and 27 pixels. Topology warnings are inspection cues, not readability judgments."
+    "summary": "Inspect written or traveling glyphs and implied applications or powers with pronunciation, scope, binding, expansion and numerical interpretation. Both branches trace through the validated fan-out to the same first use. Ambiguous taps offer a choice. Hidden and stale addresses fail. Keyboard and pointer checks preserve the record and pause state."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

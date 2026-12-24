@@ -1,0 +1,32 @@
+@media screen {
+  #reading #example .statement[tabindex] svg,
+  #argument[data-live] .underlay[data-present] svg,
+  #reading .inspect figure svg { cursor:help; pointer-events:bounding-box }
+  #reading #example .statement[data-covered] svg { pointer-events:none }
+  #reading #example .statement:focus-visible { outline-offset:.22em }
+  #reading .closer figure { margin:.7em auto 1em; text-align:center; font-size:1.45em }
+  #reading .closer figure svg { max-width:100%; display:block; margin:auto; overflow:visible }
+  #reading .closer:has(.inspect) { font-size:var(--reading); width:min(33em,95vw); padding:1.1em 1.35em }
+  #reading .closer > header { position:sticky; top:-1.35em; z-index:1; padding:.35em 0; background:var(--paper) }
+  #reading .closer:has(.inspect) h2 { margin:.45em 0 }
+  #reading .closer .inspect figure { margin:.6em auto .9em; font-size:1.65em }
+  .closer .chosen { color:var(--accent) }
+  #reading .inspect label { justify-content:space-between; flex-wrap:wrap; gap:.5em }
+  #reading .inspect select { padding:.45em .35em; max-width:100%; color:inherit; background-color:var(--paper); border:1px solid var(--rule) }
+  .inspect .notice { font:var(--reading)/1.5 var(--body) }
+  #reading .inspect :is(.first,.say,.meaning) { font:var(--label)/1.5 var(--body) }
+  #reading .inspect .first { margin-top:1.5em }
+  #reading .inspect .meaning { padding:1em 0; border-block:1px solid var(--rule); margin-top:1em }
+  .inspect .meaning summary { color:var(--relation); cursor:pointer }
+  .inspect .meaning p { padding-top:.6em }
+  .inspect .steps { display:flex; flex-wrap:wrap; gap:.25em 1em; margin-top:.6em }
+}
+@media screen and (max-width:30rem) {
+  #reading nav:has(#inspect) { gap:.6em }
+  #reading nav:has(#inspect) > a:first-child { font-size:0 }
+  #reading nav:has(#inspect) > a:first-child::after { content:"KP"; font-size:var(--label) }
+}
+@media screen and (max-width:22rem) {
+  #reading nav:has(#inspect) { gap:.28em }
+  #reading nav:has(#inspect) button { min-inline-size:0 }
+}

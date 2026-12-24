@@ -8,9 +8,11 @@ import {stageAt,smooth} from "./corridor.ts";
 import {pageGeometry,type Geometry} from "./geometry.ts";
 import {controls} from "./controls.ts";
 import {outline} from "./outline.ts";
+import {inspection} from "./inspection.ts";
 
 const root=document.querySelector<HTMLElement>("#argument")!;
 const records=Array.from(root.querySelectorAll<HTMLElement>("[data-state]"));
+const statements=records.map(el=>el.querySelector<HTMLElement>(".statement")!);
 const passages=Array.from(root.querySelectorAll<HTMLElement>("[data-move]"));
 const proof=orders.fg.proof;
 const plan=workingPlan();
@@ -57,6 +59,7 @@ function paint({move,travel,progress:preserved}:Position){
   const offset=offsets[move]!+(offsets[move+1]!-offsets[move]!)*smooth(progress);
   underlay.style.setProperty("--position",`calc(${y-top}px + ${offset}em)`);
   underlay.style.setProperty("--visibility",String(visibility));
+  underlay.toggleAttribute("data-present",visibility>0);
   const distance=Math.min(y-s.start,s.end-y)/s.em;
   underlay.style.setProperty("--emphasis",smooth(distance/2)*100+"%");
   root.dataset["phase"]=phase;
@@ -67,6 +70,11 @@ function paint({move,travel,progress:preserved}:Position){
   records.forEach((el,i)=>{
     const presence=(i===move||i===move+1)&&phase!=="record"?smooth(Math.abs(centers[i]!-y)/s.em-1.5):1;
     el.style.setProperty("--presence",String(presence));
+    const statement=statements[i]!;
+    if(statement.hasAttribute("data-covered")!==!presence){
+      statement.toggleAttribute("data-covered",!presence);
+      statement.tabIndex=presence?0:-1;
+    }
   });
   projectEquationRail({root,rail,centers,stops,passages,move,progress:travel});
   nav.refresh();
@@ -90,12 +98,14 @@ function show(at:Position,manual=false){
 const nav=controls({root,rail,records,passages,geometry:()=>geometry,current:()=>last??{move:0,travel:0},show,invalidate});
 const resize=new ResizeObserver(invalidate);
 const reading=outline(root,nav,edition);
+inspection(root,plan,reading.stack,nav.pause,()=>2);
 const print=matchMedia("print");
 function edition(){
   const wasLive=root.hasAttribute("data-live");
   const live=reading.live()&&!print.matches;
   root.toggleAttribute("data-live",live);
   if(!live){
+    for(const host of statements){host.removeAttribute("data-covered");host.tabIndex=0;}
     nav.pause();
     nav.drag.cancel();
     window.removeEventListener("resize",invalidate);

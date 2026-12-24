@@ -114,7 +114,8 @@
     {
       "id": "syntax",
       "title": "Symbols in context",
-      "status": "planned"
+      "summary": "Inspect written or traveling glyphs and implied applications or powers with pronunciation, scope, binding, expansion and numerical interpretation. Both branches trace through the validated fan-out to the same first use. Ambiguous taps offer a choice. Hidden and stale addresses fail. Keyboard and pointer checks preserve the record and pause state.",
+      "status": "complete"
     },
     {
       "id": "tug",
