@@ -413,11 +413,12 @@ test("layout studio tunes centered lines, shares a held pose and retains landed 
 
 test("prose landing matches the stationary glyphs before the copy releases",async({page})=>{
   const root=page.locator("#argument");
-  for(const [width,id,record] of [[1040,"replace","twice"],[375,"square","whole"]] as const){
+  for(const stage of ["prose","lit"])for(const [width,id,record] of [[1040,"replace","twice"],[375,"square","whole"]] as const){
     await page.setViewportSize({width,height:780});
     const layout=encodeURIComponent(JSON.stringify({offset:.4,scale:1.65,above:.4,stroke:.2}));
-    await page.goto(url+"?stage=prose&layout="+layout+"&at=1&hold=4.0.999#"+id);
-    await expect(root).toHaveAttribute("data-phase","hold");
+    const at=stage==="lit"?"0.999999":"1&hold=4.0.999";
+    await page.goto(url+"?stage="+stage+"&layout="+layout+"&at="+at+"#"+id);
+    await expect(root).toHaveAttribute("data-phase",stage==="lit"?"changing":"hold");
     const delta=await root.evaluate((root,id)=>{
       const marks=(selector:string)=>Array.from(root.querySelectorAll(selector),m=>{
         const {x,y,width,height}=m.getBoundingClientRect();
@@ -555,4 +556,82 @@ test("quiet layout studio follows native scroll, drag, the final pause and rever
   await page.emulateMedia({reducedMotion:"reduce"});
   await expect(pointer).toBeHidden();
   await expect(root.locator(".statement math")).toHaveCount(3);
+});
+
+test("illuminated layout studio joins each sentence to its rail and runs to the next trigger",async({page},info)=>{
+  const errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const root=page.locator("#argument"),pointer=root.getByRole("slider");
+  const position=()=>root.evaluate(el=>Number(el.getAttribute("data-at")));
+  for(const width of [1080,375]){
+    await page.setViewportSize({width,height:width===375?815:880});
+    await page.goto(url+"?stage=lit&at=0&hold=read.0.5#replace");
+    await expect(root).toHaveAttribute("data-phase","reading");
+    await page.evaluate(()=>document.fonts.ready);
+    await expect(page.locator("vite-error-overlay")).toHaveCount(0);
+    await expect(pointer).toHaveCSS("opacity","0");
+    const sample=()=>root.evaluate(el=>{
+      const box=(s:string)=>el.querySelector(s)!.getBoundingClientRect();
+      const css=(s:string)=>getComputedStyle(el.querySelector(s)!);
+      const cue=box("#replace .cue"),rail=box('[data-passage="replace"]');
+      const next=box("#square .cue");
+      // Resolve color-mix() and rgb() through the same sRGB serialization.
+      const paint=document.createElement("canvas").getContext("2d")!;
+      const ink=(s:string)=>{
+        paint.fillStyle=css(s).color;
+        paint.fillRect(0,0,1,1);
+        return Array.from(paint.getImageData(0,0,1,1).data);
+      };
+      return {color:ink("#replace .spoken"),quiet:ink("#square .spoken"),
+        above:rail.top-cue.bottom,below:next.top-rail.bottom,inset:rail.left-cue.left,
+        lit:css('[data-passage="replace"]').getPropertyValue("--rail-ink"),
+        unlit:css('[data-passage="square"]').getPropertyValue("--rail-ink"),
+        lines:el.querySelectorAll("#replace .veil-line").length,wrap:cue.height,
+        next:next.top,height:rail.height,
+        y:box("[data-derivation-handle]").top+box("[data-derivation-handle]").height/2};
+    });
+    const state=await sample();
+    await page.screenshot({path:info.outputPath("lit-cross-"+width+".png")});
+    expect(state.color).toEqual([255,255,255,255]);
+    expect(Math.max(...state.quiet.slice(0,3))).toBeLessThan(160);
+    expect(state.lit.trim()).toBe("100%");
+    expect(state.unlit.trim()).toBe("0%");
+    expect(state.inset).toBeGreaterThan(10);
+    expect(state.lines).toBeGreaterThan(1);
+    expect(state.above).toBeGreaterThan(0);
+    expect(state.below).toBeGreaterThan(0);
+    await page.locator("#tune").click();
+    await page.locator("#paper").selectOption("light");
+    await page.screenshot({path:info.outputPath("lit-controls-"+width+".png")});
+    await page.locator("#separation").selectOption({label:"Blur only"});
+    await expect(page.locator("#t-strength")).toHaveValue("0");
+    await page.locator("#separation").selectOption({label:"Blur and feather"});
+    await page.locator("#close-desk").click();
+    await page.screenshot({path:info.outputPath("lit-paper-"+width+".png")});
+    const paper=await sample();
+    expect(paper.color).toEqual([8,10,16,255]);
+    expect(paper.wrap).toBe(state.wrap);
+    await pointer.press("ArrowRight");
+    const start=await sample();
+    expect(await position()).toBe(0);
+    await page.evaluate(d=>scrollBy(0,d),Math.round((start.next-start.y)*.65));
+    await expect.poll(position).toBeGreaterThan(.27);
+    expect(await position()).toBeLessThan(.39);
+    await expect(pointer).toHaveCSS("opacity","1");
+    await expect(root.locator("#twice .statement")).toHaveCSS("opacity","0");
+    await page.screenshot({path:info.outputPath("lit-motion-"+width+".png")});
+    const middle=await sample();
+    await page.evaluate(d=>scrollBy(0,d),middle.next-middle.y+2);
+    await expect(root).toHaveAttribute("data-move-index","1");
+    await expect(pointer).toHaveCSS("opacity","0");
+    await expect(root.locator("#twice .statement")).toHaveCSS("opacity","1");
+    expect((await sample()).unlit.trim()).toBe("100%");
+    await pointer.press("End");
+    await expect(root.locator("#whole .statement")).toHaveCSS("opacity","1");
+    await expect(root.locator(".underlay")).toHaveCSS("opacity","0");
+    await pointer.press("Shift+ArrowUp");
+    expect(await position()).toBeLessThan(1);
+    await page.goto("about:blank");
+  }
+  expect(errors).toEqual([]);
 });

@@ -86,3 +86,28 @@ the unqualified page default. This is one reversible article experiment.
   The clock and reflow checks run in `npm run test:math-layout`. The trial
   covers the static and moving equations here. Graph and code hosts keep
   their previous behavior pending visual review.
+
+## Fourth treatment · Illuminated
+
+Compare [Dark manuscript](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=lit&at=0&hold=read.0.5#replace)
+and [Luminous paper](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=lit&paper=light&at=0&hold=read.0.5#replace)
+at the same crossing in *One input, two places*. Both use the existing
+composition proof and KP Equation SVG in the passage reader. Select
+**Reading → Equation → Quiet rail** to return to the continuous line.
+
+* Scroll slowly through “Read the rule” or press **Play**. The triangle
+  disappears under the paragraph. The words and their own indented line
+  light together. On dark paper the active ink is white, with pale blue math.
+  On light paper the active ink has a dark core and a white halo.
+* The copy starts changing as the last line clears. Watch it settle halfway
+  between paragraphs just as “Now replace” reaches the reading line.
+  **Reverse** should retrace the same handoff. The last rail runs to its end.
+* Under **Layout → Behind the prose**, compare the four treatments at
+  **Crossing**. **Lighting** adjusts the glow, the cover behind each line,
+  the wash across the paragraph and the blur behind the words. The line
+  bounds update on layout changes. Scrolling reuses them. At phone width,
+  check whether the inline call stays readable over the moving copy.
+
+This remains an article experiment. The unqualified page still opens with
+Behind text. Use the scope checks above and `npm run visual:math-layout:shared`
+for the live server. The final choice of contrast and feathering is open.

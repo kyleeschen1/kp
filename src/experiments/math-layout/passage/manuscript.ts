@@ -5,19 +5,23 @@ import type {Values} from "./tuning.ts";
 // departs from it, then locks to the next line before ownership changes.
 // The two samples at a join must produce exactly the same visible page.
 export function manuscript(s:Span,move:number,travel:number,line:number,tune:Values){
-  const quiet=s.crossing==="quiet";
+  const lit=s.crossing==="lit",quiet=s.crossing==="quiet"||lit;
   const start=quiet?s.enter:0;
   const distance=(travel-start)*s.length;
-  const source=s.start+s.origin*s.length,target=s.start+s.midpoint*s.length;
+  const {source,target}=s;
   const reached=travel>=s.midpoint;
-  const opening=Math.min(s.lead,Math.max(1,tune.departure*s.em));
+  const opening=Math.min(lit?s.clear-s.lead:s.lead,Math.max(1,tune.departure*s.em));
   const separate=smooth(distance/opening);
   const run=quiet?(s.clear-s.lead):s.lead;
   const peel=smooth(distance/Math.max(1,run*tune.split/30));
-  const land=smooth((travel-s.finish)/(s.midpoint-s.finish));
+  const land=lit?0:smooth((travel-s.finish)/(s.midpoint-s.finish));
   const y=source+(line-source)*peel;
+  // As the arrow travels the whole gap, the copy eases to its physical
+  // center. A quadratic gives unit initial velocity and a stationary end.
+  const p=(travel-s.begin)/(1-s.begin);
+  const arrival=target-(target-s.start-s.clear)*(1-p)**2;
   return {
-    y:y+(target-y)*land,
+    y:lit&&p>=0?arrival:y+(target-y)*land,
     copy:reached?0:separate,
     record:(index:number)=>({
       present:index<=move||index===move+1&&reached,

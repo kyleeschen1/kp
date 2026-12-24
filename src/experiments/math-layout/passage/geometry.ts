@@ -15,8 +15,8 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
   const cues=passages.map(e=>e.querySelector(".cue")!.getBoundingClientRect().height);
   const largest=Math.max(...cues);
   const stage=root.dataset["stage"];
-  const quiet=stage==="quiet",tuned=quiet||stage==="prose";
-  const crossing=stage==="quiet"||stage==="prose"||stage==="feather"||stage==="flow"||stage==="lift"?stage:"under";
+  const lit=stage==="lit",quiet=stage==="quiet"||lit,tuned=quiet||stage==="prose";
+  const crossing=stage==="lit"||stage==="quiet"||stage==="prose"||stage==="feather"||stage==="flow"||stage==="lift"?stage:"under";
   const band=Math.min(height*.77,quiet?top:centers[0]!,tuned?height*tune.band/100:crossing==="flow"||crossing==="feather"?height*.52:Math.max(height*.52,largest+em*4));
   const leads=ends.map((end,i)=>end-cues[i]!-centers[i]!);
   // The live copy changes shape. Use the largest settled box once per
@@ -26,16 +26,16 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
   root.style.setProperty("--reading-line",band+"px");
   root.style.setProperty("--stage-bottom",band+below+"px");
   root.style.setProperty("--cue-inset",Math.min(3.2*em,band-largest-2.1*em)+"px");
-  // Keep real centers as the navigation stops. Only the outer intervals
-  // extend past a stop, so the first and last lines have both halves.
+  // Only the illuminated treatment hands off at the *next* paragraph top.
+  // Stay in document coordinates so wrapping changes both intervals together.
   const spans=ends.map((end,i)=>{
     const source=centers[i]!,target=centers[i+1]!;
-    const start=quiet&&i===0?source-leads[i]!:source;
-    const finish=quiet&&i===ends.length-1?target+(target-end):target;
+    const start=quiet&&i===0?source-leads[i]!:lit?source+leads[i]!:source;
+    const finish=quiet&&i===ends.length-1?target+(target-end):lit?target+leads[i+1]!:target;
     return span(start,finish,end,rects[i]!.height/2,band,height,em,
-      leads[i]!+source-start,crossing,below,{source,target});
+      lit&&i>0?0:leads[i]!+(source-start),crossing,below,{source,target});
   });
-  return {spans,top,band,centers,...(quiet?{quiet:quietClock(spans,tune)}:{}),...(tuned?{timing:{lead:tune.prepare,land:tune.land}}:{})};
+  return {spans,top,band,centers:lit?[centers[0]!,...spans.map(s=>s.end)]:centers,...(quiet?{quiet:quietClock(spans,tune)}:{}),...(tuned?{timing:{lead:tune.prepare,land:tune.land}}:{})};
 }
 
 export type Geometry=ReturnType<typeof pageGeometry>;

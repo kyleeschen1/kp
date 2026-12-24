@@ -1,11 +1,11 @@
 #studio { display:none }
 @media screen {
-  body:has(#argument[data-live]:is([data-stage="prose"],[data-stage="quiet"])):not([data-clean]) #studio {
+  body:has(#argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"])):not([data-clean]) #studio {
     display:block; position:fixed; bottom:1rem; right:1rem; z-index:7;
     font: 400 .875rem/1.35 var(--body); color:var(--ink); accent-color:var(--relation);
   }
-  body[data-clean]:has(#argument[data-live]:is([data-stage="prose"],[data-stage="quiet"])) #reading nav { visibility:hidden }
-  body[data-clean] #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-derivation-handle] { visibility:hidden }
+  body[data-clean]:has(#argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"])) #reading nav { visibility:hidden }
+  body[data-clean] #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"]) [data-derivation-handle] { visibility:hidden }
   #studio :is(button,select) {
     cursor:pointer; border:1px solid var(--rule); color:inherit; border-radius:.35rem;
     font:inherit; background:var(--paper); padding:.32rem .5rem;
@@ -46,7 +46,7 @@
   #desk [readonly] { width:100% }
 }
 @media screen and (min-width: 62rem) {
-  body:has(#argument[data-live]:is([data-stage="prose"],[data-stage="quiet"])):has(#desk:not([hidden])):not([data-clean]) {
+  body:has(#argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"])):has(#desk:not([hidden])):not([data-clean]) {
     padding-right:22rem;
   }
 }

@@ -42,10 +42,21 @@ const timing={
   speed:["Play speed",1,.25,3,.05,"×"],
   gain:["Drag sensitivity",1,.25,4,.05,"×"]
 } as const;
-export const groups=[["Spacing",geometry],["Type",type],["Focus & feather",focus],["Motion",timing]] as const;
-export const ranges={...geometry,...type,...focus,...timing};
+const lighting={
+  illumination:["Prose light",90,0,100,1,"%"],
+  railGlow:["Rail light",88,0,100,1,"%"],
+  lineSoft:["Line feather",8,0,24,.5,"px"],
+  lineCover:["Line cover",62,0,100,1,"%"],
+  broadSoft:["Passage feather",28,0,60,1,"px"],
+  broadCover:["Passage cover",15,0,100,1,"%"],
+  defocus:["Stage blur",1,0,6,.1,"px"]
+} as const;
+export const groups=[["Spacing",geometry],["Type",type],["Focus & feather",focus],["Motion",timing],["Lighting",lighting]] as const;
+export const ranges={...geometry,...type,...focus,...timing,...lighting};
 export const colors={voice:"Active prose",quiet:"Quiet prose",math:"Math ink",rest:"Settled equations",thread:"Rail & input"};
 export const palettes={
+  "Dark manuscript":["#ffffff","#747f94","#a6ceff","#8299bb","#ffe1a3"],
+  "Luminous paper":["#080a10","#717684","#194986","#536786","#9f3917"],
   "Oxford":["#292826","#66625d","#244d83","#506787","#a63f25"],
   "Manuscript red":["#38302b","#685f5a","#852f40","#84545f","#27598c"],
   "Blueprint":["#213b56","#586776","#994522","#875743","#294e90"],
@@ -60,7 +71,8 @@ export type Values=Record<keyof typeof ranges,number>&Record<keyof typeof colors
 export function palette(values:readonly string[]){
   return Object.fromEntries(Object.keys(colors).map((key,i)=>[key,values[i]!]));
 }
-export function settings(raw:string|null,quiet=false):Values{
+export type Paper="dark"|"light";
+export function settings(raw:string|null,quiet=false,paper?:Paper):Values{
   let source:unknown;
   try{source=JSON.parse(raw??"{}");}catch{source={};}
   const get=(key:string):unknown=>source&&typeof source==="object"&&Object.hasOwn(source,key)?Reflect.get(source,key):undefined;
@@ -69,13 +81,14 @@ export function settings(raw:string|null,quiet=false):Values{
   const style:Record<string,number> = quiet?
     {leading:1.65,tracking:0,weight:400,size:21,scale:1.18,inset:0,inner:1.8,outer:.55,strength:100,focus:.85,prepare:2500,land:300,split:12,grade:0,sweep:0,slide:0}:{};
 
+  if(paper)Object.assign(style,{inset:1.05,inner:1.5,outer:.4,focus:.72,ends:.16});
   const result:Record<string,unknown>={linked,roman:choice("roman"),triangle:choice("triangle")};
   for(const [key,[,base,min,max,step]] of Object.entries(ranges)){
     const n=get(linked&&key==="below"?"above":key);
     result[key]=typeof n==="number"&&Number.isFinite(n)?
       Number((min+step*Math.round((Math.min(max,Math.max(min,n))-min)/step)).toFixed(4)):style[key]??base;
   }
-  for(const [key,base] of Object.entries(palette(quiet?palettes.Oxford:palettes["Ink and graphite"]))){
+  for(const [key,base] of Object.entries(palette(paper==="dark"?palettes["Dark manuscript"]:paper==="light"?palettes["Luminous paper"]:quiet?palettes.Oxford:palettes["Ink and graphite"]))){
     const ink=get(key);
     result[key]=typeof ink==="string"&&/^#[0-9a-f]{6}$/i.test(ink)?ink:base;
   }
@@ -86,8 +99,8 @@ function complete(v:Record<string,unknown>):v is Values{
   return typeof v["roman"]==="boolean"&&typeof v["triangle"]==="boolean"&&typeof v["linked"]==="boolean"&&Object.keys(ranges).every(k=>Number.isFinite(v[k]))&&
     Object.keys(colors).every(k=>typeof v[k]==="string");
 }
-export function encode(values:Values,quiet=false){
-  const defaults=settings(null,quiet);
+export function encode(values:Values,quiet=false,paper?:Paper){
+  const defaults=settings(null,quiet,paper);
   return JSON.stringify(Object.fromEntries(Object.entries(values).filter(([key,value])=>
     value!==Reflect.get(defaults,key)||key==="below"&&!values.linked)));
 }

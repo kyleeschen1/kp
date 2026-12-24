@@ -1,4 +1,4 @@
-import {colors,groups,palettes,palette,ranges,settings,encode,type Values} from "./tuning.ts";
+import {colors,groups,palettes,palette,ranges,settings,encode,type Paper,type Values} from "./tuning.ts";
 import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {movingAt} from "./corridor.ts";
@@ -7,6 +7,7 @@ import {movingAt} from "./corridor.ts";
 import "./manuscript.css";
 import "./studio.css";
 import "./quiet.css";
+import "./illumination.css";
 
 type Reader={
   root:HTMLElement;rate:HTMLSelectElement;passages:HTMLElement[];
@@ -23,6 +24,10 @@ function panel(){
     <header><b>Layout</b><button id="guides" aria-pressed="false">Guides</button><button id="hide">Hide</button><button id="close-desk" aria-label="Close layout">×</button></header>
     <div class="freezes">${["Departure","Crossing","Transform","Landing"].map((n,i)=>`<button data-freeze="${i}">${n}</button>`).join("")}</div>
     <div class="scroll">
+    <div class="lighting-options">
+      <label>Background<select id="paper"><option value="dark">Dark manuscript</option><option value="light">Luminous paper</option></select></label>
+      <label>Behind the prose<select id="separation"><option>Blur and feather</option><option>Feather only</option><option>Blur only</option><option>Letters only</option><option disabled>Custom</option></select></label>
+    </div>
     <details open><summary>Palette</summary>
     <div class="variants">
       <label>Prose<select id="typeface"><option>Latin Modern</option><option>Sans</option></select></label>
@@ -58,26 +63,50 @@ export function studio(reader:Reader){
   const scheme=host.querySelector<HTMLSelectElement>("#palette")!;
   const inputs=Array.from(host.querySelectorAll<HTMLInputElement>("input[name]"));
   const entry=new URL(location.href).searchParams;
-  const available=()=>root.dataset["stage"]==="prose"||root.dataset["stage"]==="quiet";
+  const illuminated=()=>root.dataset["stage"]==="lit";
+  const available=()=>root.dataset["stage"]==="prose"||root.dataset["stage"]==="quiet"||illuminated();
+  const paperChoice=host.querySelector<HTMLSelectElement>("#paper")!;
+  const separation=host.querySelector<HTMLSelectElement>("#separation")!;
+  paperChoice.value=entry.get("paper")==="light"?"light":"dark";
+  const selectedPaper=():Paper|undefined=>illuminated()?paperChoice.value==="light"?"light":"dark":undefined;
+  const treatments=[
+    {lineCover:62,broadCover:15,defocus:1,strength:100},
+    {lineCover:62,broadCover:15,defocus:0,strength:100},
+    {lineCover:0,broadCover:0,defocus:1.8,strength:0},
+    {lineCover:0,broadCover:0,defocus:0,strength:100}
+  ];
   const typeface=host.querySelector<HTMLSelectElement>("#typeface")!;
   const pointer=host.querySelector<HTMLSelectElement>("#pointer")!;
-  let quiet=root.dataset["stage"]==="quiet";
-  let values=settings(available()?entry.get("layout"):null,quiet);
-  let defaults=settings(null,quiet);
-  const previous=new Map<boolean,Values>();
+  let paper=selectedPaper();
+  let quiet=!!paper||root.dataset["stage"]==="quiet";
+  let values=settings(available()?entry.get("layout"):null,quiet,paper);
+  let defaults=settings(null,quiet,paper);
+  const previous=new Map<string,Values>();
+  const preset=()=>paper??(quiet?"quiet":"prose");
   if(entry.has("rate")&&Array.from(rate.options).some(o=>o.value===entry.get("rate")))values.speed=Number(rate.value);
   const write=(url:URL)=>{
-    const data=encode(values,quiet);
+    const data=encode(values,quiet,paper);
+    if(illuminated()&&paper)url.searchParams.set("paper",paper);
+    else url.searchParams.delete("paper");
     if(available()&&data!=="{}")url.searchParams.set("layout",data);
     else url.searchParams.delete("layout");
   };
   const update=(change:object,refresh=true)=>{
-    values=settings(JSON.stringify({...values,...change}),quiet);
+    values=settings(JSON.stringify({...values,...change}),quiet,paper);
     typeface.selectedIndex=values.roman?0:1;
     pointer.selectedIndex=values.triangle?0:1;
     root.toggleAttribute("data-roman",values.roman);
     root.toggleAttribute("data-triangle",values.triangle);
     host.toggleAttribute("data-quiet",quiet);
+    host.toggleAttribute("data-lit",!!paper);
+    if(paper)root.dataset["paper"]=paper;
+    else delete root.dataset["paper"];
+    const effect=treatments.findIndex(t=>Object.entries(t).every(([k,n])=>Reflect.get(values,k)===n));
+    separation.selectedIndex=effect<0?4:effect;
+    for(const option of scheme.options){
+      option.hidden=paper?option.value!=="Custom"&&option.value!==(paper==="dark"?"Dark manuscript":"Luminous paper"):
+        ["Dark manuscript","Luminous paper"].includes(option.value);
+    }
     host.toggleAttribute("data-roman",values.roman);
     for(const input of inputs){
       const key=input.name,value=Reflect.get(values,key);
@@ -110,13 +139,21 @@ export function studio(reader:Reader){
   typeface.onchange=()=>update({roman:typeface.selectedIndex===0});
   pointer.onchange=()=>update({triangle:pointer.selectedIndex===0});
   function switchMode(){
-    const next=root.dataset["stage"]==="quiet";
-    if(!available()||next===quiet)return;
-    previous.set(quiet,values);
+    const nextPaper=selectedPaper();
+    const next=!!nextPaper||root.dataset["stage"]==="quiet";
+    if(!available()||next===quiet&&paper===nextPaper)return;
+    previous.set(preset(),values);
+    paper=nextPaper;
     quiet=next;
-    defaults=settings(null,quiet);
-    update(previous.get(quiet)??defaults,false);
+    defaults=settings(null,quiet,paper);
+    update(previous.get(preset())??defaults,false);
   }
+  paperChoice.onchange=()=>{
+    paper=selectedPaper();
+    defaults=settings(null,quiet,paper);
+    update(Object.fromEntries(Object.keys(colors).map(k=>[k,Reflect.get(defaults,k)])));
+  };
+  separation.onchange=()=>update(treatments[separation.selectedIndex]!);
   for(const input of inputs)input.oninput=()=>update({[input.name]:input.type==="checkbox"?input.checked:
     input.type==="range"?input.valueAsNumber:input.value});
   scheme.onchange=()=>update(palette(Object.values(palettes)[scheme.selectedIndex]!));
@@ -154,7 +191,7 @@ export function studio(reader:Reader){
     pause();
     const {move}=reader.current(),s=reader.geometry().spans[move]!;
     const travel=[quiet?s.enter+(s.begin-s.enter)*.2:Math.min(.55*Math.max(1,values.departure*s.em),.55*s.lead)/s.length,
-      (s.enter+s.begin)/2,movingAt(s,.56),(s.finish+s.midpoint)/2][Number(b.dataset["freeze"])]!;
+      (s.enter+s.begin)/2,movingAt(s,.56),paper?movingAt(s,.94):(s.finish+s.midpoint)/2][Number(b.dataset["freeze"])]!;
     reader.show({move,travel});
   };
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-reset]"))b.onclick=()=>{
@@ -171,15 +208,15 @@ export function studio(reader:Reader){
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-save],[data-load]")){
     const slot=b.dataset["load"]??b.dataset["save"]!;
     b.onclick=()=>{
-      const key=(quiet?"kp.quiet.layout.1.":"kp.prose.layout.1.")+slot;
+      const key=(paper?"kp.lit."+paper+".1.":quiet?"kp.quiet.layout.1.":"kp.prose.layout.1.")+slot;
       try{
         if(b.dataset["save"]){
-          localStorage.setItem(key,encode(values,quiet));
+          localStorage.setItem(key,encode(values,quiet,paper));
           announce.textContent="Saved "+slot;
         }else{
           const saved=localStorage.getItem(key);
           if(saved===null){announce.textContent="Save "+slot+" first";return;}
-          update(settings(saved,quiet));
+          update(settings(saved,quiet,paper));
           announce.textContent="Showing "+slot;
         }
       }catch{announce.textContent="Storage unavailable. Copy a link instead.";}

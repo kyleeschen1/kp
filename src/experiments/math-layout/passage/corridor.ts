@@ -2,7 +2,7 @@ import {projectKpTutorialCorridorTravel,resolveKpTutorialCorridorTravelForProgre
   type KpTutorialMotionCorridor} from "../../../tutorial/kp-tutorial-motion.ts";
 import {LayoutGap} from "../layout-values.ts";
 
-export type Crossing="under"|"lift"|"flow"|"feather"|"prose"|"quiet";
+export type Crossing="under"|"lift"|"flow"|"feather"|"prose"|"quiet"|"lit";
 export type Span=ReturnType<typeof span>;
 export const readingBeats={lead:.245,settle:.15};
 
@@ -15,23 +15,27 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
   if(![start,end,cueEnd,halfHeight,band,height,em,lead].every(Number.isFinite)||
     !(lead>=0&&cueEnd>start+lead&&room>0&&halfHeight>0&&height>0&&em>0))
     throw new LayoutGap("passage","Measure each statement with its explanation and a positive travel distance.");
-  const quiet=crossing==="quiet",prose=crossing==="prose"||quiet,feather=crossing==="feather",continuous=prose||feather||crossing==="flow";
-  if(continuous&&!(below>0&&below<lead&&below<=height-band))
+  const lit=crossing==="lit",quiet=crossing==="quiet"||lit,prose=crossing==="prose"||quiet,feather=crossing==="feather",continuous=prose||feather||crossing==="flow";
+  if(continuous&&!lit&&!(below>0&&below<lead&&below<=height-band))
     throw new LayoutGap("passage","Place the lower edge inside the stage before the first sentence.");
   const clear=cueEnd-start;
   const focus=Math.min(room*.22,2.5*em);
   const lifted=crossing==="lift";
   // The foreground handoff starts at the *natural* top of the sentence.
   // The moving ink can grow above or below the baseline without retiming it.
-  const origin=(stops.source-start)/length,midpoint=(stops.target-start)/length;
-  if(quiet&&!(origin>=0&&origin*length<lead&&midpoint*length>clear&&midpoint<=1))
+  // A lit passage lasts until the next sentence. The equation is printed
+  // halfway down the gap, independent of the two temporal boundaries.
+  const origin=Math.max(0,(stops.source-start)/length),midpoint=lit?1:(stops.target-start)/length;
+  if(lit&&!(stops.source<=start+lead&&cueEnd<stops.target&&stops.target<end))
+    throw new LayoutGap("passage","Place the landing inside the rail attached to this sentence.");
+  if(quiet&&!(origin>=0&&(lit?origin*length<=lead:origin*length<lead)&&midpoint*length>clear&&midpoint<=1))
     throw new LayoutGap("passage","Keep the prose between two equation centers.");
   const enter=quiet?lead/length:continuous?(lead-below)/length:0;
   // In a tight layout the landing must fit *after* the wrapped sentence.
   // The long layout has room to keep the original share of the whole beat.
   const compact=continuous?smooth((11-room/em)/5):0;
   if(prose&&!quiet&&room<=below)throw new LayoutGap("passage","Leave room to demonstrate after the sentence clears.");
-  const hold=quiet?end-stops.target+(stops.target-cueEnd)*.13:prose?(room-below)*.12:continuous?(length-lead+below)*readingBeats.settle*(1-compact)+room*.18*compact:
+  const hold=lit?0:quiet?end-stops.target+(stops.target-cueEnd)*.13:prose?(room-below)*.12:continuous?(length-lead+below)*readingBeats.settle*(1-compact)+room*.18*compact:
     Math.min(room*(lifted ? .5 : .2),2.7*em);
   // A raised copy can change over the sentence. Its takeoff only needs
   // enough paper to separate it from the printed source.
@@ -53,12 +57,12 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
     const part=edgeRate*progress+(1-edgeRate)*pass;
     return {progress,travel:begin+(finish-begin)*part};
   });
-  const anchor=band-halfHeight+origin*length;
+  const anchor=band-halfHeight+(stops.source-start);
   const corridor:KpTutorialMotionCorridor={
     startViewportRatio:anchor/height,endViewportRatio:(anchor-length)/height,
-    keyframes:[{travel:0,progress:0},{travel:begin,progress:0},...middle,{travel:finish,progress:1},{travel:1,progress:1}]
+    keyframes:[{travel:0,progress:0},{travel:begin,progress:0},...middle,{travel:finish,progress:1},...(lit?[]:[{travel:1,progress:1}])]
   };
-  return {start,end,origin,midpoint,length,clear,lead,focus,hold,begin,finish,corridor,em,crossing,enter,below,edgeRate,compact,continuous};
+  return {start,end,source:stops.source,target:stops.target,origin,midpoint,length,clear,lead,focus,hold,begin,finish,corridor,em,crossing,enter,below,edgeRate,compact,continuous};
 }
 
 export function movingAt(s:Span,progress:number){
@@ -69,7 +73,7 @@ export function movingAt(s:Span,progress:number){
 // Both crossing modes share a landing, but have different departure holds.
 export function holds(s:Span){
   const start=s.lead/s.length,end=s.clear/s.length;
-  if(s.crossing==="quiet")return [
+  if(s.crossing==="quiet"||s.crossing==="lit")return [
     {id:"intro",a:0,b:s.origin},{id:"approach",a:s.origin,b:s.enter},
     {id:"read",a:s.enter,b:s.begin},{id:"4",a:s.finish,b:s.midpoint},
     {id:"after",a:s.midpoint,b:1}
@@ -86,7 +90,8 @@ export function smooth(x:number){
 }
 
 function phaseAt(s:Span,travel:number){
-  if(s.crossing==="quiet"){
+  if(s.crossing==="lit"&&s.enter===0&&travel===0)return "reading";
+  if(s.crossing==="quiet"||s.crossing==="lit"){
     if(travel===s.origin||travel===s.midpoint)return "record";
     if(travel<s.origin||travel>s.midpoint)return "rest";
   }

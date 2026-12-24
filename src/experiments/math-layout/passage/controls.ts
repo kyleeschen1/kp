@@ -11,7 +11,7 @@ const settings=`<button type="button" id="reverse">Reverse</button>
 <details id="options"><summary>Reading</summary>
 <div class="choices">
   <div id="playback">
-    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option><option value="quiet">Quiet rail</option></select></label>
+    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option><option value="quiet">Quiet rail</option><option value="lit">Illuminated</option></select></label>
     <label>Play speed <select id="rate">${[.5,1,1.5,2].map(r=>`<option value="${r}">${r}×</option>`).join("")}</select></label>
     ${["Use the input twice","Replace both calls"].map((name,i)=>`<label>${name}
       <select id="distance-${i}" aria-label="Scroll length · ${name}">${distances.map(x=>`<option>${x}</option>`).join("")}</select>
@@ -48,7 +48,7 @@ export function controls(reader:Reader){
     stage.disabled=solid.matches;
     stage.value=solid.matches?"under":requested;
     root.dataset["stage"]=stage.value;
-    menu.querySelector<HTMLElement>("#rail-keys")!.hidden=stage.value!=="quiet";
+    menu.querySelector<HTMLElement>("#rail-keys")!.hidden=stage.value!=="quiet"&&stage.value!=="lit";
   }
   setStage();
   stage.onchange=()=>{pause();requested=stage.value;setStage();tuner.switchMode();reader.invalidate();};
@@ -77,7 +77,7 @@ export function controls(reader:Reader){
     if(i<0&&j<0)return;
     pause();
     const s=g().spans[i];
-    const at=i<0?dock(j,g()):fromLink(url,i,s!)??{move:i,travel:s!.crossing==="quiet"?s!.enter:s!.begin};
+    const at=i<0?dock(j,g()):fromLink(url,i,s!)??{move:i,travel:g().quiet?s!.enter:s!.begin};
     show(at);
   }
   window.addEventListener("hashchange",()=>open(new URL(location.href)));

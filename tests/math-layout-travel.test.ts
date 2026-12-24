@@ -232,3 +232,51 @@ test("quiet motion retraces each hold, including a resized first and last half",
     assert.ok(Math.abs(onNewPaper(g.spans[at.move]!,fresh,at.travel)-back.travel)<1e-8);
   }
 });
+
+function illuminatedPage(wrap:number){
+  const join=240+wrap,end=join+120+wrap;
+  const spans=[
+    span(0,join,120+wrap,30,400,800,20,120,"lit",24,{source:60,target:join-60}),
+    span(join,end,join+wrap,30,400,800,20,0,"lit",24,{source:join-60,target:end-60})
+  ];
+  return {spans,centers:[60,join,end],top:0,band:400,quiet:quietClock(spans,settings(null,true,"dark"))};
+}
+
+test("each lit paragraph owns its rail until the next trigger and leaves exactly one result",()=>{
+  const {spans}=illuminatedPage(60);
+  const tune=settings(null,true,"dark");
+  for(const [i,s] of spans.entries()){
+    const pose=(t:number)=>manuscript(s,i,t,s.start+t*s.length,tune);
+    const read=readingAt(spans,i,(s.enter+s.begin)/2);
+    assert.equal(read.crossing,1);
+    assert.deepEqual(read.passages[i],{text:1,rail:1});
+    assert.equal(stageAt(s,s.begin).progress,0);
+    const center=(s.target-s.start)/s.length;
+    assert.ok(Math.abs(stageAt(s,center).progress-.5)<1e-9);
+    assert.equal(readingAt(spans,i,center).crossing,0);
+    assert.ok(stageAt(s,.999).progress<1);
+    assert.equal(pose(.999).record(i+1).present,false);
+    assert.equal(pose(.999).copy,1);
+    assert.equal(pose(1).y,s.target);
+    assert.equal(pose(1).copy,0);
+    assert.equal(pose(1).record(i+1).present,true);
+  }
+  assert.equal(spans[0]!.target,spans[1]!.source);
+  assert.deepEqual(readingAt(spans,0,1),readingAt(spans,1,0));
+});
+
+test("lit positions survive rewind and shared links after rewrapping either paragraph",()=>{
+  const g=illuminatedPage(60),phone=illuminatedPage(133);
+  let y=Infinity;
+  for(let ms=durationOf(g);ms>=0;ms-=7){
+    const at=atTime(g,ms),height=heightOf(g,at);
+    assert.ok(height<y);
+    y=height;
+    assert.ok(Math.abs(timeOf(g,atHeight(g,height))-ms)<1e-6);
+    const url=new URL("https://example.invalid");
+    writePosition(url,g,at,"reading");
+    const fresh=phone.spans[at.move]!;
+    const back=fromLink(url,at.move,fresh)!;
+    assert.ok(Math.abs(onNewPaper(g.spans[at.move]!,fresh,at.travel)-back.travel)<1e-8);
+  }
+});

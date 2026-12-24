@@ -6,6 +6,26 @@ const during=(p:number,start:number,end:number)=>smooth((p-start)/(end-start));
 // current across the printed stop until the next sentence actually enters.
 export function readingAt(spans:readonly Span[],move:number,travel:number,progress=stageAt(spans[move]!,travel).progress,focus=1){
   const s=spans[move]!;
+  if(s.crossing==="lit"){
+    const distance=travel*s.length;
+    const edge=Math.max(1,focus*s.em);
+    const gap=s.length-s.clear;
+    const enter=move===0?during(distance,s.lead-Math.min(edge,s.lead*.5),s.lead):1;
+    const exit=move===spans.length-1?0:during(distance,s.length-Math.min(edge,gap*.35),s.length);
+    const lit=enter-exit;
+    const passages=spans.map((_,i)=>{
+      const text=i===move?lit:i===move+1?exit:0;
+      return {rail:text,text};
+    });
+    // Keep a single draggable hit target even where the ink is hidden.
+    const ramp=Math.min(.55*s.em,gap*.2);
+    const emerges=during(distance,s.clear,s.clear+ramp);
+    const vanishes=during(distance,s.lead-ramp,s.lead);
+    const next=move<spans.length-1?during(distance,s.length-ramp,s.length):0;
+    const crossing=vanishes*(1-emerges)+next;
+    const notice=during(distance,s.lead,s.clear)*(1-during(progress,.7,1));
+    return {passages,notice,crossing,beside:0,working:travel>s.enter&&travel<1,prose:true};
+  }
   if(s.crossing==="quiet"){
     const distance=travel*s.length;
     const edge=Math.max(1,Math.min(focus*s.em,(s.enter-s.origin)*s.length*.7,(s.clear-s.lead)*.4));
@@ -57,13 +77,30 @@ export function readingRail(rail:HTMLElement,passages:HTMLElement[]){
     rail.prepend(line);
     return {passage,line};
   });
+  const opening=document.createElement("i");
+  opening.dataset["passage"]="question";
+  rail.prepend(opening);
+  const question=document.querySelector<HTMLElement>("#question")!;
   return {
     measure(spans:Span[],ends:number){
+      const first=spans[0]!;
+      opening.hidden=first.crossing!=="lit";
+      if(!opening.hidden){
+        const gap=Math.min(ends*first.em,first.lead*.2);
+        opening.style.top=gap+"px";
+        opening.style.height=(first.lead-2*gap)+"px";
+      }
       sections.forEach(({line},i)=>{
         const s=spans[i]!,next=spans[i+1];
         // A prose rail belongs to the space after this paragraph. Leave
         // the actual lines free to select and their links free to click.
         const prose=s.crossing==="prose";
+        if(s.crossing==="lit"){
+          const gap=Math.min(ends*s.em,(s.length-s.clear)*.2);
+          line.style.top=(s.start+s.clear+gap-first.start)+"px";
+          line.style.height=(s.length-s.clear-2*gap)+"px";
+          return;
+        }
         const top=prose?s.start+s.clear+Math.min(ends*s.em,(s.length-s.clear)*.85):s.start;
         const bottom=prose&&next?s.end+next.lead-Math.min(ends*s.em,next.lead*.85):s.end;
         line.style.top=(top-spans[0]!.start)+"px";
@@ -71,6 +108,11 @@ export function readingRail(rail:HTMLElement,passages:HTMLElement[]){
       });
     },
     paint(frame:ReturnType<typeof readingAt>,travel:number,move:number){
+      if(!opening.hidden){
+        const amount=(1-frame.passages.reduce((total,p)=>total+p.text,0))*100+"%";
+        opening.style.setProperty("--rail-ink",amount);
+        question.style.setProperty("--reading-ink",amount);
+      }
       sections.forEach(({passage,line},i)=>{
         const {text,rail}=frame.passages[i]!;
         passage.style.setProperty("--reading-ink",text*100+"%");

@@ -13,6 +13,7 @@ import {inspection} from "./inspection.ts";
 import {editions} from "./editions.ts";
 import {initialInput,type TestInput} from "./definition.ts";
 import {manuscript,wordOrder} from "./manuscript.ts";
+import {lineVeils} from "./line-veils.ts";
 import {revision} from "./source.ts";
 
 const root=document.querySelector<HTMLElement>("#argument")!;
@@ -20,6 +21,7 @@ const records=Array.from(root.querySelectorAll<HTMLElement>("[data-state]"));
 const statements=records.map(el=>el.querySelector<HTMLElement>(".statement")!);
 const passages=Array.from(root.querySelectorAll<HTMLElement>("[data-move]"));
 passages.forEach(wordOrder);
+const veils=lineVeils(passages);
 const proof=orders.fg.proof;
 const plan=workingPlan();
 const underlay=document.createElement("div");
@@ -58,6 +60,7 @@ function measure(){
   rail.style.top=(first-top)+"px";
   rail.style.height=(spans.at(-1)!.end-first)+"px";
   foreground.measure(spans,tune.ends);
+  veils(spans[0]!.crossing==="lit");
   stops.forEach((stop,i)=>stop.style.top=(centers[i]!-first)+"px");
   return spans.map(({corridor},i)=>({id:String(i),passageId:passages[i]!.id,blockId:records[i]!.id,
     corridor,anchor:records[i]!}));
@@ -87,6 +90,7 @@ function paint({move,travel,progress:preserved}:Position){
   underlay.style.setProperty("--emphasis",(flow?.notice??smooth(distance/2))*100+"%");
   if(flow){
     foreground.paint(flow,travel,move);
+    if(s.crossing==="lit")root.style.setProperty("--arrow-ink",String(1-flow.crossing));
     if(s.crossing==="quiet")root.style.setProperty("--pointer-prose",flow.crossing*100+"%");
     if(s.crossing==="prose")root.style.setProperty("--beside-text",String(flow.beside));
     underlay.style.setProperty("--passing",String(flow.crossing));

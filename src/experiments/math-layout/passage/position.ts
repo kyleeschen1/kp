@@ -21,13 +21,13 @@ export function suspendPose(g:Geometry,at:Position,scroll:number,viewport:number
 export function onNewPaper(s:Span,next:Span,travel:number){
   const {phase,progress}=stageAt(s,travel);
   if(phase==="record")return travel===s.origin?next.origin:next.midpoint;
-  if(phase==="rest"&&next.crossing!=="quiet")return travel<s.origin?next.origin:next.midpoint;
+  if(phase==="rest"&&next.crossing!=="quiet"&&next.crossing!=="lit")return travel<s.origin?next.origin:next.midpoint;
   if(phase==="changing")
     return progress===0?next.begin:resolveKpTutorialCorridorTravelForProgress({corridor:next.corridor,progress,preferredTravel:travel});
   const old=holds(s).find(h=>h.a<=travel&&travel<h.b);
   if(!old)return travel;
   const fresh=holds(next).find(h=>h.id===old.id);
-  if(!fresh)return travel/s.begin*next.begin;
+  if(!fresh)return phase==="hold"?next.midpoint:travel/s.begin*next.begin;
   return fresh.a+(fresh.b-fresh.a)*(travel-old.a)/(old.b-old.a);
 }
 

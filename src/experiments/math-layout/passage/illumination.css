@@ -1,0 +1,110 @@
+#studio:not([data-lit]) :is(.lighting-options,details:has(#t-lineCover)),
+#studio[data-lit] :is(.knob:has(#t-restMs),#palette),
+.veil-line { display:none }
+#studio[data-lit] .lighting-options { display:grid; gap:.65rem; margin-bottom:.8rem }
+#studio[data-lit] .lighting-options select { margin-top:.2rem }
+@media screen {
+  :root:has(#argument[data-live][data-stage="lit"][data-paper="dark"]) {
+    color-scheme:dark;
+    --paper:#13161d; --ink:#e3e7ef; --surface:var(--paper); --rule:#363c48;
+    --muted:#a2adbf; --relation:#acccfa; --accent:#ffd597; --focus:#abcfff;
+    --warm:#473824; --axis:#7f8fa9; --tint:#222b39;
+    --light:#fff; --idle-rail:#4a5468; --live-rail:white; --glow:#dceaff;
+    --fog:var(--paper);
+  }
+  :root:has(#argument[data-live][data-stage="lit"][data-paper="light"]) {
+    color-scheme:light;
+    --paper:#efeee9; --ink:#1c2028; --surface:var(--paper); --rule:#d2d1ca;
+    --muted:#5d616a; --relation:#274979; --accent:#8a3418; --focus:#23528f;
+    --warm:#fbe6d5; --axis:#787883; --tint:#e5e7ee;
+    --light:white; --idle-rail:#c3c4c6; --live-rail:#152033; --glow:white;
+    --fog:white;
+  }
+  #reading:has(#argument[data-live][data-stage="lit"]) {
+    --voice:var(--t-voice);
+    --math:var(--t-math);
+    --quiet:color-mix(in srgb,var(--t-quiet) calc(var(--t-inactive) * 1%),var(--paper));
+    --light-power:calc(.01 * var(--t-illumination));
+    --rail-power:calc(.01 * var(--t-railGlow));
+  }
+  #reading:has(#argument[data-live][data-stage="lit"]) #example :is(#definitions,.intro i,#question i,.check-intro i,.numerical) {
+    color:var(--t-math);
+  }
+  #reading #argument[data-live][data-stage="lit"][data-paper] {
+    --voice:var(--t-voice);
+    --quiet:color-mix(in srgb,var(--t-quiet) calc(var(--t-inactive) * 1%),var(--paper));
+    --rest:color-mix(in srgb,var(--t-rest) calc(var(--t-historyInk) * 1%),var(--paper));
+    --math:var(--t-math);
+    --thread:var(--t-thread);
+    margin-top:0;
+  }
+  #reading:has(#argument[data-live][data-stage="lit"]) #question,
+  #reading #argument[data-live][data-stage="lit"] .cue {
+    --aura:color-mix(in srgb,var(--glow) calc(var(--reading-ink,0%) * var(--light-power)),transparent);
+    color:color-mix(in srgb,var(--voice) var(--reading-ink,0%),var(--quiet));
+  }
+  #reading:has(#argument[data-live][data-stage="lit"]) #question {
+    position:relative; z-index:2; text-shadow:0 0 .36em var(--aura);
+  }
+  #reading #argument[data-live][data-stage="lit"] .cue .spoken {
+    text-shadow:inherit;
+    filter:none;
+  }
+  #reading #argument[data-live][data-stage="lit"] .cue {
+    --halo:color-mix(in srgb,var(--fog) calc(var(--arrival,0) * var(--t-strength) * 1%),transparent);
+    --light-ink:color-mix(in srgb,var(--aura) 32%,transparent);
+    text-shadow:var(--rim) 0 1px var(--halo),var(--back) 0 1px var(--halo),
+      0 var(--rim) 1px var(--halo),0 var(--back) 1px var(--halo),
+      var(--diagonal) var(--diagonal) 1px var(--halo),var(--diagonal) var(--opposite) 1px var(--halo),
+      var(--opposite) var(--diagonal) 1px var(--halo),var(--opposite) var(--opposite) 1px var(--halo),
+      0 0 calc(var(--t-outer) * .33em) var(--halo),0 0 calc(var(--t-outer) * .5em) var(--halo),
+      0 0 .34em var(--light-ink),0 0 .65em var(--light-ink);
+  }
+  #reading #argument[data-live][data-stage="lit"] .cue .spoken:not(i *, .inline-math *) {
+    color:inherit;
+  }
+  /* Two feathered layers below the ink. Only the thin line masks blur
+     the backdrop. The broader wash leaves the equation edges intact. */
+  #argument[data-live][data-stage="lit"] .cue::before {
+    content:""; pointer-events:none; position:absolute; z-index:-2;
+    inset:0; background:var(--fog);
+    filter:blur(calc(var(--t-broadSoft) * 1px));
+    opacity:calc(var(--arrival,0) * var(--t-broadCover) * .01);
+  }
+  #argument[data-live][data-stage="lit"] .veil-line {
+    display:block; position:absolute; z-index:-1; pointer-events:none;
+    --falloff:calc(1px * var(--t-lineSoft));
+  }
+  #argument[data-live][data-stage="lit"] .veil-line::before {
+    content:""; position:absolute; inset:calc(-1 * var(--falloff));
+    --fade:calc(1.45 * var(--falloff));
+    mask-image:linear-gradient(to bottom,transparent,black var(--fade),black calc(100% - var(--fade)),transparent),
+      linear-gradient(to right,transparent,black var(--fade),black calc(100% - var(--fade)),transparent);
+    mask-composite:intersect;
+    backdrop-filter:blur(calc(1px * var(--arrival,0) * var(--t-defocus)));
+    background:color-mix(in srgb,var(--fog) calc(1% * var(--arrival,0) * var(--t-lineCover)),transparent);
+  }
+  #reading #argument[data-live][data-stage="lit"] .energy-derivation-rail {
+    background:none; pointer-events:none;
+  }
+  #reading #argument[data-live][data-stage="lit"] .energy-derivation-rail::after,
+  #reading #argument[data-live][data-stage="lit"] .energy-derivation-rail > span { display:none }
+  #reading #argument[data-live][data-stage="lit"] .energy-derivation-rail > i {
+    display:block; pointer-events:auto; touch-action:none; cursor:ns-resize;
+    position:absolute; left:0; width:1px;
+    background:color-mix(in srgb,var(--live-rail) var(--rail-ink,0%),var(--idle-rail));
+    --beam:color-mix(in srgb,var(--glow) calc(var(--rail-ink,0%) * var(--rail-power)),transparent);
+    box-shadow:0 0 3px var(--beam),0 0 9px var(--beam);
+  }
+  #reading #argument[data-live][data-stage="lit"] [data-derivation-handle] {
+    color:var(--live-rail);
+    opacity:var(--arrow-ink,0);
+  }
+  #argument[data-live][data-stage="lit"] [data-derivation-handle] span {
+    filter:drop-shadow(0 0 .18em var(--glow));
+  }
+  #argument[data-live][data-stage="lit"]:has([data-derivation-handle]:focus-visible) .energy-derivation-rail > i {
+    outline:1px solid color-mix(in srgb,var(--focus) calc(var(--rail-ink,0%) * (1 - var(--arrow-ink,0))),transparent);
+    outline-offset:3px;
+  }
+}

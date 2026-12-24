@@ -17,7 +17,9 @@ export function quietClock(spans:readonly Span[],tune:Pick<Values,"restMs"|"prep
     add(0,s.origin,tune.restMs);
     add(s.origin,s.enter,tune.restMs);
     add(s.enter,s.begin,tune.prepare);
-    add(s.begin,s.finish,orders.fg.proof.moves[move]!.ms,true);
+    // The final settling beat is part of the lit rail's motion. Keep
+    // progressing through it, all the way to the next paragraph.
+    add(s.begin,s.finish,orders.fg.proof.moves[move]!.ms+(s.crossing==="lit"?tune.land:0),true);
     add(s.finish,s.midpoint,tune.land);
     add(s.midpoint,1,tune.restMs);
   });
