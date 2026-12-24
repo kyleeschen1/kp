@@ -248,11 +248,39 @@
       "scope": "spacing",
       "checkedAt": "2026-12-24T11:12:16.478Z",
       "notes": "Annotations preserve infix spacing in both engines. Optical pair tables are generated at three sizes. Chromium rasterized all 2704 display pairs at a design unit per pixel and witnessed 62 contacts before and zero after. Exact anchor checks pass through phantom reservation and release. Equation preservation and the 39-state linear reference capture passed."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'single carrier|one triangle label'",
+      "status": "failed",
+      "scope": "transfer",
+      "checkedAt": "2026-12-24T11:17:51.440Z",
+      "notes": "Browser returned SVGMatrix rather than the declared DOMMatrix. After normalizing the planar coordinates a second run found double scaling inside the receiver. Removed it by mapping the world pose through the actual parent inverse before handoff."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'single carrier|one triangle label'",
+      "status": "passed",
+      "scope": "transfer",
+      "checkedAt": "2026-12-24T11:17:52.378Z",
+      "notes": "A factor travels from a table cell under a radical. Moves and copies of the same directed change reach slope and distance with independent clipping and scroll, measured outer frames and one moving SVG instance. Verified live attachment, reversal, resize, cancellation, signs and blocked vertical slope. The camera is planar."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "transfer",
+      "checkedAt": "2026-12-24T11:17:52.932Z",
+      "notes": "A factor travels from a table cell under a radical. Moves and copies of the same directed change reach slope and distance with independent clipping and scroll, measured outer frames and one moving SVG instance. Verified live attachment, reversal, resize, cancellation, signs and blocked vertical slope. The camera is planar."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "transfer",
+      "checkedAt": "2026-12-24T11:17:53.481Z",
+      "notes": "A factor travels from a table cell under a radical. Moves and copies of the same directed change reach slope and distance with independent clipping and scroll, measured outer frames and one moving SVG instance. Verified live attachment, reversal, resize, cancellation, signs and blocked vertical slope. The camera is planar."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Annotations preserve infix spacing in both engines. Optical pair tables are generated at three sizes. Chromium rasterized all 2704 display pairs at a design unit per pixel and witnessed 62 contacts before and zero after. Exact anchor checks pass through phantom reservation and release. Equation preservation and the 39-state linear reference capture passed."
+    "summary": "A factor travels from a table cell under a radical. Moves and copies of the same directed change reach slope and distance with independent clipping and scroll, measured outer frames and one moving SVG instance. Verified live attachment, reversal, resize, cancellation, signs and blocked vertical slope. The camera is planar."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

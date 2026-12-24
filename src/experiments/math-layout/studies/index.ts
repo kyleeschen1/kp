@@ -6,5 +6,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./clearance.ts")},
   {id:"spacing",area:"Equation motion",title:"Who owns the empty space?",
     question:"Move just past the cancellation. The symbols have gone, but the space they occupied can stay a little longer.",
-    open:()=>import("./spacing.ts")}
+    open:()=>import("./spacing.ts")},
+  {id:"transfer",area:"Equation motion",title:"Where did this value come from?",
+    question:"Carry a weight into a numerator or a signed change into a formula. A move empties its old place. A copy leaves the original behind.",
+    open:()=>import("./transfer.ts")}
 ];
