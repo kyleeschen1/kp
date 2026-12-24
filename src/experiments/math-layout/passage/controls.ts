@@ -37,7 +37,7 @@ export function controls(reader:Reader){
     if(field.selectedIndex<0)field.value=initial;
   }
   select(rate,"1");
-  const lengths=passages.map((p,i)=>{
+  passages.forEach((p,i)=>{
     const selectLength=nav.querySelector<HTMLSelectElement>("#distance-"+i)!;
     select(selectLength,"Regular");
     const change=()=>p.dataset["distance"]=selectLength.value;
@@ -50,7 +50,7 @@ export function controls(reader:Reader){
     const url=new URL(location.href);
     const at=current();
     writePosition(url,g(),at,passages[at.move]!.id);
-    for(const field of [rate,...lengths])url.searchParams.set(field.id,field.value);
+    for(const field of menu.querySelectorAll<HTMLSelectElement>("select"))url.searchParams.set(field.id,field.value);
     permalink.href=url.href;
   }
   function open(url:URL){

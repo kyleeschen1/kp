@@ -143,11 +143,46 @@
       "scope": "travel",
       "checkedAt": "2026-12-24T10:57:22.709Z",
       "notes": "Direct drag, arrow keys, steps, scroll, pause, replay, rewind and shareable holds now reach the same proof. The 2400 and 1350 ms moves retain timing across independent scroll lengths. Browser checks cover takeover and wheel interruption. The incoming plus one now waits for legible space."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'foreground prose|composition article|working copy and permanent|direct grip|length and pace|unfold two reasons|a closed walkthrough|list, explanation'",
+      "status": "failed",
+      "scope": "outline",
+      "checkedAt": "2026-12-24T11:02:10.636Z",
+      "notes": "First checks caught repeated occurrence IDs across a still equality, an intermittent list return and a dev reload. The second run isolated phone contents hidden by the brand rule. Separated the still identities, scoped the selector and ran the uninterrupted repeated and combined checks."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'unfold two reasons|a closed walkthrough|list, explanation' --repeat-each=3",
+      "status": "passed",
+      "scope": "outline",
+      "checkedAt": "2026-12-24T11:02:11.580Z",
+      "notes": "The outline opens folded work. Detail, motion and pace change independently. Two nested explanations preserve the parent pose, child slider and keyboard focus after font changes. List and print keep their equations. Reviewed desktop and phone, repeated all three outline cases three times."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'foreground prose|composition article|working copy and permanent|direct grip|length and pace|unfold two reasons|a closed walkthrough|list, explanation'",
+      "status": "passed",
+      "scope": "outline",
+      "checkedAt": "2026-12-24T11:02:12.435Z",
+      "notes": "The outline opens folded work. Detail, motion and pace change independently. Two nested explanations preserve the parent pose, child slider and keyboard focus after font changes. List and print keep their equations. Reviewed desktop and phone, repeated all three outline cases three times."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "outline",
+      "checkedAt": "2026-12-24T11:02:13.056Z",
+      "notes": "The outline opens folded work. Detail, motion and pace change independently. Two nested explanations preserve the parent pose, child slider and keyboard focus after font changes. List and print keep their equations. Reviewed desktop and phone, repeated all three outline cases three times."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "outline",
+      "checkedAt": "2026-12-24T11:02:13.672Z",
+      "notes": "The outline opens folded work. Detail, motion and pace change independently. Two nested explanations preserve the parent pose, child slider and keyboard focus after font changes. List and print keep their equations. Reviewed desktop and phone, repeated all three outline cases three times."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Direct drag, arrow keys, steps, scroll, pause, replay, rewind and shareable holds now reach the same proof. The 2400 and 1350 ms moves retain timing across independent scroll lengths. Browser checks cover takeover and wheel interruption. The incoming plus one now waits for legible space."
+    "summary": "The outline opens folded work. Detail, motion and pace change independently. Two nested explanations preserve the parent pose, child slider and keyboard focus after font changes. List and print keep their equations. Reviewed desktop and phone, repeated all three outline cases three times."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

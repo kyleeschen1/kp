@@ -2,6 +2,7 @@
 @import "../../../reader/presentation/reasoning-document-layout.css";
 @import "./foreground.css";
 @import "./navigation.css";
+@import "./outline.css";
 
 * { box-sizing: border-box }
 body { margin: 0 }
@@ -13,7 +14,7 @@ body { margin: 0 }
 #reading :is(nav,footer,.subject,button,summary,select,label) { font: 500 var(--label)/1.45 var(--body) }
 #reading nav { align-items: center; padding-bottom: .9rem; border-bottom: 1px solid var(--rule); margin-bottom: 2.4rem }
 #reading a, #reading button { color: inherit; text-underline-offset: .24em }
-#reading nav a:first-child { text-decoration: none; font-weight: 630; letter-spacing: -.02em; margin-right: auto }
+#reading nav > a:first-child { text-decoration: none; font-weight: 630; letter-spacing: -.02em; margin-right: auto }
 #reading a:hover, #reading .subject { color: var(--accent) }
 #reading p { text-wrap: pretty }
 #reading p + p { margin-top: .82em }

@@ -57,6 +57,6 @@
 }
 @media (max-width: 24rem) {
   #reading nav:has(#options) { gap: .42em }
-  #reading nav:has(#options) a:first-child { font-size: 0 }
-  #reading nav:has(#options) a:first-child::after { content: "KP"; font-size: var(--label) }
+  #reading nav:has(#options) > a:first-child { font-size: 0 }
+  #reading nav:has(#options) > a:first-child::after { content: "KP"; font-size: var(--label) }
 }

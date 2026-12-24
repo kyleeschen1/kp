@@ -66,7 +66,8 @@
     {
       "id": "outline",
       "title": "Outline and two levels of return",
-      "status": "planned"
+      "summary": "The outline opens folded work. Detail, motion and pace change independently. Two nested explanations preserve the parent pose, child slider and keyboard focus after font changes. List and print keep their equations. Reviewed desktop and phone, repeated all three outline cases three times.",
+      "status": "complete"
     },
     {
       "id": "clearance",

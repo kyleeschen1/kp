@@ -7,6 +7,7 @@ import {retainedInk} from "../course/piece-ink.ts";
 import {stageAt,smooth} from "./corridor.ts";
 import {pageGeometry,type Geometry} from "./geometry.ts";
 import {controls} from "./controls.ts";
+import {outline} from "./outline.ts";
 
 const root=document.querySelector<HTMLElement>("#argument")!;
 const records=Array.from(root.querySelectorAll<HTMLElement>("[data-state]"));
@@ -88,10 +89,11 @@ function show(at:Position,manual=false){
 }
 const nav=controls({root,rail,records,passages,geometry:()=>geometry,current:()=>last??{move:0,travel:0},show,invalidate});
 const resize=new ResizeObserver(invalidate);
-const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const reading=outline(root,nav,edition);
 const print=matchMedia("print");
 function edition(){
-  const live=!reduce.matches&&!print.matches;
+  const wasLive=root.hasAttribute("data-live");
+  const live=reading.live()&&!print.matches;
   root.toggleAttribute("data-live",live);
   if(!live){
     nav.pause();
@@ -99,6 +101,9 @@ function edition(){
     window.removeEventListener("resize",invalidate);
     coordinator.disconnect();
     resize.disconnect();
+    if(wasLive&&!print.matches&&last&&!root.hasAttribute("data-fold")){
+      passages[last.move]!.scrollIntoView({block:"center"});
+    }
   }else{
     window.addEventListener("resize",invalidate);
     coordinator.connect();
@@ -107,6 +112,5 @@ function edition(){
     for(const e of [root,...passages,...records])resize.observe(e);
   }
 }
-reduce.addEventListener("change",edition);
 print.addEventListener("change",edition);
 edition();

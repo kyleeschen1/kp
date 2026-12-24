@@ -1,0 +1,27 @@
+#reading .topics { list-style-position: inside; margin: 0 0 .72em; padding: 0 0 .72em; border-bottom: 1px solid var(--rule) }
+#reading .topics li { padding-block: .2em }
+#reading .topics li::marker { color: var(--muted) }
+#reading :is(#why,#fold,.closer button) {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: .18rem 0;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+#reading .closer { width: min(28em,94vw); max-height: 92svh; color: inherit; background: var(--paper); border: 1px solid var(--rule); padding: 1.25em }
+.closer::backdrop { background: rgb(28 31 46 / .35) }
+html:has(.closer[open]) { overflow: hidden }
+#reading .closer h2 { margin: .8em 0 .5em }
+#reading .closer .statement { margin: 1em 0 }
+#reading .closer label { display: flex; align-items: center; gap: 1em; margin-bottom: 1rem }
+.closer input[type=range] { flex: 1; min-width: 3rem }
+.closer .substep { font-size: 1.4em; text-align: center; padding: .4em }
+@media screen {
+  #argument[data-fold] :is(#twice,[data-move]),#example[data-detail=brief] .explain { display: none }
+}
+@media print {
+  #reading :is(.closer,#fold,#why) { display: none }
+}

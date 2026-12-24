@@ -4,6 +4,8 @@ import { anchors,compositionPage } from "../src/experiments/math-layout/passage/
 import { orders } from "../src/experiments/math-layout/course/composition.ts";
 import { mathML } from "../src/experiments/math-layout/face/reading.ts";
 import {span,stageAt} from "../src/experiments/math-layout/passage/corridor.ts";
+import {scopeReading} from "../src/experiments/math-layout/passage/scope.ts";
+import {typeset} from "../src/experiments/math-layout/face/typeset.ts";
 import {projectKpTutorialMotionCorridor} from "../src/tutorial/kp-tutorial-motion.ts";
 
 test("the permanent article follows the three checked states and both orders",()=>{
@@ -46,4 +48,13 @@ test("the stage yields to the approaching prose before the next operation",()=>{
   assert.ok(before===1&&before>during!&&during!>last!&&last!>0);
   assert.ok(covered===0&&still===0&&reveal!>0&&ready===1);
   assert.ok(samples.every(m=>m.progress===0));
+});
+
+test("the two sides of the static square identity own separate occurrences",()=>{
+  const s=scopeReading(),m=typeset(s.identity).marks;
+  assert.equal(new Set(m.map(x=>x.occurrence)).size,m.length);
+  assert.equal(m.map(x=>x.symbol).join(""),"32=3×3=9");
+  assert.equal(s.square,s.v*s.v);
+  assert.equal(s.square+s.v,s.result);
+  assert.notEqual(s.square,s.other);
 });
