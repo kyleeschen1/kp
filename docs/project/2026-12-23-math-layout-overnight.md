@@ -48,6 +48,7 @@ night should make the next morning's decisions smaller.
 | --- | --- | --- |
 | Giving nested objects freedom to move | [Geometry, layout and costs](reviews/2026-12-23-linked-view-specimens.md#what-the-layout-must-survive) | 2, 3, 8, 12, 15, 17, 25, 30, 31 |
 | One structure, alternate notation and simultaneous views | [What the author supplies once](reviews/2026-12-23-linked-view-specimens.md#what-an-author-should-supply-once) | 1, 5, 13, 19, 20, 36 |
+| Typing LaTeX, building objects directly and retiring KaTeX | [How much LaTeX should KP understand?](#how-much-latex-should-kp-understand) | Possible extension of 36, under discussion |
 | Diagrams, attached symbols and moving between media | [Move a label or keep a copy](reviews/2026-12-23-linked-view-specimens.md#move-the-label-or-keep-a-second-reading) | 9, 14, 16, 24, 29, 32 |
 | Explanations at any scale, selective animation and practice | [The seven readings of one index](reviews/2026-12-23-reference-tables.md#one-index-at-seven-resolutions) | 4, 6, 7, 11, 18 |
 | Applied mathematics, statistics, economics and science | [Read by profession or by mathematics](reviews/2026-12-23-reference-tables.md#read-by-profession-or-by-mathematics) | 10, 21–23, 27, 28, 35 |
@@ -186,6 +187,63 @@ Use the first eligible option. Do not repeat an already answered question.
 
 A partial result is a partial result. A fallback report cannot satisfy an
 unbuilt interactive deliverable.
+
+## How much LaTeX should KP understand?
+
+**Open question for the author.** This would expand the measurement in
+`author-cost` into a separate experiment. The 36 choices and their estimates
+above are unchanged.
+
+Give authors three ways to write the same mathematics. Type an ordinary
+equation, construct an object directly, or insert an existing object into
+a formula by reference. A teacher could define a Hessian once and use it
+twice in a lesson. Both appearances refer to the same object. Each has
+its own place to select, move or explain. A bare `H_f` supplies a subscript
+but leaves the function, variable order and differentiation rule open.
+
+KP [already accepts a subset of LaTeX](threads/typed-semantic-authoring-framework.md#proof-outcome).
+A parsed function and a directly authored one produced the same numeric
+Jacobian. The [general reader](../../src/math/latex-parser.ts) currently
+reads `ab+ac` as two names. Its restricted scalar reader can see two
+products. Even with all six names declared, the [typed equation reader](../../src/math/typed-latex-elaborator.ts)
+needs an explicit `\cdot` in the lab's `a(b+c)`.
+
+Two examples expose a bigger risk than a rejected input. The general
+reader currently groups `-x^2` as `(-x)^2` and `\sin x^2` as `(\sin x)^2`.
+Require distinct readings of each pair before using it by default. At
+`x = 2` the first pair should give −4 and 4 respectively.
+
+### A first comparison for the night
+
+Write `y=\frac{a(b+c)}{d+1}+z` in ordinary LaTeX and build it directly.
+Use one lesson declaration for the scalar symbols. Both routes should
+give the same operations, the restriction `d ≠ −1` and the same checked
+distribution. Select either resulting `a` and trace it to the original.
+For the imported version, also locate its exact characters. Measure what
+the author had to supply twice. No second hand-authored animation.
+
+Keep the written form linked to the typed objects. `a/b` and `\frac{a}{b}`
+can mean the same division while only one has a horizontal bar. Preserve
+parentheses, order and repeated occurrences even when an evaluator could
+simplify them. Keep the original meaning available through a rewrite.
+
+| Scope to discuss | Proposed boundary |
+| --- | --- |
+| Default mathematics | Recognize numbers, symbols, groups, arithmetic, powers, equality, fractions, roots and a small set of named functions. |
+| Lesson vocabulary | Treat juxtaposed letters as factors in elementary algebra. Declare whole names, functions, shapes, units and domain roles once per scope. Where `f(x)` could still be a product or a call, retain the written form and identify the unresolved choice before using it in a computation. |
+| Next notation targets | Read the [twelve layout examples](../../src/experiments/math-layout/cases.ts), including paired scripts, sized fences, indexed roots, bounded sums and rectangular matrices. Check bound indices and matrix dimensions separately. Held and empty slots are layout states and supply no numeric values. |
+| Specialized objects | Allow a checked library constructor or registered semantic macro to supply extra structure. A label alone cannot justify a rewrite. Leave unrestricted TeX expansion, packages, document layout and general symbolic solving outside this experiment. |
+
+### What would make the reader independent?
+
+The lab already lays out structured notation. Its [geometry](../../src/experiments/math-layout/layout.ts)
+still imports KaTeX metrics, its [SVG](../../src/experiments/math-layout/ink.ts)
+uses KaTeX fonts and the [comparison page](../../src/experiments/math-layout/entry.ts)
+relies on KaTeX for an accessible equation. Test a prepared lesson with
+both comparison engines absent. Require independent fonts and metrics,
+readable and copyable mathematics, and the same selectable, reversible
+step. Keep KaTeX and MathJax available on the development comparison
+page. Replacing production rendering would be a separate decision.
 
 ## How to work unattended
 
