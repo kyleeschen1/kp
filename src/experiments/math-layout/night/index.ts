@@ -14,6 +14,9 @@ const studies: readonly Study[] = [
   { id: "latex-input", group: "Authoring", title: "Where did the two a’s come from?",
     question: "Read the LaTeX or build the equation directly. After distribution, trace each factor back to its source.",
     open: () => import("./latex-input.ts") },
+  { id: "live-layout", group: "Geometry", title: "Inside the fraction, free to move",
+    question: "Choose a destination. Compare the live letter with its pinned place in the equation, then lift the whole numerator.",
+    open: () => import("./live-layout.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

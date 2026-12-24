@@ -51,7 +51,7 @@ function reading(beat: number) {
 }
 
 export function mountSlot(panel: HTMLDetailsElement, display: boolean, initial: number,
-  onSample?: (progress: number, poses: ReturnType<typeof sampleSlot>) => void,
+  onSample?: (progress: number, poses: ReturnType<typeof sampleSlot>, plan: ReturnType<typeof slotPlan>) => void,
   step?: Parameters<typeof slotPlan>[1]) {
   const plan = slotPlan(display, step);
   const svg = draw(plan.box);
@@ -111,7 +111,7 @@ export function mountSlot(panel: HTMLDetailsElement, display: boolean, initial: 
       checkpoints.forEach((button, i) => button.setAttribute("aria-pressed", String(i === beat)));
     }
     if (clock.getStatus() !== "playing") controls();
-    onSample?.(p, poses);
+    onSample?.(p, poses, plan);
   }
   function pause() {
     clock.pause();

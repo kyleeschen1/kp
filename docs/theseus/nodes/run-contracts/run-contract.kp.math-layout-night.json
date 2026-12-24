@@ -54,7 +54,8 @@
     {
       "id": "live-layout",
       "title": "Inspect nested slots and free poses together",
-      "status": "planned"
+      "summary": "Ready at night.html?view=live-layout&at=910. Compare the selected live origin with its pinned occurrence. Judge guide legibility before extending this diagnostic.",
+      "status": "complete"
     },
     {
       "id": "whole-factor",
