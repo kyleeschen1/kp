@@ -4,7 +4,7 @@ import { impact, product } from "./matrix-example.ts";
 const {leftParts,rightParts} = product;
 export const {value}=impact(0,0);
 
-export function partition(afterA:number, afterB:number) {
+export function partition(afterA:number, afterB:number,read=value) {
   for (const [name,cut,length] of [["A",afterA,leftParts.columns.length],["B",afterB,rightParts.rows.length]] as const) {
     if (!Number.isInteger(cut)||cut<=0||cut>=length)
       throw new MatrixProductGap("Split "+name+" strictly inside the shared dimension.");
@@ -18,7 +18,7 @@ export function partition(afterA:number, afterB:number) {
     const columns=leftParts.columns.slice(begin,end), rows=rightParts.rows.slice(begin,end);
     const contributions=product.cells.map(cell=>{
       const pairs=cell.dot.pairs.slice(begin,end);
-      return {cell,pairs,sum:pairs.reduce((n,pair)=>n+value(pair.product),0)};
+      return {cell,pairs,sum:pairs.reduce((n,pair)=>n+read(pair.product),0)};
     });
     return {columns,rows,contributions};
   });
@@ -29,9 +29,9 @@ export const sub=(n:number)=>String.fromCharCode(8321+n);
 export const nameOf=(row:number,col:number)=>"a"+sub(row)+sub(col);
 export type Grouping="rows"|"columns"|"blocks";
 export type Side="A"|"B";
-export function groups(side:Side,mode:Grouping){
+export function groups(side:Side,mode:Grouping,shared=blocks){
   const parts=side==="A"?leftParts:rightParts;
-  if(mode==="blocks")return blocks.map(({columns,rows},i)=>({
+  if(mode==="blocks")return shared.map(({columns,rows},i)=>({
     id:side+sub(i),name:side+sub(i),entries:(side==="A"?columns:rows).flatMap(x=>x.entries)
   }));
   return parts[mode].map(x=>({id:x.id,name:(mode==="rows"?"R":"C")+sub(x.index),entries:x.entries}));

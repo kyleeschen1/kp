@@ -619,11 +619,32 @@
       "scope": "diagram",
       "checkedAt": "2026-12-24T12:24:25.045Z",
       "notes": "The paper diagram keeps every path while the moving square becomes a diamond or a changing network adds and retires links. Select an arrow for its definition. Verified point coincidence versus equality, both endpoints on moving circle boundaries at 1001 positions, continuity through the vertex and an undrawable link that remains in the reading."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'matrix views keep|matrix folds|same matrix pair|zero weight keeps|dot and a depth'",
+      "status": "passed",
+      "scope": "matrix",
+      "checkedAt": "2026-12-24T12:28:18.119Z",
+      "notes": "Choose any input, output or stack product. One pair stays linked to the permanent matrices, grouped row and column, compatible block products and dot. Outside the edited row and multiplication by zero remain distinct. Verified all 18 terms at both weights, edits and legal partitions. Bad cuts retain the last valid view. Desktop, phone and print smoke pass."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "matrix",
+      "checkedAt": "2026-12-24T12:28:19.074Z",
+      "notes": "Choose any input, output or stack product. One pair stays linked to the permanent matrices, grouped row and column, compatible block products and dot. Outside the edited row and multiplication by zero remain distinct. Verified all 18 terms at both weights, edits and legal partitions. Bad cuts retain the last valid view. Desktop, phone and print smoke pass."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "matrix",
+      "checkedAt": "2026-12-24T12:28:19.708Z",
+      "notes": "Choose any input, output or stack product. One pair stays linked to the permanent matrices, grouped row and column, compatible block products and dot. Outside the edited row and multiplication by zero remain distinct. Verified all 18 terms at both weights, edits and legal partitions. Bad cuts retain the last valid view. Desktop, phone and print smoke pass."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "The paper diagram keeps every path while the moving square becomes a diamond or a changing network adds and retires links. Select an arrow for its definition. Verified point coincidence versus equality, both endpoints on moving circle boundaries at 1001 positions, continuity through the vertex and an undrawable link that remains in the reading."
+    "summary": "Choose any input, output or stack product. One pair stays linked to the permanent matrices, grouped row and column, compatible block products and dot. Outside the edited row and multiplication by zero remain distinct. Verified all 18 terms at both weights, edits and legal partitions. Bad cuts retain the last valid view. Desktop, phone and print smoke pass."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

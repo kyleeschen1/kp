@@ -33,5 +33,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./code.ts")},
   {id:"diagram",area:"Permanent readings",title:"Do both paths tell the same story?",
     question:"Trace the arrows, keeping a complete drawing beside the moving one. Change the shape first, then change one rule.",
-    open:()=>import("./diagram.ts")}
+    open:()=>import("./diagram.ts")},
+  {id:"matrix",area:"Permanent readings",title:"Two ways for an edit to do nothing",
+    question:"Select any entry. Read across a row and down a column, then turn the stack to see the same product in another direction.",
+    open:()=>import("./matrix.ts")}
 ];

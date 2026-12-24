@@ -1,0 +1,44 @@
+import {expect,test} from "@playwright/test";
+import {capture,lesson,scrub} from "./math-layout-course.ts";
+test("matrix views keep the selected pair across cuts, outer products and the two causes of zero",async({page},info)=>{
+  const root=await lesson(page,"matrix",1220,true);
+  const result=root.locator(".effect"),term=root.locator(".terms [aria-pressed=true]");
+  const planes=root.locator(".stack");
+  const chosen=planes.locator("[aria-pressed=true]");
+  await expect(result).toHaveAttribute("data-role","zero");
+  await expect(result).toContainText("Change = 0");
+  const id=await term.getAttribute("data-product");
+  await expect(chosen).toHaveAttribute("data-product",id!);
+  await capture(page,info,"matrix-layers");
+  const factor=root.locator(".partition");
+  const folded=await factor.innerHTML();
+  await root.getByText("Mismatch",{exact:true}).click();
+  await expect(root.locator(".error")).toContainText("undefined");
+  expect(await factor.innerHTML()).toEqual(folded);
+  await root.getByText("Split after 1").click();
+  await expect(root.locator(".error")).toBeEmpty();
+  for(const t of [0,200,400,600,1000,600]){
+    await scrub(page,t,".timeline input");
+    await expect(term).toHaveAttribute("data-product",id!);
+    await expect(chosen).toHaveAttribute("data-product",id!);
+    await expect(factor.locator("[data-entry].selected")).toHaveCount(2);
+  }
+  await root.getByText("Outside the row").click();
+  await expect(result).toHaveAttribute("data-role","outside");
+  await expect(result).toContainText("Change = 0");
+  await root.getByText("Zero weight").click();
+  await root.getByText("Set b₃₂ to 1").click();
+  await expect(result).toContainText("Change = 2");
+  await expect(term).toHaveAttribute("data-product",id!);
+  await scrub(page,80,".stack + label input");
+  await planes.getByRole("button",{name:/Row 1, column 3, term 1/}).press("Enter");
+  await expect(root.locator(".cell")).toContainText("c₁₃");
+  await expect(root.locator(".active-pair")).toContainText("Term 1");
+  await root.getByRole("button",{name:/A row 2 column 3/}).click();
+  await expect(root.locator(".cell")).toContainText("c₂₃");
+  await expect(result).toContainText("Change = −2");
+  await capture(page,info,"matrix-narrow",369);
+  await page.emulateMedia({media:"print"});
+  await expect(root.locator(".permanent-matrices button")).toHaveCount(21);
+  await expect(root.locator(".total")).toBeVisible();
+});

@@ -162,7 +162,8 @@
     {
       "id": "matrix",
       "title": "Blocks and products",
-      "status": "planned"
+      "summary": "Choose any input, output or stack product. One pair stays linked to the permanent matrices, grouped row and column, compatible block products and dot. Outside the edited row and multiplication by zero remain distinct. Verified all 18 terms at both weights, edits and legal partitions. Bad cuts retain the last valid view. Desktop, phone and print smoke pass.",
+      "status": "complete"
     },
     {
       "id": "editions",

@@ -10,7 +10,7 @@ const entries=A.rows.flatMap(r=>r.entries.map((entry,j)=>({entry,name:nameOf(r.i
 type Entry=typeof entries[number]["entry"];
 const move=(x:number,y:number,s:number)=>`translate(${x} ${y}) scale(${s})`;
 
-function tiles(host:HTMLElement,side:Side) {
+export function tiles(host:HTMLElement,side:Side,shared=blocks,read=value) {
   const {rows}=side==="A"?A:product.rightParts;
   const drawing=svg(host,"svg",{viewBox:"0 0 310 192",role:"img"});
   const panels=svg(drawing,"g"),ink=svg(drawing,"g"),names=svg(drawing,"g");
@@ -18,11 +18,11 @@ function tiles(host:HTMLElement,side:Side) {
     const x=55+100*j,y=96+60*(r.index-(rows.length-1)/2);
     const node=svg(ink,"g",{"data-entry":entry.id});
     svg(node,"rect",{x:-45,y:-25,width:90,height:50,rx:6});
-    svg(node,"text",{y:7},number(value(entry)));
+    svg(node,"text",{y:7},number(read(entry)));
     return {entry,node,x,y};
   }));
   const sections=(["rows","columns","blocks"] as const).flatMap(kind=>
-    groups(side,kind).map(({id,name,entries},i)=>{
+    groups(side,kind,shared).map(({id,name,entries},i)=>{
       const members=atoms.filter(atom=>entries.includes(atom.entry));
       const xs=members.map(a=>a.x),ys=members.map(a=>a.y);
       const x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2;
@@ -44,7 +44,7 @@ function tiles(host:HTMLElement,side:Side) {
       card.classList.toggle("selected",members.some(m=>m.entry===selected));
       label.setAttribute("transform",move(x,y,closed));
       if(!active)continue;
-      reading.push(f>=.5?name+" "+h+" by "+w:members.map(m=>number(value(m.entry))).join(", "));
+      reading.push(f>=.5?name+" "+h+" by "+w:members.map(m=>number(read(m.entry))).join(", "));
       for(const {node,entry,x:ax,y:ay} of members){
         node.setAttribute("transform",move(ax+(x-ax)*f,ay+(y-ay)*f,open));
         node.classList.toggle("selected",entry===selected);
