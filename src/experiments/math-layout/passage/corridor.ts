@@ -10,7 +10,7 @@ export const readingBeats={lead:.245,settle:.15};
 // belong to the proof. Rewrapping a sentence must never play part of it.
 export function span(start:number,end:number,cueEnd:number,halfHeight:number,band:number,height:number,em:number,lead=0,
   crossing:Crossing="under",below=Math.min(height*.235,lead*.86),
-  stops={source:start,target:end},fixed?:{top:number;bottom:number;railStart:number;railEnd:number}){
+  stops={source:start,target:end},fixed?:{top:number;bottom:number;railStart:number;railEnd:number;radius?:number}){
   const length=end-start,room=end-cueEnd;
   if(![start,end,cueEnd,halfHeight,band,height,em,lead].every(Number.isFinite)||
     !(lead>=0&&cueEnd>start+lead&&room>0&&halfHeight>0&&height>0&&em>0))
@@ -28,6 +28,11 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
   const origin=Math.max(0,(stops.source-start)/length),midpoint=lit?1:(stops.target-start)/length;
   if(fixed&&!(lit&&fixed.railStart<fixed.top&&start<=fixed.top&&fixed.top<fixed.bottom&&fixed.bottom<end&&end<=fixed.railEnd))
     throw new LayoutGap("passage","Keep the complete instruction on its own stage interval.");
+  // A single fixed line defines the active interval. The surrounding
+  // whitespace must leave the equation still before and after the crossing.
+  const radius=fixed?.radius;
+  if(radius!==undefined&&!(radius>0&&fixed&&start<fixed.top-radius&&fixed.bottom+radius<end))
+    throw new LayoutGap("passage","Leave room for the whole instruction to clear the fixed line.");
   if(lit&&!fixed&&!(stops.source<=start+lead&&cueEnd<stops.target&&stops.target<end))
     throw new LayoutGap("passage","Place the landing inside the rail attached to this sentence.");
   if(quiet&&!(origin>=0&&(lit?origin*length<=lead:origin*length<lead)&&midpoint*length>clear&&midpoint<=1))
@@ -37,13 +42,13 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
   // The long layout has room to keep the original share of the whole beat.
   const compact=continuous?smooth((11-room/em)/5):0;
   if(prose&&!quiet&&room<=below)throw new LayoutGap("passage","Leave room to demonstrate after the sentence clears.");
-  const hold=lit?0:quiet?end-stops.target+(stops.target-cueEnd)*.13:prose?(room-below)*.12:continuous?(length-lead+below)*readingBeats.settle*(1-compact)+room*.18*compact:
+  const hold=fixed&&radius?end-fixed.bottom-radius:lit?0:quiet?end-stops.target+(stops.target-cueEnd)*.13:prose?(room-below)*.12:continuous?(length-lead+below)*readingBeats.settle*(1-compact)+room*.18*compact:
     Math.min(room*(lifted ? .5 : .2),2.7*em);
   // A raised copy can change over the sentence. Its takeoff only needs
   // enough paper to separate it from the printed source.
   // In front, the first change starts on the first line of type. Measure
   // from its natural top so wraps and independent lengths keep that contact.
-  const begin=quiet?clear/length:prose?(clear+below)/length:feather?(lead+Math.min((clear-lead)/2,.55*em))/length:
+  const begin=fixed&&radius?(fixed.top-radius-start)/length:quiet?clear/length:prose?(clear+below)/length:feather?(lead+Math.min((clear-lead)/2,.55*em))/length:
     continuous?enter+(1-enter)*readingBeats.lead:(lifted?Math.min(clear*.65,3.6*em):clear+focus)/length;
   const finish=1-hold/length;
   // Pass the words as the second copy rises. Sample once at layout so
@@ -62,7 +67,7 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
   const anchor=band-halfHeight+(stops.source-start);
   const corridor:KpTutorialMotionCorridor={
     startViewportRatio:anchor/height,endViewportRatio:(anchor-length)/height,
-    keyframes:[{travel:0,progress:0},{travel:begin,progress:0},...middle,{travel:finish,progress:1},...(lit?[]:[{travel:1,progress:1}])]
+    keyframes:[{travel:0,progress:0},{travel:begin,progress:0},...middle,{travel:finish,progress:1},...(finish===1?[]:[{travel:1,progress:1}])]
   };
   return {start,end,fixed,source:stops.source,target:stops.target,origin,midpoint,length,clear,lead,focus,hold,begin,finish,corridor,em,crossing,enter,below,edgeRate,compact,continuous};
 }

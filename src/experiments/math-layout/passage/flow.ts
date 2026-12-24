@@ -6,6 +6,17 @@ const during=(p:number,start:number,end:number)=>smooth((p-start)/(end-start));
 // current across the printed stop until the next sentence actually enters.
 export function readingAt(spans:readonly Span[],move:number,travel:number,progress=stageAt(spans[move]!,travel).progress,focus=1){
   const s=spans[move]!;
+  if(s.fixed?.radius){
+    const edge=Math.max(1,focus*s.em)/s.length;
+    const enter=during(travel,Math.max(0,s.begin-2*edge),s.begin);
+    const exit=during(travel,s.finish,Math.min(1,s.finish+edge));
+    const crossing=enter-exit;
+    // The approaching words get priority. As the result emerges, return
+    // attention to the equation while the line remains lit through clearance.
+    const ink=crossing*(1-.54*during(progress,.54,1));
+    const passages=spans.map((_,i)=>({text:i===move?ink:0,rail:i===move?crossing:0}));
+    return {passages,notice:crossing*(1-during(progress,.35,.82)),crossing,beside:0,working:true,prose:true};
+  }
   if(s.crossing==="lit"){
     const distance=travel*s.length;
     const edge=Math.max(1,focus*s.em);
@@ -90,7 +101,11 @@ export function readingRail(rail:HTMLElement,passages:HTMLElement[]){
   return {
     measure(spans:Span[],ends:number){
       const first=spans[0]!;
-      opening.hidden=first.crossing!=="lit";
+      opening.hidden=first.crossing!=="lit"||!!first.fixed?.radius;
+      if(first.fixed?.radius){
+        question.style.setProperty("--reading-ink","0%");
+        return;
+      }
       if(!opening.hidden){
         const lead=first.fixed?first.fixed.top-first.fixed.railStart:first.lead;
         const gap=Math.min(ends*first.em,lead*.2);

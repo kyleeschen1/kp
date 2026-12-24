@@ -705,3 +705,88 @@ test("stationary layout studio holds one equation above short instructions and c
   }
   expect(errors).toEqual([]);
 });
+
+test("fixed line layout studio clocks just the overlap and holds the result in whitespace",async({page},info)=>{
+  const root=page.locator("#argument"),line=root.getByRole("slider");
+  const errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  for(const width of [1080,375]){
+    await page.setViewportSize({width,height:width===375?815:880});
+    await page.goto(url+"?stage=line&at=0#replace");
+    await expect(root).toHaveAttribute("data-plane","line");
+    await page.evaluate(()=>document.fonts.ready);
+    await expect(page.locator("vite-error-overlay")).toHaveCount(0);
+    await expect(root.locator(".energy-derivation-rail")).toBeHidden();
+    await expect(line.locator("span")).toHaveCSS("width","1px");
+    const sample=()=>root.evaluate(el=>{
+      const box=(s:string)=>el.querySelector(s)!.getBoundingClientRect();
+      const bar=box('[role="slider"] span'),cue=box("#replace .cue"),next=box("#square .cue");
+      return {top:bar.top,bottom:bar.bottom,baseline:box(".underlay svg").top,entry:cue.top-bar.bottom,
+        exit:cue.bottom-bar.top,next:next.top-bar.bottom,at:Number(el.getAttribute("data-at"))};
+    });
+    const seek=async(pixels:number)=>{
+      await page.evaluate(async dy=>{
+        scrollBy(0,dy);
+        await new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
+      },pixels);
+      return sample();
+    };
+    const start=await sample();
+    await page.screenshot({path:info.outputPath("line-contact-"+width+".png")});
+    expect(Math.abs(start.entry)).toBeLessThan(1);
+    expect(start.at).toBe(0);
+    const half=await seek(start.exit/2);
+    await page.screenshot({path:info.outputPath("line-middle-"+width+".png")});
+    expect(half.at).toBeCloseTo(.25,2);
+    const finish=await seek(Math.ceil(half.exit));
+    await page.screenshot({path:info.outputPath("line-clear-"+width+".png")});
+    expect(finish.at).toBe(.5);
+    expect(finish.next).toBeGreaterThan(5);
+    const rest=await seek(Math.floor(finish.next*.6));
+    expect(rest.at).toBe(.5);
+    const reverse=await seek((rest.entry+rest.exit)/2);
+    expect(reverse.at).toBeCloseTo(.25,2);
+    for(const pose of [half,finish,rest,reverse]){
+      expect(Math.abs(pose.baseline-start.baseline)).toBeLessThan(1.1);
+      expect(Math.abs(pose.top-start.top)).toBeLessThan(1.1);
+      expect(Math.abs(pose.bottom-start.bottom)).toBeLessThan(1.1);
+    }
+    await line.press("End");
+    expect((await sample()).at).toBe(1);
+    await page.goto(url+"?stage=line&marker=fill&layout="+encodeURIComponent(JSON.stringify({size:24,padding:.9}))+"&at=.5#square");
+    await expect(root).toHaveAttribute("data-at","0.75");
+    await expect(line.locator("span")).toHaveCSS("background-image",/linear-gradient/);
+    const wrapped=await sample();
+    expect(wrapped.bottom-wrapped.top).toBeGreaterThan(start.bottom-start.top);
+    const second=await root.locator("#square .cue").boundingBox();
+    if(width===375)expect(second!.height).toBeGreaterThan(60);
+    expect(Math.abs(wrapped.next+(wrapped.bottom-wrapped.top+second!.height)/2)).toBeLessThan(1);
+    await page.screenshot({path:info.outputPath("line-wrapped-"+width+".png")});
+    await page.locator("#options summary").click();
+    await page.locator("#marker").selectOption("point");
+    await expect(root).toHaveAttribute("data-marker","point");
+    await page.locator("#options summary").click();
+    await line.press("ArrowRight");
+    expect((await sample()).at).toBe(1);
+    await line.press("ArrowLeft");
+    expect((await sample()).at).toBe(.5);
+    const grip=(await line.boundingBox())!;
+    const x=grip.x+grip.width/2,y=grip.y+grip.height/2;
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x,y+30,{steps:3});
+    await page.mouse.up();
+    const dragged=await sample();
+    // One pixel of drag advances exactly one pixel even when the stage
+    // moves the document, which fires a second scroll event.
+    expect(dragged.at).toBeCloseTo(.5+.5*30/(wrapped.bottom-wrapped.top+second!.height),4);
+    expect(Math.abs(dragged.next+30)).toBeLessThan(1);
+    expect(Math.abs(dragged.top-wrapped.top)).toBeLessThan(1);
+    await page.locator("#play").click();
+    await expect.poll(async()=>(await sample()).at).toBeGreaterThan(dragged.at+.025);
+    await page.locator("#reverse").click();
+    await expect.poll(async()=>(await sample()).at).toBeLessThan(dragged.at);
+    await page.goto("about:blank");
+  }
+  expect(errors).toEqual([]);
+});

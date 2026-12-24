@@ -306,3 +306,46 @@ test("read ahead lights the next instruction before the pointer passes under its
     assert.ok(Math.abs(timeOf(g,atHeight(g,heightOf(g,at)))-ms)<1e-6);
   }
 });
+
+test("fixed line progress spans only contact through clearance, even with wrapped words",()=>{
+  const tune=settings(null,true,"line");
+  const build=(wrap:number,radius:number)=>{
+    const length=wrap+2*radius+90;
+    const spans=[0,length].map(start=>{
+      const top=start+45+radius,bottom=top+wrap;
+      return span(start,start+length,bottom,radius,400,800,20,0,"lit",20,
+        {source:start,target:start+length},{top,bottom,railStart:start,railEnd:start+length,radius});
+    });
+    return {spans,top:0,band:400,centers:[0,length,2*length],quiet:quietClock(spans,tune)};
+  };
+  const g=build(33,54),phone=build(80,74);
+  for(const page of [g,phone]){
+    for(const [i,s] of page.spans.entries()){
+      const t=(y:number)=>(y-s.start)/s.length;
+      const {top,bottom,radius}=s.fixed!;
+      for(const p of [0,.01,.25,.5,.9,.99,1]){
+        const y=top-radius!+p*(bottom-top+2*radius!);
+        assert.ok(Math.abs(stageAt(s,t(y)).progress-p)<1e-10);
+      }
+      assert.equal(stageAt(s,t(top-radius!-1)).progress,0);
+      assert.equal(stageAt(s,t(bottom+radius!+1)).progress,1);
+      const ms=(travel:number)=>timeOf(page,{move:i,travel});
+      assert.equal(ms(s.finish)-ms(s.begin),i?1350:2400);
+      assert.equal(ms(1)-ms(s.finish),tune.land);
+    }
+    assert.deepEqual(readingAt(page.spans,0,1),readingAt(page.spans,1,0));
+  }
+  for(let ms=durationOf(g);ms>=0;ms-=17){
+    const at=atTime(g,ms),next=phone.spans[at.move]!;
+    const link=new URL("https://example.invalid");
+    writePosition(link,g,at,"reading");
+    const restored=fromLink(link,at.move,next)!;
+    // A link preserves the operation or fraction of blank space. The
+    // easing into a taller crossing has a different speed on the new page.
+    assert.ok(Math.abs(timeOf(g,at)-ms)<1e-6);
+    assert.ok(Math.abs(restored.travel-onNewPaper(g.spans[at.move]!,next,at.travel))<1e-8);
+    assert.ok(Math.abs(stageAt(next,restored.travel).progress-at.progress!)<1e-8);
+  }
+  assert.throws(()=>span(0,180,120,60,400,800,20,0,"lit",20,
+    {source:0,target:180},{top:60,bottom:120,railStart:0,railEnd:180,radius:65}),/clear the fixed line/);
+});

@@ -36,6 +36,12 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
   const triggers=starts.map(y=>y-advance);
   const spans=ends.map((end,i)=>{
     const source=centers[i]!,target=centers[i+1]!;
+    if(plane==="line"){
+      // The three invisible record boxes have the same reserved height,
+      // including the split's excursion. Their centers bracket each move.
+      const fixed={top:starts[i]!,bottom:end,railStart:source,railEnd:target,radius:rects[0]!.height/2};
+      return span(source,target,end,rects[i]!.height/2,band,height,em,0,"lit",below,{source,target},fixed);
+    }
     if(plane){
       const start=i===0?source:triggers[i]!;
       const finish=triggers[i+1]??target;

@@ -6,7 +6,7 @@
   #studio[data-fixed] :is(.lighting-options,details:has(#t-lineCover),.knob:has(:is(#t-offset,#t-departure,#t-split,#t-historyInk,#t-saturation,#t-outer,#t-inner,#t-strength))) { display:none }
   #argument[data-live][data-plane] .short { display:inline }
   #argument[data-live][data-plane] .long { display:none }
-  :root:has(#argument[data-live][data-plane][data-paper]) {
+  :root:has(#argument[data-live][data-plane][data-paper]:not([data-plane="line"])) {
     --paper:#151515; --ink:#e5e3df; --rule:#383736; --accent:#deb881;
     --idle-rail:#484745; --focus:#f1cf96; --muted:#a29f9b; --relation:#debe8d;
   }
@@ -54,4 +54,41 @@
     filter:drop-shadow(0 2px 2px color-mix(in srgb,var(--paper) calc(1% * var(--t-shadow)),transparent));
   }
   #reading #argument[data-live][data-plane] .cue:has(:focus-visible) {z-index:5}
+
+  #studio:not([data-line]) .knob:has(#t-padding),#studio[data-line] label:has(#pointer) {display:none}
+  #reading #argument[data-live][data-plane="line"][data-paper] {
+    --record-height:max(calc(var(--t-height) * 1em),
+      calc(var(--envelope) * var(--expression) + 2em * var(--t-padding)));
+    --line-color:color-mix(in srgb,var(--live-rail) var(--contact,0%),var(--idle-rail));
+    --thread:var(--math);
+  }
+  #reading #argument[data-live][data-plane="line"] .energy-derivation-rail { display:none }
+  #argument[data-live][data-plane="line"] .inline-math { white-space:nowrap }
+  #reading #argument[data-live][data-plane="line"] .cue {
+    text-shadow:0 0 2px var(--paper),0 0 3px var(--paper);
+  }
+  #reading #argument[data-live][data-plane="line"] [data-derivation-handle] {
+    height:var(--line-height);
+    opacity:1;
+    z-index:1;
+    cursor:ns-resize;
+  }
+  #reading #argument[data-live][data-plane="line"] [data-derivation-handle] span {
+    width:1px; height:100%; background:var(--line-color);
+    border:none; border-radius:0; outline:none; transform:none;
+  }
+  #reading #argument[data-live][data-plane="line"] [data-derivation-handle] span::before {display:none}
+  #reading #argument[data-live][data-plane="line"] [data-derivation-handle]:focus-visible {
+    outline:1px solid var(--focus); outline-offset:-.25rem;
+  }
+  #reading #argument[data-live][data-plane="line"][data-marker="fill"] [data-derivation-handle] span {
+    background:linear-gradient(to top,var(--line-color) var(--completion,0%),var(--idle-rail) 0);
+  }
+  #reading #argument[data-live][data-plane="line"][data-marker="point"] [data-derivation-handle]::after {
+    content:""; position:absolute; right:50%;
+    font-size:var(--expression);
+    top:calc(50% + var(--baseline-offset));
+    transform:translateY(-50%); width:.38em; height:.45em;
+    clip-path:polygon(0 0,100% 50%,0 100%); background:var(--line-color);
+  }
 }

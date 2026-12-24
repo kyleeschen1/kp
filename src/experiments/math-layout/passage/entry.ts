@@ -41,6 +41,7 @@ let geometry:Geometry;
 const paper=pagePosition();
 const stageHeight=Math.max(...plan.states.map(({box})=>box.rise+box.depth));
 root.style.setProperty("--box-height",String(stageHeight));
+root.style.setProperty("--envelope",String(plan.rise+plan.depth+plan.excursion));
 root.style.setProperty("--excursion",String(plan.excursion));
 root.style.setProperty("--box-width",String(plan.width));
 let last:Position|undefined;
@@ -56,6 +57,13 @@ function measure(){
   if(!suspended&&last)last=paper.reflow(geometry,next,last);
   geometry=next;
   const {centers,top,spans}=geometry;
+  const radius=spans[0]!.fixed?.radius;
+  if(radius){
+    root.style.setProperty("--line-height",2*radius+"px");
+    // Bias spare room toward the raised branch. Keep the baseline fixed
+    // and closer to the line center even when only one row is visible.
+    root.style.setProperty("--baseline-offset","max(0px, calc(.5em * var(--excursion) - .75px * var(--t-padding) * var(--t-size)))");
+  }
   const first=spans[0]!.fixed?.railStart??spans[0]!.start;
   rail.style.top=(first-top)+"px";
   rail.style.height=((spans.at(-1)!.fixed?.railEnd??spans.at(-1)!.end)-first)+"px";
@@ -83,14 +91,17 @@ function paint({move,travel,progress:preserved}:Position){
   if(root.dataset["at"]!==String(position)||underlay.hasAttribute("data-continuous")!==Boolean(flow))
     inspectionState?.releaseWork();
   const offset=s.fixed?0:(page?plan.balance(position):0)+offsets[move]!+(offsets[move+1]!-offsets[move]!)*smooth(progress);
-  underlay.style.setProperty("--position",`calc(${(page?.y??line)-top}px + ${offset}em)`);
+  underlay.style.setProperty("--position",`calc(${(page?.y??line)-top}px + ${s.fixed?.radius?"var(--baseline-offset)":offset+"em"})`);
   underlay.style.setProperty("--visibility",String(visibility));
   underlay.toggleAttribute("data-present",visibility>0);
   const distance=Math.min(y-s.start,s.end-y)/s.em;
   underlay.style.setProperty("--emphasis",(flow?.notice??smooth(distance/2))*100+"%");
   if(flow){
     foreground.paint(flow,travel,move);
-    if(s.crossing==="lit")root.style.setProperty("--arrow-ink",String(1-flow.crossing));
+    if(s.fixed?.radius){
+      root.style.setProperty("--contact",flow.crossing*100+"%");
+      root.style.setProperty("--completion",progress*100+"%");
+    }else if(s.crossing==="lit")root.style.setProperty("--arrow-ink",String(1-flow.crossing));
     if(s.crossing==="quiet")root.style.setProperty("--pointer-prose",flow.crossing*100+"%");
     if(s.crossing==="prose")root.style.setProperty("--beside-text",String(flow.beside));
     underlay.style.setProperty("--passing",String(flow.crossing));

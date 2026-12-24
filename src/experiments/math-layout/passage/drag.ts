@@ -49,7 +49,7 @@ export function grip(root:HTMLElement,rail:HTMLElement,g:()=>Geometry,current:()
   handle.addEventListener("pointerdown",start);
   rail.addEventListener("pointerdown",start);
   handle.addEventListener("pointermove",e=>{
-    if(drag?.pointer===e.pointerId)edge.update(e.clientY);
+    if(drag?.pointer===e.pointerId)move(e.clientY);
   });
   for(const event of ["pointercancel","lostpointercapture","pointerup"] as const)
     handle.addEventListener(event,e=>{if(drag?.pointer===e.pointerId)cancel();});

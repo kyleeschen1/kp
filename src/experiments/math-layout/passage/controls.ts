@@ -11,7 +11,8 @@ const settings=`<button type="button" id="reverse">Reverse</button>
 <details id="options"><summary>Reading</summary>
 <div class="choices">
   <div id="playback">
-    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option><option value="quiet">Quiet rail</option><option value="lit">Illuminated</option><option value="anticipate">Stage · read ahead</option><option value="front">Stage in front</option><option value="back">Prose in front</option></select></label>
+    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option><option value="quiet">Quiet rail</option><option value="lit">Illuminated</option><option value="anticipate">Stage · read ahead</option><option value="front">Stage in front</option><option value="back">Prose in front</option><option value="line">Fixed line</option></select></label>
+    <label id="marker-setting">Line style <select id="marker"><option value="plain">Plain</option><option value="fill">Progress</option><option value="point">Triangle</option></select></label>
     <label>Play speed <select id="rate">${[.5,1,1.5,2].map(r=>`<option value="${r}">${r}×</option>`).join("")}</select></label>
     ${["Use the input twice","Replace both calls"].map((name,i)=>`<label>${name}
       <select id="distance-${i}" aria-label="Scroll length · ${name}">${distances.map(x=>`<option>${x}</option>`).join("")}</select>
@@ -42,12 +43,17 @@ export function controls(reader:Reader){
   select(rate,"1");
   const stage=nav.querySelector<HTMLSelectElement>("#stage")!;
   select(stage,"under");
+  const marker=nav.querySelector<HTMLSelectElement>("#marker")!;
+  select(marker,"plain");
+  marker.onchange=()=>{root.dataset["marker"]=marker.value;link();};
   const solid=matchMedia("(forced-colors: active), (prefers-reduced-transparency: reduce), (prefers-contrast: more)");
   let requested=stage.value;
   function setStage(){
     stage.disabled=solid.matches;
     stage.value=solid.matches?"under":requested;
-    const fixed=["anticipate","front","back"].includes(stage.value);
+    menu.querySelector<HTMLElement>("#marker-setting")!.hidden=stage.value!=="line";
+    root.dataset["marker"]=marker.value;
+    const fixed=["anticipate","front","back","line"].includes(stage.value);
     if(fixed)root.dataset["plane"]=stage.value;
     else delete root.dataset["plane"];
     root.dataset["stage"]=fixed?"lit":stage.value;
@@ -70,6 +76,7 @@ export function controls(reader:Reader){
     const at=current();
     writePosition(url,g(),at,passages[at.move]!.id);
     for(const field of menu.querySelectorAll<HTMLSelectElement>("select"))url.searchParams.set(field.id,field.value);
+    if(stage.value!=="line")url.searchParams.delete("marker");
     tuner.write(url);
     permalink.href=url.href;
   }
@@ -150,7 +157,7 @@ export function controls(reader:Reader){
       if(fine){show(atTime(g(),timeOf(g(),at)+(forward?30:-30)));return;}
       const y=heightOf(g(),at);
       const lines=k==="ArrowLeft"||k==="ArrowRight"?
-        g().spans.flatMap(s=>[s.start+s.lead,s.start+s.clear]):g().centers;
+        g().spans.flatMap(s=>s.fixed?.radius?[s.fixed.top-s.fixed.radius,s.fixed.bottom+s.fixed.radius]:[s.start+s.lead,s.start+s.clear]):g().centers;
       const next=forward?lines.find(c=>c>y+.51):[...lines].reverse().find(c=>c<y-.51);
       if(next!==undefined)show(atHeight(g(),next));
       return;

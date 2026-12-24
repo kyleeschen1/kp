@@ -43,6 +43,7 @@ const timing={
   gain:["Drag sensitivity",1,.25,4,.05,"×"]
 } as const;
 const depth={
+  padding:["Stage padding",.48,0,2,.02,"em"],
   align:["Center alignment",0,0,100,1,"%"],
   indent:["Stage indent",2,0,5,.1,"em"],
   preview:["Read ahead",3.2,1,5,.1,"em"],
@@ -79,7 +80,7 @@ export type Values=Record<keyof typeof ranges,number>&Record<keyof typeof colors
 export function palette(values:readonly string[]){
   return Object.fromEntries(Object.keys(colors).map((key,i)=>[key,values[i]!]));
 }
-export type Paper="dark"|"light"|"desk";
+export type Paper="dark"|"light"|"desk"|"line";
 export function settings(raw:string|null,quiet=false,paper?:Paper):Values{
   let source:unknown;
   try{source=JSON.parse(raw??"{}");}catch{source={};}
@@ -92,13 +93,15 @@ export function settings(raw:string|null,quiet=false,paper?:Paper):Values{
   if(paper)Object.assign(style,{inset:1.05,inner:1.5,outer:.4,focus:.72,ends:.16});
   if(paper==="desk")Object.assign(style,{width:24,size:20,scale:1.4,height:5.8,above:1.75,below:1.75,
     inset:.9,prepare:1550,focus:1.15,illumination:0,railGlow:0,land:100,restMs:650});
+  if(paper==="line")Object.assign(style,{width:24,size:20,scale:1.35,height:4.3,above:2.2,below:2.2,
+    inset:.9,prepare:1200,land:800,focus:1.45,shadow:97,illumination:0,railGlow:0,railInk:89});
   const result:Record<string,unknown>={linked,roman:choice("roman"),triangle:choice("triangle")};
   for(const [key,[,base,min,max,step]] of Object.entries(ranges)){
     const n=get(linked&&key==="below"?"above":key);
     result[key]=typeof n==="number"&&Number.isFinite(n)?
       Number((min+step*Math.round((Math.min(max,Math.max(min,n))-min)/step)).toFixed(4)):style[key]??base;
   }
-  for(const [key,base] of Object.entries(palette(paper==="desk"?["#ffffff","#85848b","#e9c58c","#ab9377","#fff0cb"]:paper==="dark"?palettes["Dark manuscript"]:paper==="light"?palettes["Luminous paper"]:quiet?palettes.Oxford:palettes["Ink and graphite"]))){
+  for(const [key,base] of Object.entries(palette(paper==="desk"?["#ffffff","#85848b","#e9c58c","#ab9377","#fff0cb"]:paper==="dark"||paper==="line"?palettes["Dark manuscript"]:paper==="light"?palettes["Luminous paper"]:quiet?palettes.Oxford:palettes["Ink and graphite"]))){
     const ink=get(key);
     result[key]=typeof ink==="string"&&/^#[0-9a-f]{6}$/i.test(ink)?ink:base;
   }
