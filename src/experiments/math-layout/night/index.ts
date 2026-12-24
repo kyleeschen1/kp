@@ -55,6 +55,9 @@ const studies: readonly Study[] = [
   { id: "prepared-player", group: "Playback · Case 01", title: "What does the player need?",
     question: "Play the same fraction from a saved layout or build it in the browser. Compare the work in each case.",
     path: "prepared.html" },
+  { id: "syntax-to-code", group: "JavaScript · Extract a name", title: "Where did the multiplication go?",
+    question: "Move price × quantity into its own declaration. Follow the addition when the code wraps and see where the new name is read.",
+    open: () => import("./syntax-to-code.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

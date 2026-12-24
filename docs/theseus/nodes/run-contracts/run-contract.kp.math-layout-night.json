@@ -138,7 +138,8 @@
     {
       "id": "syntax-to-code",
       "title": "Follow a pure extraction through a new line",
-      "status": "planned"
+      "summary": "Review night.html?view=syntax-to-code&at=500 at 24 columns and four spaces. Inspect the lift, separate declaration and use, and guarded scope examples.",
+      "status": "complete"
     },
     {
       "id": "enclosures",

@@ -620,11 +620,60 @@
       "scope": "prepared-player",
       "checkedAt": "2026-12-24T03:54:01.728Z",
       "notes": "3 passed. Prepared payload 830 bytes gzip, total 61515 versus live control 80950 gzip bytes in the sampled build. No geometry calls across 15 traps. Allocations, layer counts, writes and 161 frame samples reported separately from Chromium rendering work. Original endpoints and both comparison engines rechecked. Vite now passes the installed MathJax classic script through unchanged."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "syntax-to-code",
+      "checkedAt": "2026-12-24T03:57:57.575Z",
+      "notes": "The unwrapped target at 34 columns revealed subtotal before the trailing addition had cleared its destination. Move the addition to the destination column before raising it."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "syntax-to-code",
+      "checkedAt": "2026-12-24T03:59:11.459Z",
+      "notes": "41 passed. Compiler frontend confirmed two direct-number snippets. KP source projection and lexical stream preserve original multiplication and trailing tokens. Positions checked through mixed wraps, 320 and 365 pixel phone crossing, keyboard, reverse and disposal. Full typecheck and app build passed with large app chunk warnings."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "syntax-to-code",
+      "checkedAt": "2026-12-24T03:59:12.291Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"pure extraction keeps\"",
+      "status": "passed",
+      "scope": "syntax-to-code",
+      "checkedAt": "2026-12-24T03:59:12.854Z",
+      "notes": "1 passed. Compiler frontend confirmed two direct-number snippets. KP source projection and lexical stream preserve original multiplication and trailing tokens. Positions checked through mixed wraps, 320 and 365 pixel phone crossing, keyboard, reverse and disposal. Full typecheck and app build passed with large app chunk warnings."
+    },
+    {
+      "command": "npm run test:typescript-refactor",
+      "status": "passed",
+      "scope": "syntax-to-code",
+      "checkedAt": "2026-12-24T03:59:13.393Z",
+      "notes": "117 passed. Compiler frontend confirmed two direct-number snippets. KP source projection and lexical stream preserve original multiplication and trailing tokens. Positions checked through mixed wraps, 320 and 365 pixel phone crossing, keyboard, reverse and disposal. Full typecheck and app build passed with large app chunk warnings."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "syntax-to-code",
+      "checkedAt": "2026-12-24T03:59:13.988Z",
+      "notes": "Compiler frontend confirmed two direct-number snippets. KP source projection and lexical stream preserve original multiplication and trailing tokens. Positions checked through mixed wraps, 320 and 365 pixel phone crossing, keyboard, reverse and disposal. Full typecheck and app build passed with large app chunk warnings."
+    },
+    {
+      "command": "npm run build:bundle",
+      "status": "passed",
+      "scope": "syntax-to-code",
+      "checkedAt": "2026-12-24T03:59:14.541Z",
+      "notes": "Compiler frontend confirmed two direct-number snippets. KP source projection and lexical stream preserve original multiplication and trailing tokens. Positions checked through mixed wraps, 320 and 365 pixel phone crossing, keyboard, reverse and disposal. Full typecheck and app build passed with large app chunk warnings."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "prepared-player. Compare prepared.html?at=910 to prepared.html?mode=relayout&at=910. Same SVG without setup modules. Consult 2026-12-24-math-layout-measurements.md for matched byte counts and limits."
+    "summary": "syntax-to-code. Review night.html?view=syntax-to-code&at=500 at 24 columns and four spaces. Inspect the lift, separate declaration and use, and guarded scope examples."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
