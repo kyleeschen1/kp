@@ -10,7 +10,7 @@ export type RightFence = ")" | "]" | "}" | "⌋" | "⌉" | "|" | "∥" | "⟩" |
 export type Notation =
   | string
   | { occurrence: string; glyph: string }
-  | { part: string; notation: Notation }
+  | { part: string; instance?: string; notation: Notation }
   | { row: Notation[] }
   | { numerator: Notation; denominator: Notation }
   | { base: Notation; sup?: Notation; sub?: Notation }

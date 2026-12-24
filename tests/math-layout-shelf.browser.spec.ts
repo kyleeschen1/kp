@@ -1,0 +1,41 @@
+import { test,expect } from "@playwright/test";
+import { lesson,capture } from "./math-layout-course.ts";
+
+test("shelf role links reach a definition, return to its exact parent and connect the moving lesson",async({page},info)=>{
+  const root=await lesson(page,"shelf");
+  await root.locator('#forms [data-symbol="k"]').click();
+  await expect(root.locator('#forms .chosen[data-symbol="U"]')).toHaveCount(1);
+  await capture(page,info,"energy-shelf");
+  await root.locator("#detail a").click();
+  await expect(root.locator("#term")).toContainText("stored");
+  await root.locator("#detail a").click();
+  await expect(root.locator("#term")).toHaveText("Displacement");
+  await root.locator('#uses a[href*="spring.elastic"]').click();
+  await expect(root.locator('[data-role="x"]')).toHaveAttribute("aria-pressed","true");
+  await root.locator('#uses a[href*="spring.energy"]').click();
+  await expect(root.locator('[data-role="stored"]')).toHaveAttribute("aria-pressed","true");
+  await root.locator('#passages a[href*="role=E"]').click();
+  await expect(root.locator("#definition-title")).toContainText("Mechanical energy");
+  await root.locator("#definition-entry").click();
+  await expect(root.locator("#term")).toHaveText("Mechanical energy");
+  await root.locator("#passages").getByText("Inspect both terms").click();
+  await root.locator("#entry").click();
+  await expect(root.locator("#term")).toContainText("moving mass");
+});
+test("shelf search and prerequisite links work at phone width",async({page},info)=>{
+  const root=await lesson(page,"shelf",390);
+  await root.locator("input").fill("nothing here");
+  await expect(root.locator("form button")).toBeDisabled();
+  await root.locator("input").fill("Hessian");
+  await root.locator("form button").click();
+  await expect(root.locator("#term")).toContainText("Hessian");
+  await root.locator('[data-role="diagonal"]').click();
+  await root.locator("#visit").click();
+  await expect(root.locator('[data-role="diagonal"]')).toHaveAttribute("aria-pressed","true");
+  expect(await root.locator(".study-math").evaluateAll(items=>items.every(i=>i.scrollWidth<=i.clientWidth))).toBe(true);
+  await capture(page,info,"hessian-shelf");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await root.locator('#needs a[href*="matrix.product"]').click();
+  await root.locator('#uses a[href*="derivative.hessian"]').click();
+  await expect(root.locator("#term")).toContainText("Hessian");
+});

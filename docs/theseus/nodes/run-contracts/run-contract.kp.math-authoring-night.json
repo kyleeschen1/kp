@@ -162,7 +162,8 @@
     {
       "id": "shelf",
       "title": "Locate a definition and its uses",
-      "status": "planned"
+      "summary": "Review course.html?view=shelf. Follow U to displacement and return to its exact parent. Compare both readings of the Hessian.",
+      "status": "complete"
     },
     {
       "id": "factor",

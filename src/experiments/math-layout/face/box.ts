@@ -44,12 +44,12 @@ export function scaleBox(box:Box,k:number):Box{
     marks:box.marks.map(m=>({...m,x:m.x*k,y:m.y*k,size:m.size*k}))};
 }
 
-export function annotate(box:Box,role:string,path:string,exact=false):Box{
-  if(!role.trim()||role.includes("::"))throw new LayoutGap(path,"Name this role without ::.");
+export function annotate(box:Box,role:string,path:string,exact=false,instance=role):Box{
+  if([role,instance].some(label=>!label.trim()||label.includes("::")))throw new LayoutGap(path,"Name this role without ::.");
   return {...box,marks:box.marks.map(m=>{
     // A mark may belong to several teaching objects. Its innermost
     // explicit occurrence survives an outer grouping or reparenting.
-    const occurrence=m.roles.length?m.occurrence:exact?role:role+"::"+m.id.slice(path.length);
+    const occurrence=m.roles.length?m.occurrence:exact?instance:instance+"::"+m.id.slice(path.length);
     return {...m,occurrence,roles:[...m.roles,role]};
   })};
 }

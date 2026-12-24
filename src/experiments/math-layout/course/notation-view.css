@@ -1,0 +1,5 @@
+.study-math {font-size:1.625rem;padding:18px 10px;text-align:center}
+.study-math .math-reader {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.study-math path.chosen {color:var(--accent)}
+.study-math.interactive path[data-concept] {pointer-events:bounding-box;cursor:pointer}
+@media(forced-colors:active){.study-math path.chosen{fill:Highlight}}

@@ -1,3 +1,4 @@
+import { shelfUrl } from "./catalog.ts";
 import { LayoutGap } from "../layout-values.ts";
 import { number, button } from "../night/dom.ts";
 import { levels,levelFrom,skills,explanations,available,type Section } from "./levels.ts";
@@ -25,7 +26,7 @@ export function springReading(lab:HTMLElement,search:URLSearchParams,signal:Abor
     <p>Measure from the relaxed position. Assume an ideal spring on a frictionless track with no outside push after release.</p>
     <div class="notation-help">
       <div class="controls" id="choose-role"></div>
-      <p id="definition-title"></p><p id="definition-meaning"></p><p id="definition-links" class="note"></p>
+      <p id="definition-title"></p><p id="definition-meaning"></p><p id="definition-links" class="note"></p><a id="definition-entry" class="note">Open the definition and its uses</a>
     </div>
     <div id="sections"></div>
     <details><summary>What does this reading assume?</summary><p id="known"></p><ul id="missing"></ul></details>`;
@@ -43,6 +44,10 @@ export function springReading(lab:HTMLElement,search:URLSearchParams,signal:Abor
     for(const graph of lab.querySelectorAll<HTMLElement>("[data-trace]"))
       graph.classList.toggle("inspecting",!help.hidden&&graph.dataset["trace"]===role);
     at("#definition-meaning").textContent=dictionary[role][3];
+    const entries:Partial<Record<SymbolName,string>>={k:"spring.k",x:"spring.x",m:"spring.m",v:"spring.v",F:"spring.force",E:"spring.energy",a:"spring.equation"};
+    const id=entries[role];
+    at("#definition-entry").hidden=!id;
+    if(id)at("#definition-entry").setAttribute("href",shelfUrl(id));
     const related=[...readings.keys()].filter(id=>panel.querySelector(`[data-section="${id}"] [data-symbol="${role}"]`));
     at("#definition-links").textContent="Appears in "+related.map(id=>explanations[id].name).join(" · ")+".";
     if(help.hidden)search.delete("role");else search.set("role",role);

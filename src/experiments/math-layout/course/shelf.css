@@ -1,0 +1,16 @@
+@media(max-width:425px){.shelf .study-math{font-size:1.375rem;padding-inline:4px}}
+.shelf input {font:inherit;color:inherit;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:6px 9px;font-size:var(--label);cursor:text}
+.shelf input,.shelf select {min-width:0;max-width:100%}
+.shelf #visit {margin-left:auto}
+.shelf article,.shelf #forms {margin-top:24px}
+.shelf #forms {align-items:stretch}
+.shelf #forms section {display:flex;flex-direction:column;align-items:stretch;text-align:center}
+.shelf .study-math {margin-block:auto}
+.shelf h3,.shelf h2 {margin-bottom:8px}
+.shelf #roles {margin-block:14px 10px}
+.shelf #needs p+p,.shelf #uses p+p {margin-top:8px}
+.shelf #passages {gap:8px 22px;align-items:flex-start;flex-direction:column}
+.shelf #uses:not(:empty)+#passages {margin-top:10px}
+.shelf pre {white-space:pre-wrap;overflow-wrap:anywhere}
+.shelf form,.shelf #passages {font-size:var(--label)}
+@media(max-width:760px){.shelf #visit{margin-left:0}.shelf #forms{gap:6px}}

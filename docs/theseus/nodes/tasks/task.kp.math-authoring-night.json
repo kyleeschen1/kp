@@ -556,11 +556,46 @@
       "scope": "macros",
       "checkedAt": "2026-12-24T07:10:41.941Z",
       "notes": "2 passed. The direct spring energy objects match macro, name, alias and written forms structurally. Cross selection, repair preservation, narrow display, restored selection and bound names checked. No general macro programming."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "shelf",
+      "checkedAt": "2026-12-24T07:15:34.854Z",
+      "notes": "Repeated x factors and paired Hessian entries share a role but need separate addressable positions. Add explicit occurrence names for repeated roles and assert identical addresses still fail."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"shelf role|shelf search|inspect a semantic macro|one clock connects\"",
+      "status": "failed",
+      "scope": "shelf",
+      "checkedAt": "2026-12-24T07:15:35.775Z",
+      "notes": "Repeated x factors and paired Hessian entries share a role but need separate addressable positions. Add explicit occurrence names for repeated roles and assert identical addresses still fail."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "shelf",
+      "checkedAt": "2026-12-24T07:16:23.229Z",
+      "notes": "132 passed. 17 objects with two forms each. Every role has ink in both forms. Checked reverse links, dependency closure, distinct occurrences, phone-width Hessian, spring, macro and accessible paths. Library is local and illustrative."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "shelf",
+      "checkedAt": "2026-12-24T07:16:24.022Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"shelf role|shelf search|inspect a semantic macro|one clock connects\"",
+      "status": "passed",
+      "scope": "shelf",
+      "checkedAt": "2026-12-24T07:16:24.566Z",
+      "notes": "5 passed. 17 objects with two forms each. Every role has ink in both forms. Checked reverse links, dependency closure, distinct occurrences, phone-width Hessian, spring, macro and accessible paths. Library is local and illustrative."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "macros. Review course.html?view=macros&case=alias. Click x on the right to locate s in the input, then compare a still open application."
+    "summary": "shelf. Review course.html?view=shelf. Follow U to displacement and return to its exact parent. Compare both readings of the Hessian."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

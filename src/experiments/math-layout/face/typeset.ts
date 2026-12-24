@@ -65,7 +65,7 @@ function compose(n:Notation,path:string,ctx:Context):Box{
   const child=(key:string,item:Notation,c=ctx)=>
     scaleBox(compose(item,path+"."+key,c),size(c)/size(ctx));
   if(typeof n==="string")return sequence([n],path,ctx);
-  if("part" in n)return annotate(child("part",n.notation),n.part,path);
+  if("part" in n)return annotate(child("part",n.notation),n.part,path,false,n.instance);
   if("glyph" in n){
     const single=glyphBox(path,n.glyph,lookup(n.glyph,path,level),level);
     return annotate(single,n.occurrence,path,true);

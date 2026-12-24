@@ -1,3 +1,4 @@
+import { shelfUrl } from "./catalog.ts";
 import { tex,type Notation } from "../cases.ts";
 import { LayoutGap } from "../layout-values.ts";
 import { drawBox } from "../face/paint.ts";
@@ -42,7 +43,7 @@ export function mount(root:HTMLElement){
     </div>
     <div class="line">
       <div id="parts" class="controls"></div>
-      <p id="role" aria-live="polite"></p><p id="origin" class="note"></p>
+      <p id="role" aria-live="polite"></p><p id="origin" class="note"></p><a class="note" id="entry" hidden>Open the definition and its uses</a>
       <p id="notes"></p>
     </div>
     <details class="line"><summary>Expanded LaTeX and operations</summary>
@@ -110,6 +111,7 @@ export function mount(root:HTMLElement){
       if(choice.value==="own")url.set("source",source);else url.set("case",choice.value);
       selectPart=(i,focus=false)=>{
         const link=r.links[i];
+        at("entry").hidden=true;
         if(link){
           const {at:span,object,detail}=link;
           const related=r.links.filter(l=>l.object===object).map(l=>addressOf(l.at));
@@ -123,6 +125,10 @@ export function mount(root:HTMLElement){
           at("role").textContent=sourceText(source,span)+" · "+detail;
           at("origin").textContent=object+(span.end===span.start+1?" · Character "+span.end:" · Characters "+(span.start+1)+"–"+span.end)+" · "+
             related.length+(related.length===1?" occurrence":" occurrences");
+          if(object.startsWith("spring.")){
+            at("entry").hidden=false;
+            at("entry").setAttribute("href",shelfUrl(object));
+          }
           url.set("part",String(i));
           if(focus&&source===writing.value)writing.setSelectionRange(span.start,span.end);
         }else{

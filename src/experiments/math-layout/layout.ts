@@ -286,12 +286,13 @@ function compose(n: Notation, style: Style, path: string, ctx: Context): Box {
   const child = (name: string, part: Notation, target: Style = style, next = ctx) =>
     scaled(compose(part, target, path + "." + name, next), sizeAt(target, next) / sizeAt(style, ctx));
   if (typeof n !== "string" && "part" in n) {
-    if (!n.part || n.part.includes("::")) throw new LayoutGap(path, "Expected a named part without ::.");
+    const instance=n.instance??n.part;
+    if ([n.part,instance].some(label=>!label.trim()||label.includes("::"))) throw new LayoutGap(path, "Expected a named part without ::.");
     const box = compose(n.notation,style,path,ctx);
     // Inner roles take precedence. Addresses survive a move into another
     // fraction or row because they are local to the named part.
     return { ...box, marks:box.marks.map(m=>m.occurrence ? m :
-      { ...m, occurrence:n.part+"::"+m.id.slice(path.length) }) };
+      { ...m, occurrence:instance+"::"+m.id.slice(path.length) }) };
   }
   if (typeof n === "string" || "glyph" in n || "row" in n)
     return sequence(typeof n !== "string" && "row" in n ? n.row : [n], style, path, ctx);
