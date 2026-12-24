@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import {span,stageAt,type Crossing} from "../src/experiments/math-layout/passage/corridor.ts";
 import {onNewPaper,suspendPose} from "../src/experiments/math-layout/passage/position.ts";
 import {readingAt} from "../src/experiments/math-layout/passage/flow.ts";
-import {duration,timeOf,atTime,heightOf,atHeight,resume,writePosition,fromLink} from "../src/experiments/math-layout/passage/travel.ts";
+import {settings,encode} from "../src/experiments/math-layout/passage/tuning.ts";
+import {manuscript} from "../src/experiments/math-layout/passage/manuscript.ts";
+import {duration,durationOf,timeOf,atTime,heightOf,atHeight,resume,writePosition,fromLink} from "../src/experiments/math-layout/passage/travel.ts";
 
 function page(width:number,crossing:Crossing="under"){
   const band=400,top=340,centers=[380,700+width,1020+width*2];
@@ -138,4 +140,47 @@ test("a suspended question retains its manual offset independently of the operat
     assert.ok(Math.abs(heightOf(b,next.position)-next.scroll-b.band-offset*.75)<1e-8);
     assert.ok(Math.abs(timeOf(b,next.position)-t)<1e-8);
   }
+});
+
+test("a landed line has one owner in either direction, including the shared stop",()=>{
+  const g=page(100,"prose"),tune=settings(null);
+  const frame=(move:number,t:number)=>{
+    const s=g.spans[move]!;
+    return manuscript(s,move,t,s.start+t*s.length,tune);
+  };
+  for(const move of [0,1]){
+    for(let i=0;i<=100;i++){
+      const page=frame(move,i/100);
+      assert.equal(page.record(move).present,true);
+      assert.equal(page.record(move+1).present,i===100);
+      assert.equal(page.copy>0,i>0&&i<100);
+    }
+    assert.equal(frame(move,1).y,g.centers[move+1]);
+  }
+  for(const i of [0,1,2])assert.deepEqual(frame(0,1).record(i),frame(1,0).record(i));
+});
+
+test("independent preparation and landing lengths keep the short rail reversible",()=>{
+  for(const lead of [350,3000])for(const land of [100,1000]){
+    const g={...page(90,"prose"),timing:{lead,land}};
+    let prior=-1;
+    for(let t=0;t<=durationOf(g);t+=8){
+      const p=atTime(g,t);
+      assert.ok(heightOf(g,p)>prior);
+      prior=heightOf(g,p);
+      assert.ok(Math.abs(timeOf(g,p)-t)<1e-7);
+    }
+  }
+});
+
+test("saved looks are bounded and preserve independent whitespace and ink",()=>{
+  assert.deepEqual(settings("invalid"),settings(null));
+  const v=settings(JSON.stringify({above:2,below:.5,linked:false,thread:"#81003f",weight:-2,dim:600,math:"red;"}));
+  assert.equal(v.weight,200);
+  assert.equal(v.dim,100);
+  assert.equal(v.math,settings(null).math);
+  assert.equal(v.thread,"#81003f");
+  assert.equal(v.below,.5);
+  assert.deepEqual(settings(encode(v)),v);
+  assert.equal(settings('{"above":3}').below,3);
 });

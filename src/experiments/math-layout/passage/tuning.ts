@@ -1,0 +1,84 @@
+// Local to the Prose first experiment. Only these bounded values can enter
+// the geometry and the clock, including from shared links and saved slots.
+const geometry={
+  above:["Space above",1.1,.25,4,.05,"em"],
+  below:["Space below",1.1,.25,4,.05,"em"],
+  height:["Minimum stage",3.1,1.5,10,.1,"em"],
+  inset:["Rail indent",1,0,3,.05,"em"],
+  ends:["Rail end space",.3,0,1,.05,"em"],
+  offset:["Equation offset",0,-3,3,.05,"em"],
+  width:["Column width",34,24,48,1,"em"],
+  band:["Reading line",50,30,70,1,"%"]
+} as const;
+const type={
+  size:["Prose size",20,15,26,.5,"px"],
+  weight:["Prose weight",300,200,500,25,""],
+  grade:["Focus stroke",.24,0,.65,.01,"px"],
+  leading:["Line height",1.35,1.05,1.8,.05,""],
+  tracking:["Letter spacing",.012,-.03,.08,.002,"em"],
+  scale:["Equation size",1.35,.9,2,.05,"×"],
+  stroke:["Equation stroke",0,0,.9,.05,"px"]
+} as const;
+const focus={
+  saturation:["Entry saturation",100,0,160,5,"%"],
+  slide:["Entry shift",7,0,16,1,"px"],
+  sweep:["Word sweep",65,0,100,5,"%"],
+  focus:["Focus distance",1.8,0,4,.1,"em"],
+  handoff:["Emphasis transfer",90,0,100,5,"%"],
+  inactive:["Quiet prose",100,40,100,1,"%"],
+  historyInk:["Settled equations",100,40,100,1,"%"],
+  inner:["Inner halo",1.35,0,3,.05,"px"],
+  outer:["Outer feather",.4,0,1.2,.025,"em"],
+  strength:["Feather strength",92,0,100,1,"%"],
+  dim:["Stage dimming",0,0,100,1,"%"]
+} as const;
+const timing={
+  clear:["Motion clearance",.25,0,2,.05,"em"],
+  departure:["Copy separation",1.25,0,3,.05,"em"],
+  split:["Departure ease",18,0,30,1,"%"],
+  prepare:["Preparation",1350,350,3000,50,"ms"],
+  land:["Landing",440,100,1000,20,"ms"],
+  speed:["Play speed",1,.25,3,.05,"×"],
+  gain:["Drag sensitivity",1,.25,4,.05,"×"]
+} as const;
+export const groups=[["Spacing",geometry],["Type",type],["Focus & feather",focus],["Motion",timing]] as const;
+export const ranges={...geometry,...type,...focus,...timing};
+export const colors={voice:"Active prose",quiet:"Quiet prose",math:"Math ink",rest:"Settled equations",thread:"Rail & input"};
+export const palettes={
+  "Ink and graphite":["#203550","#596879","#272727","#54555b","#214d87"],
+  "Manuscript":["#704534","#786055","#17283d","#475a70","#99431c"],
+  "Technical":["#222222","#63656b","#254da0","#455e8b","#973515"],
+  "Burgundy":["#802d40","#775c65","#30343a","#585860","#a12d47"],
+  "Slate":["#405f78","#5e6c79","#171717","#505159","#1b598a"]
+} as const;
+export type Values=Record<keyof typeof ranges,number>&Record<keyof typeof colors,string>&{linked:boolean};
+export function palette(values:readonly string[]){
+  return Object.fromEntries(Object.keys(colors).map((key,i)=>[key,values[i]!]));
+}
+export function settings(raw:string|null):Values{
+  let source:unknown;
+  try{source=JSON.parse(raw??"{}");}catch{source={};}
+  const get=(key:string):unknown=>source&&typeof source==="object"&&Object.hasOwn(source,key)?Reflect.get(source,key):undefined;
+  const linked=get("linked")!==false;
+  const result:Record<string,unknown>={linked};
+  for(const [key,[,base,min,max,step]] of Object.entries(ranges)){
+    const n=get(linked&&key==="below"?"above":key);
+    result[key]=typeof n==="number"&&Number.isFinite(n)?
+      Number((min+step*Math.round((Math.min(max,Math.max(min,n))-min)/step)).toFixed(4)):base;
+  }
+  for(const [key,base] of Object.entries(palette(palettes["Ink and graphite"]))){
+    const ink=get(key);
+    result[key]=typeof ink==="string"&&/^#[0-9a-f]{6}$/i.test(ink)?ink:base;
+  }
+  if(!complete(result))throw new Error("Incomplete layout controls");
+  return result;
+}
+function complete(v:Record<string,unknown>):v is Values{
+  return typeof v["linked"]==="boolean"&&Object.keys(ranges).every(k=>Number.isFinite(v[k]))&&
+    Object.keys(colors).every(k=>typeof v[k]==="string");
+}
+export function encode(values:Values){
+  const defaults=settings(null);
+  return JSON.stringify(Object.fromEntries(Object.entries(values).filter(([key,value])=>
+    value!==Reflect.get(defaults,key)||key==="below"&&!values.linked)));
+}

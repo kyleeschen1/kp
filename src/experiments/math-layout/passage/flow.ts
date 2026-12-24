@@ -4,7 +4,7 @@ const during=(p:number,start:number,end:number)=>smooth((p-start)/(end-start));
 
 // The new passage receives attention from the preceding one. It stays
 // current across the printed stop until the next sentence actually enters.
-export function readingAt(spans:readonly Span[],move:number,travel:number,progress=stageAt(spans[move]!,travel).progress){
+export function readingAt(spans:readonly Span[],move:number,travel:number,progress=stageAt(spans[move]!,travel).progress,focus=1){
   const s=spans[move]!;
   // The words enter at a physical edge. After that, follow the operation
   // so moving the paper faster never releases the input mid-substitution.
@@ -12,7 +12,8 @@ export function readingAt(spans:readonly Span[],move:number,travel:number,progre
   const p=travel<=s.begin?lead*(travel-s.enter)/(s.begin-s.enter):
     travel<s.finish?lead+(1-lead-settle)*progress:1-settle*(1-travel)/(1-s.finish);
   const prose=s.crossing==="prose";
-  const rail=during(p,0,prose ? .085 : .135),text=prose?rail:during(p,.035,.185);
+  const entry=Math.min(.22,Math.max(.001,lead*focus*s.em/((s.begin-s.enter)*s.length)));
+  const rail=during(p,0,prose?entry:.135),text=prose?during(p,0,entry*1.6):during(p,.035,.185);
   const last=move===spans.length-1;
   const release=last?during(p,.875,1):0;
   const passages=spans.map((_,i)=>{
@@ -20,12 +21,12 @@ export function readingAt(spans:readonly Span[],move:number,travel:number,progre
     if(i===move-1)return {rail:1-rail,text:1-text};
     return {rail:0,text:0};
   });
-  const notice=during(p,.10,.26)*(1-during(p,.755,.905));
+  const notice=during(p,prose ? .04 : .10,prose ? .19 : .26)*(1-during(p,.755,.905));
   const distance=travel*s.length;
   // Stay above the words until the rising branch has come back down.
   const feather=s.crossing==="feather";
   const beside=during(distance,s.lead-1.15*s.em,s.lead-.55*s.em)*
-    (1-during(distance,s.clear+.5*s.em,s.clear+s.below));
+    (1-during(distance,s.clear+Math.min(.5*s.em,s.below*.5),s.clear+s.below));
   const crossing=prose?rail*(1-during(distance,s.clear,s.clear+s.below)):feather?during(distance,s.lead-1.65*s.em,s.lead+.25*s.em)*
     (1-during(progress,.68,.96)):during(distance,s.lead-1.35*s.em,s.lead+.35*s.em)*
     (1-during(distance,s.clear-.25*s.em,s.clear+1.45*s.em));
@@ -43,23 +44,27 @@ export function readingRail(rail:HTMLElement,passages:HTMLElement[]){
     return {passage,line};
   });
   return {
-    measure(spans:Span[]){
+    measure(spans:Span[],ends:number){
       sections.forEach(({line},i)=>{
         const s=spans[i]!,next=spans[i+1];
         // A prose rail belongs to the space after this paragraph. Leave
         // the actual lines free to select and their links free to click.
         const prose=s.crossing==="prose";
-        const top=prose?s.start+s.clear+.28*s.em:s.start;
-        const bottom=prose&&next?s.end+next.lead-.28*s.em:s.end;
+        const top=prose?s.start+s.clear+Math.min(ends*s.em,(s.length-s.clear)*.85):s.start;
+        const bottom=prose&&next?s.end+next.lead-Math.min(ends*s.em,next.lead*.85):s.end;
         line.style.top=(top-spans[0]!.start)+"px";
-        line.style.height=(bottom-top)+"px";
+        line.style.height=Math.max(1,bottom-top)+"px";
       });
     },
-    paint(frame:ReturnType<typeof readingAt>){
+    paint(frame:ReturnType<typeof readingAt>,travel:number,move:number){
       sections.forEach(({passage,line},i)=>{
         const {text,rail}=frame.passages[i]!;
         passage.style.setProperty("--reading-ink",text*100+"%");
         line.style.setProperty("--rail-ink",rail*100+"%");
+        if(frame.prose){
+          passage.style.setProperty("--arrival",String(text));
+          line.style.setProperty("--advance",(i===move?travel:i<move?1:0)*100+"%");
+        }
         line.style.opacity=frame.prose?"1":String(rail);
       });
     }

@@ -12,12 +12,14 @@ import {outline} from "./outline.ts";
 import {inspection} from "./inspection.ts";
 import {editions} from "./editions.ts";
 import {initialInput,type TestInput} from "./definition.ts";
+import {manuscript,wordOrder} from "./manuscript.ts";
 import {revision} from "./source.ts";
 
 const root=document.querySelector<HTMLElement>("#argument")!;
 const records=Array.from(root.querySelectorAll<HTMLElement>("[data-state]"));
 const statements=records.map(el=>el.querySelector<HTMLElement>(".statement")!);
 const passages=Array.from(root.querySelectorAll<HTMLElement>("[data-move]"));
+passages.forEach(wordOrder);
 const proof=orders.fg.proof;
 const plan=workingPlan();
 const underlay=document.createElement("div");
@@ -36,18 +38,22 @@ root.dataset["railRefinement"]="true";
 let geometry:Geometry;
 const paper=pagePosition();
 const stageHeight=Math.max(...plan.states.map(({box})=>box.rise+box.depth));
+root.style.setProperty("--box-height",String(stageHeight));
+root.style.setProperty("--excursion",String(plan.excursion));
+root.style.setProperty("--box-width",String(plan.width));
 let last:Position|undefined;
 let suspended=false;
 
 function measure(){
-  const next=pageGeometry(root,records,passages,underlay,stageHeight);
+  const tune=nav.tuner.values();
+  const next=pageGeometry(root,records,passages,underlay,stageHeight,tune);
   // A second invalidation may arrive before the coordinator paints.
   if(!suspended&&last)last=paper.reflow(geometry,next,last);
   geometry=next;
   const {centers,top,spans}=geometry;
   rail.style.top=(centers[0]!-top)+"px";
   rail.style.height=(centers.at(-1)!-centers[0]!)+"px";
-  foreground.measure(spans);
+  foreground.measure(spans,tune.ends);
   stops.forEach((stop,i)=>stop.style.top=(centers[i]!-centers[0]!)+"px");
   return spans.map(({corridor},i)=>({id:String(i),passageId:passages[i]!.id,blockId:records[i]!.id,
     corridor,anchor:records[i]!}));
@@ -57,8 +63,11 @@ const offsets=plan.states.map(({box})=>(box.rise-box.depth-plan.rise+plan.depth)
 function paint({move,travel,progress:preserved}:Position){
   const {spans,top,centers}=geometry,s=spans[move]!;
   const {progress:projected,phase,visibility:original,y}=stageAt(s,travel);
-  const flow=s.continuous?readingAt(spans,move,travel,projected):undefined;
-  const visibility=flow?Number(flow.working):original;
+  const tune=nav.tuner.values();
+  const flow=s.continuous?readingAt(spans,move,travel,projected,tune.focus):undefined;
+  const line=flow?paper.align(geometry,y):y;
+  const page=flow?.prose?manuscript(s,move,travel,line,tune):undefined;
+  const visibility=page?page.copy:flow?Number(flow.working):original;
   // Carry the exact semantic instant over inverse projection. Round trips
   // through two different distances can drift by a floating point unit.
   const progress=preserved!==undefined&&Math.abs(preserved-projected)<1e-10?preserved:projected;
@@ -66,15 +75,14 @@ function paint({move,travel,progress:preserved}:Position){
   const position=(move+progress)/spans.length;
   if(root.dataset["at"]!==String(position)||underlay.hasAttribute("data-continuous")!==Boolean(flow))
     inspectionState?.releaseWork();
-  const offset=offsets[move]!+(offsets[move+1]!-offsets[move]!)*smooth(progress);
-  const line=flow?paper.align(geometry,y):y;
-  underlay.style.setProperty("--position",`calc(${line-top}px + ${offset}em)`);
+  const offset=(page?plan.balance(position):0)+offsets[move]!+(offsets[move+1]!-offsets[move]!)*smooth(progress);
+  underlay.style.setProperty("--position",`calc(${(page?.y??line)-top}px + ${offset}em)`);
   underlay.style.setProperty("--visibility",String(visibility));
   underlay.toggleAttribute("data-present",visibility>0);
   const distance=Math.min(y-s.start,s.end-y)/s.em;
   underlay.style.setProperty("--emphasis",(flow?.notice??smooth(distance/2))*100+"%");
   if(flow){
-    foreground.paint(flow);
+    foreground.paint(flow,travel,move);
     if(s.crossing==="prose")root.style.setProperty("--beside-text",String(flow.beside));
     underlay.style.setProperty("--passing",String(flow.crossing));
   }
@@ -84,10 +92,12 @@ function paint({move,travel,progress:preserved}:Position){
   root.dataset["travel"]=String(travel);
   ink(position,s.crossing,distance,flow?.crossing??0);
   // Give the live equation a clear line when two records approach closely.
-  const clearance=flow?.prose?Math.max(2.5,(s.length-s.clear-s.below)/s.em):1.5+s.compact;
+  const clearance=1.5+s.compact;
   records.forEach((el,i)=>{
-    const presence=(i===move||i===move+1)&&(flow?.working??(phase!=="record"))?
-      smooth(Math.abs(centers[i]!-y)/s.em-(i===move&&flow?.prose?2.5:clearance)):1;
+    const record=page?.record(i);
+    if(record)el.style.setProperty("--current",record.emphasis*100+"%");
+    const presence=record?Number(record.present):(i===move||i===move+1)&&(flow?.working??(phase!=="record"))?
+      smooth(Math.abs(centers[i]!-y)/s.em-clearance):1;
     el.toggleAttribute("data-context",!!flow&&(flow.working||i!==move+travel));
     el.style.setProperty("--presence",String(presence));
     const statement=statements[i]!;

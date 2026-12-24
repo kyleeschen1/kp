@@ -4,7 +4,7 @@ import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 
 export function grip(root:HTMLElement,rail:HTMLElement,g:()=>Geometry,current:()=>Position,
-  seek:(at:Position)=>void,step:(key:string)=>void){
+  seek:(at:Position)=>void,step:(key:string)=>void,gain:()=>number){
   const handle=document.createElement("div");
   handle.tabIndex=0;
   handle.setAttribute("role","slider");
@@ -15,20 +15,20 @@ export function grip(root:HTMLElement,rail:HTMLElement,g:()=>Geometry,current:()
   handle.dataset["derivationHandle"]="";
   handle.append(document.createElement("span"));
   root.append(handle);
-  let drag:{pointer:number;offset:number}|undefined;
+  let drag:{pointer:number;origin:number;start:number;gain:number}|undefined;
   const abort=new AbortController();
   const edge=createInspectionEdgeScroll({
     signal:abort.signal,
     bounds:()=>({top:g().centers[0]!,bottom:g().centers.at(-1)!}),
     sample:client=>{
-      if(drag)seek(atHeight(g(),window.scrollY+client-drag.offset,6));
+      if(drag)seek(atHeight(g(),drag.start+(window.scrollY+client-drag.origin)*drag.gain,6));
     }
   });
   function start(event:PointerEvent){
     if(!event.isPrimary||event.button!==0||drag)return;
     event.preventDefault();
-    drag={pointer:event.pointerId,offset:event.currentTarget===rail?0:
-      window.scrollY+event.clientY-heightOf(g(),current())};
+    const origin=window.scrollY+event.clientY;
+    drag={pointer:event.pointerId,origin,gain:gain(),start:event.currentTarget===rail?origin:heightOf(g(),current())};
     root.dataset["derivationDragging"]="true";
     handle.focus({preventScroll:true});
     handle.setPointerCapture(drag.pointer);

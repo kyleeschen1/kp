@@ -1,0 +1,166 @@
+import {colors,groups,palettes,palette,ranges,settings,encode} from "./tuning.ts";
+import type {Geometry} from "./geometry.ts";
+import type {Position} from "./position.ts";
+import {movingAt} from "./corridor.ts";
+import "./studio.css";
+
+type Reader={
+  root:HTMLElement;rate:HTMLSelectElement;passages:HTMLElement[];
+  geometry:()=>Geometry;current:()=>Position;show:(at:Position)=>void;
+  pause:()=>void;invalidate:()=>void;address:()=>string;
+};
+const options=(names:string[])=>names.map(n=>`<option>${n}</option>`).join("");
+function panel(){
+  const host=document.createElement("aside");
+  host.id="studio";
+  host.setAttribute("aria-label","Prose first layout");
+  host.innerHTML=`<button type="button" id="tune" aria-expanded="false" aria-controls="desk">Layout</button>
+  <section id="desk" hidden>
+    <header><b>Layout</b><button id="guides" aria-pressed="false">Guides</button><button id="hide">Hide</button><button id="close-desk" aria-label="Close layout">×</button></header>
+    <div class="freezes">${["Departure","Crossing","Transform","Landing"].map((n,i)=>`<button data-freeze="${i}">${n}</button>`).join("")}</div>
+    <div class="scroll">
+    <details open><summary>Palette</summary>
+    <select id="palette" aria-label="Palette">${options(Object.keys(palettes))}<option disabled>Custom</option></select>
+    <div class="swatches">${Object.entries(colors).map(([id,label])=>`<label title="${label}"><input type="color" name="${id}" aria-label="${label}"><span>${label.split(" ").at(0)}</span></label>`).join("")}</div>
+    <button data-group="palette">Reset palette</button></details>
+    ${groups.map(([name,items],i)=>`<details ${i===0?"open":""}><summary>${name}</summary>
+    ${i===3?'<select id="pace" aria-label="Motion preset"><option value="">Motion presets</option><option>Quick</option><option>Regular</option><option>Deliberate</option></select>':""}
+    ${i===0?'<label class="lock"><input type="checkbox" name="linked"> Match above and below</label>':""}
+    ${Object.entries(items).map(([id,[label,,min,max,step]])=>`<div class="knob">
+      <label for="t-${id}">${label}</label><output for="t-${id}"></output>
+      <button data-reset="${id}" aria-label="Reset ${label}">↺</button>
+      <input type="range" id="t-${id}" name="${id}" min="${min}" max="${max}" step="${step}"></div>`).join("")}
+    <button data-group="${i}">Reset ${name.toLowerCase()}</button></details>`).join("")}
+    <p>Save two looks to compare at the same moment. Press H to hide or restore controls.</p></div>
+    <footer><div>${["A","B"].map(k=>`<button data-save="${k}">Save ${k}</button><button data-load="${k}">Use ${k}</button>`).join("")}</div>
+    <div><button id="reset-all">Reset all</button><button id="copy-look">Copy link</button></div>
+    <span role="status"></span><input aria-label="Link to these settings" readonly hidden></footer>
+  </section>`;
+  document.body.append(host);
+  return host;
+}
+export function studio(reader:Reader){
+  const {root,rate,pause}=reader;
+  const doc=document.querySelector<HTMLElement>("#reading")!;
+  const host=panel();
+  const button=(id:string)=>host.querySelector<HTMLButtonElement>("#"+id)!;
+  const desk=host.querySelector<HTMLElement>("#desk")!;
+  const announce=host.querySelector<HTMLElement>("[role=status]")!;
+  const fallback=host.querySelector<HTMLInputElement>("[readonly]")!;
+  const scheme=host.querySelector<HTMLSelectElement>("#palette")!;
+  const inputs=Array.from(host.querySelectorAll<HTMLInputElement>("input[name]"));
+  const entry=new URL(location.href).searchParams;
+  let values=settings(root.dataset["stage"]==="prose"?entry.get("layout"):null);
+  if(entry.has("rate")&&Array.from(rate.options).some(o=>o.value===entry.get("rate")))values.speed=Number(rate.value);
+  const write=(url:URL)=>{
+    const data=encode(values);
+    if(root.dataset["stage"]==="prose"&&data!=="{}")url.searchParams.set("layout",data);
+    else url.searchParams.delete("layout");
+  };
+  const update=(change:object,refresh=true)=>{
+    values=settings(JSON.stringify({...values,...change}));
+    for(const input of inputs){
+      const key=input.name,value=Reflect.get(values,key);
+      if(input.type==="checkbox"){input.checked=values.linked;continue;}
+      input.value=String(value);
+      if(input.type==="color"){doc.style.setProperty("--t-"+key,value);continue;}
+      input.disabled=key==="below"&&values.linked;
+      const unit=Reflect.get(ranges,key)[5];
+      const formatted=value+unit;
+      input.parentElement!.querySelector("output")!.textContent=formatted;
+      input.setAttribute("aria-valuetext",formatted);
+      doc.style.setProperty("--t-"+key,String(value));
+    }
+    scheme.value=Object.entries(palettes).find(([,inks])=>Object.keys(colors).every((k,i)=>Reflect.get(values,k)===inks[i]))?.[0]??"Custom";
+    rate.querySelector("[data-extra]")?.remove();
+    if(!Array.from(rate.options).some(o=>o.value===String(values.speed))){
+      const option=new Option(values.speed+"×",String(values.speed));
+      option.dataset["extra"]="";
+      rate.add(option);
+    }
+    rate.value=String(values.speed);
+    if(refresh){
+      announce.textContent="";
+      fallback.hidden=true;
+      pause();
+      reader.invalidate();
+    }
+  };
+  update({},false);
+  const defaults=settings(null);
+  for(const input of inputs)input.oninput=()=>update({[input.name]:input.type==="checkbox"?input.checked:
+    input.type==="range"?input.valueAsNumber:input.value});
+  scheme.onchange=()=>update(palette(Object.values(palettes)[scheme.selectedIndex]!));
+  const pace=host.querySelector<HTMLSelectElement>("#pace")!;
+  pace.onchange=()=>{
+    const preset=[null,{prepare:850,land:240,speed:1.25},{prepare:1350,land:440,speed:1},
+      {prepare:2200,land:700,speed:.8}][pace.selectedIndex];
+    if(preset)update(preset);
+    pace.selectedIndex=0;
+  };
+  const open=(show:boolean)=>{
+    desk.hidden=!show;
+    button("tune").hidden=show;
+    button("tune").setAttribute("aria-expanded",String(show));
+    if(show)pause();
+  };
+  button("tune").onclick=()=>open(true);
+  button("close-desk").onclick=()=>open(false);
+  button("guides").onclick=()=>{
+    const on=root.toggleAttribute("data-guides");
+    button("guides").setAttribute("aria-pressed",String(on));
+  };
+  const hide=()=>document.body.toggleAttribute("data-clean");
+  button("hide").onclick=hide;
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){open(false);document.body.removeAttribute("data-clean");}
+    if(root.dataset["stage"]==="prose"&&root.hasAttribute("data-live")&&event.key.toLowerCase()==="h"&&!event.metaKey&&!event.ctrlKey&&!event.altKey&&
+      !(event.target instanceof HTMLInputElement&&event.target.type==="text"))hide();
+  });
+  document.addEventListener("click",event=>{
+    if(document.body.hasAttribute("data-clean")&&event.target instanceof Element&&
+      !event.target.closest("button,a,input,select,svg,summary"))document.body.removeAttribute("data-clean");
+  });
+  for(const b of host.querySelectorAll<HTMLButtonElement>("[data-freeze]"))b.onclick=()=>{
+    pause();
+    const {move}=reader.current(),s=reader.geometry().spans[move]!;
+    const travel=[Math.min(.55*Math.max(1,values.departure*s.em),.55*s.lead)/s.length,
+      (s.enter+s.begin)/2,movingAt(s,.56),(s.finish+1)/2][Number(b.dataset["freeze"])]!;
+    reader.show({move,travel});
+  };
+  for(const b of host.querySelectorAll<HTMLButtonElement>("[data-reset]"))b.onclick=()=>{
+    const key=b.dataset["reset"]!;
+    update({[key==="below"&&values.linked?"above":key]:Reflect.get(defaults,key)});
+  };
+  for(const b of host.querySelectorAll<HTMLButtonElement>("[data-group]"))b.onclick=()=>{
+    const group=b.dataset["group"]!;
+    const keys=group==="palette"?Object.keys(colors):Object.keys(groups[Number(group)]![1]);
+    if(group==="0")keys.push("linked");
+    update(Object.fromEntries(keys.map(key=>[key,Reflect.get(defaults,key)])));
+  };
+  button("reset-all").onclick=()=>update(defaults);
+  for(const b of host.querySelectorAll<HTMLButtonElement>("[data-save],[data-load]")){
+    const slot=b.dataset["load"]??b.dataset["save"]!;
+    const key="kp.prose.layout.1."+slot;
+    b.onclick=()=>{
+      try{
+        if(b.dataset["save"]){
+          localStorage.setItem(key,encode(values));
+          announce.textContent="Saved "+slot;
+        }else{
+          const saved=localStorage.getItem(key);
+          if(saved===null){announce.textContent="Save "+slot+" first";return;}
+          update(settings(saved));
+          announce.textContent="Showing "+slot;
+        }
+      }catch{announce.textContent="Storage unavailable. Copy a link instead.";}
+    };
+  }
+  button("copy-look").onclick=async()=>{
+    pause();
+    const url=reader.address();
+    try{await navigator.clipboard.writeText(url);announce.textContent="Link copied";}
+    catch{fallback.hidden=false;fallback.value=url;fallback.select();announce.textContent="Copy the selected link";}
+  };
+  return {values:()=>values,write,speed:()=>update({speed:Number(rate.value)})};
+}

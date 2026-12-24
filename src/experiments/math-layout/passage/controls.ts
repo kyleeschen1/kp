@@ -1,7 +1,8 @@
 import {createKpReaderTimelinePlaybackClock} from "../../../reader/runtime/timeline-playback-clock.ts";
-import {atTime,timeOf,duration,dock,fromLink,writePosition} from "./travel.ts";
+import {atTime,timeOf,duration,durationOf,dock,fromLink,writePosition} from "./travel.ts";
 import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
+import {studio} from "./studio.ts";
 import {grip} from "./drag.ts";
 
 const distances=["Short","Regular","Generous"];
@@ -64,6 +65,7 @@ export function controls(reader:Reader){
     const at=current();
     writePosition(url,g(),at,passages[at.move]!.id);
     for(const field of menu.querySelectorAll<HTMLSelectElement>("select"))url.searchParams.set(field.id,field.value);
+    tuner.write(url);
     permalink.href=url.href;
   }
   function open(url:URL){
@@ -84,7 +86,10 @@ export function controls(reader:Reader){
   document.addEventListener("pointerdown",e=>{
     if(e.target instanceof Node&&!menu.contains(e.target))menu.open=false;
   });
-  const make=()=>createKpReaderTimelinePlaybackClock({id:"composition",durationMs:duration/Number(rate.value)});
+  const tuner=studio({root,rate,passages,geometry:g,current,show,pause,invalidate:reader.invalidate,
+    address:()=>{link();return permalink.href;}});
+  let total=duration;
+  const make=()=>createKpReaderTimelinePlaybackClock({id:"composition",durationMs:total/Number(rate.value)});
   let clock=make(),direction:"forward"|"rewind"="forward";
   function project(){
     const playing=clock.getStatus()==="playing";
@@ -94,7 +99,7 @@ export function controls(reader:Reader){
   }
   function bind(){
     clock.subscribe(sample=>{
-      if(sample.source==="autoplay")show(atTime(g(),sample.progress*duration));
+      if(sample.source==="autoplay")show(atTime(g(),sample.progress*total));
       if(sample.settled)project();
     });
     project();
@@ -107,9 +112,13 @@ export function controls(reader:Reader){
   function run(requested:typeof direction){
     if(!root.hasAttribute("data-live"))return;
     if(clock.getStatus()==="playing"&&direction===requested){pause();return;}
+    total=durationOf(g());
+    clock.dispose();
+    clock=make();
     direction=requested;
+    bind();
     menu.open=false;
-    const start=Math.min(1,Math.max(0,timeOf(g(),current())/duration));
+    const start=Math.min(1,Math.max(0,timeOf(g(),current())/total));
     const stopAt=requested==="forward"?1:0;
     clock.seek(start===stopAt?1-stopAt:start);
     clock.play({direction,stopAt});
@@ -117,7 +126,7 @@ export function controls(reader:Reader){
   }
   play.onclick=()=>run("forward");
   reverse.onclick=()=>run("rewind");
-  rate.onchange=()=>{clock.dispose();clock=make();bind();link();};
+  rate.onchange=()=>{pause();tuner.speed();link();};
   function key(k:string){
     if(k===" "&&clock.getStatus()!=="playing"){run("forward");return;}
     pause();
@@ -127,7 +136,7 @@ export function controls(reader:Reader){
       show(dock(k==="PageUp"?Math.max(0,Math.ceil(i)-1):Math.min(2,Math.floor(i)+1)));
     if(k.startsWith("Arrow"))show(atTime(g(),timeOf(g(),at)+(["ArrowDown","ArrowRight"].includes(k)?75:-75)));
   }
-  const drag=grip(root,rail,g,current,at=>{pause();show(at,true);},key);
+  const drag=grip(root,rail,g,current,at=>{pause();show(at,true);},key,()=>root.dataset['stage']==='prose'?tuner.values().gain:1);
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"){
       pause();drag.cancel();
@@ -137,9 +146,9 @@ export function controls(reader:Reader){
   document.addEventListener("visibilitychange",()=>{if(document.hidden){pause();drag.cancel();}});
   window.addEventListener("wheel",pause,{passive:true});
   window.addEventListener("touchstart",pause,{passive:true});
-  return {pause,menu,drag,link,open,refresh(line:number){
+  return {pause,menu,drag,link,open,tuner,refresh(line:number){
     const {handle}=drag;
-    const at=current(),f=timeOf(g(),at)/duration;
+    const at=current(),f=timeOf(g(),at)/durationOf(g());
     handle.style.top=(line-g().top)+"px";
     handle.setAttribute("aria-valuenow",String(Math.round(f*1000)/10));
     handle.setAttribute("aria-valuetext",`Step ${at.move+1} of 2, ${Math.round(100*(at.progress??0))} percent`);

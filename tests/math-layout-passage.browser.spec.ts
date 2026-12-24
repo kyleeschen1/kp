@@ -99,13 +99,16 @@ test("prose first rail prepares behind each sentence and starts only in clear sp
         },id);
         await page.screenshot({path:info.outputPath(`prose-${width}-${id}-${moment.length}.png`)});
         expect(state.gap).toBeLessThan(120);
+        await expect(root.locator("#composition .statement")).toHaveCSS("opacity","1");
+        await expect(root.locator("#twice .statement")).toHaveCSS("opacity",String(i));
+        await expect(root.locator("#whole .statement")).toHaveCSS("opacity","0");
         expect(state.inset).toBe(0);
         expect(state.attached).toBeGreaterThan(0);
         expect(state.attached).toBeLessThan(10);
         expect(state.active.trim()).toBe("100%");
         if(moment.includes("hold")){
           await expect(root).toHaveAttribute("data-phase","reading");
-          expect(state.opacity).toBeLessThan(.5);
+          expect(state.opacity).toBe(1);
           expect(state.clearance).toBeLessThan(0);
         }else{
           expect(state.clearance).toBeGreaterThan(0);
@@ -326,4 +329,82 @@ for(const stage of ["under","lift"])test("working copy and permanent record hand
   await page.emulateMedia({media:"print"});
   await expect(root.locator(".underlay")).toBeHidden();
   for(const record of await root.locator(".statement").all())await expect(record).toHaveCSS("opacity","1");
+});
+
+test("layout studio tunes centered lines, shares a held pose and retains landed ink",async({page},info)=>{
+  const errors:string[]=[];
+  page.on("pageerror",error=>errors.push(error.message));
+  const root=page.locator("#argument"),desk=page.locator("#desk");
+  for(const width of [1280,375]){
+    await page.setViewportSize({width,height:width===375?812:870});
+    await page.goto(url+"?stage=prose#twice");
+    await expect(root).toHaveAttribute("data-at","0.5");
+    await expect(root.locator(".underlay")).toHaveCSS("opacity","0");
+    await expect(root.locator("#twice .statement")).toHaveCSS("opacity","1");
+    const center=()=>root.evaluate(el=>{
+      const box=(s:string)=>el.querySelector(s)!.getBoundingClientRect();
+      const mid=box("#twice svg");
+      return mid.top+mid.bottom-box("#replace .cue").bottom-box("#square .cue").top;
+    });
+    expect(Math.abs(await center())).toBeLessThan(.2);
+    await page.locator("#tune").click();
+    await page.locator("#t-above").press("ArrowRight");
+    await expect(page.locator("#t-below")).toHaveValue("1.15");
+    await desk.locator('[data-freeze="1"]').click();
+    await expect(root).toHaveAttribute("data-phase","reading");
+    await page.screenshot({path:info.outputPath("desk-"+width+".png")});
+    await desk.locator("#palette").selectOption({label:"Burgundy"});
+    await desk.locator('[data-save="A"]').click();
+    await desk.locator("#reset-all").click();
+    await desk.locator('[data-load="A"]').click();
+    await expect(desk.locator("#palette")).toHaveValue("Burgundy");
+    await desk.locator("#guides").click();
+    await desk.locator('[data-freeze="2"]').click();
+    await expect(root).toHaveAttribute("data-phase","changing");
+    await expect(root.locator("#twice .statement")).toHaveCSS("opacity","1");
+    await expect(root.locator("#whole .statement")).toHaveCSS("opacity","0");
+    await page.keyboard.press("h");
+    await expect(desk).toBeHidden();
+    await page.keyboard.press("h");
+    await expect(desk).toBeVisible();
+    await desk.locator('[data-freeze="3"]').click();
+    await expect(root).toHaveAttribute("data-phase","hold");
+    await desk.locator("#close-desk").click();
+    await page.locator("#options summary").click();
+    const link=await page.locator("#permalink").getAttribute("href");
+    expect(link).toContain("layout=");
+    await page.goto(link!);
+    await expect(root).toHaveAttribute("data-phase","hold");
+    await expect(desk.locator("#palette")).toHaveValue("Burgundy");
+    await root.getByRole("slider").press("End");
+    await expect(root.locator("#whole .statement")).toHaveCSS("opacity","1");
+    await expect(root.locator(".underlay")).toHaveCSS("opacity","0");
+    expect(Math.abs(await center())).toBeLessThan(.2);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.screenshot({path:info.outputPath("landed-"+width+".png")});
+  }
+  expect(errors).toEqual([]);
+});
+
+test("prose landing matches the stationary glyphs before the copy releases",async({page})=>{
+  const root=page.locator("#argument");
+  for(const [width,id,record] of [[1040,"replace","twice"],[375,"square","whole"]] as const){
+    await page.setViewportSize({width,height:780});
+    const layout=encodeURIComponent(JSON.stringify({offset:.4,scale:1.65,above:.4,stroke:.2}));
+    await page.goto(url+"?stage=prose&layout="+layout+"&at=1&hold=4.0.999#"+id);
+    await expect(root).toHaveAttribute("data-phase","hold");
+    const delta=await root.evaluate((root,id)=>{
+      const marks=(selector:string)=>Array.from(root.querySelectorAll(selector),m=>{
+        const {x,y,width,height}=m.getBoundingClientRect();
+        return {x,y,width,height};
+      }).sort((a,b)=>a.x-b.x);
+      const live=marks('.underlay path[visibility="visible"]'),end=marks("#"+id+" path");
+      if(!live.length||live.length!==end.length)return Infinity;
+      return Math.max(...live.flatMap((a,i)=>{
+        const b=end[i]!;
+        return [a.x-b.x,a.y-b.y,a.width-b.width,a.height-b.height].map(Math.abs);
+      }));
+    },record);
+    expect(delta).toBeLessThan(.15);
+  }
 });

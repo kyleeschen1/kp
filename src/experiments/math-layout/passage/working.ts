@@ -51,6 +51,14 @@ export function workingPlan(){
       throw new LayoutGap(from.occurrence,"Preserve the argument and both compatible enclosing forms.");
   }
 
+  const excursion=height+.55;
+  const elevation=(fork:number)=>1-(2*fork-1)**4;
+  // Center the two branches as a group in a compact passage. The same
+  // follower motion drives both the SVG placement and the individual marks.
+  function balance(position:number){
+    if(position<=0||position>=.5)return 0;
+    return elevation(fan(position*2).followerProgress)*excursion/2;
+  }
   function duplicate(p:number,continuous:boolean){
     const {leaderProgress:lead,followerProgress:fork,followerOpacity}=fan(p);
     const peel=1-between(p,.035,.29);
@@ -60,9 +68,9 @@ export function workingPlan(){
     // Lift clear before crossing the exponent. The shared follower clock
     // still determines the departure, reunion and final hold.
     const across=continuous?between(fork,.055,.94):between(fork,.18,.73);
-    const lift=continuous?1-(2*fork-1)**4:between(fork,0,.23)*(1-between(fork,.69,1));
+    const lift=continuous?elevation(fork):between(fork,0,.23)*(1-between(fork,.69,1));
     const follower=right.map((m,i)=>({
-      ...m,x:mix(leader[i]!.x,m.x,across),y:m.y-lift*(height+.55),opacity:followerOpacity
+      ...m,x:mix(leader[i]!.x,m.x,across),y:m.y-lift*excursion,opacity:followerOpacity
     }));
     const open=between(p,.54,.74),expose=between(fork,.48,.8);
     return [
@@ -118,7 +126,7 @@ export function workingPlan(){
     }
     return marks;
   }
-  return {...plan,sample(p:number,continuous=false){
+  return {...plan,balance,excursion,sample(p:number,continuous=false){
     if(!(p>=0&&p<=1))throw new LayoutGap("passage","Choose a position in this proof.");
     if(p===0||p===.5||p===1)return endpoints[p*2]!;
     if(p<.5)return duplicate(p*2,continuous);
