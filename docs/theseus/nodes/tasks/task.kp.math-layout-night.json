@@ -9,6 +9,10 @@
       "kind": "file",
       "path": "docs/project/2026-12-23-math-layout-overnight.md",
       "summary": "Approved December 23 lab portfolio with semantic LaTeX addition and hard UTC deadline."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-math-layout-morning.md"
     }
   ],
   "dependsOn": {
@@ -1327,11 +1331,18 @@
       "scope": "author-cost",
       "checkedAt": "2026-12-24T05:25:43.505Z",
       "notes": "52 passed. Fresh f(u+u) fixture. One new factor declaration, three operand edits, ten changed positions, eight derived role bindings, no manual placement or timing edits. Compared both authoring paths at 1001 seeks per style, undeclared, function, dot and third addend limits. Independent Mono uses 13 measurements for two examples, both settled MathML readings, selectable TeX and the same retained SVG transport. Blocked reference assets, checked actual font, missing font gap and selection through reversal. Full Chromium scope includes the original twelve specimens in both styles. No font migration or visual promotion."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T05:27:30.158Z",
+      "notes": "67 passed after adding the packet link to the named retrieval thread. Production strategy and recommendation unchanged."
     }
   ],
   "progress": {
-    "state": "partial",
-    "summary": "author-cost. See 2026-12-24-math-layout-measurements.md, night.html?view=latex-input and prepared.html?mode=independent&example=repeated&at=910. Judge whether identical products and their original remain easy to follow. The two independent font inputs are a control only."
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. All 37 approved experiments and reports reached review readiness. Use docs/project/reviews/2026-12-24-math-layout-morning.md. Compare the two zero changes, the unmatched unit and whole quotient separation first. No visual acceptance or new run implied. Checked implementation 9bbcd1854 backed up to the same feature branch."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
