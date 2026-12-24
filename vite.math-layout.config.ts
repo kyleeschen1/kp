@@ -4,6 +4,7 @@ import { defineConfig, type Plugin } from "vite";
 import { slotPlan } from "./src/experiments/math-layout/slot-motion.ts";
 import { compileBook } from "./src/experiments/math-layout/course/compile-book.ts";
 import { prepareFormula } from "./src/experiments/math-layout/prepared-formula.ts";
+import { compositionPage } from "./src/experiments/math-layout/passage/page.ts";
 import { kpViteDevelopmentServer, kpViteProductionBuild, kpViteProjectRoot,
   kpViteScopedRootRedirectPlugin } from "./scripts/kp-vite-config-helpers.ts";
 
@@ -48,7 +49,12 @@ function preparedExample():Plugin {
   };
 }
 export default defineConfig({
-  plugins: [kpViteScopedRootRedirectPlugin({ name: "math-layout", pathname }),preparedExample(),localMathJax()],
+  plugins: [kpViteScopedRootRedirectPlugin({ name: "math-layout", pathname }),preparedExample(),localMathJax(),{
+    name:"kp-composition-article",
+    transformIndexHtml: { order:"pre",handler(html){
+      return html.includes("<!-- kp:composition -->") ? html.replace("<!-- kp:composition -->",()=>compositionPage()) : html;
+    }}
+  }],
   server: kpViteDevelopmentServer({ port: 8217 }),
   build: kpViteProductionBuild({
     outDir: "dist/math-layout",
@@ -56,6 +62,7 @@ export default defineConfig({
       comparison: resolve(root, "." + pathname + "index.html"),
       studies: resolve(root, "." + pathname + "night.html"),
       course: resolve(root, "." + pathname + "course.html"),
+      passage: resolve(root, "." + pathname + "passage.html"),
       compiled: resolve(root, "." + pathname + "compiled.html"),
       prepared: resolve(root, "." + pathname + "prepared.html")
     }

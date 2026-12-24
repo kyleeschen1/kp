@@ -1,0 +1,209 @@
+{
+  "id": "run-contract.kp.prose-and-stage",
+  "kind": "run-contract",
+  "title": "Foreground article and reversible mathematical explanations",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.prose-and-stage.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/2026-12-24-prose-and-stage.md",
+      "summary": "User approved the full December 24 pass with go after ac94cfe7b."
+    }
+  ],
+  "verification": [
+    "npm run test:math-layout",
+    "npm run typecheck:math-layout",
+    "npm run visual:math-layout",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Approved article, isolated lab comparisons, teacher source, bounded implementation, dependent repairs, measured checks and one combined visual review per approved proposal. Select highest eligible and park only local decisions."
+  ],
+  "disallowedWork": [
+    "No product migration or adoption of new treatments, complete installable font or curriculum, arbitrary execution, live models, scheduling, agents, publication, merge or deployment."
+  ],
+  "goal": "Deliver the 33 approved reader, math, inspection, permanent evidence, reuse, teaching and review outcomes from 2026-12-24T10:39:32Z.",
+  "target": "task.kp.prose-and-stage",
+  "runMode": "run",
+  "maxSlices": 33,
+  "commitCadence": "Checked units, hourly and final remote backup",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Closeout starts 2026-12-25T09:09:31Z. Finish by 2026-12-25T10:39:31Z or earlier when eligible work ends.",
+    "Stop on user pause, safety or authority boundary, unrecoverable prerequisite with no eligible alternatives, or joint visual checkpoint. Keep unresolved decisions local."
+  ],
+  "slices": [
+    {
+      "id": "paper",
+      "title": "Static written composition",
+      "summary": "The f after g article builds as a static reading with three permanent equations, semantic math and an independently evaluated order check. Reviewed narrow, desktop and print output without script.",
+      "status": "complete"
+    },
+    {
+      "id": "foreground",
+      "title": "Stage under readable passages",
+      "status": "planned"
+    },
+    {
+      "id": "record",
+      "title": "Carry a copy and retain the record",
+      "status": "planned"
+    },
+    {
+      "id": "travel",
+      "title": "Scroll drag play and jump",
+      "status": "planned"
+    },
+    {
+      "id": "outline",
+      "title": "Outline and two levels of return",
+      "status": "planned"
+    },
+    {
+      "id": "clearance",
+      "title": "Release the numerator safely",
+      "status": "planned"
+    },
+    {
+      "id": "spacing",
+      "title": "Spacing and reservations",
+      "status": "planned"
+    },
+    {
+      "id": "transfer",
+      "title": "Carry across parents",
+      "status": "planned"
+    },
+    {
+      "id": "enclose",
+      "title": "Physically enclosing parentheses",
+      "status": "planned"
+    },
+    {
+      "id": "structures",
+      "title": "Radicals brackets and scopes",
+      "status": "planned"
+    },
+    {
+      "id": "type",
+      "title": "Adversarial type comparison",
+      "status": "planned"
+    },
+    {
+      "id": "optical",
+      "title": "Compatible optical drawing",
+      "status": "planned"
+    },
+    {
+      "id": "syntax",
+      "title": "Symbols in context",
+      "status": "planned"
+    },
+    {
+      "id": "tug",
+      "title": "Shared attention through movement",
+      "status": "planned"
+    },
+    {
+      "id": "depth",
+      "title": "Inspect semantic depth",
+      "status": "planned"
+    },
+    {
+      "id": "return",
+      "title": "Return to a suspended question",
+      "status": "planned"
+    },
+    {
+      "id": "definition",
+      "title": "Persistent definitions and examples",
+      "status": "planned"
+    },
+    {
+      "id": "graph",
+      "title": "Permanent market comparisons",
+      "status": "planned"
+    },
+    {
+      "id": "code",
+      "title": "Listings with worked traces",
+      "status": "planned"
+    },
+    {
+      "id": "diagram",
+      "title": "Attached diagram labels",
+      "status": "planned"
+    },
+    {
+      "id": "matrix",
+      "title": "Blocks and products",
+      "status": "planned"
+    },
+    {
+      "id": "editions",
+      "title": "Paper and animated readings",
+      "status": "planned"
+    },
+    {
+      "id": "scales",
+      "title": "One plan across scales",
+      "status": "planned"
+    },
+    {
+      "id": "use",
+      "title": "SVG sharing with retained control",
+      "status": "planned"
+    },
+    {
+      "id": "reuse",
+      "title": "Repeated mathematics benchmark",
+      "status": "planned"
+    },
+    {
+      "id": "rewind",
+      "title": "Direct rewind cost",
+      "status": "planned"
+    },
+    {
+      "id": "input",
+      "title": "Written semantics and spacing",
+      "status": "planned"
+    },
+    {
+      "id": "objects",
+      "title": "Queryable compositional objects",
+      "status": "planned"
+    },
+    {
+      "id": "tables",
+      "title": "Reference diffs and practice",
+      "status": "planned"
+    },
+    {
+      "id": "books",
+      "title": "Two books and return",
+      "status": "planned"
+    },
+    {
+      "id": "teaching",
+      "title": "Teaching routes and validation",
+      "status": "planned"
+    },
+    {
+      "id": "transfer-test",
+      "title": "Change the lesson source",
+      "status": "planned"
+    },
+    {
+      "id": "review",
+      "title": "Combined review and evidence",
+      "status": "planned"
+    }
+  ]
+}

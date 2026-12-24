@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.prose-and-stage",
+  "kind": "task",
+  "title": "An article you can skim inspect and unfold",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/2026-12-24-prose-and-stage.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.math-authoring-night"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run test:math-layout",
+    "npm run typecheck:math-layout",
+    "npm run visual:math-layout",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "paper",
+      "checkedAt": "2026-12-24T10:44:31.669Z",
+      "notes": "The f after g article builds as a static reading with three permanent equations, semantic math and an independently evaluated order check. Reviewed narrow, desktop and print output without script."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "paper",
+      "checkedAt": "2026-12-24T10:44:32.526Z",
+      "notes": "The f after g article builds as a static reading with three permanent equations, semantic math and an independently evaluated order check. Reviewed narrow, desktop and print output without script."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'composition article|both orders on a single input|factor.*case 01'",
+      "status": "passed",
+      "scope": "paper",
+      "checkedAt": "2026-12-24T10:44:33.083Z",
+      "notes": "The f after g article builds as a static reading with three permanent equations, semantic math and an independently evaluated order check. Reviewed narrow, desktop and print output without script."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "paper",
+      "checkedAt": "2026-12-24T10:44:33.627Z",
+      "notes": "The f after g article builds as a static reading with three permanent equations, semantic math and an independently evaluated order check. Reviewed narrow, desktop and print output without script."
+    }
+  ],
+  "progress": {
+    "state": "partial",
+    "summary": "The f after g article builds as a static reading with three permanent equations, semantic math and an independently evaluated order check. Reviewed narrow, desktop and print output without script."
+  },
+  "expectedLearning": [
+    "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"
+  ],
+  "allowedWork": [
+    "Approved article, isolated lab comparisons, teacher source, bounded implementation, dependent repairs, measured checks and one combined visual review per approved proposal. Select highest eligible and park only local decisions."
+  ],
+  "disallowedWork": [
+    "No product migration or adoption of new treatments, complete installable font or curriculum, arbitrary execution, live models, scheduling, agents, publication, merge or deployment."
+  ],
+  "criteria": [
+    {
+      "id": "verified-meaning",
+      "weight": "high"
+    },
+    {
+      "id": "readable-stage",
+      "weight": "high"
+    },
+    {
+      "id": "reliable-return",
+      "weight": "high"
+    },
+    {
+      "id": "reuse-and-measurement",
+      "weight": "high"
+    }
+  ]
+}

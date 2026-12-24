@@ -1,0 +1,34 @@
+@import "../reading.css";
+@import "../../../reader/presentation/reasoning-document-layout.css";
+
+* { box-sizing: border-box }
+body { margin: 0 }
+[hidden] { display: none !important }
+#reading { max-width: 44rem; font-size: clamp(1.18rem, .96rem + .52vw, 1.36rem); line-height: 1.52 }
+#reading :where(h1,h2,p,figure) { margin: 0 }
+#reading h1 { margin: .12em 0 .6em; font-weight: 500; letter-spacing: -.035em; font-size: clamp(2rem, 5vw, 3.15rem) }
+#reading h2 { margin: 1.6em 0 .55em; font-weight: 500; font-size: 1.42em; letter-spacing: -.02em }
+#reading :is(nav,footer,.subject,button,summary,select,label) { font: 500 var(--label)/1.45 var(--body) }
+#reading nav { align-items: center; padding-bottom: .9rem; border-bottom: 1px solid var(--rule); margin-bottom: 2.4rem }
+#reading a, #reading button { color: inherit; text-underline-offset: .24em }
+#reading nav a:first-child { text-decoration: none; font-weight: 630; letter-spacing: -.02em; margin-right: auto }
+#reading a:hover, #reading .subject { color: var(--accent) }
+#reading p { text-wrap: pretty }
+#reading p + p { margin-top: .82em }
+#reading strong { font-weight: 600 }
+#reading footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-block: 1.25rem }
+#reading :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px }
+#reading .native-reading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+#definitions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75em 2.2em; margin: 1.3em 0; align-items: baseline }
+.statement { font-size: 1.28em; text-align: center; position: relative }
+.statement svg { display: block; max-width: 100%; margin-inline: auto; overflow: visible }
+#reading [data-state] { font-size: 1.12em; margin: 1.22em 0; break-inside: avoid }
+#reading [data-state], #reading section { scroll-margin-block-start: 1.5em }
+#reading .cue { break-after: avoid }
+@media print {
+  :root { color-scheme: light; --ink: black; --paper: white; --accent: black }
+  #reading { padding: 0; font-size: 12pt }
+  #reading h1 { font-size: 23pt }
+  #reading nav, #reading footer, .controls, .travel { display: none }
+  #definitions, #check { break-inside: avoid }
+}

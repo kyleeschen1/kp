@@ -1,6 +1,8 @@
 # An article you can skim, inspect and unfold
 
-**Proposed · awaiting go** · December 24, 2026
+**Approved** · December 24, 2026 · The author's “go” selects the full proposal
+at `ac94cfe7b`. [Theseus](../theseus/nodes/run-contracts/run-contract.kp.prose-and-stage.json)
+owns progress and [the task](../theseus/nodes/tasks/task.kp.prose-and-stage.json) holds the evidence.
 
 The [discussion and return questions](reviews/2026-12-24-math-rendering-and-spacing.md#prose-over-a-continuous-stage)
 record how the idea changed. The author wants the next pass to address the
