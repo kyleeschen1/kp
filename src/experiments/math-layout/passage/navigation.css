@@ -1,0 +1,62 @@
+#argument [data-derivation-handle] { display: none }
+@media screen {
+  #reading nav:has(#options) {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 6;
+    gap: clamp(.6rem,2.7vw,1.3rem);
+    padding: .64rem 0;
+  }
+  #reading:has(#options) { padding-top: .8rem }
+  #reading nav button, #reading summary { cursor: pointer; background: none; border: none; padding: .35em 0 }
+  #reading nav button:hover, #reading summary:hover { color: var(--accent) }
+  #reading:not(:has([data-live])) :is(#play,#reverse,#playback) { display: none }
+  #reading:has([data-live]) .check-link { display: none }
+  #reading nav button { min-inline-size: 3.1em }
+  #reading nav #reverse { min-inline-size: 3.9em }
+  #reading .choices {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(100%,22rem);
+    max-height: 72svh;
+    overflow: auto;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 1em;
+    box-shadow: 0 .5rem 1.6rem #0001;
+  }
+  .choices label { display: flex; align-items: baseline; justify-content: space-between; gap: .6em; padding-block: .32em }
+  #reading .choices select { color: inherit; border: 1px solid var(--rule); padding: .3em; background: var(--paper) }
+  #reading .choices p { color: var(--muted); margin-block: .8em }
+  #argument [data-distance="Short"] { --length: clamp(8em,28svh,13em) }
+  #argument [data-distance="Generous"] { --length: clamp(18em,72svh,40em) }
+  #argument[data-live] .energy-derivation-rail { pointer-events: auto; cursor: ns-resize }
+  #argument[data-live] [data-derivation-handle] {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    left: calc(.82em + .5px);
+    width: 2.2rem;
+    height: 2.5rem;
+    touch-action: none;
+    cursor: grab;
+    color: var(--accent);
+    z-index: 1;
+  }
+  #argument[data-phase="covered"] [data-derivation-handle]:focus-visible { z-index: 3; left: 0 }
+  #argument [data-derivation-handle] span {
+    display: grid;
+    place-items: center;
+    border: 1px solid currentColor;
+  }
+  #argument[data-derivation-dragging] [data-derivation-handle] { cursor: grabbing }
+  #argument[data-live] [data-derivation-handle]:is(:hover,:active) span { background: var(--warm) }
+  #reading :is(section,figure,#definitions) { scroll-margin-top: 5rem }
+}
+@media (max-width: 24rem) {
+  #reading nav:has(#options) { gap: .42em }
+  #reading nav:has(#options) a:first-child { font-size: 0 }
+  #reading nav:has(#options) a:first-child::after { content: "KP"; font-size: var(--label) }
+}

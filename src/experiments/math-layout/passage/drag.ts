@@ -1,0 +1,58 @@
+import {createInspectionEdgeScroll} from "../../../reader/runtime/inspection-edge-scroll.ts";
+import {atHeight,heightOf} from "./travel.ts";
+import type {Geometry} from "./geometry.ts";
+import type {Position} from "./position.ts";
+
+export function grip(root:HTMLElement,rail:HTMLElement,g:()=>Geometry,current:()=>Position,
+  seek:(at:Position)=>void,step:(key:string)=>void){
+  const handle=document.createElement("div");
+  handle.tabIndex=0;
+  handle.setAttribute("role","slider");
+  handle.setAttribute("aria-label","Inspect the two substitutions");
+  handle.setAttribute("aria-orientation","vertical");
+  handle.setAttribute("aria-valuemin","0");
+  handle.setAttribute("aria-valuemax","100");
+  handle.dataset["derivationHandle"]="";
+  handle.append(document.createElement("span"));
+  root.append(handle);
+  let drag:{pointer:number;offset:number}|undefined;
+  const abort=new AbortController();
+  const edge=createInspectionEdgeScroll({
+    signal:abort.signal,
+    bounds:()=>({top:g().centers[0]!,bottom:g().centers.at(-1)!}),
+    sample:client=>{
+      if(drag)seek(atHeight(g(),window.scrollY+client-drag.offset,6));
+    }
+  });
+  function start(event:PointerEvent){
+    if(!event.isPrimary||event.button!==0||drag)return;
+    event.preventDefault();
+    drag={pointer:event.pointerId,offset:event.currentTarget===rail?0:
+      window.scrollY+event.clientY-heightOf(g(),current())};
+    root.dataset["derivationDragging"]="true";
+    handle.focus({preventScroll:true});
+    handle.setPointerCapture(drag.pointer);
+    edge.update(event.clientY);
+  }
+  function cancel(){
+    edge.stop();
+    const d=drag;drag=undefined;
+    delete root.dataset["derivationDragging"];
+    if(d&&handle.hasPointerCapture(d.pointer))handle.releasePointerCapture(d.pointer);
+  }
+  handle.addEventListener("pointerdown",start);
+  rail.addEventListener("pointerdown",start);
+  handle.addEventListener("pointermove",e=>{
+    if(drag?.pointer===e.pointerId)edge.update(e.clientY);
+  });
+  for(const event of ["pointercancel","lostpointercapture","pointerup"] as const)
+    handle.addEventListener(event,e=>{if(drag?.pointer===e.pointerId)cancel();});
+  window.addEventListener("blur",cancel,{signal:abort.signal});
+  handle.addEventListener("keydown",event=>{
+    if(!["ArrowDown","ArrowUp","ArrowLeft","ArrowRight","PageUp","PageDown","Home","End"," ","Escape"].includes(event.key))return;
+    event.preventDefault();
+    cancel();
+    step(event.key);
+  });
+  return {handle,cancel,active:()=>Boolean(drag),dispose(){cancel();abort.abort();handle.remove();rail.removeEventListener("pointerdown",start);}};
+}

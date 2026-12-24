@@ -1,0 +1,135 @@
+import {createKpReaderTimelinePlaybackClock} from "../../../reader/runtime/timeline-playback-clock.ts";
+import {atTime,timeOf,duration,dock,fromLink,writePosition,heightOf} from "./travel.ts";
+import type {Geometry} from "./geometry.ts";
+import type {Position} from "./position.ts";
+import {grip} from "./drag.ts";
+
+const distances=["Short","Regular","Generous"];
+const settings=`<button type="button" id="reverse">Reverse</button>
+<button type="button" id="play">Play</button>
+<details id="options"><summary>Reading</summary>
+<div class="choices">
+  <div id="playback">
+    <label>Play speed <select id="rate">${[.5,1,1.5,2].map(r=>`<option value="${r}">${r}×</option>`).join("")}</select></label>
+    ${["Use the input twice","Replace both calls"].map((name,i)=>`<label>${name}
+      <select id="distance-${i}" aria-label="Scroll length · ${name}">${distances.map(x=>`<option>${x}</option>`).join("")}</select>
+    </label>`).join("")}
+    <p>Drag the line or use its arrow keys. Press Space to play or pause.</p>
+    <a id="permalink" href="#composition">Link to this moment</a>
+  </div>
+</div></details>`;
+
+type Reader={root:HTMLElement;rail:HTMLElement;records:HTMLElement[];passages:HTMLElement[];
+  geometry:()=>Geometry;current:()=>Position;show:(at:Position,manual?:boolean)=>void;invalidate:()=>void};
+
+export function controls(reader:Reader){
+  const {root,rail,passages,records,geometry:g,current,show}=reader;
+  const nav=document.querySelector("nav")!;
+  nav.insertAdjacentHTML("beforeend",settings);
+  nav.querySelector<HTMLAnchorElement>("a[href='#check']")!.className="check-link";
+  const menu=nav.querySelector<HTMLDetailsElement>("#options")!;
+  const rate=nav.querySelector<HTMLSelectElement>("#rate")!;
+  const play=nav.querySelector<HTMLButtonElement>("#play")!;
+  const reverse=nav.querySelector<HTMLButtonElement>("#reverse")!;
+  const permalink=menu.querySelector<HTMLAnchorElement>("#permalink")!;
+  function select(field:HTMLSelectElement,initial:string){
+    field.value=new URL(location.href).searchParams.get(field.id)??initial;
+    if(field.selectedIndex<0)field.value=initial;
+  }
+  select(rate,"1");
+  const lengths=passages.map((p,i)=>{
+    const selectLength=nav.querySelector<HTMLSelectElement>("#distance-"+i)!;
+    select(selectLength,"Regular");
+    const change=()=>p.dataset["distance"]=selectLength.value;
+    change();
+    selectLength.onchange=()=>{pause();change();reader.invalidate();link();};
+    return selectLength;
+  });
+  function link(){
+    if(!root.hasAttribute("data-live"))return;
+    const url=new URL(location.href);
+    const at=current();
+    writePosition(url,g(),at,passages[at.move]!.id);
+    for(const field of [rate,...lengths])url.searchParams.set(field.id,field.value);
+    permalink.href=url.href;
+  }
+  function open(url:URL){
+    if(!root.hasAttribute("data-live"))return;
+    const hash=url.hash.slice(1);
+    const i=passages.findIndex(p=>p.id===hash),j=records.findIndex(r=>r.id===hash);
+    if(i<0&&j<0)return;
+    pause();
+    const at=i<0?dock(j):fromLink(url,i,g().spans[i]!)??{move:i,travel:g().spans[i]!.begin};
+    show(at);
+  }
+  window.addEventListener("hashchange",()=>open(new URL(location.href)));
+  window.addEventListener("load",()=>requestAnimationFrame(()=>open(new URL(location.href))),{once:true});
+  // The native toggle event is queued. Populate the link in the initiating
+  // click as well so the first focus or copy never sees an older address.
+  menu.querySelector("summary")!.addEventListener("click",()=>{pause();link();});
+  menu.ontoggle=()=>{if(menu.open){pause();link();}};
+  document.addEventListener("pointerdown",e=>{
+    if(e.target instanceof Node&&!menu.contains(e.target))menu.open=false;
+  });
+  const make=()=>createKpReaderTimelinePlaybackClock({id:"composition",durationMs:duration/Number(rate.value)});
+  let clock=make(),direction:"forward"|"rewind"="forward";
+  function project(){
+    const playing=clock.getStatus()==="playing";
+    root.dataset["playing"]=String(playing);
+    play.textContent=playing&&direction==="forward"?"Pause":"Play";
+    reverse.textContent=playing&&direction==="rewind"?"Pause":"Reverse";
+  }
+  function bind(){
+    clock.subscribe(sample=>{
+      if(sample.source==="autoplay")show(atTime(g(),sample.progress*duration));
+      if(sample.settled)project();
+    });
+    project();
+  }
+  bind();
+  function pause(){
+    clock.pause();
+    project();
+  }
+  function run(requested:typeof direction){
+    if(!root.hasAttribute("data-live"))return;
+    if(clock.getStatus()==="playing"&&direction===requested){pause();return;}
+    direction=requested;
+    menu.open=false;
+    const start=Math.min(1,Math.max(0,timeOf(g(),current())/duration));
+    const stopAt=requested==="forward"?1:0;
+    clock.seek(start===stopAt?1-stopAt:start);
+    clock.play({direction,stopAt});
+    project();
+  }
+  play.onclick=()=>run("forward");
+  reverse.onclick=()=>run("rewind");
+  rate.onchange=()=>{clock.dispose();clock=make();bind();link();};
+  function key(k:string){
+    if(k===" "&&clock.getStatus()!=="playing"){run("forward");return;}
+    pause();
+    const at=current(),i=at.move+at.travel;
+    if(k==="Home"||k==="End")show(dock(k==="Home"?0:2));
+    if(k==="PageUp"||k==="PageDown")
+      show(dock(k==="PageUp"?Math.max(0,Math.ceil(i)-1):Math.min(2,Math.floor(i)+1)));
+    if(k.startsWith("Arrow"))show(atTime(g(),timeOf(g(),at)+(["ArrowDown","ArrowRight"].includes(k)?75:-75)));
+  }
+  const drag=grip(root,rail,g,current,at=>{pause();show(at,true);},key);
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){
+      pause();drag.cancel();
+      if(menu.open){menu.open=false;menu.querySelector("summary")!.focus({preventScroll:true});}
+    }
+  });
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){pause();drag.cancel();}});
+  window.addEventListener("wheel",pause,{passive:true});
+  window.addEventListener("touchstart",pause,{passive:true});
+  return {pause,menu,drag,link,open,refresh(){
+    const {handle}=drag;
+    const at=current(),f=timeOf(g(),at)/duration;
+    handle.style.top=(heightOf(g(),at)-g().top)+"px";
+    handle.setAttribute("aria-valuenow",String(Math.round(f*1000)/10));
+    handle.setAttribute("aria-valuetext",`Step ${at.move+1} of 2, ${Math.round(100*(at.progress??0))} percent`);
+    if(menu.open)link();
+  }};
+}

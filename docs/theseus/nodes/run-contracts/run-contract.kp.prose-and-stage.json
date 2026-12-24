@@ -60,7 +60,8 @@
     {
       "id": "travel",
       "title": "Scroll drag play and jump",
-      "status": "planned"
+      "summary": "Direct drag, arrow keys, steps, scroll, pause, replay, rewind and shareable holds now reach the same proof. The 2400 and 1350 ms moves retain timing across independent scroll lengths. Browser checks cover takeover and wheel interruption. The incoming plus one now waits for legible space.",
+      "status": "complete"
     },
     {
       "id": "outline",

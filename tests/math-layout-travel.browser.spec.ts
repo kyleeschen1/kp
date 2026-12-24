@@ -1,0 +1,78 @@
+import {test,expect,type Page} from "@playwright/test";
+
+const path="/experiments/math-layout/passage.html";
+const tick=(page:Page)=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+const position=async(page:Page)=>Number(await page.locator("#argument").getAttribute("data-at"));
+const open=async(page:Page,url=path+"?at=0.5#replace")=>{
+  await page.setViewportSize({width:940,height:810});
+  await page.goto(url);
+  await expect(page.locator("#argument")).toHaveAttribute("data-phase","changing");
+  await tick(page);
+};
+
+test("direct grip, native takeover, keyboard and exact link seek the same paper",async({page},info)=>{
+  await open(page);
+  const handle=page.getByRole("slider",{name:/Inspect/});
+  expect(await position(page)).toBe(.25);
+  const h=(await handle.boundingBox())!;
+  const x=h.x+h.width/2,y=h.y+h.height/2;
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(x,y+65,{steps:8});
+  await expect(page.locator("#argument")).toHaveAttribute("data-derivation-dragging","true");
+  await page.mouse.up();
+  await tick(page);
+  const after=await position(page);
+  expect(after).toBeGreaterThan(.32);
+  await page.evaluate(()=>scrollBy(0,2));
+  await tick(page);
+  expect(await position(page)).toBeGreaterThan(after);
+  expect(await position(page)).toBeLessThan(after+.01);
+  await page.screenshot({path:info.outputPath("grip.png")});
+  await handle.press("Home");
+  expect(await position(page)).toBe(0);
+  await handle.press("PageDown");
+  expect(await position(page)).toBe(.5);
+  await handle.press("End");
+  expect(await position(page)).toBe(1);
+  await handle.press("PageUp");
+  expect(await position(page)).toBe(.5);
+  await handle.press("ArrowLeft");
+  await expect(page.locator("#argument")).toHaveAttribute("data-phase","hold");
+  await page.locator("#options summary").click();
+  const href=await page.locator("#permalink").getAttribute("href");
+  await page.goto(href!);
+  await expect(page.locator("#argument")).toHaveAttribute("data-phase","hold");
+  await expect(handle).toHaveAttribute("aria-valuetext",/Step 1/);
+});
+
+test("length and pace stay independent, backward play stops on a wheel with no pending replay",async({page},info)=>{
+  await open(page,path+"?at=.43#square");
+  const root=page.locator("#argument");
+  const getLength=async(id:string)=>(await page.locator("#"+id+" .travel").boundingBox())!.height;
+  const initial=await getLength("square");
+  await page.locator("#options summary").click();
+  await page.locator("#distance-0").selectOption("Short");
+  await page.locator("#distance-1").selectOption("Generous");
+  await page.locator("#rate").selectOption("2");
+  await tick(page);
+  expect(await position(page)).toBe(.715);
+  expect(await getLength("replace")).toBeLessThan(initial);
+  expect(await getLength("square")).toBeGreaterThan(initial);
+  const link=await page.locator("#permalink").getAttribute("href");
+  await page.screenshot({path:info.outputPath("reading.png")});
+  await page.goto(link!);
+  await expect(root).toHaveAttribute("data-at","0.715");
+  await page.locator("#reverse").click();
+  await expect.poll(()=>position(page)).toBeLessThan(.64);
+  await page.mouse.wheel(0,-8);
+  await expect(root).toHaveAttribute("data-playing","false");
+  await tick(page);
+  const stopped=await position(page);
+  await tick(page);
+  expect(await position(page)).toBe(stopped);
+  await page.locator("#play").click();
+  await expect.poll(()=>position(page)).toBeGreaterThan(stopped);
+  await expect(root).toHaveAttribute("data-playing","false");
+  expect(await position(page)).toBe(1);
+});

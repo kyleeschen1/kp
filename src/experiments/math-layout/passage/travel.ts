@@ -1,0 +1,85 @@
+import {projectKpTutorialRebasedCorridor} from "../../../tutorial/kp-tutorial-motion.ts";
+import {orders} from "../course/composition.ts";
+import {smooth,stageAt,type Span} from "./corridor.ts";
+import type {Geometry} from "./geometry.ts";
+import type {Position} from "./position.ts";
+import {LayoutGap} from "../layout-values.ts";
+
+export const leadMs=1350,landMs=440;
+const operation=orders.fg.proof.moves.map(m=>m.ms);
+const beats=operation.map(ms=>leadMs+ms+landMs);
+export const duration=beats.reduce((a,b)=>a+b);
+const clamp=(t:number)=>Math.max(0,Math.min(1,t));
+const until=(i:number)=>beats.slice(0,i).reduce((a,b)=>a+b,0);
+
+export function atTime(g:Geometry,ms:number):Position{
+  const time=Math.max(0,Math.min(duration,ms));
+  const move=time<beats[0]!?0:1;
+  const local=time-until(move),active=operation[move]!,s=g.spans[move]!;
+  const p=clamp((local-leadMs)/active);
+  const travel=local<=leadMs?s.begin*local/leadMs:
+    local>=leadMs+active?s.finish+(1-s.finish)*(local-leadMs-active)/landMs:
+    s.begin+p*(s.finish-s.begin);
+  return {move,travel,progress:p};
+}
+
+export function timeOf(g:Geometry,at:Position){
+  const {move,travel}=at,s=g.spans[move]!;
+  const p=at.progress??stageAt(s,travel).progress;
+  return until(move)+(travel<=s.begin?leadMs*travel/s.begin:
+    travel>=s.finish?leadMs+operation[move]!+landMs*(travel-s.finish)/(1-s.finish):
+    leadMs+operation[move]!*p);
+}
+export function dock(stop:number):Position{
+  if(!Number.isInteger(stop)||stop<0||stop>2)throw new LayoutGap("record","Choose a written state.");
+  return stop===2?{move:1,travel:1}:{move:stop,travel:0};
+}
+export function atHeight(g:Geometry,y:number,snap=0):Position{
+  const stop=g.centers.findIndex(c=>Math.abs(c-y)<=snap);
+  if(stop!==-1)return dock(stop);
+  const move=y<g.centers[1]!?0:1,s=g.spans[move]!;
+  return {move,travel:clamp((y-s.start)/s.length)};
+}
+export function heightOf(g:Geometry,{move,travel}:Position){
+  const s=g.spans[move]!;
+  return s.start+s.length*travel;
+}
+
+export function resume(g:Geometry,at:Position,delta:number,offset:number):Position{
+  // Take over at the released pointer, then recover the reading band over
+  // enough travel to keep the mapping monotone even at a viewport edge.
+  const s=g.spans[at.move]!;
+  const distance=delta-offset*smooth(Math.abs(delta)/Math.max(2*Math.abs(offset),s.length));
+  const rawTravel=at.travel+distance/s.length;
+  if(rawTravel<=0||rawTravel>=1)return atHeight(g,heightOf(g,at)+distance);
+  const rebased=projectKpTutorialRebasedCorridor({corridor:s.corridor,rawTravelAtTakeover:at.travel,
+    manualProgress:at.progress??stageAt(s,at.travel).progress,rawTravel});
+  return {move:at.move,...rebased};
+}
+
+// A hold has no unique inverse in mathematical time. Save its phase and
+// local fraction separately so a link survives a different reading measure.
+function breaks(s:Span){return [0,s.lead/s.length,s.clear/s.length,s.begin,s.finish,1];}
+export function writePosition(url:URL,g:Geometry,at:Position,section:string){
+  const s=g.spans[at.move]!,{phase,progress}=stageAt(s,at.travel);
+  url.hash=section;
+  url.searchParams.delete("hold");
+  url.searchParams.set("at",String(at.progress??progress));
+  if(phase!=="changing"){
+    const a=breaks(s),i=a.findIndex(t=>t>at.travel);
+    url.searchParams.set("hold",i<0?"end":(i-1)+"."+String((at.travel-a[i-1]!)/(a[i]!-a[i-1]!)));
+  }
+}
+export function fromLink(url:URL,move:number,s:Span):Position|undefined{
+  const at=url.searchParams.get("at"),hold=url.searchParams.get("hold");
+  if(at===null)return undefined;
+  const progress=Number(at);
+  if(!at.trim()||!(progress>=0&&progress<=1))return undefined;
+  if(hold==="end")return {move,travel:1};
+  if(hold!==null){
+    const i=Number(hold[0]),t=Number(hold.slice(2)),a=breaks(s);
+    if(!/^[0124]\..+/.test(hold)||!(t>=0&&t<=1))return undefined;
+    return {move,travel:a[i]!+(a[i+1]!-a[i]!)*t};
+  }
+  return {move,travel:s.begin+(s.finish-s.begin)*progress,progress};
+}

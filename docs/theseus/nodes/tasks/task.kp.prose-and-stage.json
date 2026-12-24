@@ -115,11 +115,39 @@
       "scope": "record",
       "checkedAt": "2026-12-24T10:52:37.895Z",
       "notes": "The permanent record hands ownership to one working copy at each stop. The actual fork uses the established copy profile. Both substitutions preserve the full-size argument and compatible parentheses. Checked one-pixel ownership, reversal, print and exact reflow across 940 to 360."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'foreground prose|composition article|working copy and permanent|direct grip|length and pace'",
+      "status": "failed",
+      "scope": "travel",
+      "checkedAt": "2026-12-24T10:57:20.550Z",
+      "notes": "The first link could expose a stale fragment before a queued details toggle. Prepare it at activation as well and rerun."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'foreground prose|composition article|working copy and permanent|direct grip|length and pace'",
+      "status": "passed",
+      "scope": "travel",
+      "checkedAt": "2026-12-24T10:57:21.443Z",
+      "notes": "Direct drag, arrow keys, steps, scroll, pause, replay, rewind and shareable holds now reach the same proof. The 2400 and 1350 ms moves retain timing across independent scroll lengths. Browser checks cover takeover and wheel interruption. The incoming plus one now waits for legible space."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "travel",
+      "checkedAt": "2026-12-24T10:57:22.059Z",
+      "notes": "Direct drag, arrow keys, steps, scroll, pause, replay, rewind and shareable holds now reach the same proof. The 2400 and 1350 ms moves retain timing across independent scroll lengths. Browser checks cover takeover and wheel interruption. The incoming plus one now waits for legible space."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "travel",
+      "checkedAt": "2026-12-24T10:57:22.709Z",
+      "notes": "Direct drag, arrow keys, steps, scroll, pause, replay, rewind and shareable holds now reach the same proof. The 2400 and 1350 ms moves retain timing across independent scroll lengths. Browser checks cover takeover and wheel interruption. The incoming plus one now waits for legible space."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "The permanent record hands ownership to one working copy at each stop. The actual fork uses the established copy profile. Both substitutions preserve the full-size argument and compatible parentheses. Checked one-pixel ownership, reversal, print and exact reflow across 940 to 360."
+    "summary": "Direct drag, arrow keys, steps, scroll, pause, replay, rewind and shareable holds now reach the same proof. The 2400 and 1350 ms moves retain timing across independent scroll lengths. Browser checks cover takeover and wheel interruption. The incoming plus one now waits for legible space."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

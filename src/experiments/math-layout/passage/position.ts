@@ -1,6 +1,7 @@
 import {resolveKpTutorialCorridorTravelForProgress} from "../../../tutorial/kp-tutorial-motion.ts";
 import {stageAt,type Span} from "./corridor.ts";
 import type {Geometry} from "./geometry.ts";
+import {heightOf,resume} from "./travel.ts";
 
 export type Position={move:number;travel:number;progress?:number};
 
@@ -19,14 +20,19 @@ export function onNewPaper(s:Span,next:Span,travel:number){
 // Native scrolling rounds to device pixels. Keep the requested pose while
 // still at that pixel. Real scroll immediately gives the page authority.
 export function pagePosition(){
-  let fixed:{pixel:number;at:Position}|undefined;
-  function put(g:Geometry,at:Position){
-    const s=g.spans[at.move]!;
-    window.scrollTo({top:s.start+at.travel*s.length-g.band,behavior:"instant"});
-    fixed={pixel:window.scrollY,at};
+  let fixed:{pixel:number;at:Position;offset:number}|undefined;
+  function put(g:Geometry,at:Position,manual=false){
+    const y=heightOf(g,at);
+    if(!manual)window.scrollTo({top:y-g.band,behavior:"instant"});
+    fixed={pixel:window.scrollY,at,offset:manual?y-window.scrollY-g.band:0};
   }
-  return {put,read(g:Geometry,raw:Position){
+  return {put,owns:()=>fixed?.pixel===window.scrollY,clear:()=>{fixed=undefined;},read(g:Geometry,raw:Position){
     if(fixed&&fixed.pixel===window.scrollY)return fixed.at;
+    if(fixed?.offset){
+      const delta=window.scrollY-fixed.pixel;
+      if(Math.abs(delta)<Math.max(2*Math.abs(fixed.offset),g.spans[fixed.at.move]!.length))
+        return resume(g,fixed.at,delta,fixed.offset);
+    }
     fixed=undefined;
     const s=g.spans[raw.move]!;
     const edge=.51/s.length;

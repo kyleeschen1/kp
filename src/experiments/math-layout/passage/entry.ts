@@ -6,6 +6,7 @@ import {pagePosition,onNewPaper,type Position} from "./position.ts";
 import {retainedInk} from "../course/piece-ink.ts";
 import {stageAt,smooth} from "./corridor.ts";
 import {pageGeometry,type Geometry} from "./geometry.ts";
+import {controls} from "./controls.ts";
 
 const root=document.querySelector<HTMLElement>("#argument")!;
 const records=Array.from(root.querySelectorAll<HTMLElement>("[data-state]"));
@@ -67,11 +68,13 @@ function paint({move,travel,progress:preserved}:Position){
     el.style.setProperty("--presence",String(presence));
   });
   projectEquationRail({root,rail,centers,stops,passages,move,progress:travel});
+  nav.refresh();
 }
 
 const coordinator=new KpTutorialPageScrollCoordinator(window,measure,projection=>{
   const active=projection.blocks.find(b=>b.ownsScroll);
-  if(active){
+  if(active&&!nav.drag.active()){
+    if(projection.scrollChanged&&!paper.owns())nav.pause();
     const at=paper.read(geometry,{move:Number(active.id),travel:active.travel});
     paint(at);
   }
@@ -79,6 +82,11 @@ const coordinator=new KpTutorialPageScrollCoordinator(window,measure,projection=
 // Invalidate the page registrations (whose ratios use viewport height)
 // before the inner scroll observer can sample them in the new viewport.
 const invalidate=()=>coordinator.invalidateGeometry();
+function show(at:Position,manual=false){
+  paper.put(geometry,at,manual);
+  paint(at);
+}
+const nav=controls({root,rail,records,passages,geometry:()=>geometry,current:()=>last??{move:0,travel:0},show,invalidate});
 const resize=new ResizeObserver(invalidate);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const print=matchMedia("print");
@@ -86,6 +94,8 @@ function edition(){
   const live=!reduce.matches&&!print.matches;
   root.toggleAttribute("data-live",live);
   if(!live){
+    nav.pause();
+    nav.drag.cancel();
     window.removeEventListener("resize",invalidate);
     coordinator.disconnect();
     resize.disconnect();

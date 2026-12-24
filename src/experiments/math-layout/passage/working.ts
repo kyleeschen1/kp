@@ -62,7 +62,7 @@ export function workingPlan():Plan{
     ];
   }
   function expand(p:number){
-    const peel=1-between(p,0,.3),open=between(p,.26,.88);
+    const peel=1-between(p,0,.19),open=between(p,.17,.64);
     const marks=[join,power];
     for(const {before,after} of uses){
       const head=before[0]!,hinge=before[3]!.x;
@@ -71,7 +71,10 @@ export function workingPlan():Plan{
         const from=before[a]!,to=after[b]!;
         marks.push(place(open===0?from:to,mix(from.x,to.x,open),mix(from.y,to.y,open)));
       }
-      for(const m of after.slice(2,4))marks.push(place(m,mix(hinge,m.x,open),m.y,open));
+      // Wait for a readable reservation. A tiny plus one at the baseline
+      // looks like a subscript when a reader pauses to inspect the change.
+      for(const m of after.slice(2,4))marks.push({...place(m,mix(hinge,m.x,open),m.y,open),
+        opacity:between(open,.66,.91)});
     }
     return marks;
   }
