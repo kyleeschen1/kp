@@ -1,0 +1,91 @@
+{
+  "id": "task.kp.feather-rail",
+  "kind": "task",
+  "title": "Start the transformation over the words",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-feather-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.compact-rail"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout -- --grep 'feathered rail'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T19:10:18.410Z",
+      "notes": "Passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T19:10:20.007Z",
+      "notes": "245 passed after bounding the speed at both ends for very long rails. The first run caught a failure in the inverse reading clock."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'feathered rail'",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T19:10:21.087Z",
+      "notes": "Checked compact overlap on both substitutions at 980 and 375 pixels wide. Rerun within the article selection after clock and hit area changes."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'feathered rail|continuous rail|lifted crossing|foreground prose|working copy and permanent|inspect either live|length and pace|direct grip|a single definition supports|nested symbol return|list return|list, explanation|closed walkthrough|unfold two reasons|composition article|the domain distinction survives|read implicit application'",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T19:10:22.094Z",
+      "notes": "32 passed including reversal, link restoration, both live symbols, earlier modes and accessibility checks."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T19:10:23.449Z",
+      "notes": "Valid before closeout."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. One Feathered article ready to review for legibility during the two crossings. Earlier views remain available."
+  },
+  "expectedLearning": [
+    "Does a soft backing keep the moving groups readable during contact?"
+  ],
+  "allowedWork": [
+    "Combine the compact rail and feathered foreground in the local article and check timing, links and legibility."
+  ],
+  "disallowedWork": [
+    "No other lessons, shared renderer changes, graph treatment, migration or publication."
+  ],
+  "criteria": [
+    {
+      "id": "feathered-groups",
+      "weight": "high"
+    },
+    {
+      "id": "clear-middle-record",
+      "weight": "high"
+    },
+    {
+      "id": "stable-time",
+      "weight": "high"
+    }
+  ]
+}

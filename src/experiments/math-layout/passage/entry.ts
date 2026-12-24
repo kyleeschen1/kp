@@ -56,7 +56,7 @@ const offsets=plan.states.map(({box})=>(box.rise-box.depth-plan.rise+plan.depth)
 function paint({move,travel,progress:preserved}:Position){
   const {spans,top,centers}=geometry,s=spans[move]!;
   const {progress:projected,phase,visibility:original,y}=stageAt(s,travel);
-  const flow=s.crossing==="flow"?readingAt(spans,move,travel,projected):undefined;
+  const flow=s.continuous?readingAt(spans,move,travel,projected):undefined;
   const visibility=flow?Number(flow.working):original;
   // Carry the exact semantic instant over inverse projection. Round trips
   // through two different distances can drift by a floating point unit.
@@ -80,7 +80,7 @@ function paint({move,travel,progress:preserved}:Position){
   root.dataset["at"]=String(position);
   root.dataset["moveIndex"]=String(move);
   root.dataset["travel"]=String(travel);
-  ink(position,s.crossing,distance);
+  ink(position,s.crossing,distance,flow?.crossing??0);
   // Give the live equation a clear line when two records approach closely.
   const clearance=1.5+s.compact;
   records.forEach((el,i)=>{

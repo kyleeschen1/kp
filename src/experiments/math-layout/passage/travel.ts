@@ -17,7 +17,7 @@ const until=(i:number)=>beats.slice(0,i).reduce((a,b)=>a+b,0);
 // boundary, even if the two passages have different lengths.
 function readingHold(g:Geometry,i:number,opening:boolean,fraction:number,inverse=false){
   const s=g.spans[i]!;
-  if(s.crossing!=="flow"||fraction<=0||fraction>=1)return clamp(fraction);
+  if(!s.continuous||fraction<=0||fraction>=1)return clamp(fraction);
   const [first,second]=g.spans;
   const speed=s.edgeRate*(s.finish-s.begin)*s.length/operation[i]!;
   const through=Math.min((1-first!.finish)*first!.length/landMs,second!.begin*second!.length/leadMs);

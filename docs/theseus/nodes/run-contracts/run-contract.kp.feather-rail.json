@@ -1,0 +1,49 @@
+{
+  "id": "run-contract.kp.feather-rail",
+  "kind": "run-contract",
+  "title": "Feather the stage in One input, two places",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.feather-rail.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-feather-rail.md",
+      "summary": "User requested the combined treatment."
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout -- --grep 'feathered rail'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Combine the compact rail and feathered foreground in the local article and check timing, links and legibility."
+  ],
+  "disallowedWork": [
+    "No other lessons, shared renderer changes, graph treatment, migration or publication."
+  ],
+  "goal": "Keep the short spacing and start both substitutions over the text.",
+  "target": "task.kp.feather-rail",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One local candidate with tests and evidence, backed up before review",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "One article ready for human judgment, a user pause, a genuine blocker or session limit."
+  ],
+  "slices": [
+    {
+      "id": "crossing",
+      "title": "Start the change over the words",
+      "summary": "HUMAN_CHECKPOINT. One Feathered article ready to review for legibility during the two crossings. Earlier views remain available.",
+      "status": "complete"
+    }
+  ]
+}

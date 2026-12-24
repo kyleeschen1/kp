@@ -11,7 +11,7 @@ function page(width:number,crossing:Crossing="under"){
   return {top,band,centers,spans};
 }
 test("reading distance moves the handoff without retiming either operation",()=>{
-  for(const g of [page(200),page(750),page(200,"lift"),page(750,"lift"),page(90,"flow"),page(200,"flow"),page(750,"flow")]){
+  for(const g of [page(200),page(750),page(200,"lift"),page(750,"lift"),page(90,"feather"),page(750,"feather"),page(90,"flow"),page(200,"flow"),page(750,"flow")]){
     for(let ms=0;ms<=duration;ms+=5){
       const at=atTime(g,ms);
       assert.ok(Math.abs(timeOf(g,at)-ms)<1e-8);
@@ -80,7 +80,7 @@ test("continuous rail keeps paper speed continuous at the holds and unequal join
 });
 
 test("a manual release rebases at the pointer and native scroll resumes monotonically in either direction",()=>{
-  for(const g of [page(500),page(90,"flow")])
+  for(const g of [page(500),page(90,"flow"),page(90,"feather")])
   for(const offset of [-390,0,350])for(const ms of [500,2100,4080,6100]){
     const at=atTime(g,ms);
     let prior=-1;
@@ -93,7 +93,7 @@ test("a manual release rebases at the pointer and native scroll resumes monotoni
     }
   }
 });
-for(const crossing of ["under","lift","flow"] as const)test("deep links keep holds and motion distinct at another length · "+crossing,()=>{
+for(const crossing of ["under","lift","flow","feather"] as const)test("deep links keep holds and motion distinct at another length · "+crossing,()=>{
   const small=page(200,crossing),wide=page(780,crossing);
   for(let ms=0;ms<=duration;ms+=7){
     const at=atTime(small,ms);

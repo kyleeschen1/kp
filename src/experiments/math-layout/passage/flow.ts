@@ -9,7 +9,7 @@ export function readingAt(spans:readonly Span[],move:number,travel:number,progre
   // The words enter at a physical edge. After that, follow the operation
   // so moving the paper faster never releases the input mid-substitution.
   const {lead,settle}=readingBeats;
-  const p=travel<=s.begin?(travel-s.enter)/(1-s.enter):
+  const p=travel<=s.begin?lead*(travel-s.enter)/(s.begin-s.enter):
     travel<s.finish?lead+(1-lead-settle)*progress:1-settle*(1-travel)/(1-s.finish);
   const rail=during(p,0,.135),text=during(p,.035,.185);
   const last=move===spans.length-1;
@@ -21,7 +21,10 @@ export function readingAt(spans:readonly Span[],move:number,travel:number,progre
   });
   const notice=during(p,.10,.26)*(1-during(p,.755,.905));
   const distance=travel*s.length;
-  const crossing=during(distance,s.lead-1.35*s.em,s.lead+.35*s.em)*
+  // Stay above the words until the rising branch has come back down.
+  const feather=s.crossing==="feather";
+  const crossing=feather?during(distance,s.lead-1.65*s.em,s.lead+.25*s.em)*
+    (1-during(progress,.68,.96)):during(distance,s.lead-1.35*s.em,s.lead+.35*s.em)*
     (1-during(distance,s.clear-.25*s.em,s.clear+1.45*s.em));
   // The middle line is still the live expression at exact coincidence.
   // Only the two ends of the whole proof return paint to the paper.

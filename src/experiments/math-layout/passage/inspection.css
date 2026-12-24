@@ -5,8 +5,8 @@
   #reading .inspect figure svg { cursor:help; pointer-events:bounding-box }
   #reading #example .statement[data-covered] svg { pointer-events:none }
   /* Gaps in the working copy still belong to the text underneath it. */
-  #argument[data-live][data-stage="lift"] .underlay[data-present] svg { pointer-events:none }
-  #argument[data-live][data-stage="lift"] .underlay[data-present] path[visibility="visible"] { pointer-events:bounding-box }
+  #argument[data-live]:is([data-stage="lift"],[data-stage="feather"]) .underlay[data-present] svg { pointer-events:none }
+  #argument[data-live]:is([data-stage="lift"],[data-stage="feather"]) .underlay[data-present] path[visibility="visible"] { pointer-events:bounding-box }
   #reading #example .statement:focus-visible { outline-offset:.22em }
   #reading .closer figure { margin:.7em auto 1em; text-align:center; font-size:1.45em }
   #reading .closer figure svg { max-width:100%; display:block; margin:auto; overflow:visible }

@@ -12,8 +12,8 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
   const cues=passages.map(e=>e.querySelector(".cue")!.getBoundingClientRect().height);
   const largest=Math.max(...cues);
   const stage=root.dataset["stage"];
-  const crossing=stage==="flow"||stage==="lift"?stage:"under";
-  const band=Math.min(height*.77,centers[0]!,crossing==="flow"?height*.52:Math.max(height*.52,largest+em*4));
+  const crossing=stage==="feather"||stage==="flow"||stage==="lift"?stage:"under";
+  const band=Math.min(height*.77,centers[0]!,crossing==="flow"||crossing==="feather"?height*.52:Math.max(height*.52,largest+em*4));
   const leads=ends.map((end,i)=>end-cues[i]!-centers[i]!);
   const below=Math.min(height*.235,...leads.map(lead=>lead*.86));
   root.style.setProperty("--reading-line",band+"px");

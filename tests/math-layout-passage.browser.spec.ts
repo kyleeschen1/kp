@@ -77,6 +77,40 @@ test("foreground prose leads each exchange, including enlarged wrapped text and 
   }
 });
 
+test("feathered rail starts each change above the sentence and settles without a shadow",async({page},info)=>{
+  const root=page.locator("#argument"),stage=root.locator(".underlay");
+  for(const width of [980,375]){
+    await page.setViewportSize({width,height:width===980?880:755});
+    for(const [i,id] of ["replace","square"].entries()){
+      for(const p of [.09,.32,.56,.68]){
+        await page.goto(url+"?stage=feather&at="+p+"#"+id);
+        await expect(root).toHaveAttribute("data-at",String((i+p)/2));
+        const pose=await stage.evaluate((el,key)=>{
+          const cue=document.querySelector("#"+key+" .cue")!;
+          const words=document.createRange();
+          words.selectNodeContents(cue);
+          const overlap=Array.from(el.querySelectorAll('path[visibility="visible"]')).some(mark=>{
+            const r=mark.getBoundingClientRect();
+            return Array.from(words.getClientRects()).some(b=>b.left<r.right&&b.right>r.left&&b.top<r.bottom&&b.bottom>r.top);
+          });
+          const cover=getComputedStyle(el,"::after"),z=(e:Element)=>Number(getComputedStyle(e).zIndex);
+          return {overlap,front:z(cue)<z(el)&&z(el)<z(document.querySelector("[data-derivation-handle]")!),
+            feather:cover.maskImage.includes("radial-gradient")&&cover.opacity==="1",sharp:getComputedStyle(el).filter==="none"};
+        },id);
+        await page.screenshot({path:info.outputPath("feather-"+width+"-"+id+"-"+Math.round(100*p)+".png")});
+        expect(pose.front&&pose.feather&&pose.sharp).toBe(true);
+        if(p===.09)expect(pose.overlap).toBe(true);
+      }
+    }
+    await root.getByRole("slider").press("PageUp");
+    await expect(root).toHaveAttribute("data-at","0.5");
+    expect(await stage.evaluate(el=>getComputedStyle(el,"::after").opacity)).toBe("0");
+    await root.getByRole("slider").press("End");
+    await expect(stage).toHaveCSS("opacity","0");
+    await expect(root.locator("#whole .statement")).toHaveCSS("opacity","1");
+  }
+});
+
 test("continuous rail keeps the text in front while the same input emerges in two places",async({page},info)=>{
   const root=page.locator("#argument");
   for(const width of [980,375]){

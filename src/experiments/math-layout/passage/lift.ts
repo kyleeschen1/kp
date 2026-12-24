@@ -1,7 +1,27 @@
 import {poseInk} from "../course/piece-ink.ts";
-import {ink} from "../face/box.ts";
+import {extent,ink} from "../face/box.ts";
 import {smooth,type Crossing} from "./corridor.ts";
 import {workingEntries,type workingPlan} from "./working.ts";
+
+// Give each moving group a solid center and a soft edge. The wider, faint
+// falloff joins the groups without putting a rectangle behind the equation.
+function groupVeil(plan:Plan,frame:Frame){
+  const entries=workingEntries(plan,frame);
+  const groups=new Map<string,typeof entries>();
+  for(const entry of entries){
+    const group=groups.get(entry.part)??[];
+    group.push(entry);
+    groups.set(entry.part,group);
+  }
+  function mask(group:typeof entries,wide=false){
+    const {left,right,top,bottom}=extent(group.map(e=>e.mark));
+    const x=em((left+right)/2),y=em((top+bottom+plan.rise-plan.depth)/2);
+    const rx=em((right-left)*.7+(wide?1.55:.8)),ry=em((bottom-top)*.7+(wide?1.1:.67));
+    const alpha=wide ? .22 : Math.max(...group.map(e=>e.alpha));
+    return `radial-gradient(ellipse ${rx} ${ry} at calc(50% + ${x}) calc(50% + ${y}),rgb(0 0 0 / ${alpha}) ${wide?15:48}%,transparent)`;
+  }
+  return [...Array.from(groups.values(),group=>mask(group)),mask(entries,true)].join(",");
+}
 
 type Plan=ReturnType<typeof workingPlan>;
 type Frame=ReturnType<Plan["sample"]>;
@@ -23,19 +43,19 @@ export function workingInk(host:HTMLElement,plan:Plan,attention:readonly string[
   const paint=poseInk(host,plan,attention,"work/");
   let previous:{position:number;continuous:boolean;frame:Frame}|undefined;
   let masked:Frame|undefined;
-  return (position:number,crossing:Crossing,distance:number)=>{
-    const continuous=crossing==="flow";
+  return (position:number,crossing:Crossing,distance:number,overlap:number)=>{
+    const feather=crossing==="feather",continuous=feather||crossing==="flow";
     if(previous?.position!==position||previous.continuous!==continuous){
       previous={position,continuous,frame:plan.sample(position,continuous)};
       host.toggleAttribute("data-continuous",continuous);
       paint(previous.frame);
     }
-    if(crossing==="lift"){
-      if(masked!==previous.frame){
+    if(feather||crossing==="lift"){
+      if(masked!==previous.frame&&(!feather||overlap>0)){
         masked=previous.frame;
-        host.style.setProperty("--veil",veil(plan,masked));
+        host.style.setProperty("--veil",feather?groupVeil(plan,masked):veil(plan,masked));
       }
-      host.style.setProperty("--elevation",String(smooth((distance-.3)/3.2)));
+      host.style.setProperty("--elevation",String(feather?overlap:smooth((distance-.3)/3.2)));
     }
   };
 }
