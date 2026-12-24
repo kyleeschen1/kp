@@ -108,7 +108,8 @@
     {
       "id": "indices",
       "title": "Explain the roles of a bound index at seven scales",
-      "status": "planned"
+      "summary": "Review night.html?view=indices. Select j in x, expose the dot, rename all three uses to k, then try i and open the zero term. Assess whether the seven readings connect notation to the map.",
+      "status": "complete"
     },
     {
       "id": "vacant-row",

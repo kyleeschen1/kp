@@ -41,6 +41,9 @@ const studies: readonly Study[] = [
   { id: "market", group: "Economics · Compare markets", title: "Same demand, different choices",
     question: "Raise the cost of each unit by 3. Compare the two duopolies, then choose rows for a guided walk across all five markets.",
     open: () => import("./market.ts") },
+  { id: "indices", group: "Notation · Seven readings", title: "How much does one j mean?",
+    question: "Choose a subscript. Follow it to the counter, the pair of values it selects and the output of the whole sum.",
+    open: () => import("./indices.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

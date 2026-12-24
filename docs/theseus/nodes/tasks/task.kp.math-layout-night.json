@@ -459,11 +459,39 @@
       "scope": "market",
       "checkedAt": "2026-12-24T03:29:50.998Z",
       "notes": "83 passed. Derived quantity, price, entry and welfare at 62 settings with independent equilibrium checks. Conditional differentiated firms carry no output point. Selected rows generate a deterministic local walk, with a new baseline per shock. Verified desktop, narrow paired columns, keyboard, reverse, reduced motion, exit restoration and disposal."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "indices",
+      "checkedAt": "2026-12-24T03:32:59.585Z",
+      "notes": "32 passed. Scope and range come from KP finite binder proofs. Two uses per term project locally onto the typed matrix pairs, outside the generic single-reference expansion kernel. Tested all three partial renames, capture, stable pair identities, full column, narrow and keyboard readings and teardown."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "indices",
+      "checkedAt": "2026-12-24T03:33:00.427Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"read a bound index\"",
+      "status": "passed",
+      "scope": "indices",
+      "checkedAt": "2026-12-24T03:33:00.971Z",
+      "notes": "1 passed. Scope and range come from KP finite binder proofs. Two uses per term project locally onto the typed matrix pairs, outside the generic single-reference expansion kernel. Tested all three partial renames, capture, stable pair identities, full column, narrow and keyboard readings and teardown."
+    },
+    {
+      "command": "npm run test:finite-binder-expansion",
+      "status": "passed",
+      "scope": "indices",
+      "checkedAt": "2026-12-24T03:33:01.526Z",
+      "notes": "107 passed. Scope and range come from KP finite binder proofs. Two uses per term project locally onto the typed matrix pairs, outside the generic single-reference expansion kernel. Tested all three partial renames, capture, stable pair identities, full column, narrow and keyboard readings and teardown."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "market. Review night.html?view=market. Play Raise cost, compare Cournot and Bertrand, select two table rows and walk the five cases. Decide if the firm-level break is clear. The published upward-supply lesson is unchanged."
+    "summary": "indices. Review night.html?view=indices. Select j in x, expose the dot, rename all three uses to k, then try i and open the zero term. Assess whether the seven readings connect notation to the map."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
