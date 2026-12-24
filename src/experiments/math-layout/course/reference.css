@@ -1,3 +1,7 @@
+.reference-reader #premise {margin-bottom:14px}
+.reference-reader #explore {scroll-margin-top:12px}
+.reference-reader #explore h2 {margin-bottom:12px}
+.reference-reader #explore p+p {margin-top:8px}
 .reference .narrow-column {display:none}
 .reference .columns {padding-bottom:12px;gap:8px 20px}
 .reference .columns select {max-width:100%}

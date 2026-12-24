@@ -198,7 +198,8 @@
     {
       "id": "linear",
       "title": "See where linear and quadratic models differ",
-      "status": "planned"
+      "summary": "Review course.html?view=linear&pin=negative&axis=y&t=80#explore. Compare the two fourth powers, switch directions and inspect H. Try incompatible shapes in Matrix operations.",
+      "status": "complete"
     },
     {
       "id": "probability",

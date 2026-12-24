@@ -731,11 +731,60 @@
       "scope": "rules",
       "checkedAt": "2026-12-24T07:37:46.812Z",
       "notes": "2 passed. Eight reversible patterns, three executable matches, selective motion with neighboring table unchanged, exact role comparisons, mobile column and URL replay. J is explicitly left as a separate antiderivative."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "linear",
+      "checkedAt": "2026-12-24T07:41:34.225Z",
+      "notes": "compileGradient returns a list of component functions. Evaluate each component before checking the stationary point."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "linear",
+      "checkedAt": "2026-12-24T07:41:35.067Z",
+      "notes": "compileGradient returns a list of component functions. Evaluate each component before checking the stationary point."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"inspect a mixed partial|phone reference restores|reverse calculus comparison\"",
+      "status": "failed",
+      "scope": "linear",
+      "checkedAt": "2026-12-24T07:41:35.630Z",
+      "notes": "compileGradient returns a list of component functions. Evaluate each component before checking the stationary point."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"inspect a mixed partial|phone reference restores|reverse calculus comparison\"",
+      "status": "failed",
+      "scope": "linear",
+      "checkedAt": "2026-12-24T07:42:10.844Z",
+      "notes": "The precision check matched the ASCII hyphen in e-8 but the displayed exponent used a mathematical minus. Prefer the full eight-place decimal so the omitted term can be read directly."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "linear",
+      "checkedAt": "2026-12-24T07:42:27.252Z",
+      "notes": "145 passed. 81 pairs of shapes, conditional inverse, seven gradients and Hessians, fourth-order remainder, restored bindings and tiny observable differences checked. At zero three outcomes share identical second derivatives."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "linear",
+      "checkedAt": "2026-12-24T07:42:28.044Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"inspect a mixed partial|phone reference restores|reverse calculus comparison\"",
+      "status": "passed",
+      "scope": "linear",
+      "checkedAt": "2026-12-24T07:42:28.594Z",
+      "notes": "3 passed. 81 pairs of shapes, conditional inverse, seven gradients and Hessians, fourth-order remainder, restored bindings and tiny observable differences checked. At zero three outcomes share identical second derivatives."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "rules. Review course.html?view=rules&direction=reverse&pin=product&factor=extra&at=250#worked. Follow the remaining integral J. Change to x and contrast the constant multiple."
+    "summary": "linear. Review course.html?view=linear&pin=negative&axis=y&t=80#explore. Compare the two fourth powers, switch directions and inspect H. Try incompatible shapes in Matrix operations."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

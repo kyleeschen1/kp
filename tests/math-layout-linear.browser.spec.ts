@@ -1,0 +1,38 @@
+import { test,expect } from "@playwright/test";
+import { lesson,capture,scrub } from "./math-layout-course.ts";
+test("inspect a mixed partial and compare opposite fourth powers at the same point",async({page},info)=>{
+  const root=await lesson(page,"linear&pin=negative&t=100");
+  await expect(root.locator("#actual")).toContainText("Full 1, quadratic 0");
+  await expect(root.locator("#other")).toContainText("Full −1, quadratic 0");
+  await root.locator("#derivatives button").nth(1).click();
+  await expect(root.locator('[data-row="positive"] .chosen')).toHaveAttribute("data-concept","xy");
+  await capture(page,info,"linear-pair");
+  await scrub(page,1,"#distance");
+  await expect(root.locator("#actual")).toContainText("0.00000001");
+  await root.locator("#axis").selectOption("x");
+  await expect(root.locator("#actual")).toContainText("difference 0");
+  await root.locator("#permalink").click();
+  await expect(root.locator("#partial")).toContainText("Row 1, column 2");
+  await expect(root.locator("#distance")).toHaveValue("1");
+  await root.locator("#table").selectOption("operations");
+  await expect(root.locator("#outputs .current")).toContainText("2 × 1");
+  await root.locator('[data-row="opposite"] button').click();
+  await expect(root.locator("#outputs .current")).toContainText("Undefined");
+  await root.locator("#B").selectOption("32");
+  await expect(root.locator("#outputs .current")).toContainText("3 × 3");
+  await root.locator("#table").selectOption("hessian");
+  await expect(root.locator("#axis")).toHaveValue("x");
+  await expect(root.locator("#distance")).toHaveValue("1");
+});
+test("phone reference restores the selected Hessian entry and matrix output dimensions",async({page},info)=>{
+  const root=await lesson(page,"linear&row=mixed&pin=negative&partial=xy&column=1",390);
+  await expect(root.locator("#partial")).toContainText("column 2 gives 2");
+  await capture(page,info,"hessian-test");
+  await root.locator("#table").selectOption("operations");
+  await root.locator("#A").selectOption("22");
+  await root.locator("#B").selectOption("22");
+  await root.locator('[data-row="inverse"] button').click();
+  await expect(root.locator("#reason")).toContainText("invertible");
+  await root.locator("#permalink").click();
+  await expect(root.locator("#outputs .current")).toContainText("2 × 2");
+});

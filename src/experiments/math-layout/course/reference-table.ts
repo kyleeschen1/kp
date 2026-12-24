@@ -97,6 +97,10 @@ export function referenceTable(host:HTMLElement,table:Reference,initial:Selectio
       q(".related").append(a);
     }
   }
+  function focus(role:string){
+    const selected=rows.find(row=>row.item===active)!;
+    for(const f of selected.figures)f?.focus(role);
+  }
   function select(id:string){
     const chosen=selectedRow(table,id);
     if(chosen===active)return;
@@ -106,5 +110,5 @@ export function referenceTable(host:HTMLElement,table:Reference,initial:Selectio
   }
   pin.addEventListener("change",()=>{update();change(selection());},{signal});
   update();
-  return {select,selection,dispose(){controller.abort();}};
+  return {select,selection,focus,dispose(){controller.abort();}};
 }
