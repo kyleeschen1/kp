@@ -58,6 +58,9 @@ const studies: readonly Study[] = [
   { id: "syntax-to-code", group: "JavaScript · Extract a name", title: "Where did the multiplication go?",
     question: "Move price × quantity into its own declaration. Follow the addition when the code wraps and see where the new name is read.",
     open: () => import("./syntax-to-code.ts") },
+  { id: "enclosures", group: "Case 12 · Tall brackets", title: "How do we make room for a third row?",
+    question: "Watch the two corners of each bracket. Stop halfway to see how the straight section fills the gap before the new row enters.",
+    open: () => import("./enclosures.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

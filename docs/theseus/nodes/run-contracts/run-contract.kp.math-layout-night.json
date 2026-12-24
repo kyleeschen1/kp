@@ -144,7 +144,8 @@
     {
       "id": "enclosures",
       "title": "Inspect a growing assembled bracket",
-      "status": "planned"
+      "summary": "Review night.html?view=enclosures&at=500. Turn on joins, scrub the third row in, then compare with the fixed glyph and both reference engines. Slight stem darkening at overlaps remains a visual question.",
+      "status": "complete"
     },
     {
       "id": "cycle",

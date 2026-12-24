@@ -132,7 +132,9 @@ function scripts(base: Box, sup: Box | undefined, sub: Box | undefined, display:
   return pack(base.width + Math.max(sup?.width ?? 0, (sub?.width ?? 0) - correction) + .05, parts);
 }
 
-function matrix(id: string, rows: Box[][]) {
+// The opt-in bracket assembly uses precisely the same row placements
+// and struts as the fixed-size comparison sheet.
+export function matrixBody(id: string, rows: Box[][]) {
   const first = rows[0];
   if (!first?.length || rows.some(r => r.length !== first.length))
     throw new LayoutGap(id, "Expected a nonempty rectangular matrix.");
@@ -150,7 +152,11 @@ function matrix(id: string, rows: Box[][]) {
   }
   const center = y / 2 + axis;
   const body = pack(widths.reduce((a, b) => a + b + 1), parts.map(([b, x, v]) => [b, x, v - center]));
-  return fenced(id, "[]", { ...body, rise: center, depth: y - center });
+  return { ...body, rise: center, depth: y - center };
+}
+
+export function bracketPart(id:string, char:"⎡"|"⎢"|"⎣"|"⎤"|"⎥"|"⎦") {
+  return glyph(id,char,"Size4-Regular");
 }
 
 function sequence(items: Notation[], style: Style, path: string): Box {
@@ -197,8 +203,8 @@ export function layout(n: Notation, style: Style = "display", path = "root"): Bo
     n.index ? child("index", n.index, "small") : undefined, display);
   if ("phantom" in n) return { ...child("space", n.phantom), marks: [] };
   if ("parentheses" in n) return fenced(path, "()", child("inside", n.parentheses));
-  if ("matrix" in n) return matrix(path, n.matrix.map((r, i) =>
-    r.map((cell, j) => child("cell" + i + "." + j, cell, "text"))));
+  if ("matrix" in n) return fenced(path, "[]", matrixBody(path, n.matrix.map((r, i) =>
+    r.map((cell, j) => child("cell" + i + "." + j, cell, "text")))));
   if ("base" in n) return scripts(child("base", n.base),
     n.sup ? child("sup", n.sup, script(style)) : undefined,
     n.sub ? child("sub", n.sub, script(style)) : undefined, display);

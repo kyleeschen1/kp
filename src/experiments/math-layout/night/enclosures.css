@@ -1,0 +1,8 @@
+.enclosure .stage svg { display:block;width:min(100%,330px);margin:auto; }
+.enclosure .stage [data-cell] { fill:currentColor; }
+.enclosure h2 { margin:14px 0; }
+.enclosure #pieces { display:flex;justify-content:space-evenly;gap:12px;margin:18px 0; }
+.enclosure #pieces figure { flex:1;display:flex;align-items:center;flex-direction:column;justify-content:center;
+  gap:6px;background:var(--paper);font-size:34px;color:var(--teal);padding:12px 0; }
+.enclosure figcaption { color:var(--muted);font-size:13px;margin-top:auto; }
+.enclosure label { cursor:pointer; }
