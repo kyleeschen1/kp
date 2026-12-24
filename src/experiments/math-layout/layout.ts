@@ -234,28 +234,45 @@ function sizeAt(style: Style, { optics, depth }: Context) {
 
 function sequence(items: Notation[], style: Style, path: string, ctx: Context): Box {
   const { face } = ctx;
-  const atoms = items.flatMap<Notation>(item => typeof item === "string" ? [...item] : [item]);
-  function value(n: Notation | undefined): Notation | undefined {
-    if (!n || typeof n === "string") return n;
-    if ("part" in n) return value(n.notation);
-    return "glyph" in n ? n.glyph : n;
+  type Owner={id:string;instance:string};
+  const atoms:{atom:Notation;id:string;occurrence:string|undefined;owner:Owner|undefined}[]=[];
+  // An annotation records an address, never an atom boundary. Flatten
+  // only horizontal rows. Fractions and scripts still own their children.
+  function walk(parts:Notation[],base:string,owner?:Owner){
+    let index=0;
+    for(const item of parts.flatMap<Notation>(n=>typeof n==="string"?[...n]:[n])){
+      const id=base+"."+index++;
+      let n=item,current=owner;
+      while(typeof n!=="string"&&"part" in n){
+        const instance=n.instance??n.part;
+        if([n.part,instance].some(v=>!v.trim()||v.includes("::")))throw new LayoutGap(id,"Expected a named part without ::.");
+        current={id,instance};n=n.notation;
+      }
+      if(typeof n!=="string"&&"row" in n)walk(n.row,id,current);
+      else if(n!==item&&(typeof n==="string"||"glyph" in n))walk([n],id,current);
+      else if(typeof n!=="string"&&"glyph" in n)atoms.push({atom:n.glyph,id,occurrence:n.occurrence,owner:current});
+      else atoms.push({atom:n,id,occurrence:undefined,owner:current});
+    }
   }
+  walk(items,path);
   const parts: Placement[] = [];
   let x = 0, previous = "start";
-  atoms.forEach((item, i) => {
-    const atom = value(item)!;
-    const id = path + "." + i;
-    const occurrence = typeof item !== "string" && "glyph" in item ? item.occurrence : undefined;
-    if (typeof atom === "string" && atom.length !== 1 && !(typeof item !== "string" && "part" in item))
+  atoms.forEach(({atom,id,occurrence,owner}, i) => {
+    if (typeof atom === "string" && atom.length !== 1)
       throw new LayoutGap(occurrence ?? id, "Expected one glyph per occurrence.");
-    const box = typeof item !== "string" && "part" in item ? compose(item, style, id, ctx) :
-      typeof atom === "string" ? glyph(id, atom === "-" ? "−" : atom, face, occurrence) :
+    const box = typeof atom === "string" ? glyph(id, atom === "-" ? "−" : atom, face, occurrence) :
       compose(atom, style, id, ctx);
-    const next = value(atoms[i + 1]);
+    if(owner)box.marks=box.marks.map(m=>m.occurrence?m:{...m,occurrence:owner.instance+"::"+m.id.slice(owner.id.length)});
+    const glue=(item:Notation|undefined)=>item!==undefined&&typeof item!=="string"&&"space" in item;
+    if(glue(atom)){parts.push([box,x,0]);x+=box.width;return;}
+    let j=i+1;
+    while(glue(atoms[j]?.atom))j++;
+    const next=atoms[j]?.atom;
     // At a group boundary or after another operator, a sign is unary.
     const cls = atom === "=" ? "relation" : atom === "(" ? "open" :
-      (atom === "-" || atom === "+") && previous === "ordinary" && next && next !== ")" && next !== "="
-        ? "binary" : typeof atom !== "string" && ("sumFrom" in atom || "operator" in atom || "fn" in atom)
+      (atom === "-" || atom === "−" || atom === "+")
+        ? previous === "ordinary" && next && next !== ")" && next !== "=" ? "binary" : "sign"
+        : typeof atom !== "string" && ("sumFrom" in atom || "operator" in atom || "fn" in atom)
           ? "operator" : "ordinary";
     if (i && scale[style] === 1) {
       const pair = [previous, cls];

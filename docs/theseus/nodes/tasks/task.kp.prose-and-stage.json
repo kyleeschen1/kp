@@ -199,11 +199,60 @@
       "scope": "clearance",
       "checkedAt": "2026-12-24T11:06:32.551Z",
       "notes": "The real Factor proof now separates horizontal release and descent. The painted path check witnessed control contact and none on the repaired positions. On 1001 samples per case the original minimum clearance is 0.101 em versus −0.405 em. Four stacked fractions retained 0.118 em where a fixed delay gave −0.043 em. Wide bars stay fixed. Tall comparison switches optical glyphs within fitted bounds."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep '2704 pairs|release the reservation|factor.*case 01|painted rule|working copy and permanent'",
+      "status": "failed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T11:12:12.357Z",
+      "notes": "A changing viewBox caused the formula anchor to drift 0.004 CSS pixels. Keep one native viewBox, update only the surrounding inline advance."
+    },
+    {
+      "command": "npm run generate:math-layout-pairs",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T11:12:13.394Z",
+      "notes": "First run found an implicit lineto in a small form. Repeated path parameters are now explicit in the reader and covered by exact regeneration."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep '2704 pairs|release the reservation|factor.*case 01|painted rule|working copy and permanent'",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T11:12:14.046Z",
+      "notes": "Annotations preserve infix spacing in both engines. Optical pair tables are generated at three sizes. Chromium rasterized all 2704 display pairs at a design unit per pixel and witnessed 62 contacts before and zero after. Exact anchor checks pass through phantom reservation and release. Equation preservation and the 39-state linear reference capture passed."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T11:12:14.709Z",
+      "notes": "Annotations preserve infix spacing in both engines. Optical pair tables are generated at three sizes. Chromium rasterized all 2704 display pairs at a design unit per pixel and witnessed 62 contacts before and zero after. Exact anchor checks pass through phantom reservation and release. Equation preservation and the 39-state linear reference capture passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T11:12:15.335Z",
+      "notes": "Annotations preserve infix spacing in both engines. Optical pair tables are generated at three sizes. Chromium rasterized all 2704 display pairs at a design unit per pixel and witnessed 62 contacts before and zero after. Exact anchor checks pass through phantom reservation and release. Equation preservation and the 39-state linear reference capture passed."
+    },
+    {
+      "command": "npm run test:equation-surface-preservation",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T11:12:15.926Z",
+      "notes": "Annotations preserve infix spacing in both engines. Optical pair tables are generated at three sizes. Chromium rasterized all 2704 display pairs at a design unit per pixel and witnessed 62 contacts before and zero after. Exact anchor checks pass through phantom reservation and release. Equation preservation and the 39-state linear reference capture passed."
+    },
+    {
+      "command": "npm run visual:linear-equation",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T11:12:16.478Z",
+      "notes": "Annotations preserve infix spacing in both engines. Optical pair tables are generated at three sizes. Chromium rasterized all 2704 display pairs at a design unit per pixel and witnessed 62 contacts before and zero after. Exact anchor checks pass through phantom reservation and release. Equation preservation and the 39-state linear reference capture passed."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "The real Factor proof now separates horizontal release and descent. The painted path check witnessed control contact and none on the repaired positions. On 1001 samples per case the original minimum clearance is 0.101 em versus −0.405 em. Four stacked fractions retained 0.118 em where a fixed delay gave −0.043 em. Wide bars stay fixed. Tall comparison switches optical glyphs within fitted bounds."
+    "summary": "Annotations preserve infix spacing in both engines. Optical pair tables are generated at three sizes. Chromium rasterized all 2704 display pairs at a design unit per pixel and witnessed 62 contacts before and zero after. Exact anchor checks pass through phantom reservation and release. Equation preservation and the 39-state linear reference capture passed."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

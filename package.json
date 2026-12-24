@@ -11,6 +11,7 @@
     "build:math-layout": "vite build --config vite.math-layout.config.ts",
     "preview:math-layout": "vite preview --config vite.math-layout.config.ts --host 127.0.0.1 --port 4218 --strictPort",
     "test:math-layout": "node --disable-warning=ExperimentalWarning --test tests/math-layout*.test.ts",
+    "generate:math-layout-pairs": "node scripts/kp-equation-pair-metrics.ts",
     "typecheck:math-layout": "tsc --project tsconfig.math-layout.json --noEmit",
     "previsual:math-layout": "npm run build:math-layout",
     "visual:math-layout": "playwright test --config playwright.math-layout.config.ts --workers=1",

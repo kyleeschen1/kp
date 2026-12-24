@@ -2,7 +2,8 @@ import type { Notation } from "../cases.ts";
 import { LayoutGap,opticalSize,type OpticalScale } from "../layout-values.ts";
 import { integral,operators,type LargeOperator } from "../operators.ts";
 import { annotate,composeBox,glyphBox,scaleBox,space,verified,type Box,type Placement } from "./box.ts";
-import { lookup,operatorGlyph,scriptScale,type Depth } from "./math-face.ts";
+import { face,lookup,operatorGlyph,scriptScale,type Depth } from "./math-face.ts";
+import variablePairs from "./variable-pairs.generated.json" with { type:"json" };
 import { fraction,limits,matrix,scripts } from "./stack.ts";
 import { root,wrap } from "./stretch.ts";
 
@@ -65,20 +66,34 @@ function inline(items:Notation[],root:string){
   return list;
 }
 
+const pairs:readonly Readonly<Record<string,number>>[]=variablePairs;
+function variable(box:Box){
+  const m=box.marks[0];
+  return m?.kind==="glyph"&&m.x===0&&m.y===0&&m.size===1&&/^[A-Za-z]$/.test(m.symbol)&&
+    lookup(m.symbol,m.id,m.level).id===m.glyph.id?m.symbol:"";
+}
+
 function sequence(items:Notation[],path:string,ctx:Context):Box{
   const list=inline(items,path);
   const parts:Placement[]=[];
-  let x=0,prev:Class|undefined,lastItalic=0;
+  let x=0,prev:Class|undefined,lastItalic=0,left="";
   for(const [i,{n,path:rowPath,owners}] of list.entries()){
     let tag=atom(n);
     if(tag==="binary"){
-      const next=list[i+1]?.n;
+      let j=i+1;
+      while(j<list.length&&atom(list[j]!.n)==="glue")j++;
+      const next=list[j]?.n;
       if(!(prev==="ordinary"||prev==="close")||next===undefined||
         ["relation","close","punctuation"].includes(atom(next)))tag="sign";
     }
     let box=typeof n==="string"?glyphBox(rowPath,n,lookup(n,rowPath,ctx.level),ctx.level):compose(n,rowPath,ctx);
     for(const owner of owners)box=annotate(box,owner.role,owner.path,false,owner.instance);
     if(tag!=="glue")x+=gap(prev,tag,ctx.level);
+    // Only a true neighboring pair uses contour clearance. A script can
+    // start with a variable, but its trailing ink owns its own advance.
+    const right=tag==="ordinary"?variable(box):"";
+    if(left&&right)x+=(pairs[ctx.level]![left+right]??0)/face.units;
+    left=box.marks.length===1?right:"";
     parts.push([box,x,0]);
     x+=box.width;lastItalic=box.italic;
     if(tag!=="glue")prev=tag;

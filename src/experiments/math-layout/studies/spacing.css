@@ -1,0 +1,7 @@
+.vacancies { margin: 0 0 1.5em }
+.vacancies h2 { font-size: 1rem }
+.vacancies .reservation { font: 1.1rem/1.4 var(--serif); margin-top: 1em }
+.reservation svg { font-size: clamp(1.45rem, 5.8vw, 2rem); overflow: visible }
+#pairs { text-align: center }
+#pairs .controls { justify-content: center; margin-bottom: 1.3em }
+.two-letters { font-size: clamp(4rem, 12vw, 7rem); line-height: 1.2 }

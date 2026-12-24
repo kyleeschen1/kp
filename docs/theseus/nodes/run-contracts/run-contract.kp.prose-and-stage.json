@@ -78,7 +78,8 @@
     {
       "id": "spacing",
       "title": "Spacing and reservations",
-      "status": "planned"
+      "summary": "Annotations preserve infix spacing in both engines. Optical pair tables are generated at three sizes. Chromium rasterized all 2704 display pairs at a design unit per pixel and witnessed 62 contacts before and zero after. Exact anchor checks pass through phantom reservation and release. Equation preservation and the 39-state linear reference capture passed.",
+      "status": "complete"
     },
     {
       "id": "transfer",
