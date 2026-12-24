@@ -528,11 +528,39 @@
       "scope": "notation",
       "checkedAt": "2026-12-24T07:06:19.522Z",
       "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "macros",
+      "checkedAt": "2026-12-24T07:10:07.643Z",
+      "notes": "No-match branch of the direct comparison was implicit. Return undefined explicitly in keeping with noImplicitReturns."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "macros",
+      "checkedAt": "2026-12-24T07:10:40.569Z",
+      "notes": "130 passed. The direct spring energy objects match macro, name, alias and written forms structurally. Cross selection, repair preservation, narrow display, restored selection and bound names checked. No general macro programming."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "macros",
+      "checkedAt": "2026-12-24T07:10:41.342Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"inspect a semantic macro\"",
+      "status": "passed",
+      "scope": "macros",
+      "checkedAt": "2026-12-24T07:10:41.941Z",
+      "notes": "2 passed. The direct spring energy objects match macro, name, alias and written forms structurally. Cross selection, repair preservation, narrow display, restored selection and bound names checked. No general macro programming."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "notation. Read f(x)^2 both ways from one input. Resolve known objects and reject a matrix mismatch at its operand."
+    "summary": "macros. Review course.html?view=macros&case=alias. Click x on the right to locate s in the input, then compare a still open application."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

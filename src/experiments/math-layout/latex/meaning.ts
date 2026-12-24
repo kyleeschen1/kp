@@ -3,6 +3,7 @@ import { LatexParseError } from "../../../math/latex-parser.ts";
 import { LatexTokenError } from "../../../math/latex-tokenizer.ts";
 import { createKpScalarExpression, createKpScalarParameter, createKpTypedEquation, createKpTypedMatrixFromRows,
   type KpMathProvenance, type KpScalarValue, type KpTypedFunction, type KpTypedMatrix } from "../../../math/typed-semantic-math.ts";
+import { energyTerms,energyExpression } from "../course/energy.ts";
 import { occurrences,operations } from "./projection.ts";
 import { readWritten, type Span, type Written } from "./written.ts";
 
@@ -44,6 +45,15 @@ function scalar(w: Written, names: Vocabulary): MathExpression {
       if (ref.value.kind === "typed-function") throw new Missing(w,"Declared function retained symbolically.");
       if (ref.value.kind === "unary") throw new Missing(w, "Supply the function argument.");
       return ref.value.expression;
+    }
+    case "macro":{
+      const term=energyTerms[w.name];
+      const role=(n:typeof w.factor,parameter:typeof term.factor|typeof term.squared)=>{
+        if(names.get(n.name)?.value!==parameter)
+          throw new Missing(n,"Supply the quantity "+parameter.id+".");
+        return parameter.expression;
+      };
+      return energyExpression(role(w.factor,term.factor),role(w.squared,term.squared));
     }
     case "symbol": throw new Missing(w,"A symbolic constant or differential needs a containing operation.");
     case "integral": case "derivative": case "limit":

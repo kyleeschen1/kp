@@ -1,10 +1,12 @@
+import type { Energy } from "../course/energy.ts";
 import { derivative,infiniteTarget,type Calculus,type Integral,type Limit } from "./calculus.ts";
 import { LatexParseError } from "../../../math/latex-parser.ts";
 import { tokenizeLatex, type LatexNotationToken as Token } from "../../../math/latex-tokenizer.ts";
 
 export type Span = { start: number; end: number };
 export type Name = Span & { kind: "name"; name: string };
-export type Written = Name | Calculus | Span & (
+export type Macro=Span & {kind:"macro"; name:Energy; command:Span; factor:Name; squared:Name};
+export type Written = Macro | Name | Calculus | Span & (
   | { kind:"symbol"; name:"∞"|"∂"|"upright" }
   | { kind: "number"; literal: string }
   | { kind: "negate"; body: Written }
@@ -161,6 +163,16 @@ class Reader {
     if (token.kind !== "command") fail(token, "a number, name, group or supported math command");
     this.pos++;
     switch (token.value) {
+      case "elastic": case "kinetic": {
+        const command={start,end:this.end};
+        const argument=():Name=>{
+          const at=this.next;
+          const name=this.delimited("{","}");
+          if(name.kind!=="name")fail(at,"one declared quantity in braces");
+          return name;
+        };
+        return {kind:"macro",name:token.value,command,factor:argument(),squared:argument(),start,end:this.end};
+      }
       case "frac": {
         const numerator=this.delimited("{","}",true), denominator=this.delimited("{","}");
         return derivative(start,this.end,numerator,denominator,()=>this.expression(2)) ??

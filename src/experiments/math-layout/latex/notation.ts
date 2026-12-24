@@ -1,3 +1,4 @@
+import { energyTerms } from "../course/energy.ts";
 import { readFormula, type Declaration, type Formula, type Vocabulary } from "./meaning.ts";
 import { addressOf, children } from "./projection.ts";
 import type { Name, Span, Written } from "./written.ts";
@@ -7,7 +8,7 @@ const scalar:Shape = {kind:"scalar"};
 const matrix = (rows:number,columns:number):Shape => ({kind:"matrix",rows,columns});
 export const dimensions=(s:Shape)=>s.kind==="scalar"?"scalar":s.rows+" × "+s.columns;
 
-type Op = "reference"|"literal"|"group"|"negative"|"sum"|"difference"|"product"|"scale"|"matrix product"|
+type Op = "macro"|"reference"|"literal"|"group"|"negative"|"sum"|"difference"|"product"|"scale"|"matrix product"|
   "quotient"|"root"|"power"|"matrix"|"transpose"|"inverse"|"determinant"|"application"|"equation"|
   "summation"|"derivative"|"integral"|"limit"|"choice"|"index";
 export type Meaning = {
@@ -93,6 +94,15 @@ export function resolve(formula:Formula):Resolution{
         const use=uses.get(w);
         const binder=use?.role==="binding"?w:use?.binder;
         return reference(w,use?.declaration,binder?addressOf(binder):"free."+w.name);
+      }
+      case "macro":{
+        const term=energyTerms[w.name];
+        const factor=visit(w.factor),squared=visit(w.squared);
+        if(uses.get(w.factor)?.declaration?.value!==term.factor)reject(w.factor,"The first argument must refer to "+term.factor.id+".");
+        if(uses.get(w.squared)?.declaration?.value!==term.squared)reject(w.squared,"The second argument must refer to "+term.squared.id+".");
+        requireScalar(factor,"The first argument");
+        requireScalar(squared,"The second argument");
+        return {...node("macro",w,scalar,[factor,squared],term.condition),object:term.id};
       }
       case "number":return node("literal",w,scalar);
       case "symbol":if(w.name==="∞")return node("literal",w,scalar);

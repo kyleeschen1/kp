@@ -1,0 +1,18 @@
+.inspect form {display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:20px 0}
+.inspect textarea {color:var(--ink);background:var(--surface);border:1px solid var(--rule);padding:9px;font:inherit;font-family:monospace;min-width:0;resize:vertical}
+.inspect #report:not(:empty) {color:var(--accent);margin-bottom:18px}
+.inspect .formula {font-size:2rem;padding:22px 12px}
+.inspect #editions path[data-address] {cursor:pointer;pointer-events:bounding-box}
+.inspect path.related {color:var(--relation)}
+.inspect path.selected {color:var(--accent)}
+.inspect #role,.inspect #notes:not(:empty),.inspect #comparison {margin-top:10px}
+.inspect #comparison {line-height:1.6}
+.inspect #direct:not(:empty)+#comparison {margin-top:0}
+.inspect pre,.inspect li {white-space:pre-wrap;overflow-wrap:anywhere}
+.inspect .math-reader {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.inspect summary {margin-bottom:.75em}
+@media(max-width:540px){
+  .inspect form {grid-template-columns: minmax(0,1fr) auto;gap:8px}
+  .inspect label[for=writing] {grid-column:span 2}
+  .inspect select {max-width:100%}
+}

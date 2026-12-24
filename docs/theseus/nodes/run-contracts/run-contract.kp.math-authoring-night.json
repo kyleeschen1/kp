@@ -156,7 +156,8 @@
     {
       "id": "macros",
       "title": "Connect writing to existing objects",
-      "status": "planned"
+      "summary": "Review course.html?view=macros&case=alias. Click x on the right to locate s in the input, then compare a still open application.",
+      "status": "complete"
     },
     {
       "id": "shelf",

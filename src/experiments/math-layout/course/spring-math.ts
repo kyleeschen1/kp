@@ -1,4 +1,5 @@
-import { add, compileExpression, constant as c, cos, differentiate, divide, multiply as times,
+import { storedEnergy } from "./energy.ts";
+import { add, compileExpression, cos, differentiate, divide, multiply as times,
   negate, power, sin, variable as v, type MathExpression } from "../../../math/expression.ts";
 import { LayoutGap } from "../layout-values.ts";
 import type { Instant } from "./orbit.ts";
@@ -23,14 +24,14 @@ export function symbolFor(text:string):SymbolName{
   throw new LayoutGap("name","Choose a symbol present in the spring dictionary.");
 }
 
-const x=v("x"), speed=v("v"), m=v("m"), k=v("k"), w=v("w"), t=v("t");
+const x=v("x"), m=v("m"), k=v("k"), w=v("w"), t=v("t");
 const phase=times(w,t);
 const displacement=add(times(v("x0"),cos(phase)),times(divide(v("v0"),w),sin(phase)));
 const velocity=differentiate(displacement,"t");
 export const fromSolution={velocity:compileExpression(velocity),acceleration:compileExpression(differentiate(velocity,"t"))};
 export const relations={
   force:{left:"F",right:negate(times(k,x))},
-  energy:{left:"E",right:add(divide(times(m,power(speed,2)),c(2)),divide(times(k,power(x,2)),c(2)))},
+  energy:{left:"E",right:add(storedEnergy.kinetic.expression,storedEnergy.elastic.expression)},
   rate:{left:"a",right:negate(times(divide(k,m),x))},
   frequency:{left:"w",right:power(divide(k,m),.5)},
   solution:{left:"x",right:displacement}

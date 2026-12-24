@@ -20,6 +20,10 @@ function present(w:Written,independent:boolean,annotate:boolean):Notation{
   const marker=(s:Span & {glyph:"d"|"∂"|"upright"})=>printed(s,s.glyph==="upright"?{upright:"d"}:s.glyph);
   switch (w.kind) {
     case "name": return printed(w,w.name);
+    case "macro":{
+      const numerator=row(project(w.factor),{base:project(w.squared),sup:"2"});
+      return printed(w.command,{numerator,denominator:"2"});
+    }
     case "number": return printed(w,w.literal);
     case "symbol":return printed(w,w.name==="upright"?{upright:"d"}:w.name);
     case "empty": return "";
@@ -66,6 +70,7 @@ function present(w:Written,independent:boolean,annotate:boolean):Notation{
 
 export function children(w: Written): Written[] {
   switch (w.kind) {
+    case "macro":return [w.factor,w.squared];
     case "number": case "symbol": case "name": case "empty": return [];
     case "integral": return [...w.limits?[w.limits.lower,w.limits.upper]:[], w.body,w.variable];
     case "limit": return [w.variable,w.target,w.body];
