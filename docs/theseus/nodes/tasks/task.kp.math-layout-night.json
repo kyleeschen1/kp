@@ -298,11 +298,32 @@
       "scope": "matrix-impact",
       "checkedAt": "2026-12-24T03:04:10.506Z",
       "notes": "6 passed. All 42 displayed inputs agree with the typed matrix evaluator. Changing the weight retains the same product term while row deltas move from [8,0,-2] to [8,2,-2]. Desktop and narrow Chromium covered reverse, keyboard, stable boxes, reduced motion and disposal."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "ask-here",
+      "checkedAt": "2026-12-24T03:12:31.830Z",
+      "notes": "21 passed. Paired checked factor occurrences with the reader focus service. Tested sampled address round trips, wrong revision, hidden copy, conflicting instance, exact transforms and focus after Escape, keyboard to pointer handoff, mid-flight pause, resize, reduced motion and disposal. The default host is unchanged."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "ask-here",
+      "checkedAt": "2026-12-24T03:12:32.984Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"explain a paused letter\"",
+      "status": "passed",
+      "scope": "ask-here",
+      "checkedAt": "2026-12-24T03:12:33.511Z",
+      "notes": "1 passed. Paired checked factor occurrences with the reader focus service. Tested sampled address round trips, wrong revision, hidden copy, conflicting instance, exact transforms and focus after Escape, keyboard to pointer handoff, mid-flight pause, resize, reduced motion and disposal. The default host is unchanged."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "matrix-impact. Review night.html?view=matrix-impact&at=1000. Compare c12 and c22 then change b32. Judge whether the dot product explains a masked dependency. Labeled grids leave the fixed bracket gap intact."
+    "summary": "ask-here. Review night.html?view=ask-here&at=910. Pick the airborne a, open See the source, then press Escape twice. Judge whether this much syntax help belongs beside a lesson before extending."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

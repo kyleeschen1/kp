@@ -78,7 +78,8 @@
     {
       "id": "ask-here",
       "title": "Explain either descendant and return to a paused frame",
-      "status": "planned"
+      "summary": "Review night.html?view=ask-here&at=910. Pick the airborne a, open See the source, then press Escape twice. Judge whether this much syntax help belongs beside a lesson before extending.",
+      "status": "complete"
     },
     {
       "id": "missing-factor",

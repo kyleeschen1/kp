@@ -26,6 +26,9 @@ const studies: readonly Study[] = [
   { id: "matrix-impact", group: "Linear algebra · An edit", title: "Two zeros, two different reasons",
     question: "Raise a₂₃ by 2. Select a cell in C to trace its dot product. Then change the weight b₃₂ and repeat the edit.",
     open: () => import("./matrix-impact.ts") },
+  { id: "ask-here", group: "Reading notation", title: "Ask about this letter",
+    question: "Play the step or move to Distribute. Select either a, follow it back to the grouped expression, then press Escape twice.",
+    open: () => import("./ask-here.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

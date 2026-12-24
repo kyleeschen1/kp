@@ -1,0 +1,16 @@
+.ask #definition { border-top:4px solid var(--teal); }
+.ask .restriction { text-transform:none; }
+.ask h2 { margin:12px 0 16px; }
+.ask h3 { margin:18px 0 6px; }
+.ask h2:focus-visible { outline-offset:4px; }
+.ask p+p,.ask #letters { margin-top:18px; }
+.ask #letters span { margin-right:6px; color:var(--muted); }
+.ask .rule { font-size:clamp(23px,3vw,34px); padding:16px 0 22px; text-align:center; overflow-x:auto; }
+.ask .origin { fill:var(--accent); }
+.ask .descendant { fill:var(--teal); }
+.ask [data-role=factor],.ask [data-role=copy] { cursor:pointer; }
+.ask .slot-view .selected { fill:var(--teal); text-decoration:underline; }
+.ask .slot-view .motion-ink { font-size:clamp(25px,3.45vw,42px); padding-block:.2em .55em; }
+@media(max-width:450px) {
+  .ask #letters span { width:100%; }
+}
