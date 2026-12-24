@@ -30,5 +30,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./shock.ts")},
   {id:"code",area:"Permanent readings",title:"What does this line do?",
     question:"Select a statement or a step in the trace. Keep the program on paper while you follow an edit, a value or a return.",
-    open:()=>import("./code.ts")}
+    open:()=>import("./code.ts")},
+  {id:"diagram",area:"Permanent readings",title:"Do both paths tell the same story?",
+    question:"Trace the arrows, keeping a complete drawing beside the moving one. Change the shape first, then change one rule.",
+    open:()=>import("./diagram.ts")}
 ];

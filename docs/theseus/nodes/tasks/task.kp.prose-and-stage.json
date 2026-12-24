@@ -598,11 +598,32 @@
       "scope": "code",
       "checkedAt": "2026-12-24T12:20:29.857Z",
       "notes": "Keep a selectable complete JS listing while following a checked call. Select either a statement or a trace step. A lifted product changes parent, preserves token IDs under wrapping and splits its binding from the use. A heap step keeps the same item in the tree and array through return. Verified exact copied text during transit, phone, print and existing controls."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'paper diagram|square to diamond|a seventh stop'",
+      "status": "passed",
+      "scope": "diagram",
+      "checkedAt": "2026-12-24T12:24:23.616Z",
+      "notes": "The paper diagram keeps every path while the moving square becomes a diamond or a changing network adds and retires links. Select an arrow for its definition. Verified point coincidence versus equality, both endpoints on moving circle boundaries at 1001 positions, continuity through the vertex and an undrawable link that remains in the reading."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "diagram",
+      "checkedAt": "2026-12-24T12:24:24.495Z",
+      "notes": "The paper diagram keeps every path while the moving square becomes a diamond or a changing network adds and retires links. Select an arrow for its definition. Verified point coincidence versus equality, both endpoints on moving circle boundaries at 1001 positions, continuity through the vertex and an undrawable link that remains in the reading."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "diagram",
+      "checkedAt": "2026-12-24T12:24:25.045Z",
+      "notes": "The paper diagram keeps every path while the moving square becomes a diamond or a changing network adds and retires links. Select an arrow for its definition. Verified point coincidence versus equality, both endpoints on moving circle boundaries at 1001 positions, continuity through the vertex and an undrawable link that remains in the reading."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Keep a selectable complete JS listing while following a checked call. Select either a statement or a trace step. A lifted product changes parent, preserves token IDs under wrapping and splits its binding from the use. A heap step keeps the same item in the tree and array through return. Verified exact copied text during transit, phone, print and existing controls."
+    "summary": "The paper diagram keeps every path while the moving square becomes a diamond or a changing network adds and retires links. Select an arrow for its definition. Verified point coincidence versus equality, both endpoints on moving circle boundaries at 1001 positions, continuity through the vertex and an undrawable link that remains in the reading."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

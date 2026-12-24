@@ -1,0 +1,41 @@
+import {expect,test} from "@playwright/test";
+import {capture,lesson,scrub} from "./math-layout-course.ts";
+test("paper diagram keeps every route while a turn, a new law and a reroute change the live reading",async({page},info)=>{
+  const root=await lesson(page,"diagram&at=550",1160,true);
+  const frozen=async()=>root.locator(".paper").innerHTML();
+  const before=await frozen();
+  await scrub(page,1000,".timeline input");
+  expect(await frozen()).toEqual(before);
+  await expect(root.locator(".judgment")).toContainText("every real");
+  await root.locator(".moving [data-edge=k] text").click();
+  await expect(root.locator(".selected-rule")).toContainText("k takes 0 to 0");
+  await root.locator(".settings").getByText("k(t) = 3t",{exact:true}).click();
+  await expect(root.locator(".judgment")).toContainText("slopes differ");
+  await root.getByText("t = 0",{exact:true}).click();
+  await expect(root.locator(".judgment")).toContainText("no longer commutes");
+  await expect(root.locator(".selected-rule")).toContainText("k takes 1 to 3");
+  await capture(page,info,"paper-square");
+  await root.getByText("Changing network").click();
+  await root.getByText("Through G",{exact:true}).click();
+  await scrub(page,0,".timeline input");
+  await expect(root.locator(".limit")).toContainText("closed");
+  const complete=await frozen();
+  for(const p of [500,750,1000,800,500]){
+    await scrub(page,p,".timeline input");
+    expect(await frozen()).toEqual(complete);
+    await expect(root.locator(".paper [data-edge]:visible")).toHaveCount(8);
+    if(p!==1000)await expect(root.locator(".moving [data-edge=CF]")).toBeVisible();
+  }
+  await scrub(page,1000,".timeline input");
+  await expect(root.locator(".moving [data-edge=CF]")).toBeHidden();
+  await root.getByText("G → F",{exact:true}).click();
+  await expect(root.locator(".selected-rule")).toContainText("extra stop");
+  await capture(page,info,"paper-network",385);
+  await root.getByText("Bring B and E close").click();
+  await expect(root.locator(".limit")).toContainText("too little");
+  await expect(root.locator(".paper [data-edge=BE]")).toBeVisible();
+  await expect(root.locator(".moving [data-edge=BE]")).toBeHidden();
+  await page.emulateMedia({media:"print"});
+  await expect(root.locator(".moving")).toBeHidden();
+  await expect(root.locator(".paper")).toBeVisible();
+});

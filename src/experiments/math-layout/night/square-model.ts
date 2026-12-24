@@ -1,4 +1,4 @@
-import { LayoutGap } from "../layout.ts";
+import { LayoutGap } from "../layout-values.ts";
 
 type MapRule={m:number;b:number};
 export const nodes=["A","B","C","D"] as const;

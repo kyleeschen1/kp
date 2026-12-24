@@ -156,7 +156,8 @@
     {
       "id": "diagram",
       "title": "Attached diagram labels",
-      "status": "planned"
+      "summary": "The paper diagram keeps every path while the moving square becomes a diamond or a changing network adds and retires links. Select an arrow for its definition. Verified point coincidence versus equality, both endpoints on moving circle boundaries at 1001 positions, continuity through the vertex and an undrawable link that remains in the reading.",
+      "status": "complete"
     },
     {
       "id": "matrix",
