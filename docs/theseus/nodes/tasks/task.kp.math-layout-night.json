@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.math-layout-night",
+  "kind": "task",
+  "title": "Compare the same mathematics across moving notation, linked readings and reference tables",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/2026-12-23-math-layout-overnight.md",
+      "summary": "Approved December 23 lab portfolio with semantic LaTeX addition and hard UTC deadline."
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.math-layout-distribution"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run test:math-layout",
+    "npm run typecheck:math-layout",
+    "npm run visual:math-layout",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "theseus plan checks quick",
+      "status": "failed",
+      "scope": "preflight",
+      "checkedAt": "2026-12-24T02:24:43.734Z",
+      "notes": "Preflight failed with two records without sources and fifteen missing paths."
+    },
+    {
+      "command": "theseus plan gate quick",
+      "status": "passed",
+      "scope": "preflight",
+      "checkedAt": "2026-12-24T02:24:44.664Z",
+      "notes": "Rechecked actual moves, retired SDK at parent 07074ac9d and original decisions. 1194 audited nodes have sources and no missing paths. Workflow queue warning."
+    },
+    {
+      "command": "theseus plan checks standard",
+      "status": "failed",
+      "scope": "preflight",
+      "checkedAt": "2026-12-24T02:24:45.211Z",
+      "notes": "Generic repository snapshot before lab changes has 53 oversized files, 10 functions and 203 package import findings. Retain these results separately from scoped checks."
+    },
+    {
+      "command": "theseus plan run",
+      "status": "passed",
+      "scope": "preflight",
+      "checkedAt": "2026-12-24T02:24:45.790Z",
+      "notes": "Active contract ready after triage of three prior visual holds. Deferred with original review boundaries, evidence and explicit revisit conditions. No prior work restarted. Start 02:18:57Z, closeout from 09:33:57Z, stop by 10:18:57Z."
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "passed",
+      "scope": "preflight",
+      "checkedAt": "2026-12-24T02:24:46.342Z",
+      "notes": "Baseline at 30e4e0f21 passed all eight Chromium cases, including seek, reverse and reduced motion. Shared server responded at port 8217."
+    }
+  ],
+  "expectedLearning": [
+    "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
+  ],
+  "allowedWork": [
+    "Approved isolated lab experiments, supporting semantic owners, checked sources, measurements, local repairs and one review packet. Choose highest eligible and park local gates. Start 2026-12-24T02:18:57Z."
+  ],
+  "disallowedWork": [
+    "No promotion, global renderer, full TeX, unrelated repairs, legacy workflow changes, external services, publishing, merges, scheduling or other agents."
+  ],
+  "criteria": [
+    {
+      "id": "one-source-and-checked-exceptions",
+      "weight": "high"
+    },
+    {
+      "id": "preserved-accepted-case",
+      "weight": "high"
+    },
+    {
+      "id": "reversible-candidates-and-review",
+      "weight": "high"
+    }
+  ]
+}

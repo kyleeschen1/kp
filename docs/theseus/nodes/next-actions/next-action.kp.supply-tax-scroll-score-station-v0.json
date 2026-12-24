@@ -13,8 +13,8 @@
     },
     {
       "kind": "file",
-      "path": "src/experiments/kinetic-figure-supply-tax/kinetic-figure-supply-tax-score.ts",
-      "summary": "Canonical"
+      "path": "src/tutorial/kinetic-figure-supply-tax/kinetic-figure-supply-tax-score.ts",
+      "summary": "Moved into the canonical tax tutorial by 954099452."
     },
     {
       "kind": "file",
@@ -23,8 +23,8 @@
     },
     {
       "kind": "file",
-      "path": "src/experiments/kinetic-figure-supply-tax/kinetic-figure-supply-tax-svg.ts",
-      "summary": "Existing"
+      "path": "src/tutorial/kinetic-figure-supply-tax/kinetic-figure-supply-tax-svg.ts",
+      "summary": "Moved into the canonical tax tutorial by 954099452."
     }
   ],
   "dependsOn": {

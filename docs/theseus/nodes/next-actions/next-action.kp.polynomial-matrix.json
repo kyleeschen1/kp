@@ -5,6 +5,13 @@
   "status": "blocked",
   "domain": "kinetic-press",
   "summary": "HUMAN_CHECKPOINT: all six recorded designer objections have implemented repairs and focused checks; review nine-milestone polynomial sequence before promotion.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-10-06-polynomial-matrix.md",
+      "summary": "October 6 polynomial objections, repairs and evidence with subsequent scoped review recorded separately."
+    }
+  ],
   "verificationRecords": [
     {
       "command": "npm run visual:matrix-pouring",

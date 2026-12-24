@@ -17,9 +17,9 @@
       "summary": "Routes equation playback through a compiled sampler instead of rebuilding sampling context per frame."
     },
     {
-      "kind": "file",
-      "path": "src/public/kp-animation-sdk.ts",
-      "summary": "Uses a compiled sampler for public session getFrame and returned setProgress frames."
+      "kind": "git-commit",
+      "hash": "07074ac9dc0048c52ff446785ea0dfc3f86569bb",
+      "summary": "src/public/kp-animation-sdk.ts before retirement at 5a4a30e93. Uses a compiled sampler for public session getFrame and returned setProgress frames."
     },
     {
       "kind": "file",
@@ -67,8 +67,8 @@
     {
       "command": "npm run build",
       "status": "passed",
-      "checkedAt": "2026-07-10T09:50:49.655Z",
-      "scope": "Production build and typecheck; Vite large chunk warning remains."
+      "scope": "Production build and typecheck; Vite large chunk warning remains.",
+      "checkedAt": "2026-07-10T09:50:49.655Z"
     }
   ],
   "progress": {

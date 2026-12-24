@@ -1,15 +1,20 @@
 # Eight hours with the math layout lab
 
-**Proposal for one unattended session · December 23, 2026.** The author
-asked how far we could get without another review. This is an expanded
-choice of work for approval. No run is active. The accepted case stays
+**Approved for one unattended session · December 23, 2026.** The author
+accepted the full proposal and the bounded LaTeX experiment. Start at
+02:18:57 UTC on December 24. Reserve the last 45 minutes from 09:33:57 UTC
+and stop by 10:18:57 UTC, including any recovery. The
+[run contract](../theseus/nodes/run-contracts/run-contract.kp.math-layout-night.json)
+owns status and order. The accepted case stays
 available at [Restore](http://127.0.0.1:8217/experiments/math-layout/#distribution).
 
 The menu combines the author's messages, earlier replies, the original
 layout handoff and the saved discussion. Some retrieved replies ended
 midway. The rankings, new numerical examples and time ranges are proposals.
-Across the 36 choices, 26 include a browser experiment, seven are content
-examples and three focus on measurement. The three fallbacks are separate.
+Across the original 36 choices, 26 include a browser experiment, seven are
+content examples and three focus on measurement. The added `latex-input`
+experiment follows `same-function` so the author can compare both inputs
+against the same working transformation early. The three fallbacks are separate.
 
 | Read first | What is inside |
 | --- | --- |
@@ -48,7 +53,7 @@ night should make the next morning's decisions smaller.
 | --- | --- | --- |
 | Giving nested objects freedom to move | [Geometry, layout and costs](reviews/2026-12-23-linked-view-specimens.md#what-the-layout-must-survive) | 2, 3, 8, 12, 15, 17, 25, 30, 31 |
 | One structure, alternate notation and simultaneous views | [What the author supplies once](reviews/2026-12-23-linked-view-specimens.md#what-an-author-should-supply-once) | 1, 5, 13, 19, 20, 36 |
-| Typing LaTeX, building objects directly and retiring KaTeX | [How much LaTeX should KP understand?](#how-much-latex-should-kp-understand) | Possible extension of 36, under discussion |
+| Typing LaTeX, building objects directly and retiring KaTeX | [How much LaTeX should KP understand?](#how-much-latex-should-kp-understand) | `latex-input` and 36 |
 | Diagrams, attached symbols and moving between media | [Move a label or keep a copy](reviews/2026-12-23-linked-view-specimens.md#move-the-label-or-keep-a-second-reading) | 9, 14, 16, 24, 29, 32 |
 | Explanations at any scale, selective animation and practice | [The seven readings of one index](reviews/2026-12-23-reference-tables.md#one-index-at-seven-resolutions) | 4, 6, 7, 11, 18 |
 | Applied mathematics, statistics, economics and science | [Read by profession or by mathematics](reviews/2026-12-23-reference-tables.md#read-by-profession-or-by-mathematics) | 10, 21–23, 27, 28, 35 |
@@ -190,9 +195,13 @@ unbuilt interactive deliverable.
 
 ## How much LaTeX should KP understand?
 
-**Open question for the author.** This would expand the measurement in
-`author-cost` into a separate experiment. The 36 choices and their estimates
-above are unchanged.
+**Approved addition, `latex-input`.** Read all twelve original specimens,
+resolve supported meanings and preserve source spans. Test the two
+authoring routes below through the same animation. Inventory the remaining
+KaTeX dependencies. This adds a bounded parser experiment and its tests.
+The estimates for the original choices exclude it. A general TeX parser,
+production migration and replacing fonts across the reader remain outside
+the night. The later `author-cost` measurement still needs a fresh example.
 
 Give authors three ways to write the same mathematics. Type an ordinary
 equation, construct an object directly, or insert an existing object into
@@ -227,7 +236,7 @@ can mean the same division while only one has a horizontal bar. Preserve
 parentheses, order and repeated occurrences even when an evaluator could
 simplify them. Keep the original meaning available through a rewrite.
 
-| Scope to discuss | Proposed boundary |
+| Scope | Experiment boundary |
 | --- | --- |
 | Default mathematics | Recognize numbers, symbols, groups, arithmetic, powers, equality, fractions, roots and a small set of named functions. |
 | Lesson vocabulary | Treat juxtaposed letters as factors in elementary algebra. Declare whole names, functions, shapes, units and domain roles once per scope. Where `f(x)` could still be a product or a call, retain the written form and identify the unresolved choice before using it in a computation. |
@@ -249,9 +258,8 @@ page. Replacing production rendering would be a separate decision.
 
 ### Before the author leaves
 
-The safe stretch begins with one decision about the scope above. The
-previous fraction contract is finished. This proposal permits no work
-until selected. On selection the authority would cover an isolated
+The author selected the full scope above. The previous fraction contract
+is finished. The authority covers an isolated
 review version of each named result, choosing among independent items,
 parking decisions, proportionate repairs and the shared verification below.
 
@@ -279,7 +287,7 @@ parking decisions, proportionate repairs and the shared verification below.
 
 ### The decision rule
 
-- **Primary result.** Try to finish all seven first candidates to the
+- **Primary result.** Try to finish all seven first candidates and `latex-input` to the
   specified evidence and review boundary. A review-ready visual candidate
   stays isolated pending the author's decision.
 - **Additional delivery.** After the first seven, continue through eligible

@@ -8,7 +8,7 @@
   "sourceRefs": [
     {
       "kind": "file",
-      "path": "src/tutorial/programming-execution-trace.ts",
+      "path": "src/domain-ir/programming-execution-trace.ts",
       "summary": "Defines execution trace step, trace, and frame types plus constructors for validated static trace state."
     },
     {
@@ -54,8 +54,8 @@
     {
       "command": "git diff --check",
       "status": "passed",
-      "checkedAt": "2026-07-11T01:44:31.495Z",
-      "scope": "whitespace validation"
+      "scope": "whitespace validation",
+      "checkedAt": "2026-07-11T01:44:31.495Z"
     }
   ],
   "progress": {

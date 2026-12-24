@@ -2,9 +2,9 @@
   "id": "next-action.kp.matrix-pouring",
   "kind": "next-action",
   "title": "Review matrix column pouring choreography",
-  "status": "blocked",
+  "status": "deferred",
   "domain": "kinetic-press",
-  "summary": "Parked in favor of approved polynomial basis extraction exemplar; current pouring views remain unapproved and preserved.",
+  "summary": "Parked by agreement on October 6 for polynomial basis extraction per docs/project/reviews/2026-10-02-matrix-pouring.md. Structural and numeric views stay preserved and unapproved.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -96,5 +96,8 @@
       "scope": "Three cases pass: square cell aspect ratios through motion, coincident copy departure, anchored turn, reverse seeks and numeric preservation. Three semantic tests and app/test TypeScript checks also pass.",
       "checkedAt": "2026-10-06T03:06:49.314Z"
     }
+  ],
+  "revisitWhen": [
+    "Revisit when the author selects pouring again. The first-column structural passage still requires human visual review before extension."
   ]
 }

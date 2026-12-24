@@ -2,9 +2,9 @@
   "id": "next-action.kp.matrix-authoring",
   "kind": "next-action",
   "title": "Prove rectangular animation authoring through a reusable dot passage",
-  "status": "blocked",
+  "status": "deferred",
   "domain": "linear-algebra",
-  "summary": "HUMAN_CHECKPOINT: first-cell rectangular layout ready; review at /experiments/rectangular-product/ before all-cell and source-only continuation.",
+  "summary": "First-cell rectangular layout accepted October 2 per docs/project/reviews/2026-10-01-rectangular-product.md. Subsequent pouring review parked. All-cell selection and source-only variation remain separate, unapproved continuations.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -342,5 +342,8 @@
   "progress": {
     "state": "partial",
     "summary": "First-cell rectangular candidate ready at /experiments/rectangular-product/ and shared menu; see docs/project/reviews/2026-10-01-rectangular-product.md. All-cell selection and source-only variation await the layout checkpoint."
-  }
+  },
+  "revisitWhen": [
+    "Revisit under explicit matrix authoring direction, preserving the pouring checkpoint and the existing first-cell review."
+  ]
 }

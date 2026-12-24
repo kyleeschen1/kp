@@ -27,7 +27,7 @@
     },
     {
       "kind": "file",
-      "path": "src/tutorial/programming-execution-trace-fixture.ts",
+      "path": "src/domain-ir/programming-addition-trace-fixture.ts",
       "summary": "Added a reusable programming callstack-lossy trace fixture and hardened the external programming animation port to validate stack depth, frame identity, function, source file, and source-range selector provenance."
     },
     {
@@ -55,20 +55,6 @@
     "npm run theseus -- validate",
     "npm run theseus -- run-contract-hygiene-report"
   ],
-  "expectedLearning": [
-    "Whether Harden programming port with source-range callstack fixture can be completed inside KP animation renderer integration v0 loop."
-  ],
-  "allowedWork": [
-    "Only work on the approved renderer-integration loop slices.",
-    "Start by proving one honest runtime-to-visual path before broader renderer work.",
-    "Keep AnimationAsset runtime frames, semantic refs, visual-frame adapters, dashboards, generated problems, flashcards, and deterministic ports typed and inspectable."
-  ],
-  "disallowedWork": [
-    "Do not rewrite the full renderer or equation animation DOM pipeline in this loop.",
-    "Do not add GIF or video encoders in this loop.",
-    "Do not add live CAS, LSP, or network integrations; use deterministic fixtures.",
-    "Do not stage unrelated dirty worktree files."
-  ],
   "verificationRecords": [
     {
       "command": "node --disable-warning=ExperimentalWarning --test tests/kp-animation-external-programming-port.test.ts tests/programming-execution-trace-fixture.test.ts tests/programming-execution-trace-frame.test.ts",
@@ -94,5 +80,19 @@
   "progress": {
     "state": "complete",
     "summary": "Added a reusable programming callstack-lossy trace fixture and hardened the external programming animation port to validate stack depth, frame identity, function, source file, and source-range selector provenance."
-  }
+  },
+  "expectedLearning": [
+    "Whether Harden programming port with source-range callstack fixture can be completed inside KP animation renderer integration v0 loop."
+  ],
+  "allowedWork": [
+    "Only work on the approved renderer-integration loop slices.",
+    "Start by proving one honest runtime-to-visual path before broader renderer work.",
+    "Keep AnimationAsset runtime frames, semantic refs, visual-frame adapters, dashboards, generated problems, flashcards, and deterministic ports typed and inspectable."
+  ],
+  "disallowedWork": [
+    "Do not rewrite the full renderer or equation animation DOM pipeline in this loop.",
+    "Do not add GIF or video encoders in this loop.",
+    "Do not add live CAS, LSP, or network integrations; use deterministic fixtures.",
+    "Do not stage unrelated dirty worktree files."
+  ]
 }

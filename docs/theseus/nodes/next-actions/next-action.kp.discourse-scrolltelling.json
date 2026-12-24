@@ -2,9 +2,9 @@
   "id": "next-action.kp.discourse-scrolltelling",
   "kind": "next-action",
   "title": "Compare discourse-guided scrolling with the dot player",
-  "status": "blocked",
+  "status": "deferred",
   "domain": "kinetic-press",
-  "summary": "Latest user direction restores mixed-prose split mode: scrolling text left, fixed math right, divider scrubber; single-column alternatives superseded.",
+  "summary": "Preserve the restored mixed-prose split layout with the divider scrubber per docs/project/reviews/2026-10-01-discourse-scrolltelling-next-step.md. Human review still pending. No single-column continuation or generalization.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -193,5 +193,8 @@
       "checkedAt": "2026-10-01T19:43:29.235Z",
       "notes": "Six browser checks pass: centered shared column, clearance gates for long and brief text, sticky cue hold, reverse, scrub, direct links and reduced motion. Eighteen unit checks and app/test types pass."
     }
+  ],
+  "revisitWhen": [
+    "Resume when the author returns to the restored split comparison. Obtain visual judgment before extending it."
   ]
 }

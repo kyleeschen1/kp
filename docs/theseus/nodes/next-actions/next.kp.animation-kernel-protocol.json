@@ -27,9 +27,9 @@
       "summary": "Current time/progress playback boundary for equation motion."
     },
     {
-      "kind": "file",
-      "path": "src/public/kp-animation-sdk.ts",
-      "summary": "Public animation SDK surface that should remain compatible or receive intentional wrappers."
+      "kind": "git-commit",
+      "hash": "07074ac9dc0048c52ff446785ea0dfc3f86569bb",
+      "summary": "src/public/kp-animation-sdk.ts before retirement at 5a4a30e93. Public animation SDK surface that should remain compatible or receive intentional wrappers."
     },
     {
       "kind": "file",
@@ -57,9 +57,9 @@
       "summary": "Types equation frames and samplers against the shared sampled-frame and sampler contracts."
     },
     {
-      "kind": "file",
-      "path": "src/public/kp-animation-sdk.ts",
-      "summary": "Re-exports kernel and semantic ref protocol types without changing existing session APIs."
+      "kind": "git-commit",
+      "hash": "07074ac9dc0048c52ff446785ea0dfc3f86569bb",
+      "summary": "src/public/kp-animation-sdk.ts before retirement at 5a4a30e93. Re-exports kernel and semantic ref protocol types without changing existing session APIs."
     },
     {
       "kind": "file",
@@ -72,9 +72,9 @@
       "summary": "Covers renderer-neutral motion plans, reversible steps, and exact final target progress."
     },
     {
-      "kind": "file",
-      "path": "tests/kp-animation-sdk.test.ts",
-      "summary": "Covers public SDK type export compatibility for the kernel protocol."
+      "kind": "git-commit",
+      "hash": "07074ac9dc0048c52ff446785ea0dfc3f86569bb",
+      "summary": "tests/kp-animation-sdk.test.ts before retirement at 5a4a30e93. Covers public SDK type export compatibility for the kernel protocol."
     },
     {
       "kind": "file",
@@ -97,6 +97,30 @@
     "npm run typecheck",
     "npm run theseus -- validate"
   ],
+  "verificationRecords": [
+    {
+      "command": "npm test -- tests/equation-motion-player.test.ts tests/kp-animation-sdk.test.ts tests/headless-kernel-boundaries.test.ts tests/semantic.test.ts",
+      "status": "passed",
+      "scope": "Focused kernel, SDK, boundary, and semantic tests; package script also ran the full Node suite.",
+      "checkedAt": "2026-07-10T17:40:07.863Z"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "App, node, and test TypeScript projects.",
+      "checkedAt": "2026-07-10T17:40:07.880Z"
+    },
+    {
+      "command": "npm run theseus -- validate",
+      "status": "passed",
+      "scope": "Theseus graph validation.",
+      "checkedAt": "2026-07-10T17:40:07.916Z"
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "Added renderer-neutral animation kernel protocol types, semantic object/transformation refs, and wired equation sampling/playback plus SDK exports onto the shared progress contract."
+  },
   "expectedLearning": [
     "A minimal typed protocol for mapping semantic state plus time into deterministic renderer-neutral sampled frames.",
     "Which parts of the current public SDK are protocol-shaped versus equation-demo-specific."
@@ -124,29 +148,5 @@
       "id": "time-sampling-deterministic",
       "weight": "high"
     }
-  ],
-  "verificationRecords": [
-    {
-      "command": "npm test -- tests/equation-motion-player.test.ts tests/kp-animation-sdk.test.ts tests/headless-kernel-boundaries.test.ts tests/semantic.test.ts",
-      "status": "passed",
-      "scope": "Focused kernel, SDK, boundary, and semantic tests; package script also ran the full Node suite.",
-      "checkedAt": "2026-07-10T17:40:07.863Z"
-    },
-    {
-      "command": "npm run typecheck",
-      "status": "passed",
-      "scope": "App, node, and test TypeScript projects.",
-      "checkedAt": "2026-07-10T17:40:07.880Z"
-    },
-    {
-      "command": "npm run theseus -- validate",
-      "status": "passed",
-      "checkedAt": "2026-07-10T17:40:07.916Z",
-      "scope": "Theseus graph validation."
-    }
-  ],
-  "progress": {
-    "state": "complete",
-    "summary": "Added renderer-neutral animation kernel protocol types, semantic object/transformation refs, and wired equation sampling/playback plus SDK exports onto the shared progress contract."
-  }
+  ]
 }

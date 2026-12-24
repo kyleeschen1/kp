@@ -1,0 +1,228 @@
+{
+  "id": "run-contract.kp.math-layout-night",
+  "kind": "run-contract",
+  "title": "A night in the math layout lab",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.math-layout-night.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/2026-12-23-math-layout-overnight.md",
+      "summary": "Author approved all ranked candidates plus bounded LaTeX, local parking and eligible continuation for up to eight hours."
+    }
+  ],
+  "verification": [
+    "npm run test:math-layout",
+    "npm run typecheck:math-layout",
+    "npm run visual:math-layout",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Approved isolated lab experiments, supporting semantic owners, checked sources, measurements, local repairs and one review packet. Choose highest eligible and park local gates. Start 2026-12-24T02:18:57Z."
+  ],
+  "disallowedWork": [
+    "No promotion, global renderer, full TeX, unrelated repairs, legacy workflow changes, external services, publishing, merges, scheduling or other agents."
+  ],
+  "goal": "Prepare independent review candidates and verified sources in one capped session. First seven plus bounded LaTeX then all eligible ranked additions before reserve.",
+  "target": "task.kp.math-layout-night",
+  "runMode": "run",
+  "maxSlices": 37,
+  "commitCadence": "Recoverable checked commit per candidate with evidence, hourly backup and final integrated checks",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Start final verification by 2026-12-24T09:33:57Z. Hard stop 2026-12-24T10:18:57Z including recovery.",
+    "Global safety, authority, user pause, mandatory failure, or eligible exhaustion. Each visual decision blocks its own dependent promotion. Keep unfinished slices planned and use independently approved IDs."
+  ],
+  "slices": [
+    {
+      "id": "same-function",
+      "title": "Distinguish an equivalent rewrite from a parameter change",
+      "status": "planned"
+    },
+    {
+      "id": "latex-input",
+      "title": "Compare direct objects and bounded LaTeX in the same rewrite",
+      "status": "planned"
+    },
+    {
+      "id": "live-layout",
+      "title": "Inspect nested slots and free poses together",
+      "status": "planned"
+    },
+    {
+      "id": "whole-factor",
+      "title": "Distribute a complete quotient by occurrence",
+      "status": "planned"
+    },
+    {
+      "id": "near-misses",
+      "title": "Recognize and test a substitution in five rows",
+      "status": "planned"
+    },
+    {
+      "id": "matrix-impact",
+      "title": "Trace changed, masked and unrelated matrix entries",
+      "status": "planned"
+    },
+    {
+      "id": "ask-here",
+      "title": "Explain either descendant and return to a paused frame",
+      "status": "planned"
+    },
+    {
+      "id": "missing-factor",
+      "title": "One checked step for a reference and a practice card",
+      "status": "planned"
+    },
+    {
+      "id": "root-growth",
+      "title": "Change a radical in width and height",
+      "status": "planned"
+    },
+    {
+      "id": "triangle",
+      "title": "Move a label between a triangle and a calculation",
+      "status": "planned"
+    },
+    {
+      "id": "market",
+      "title": "Compare a cost shock across market structures",
+      "status": "planned"
+    },
+    {
+      "id": "indices",
+      "title": "Explain the roles of a bound index at seven scales",
+      "status": "planned"
+    },
+    {
+      "id": "vacant-row",
+      "title": "Compare reserved and closing cells to CSS Grid",
+      "status": "planned"
+    },
+    {
+      "id": "blocks",
+      "title": "Regroup a product into matrix partitions",
+      "status": "planned"
+    },
+    {
+      "id": "square",
+      "title": "Keep a square attached during rearrangement",
+      "status": "planned"
+    },
+    {
+      "id": "prepared-player",
+      "title": "Measure prepared playback and the cost of relayout",
+      "status": "planned"
+    },
+    {
+      "id": "syntax-to-code",
+      "title": "Follow a pure extraction through a new line",
+      "status": "planned"
+    },
+    {
+      "id": "enclosures",
+      "title": "Inspect a growing assembled bracket",
+      "status": "planned"
+    },
+    {
+      "id": "cycle",
+      "title": "Relate a derivative cycle to a fixed table",
+      "status": "planned"
+    },
+    {
+      "id": "quadratic",
+      "title": "Separate expansion from graph translation",
+      "status": "planned"
+    },
+    {
+      "id": "depth-box",
+      "title": "Compare a dot product and an outer layer",
+      "status": "planned"
+    },
+    {
+      "id": "impulse",
+      "title": "Read an impulse with four prerequisite choices",
+      "status": "planned"
+    },
+    {
+      "id": "spectrum",
+      "title": "Accumulate one frequency from four samples",
+      "status": "planned"
+    },
+    {
+      "id": "curvature",
+      "title": "Change curvature while holding the Hessian fixed",
+      "status": "planned"
+    },
+    {
+      "id": "network",
+      "title": "Reattach edges and projected labels",
+      "status": "planned"
+    },
+    {
+      "id": "prose",
+      "title": "Compare reserved and settled inline layout",
+      "status": "planned"
+    },
+    {
+      "id": "books",
+      "title": "Follow both contributions across two books",
+      "status": "planned"
+    },
+    {
+      "id": "residuals",
+      "title": "Check projection, violation and coincidence",
+      "status": "planned"
+    },
+    {
+      "id": "noise",
+      "title": "Measure the effect of shared error on an average",
+      "status": "planned"
+    },
+    {
+      "id": "heap",
+      "title": "Follow one extraction in two heap representations",
+      "status": "planned"
+    },
+    {
+      "id": "typesetting",
+      "title": "Compare fixed reference extents in both styles",
+      "status": "planned"
+    },
+    {
+      "id": "two-paints",
+      "title": "Try a second paint adapter on the same geometry",
+      "status": "planned"
+    },
+    {
+      "id": "tool-traces",
+      "title": "Check grouped means, joins, staging and piping",
+      "status": "planned"
+    },
+    {
+      "id": "object-records",
+      "title": "Describe inverse and Hessian objects and failures",
+      "status": "planned"
+    },
+    {
+      "id": "teacher-routes",
+      "title": "Compose two prerequisite-sensitive tutorial routes",
+      "status": "planned"
+    },
+    {
+      "id": "market-inverse",
+      "title": "Separate possible causes of a higher price",
+      "status": "planned"
+    },
+    {
+      "id": "author-cost",
+      "title": "Measure changing a real example by two authoring routes",
+      "status": "planned"
+    }
+  ]
+}

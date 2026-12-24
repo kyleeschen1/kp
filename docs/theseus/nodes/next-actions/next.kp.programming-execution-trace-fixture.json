@@ -8,8 +8,8 @@
   "sourceRefs": [
     {
       "kind": "file",
-      "path": "src/tutorial/programming-execution-trace-fixture.ts",
-      "summary": "Defines the static add execution-trace fixture and sampler using the current SourceFile programming sample selectors."
+      "path": "src/domain-ir/programming-addition-trace-fixture.ts",
+      "summary": "Retired tutorial re-export verified at 6dea6b2f4. Follow the existing neutral owner."
     },
     {
       "kind": "file",
@@ -54,8 +54,8 @@
     {
       "command": "git diff --check",
       "status": "passed",
-      "checkedAt": "2026-07-11T01:47:09.144Z",
-      "scope": "whitespace validation"
+      "scope": "whitespace validation",
+      "checkedAt": "2026-07-11T01:47:09.144Z"
     }
   ],
   "progress": {
