@@ -331,6 +331,21 @@ for(const stage of ["under","lift"])test("working copy and permanent record hand
   for(const record of await root.locator(".statement").all())await expect(record).toHaveCSS("opacity","1");
 });
 
+test("layout studio loads both styles on the running Vite server",async({page})=>{
+  const failures:string[]=[];
+  page.on("response",response=>{
+    if(response.status()>=400)failures.push(response.status()+" "+response.url());
+  });
+  page.on("pageerror",error=>failures.push(error.message));
+  await page.goto(url+"?stage=prose#composition");
+  expect(failures).toEqual([]);
+  await expect(page.locator("vite-error-overlay")).toHaveCount(0);
+  await expect(page.locator("#studio")).toHaveCSS("position","fixed");
+  await expect(page.locator("#argument")).toHaveCSS("--voice",/\S/);
+  await page.locator("#tune").click();
+  await expect(page.locator("#desk")).toBeVisible();
+});
+
 test("layout studio tunes centered lines, shares a held pose and retains landed ink",async({page},info)=>{
   const errors:string[]=[];
   page.on("pageerror",error=>errors.push(error.message));

@@ -15,6 +15,7 @@
     "typecheck:math-layout": "tsc --project tsconfig.math-layout.json --noEmit",
     "previsual:math-layout": "npm run build:math-layout",
     "visual:math-layout": "playwright test --config playwright.math-layout.config.ts --workers=1",
+    "visual:math-layout:shared": "playwright test --config playwright.math-layout-shared.config.ts --workers=1",
     "git:hygiene": "node --disable-warning=ExperimentalWarning scripts/git-hygiene.ts",
     "test:git-hygiene": "node --disable-warning=ExperimentalWarning --test tests/git-hygiene.test.ts",
     "test:project-vision": "node --disable-warning=ExperimentalWarning --test tests/project-vision.test.ts tests/project-dashboard.test.ts",

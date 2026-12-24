@@ -2,6 +2,9 @@ import {colors,groups,palettes,palette,ranges,settings,encode} from "./tuning.ts
 import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {movingAt} from "./corridor.ts";
+// Let Vite track both files directly. A failed nested PostCSS import can
+// stay unresolved in a long-running server after the file appears.
+import "./manuscript.css";
 import "./studio.css";
 
 type Reader={

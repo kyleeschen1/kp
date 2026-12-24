@@ -1,4 +1,3 @@
-@import "./manuscript.css";
 #studio { display:none }
 @media screen {
   body:has(#argument[data-live][data-stage="prose"]):not([data-clean]) #studio {

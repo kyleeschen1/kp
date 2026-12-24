@@ -7,6 +7,7 @@
   },
   "include": [
     "src/experiments/math-layout", "tests/math-layout*.ts",
-    "vite.math-layout.config.ts", "playwright.math-layout.config.ts"
+    "vite.math-layout.config.ts", "playwright.math-layout.config.ts",
+    "playwright.math-layout-shared.config.ts"
   ]
 }
