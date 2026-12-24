@@ -192,7 +192,8 @@
     {
       "id": "rewind",
       "title": "Direct rewind cost",
-      "status": "planned"
+      "summary": "All three methods seek straight to the same exchange. Prepared and retained positions agree. Browser drift peaked at 0.071 px at 18 px. Three fresh Chromium runs per method found 24781 vs 186988 gzip bytes, no hot geometry reads and identical 619 SVG writes. Startup favors preparation. Paint does not establish a frame rate win. See the sharing and rewind review for traces, drops, heap and simulation limits.",
+      "status": "complete"
     },
     {
       "id": "input",

@@ -1,0 +1,17 @@
+.rewind label { font-size: var(--label) }
+.rewind #destination { margin-left: auto }
+.rewind #sum { padding: .75em 0; overflow-x: auto }
+.rewind #sum svg { display: block; max-width: 100%; margin-inline: auto }
+.rewind [data-moving] { color: var(--accent) }
+.rewind #complete { text-align: center; margin-top: .6em; font-size: var(--label) }
+.rewind .timeline { margin-bottom: 1.35rem }
+.rewind #position .stops { grid-template-columns: repeat(15,minmax(0,1fr)); gap: .25rem; margin-block: .3rem }
+.rewind #position .stops button { padding: .3rem .1rem }
+.rewind #position .stops button[aria-pressed=true] { background: var(--warm); color: var(--accent) }
+.rewind #routes { gap: 1.4rem; font-size: var(--label) }
+.rewind [aria-current] { font-weight: 600; color: var(--ink); text-decoration: none }
+.rewind #cost p { margin-block: .7rem }
+@media(max-width:650px){
+  .rewind #position .stops { grid-template-columns: repeat(10,minmax(0,1fr)) }
+  .rewind #destination { margin-left: 0 }
+}

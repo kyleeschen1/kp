@@ -155,3 +155,96 @@ The result gives no broad paint or frame-rate guarantee. The old grid's
 coefficient can still cross the base during a split. This benchmark preserves
 that transition for comparison. The [optical candidate](http://127.0.0.1:8217/experiments/math-layout/course.html?view=optical&at=640)
 is a separate decision.
+
+## How much does a rewind save?
+
+[Jump into exchange 24](http://127.0.0.1:8217/experiments/math-layout/course.html?view=rewind&mode=prepared&step=23500).
+Reverse, fold the sum, change its type size, jump several exchanges and
+unfold it. The last requested position is drawn once. Each new position
+needs two adjacent orders of the same eight terms. Getting there from the
+opening or from the final line takes the same calculation. The seven pluses
+keep their places between the terms. The [arithmetic and clearance tests](../../../tests/math-layout-rewind.test.ts)
+include a wider coefficient. The three readings differ only in how they get
+those endpoints.
+
+- Prepared ships the orders, positions and outlines as one small module.
+- Retained endpoints reads the same input, typesets it and computes the
+  orders on opening. Both KP methods use font units. Neither has to measure
+  again when the type changes.
+- Browser placements lays out all 29 orders in one hidden set of rows.
+  These are inline boxes sized by the same KP metrics. This isolates the
+  cost and rounding of browser placement. It is a favorable control with
+  one batched measurement, quite different from asking for every glyph
+  rectangle on every frame. A change of type size repeats the batch.
+
+The [interaction check](../../../tests/math-layout-rewind.browser.spec.ts)
+compares 116 samples at 18 px. Prepared and retained positions agreed
+exactly. The largest difference for the browser control was 0.071 px.
+Turning the page invisible and back is a simulated visibility event in
+that test. It also exercises a persisted pagehide, a real viewport resize,
+reduced motion, URL reentry and disposal. It does not measure a tab being
+evicted by the OS.
+
+Run `npm run visual:math-layout -- --grep "folded rewind|hidden rewind"`
+and `npm run visual:math-layout -- --grep "built rewind cost" --repeat-each 3`.
+The [built comparison](../../../tests/math-layout-rewind-cost.browser.spec.ts)
+uses fresh browser contexts at 1260 × 905, in the order shown. Each gzip
+total adds the compressed files actually requested, level 9, excluding
+headers. The prepared data accounts for **3,627** of those bytes. A chunk
+check excludes the parser, typesetter and font modules there, and both
+reference engines everywhere in this experiment. Medians of three runs
+on loopback are sensitive to warm disk caches and to the course entry.
+
+| Startup | Files | Gzip bytes | Dynamic import ms | Read ms | Typeset ms | Place and check ms | Reads | Mount ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prepared | 15 | 24,781 | 3.6 | 0 | 0 | 0.3 | 0 | 6.3 |
+| Retained | 22 | 186,988 | 39.6 | 1.2 | 1.5 | 0.7 | 0 | 2.2 |
+| Browser | 22 | 186,988 | 38.5 | 1.1 | 1.8 | 2.4 | 436 | 3.1 |
+
+Import covers the data or authoring module after the common reader loads.
+Mount includes initial positioning and control setup, excluding subsequent
+paint. Its range for prepared was 2.9–11 ms. Resizing to 44 px triggered
+436 further position reads and 2–3.1 ms of placement work only for the
+browser path. The other two change the CSS size. All still incur browser
+layout for the new size.
+
+Each run interleaves 120 forward, backward and distant slider requests,
+one per animation frame. The first repeats the initial pose. **119 changes,
+447 group updates and 619 SVG attribute writes** were identical for all
+three methods. A repeated position added zero writes. All 15 groups and 25
+paths survived. Including 400 additional unpainted jumps gave 6,702 writes
+per run, confirmed with a mutation observer. No instrumented geometry API
+was called while seeking. The browser still does its own layout and paint.
+
+| Reading | 10k position samples ms | 400 jumps ms | p95 handler ms | p95 frame interval ms | Paint ms | Layout ms | RasterTask ms | Dropped / begun |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prepared | 1.2 | 11.4–12.1 | 0.2 | 17.3–17.6 | 5.57–7.67 | 3.70–5.36 | 19.31–27.78 | 0 / 125 |
+| Retained | 1.5–1.7 | 11.2–12.9 | 0.2–0.3 | 17.5–17.6 | 6.30–6.44 | 4.38–4.46 | 20.83–23.34 | 3 / 126 |
+| Browser | 1.3–8.5 | 11.8–15.9 | 0.2–0.3 | 17.5–17.6 | 6.33–6.78 | 4.33–4.68 | 21.05–68.05 | 1 / 126 |
+
+Sampling times are the range of medians of seven short runs, including a
+checksum. Timers round in tenths of a millisecond. No untraced interval
+exceeded 25 ms. Paint through dropped frames come from a **separate** trace
+of 41 positions forward and back. The last column totals Chrome DroppedFrame
+and BeginFrame events over three traces. The trace has overhead, covers the
+whole page, and can include the start and end of unrelated frame work.
+One 68 ms raster total is especially noisy. These counts cannot establish
+an advantage in smoothness.
+
+After garbage collection the median used JS heap before seeking, afterward
+and after disposal and removing the lesson was **2.26 / 2.49 / 2.42 MB**
+prepared, **3.35 / 3.57 / 3.43 MB** retained and **3.36 / 3.57 / 3.44 MB**
+browser. A separate allocation sample during 2,048 seeks estimated 11.3–11.6
+MB including short-lived objects and controls for each method. Listeners
+stayed at 78 during playback and fell to 35 on removal. The module cache,
+course shell, test harness and compiled code can remain. This does not
+measure GPU memory or establish a leak-free long session.
+
+**Keep prepared playback for fixed, frequently visited material.** The
+strong saving here is avoiding the authoring payload and initial work.
+Live editing can keep endpoints and get the same direct return behavior.
+Even the careful browser control can rewind cheaply once it has positions.
+Use it when a host actually controls placement. The [earlier slot trial](2026-12-24-math-layout-measurements.md)
+used a different formula and rebuilt control. Its costs cannot be subtracted
+from this run to claim a speedup. Article scrolling and pointer selection
+still need outer geometry. None of this removes the cost of repainting ink.

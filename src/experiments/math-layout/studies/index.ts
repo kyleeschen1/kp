@@ -45,5 +45,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./use.ts")},
   {id:"reuse",area:"Several readings",title:"Which entries can move together?",
     question:"Hold the second factor fixed. Differentiate one entry, one row or the whole table, then give every cell a different start.",
-    open:()=>import("./reuse.ts")}
+    open:()=>import("./reuse.ts")},
+  {id:"rewind",area:"Several readings",title:"Can we go straight to step 23?",
+    question:"Put the highest power first by exchanging neighbors. Fold the sum, jump several steps and unfold. The value of the sum never changes.",
+    open:()=>import("./rewind.ts").then(m=>m.openReading())}
 ];

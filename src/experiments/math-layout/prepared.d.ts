@@ -1,3 +1,7 @@
+declare module "virtual:kp-exchanges" {
+  const value: import("./studies/exchanges.ts").Packet;
+  export default value;
+}
 declare module "virtual:kp-spring-lesson" {
   const data: import("./course/prepared-book.ts").PreparedBook;
   export default data;

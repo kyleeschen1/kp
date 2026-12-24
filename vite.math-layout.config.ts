@@ -5,6 +5,7 @@ import { slotPlan } from "./src/experiments/math-layout/slot-motion.ts";
 import { compileBook } from "./src/experiments/math-layout/course/compile-book.ts";
 import { prepareFormula } from "./src/experiments/math-layout/prepared-formula.ts";
 import { compositionPage } from "./src/experiments/math-layout/passage/page.ts";
+import { compileExchanges } from "./src/experiments/math-layout/studies/build-exchanges.ts";
 import { kpViteDevelopmentServer, kpViteProductionBuild, kpViteProjectRoot,
   kpViteScopedRootRedirectPlugin } from "./scripts/kp-vite-config-helpers.ts";
 
@@ -28,6 +29,7 @@ function localMathJax():Plugin {
 // The separate data import lets the probe count its actual on-wire cost.
 function preparedExample():Plugin {
   const examples=new Map<string,()=>unknown>([
+    ["virtual:kp-exchanges",()=>compileExchanges()],
     ["virtual:kp-spring-lesson",()=>compileBook()],
     ["virtual:kp-prepared-slot",()=>slotPlan(true)],
     ["virtual:kp-mono-original",()=>prepareFormula("original")],

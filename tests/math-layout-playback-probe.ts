@@ -80,19 +80,19 @@ export async function workload(){
     hitBatch:performance.now()-hits,found,batch,frame:stats(intervals),handler:stats(handlers)};
 }
 
-export async function allocations(page:Page){
+export async function allocations(page:Page,selector="input",maxTick=1000){
   const cdp=await page.context().newCDPSession(page);
   try{
     // A separate pass keeps profiler overhead out of the frame timings.
     await cdp.send("HeapProfiler.startSampling",{samplingInterval:512,
       includeObjectsCollectedByMajorGC:true,includeObjectsCollectedByMinorGC:true});
-    await page.evaluate(()=>{
-      const input=document.querySelector<HTMLInputElement>("input")!;
+    await page.evaluate(({selector,maxTick})=>{
+      const input=document.querySelector<HTMLInputElement>(selector)!;
       for(let i=0;i<2048;i++){
-        input.value=String((i*431)%1001);
+        input.value=String((i*431)%(maxTick+1));
         input.dispatchEvent(new Event("input",{bubbles:true}));
       }
-    });
+    },{selector,maxTick});
     const {profile}=await cdp.send("HeapProfiler.stopSampling");
     const totals:Record<string,number>={};
     let sampled=0;
