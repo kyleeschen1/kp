@@ -15,5 +15,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./enclose.ts")},
   {id:"structures",area:"Equation motion",title:"What changes with the structure?",
     question:"Compare each move with the two written readings. Some changes preserve the value. Others change what the symbols mean.",
-    open:()=>import("./structures.ts")}
+    open:()=>import("./structures.ts")},
+  {id:"optical",area:"Type and scope",title:"Is a superscript just a smaller letter?",
+    question:"Watch the space reserved for each x. Then follow one copy of an exponent into the full-size coefficient of a derivative.",
+    open:()=>import("./optical.ts")}
 ];

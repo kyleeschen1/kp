@@ -108,7 +108,8 @@
     {
       "id": "optical",
       "title": "Compatible optical drawing",
-      "status": "planned"
+      "summary": "Register real cubic masters for x, o and 2. Compare scaled versus optical powers, degree-to-coefficient fan-out and bounded axes. Test paths, native advances, reversal, 101 levels and opposite axis extrema. Chromium normalized-master coverage deviation under 0.044%. Audit all 246 base families at 9, 13.5, 18 and 27 pixels. Topology warnings are inspection cues, not readability judgments.",
+      "status": "complete"
     },
     {
       "id": "syntax",

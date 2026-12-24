@@ -1,0 +1,21 @@
+.optical .trial { text-align:center; }
+.optical .trial svg { display:block; width:auto; height:10.25rem; max-width:100%; margin:1em auto .4em; }
+.optical .trial .note { margin-bottom:.5em; font-variant-numeric:tabular-nums; }
+.optical .axes { align-items:center; padding:1em 0; }
+.optical .drawings { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; text-align:center; }
+.optical .drawings svg { display:block; width:100%; overflow:visible; }
+.optical .previews { display:flex; flex-wrap:wrap; justify-content:space-evenly; align-items:center; margin:1.5em 0; text-align:center; gap:12px; }
+.optical .previews canvas { image-rendering:pixelated; max-width:100%; }
+.optical .previews figcaption { font-size:var(--label); }
+.optical .axes label { display:grid; grid-template-columns:7em minmax(0,1fr) 6em; gap:.6em; align-items:center; padding:.28em 0; font-size:var(--label); }
+.optical .axes button { margin-top:.75em; }
+.optical .axes output { text-align:right; font-variant-numeric:tabular-nums; }
+.optical .audit p { margin:1em 0; max-width:72ch; }
+.optical .audit .math-scroll { max-height:55vh; }
+.optical table { border-collapse:collapse; font-size:var(--label); width:100%; min-width:690px; text-align:left; }
+.optical td,.optical th { padding:8px 10px; border-bottom:1px solid var(--rule); }
+.optical th { position:sticky; top:0; background:var(--paper); }
+@media(max-width:820px){
+  .optical .trial svg { height:7.25rem; }
+  .optical .trial { gap:1.5em; }
+}
