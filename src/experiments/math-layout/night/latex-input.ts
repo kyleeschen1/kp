@@ -2,6 +2,7 @@ import { cases, slotChecks, tex } from "../cases.ts";
 import { draw } from "../ink.ts";
 import { layout, LayoutGap } from "../layout.ts";
 import { lesson, readFormula, type Formula } from "../latex/meaning.ts";
+import { description as calculusDescription } from "../latex/calculus.ts";
 import { project } from "../latex/projection.ts";
 import { importedStep } from "../latex/rewrite.ts";
 import { createKpScalarParameter } from "../../../math/typed-semantic-math.ts";
@@ -50,6 +51,7 @@ const page = `<div class="pairing importer">
 
 function description(r: Formula) {
   switch (r.value.kind) {
+    case "integral":case "limit":case "derivative": return ["Calculus · "+r.value.kind,calculusDescription(r.value)] as const;
     case "symbolic": return ["Written structure", r.value.reason] as const;
     case "typed-matrix": return ["Matrix", r.value.rowCount + " rows × " + r.value.columnCount + " columns of scalar entries."] as const;
     case "typed-equation": return ["Scalar equation", "Each side has its own expression. Select a letter to locate it in the source."] as const;
@@ -117,7 +119,7 @@ export function mount(root: HTMLElement) {
     at("#explain").textContent = caption;
     for (const { written, role, declaration: def, binder } of r.symbols) {
       const label = binder ? "bound by the index at character " + (binder.start + 1) :
-        def?.role ?? (role === "binding" ? "index declaration" : "free name");
+        def?.role ?? (role === "binding" ? "local variable declaration" : "free name");
       const b = button(symbols, written.name, () => select(r, written.start, written.end, written.name + " · " + label));
       b.setAttribute("aria-label", written.name + ", " + label + ", character " + (written.start + 1));
     }

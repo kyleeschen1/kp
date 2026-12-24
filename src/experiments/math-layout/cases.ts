@@ -21,6 +21,8 @@ export type Notation =
   | { sumFrom: Notation; to: Notation }
   | LargeOperator
   | { space: "thin" }
+  | { upright:"d" }
+  | { namedOperator:"lim"; lower:Notation }
   | { fn: "sin" | "cos" | "ln" | "arctan" | "exp" }
   | { matrix: Notation[][] };
 
@@ -45,13 +47,15 @@ function fenceTex(value:LeftFence|RightFence){
 
 export function tex(n: Notation): string {
   if (typeof n === "string") return n.replaceAll("∞", "\\infty ").replaceAll("π", "\\pi ")
-    .replaceAll("σ", "\\sigma ").replaceAll("μ", "\\mu ").replaceAll("⋅","\\cdot ").replaceAll("≈","\\approx ").replaceAll("⇒","\\Rightarrow ");
+    .replaceAll("σ", "\\sigma ").replaceAll("μ", "\\mu ").replaceAll("∂","\\partial ").replaceAll("→","\\to ").replaceAll("⋅","\\cdot ").replaceAll("≈","\\approx ").replaceAll("⇒","\\Rightarrow ");
   if ("operator" in n) {
     const mode = n.limits === "stack" ? "\\limits" : n.limits === "side" ? "\\nolimits" : "";
     return "\\" + n.operator + mode + (n.lower ? "_{" + tex(n.lower) + "}" : "") +
       (n.upper ? "^{" + tex(n.upper) + "}" : "") + " ";
   }
   if ("space" in n) return "\\,";
+  if ("upright" in n) return "\\mathrm{"+n.upright+"}";
+  if ("namedOperator" in n) return "\\lim_{"+tex(n.lower)+"} ";
   if ("fn" in n) return "\\" + n.fn + " ";
   if ("part" in n) return tex(n.notation);
   if ("glyph" in n) return n.glyph;

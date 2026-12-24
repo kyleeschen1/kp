@@ -302,6 +302,8 @@ function compose(n: Notation, style: Style, path: string, ctx: Context): Box {
   }
   if (face) throw new LayoutGap(path, "The mono control covers rows and fractions only.");
   if ("space" in n) return pack(3 / 18, []);
+  if ("namedOperator" in n||"upright" in n)
+    throw new LayoutGap(path,"Use KP Equation for limits and upright differentials.");
   if ("fn" in n) return tableLabel(n.fn, path);
   if ("operator" in n) return largeOperator(path, n, style,
     n.upper ? child("upper", n.upper, script(style)) : undefined,

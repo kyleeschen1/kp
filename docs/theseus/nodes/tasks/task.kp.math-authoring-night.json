@@ -486,11 +486,32 @@
       "scope": "same-input",
       "checkedAt": "2026-12-24T06:56:24.418Z",
       "notes": "4 passed. Chromium measured all 64 cases in three engines in both styles. Single display integral rise 1.361, 1.360 and 1.361 em. Double integral row KP 0.269 em narrower than KaTeX. Unavailable reference, narrow viewport, source copy, changed selection and original sheet preservation passed after normalizing the loader failure. No broad parity claim."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "calculus",
+      "checkedAt": "2026-12-24T07:01:46.452Z",
+      "notes": "124 passed. Checked nested scopes, source span links, one-sided approaches, ordered partial and ordinary derivatives, order conflicts and typed repairs. Thin-space syntax is limited to notation mode. Existing scalar reader checks passed. Objects describe operations and do not promise evaluation."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "calculus",
+      "checkedAt": "2026-12-24T07:01:47.332Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test tests/latex-parser.test.ts tests/latex-tokenizer.test.ts",
+      "status": "passed",
+      "scope": "calculus",
+      "checkedAt": "2026-12-24T07:01:47.883Z",
+      "notes": "11 passed. Checked nested scopes, source span links, one-sided approaches, ordered partial and ordinary derivatives, order conflicts and typed repairs. Thin-space syntax is limited to notation mode. Existing scalar reader checks passed. Objects describe operations and do not promise evaluation."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "same-input. Review course.html?view=same-input&set=all&guides=1#operators-double. Sort by largest differences, inspect the visible ink versus the slot and copy settled TeX. Compare inline and display."
+    "summary": "calculus. Inspect readFormula and projectMath with the nested equal-name case in tests/math-layout-calculus.test.ts. Only the integrand binds the definite integration variable. An antiderivative preserves dependence."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

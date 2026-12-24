@@ -27,6 +27,8 @@ export function mathNode(n:Notation,display:boolean):string{
   if("part" in n)return child(n.notation);
   if("row" in n)return group(n.row.map(child).join(""));
   if("space" in n)return '<mspace width="0.16667em"/>';
+  if("upright" in n)return '<mi mathvariant="normal">d</mi>';
+  if("namedOperator" in n)return limits('<mo>lim</mo>',small(n.lower),undefined,display);
   if("fn" in n)return group(`<mi mathvariant="normal">${escape(n.fn)}</mi><mo>⁡</mo>`);
   if("phantom" in n)return "<mphantom>"+child(n.phantom)+"</mphantom>";
   if("base" in n)return limits(child(n.base),n.sub===undefined?undefined:small(n.sub),n.sup===undefined?undefined:small(n.sup),false);

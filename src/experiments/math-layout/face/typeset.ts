@@ -26,7 +26,7 @@ function atom(n:Notation):Class {
   if("glyph" in n)return atom(n.glyph);
   if("base" in n)return atom(n.base);
   if("space" in n)return "glue";
-  if("operator" in n||"sumFrom" in n||"fn" in n)return "operator";
+  if("operator" in n||"sumFrom" in n||"fn" in n||"namedOperator" in n)return "operator";
   return "ordinary";
 }
 function gap(before:Class|undefined,now:Class,level:Depth){
@@ -73,15 +73,19 @@ function compose(n:Notation,path:string,ctx:Context):Box{
   if("row" in n)return sequence(n.row,path,ctx);
   if("space" in n)return space(3/18);
   if("phantom" in n)return {...child("phantom",n.phantom),marks:[]};
-  if("fn" in n){
+  if("fn" in n||"namedOperator" in n||"upright" in n){
+    const word="fn" in n?n.fn:"namedOperator" in n?n.namedOperator:n.upright;
     let x=0;
     const items:Placement[]=[];
-    for(const [i,char] of [...n.fn].entries()){
+    for(const [i,char] of [...word].entries()){
       const id=path+".name"+i;
       const glyph=glyphBox(id,char,lookup(char,id,level,"upright"),level);
       items.push([glyph,x,0]);x+=glyph.width;
     }
-    return composeBox(x,items);
+    const base=composeBox(x,items);
+    if(!("namedOperator" in n))return base;
+    const lower=child("lower",n.lower,{...script(ctx),cramped:true});
+    return display?limits(base,undefined,lower):scripts(base,undefined,lower,false);
   }
   if("root" in n){
     const body=child("body",n.root,{...inside(ctx),cramped:true});

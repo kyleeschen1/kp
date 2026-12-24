@@ -3,7 +3,7 @@ import { LatexParseError } from "../../../math/latex-parser.ts";
 import { LatexTokenError } from "../../../math/latex-tokenizer.ts";
 import { createKpScalarExpression, createKpScalarParameter, createKpTypedEquation, createKpTypedMatrixFromRows,
   type KpMathProvenance, type KpScalarValue } from "../../../math/typed-semantic-math.ts";
-import { occurrences } from "./projection.ts";
+import { occurrences,operations } from "./projection.ts";
 import { readWritten, type Span, type Written } from "./written.ts";
 
 export type Declaration = {
@@ -43,6 +43,9 @@ function scalar(w: Written, names: Vocabulary): MathExpression {
       if (ref.value.kind === "unary") throw new Missing(w, "Supply the function argument.");
       return ref.value.expression;
     }
+    case "symbol": throw new Missing(w,"A symbolic constant or differential needs a containing operation.");
+    case "integral": case "derivative": case "limit":
+      throw new Missing(w,"This calculus operation is retained symbolically.");
     case "number": return constant(Number(w.literal));
     case "group": return lower(w.body);
     case "negate": return { kind: "negate", value: lower(w.body) };
@@ -89,6 +92,7 @@ export function interpret(root: Written, names: Vocabulary) {
     id: "lab.input." + w.start, expression: scalar(w, names), provenance: origin(w)
   });
   try {
+    if(root.kind==="integral"||root.kind==="limit"||root.kind==="derivative")return root;
     const id = "lab.input", provenance = origin(root);
     if (root.kind === "pair" && root.op === "=")
       return createKpTypedEquation({ id, provenance, left: entry(root.left), right: entry(root.right) });
@@ -107,7 +111,7 @@ export function readFormula(source: string, names: Vocabulary = lesson) {
     const symbols = occurrences(written).map(item => ({
       ...item, declaration: item.role === "free" ? names.get(item.written.name) : undefined
     }));
-    return { kind: "read", source, written, symbols, value: interpret(written, names) } as const;
+    return { kind: "read", source, written, symbols, operations:operations(written), value: interpret(written, names) } as const;
   } catch (error) {
     if (!(error instanceof LatexParseError || error instanceof LatexTokenError)) throw error;
     return { kind: "repair", source, offset: error.offset, message: error.message,

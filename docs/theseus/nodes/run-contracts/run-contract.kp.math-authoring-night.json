@@ -144,7 +144,8 @@
     {
       "id": "calculus",
       "title": "Know which variable is bound",
-      "status": "planned"
+      "summary": "Inspect readFormula and projectMath with the nested equal-name case in tests/math-layout-calculus.test.ts. Only the integrand binds the definite integration variable. An antiderivative preserves dependence.",
+      "status": "complete"
     },
     {
       "id": "notation",

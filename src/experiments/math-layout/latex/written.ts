@@ -1,9 +1,11 @@
+import { derivative,infiniteTarget,type Calculus,type Integral,type Limit } from "./calculus.ts";
 import { LatexParseError } from "../../../math/latex-parser.ts";
 import { tokenizeLatex, type LatexNotationToken as Token } from "../../../math/latex-tokenizer.ts";
 
 export type Span = { start: number; end: number };
 export type Name = Span & { kind: "name"; name: string };
-export type Written = Name | Span & (
+export type Written = Name | Calculus | Span & (
+  | { kind:"symbol"; name:"∞"|"∂"|"upright" }
   | { kind: "number"; literal: string }
   | { kind: "negate"; body: Written }
   | { kind: "group"; fence: "sized" | "round" | "braces"; body: Written }
@@ -51,6 +53,9 @@ class Reader {
   readonly items: Token[];
   pos = 0;
   depth = 0;
+  region = 0;
+  differentialAt: number | undefined;
+  approachAt: number | undefined;
   constructor(input: string, names: ReadonlySet<string>) {
     if (input.length > 1024) throw new LatexParseError("Use at most 1024 characters.", 1024, "shorter formula");
     this.input = input;
@@ -86,6 +91,7 @@ class Reader {
     let left = this.at("-") ? this.minus() : this.scripted();
     for (;;) {
       const token = this.next;
+      if (this.region === this.differentialAt && this.differential()) break;
       const op = token.kind === "operator" ? token.value : atom(token) ? "adjacent" : undefined;
       if (!op || op === "^") break;
       // Preserve a possible call in 2f(x) so elaboration must resolve f.
@@ -109,16 +115,18 @@ class Reader {
   }
   delimited(open: string, close: string, empty = false): Written {
     this.take(open);
+    this.region++;
     const body = empty && this.at(close)
       ? { kind: "empty" as const, start: this.next.offset, end: this.next.offset } : this.expression();
     this.take(close);
+    this.region--;
     return body;
   }
   scripted(): Written {
     const base = this.primary();
-    if (!this.at("^") && !this.at("_")) return base;
+    if ((!this.at("^") && !this.at("_")) || this.sideSign()) return base;
     const scripts: { sub?: Written; sup?: Written } = {};
-    while (this.at("^") || this.at("_")) {
+    while ((this.at("^") || this.at("_")) && !this.sideSign()) {
       const key = this.at("^") ? "sup" : "sub";
       if (scripts[key]) fail(this.next, "one script per side of a base");
       this.pos++;
@@ -153,8 +161,19 @@ class Reader {
     if (token.kind !== "command") fail(token, "a number, name, group or supported math command");
     this.pos++;
     switch (token.value) {
-      case "frac": return { kind: "fraction", numerator: this.delimited("{", "}", true),
-        denominator: this.delimited("{", "}"), start, end: this.end };
+      case "frac": {
+        const numerator=this.delimited("{","}",true), denominator=this.delimited("{","}");
+        return derivative(start,this.end,numerator,denominator,()=>this.expression(2)) ??
+          {kind:"fraction",numerator,denominator,start,end:this.end};
+      }
+      case "int": return this.integral(start);
+      case "lim": return this.limit(start);
+      case "partial": return {kind:"symbol",name:"∂",start,end:this.end};
+      case "infty": return {kind:"symbol",name:"∞",start,end:this.end};
+      case "mathrm": {
+        this.take("{");this.take("d");this.take("}");
+        return {kind:"symbol",name:"upright",start,end:this.end};
+      }
       case "sqrt": {
         const index = this.at("[") ? this.delimited("[", "]") : undefined;
         return { kind: "root", ...(index ? { index } : {}), body: this.delimited("{", "}"), start, end: this.end };
@@ -169,7 +188,71 @@ class Reader {
       default: throw new LatexParseError("Unsupported command \\" + token.value + ".", start, "supported math command");
     }
   }
+  differential(){
+    if(this.at("d"))return this.items[this.pos+1]?.kind==="identifier";
+    return this.at("\\mathrm")&&this.items[this.pos+1]?.value==="{"&&
+      this.items[this.pos+2]?.value==="d"&&this.items[this.pos+3]?.value==="}";
+  }
+  integral(start:number):Integral {
+    const operator={start,end:this.end};
+    let lower:Written|undefined,upper:Written|undefined;
+    while(this.at("_")||this.at("^")){
+      const low=this.at("_");
+      if(low?lower:upper)fail(this.next,"one limit on each side of the integral");
+      this.pos++;
+      const value=this.at("{")?this.delimited("{","}"):this.primary();
+      if(low)lower=value;else upper=value;
+    }
+    if(Boolean(lower)!==Boolean(upper))fail(this.next,"both integration limits or neither");
+    const outer=this.differentialAt;
+    this.differentialAt=this.region;
+    const implicitOne=this.differential();
+    const body:Written=implicitOne?
+      {kind:"number",literal:"1",start:this.next.offset,end:this.next.offset}:this.expression();
+    this.differentialAt=outer;
+    if(!this.differential())fail(this.next,"a differential such as dx to close this integral");
+    const marker=this.primary();
+    const at=this.next,variable=this.primary();
+    if(variable.kind!=="name")fail(at,"the integration variable");
+    return {kind:"integral",operator,start,end:this.end,variable,body,implicitOne,
+      differential:{start:marker.start,end:marker.end,glyph:marker.kind==="name"?"d":"upright"},
+      ...(lower&&upper?{limits:{lower,upper}}:{})};
+  }
+  sideSign(){
+    if(this.approachAt!==this.region||!this.at("^"))return false;
+    const braced=this.items[this.pos+1]?.value==="{";
+    const sign=this.items[this.pos+(braced?2:1)]?.value;
+    return (sign==="+"||sign==="-")&&this.items[this.pos+(braced?3:2)]?.value==="}";
+  }
+  limit(start:number):Limit{
+    const operator={start,end:this.end};
+    this.take("_");this.take("{");
+    const at=this.next,variable=this.primary();
+    if(variable.kind!=="name")fail(at,"a variable before the approach arrow");
+    const pos=this.next.offset;
+    this.take(this.at("\\rightarrow")?"\\rightarrow":"\\to");
+    const arrow={start:pos,end:this.end};
+    this.region++;
+    const outer=this.approachAt;
+    this.approachAt=this.region;
+    const target=this.expression();
+    let side:Limit["side"]="both",sideSpan:Span|undefined;
+    if(this.sideSign()){
+      if(infiniteTarget(target))fail(this.next,"an infinite target without a side marker");
+      const begin=this.next.offset;
+      this.take("^");
+      const braced=this.at("{");if(braced)this.take("{");
+      side=this.at("+")?"right":"left";this.pos++;
+      if(braced)this.take("}");
+      sideSpan={start:begin,end:this.end};
+    }
+    this.approachAt=outer;this.region--;
+    this.take("}");
+    const body=this.expression(2);
+    return {kind:"limit",operator,variable,arrow,target,side,...(sideSpan?{sideSpan}:{}),body,start,end:this.end};
+  }
   matrix(start: number): Written {
+    this.region++;
     this.take("{"); this.take("bmatrix"); this.take("}");
     const rows: Written[][] = [];
     for (;;) {
@@ -185,6 +268,7 @@ class Reader {
       this.pos++;
     }
     this.take("\\end"); this.take("{"); this.take("bmatrix"); this.take("}");
+    this.region--;
     return { kind: "matrix", rows, start, end: this.end };
   }
   sum(start: number): Written {

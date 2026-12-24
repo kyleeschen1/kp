@@ -88,6 +88,13 @@ export function tokenizeLatex(input: string, mode?: "notation"): readonly LatexN
       continue;
     }
 
+    // Thin spacing separates a differential from the integrand. Only the
+    // notation reader admits this command. Offsets stay in the source.
+    if (mode === "notation" && character === "\\" && input[offset + 1] === ",") {
+      offset += 2;
+      continue;
+    }
+
     if (isIdentifierStart(character)) {
       const token = readWhile(input, offset, isIdentifierPart);
       tokens.push({
