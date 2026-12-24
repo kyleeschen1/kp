@@ -35,11 +35,12 @@ root.classList.add("energy-derivation");
 root.dataset["railRefinement"]="true";
 let geometry:Geometry;
 const paper=pagePosition();
+const stageHeight=Math.max(...plan.states.map(({box})=>box.rise+box.depth));
 let last:Position|undefined;
 let suspended=false;
 
 function measure(){
-  const next=pageGeometry(root,records,passages);
+  const next=pageGeometry(root,records,passages,underlay,stageHeight);
   // A second invalidation may arrive before the coordinator paints.
   if(!suspended&&last)last=paper.reflow(geometry,next,last);
   geometry=next;
@@ -74,6 +75,7 @@ function paint({move,travel,progress:preserved}:Position){
   underlay.style.setProperty("--emphasis",(flow?.notice??smooth(distance/2))*100+"%");
   if(flow){
     foreground.paint(flow);
+    if(s.crossing==="prose")root.style.setProperty("--beside-text",String(flow.beside));
     underlay.style.setProperty("--passing",String(flow.crossing));
   }
   root.dataset["phase"]=phase;
@@ -82,10 +84,10 @@ function paint({move,travel,progress:preserved}:Position){
   root.dataset["travel"]=String(travel);
   ink(position,s.crossing,distance,flow?.crossing??0);
   // Give the live equation a clear line when two records approach closely.
-  const clearance=1.5+s.compact;
+  const clearance=flow?.prose?Math.max(2.5,(s.length-s.clear-s.below)/s.em):1.5+s.compact;
   records.forEach((el,i)=>{
     const presence=(i===move||i===move+1)&&(flow?.working??(phase!=="record"))?
-      smooth(Math.abs(centers[i]!-y)/s.em-clearance):1;
+      smooth(Math.abs(centers[i]!-y)/s.em-(i===move&&flow?.prose?2.5:clearance)):1;
     el.toggleAttribute("data-context",!!flow&&(flow.working||i!==move+travel));
     el.style.setProperty("--presence",String(presence));
     const statement=statements[i]!;

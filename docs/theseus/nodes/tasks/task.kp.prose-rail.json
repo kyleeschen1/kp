@@ -1,0 +1,84 @@
+{
+  "id": "task.kp.prose-rail",
+  "kind": "task",
+  "title": "Focus prose before each change",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.feather-rail"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout -- --grep 'prose first rail'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T19:46:28.669Z",
+      "notes": "Passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T19:46:30.022Z",
+      "notes": "246 passed including clock inversion, manual takeover and links."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'prose first rail'",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T19:46:30.577Z",
+      "notes": "Prose and rail aligned, equation dim and stationary under the prose, clear at onset and during separation. Repeated after grip refinements in wider selection."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'prose first rail|feathered rail|continuous rail|lifted crossing|foreground prose|working copy and permanent|inspect either live|length and pace|direct grip|a single definition supports|nested symbol return|list return|list, explanation|closed walkthrough|unfold two reasons|composition article|the domain distinction survives|read implicit application'",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T19:46:31.150Z",
+      "notes": "35 article checks passed in Chromium including earlier modes, symbol inspection, pace, links and reverse."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Review Prose first on the single composition article for legibility and clearance, including manual sensitivity on the short rail."
+  },
+  "expectedLearning": [
+    "How tightly can the reader keep both sentences in view while the equation still clears the prose?"
+  ],
+  "allowedWork": [
+    "Place feathered words over a compact inset rail, demonstrate after clearance and check the article."
+  ],
+  "disallowedWork": [
+    "No other lessons, shared renderer changes, graph treatment, migration or publication."
+  ],
+  "criteria": [
+    {
+      "id": "shorter-gap",
+      "weight": "high"
+    },
+    {
+      "id": "clear-middle-record",
+      "weight": "high"
+    },
+    {
+      "id": "stable-time",
+      "weight": "high"
+    }
+  ]
+}

@@ -77,6 +77,48 @@ test("foreground prose leads each exchange, including enlarged wrapped text and 
   }
 });
 
+test("prose first rail prepares behind each sentence and starts only in clear space",async({page},info)=>{
+  const root=page.locator("#argument"),live=root.locator(".underlay");
+  for(const width of [980,375]){
+    await page.setViewportSize({width,height:width===980?880:755});
+    for(const [i,id] of ["replace","square"].entries()){
+      for(const moment of ["0&hold=read.0.5","0",".56"]){
+        await page.goto(url+"?stage=prose&at="+moment+"#"+id);
+        await expect(root).toHaveAttribute("data-at",String((i+parseFloat(moment))/2));
+        await expect(live).toHaveAttribute("data-present","");
+        const state=await root.evaluate((el,id)=>{
+          const cue=el.querySelector("#"+id+" .cue")!,box=cue.getBoundingClientRect();
+          const rail=el.querySelector('[data-passage="'+id+'"]')!;
+          const stage=el.querySelector(".underlay")!;
+          const marks=Array.from(stage.querySelectorAll('path[visibility="visible"]'),m=>m.getBoundingClientRect());
+          return {clearance:Math.min(...marks.map(r=>r.top))-box.bottom,
+            attached:rail.getBoundingClientRect().top-box.bottom,opacity:Number(getComputedStyle(stage).opacity),
+            gap:el.querySelector("#square .cue")!.getBoundingClientRect().top-
+              el.querySelector("#replace .cue")!.getBoundingClientRect().bottom,
+            active:getComputedStyle(rail).getPropertyValue("--rail-ink"),inset:box.left-el.getBoundingClientRect().left};
+        },id);
+        await page.screenshot({path:info.outputPath(`prose-${width}-${id}-${moment.length}.png`)});
+        expect(state.gap).toBeLessThan(120);
+        expect(state.inset).toBe(0);
+        expect(state.attached).toBeGreaterThan(0);
+        expect(state.attached).toBeLessThan(10);
+        expect(state.active.trim()).toBe("100%");
+        if(moment.includes("hold")){
+          await expect(root).toHaveAttribute("data-phase","reading");
+          expect(state.opacity).toBeLessThan(.5);
+          expect(state.clearance).toBeLessThan(0);
+        }else{
+          expect(state.clearance).toBeGreaterThan(0);
+          expect(state.opacity).toBe(1);
+        }
+      }
+    }
+    await root.getByRole("slider").press("PageUp");
+    await expect(root).toHaveAttribute("data-at","0.5");
+    await page.screenshot({path:info.outputPath("prose-stop-"+width+".png")});
+  }
+});
+
 test("feathered rail starts each change above the sentence and settles without a shadow",async({page},info)=>{
   const root=page.locator("#argument"),stage=root.locator(".underlay");
   for(const width of [980,375]){

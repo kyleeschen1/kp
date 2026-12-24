@@ -2,7 +2,7 @@ import {projectKpTutorialCorridorTravel,resolveKpTutorialCorridorTravelForProgre
   type KpTutorialMotionCorridor} from "../../../tutorial/kp-tutorial-motion.ts";
 import {LayoutGap} from "../layout-values.ts";
 
-export type Crossing="under"|"lift"|"flow"|"feather";
+export type Crossing="under"|"lift"|"flow"|"feather"|"prose";
 export type Span=ReturnType<typeof span>;
 export const readingBeats={lead:.245,settle:.15};
 
@@ -14,7 +14,7 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
   if(![start,end,cueEnd,halfHeight,band,height,em,lead].every(Number.isFinite)||
     !(lead>=0&&cueEnd>start+lead&&room>0&&halfHeight>0&&height>0&&em>0))
     throw new LayoutGap("passage","Measure each statement with its explanation and a positive travel distance.");
-  const feather=crossing==="feather",continuous=feather||crossing==="flow";
+  const prose=crossing==="prose",feather=crossing==="feather",continuous=prose||feather||crossing==="flow";
   if(continuous&&!(below>0&&below<lead&&below<=height-band))
     throw new LayoutGap("passage","Place the lower edge inside the stage before the first sentence.");
   const clear=cueEnd-start;
@@ -26,13 +26,14 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
   // In a tight layout the landing must fit *after* the wrapped sentence.
   // The long layout has room to keep the original share of the whole beat.
   const compact=continuous?smooth((11-room/em)/5):0;
-  const hold=continuous?(length-lead+below)*readingBeats.settle*(1-compact)+room*.18*compact:
+  if(prose&&room<=below)throw new LayoutGap("passage","Leave room to demonstrate after the sentence clears.");
+  const hold=prose?(room-below)*.12:continuous?(length-lead+below)*readingBeats.settle*(1-compact)+room*.18*compact:
     Math.min(room*(lifted ? .5 : .2),2.7*em);
   // A raised copy can change over the sentence. Its takeoff only needs
   // enough paper to separate it from the printed source.
   // In front, the first change starts on the first line of type. Measure
   // from its natural top so wraps and independent lengths keep that contact.
-  const begin=feather?(lead+Math.min((clear-lead)/2,.55*em))/length:
+  const begin=prose?(clear+below)/length:feather?(lead+Math.min((clear-lead)/2,.55*em))/length:
     continuous?enter+(1-enter)*readingBeats.lead:(lifted?Math.min(clear*.65,3.6*em):clear+focus)/length;
   const finish=1-hold/length;
   // Pass the words as the second copy rises. Sample once at layout so
@@ -40,11 +41,11 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
   // Both ends retain the same linear slope for the adjacent reading holds.
   // A short approach can feed a long operation. Bound its end slope
   // so the cubic reading holds stay monotone, including on reverse.
-  const edgeRate=feather?Math.min(.5,2*Math.min(begin,1-finish)/(finish-begin)):1-.7*compact;
-  const steps=feather||compact?40:1;
+  const edgeRate=prose ? .55 : feather?Math.min(.5,2*Math.min(begin,1-finish)/(finish-begin)):1-.7*compact;
+  const steps=prose||feather||compact?40:1;
   const middle=Array.from({length:steps-1},(_,i)=>{
     const progress=(i+1)/steps;
-    const pass=feather?smooth((progress-.36)/.54):smooth((progress-.125)/.475);
+    const pass=prose?smooth((progress-.06)/.46):feather?smooth((progress-.36)/.54):smooth((progress-.125)/.475);
     const part=edgeRate*progress+(1-edgeRate)*pass;
     return {progress,travel:begin+(finish-begin)*part};
   });
@@ -52,7 +53,7 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
     startViewportRatio:(band-halfHeight)/height,endViewportRatio:(band-halfHeight-length)/height,
     keyframes:[{travel:0,progress:0},{travel:begin,progress:0},...middle,{travel:finish,progress:1},{travel:1,progress:1}]
   };
-  return {start,end,length,clear,lead,focus,hold,begin,finish,corridor,em,crossing,enter,edgeRate,compact,continuous};
+  return {start,end,length,clear,lead,focus,hold,begin,finish,corridor,em,crossing,enter,below,edgeRate,compact,continuous};
 }
 
 export function movingAt(s:Span,progress:number){

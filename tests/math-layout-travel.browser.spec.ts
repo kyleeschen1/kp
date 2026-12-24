@@ -244,7 +244,7 @@ test("lifted crossing keeps the same split through a drag, change of depth, link
   await expect(root.locator(".statement math")).toHaveCount(3);
 });
 
-for(const stage of ["under","lift","flow","feather"])test("length and pace stay independent, backward play stops on a wheel with no pending replay · "+stage,async({page},info)=>{
+for(const stage of ["under","lift","flow","feather","prose"])test("length and pace stay independent, backward play stops on a wheel with no pending replay · "+stage,async({page},info)=>{
   await open(page,path+"?stage="+stage+"&at=.43#square");
   const root=page.locator("#argument");
   const getLength=async(id:string)=>(await page.locator("#"+id+" .travel").boundingBox())!.height;

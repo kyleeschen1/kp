@@ -1,6 +1,6 @@
 import {span} from "./corridor.ts";
 
-export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTMLElement[]){
+export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTMLElement[],stageHost:HTMLElement,stageHeight:number){
   const height=window.innerHeight;
   const top=window.scrollY+root.getBoundingClientRect().top;
   const em=parseFloat(getComputedStyle(root).fontSize);
@@ -12,10 +12,13 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
   const cues=passages.map(e=>e.querySelector(".cue")!.getBoundingClientRect().height);
   const largest=Math.max(...cues);
   const stage=root.dataset["stage"];
-  const crossing=stage==="feather"||stage==="flow"||stage==="lift"?stage:"under";
-  const band=Math.min(height*.77,centers[0]!,crossing==="flow"||crossing==="feather"?height*.52:Math.max(height*.52,largest+em*4));
+  const crossing=stage==="prose"||stage==="feather"||stage==="flow"||stage==="lift"?stage:"under";
+  const band=Math.min(height*.77,centers[0]!,crossing==="prose"||crossing==="flow"||crossing==="feather"?height*.52:Math.max(height*.52,largest+em*4));
   const leads=ends.map((end,i)=>end-cues[i]!-centers[i]!);
-  const below=Math.min(height*.235,...leads.map(lead=>lead*.86));
+  // The live copy changes shape. Use the largest settled box once per
+  // layout so its motion cannot shift the edges that control the clock.
+  const radius=crossing==="prose"?stageHeight*parseFloat(getComputedStyle(stageHost).fontSize)/2+.16*em:height*.235;
+  const below=Math.min(radius,height*.235,...leads.map(lead=>lead*.86));
   root.style.setProperty("--reading-line",band+"px");
   root.style.setProperty("--stage-bottom",band+below+"px");
   root.style.setProperty("--cue-inset",Math.min(3.2*em,band-largest-2.1*em)+"px");

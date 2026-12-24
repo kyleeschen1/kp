@@ -1,0 +1,49 @@
+{
+  "id": "run-contract.kp.prose-rail",
+  "kind": "run-contract",
+  "title": "Read first in One input, two places",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.prose-rail.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md",
+      "summary": "User requested the prose-first treatment."
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout -- --grep 'prose first rail'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Place feathered words over a compact inset rail, demonstrate after clearance and check the article."
+  ],
+  "disallowedWork": [
+    "No other lessons, shared renderer changes, graph treatment, migration or publication."
+  ],
+  "goal": "Prepare behind the text and change the equation only after it clears.",
+  "target": "task.kp.prose-rail",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One local candidate with tests and evidence, backed up before review",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "One article ready for human judgment, a user pause, a genuine blocker or session limit."
+  ],
+  "slices": [
+    {
+      "id": "spacing",
+      "title": "Focus the words before the derivation",
+      "summary": "HUMAN_CHECKPOINT. Review Prose first on the single composition article for legibility and clearance, including manual sensitivity on the short rail.",
+      "status": "complete"
+    }
+  ]
+}
