@@ -1,0 +1,35 @@
+import {test,expect} from "@playwright/test";
+import {lesson,scrub,capture} from "./math-layout-course.ts";
+
+test("compose a checked route, move and omit steps, then reopen the selected experiment",async({page},info)=>{
+  const root=await lesson(page,"lesson");
+  const preview=root.locator("#preview"),status=root.locator("#check");
+  await root.locator("#extra").selectOption("energy");
+  await root.locator("#include").click();
+  await expect(preview).toHaveAttribute("data-step","energy");
+  await root.locator('[data-item="energy"] [data-action="up"]').click();
+  await expect(root.locator('#order li').nth(4)).toHaveAttribute("data-item","energy");
+  await root.locator('[data-item="force"] [data-action="remove"]').click();
+  await expect(status).toContainText("Add “Read the minus sign”");
+  await expect(preview.locator(".pages button")).toHaveCount(6);
+  await root.locator("#undo-invalid").click();
+  await root.locator('[data-item="energy"] [data-action="remove"]').click();
+  await expect(status).toHaveAttribute("data-state","valid");
+  await root.locator("#background").selectOption("observe");
+  await expect(status).toContainText("algebra");
+  await root.locator("#goal").selectOption("modes");
+  await expect(preview.locator(".pages button")).toHaveCount(2);
+  await capture(page,info,"compose-small",380);
+  await page.setViewportSize({width:1180,height:860});
+  await root.locator("#background").selectOption("engineering");
+  await expect(status).toContainText("Add");
+  await root.locator("#shortest").click();
+  await root.locator("#goal").selectOption("drive");
+  await scrub(page,714,"#preview input");
+  await preview.locator(".pages button").last().click();
+  await expect(preview.locator("input")).toHaveValue("714");
+  await capture(page,info,"compose");
+  await preview.locator(".open-study").click();
+  await expect(root.locator("#driving")).toHaveText("Undamped resonance");
+  await expect(root.locator("#time input")).toHaveValue("714");
+});

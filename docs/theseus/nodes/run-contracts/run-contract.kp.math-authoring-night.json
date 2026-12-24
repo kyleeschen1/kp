@@ -102,7 +102,8 @@
     {
       "id": "lesson",
       "title": "Compose a lesson out of objects",
-      "status": "planned"
+      "summary": "Review course.html?view=lesson. Add the energy explanation, move it up, remove the force explanation and restore the working draft. Open the last experiment at the preview time.",
+      "status": "complete"
     },
     {
       "id": "spring-practice",

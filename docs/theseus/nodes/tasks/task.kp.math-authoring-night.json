@@ -297,11 +297,32 @@
       "scope": "modes",
       "checkedAt": "2026-12-24T06:24:24.206Z",
       "notes": "5 passed. Both velocity and displacement decompose, including the degenerate uncoupled limit. Conservation and acceleration agree across mass and bridge ranges. Drag, reversal, sharing, isolated selections, narrow reading and the other spring studies passed in Chromium. Pending optical review."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "lesson",
+      "checkedAt": "2026-12-24T06:27:58.461Z",
+      "notes": "103 passed. Nine goals by five backgrounds, every minimal route and each dependency removal checked. Generated readings come from the mechanics models. Three Chromium checks include reorder, omission, last valid preview and a matched-time jump. These proposed prerequisites remain teaching judgments."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "lesson",
+      "checkedAt": "2026-12-24T06:27:59.568Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"compose a checked|isolate the two modes|same release and time\"",
+      "status": "passed",
+      "scope": "lesson",
+      "checkedAt": "2026-12-24T06:28:00.233Z",
+      "notes": "3 passed. Nine goals by five backgrounds, every minimal route and each dependency removal checked. Generated readings come from the mechanics models. Three Chromium checks include reorder, omission, last valid preview and a matched-time jump. These proposed prerequisites remain teaching judgments."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "modes. Review course.html?view=modes&at=312&otherV=-.4&level=engineering. Select Together, then Opposite and Both modes at one time. Set middle stiffness to zero to see the shared frequency."
+    "summary": "lesson. Review course.html?view=lesson. Add the energy explanation, move it up, remove the force explanation and restore the working draft. Open the last experiment at the preview time."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

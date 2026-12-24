@@ -1,0 +1,17 @@
+.lesson-reader { padding-block:24px; border-top:1px solid var(--rule); }
+.lesson-reader .intro { margin-top:8px; }
+.lesson-reader .pages { margin-block:18px; gap:7px; }
+.lesson-reader .pages button { min-width:38px; }
+.lesson-reader .reading-page p { margin-block:12px; }
+.lesson-reader .math-scroll math { font-size:1.34rem; margin:10px auto; }
+.lesson-reader .fact { color:var(--muted); }
+.lesson-reader .open-study { font-size:var(--label); }
+.lesson-reader figcaption { display:flex; justify-content:space-between; font-size:var(--label); }
+.lesson-reader output { color:var(--accent); font-variant-numeric:tabular-nums; }
+.lesson-reader svg { display:block; margin-block:8px; width:100%; }
+.lesson-reader svg path { fill:none; stroke-linejoin:round; stroke-linecap:round; }
+.lesson-reader .course-curve { stroke:var(--ink); stroke-width:3.25; }
+.lesson-reader .axis { stroke:var(--axis); stroke-width:1.5; }
+.lesson-reader .cursor { stroke:var(--accent); stroke-dasharray:5 4; stroke-width:1.8; }
+.lesson-reader circle { fill:var(--accent); stroke:var(--surface); stroke-width:1.5; }
+.lesson-reader .timeline .reading { flex:1; text-align:right; min-height:0; white-space:nowrap; }
