@@ -198,7 +198,8 @@
     {
       "id": "books",
       "title": "Follow both contributions across two books",
-      "status": "planned"
+      "summary": "Try night.html?view=books&cell=21. Follow the lower-left entry to the variance coefficient, select the other contribution and return. Decide whether the two reading orders and original notation are easy to recover.",
+      "status": "complete"
     },
     {
       "id": "residuals",

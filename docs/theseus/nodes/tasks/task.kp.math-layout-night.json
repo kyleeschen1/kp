@@ -949,11 +949,46 @@
       "scope": "prose",
       "checkedAt": "2026-12-24T04:31:16.573Z",
       "notes": "5 passed. The paragraph probe at three widths found zero measured baseline offset and 74.35 px paragraph shift on the narrow desktop column with resize, zero with reservation. A 1001-step check guards settled extents. Focused rerun includes original authoring, live fraction and built readers after fixing the initial access to private tracks. See the measurements note for sizes and limits."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "books",
+      "checkedAt": "2026-12-24T04:33:55.989Z",
+      "notes": "New example narrowed scalar inputs to expressions while matrix access returns values, and a stale-edition test supplied an impossible literal. Use the declared scalar-value type and test the other book edition."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "books",
+      "checkedAt": "2026-12-24T04:34:27.079Z",
+      "notes": "57 passed. Two local readings, no external books. Checked typed matrix products, 12 round trips, incompatible source, edition and entry, both directions, restored keyboard focus and a novel nonsymmetric equal-total counterexample. Corrected scalar-value annotation and stale-edition test before the passing rerun."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "books",
+      "checkedAt": "2026-12-24T04:34:27.910Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"two books trace\"",
+      "status": "passed",
+      "scope": "books",
+      "checkedAt": "2026-12-24T04:34:28.449Z",
+      "notes": "1 passed. Two local readings, no external books. Checked typed matrix products, 12 round trips, incompatible source, edition and entry, both directions, restored keyboard focus and a novel nonsymmetric equal-total counterexample. Corrected scalar-value annotation and stale-edition test before the passing rerun."
+    },
+    {
+      "command": "npm run test:matrix-interpretations",
+      "status": "passed",
+      "scope": "books",
+      "checkedAt": "2026-12-24T04:34:29.037Z",
+      "notes": "23 passed. Two local readings, no external books. Checked typed matrix products, 12 round trips, incompatible source, edition and entry, both directions, restored keyboard focus and a novel nonsymmetric equal-total counterexample. Corrected scalar-value annotation and stale-edition test before the passing rerun."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "prose. In night.html?view=prose use Narrow, Lift and Split. Compare the gap after a against the moving paragraph. Two views use the same slot sample and retained SVG painter."
+    "summary": "books. Try night.html?view=books&cell=21. Follow the lower-left entry to the variance coefficient, select the other contribution and return. Decide whether the two reading orders and original notation are easy to recover."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

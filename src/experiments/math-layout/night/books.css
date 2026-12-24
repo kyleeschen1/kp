@@ -1,0 +1,11 @@
+.books .pairing { gap:clamp(20px,5vw,66px); }
+.books #sequence { margin-block:14px 26px; gap:6px; }
+.books #sequence button { padding:6px 9px; font-size:13px; }
+.books p,.books table,.books .terms,.books #question button,.books #bridge button { margin-top:14px; }
+.books table { border-inline:2px solid; border-spacing:8px; text-align:center; font:20px Georgia,serif; }
+.books table button { font:inherit; padding:6px 10px; }
+.books .math { white-space:pre-wrap; }
+.books .terms { display:grid; justify-content:start; gap:8px; }
+.books .terms button { font:1.15em Georgia,serif; text-align:left; }
+.books #bridge p { margin:0; }
+.books #excerpt h3:focus-visible { outline-offset:3px; }

@@ -85,6 +85,9 @@ const studies: readonly Study[] = [
   { id: "prose", group: "Typesetting · Surrounding text", title: "Does the next paragraph move?",
     question: "Try Lift and Split at both widths. Follow the first word after the inline expression, then the line below the fraction. Select the a in either place.",
     open: () => import("./prose.ts") },
+  { id: "books", group: "Two books · A quadratic form", title: "Where does the 2 come from?",
+    question: "Choose either off-diagonal entry. Follow it into a book that starts with variance, unfold the middle term and return to the exact entry you chose.",
+    open: () => import("./books.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;
