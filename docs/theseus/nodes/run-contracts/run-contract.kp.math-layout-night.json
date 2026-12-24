@@ -102,7 +102,8 @@
     {
       "id": "market",
       "title": "Compare a cost shock across market structures",
-      "status": "planned"
+      "summary": "Review night.html?view=market. Play Raise cost, compare Cournot and Bertrand, select two table rows and walk the five cases. Decide if the firm-level break is clear. The published upward-supply lesson is unchanged.",
+      "status": "complete"
     },
     {
       "id": "indices",

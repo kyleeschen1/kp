@@ -38,6 +38,9 @@ const studies: readonly Study[] = [
   { id: "triangle", group: "Geometry · Linked readings", title: "Can the label leave the graph?",
     question: "Send Δy into the slope fraction. Then keep the diagram labeled while a second reading travels into the distance formula.",
     open: () => import("./triangle.ts") },
+  { id: "market", group: "Economics · Compare markets", title: "Same demand, different choices",
+    question: "Raise the cost of each unit by 3. Compare the two duopolies, then choose rows for a guided walk across all five markets.",
+    open: () => import("./market.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

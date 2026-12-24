@@ -431,11 +431,39 @@
       "scope": "triangle",
       "checkedAt": "2026-12-24T03:25:02.006Z",
       "notes": "5 passed. One Graph2D projection, checked correspondence and native KP target slots. Tests cover signed reversal, undefined slope, coincident points, per-mode ownership, resize and reverse at the same instant, tick clearance, reduced motion, disposal and page error absence after decoupling width observation."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "market",
+      "checkedAt": "2026-12-24T03:29:48.465Z",
+      "notes": "30 passed. Derived quantity, price, entry and welfare at 62 settings with independent equilibrium checks. Conditional differentiated firms carry no output point. Selected rows generate a deterministic local walk, with a new baseline per shock. Verified desktop, narrow paired columns, keyboard, reverse, reduced motion, exit restoration and disposal."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "market",
+      "checkedAt": "2026-12-24T03:29:49.429Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"compare a market shock\"",
+      "status": "passed",
+      "scope": "market",
+      "checkedAt": "2026-12-24T03:29:50.195Z",
+      "notes": "1 passed. Derived quantity, price, entry and welfare at 62 settings with independent equilibrium checks. Conditional differentiated firms carry no output point. Selected rows generate a deterministic local walk, with a new baseline per shock. Verified desktop, narrow paired columns, keyboard, reverse, reduced motion, exit restoration and disposal."
+    },
+    {
+      "command": "npm run test:economics-demand-shift-tutorial",
+      "status": "passed",
+      "scope": "market",
+      "checkedAt": "2026-12-24T03:29:50.998Z",
+      "notes": "83 passed. Derived quantity, price, entry and welfare at 62 settings with independent equilibrium checks. Conditional differentiated firms carry no output point. Selected rows generate a deterministic local walk, with a new baseline per shock. Verified desktop, narrow paired columns, keyboard, reverse, reduced motion, exit restoration and disposal."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "triangle. Review night.html?view=triangle&at=500. Move the label into slope, then choose Copy into distance and swap point order. Judge the contrast before extending graph handoffs."
+    "summary": "market. Review night.html?view=market. Play Raise cost, compare Cournot and Bertrand, select two table rows and walk the five cases. Decide if the firm-level break is clear. The published upward-supply lesson is unchanged."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
