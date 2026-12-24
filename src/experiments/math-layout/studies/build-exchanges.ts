@@ -7,6 +7,7 @@ import {glyphPath} from "../face/paint.ts";
 import {LayoutGap} from "../layout-values.ts";
 import type {Notation} from "../cases.ts";
 import {byMetrics,type Book,type Item,type Packet} from "./exchanges.ts";
+import {explicitSpaces} from "../latex/spaces.ts";
 
 export const polynomial="1+2x+x^2+3x^3+x^4+4x^5+x^6+2x^7";
 
@@ -25,6 +26,8 @@ export function parseSum(source=polynomial){
   const input=readNotation(source);
   if(input.kind!=="read"||input.resolution.kind!=="resolved"||input.value.kind!=="scalar-expression")
     throw new LayoutGap("sum","Provide the checked scalar sum.");
+  const space=explicitSpaces(input.written)[0];
+  if(space)throw new LayoutGap("source."+space.start,"Use the uniform spacing of this exchange plan.");
   const members=terms(input.written).map(w=>({
     id:"term."+w.start+"."+w.end,label:source.slice(w.start,w.end),degree:degree(w),notation:projectMath(w,false)
   }));

@@ -17,6 +17,7 @@ export const addressOf=(span:Span)=>"source."+span.start+"."+span.end;
 function present(w:Written,independent:boolean,annotate:boolean):Notation{
   const project=(node:Written)=>present(node,independent,annotate);
   const printed=(span:Span,notation:Notation):Notation=>annotate?{part:addressOf(span),notation}:notation;
+  const spaces=(join:number):Notation[]=>w.spaces?.filter(s=>s.join===join).map(s=>printed(s,{space:"thin"}))??[];
   const marker=(s:Span & {glyph:"d"|"∂"|"upright"})=>printed(s,s.glyph==="upright"?{upright:"d"}:s.glyph);
   switch (w.kind) {
     case "name": return printed(w,w.name);
@@ -27,7 +28,7 @@ function present(w:Written,independent:boolean,annotate:boolean):Notation{
     case "number": return printed(w,w.literal);
     case "symbol":return printed(w,w.name==="upright"?{upright:"d"}:w.name);
     case "empty": return "";
-    case "negate": return row("-", project(w.body));
+    case "negate": return row("-",...spaces(w.body.start),project(w.body));
     case "group": {
       const inner = project(w.body);
       return w.fence === "round" ? row("(", inner, ")") :
@@ -35,33 +36,40 @@ function present(w:Written,independent:boolean,annotate:boolean):Notation{
     }
     case "pair":
       if (w.op === "*" && !independent) throw new LayoutGap("source." + w.start, "Explicit multiplication spacing needs a layout treatment.");
-      return row(project(w.left), w.op === "adjacent" ? "" : w.op==="*"?"⋅":w.op, project(w.right));
+      return row(project(w.left),...spaces(w.left.end),w.op === "adjacent" ? "" : w.op==="*"?"⋅":w.op,
+        ...spaces(w.right.start),project(w.right));
     case "fraction": return { numerator: project(w.numerator), denominator: project(w.denominator) };
     case "script": return { base: project(w.base), ...(w.sub ? { sub: project(w.sub) } : {}),
       ...(w.sup ? { sup: project(w.sup) } : {}) };
     case "root": return { root: project(w.body), ...(w.index ? { index: project(w.index) } : {}) };
-    case "sum": return row({ sumFrom: row(project(w.binder), "=", project(w.lower)), to: project(w.upper) }, project(w.body));
+    case "sum": return row({sumFrom:row(project(w.binder),...spaces(w.binder.end),"=", ...spaces(w.lower.start),
+      project(w.lower)),to:project(w.upper)},...spaces(w.body.start),project(w.body));
     case "matrix": return { matrix: w.rows.map(r => r.map(project)) };
     case "phantom": return { phantom: project(w.body) };
     case "call":
       if(!independent)throw new LayoutGap("source."+w.start,"Use KP Equation for named functions.");
-      return row({fn:w.name},project(w.argument));
+      return row({fn:w.name},...spaces(w.argument.start),project(w.argument));
     case "integral":{
       const sign:Notation={operator:"int",...(w.limits?{lower:project(w.limits.lower),upper:project(w.limits.upper)}:{})};
-      return row(printed(w.operator,sign),w.implicitOne?"":project(w.body),{space:"thin"},marker(w.differential),project(w.variable));
+      const gap=spaces(w.differential.start);
+      // An authored space replaces the conventional one before dx.
+      if(!gap.length)gap.push({space:"thin"});
+      return row(printed(w.operator,sign),...w.implicitOne?[""]:[...spaces(w.body.start),project(w.body)],
+        ...gap,marker(w.differential),...spaces(w.variable.start),project(w.variable));
     }
     case "limit":{
       const target=project(w.target);
       const approach:Notation=w.side==="both"?target:{base:target,sup:printed(w.sideSpan!,w.side==="left"?"-":"+")};
-      const lower=row(project(w.variable),printed(w.arrow,"→"),approach);
-      return row(printed(w.operator,{namedOperator:"lim",lower}),project(w.body));
+      const lower=row(project(w.variable),...spaces(w.arrow.start),printed(w.arrow,"→"),...spaces(w.target.start),approach);
+      return row(printed(w.operator,{namedOperator:"lim",lower}),...spaces(w.body.start),project(w.body));
     }
     case "derivative":{
       const withPower=(base:Notation,degree:number,span:Span|undefined):Notation=>
         span?{base,sup:printed(span,String(degree))}:base;
       const top=withPower(marker(w.marker),w.order,w.orderSpan);
-      const bottom=row(...w.directions.flatMap(d=>[marker(d.marker),withPower(project(d.variable),d.degree,d.power)]));
-      const body=project(w.body);
+      const bottom=row(...w.directions.flatMap(d=>[...spaces(d.marker.start),marker(d.marker),...spaces(d.variable.start),
+        withPower(project(d.variable),d.degree,d.power)]));
+      const body=row(...spaces(w.body.start),project(w.body));
       const fraction:Notation={numerator:w.form==="operator"?top:row(top,body),denominator:bottom};
       return w.form==="operator"?row(fraction,body):fraction;
     }

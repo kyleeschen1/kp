@@ -198,7 +198,8 @@
     {
       "id": "input",
       "title": "Written semantics and spacing",
-      "status": "planned"
+      "summary": "The lab keeps explicit thin space on printed joins with source offsets and no added operand. a then b measures 0.958 em, or 1.12467 em with one space. Differential spacing, macro expansion with braces, shared spring objects, local binders, unresolved and declared calls, domain notes, source links and invalid drafts are covered. Incompatible fixed motion returns a located gap. Scalar tokenizer and prepared playback remain isolated.",
+      "status": "complete"
     },
     {
       "id": "objects",

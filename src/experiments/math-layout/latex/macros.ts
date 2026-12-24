@@ -1,4 +1,5 @@
 import { constant } from "../../../math/expression.ts";
+import {tex} from "../cases.ts";
 import { createKpScalarExpression,createKpScalarParameter,createKpTypedMatrixFromRows } from "../../../math/typed-semantic-math.ts";
 import type { Notation } from "../cases.ts";
 import { quantities,energyTerms,storedEnergy,type Energy } from "../course/energy.ts";
@@ -7,11 +8,14 @@ import { description } from "./calculus.ts";
 import type { Formula,Declaration } from "./meaning.ts";
 import { dimensions,readNotation,walk,type Meaning } from "./notation.ts";
 import { addressOf,children,projectMath,sourceText } from "./projection.ts";
+import {explicitSpaces} from "./spaces.ts";
 import type { Span,Written } from "./written.ts";
 
 export const examples=[
   ["energy","A spring term",String.raw`\elastic{k}{x}`],
   ["alias","Same role, new spelling",String.raw`\elastic{k}{s}`],
+  ["space","One space, same term",String.raw`\frac{k\,x^2}{2}`],
+  ["pairs","Three explicit spaces",String.raw`P\,T+V\,V+V\,b`],
   ["named","One named quantity","U"],
   ["sum","Motion and stretch",String.raw`\kinetic{m}{v}+\elastic{k}{x}`],
   ["work","Accumulating energy",String.raw`\int_0^x k x\,dx`],
@@ -83,9 +87,26 @@ function links(formula:Formula,tree:Meaning){
   return items.sort((a,b)=>a.at.start-b.at.start);
 }
 
+// Expanded writing is another editable source. Reconstructing it from
+// flattened ink would discard braces in e.g. \sin{x+y} and {x+y}^2.
+function expand(formula:Formula){
+  const replacements:{at:Span;text:string}[]=[];
+  function visit(node:Written){
+    if(node.kind==="macro")replacements.push({at:node,text:tex(projectMath(node,false))});
+    else children(node).forEach(visit);
+  }
+  visit(formula.written);
+  return replacements.sort((a,b)=>b.at.start-a.at.start).reduce((s,{at,text})=>
+    s.slice(0,at.start)+text+s.slice(at.end),formula.source);
+}
 export function inspect(source:string,mode:Convention){
   const result=readNotation(source,vocabulary(mode));
-  if(result.kind==="repair")return {kind:"repair",start:result.offset,end:result.offset+1,message:result.message} as const;
+  if(result.kind==="repair"){
+    const start=result.offset;
+    const token=/^\\(?:[a-zA-Z]+|.)/.exec(source.slice(start))?.[0];
+    const end=Math.min(source.length,start+(token?.length??1));
+    return {kind:"repair",start,end,message:result.message} as const;
+  }
   const r=result.resolution;
   if(r.kind==="conflict")return {kind:"repair",start:r.at.start,end:r.at.end,message:r.message} as const;
   const tree=r.tree;
@@ -97,8 +118,17 @@ export function inspect(source:string,mode:Convention){
       "raise the result of "+head+" to the power, or multiply "+head+" by the powered argument.":
       "apply "+head+" to the argument or multiply "+head+" by it.");
   }):[...result.operations.map(description),...walk(tree).flatMap(m=>m.condition?[m.condition]:[])];
-  return {kind:"inspected",formula:result,ambiguous:r.kind==="ambiguous",notes,
+  const direct=r.kind==="resolved"?compare(result):undefined;
+  for(const term of Object.values(energyTerms)){
+    if(direct&&(direct.id===term.id||direct.id==="spring.energy")&&!notes.includes(term.condition))
+      notes.push(term.condition);
+  }
+  const spaces=explicitSpaces(result.written);
+  if(spaces.length)notes.push((spaces.length===1?"A written thin space starts":"Written thin spaces start")+
+    " at "+(spaces.length===1?"character ":"characters ")+spaces.map(s=>String(s.start+1)).join(", ")+
+    ". Each adds one sixth of an em to the printed row. The operands keep their meanings.");
+  return {kind:"inspected",formula:result,expanded:expand(result),ambiguous:r.kind==="ambiguous",notes,spaces,
     label:r.kind==="ambiguous"?"Two readings remain for each open call":explain(tree),
-    parts:walk(tree).map(explain),direct:r.kind==="resolved"?compare(result):undefined,
+    parts:walk(tree).map(explain),direct,
     links:links(result,tree),notation:projectMath(result.written)} as const;
 }

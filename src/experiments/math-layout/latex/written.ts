@@ -2,11 +2,12 @@ import type { Energy } from "../course/energy.ts";
 import { derivative,infiniteTarget,type Calculus,type Integral,type Limit } from "./calculus.ts";
 import { LatexParseError } from "../../../math/latex-parser.ts";
 import { tokenizeLatex, type LatexNotationToken as Token } from "../../../math/latex-tokenizer.ts";
+import { attachSpaces, type SpaceAt } from "./spaces.ts";
 
 export type Span = { start: number; end: number };
 export type Name = Span & { kind: "name"; name: string };
 export type Macro=Span & {kind:"macro"; name:Energy; command:Span; factor:Name; squared:Name};
-export type Written = Macro | Name | Calculus | Span & (
+export type Written = {spaces?:SpaceAt[]} & (Macro | Name | Calculus | Span & (
   | { kind:"symbol"; name:"∞"|"∂"|"upright" }
   | { kind: "number"; literal: string }
   | { kind: "negate"; body: Written }
@@ -20,7 +21,7 @@ export type Written = Macro | Name | Calculus | Span & (
   | { kind: "matrix"; rows: Written[][] }
   | { kind: "phantom"; body: Written }
   | { kind: "empty" }
-);
+));
 
 function fail(token: Token, expected: string): never {
   throw new LatexParseError("Expected " + expected + ".", token.offset, expected);
@@ -30,8 +31,13 @@ function fail(token: Token, expected: string): never {
 // other letter is a separate occurrence, including both letters in ab.
 function tokens(input: string, names: ReadonlySet<string>) {
   const result: Token[] = [];
+  const spaces:{offset:number;index:number}[]=[];
   let environment = false;
   for (const token of tokenizeLatex(input, "notation")) {
+    if(token.kind==="separator"&&token.value==="\\,"){
+      spaces.push({offset:token.offset,index:result.length});
+      continue;
+    }
     if (token.kind === "command" && ["begin", "end"].includes(token.value)) environment = true;
     if (token.kind === "identifier" && !environment && !names.has(token.value)) {
       if (["sin", "cos", "ln", "tan", "log", "sqrt", "exp"].includes(token.value))
@@ -40,7 +46,11 @@ function tokens(input: string, names: ReadonlySet<string>) {
     } else result.push(token);
     if (token.kind === "identifier") environment = false;
   }
-  return result;
+  if(result.length+spaces.length>384){
+    const excess=[...result,...spaces].sort((a,b)=>a.offset-b.offset)[383]!;
+    throw new LatexParseError("Expected at most 383 tokens.",excess.offset,"at most 383 tokens");
+  }
+  return {items:result,spaces};
 }
 
 function atom(token: Token) {
@@ -53,6 +63,7 @@ function atom(token: Token) {
 class Reader {
   readonly input: string;
   readonly items: Token[];
+  readonly spaces: ReturnType<typeof tokens>["spaces"];
   pos = 0;
   depth = 0;
   region = 0;
@@ -61,8 +72,9 @@ class Reader {
   constructor(input: string, names: ReadonlySet<string>) {
     if (input.length > 1024) throw new LatexParseError("Use at most 1024 characters.", 1024, "shorter formula");
     this.input = input;
-    this.items = tokens(input, names);
-    if (this.items.length > 384) fail(this.items[383]!, "at most 383 tokens");
+    const {items,spaces}=tokens(input,names);
+    this.items=items;
+    this.spaces=spaces;
   }
   get next(): Token { return this.items[this.pos]!; }
   get end() {
@@ -82,6 +94,7 @@ class Reader {
     const left = this.expression();
     const result = this.at("=") ? this.equality(left) : left;
     this.take("");
+    if(this.spaces.length)attachSpaces(result,this.items,this.spaces);
     return result;
   }
   equality(left: Written): Written {

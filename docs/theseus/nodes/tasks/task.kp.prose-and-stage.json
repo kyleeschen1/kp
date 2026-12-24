@@ -829,11 +829,39 @@
       "scope": "rewind",
       "checkedAt": "2026-12-24T13:12:20.628Z",
       "notes": "All three methods seek straight to the same exchange. Prepared and retained positions agree. Browser drift peaked at 0.071 px at 18 px. Three fresh Chromium runs per method found 24781 vs 186988 gzip bytes, no hot geometry reads and identical 619 SVG writes. Startup favors preparation. Paint does not establish a frame rate win. See the sharing and rewind review for traces, drops, heap and simulation limits."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'explicit spaces survive|inspect a semantic macro|both authoring routes|prepared slot plays|a folded rewind'",
+      "status": "passed",
+      "scope": "input",
+      "checkedAt": "2026-12-24T13:17:35.753Z",
+      "notes": "The lab keeps explicit thin space on printed joins with source offsets and no added operand. a then b measures 0.958 em, or 1.12467 em with one space. Differential spacing, macro expansion with braces, shared spring objects, local binders, unresolved and declared calls, domain notes, source links and invalid drafts are covered. Incompatible fixed motion returns a located gap. Scalar tokenizer and prepared playback remain isolated."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "input",
+      "checkedAt": "2026-12-24T13:17:36.661Z",
+      "notes": "The lab keeps explicit thin space on printed joins with source offsets and no added operand. a then b measures 0.958 em, or 1.12467 em with one space. Differential spacing, macro expansion with braces, shared spring objects, local binders, unresolved and declared calls, domain notes, source links and invalid drafts are covered. Incompatible fixed motion returns a located gap. Scalar tokenizer and prepared playback remain isolated."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "input",
+      "checkedAt": "2026-12-24T13:17:37.232Z",
+      "notes": "The lab keeps explicit thin space on printed joins with source offsets and no added operand. a then b measures 0.958 em, or 1.12467 em with one space. Differential spacing, macro expansion with braces, shared spring objects, local binders, unresolved and declared calls, domain notes, source links and invalid drafts are covered. Incompatible fixed motion returns a located gap. Scalar tokenizer and prepared playback remain isolated."
+    },
+    {
+      "command": "npm run test:equation-latex-endpoint-normalizer",
+      "status": "passed",
+      "scope": "input",
+      "checkedAt": "2026-12-24T13:17:37.794Z",
+      "notes": "The lab keeps explicit thin space on printed joins with source offsets and no added operand. a then b measures 0.958 em, or 1.12467 em with one space. Differential spacing, macro expansion with braces, shared spring objects, local binders, unresolved and declared calls, domain notes, source links and invalid drafts are covered. Incompatible fixed motion returns a located gap. Scalar tokenizer and prepared playback remain isolated."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "All three methods seek straight to the same exchange. Prepared and retained positions agree. Browser drift peaked at 0.071 px at 18 px. Three fresh Chromium runs per method found 24781 vs 186988 gzip bytes, no hot geometry reads and identical 619 SVG writes. Startup favors preparation. Paint does not establish a frame rate win. See the sharing and rewind review for traces, drops, heap and simulation limits."
+    "summary": "The lab keeps explicit thin space on printed joins with source offsets and no added operand. a then b measures 0.958 em, or 1.12467 em with one space. Differential spacing, macro expansion with braces, shared spring objects, local binders, unresolved and declared calls, domain notes, source links and invalid drafts are covered. Incompatible fixed motion returns a located gap. Scalar tokenizer and prepared playback remain isolated."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

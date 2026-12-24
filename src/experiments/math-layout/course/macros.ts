@@ -93,7 +93,7 @@ export function mount(root:HTMLElement){
       at("direct").replaceChildren(...direct?[direct.wrap]:[]);
       at("comparison").textContent=r.direct?r.direct.label+" · "+r.direct.id+
         ". The scalar expressions match exactly.":r.notes.join(" ")||"Open the operation list below to see how this expression is assembled.";
-      at("expanded").textContent=tex(r.notation);
+      at("expanded").textContent=r.expanded;
       at("ops").replaceChildren(...r.parts.map(text=>{
         const item=document.createElement("li");item.textContent=text;return item;
       }));

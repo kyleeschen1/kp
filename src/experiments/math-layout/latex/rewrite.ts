@@ -2,6 +2,7 @@ import { makeFractionStep } from "../distribution.ts";
 import { directEquation } from "../night/equation.ts";
 import type { Formula } from "./meaning.ts";
 import type { Written } from "./written.ts";
+import {explicitSpaces} from "./spaces.ts";
 
 function unavailable(node: Written, expected: string) {
   return { kind: "unavailable", at: node, expected } as const;
@@ -11,6 +12,8 @@ function unavailable(node: Written, expected: string) {
 // Explicit multiplication and alternative fences need separate ink bindings.
 export function importedStep(formula: Formula) {
   const { written: w, value } = formula;
+  const space=explicitSpaces(w)[0];
+  if(space)return {kind:"unavailable",at:space,expected:"a distribution plan that binds the written thin space"} as const;
   if (value.kind !== "typed-equation" || w.kind !== "pair" || w.op !== "=")
     return unavailable(w, "a resolved scalar equation");
   const rhs = w.right;

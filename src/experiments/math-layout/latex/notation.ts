@@ -158,7 +158,10 @@ export function resolve(formula:Formula):Resolution{
       case "root":{
         const parts=children(w).map(visit);
         for(const p of parts)requireScalar(p,"A root operand");
-        return node("root",w,scalar,parts);
+        const index=w.index===undefined?2:w.index.kind==="number"?Number(w.index.literal):NaN;
+        const condition=!Number.isInteger(index)||index<1?"Check the index and radicand before using a real root.":
+          index%2===0?"An even root needs a nonnegative real radicand.":undefined;
+        return node("root",w,scalar,parts,condition);
       }
       case "script":{
         let base=visit(w.base);

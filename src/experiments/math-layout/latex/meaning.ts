@@ -70,8 +70,11 @@ function scalar(w: Written, names: Vocabulary): MathExpression {
         const def = names.get(w.left.name);
         if (!def) throw new Missing(w.left, "Declare this name as a scalar factor or a function.");
         if (def.value.kind === "unary") {
-          if (w.right.kind !== "group") throw new Missing(w, "Group the complete function application before taking a power.");
-          return { kind: def.value.name, value: lower(w.right) };
+          const arg=w.right.kind==="script"?w.right.base:w.right;
+          const value:MathExpression={kind:def.value.name,value:lower(arg)};
+          if(w.right.kind!=="script")return value;
+          if(w.right.sub||w.right.sup?.kind!=="number")throw new Missing(w.right,"Supply a numeric power of this function.");
+          return {kind:"power",base:value,exponent:Number(w.right.sup.literal)};
         }
       }
       const a = lower(w.left), b = lower(w.right);

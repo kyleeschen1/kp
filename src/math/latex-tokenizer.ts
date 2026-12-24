@@ -49,7 +49,7 @@ export interface LatexPunctuationToken {
 }
 
 type NotationSeparator = {
-  kind: "separator"; value: "[" | "]" | "&" | "\\\\"; offset: number;
+  kind: "separator"; value: "[" | "]" | "&" | "\\\\" | "\\,"; offset: number;
 };
 export type LatexNotationToken = LatexToken | NotationSeparator;
 
@@ -88,9 +88,10 @@ export function tokenizeLatex(input: string, mode?: "notation"): readonly LatexN
       continue;
     }
 
-    // Thin spacing separates a differential from the integrand. Only the
-    // notation reader admits this command. Offsets stay in the source.
+    // The notation reader can attach an explicit space to a printed join.
+    // Scalar callers keep the original grammar.
     if (mode === "notation" && character === "\\" && input[offset + 1] === ",") {
+      tokens.push({kind:"separator",value:"\\,",offset});
       offset += 2;
       continue;
     }
