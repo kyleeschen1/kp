@@ -1,5 +1,4 @@
-import "katex/dist/katex.css";
-import "./slot.css";
+import { slotPanel } from "./slot-panel.ts";
 import { mountSlot } from "../ink.ts";
 import { restored } from "../slot-motion.ts";
 import { LayoutGap } from "../layout.ts";
@@ -10,16 +9,7 @@ export function slotView(container: HTMLElement, onSample?: Parameters<typeof mo
   const raw = new URLSearchParams(location.search).get("at");
   if (raw !== null && (!/^\d{1,4}$/.test(raw) || Number(raw) > 1000))
     throw new LayoutGap("at", "Use a position from 0 to 1000.");
-  const panel = document.createElement("details");
-  panel.className = "slot-view";
-  panel.open = true;
-  panel.innerHTML = `<summary hidden>Equation controls</summary>
-    <div class="motion-ink" role="img"></div>
-    <input type="range" min="0" max="1000" aria-label="Move the numerator and distribute the factor">
-    <div class="stops"></div>
-    <div class="playback"><button type="button" class="play">Play</button>
-      <button type="button" class="reverse">Reverse</button>
-      <span class="reading note" aria-live="polite"></span></div>`;
+  const panel = slotPanel();
   const [factor, sum] = step.source.factors;
   const a = factor.name, [b,c] = sum.terms.map(t => t.name);
   panel.querySelector(".motion-ink")!.setAttribute("aria-label",

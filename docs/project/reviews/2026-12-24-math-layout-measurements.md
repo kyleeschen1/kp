@@ -51,3 +51,87 @@ numeric poses now skips unchanged transforms before serialization and a
 repeated seek causes zero board mutations. The mutation count did **not**
 fall in the mixed workload. Neither run establishes a playback winner.
 The concrete difference for this example is how each obtains placements.
+
+## Playback from a prepared fraction
+
+[Start with prepared data](http://127.0.0.1:8217/experiments/math-layout/prepared.html?at=910)
+or [recompute the endpoints](http://127.0.0.1:8217/experiments/math-layout/prepared.html?mode=relayout&at=910).
+Run `npm run visual:math-layout -- --grep "prepared slot plays|dev and built prepared"`.
+The [browser check](../../../tests/math-layout-prepared.browser.spec.ts) collects
+requests from Vite's built preview and looks up the actual modules in each
+chunk. The build computes the display plan for case 01. Its separate data
+module contains marks and bindings, including a duplicate description of the
+copy. It is a deliberately plain serialization of this fixture.
+
+### How much ships
+
+Values are raw / gzip bytes. Recompress each distinct requested build file
+at level 9, including fonts. Local response headers, map files, the module
+audit manifest, HTTP overhead and the rest of the build are excluded.
+The two web fonts already use WOFF2 compression. They and KaTeX's stylesheet
+remain even in the prepared example.
+
+| Cost by requested file group | Prepared | Rebuild in browser | Original comparison sheet |
+| --- | ---: | ---: | ---: |
+| HTML | 2,100 / 878 | 2,100 / 878 | 4,720 / 1,740 |
+| JS outside the next three groups, including UI and clock | 15,792 / 7,247 | 15,950 / 7,401 | 18,139 / 8,147 |
+| Prepared data module | 6,139 / 830 | 0 | 0 |
+| Layout and binding chunks, including font metrics | 0 | 80,267 / 20,111 | 80,267 / 20,111 |
+| Reference chunks including KaTeX and MathJax | 0 | 0 | 2,108,987 / 691,358 |
+| Styles | 33,559 / 9,794 | 33,559 / 9,794 | 36,179 / 10,306 |
+| Fonts | 42,712 / 42,766 | 42,712 / 42,766 | 58,316 / 58,439 |
+| Total | 100,302 / 61,515 | 174,588 / 80,950 | 2,306,608 / 790,101 |
+
+The comparison page serves a dozen examples, alternate renderings and
+accessibility markup. Only the first two columns are a matched fraction.
+Saving one plan cost 830 gzip bytes and avoided about 20 KB of compressed
+layout dependencies here. Shared layout code amortizes across a book. Data
+cost per equation, the wider font inventory and accessibility requirements
+need measuring before extrapolating. Code splitting can change these byte
+counts with later lab entries.
+
+### What runs
+
+Use [the named workload](../../../tests/math-layout-playback-probe.ts),
+Chromium 149.0.7827.55, 1260 × 890. In the prepared mode the browser
+rejects any unknown script, the two reference engines, metric table,
+parser and slot compiler. The sampler, clock, retained SVG and control
+code also serve the live reader. The SVG contents matched over eight
+seeks including release, restoration, mid-branch and return. The unit
+suite compares all 1001 sampled positions after a serialization round trip
+in both styles. Only display style is shipped as prepared data.
+
+- One local run took 38.7 ms to import prepared data and 8.3 ms to mount.
+  The live control took 19 ms to import, 1.4 ms to prepare and 0.6 ms to
+  mount. These figures exclude document startup and font readiness, and
+  include local interception overhead. Initial import varied substantially
+  across runs. Over 51 warm alternating styles, median prepare and remount
+  were each 0.1 ms, close to timer precision. CSS resize of the prepared
+  page to 375 px triggered no equation preparation.
+- 161 inputs on successive frames cover forward, interrupt and reverse,
+  then jump to distribution. Frame intervals had median 16.7 ms, p95 17.2
+  and max 17.6. The corresponding synchronous input times were 0.1, 0.2
+  and 0.2 ms. One repeated position made zero SVG writes. A separate
+  batch of 400 nonadjacent seeks took 16.6 ms without intervening paints.
+- The SVG retained all 15 instances. Thirteen received updates, with
+  1,044 attribute mutations during the frame sequence, 6,034 across
+  the entire workload, including 303 opacity changes. Zero SVG child
+  insertions or removals. Fifteen instrumented geometry methods and getters
+  threw if called during this run. None were called. A separate 500 DOM
+  point queries took 0.6 ms with 250 hits on alternating targets.
+- A separate 2,048-seek Chrome heap sampling pass at a 512-byte interval
+  included short-lived objects. Estimated allocated bytes were 11,162,572
+  total, with 4,380,636 attributed directly to the sampler and 4,692,664 to
+  SVG playback. The rest includes transport and instrumentation. Allocation
+  is distinct from retained heap. Timing and memory samples used separate passes.
+- Another 41-position pass traced the whole page. Chromium reported 40
+  Layout, 40 UpdateLayoutTree and 79 Paint events, with five observed
+  layer IDs and a peak of five layers. This includes the controls. The
+  trace cannot attribute all work to the equation. Avoiding JavaScript
+  geometry queries still leaves rendering work in the browser.
+
+During the combined check a dev-only load of MathJax failed once with
+a script syntax error. An isolated rerun passed. Vite's transformed script
+was 9,974,676 bytes, compared to 1,849,625 installed. The local server now
+returns the original classic script at that exact path and the whole-factor
+check compares the bytes. The precise transient cause remains uncertain.

@@ -1,6 +1,8 @@
 import metricData from "katex/src/fontMetricsData.js";
 import type { CharacterMetricsTuple } from "katex/src/types/fonts.ts";
 import type { Notation } from "./cases.ts";
+import { LayoutGap, thickness } from "./layout-values.ts";
+export { LayoutGap, thickness } from "./layout-values.ts";
 
 // All lengths are in em. Positive y runs down from the local baseline.
 // The metrics module contains numbers only. No DOM or rendered TeX is read.
@@ -17,21 +19,11 @@ type Style = "display" | "text" | "script" | "small";
 const scale = { display: 1, text: 1, script: .7, small: .5 };
 const script = (s: Style) => s === "small" || s === "script" ? "small" : "script";
 const axis = .25;
-export const thickness = .04;
 const sizes: Face[] = ["Main-Regular", "Size1-Regular", "Size2-Regular", "Size3-Regular", "Size4-Regular"];
 
 export type Mark = { id: string; x: number; y: number; size: number; occurrence?: string } &
   ({ kind: "glyph"; face: Face; char: string } | { kind: "rule"; width: number });
 export type Box = { width: number; rise: number; depth: number; marks: Mark[] };
-
-export class LayoutGap extends Error {
-  readonly kind = "math-layout-gap";
-  readonly path: string;
-  constructor(path: string, reason: string) {
-    super(reason);
-    this.path = path;
-  }
-}
 
 export function glyphHeight(m: Mark) {
   if (m.kind !== "glyph") throw new LayoutGap(m.id, "Expected a glyph for the factor.");

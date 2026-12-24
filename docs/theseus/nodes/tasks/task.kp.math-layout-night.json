@@ -578,11 +578,53 @@
       "scope": "square",
       "checkedAt": "2026-12-24T03:46:45.133Z",
       "notes": "1 passed. All 1001 diagram positions have four boundary-clipped arrows. Browser repeated the half pixel checks, validated actual glyph scale and orientation, retained f through rewind and narrow resize, and verified unchanged drawing across the two laws. Integer examples support an independent coefficient comparison."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "prepared-player",
+      "checkedAt": "2026-12-24T03:50:44.533Z",
+      "notes": "Vite hooks implicitly returned undefined when skipping other modules. Return null explicitly on the unhandled branch."
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "failed",
+      "scope": "prepared-player",
+      "checkedAt": "2026-12-24T03:52:22.512Z",
+      "notes": "Whole-factor on the dev server received tex-svg.js but MathJax did not start with an unexpected colon. Built sheet passed. Investigating the dev script response and recovery."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "prepared-player",
+      "checkedAt": "2026-12-24T03:53:59.457Z",
+      "notes": "39 passed. Prepared payload 830 bytes gzip, total 61515 versus live control 80950 gzip bytes in the sampled build. No geometry calls across 15 traps. Allocations, layer counts, writes and 161 frame samples reported separately from Chromium rendering work. Original endpoints and both comparison engines rechecked. Vite now passes the installed MathJax classic script through unchanged."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "prepared-player",
+      "checkedAt": "2026-12-24T03:54:00.393Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "passed",
+      "scope": "prepared-player",
+      "checkedAt": "2026-12-24T03:54:00.981Z",
+      "notes": "26 passed. Prepared payload 830 bytes gzip, total 61515 versus live control 80950 gzip bytes in the sampled build. No geometry calls across 15 traps. Allocations, layer counts, writes and 161 frame samples reported separately from Chromium rendering work. Original endpoints and both comparison engines rechecked. Vite now passes the installed MathJax classic script through unchanged."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"carry the numerator|prepared slot plays|dev and built prepared\"",
+      "status": "passed",
+      "scope": "prepared-player",
+      "checkedAt": "2026-12-24T03:54:01.728Z",
+      "notes": "3 passed. Prepared payload 830 bytes gzip, total 61515 versus live control 80950 gzip bytes in the sampled build. No geometry calls across 15 traps. Allocations, layer counts, writes and 161 frame samples reported separately from Chromium rendering work. Original endpoints and both comparison engines rechecked. Vite now passes the installed MathJax classic script through unchanged."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "square. Review night.html?view=square&at=1000. Compare k(t)=3t at minus one and zero. Judge whether the arrow definition stays legible in the turn."
+    "summary": "prepared-player. Compare prepared.html?at=910 to prepared.html?mode=relayout&at=910. Same SVG without setup modules. Consult 2026-12-24-math-layout-measurements.md for matched byte counts and limits."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

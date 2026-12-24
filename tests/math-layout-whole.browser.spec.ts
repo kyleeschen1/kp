@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import { capture, scrub, visit } from "./math-layout-study.ts";
 
 test("carry the numerator, bar and denominator together and separate three x roles", async ({ page },info) => {
@@ -38,7 +39,9 @@ test("carry the numerator, bar and denominator together and separate three x rol
   await select("Bottom q").click();
   await select("First fraction").click();
   await expect(stage.locator(".picked")).toHaveAttribute("data-to","copy.0.bottom");
+  const classic=page.waitForResponse(r=>r.url().endsWith("/node_modules/mathjax/tex-svg.js"));
   await page.locator(".reference-pair summary").click();
+  expect((await (await classic).body()).equals(readFileSync("node_modules/mathjax/tex-svg.js"))).toBe(true);
   await expect(page.locator(".reference-pair .katex")).toHaveCount(2);
   await expect(page.locator(".reference-pair [data-engine=MathJax] > svg path")).not.toHaveCount(0);
   await expect(page.locator(".reference-pair [data-engine=MathJax] > svg")).toHaveCount(2);

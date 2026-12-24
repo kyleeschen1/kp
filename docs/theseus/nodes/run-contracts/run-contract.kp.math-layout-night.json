@@ -132,7 +132,8 @@
     {
       "id": "prepared-player",
       "title": "Measure prepared playback and the cost of relayout",
-      "status": "planned"
+      "summary": "Compare prepared.html?at=910 to prepared.html?mode=relayout&at=910. Same SVG without setup modules. Consult 2026-12-24-math-layout-measurements.md for matched byte counts and limits.",
+      "status": "complete"
     },
     {
       "id": "syntax-to-code",

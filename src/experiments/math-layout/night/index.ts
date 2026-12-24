@@ -2,10 +2,9 @@ import "./night.css";
 import { LayoutGap } from "../layout.ts";
 
 type Handle = { pause?: () => void; dispose(): void };
-type Study = {
-  id: string; group: string; title: string; question: string;
-  open(): Promise<{ mount(root: HTMLElement): Handle }>;
-};
+type Study = { id: string; group: string; title: string; question: string } & (
+  { open(): Promise<{ mount(root: HTMLElement): Handle }> } | { path: "prepared.html" }
+);
 
 const studies: readonly Study[] = [
   { id: "same-function", group: "Equation & graph", title: "When does the line move?",
@@ -53,6 +52,9 @@ const studies: readonly Study[] = [
   { id: "square", group: "Diagram · Two paths", title: "Do both paths give the same answer?",
     question: "Fold the square into a diamond. Change the last map and try two inputs before deciding whether the diagram commutes.",
     open: () => import("./square.ts") },
+  { id: "prepared-player", group: "Playback · Case 01", title: "What does the player need?",
+    question: "Play the same fraction from a saved layout or build it in the browser. Compare the work in each case.",
+    path: "prepared.html" },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;
@@ -63,7 +65,7 @@ let retired = false;
 
 function link(study: Study, label: string) {
   const anchor = document.createElement("a");
-  anchor.href = "?view=" + study.id;
+  anchor.href = "path" in study?study.path:"?view=" + study.id;
   anchor.textContent = label;
   return anchor;
 }
@@ -88,6 +90,10 @@ async function open() {
   if (active === null) return index();
   const study = studies.find(s => s.id === active);
   if (!study) throw new LayoutGap("view", "Unknown study. Choose a question from All studies.");
+  if ("path" in study) {
+    location.replace(study.path+location.search);
+    return;
+  }
   document.title = study.title + " · Kinetic Press";
   document.querySelector("#series")!.textContent = "Math layout lab   /   " + study.group;
   document.querySelector("h1")!.textContent = study.title;
