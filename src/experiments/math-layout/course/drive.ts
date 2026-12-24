@@ -1,5 +1,6 @@
 import { number,svg } from "../night/dom.ts";
-import { dampingControls,dampingRatio,decimal } from "./loss.ts";
+import { dampingControls,dampingRatio } from "./loss.ts";
+import { decimal } from "./spring-run.ts";
 import { prepareDriven } from "./forced.ts";
 import { levelSwitch } from "./spring-reading.ts";
 import { springLab } from "./spring.ts";

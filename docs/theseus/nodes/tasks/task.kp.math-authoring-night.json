@@ -276,11 +276,32 @@
       "scope": "drive",
       "checkedAt": "2026-12-24T06:18:57.673Z",
       "notes": "3 passed. Exact and near resonance within 1e-10 detuning against the secular solution. Zero forcing, initial conditions, numerical differentiation of state and energy through damping regimes and either side of the solver formula switch. Clicked component trace, switched model and reopened the experiment."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "modes",
+      "checkedAt": "2026-12-24T06:24:22.595Z",
+      "notes": "100 passed. Both velocity and displacement decompose, including the degenerate uncoupled limit. Conservation and acceleration agree across mass and bridge ranges. Drag, reversal, sharing, isolated selections, narrow reading and the other spring studies passed in Chromium. Pending optical review."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "modes",
+      "checkedAt": "2026-12-24T06:24:23.654Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"isolate the two modes|drag through the driven|compare weak|one clock connects|same release and time\"",
+      "status": "passed",
+      "scope": "modes",
+      "checkedAt": "2026-12-24T06:24:24.206Z",
+      "notes": "5 passed. Both velocity and displacement decompose, including the degenerate uncoupled limit. Conservation and acceleration agree across mass and bridge ranges. Drag, reversal, sharing, isolated selections, narrow reading and the other spring studies passed in Chromium. Pending optical review."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "drive. Try course.html?view=drive&level=engineering&at=653&ratio=1&zeta=0. Compare the growing solid component and the dashed adjustment. Switch to Light. Judge the component labels at the pinned time."
+    "summary": "modes. Review course.html?view=modes&at=312&otherV=-.4&level=engineering. Select Together, then Opposite and Both modes at one time. Set middle stiffness to zero to see the shared frequency."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

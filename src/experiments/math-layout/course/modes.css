@@ -1,0 +1,16 @@
+.mode-lab #pick-mode { justify-content:center; gap:8px; }
+.mode-lab .bench svg { margin:10px 0; }
+.mode-lab .coil.middle { stroke:var(--accent); }
+.mode-lab .trace.right { stroke-dasharray:7 6; stroke:var(--accent); stroke-width:2.75; }
+.mode-lab .reading-dot.left { fill:var(--ink); }
+.mode-lab #compare { min-height:3.2em; font-size:var(--label); margin:4px 0 0 9%; }
+.mode-lab .parameters { gap:16px 26px; }
+.mode-lab #teaching p { margin-top:12px; }
+.mode-lab #teaching .pairing { margin:5px 0 18px; }
+.mode-lab #teaching h3 { margin-top:12px; }
+.mode-lab #split { font-variant-numeric:tabular-nums; color:var(--accent); }
+@media(max-width:480px) {
+  .mode-lab #pick-mode button { padding-inline:8px; }
+  .mode-lab svg text { font-size:19px; }
+  .mode-lab .mass text { font-size:20px; }
+}

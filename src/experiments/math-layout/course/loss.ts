@@ -1,4 +1,4 @@
-import { LayoutGap } from "../layout-values.ts";
+import { decimal } from "./spring-run.ts";
 import { number } from "../night/dom.ts";
 import { prepareDamped,validRatio } from "./damped.ts";
 import { levelFrom } from "./levels.ts";
@@ -7,15 +7,6 @@ import { springLab } from "./spring.ts";
 import type { Instant } from "./orbit.ts";
 import "./loss.css";
 
-export function decimal(search:URLSearchParams,name:string,initial:number,min:number,max:number,step:number){
-  const raw=search.getAll(name);
-  if(!raw.length)return initial;
-  const value=Number(raw[0]);
-  if(raw.length!==1||!/^(\d+(\.\d*)?|\.\d+)$/.test(raw[0]!)||value<min||value>max||
-    Math.abs((value-min)/step-Math.round((value-min)/step))>1e-7)
-    throw new LayoutGap(name,`Choose a value from ${min} to ${max} in steps of ${step}.`);
-  return value;
-}
 
 export const dampingRatio=(search:URLSearchParams)=>validRatio(decimal(search,"zeta",.2,0,2.5,.05));
 export function dampingControls(lab:HTMLElement,search:URLSearchParams,signal:AbortSignal,commit:()=>void){

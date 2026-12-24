@@ -96,7 +96,8 @@
     {
       "id": "modes",
       "title": "Rebuild two motions from two modes",
-      "status": "planned"
+      "summary": "Review course.html?view=modes&at=312&otherV=-.4&level=engineering. Select Together, then Opposite and Both modes at one time. Set middle stiffness to zero to see the shared frequency.",
+      "status": "complete"
     },
     {
       "id": "lesson",

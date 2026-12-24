@@ -1,3 +1,5 @@
+.spring-links { gap:10px 24px; margin-bottom:20px; font-size:var(--label); }
+.spring-links [aria-current] { color:var(--ink); text-decoration:none; font-weight:600; }
 .spring-lab { border-top:1px solid var(--rule); padding-top:22px; }
 .spring-pair { display:grid; grid-template-columns:.91fr 1.09fr; gap:5%; align-items:center; }
 .spring-lab :is(.bench,.paths) { min-width:0; }

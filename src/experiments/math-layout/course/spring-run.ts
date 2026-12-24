@@ -9,6 +9,16 @@ export const quantities={
 export type Quantity=keyof typeof quantities;
 export const traces:readonly Quantity[]=["x","v","a"];
 
+export function decimal(search:URLSearchParams,name:string,initial:number,min:number,max:number,step:number){
+  const raw=search.getAll(name);
+  if(!raw.length)return initial;
+  const value=Number(raw[0]);
+  if(raw.length!==1||!/^[-+]?(\d+(\.\d*)?|\.\d+)$/.test(raw[0]!)||value<min||value>max||
+    Math.abs((value-min)/step-Math.round((value-min)/step))>1e-7)
+    throw new LayoutGap(name,`Choose a value from ${min} to ${max} in steps of ${step}.`);
+  return value;
+}
+
 export function release(search:URLSearchParams) {
   const settings={...standard};
   for(const k of keys){

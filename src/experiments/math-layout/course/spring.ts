@@ -1,3 +1,4 @@
+import { springLinks } from "./spring-links.ts";
 import { springReading } from "./spring-reading.ts";
 import { timeline } from "../night/timeline.ts";
 import { number } from "../night/dom.ts";
@@ -8,6 +9,7 @@ import { graphs } from "./spring-plot.ts";
 import "./spring.css";
 
 const template=`<div class="spring-lab">
+  <div id="systems"></div>
   <div class="spring-pair">
     <section class="bench">
       <div id="apparatus"></div>
@@ -28,7 +30,6 @@ const template=`<div class="spring-lab">
       The vertical scales adapt to the experiment.</p>
   </section>
   <div id="teaching"></div>
-  <div class="controls crosslink" id="systems"></div>
 </div>`;
 
 type Study<T extends Run>={
@@ -49,12 +50,7 @@ export function springLab<T extends Run>(root:HTMLElement,study:Study<T>) {
   const showReading=study.read(at(".spring-lab"),search,signal,()=>{
     clock.pause();run=study.prepare(run.s,search);rebuild();paint(clock.position());
   },seek);
-  const systems=[["spring","Free motion"],["loss","Damping"],["drive","Periodic drive"]] as const;
-  const links=systems.filter(([key])=>key!==search.get("view")).map(([key,title])=>{
-    const a=document.createElement("a");a.textContent=title;
-    at("#systems").append(a);
-    return {key,a};
-  });
+  const links=springLinks(at("#systems"),search);
   const traces=graphs(at(".paths"),signal,seek);
   const mass=apparatus(at("#apparatus"),signal,x=>{
     const input=sliders.get("startM")!;
@@ -97,12 +93,7 @@ export function springLab<T extends Run>(root:HTMLElement,study:Study<T>) {
     at("#finding").textContent=study.observation(run,f);
     const current=address(run.s,p,search);
     link.href=current;
-    for(const {a,key} of links){
-      const next=new URLSearchParams(current);
-      next.set("view",key);
-      next.delete("role");
-      a.href="?"+next+"#course";
-    }
+    links(current);
   }
   rebuild();
   const clock=timeline(at("#time"),{id:"spring.release",label:"Time since release",

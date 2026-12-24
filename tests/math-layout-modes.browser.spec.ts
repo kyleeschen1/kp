@@ -1,0 +1,35 @@
+import { test,expect } from "@playwright/test";
+import { lesson,scrub,capture } from "./math-layout-course.ts";
+
+test("isolate the two modes, restore a release and return to the same instant",async({page},info)=>{
+  const root=await lesson(page,"modes&at=312&otherV=-.4&level=engineering");
+  const state=async()=>root.locator("#apparatus svg").getAttribute("aria-label");
+  const full=await state(),energy=await root.locator("#total").textContent();
+  const time=root.locator("#time input");
+  await capture(page,info,"modes");
+  await root.locator('[data-mode="same"]').click();
+  await expect(root.locator("#compare")).toContainText("coincide");
+  expect(await state()).not.toEqual(full);
+  await root.locator('[data-mode="opposite"]').click();
+  await expect(root.locator("#compare")).toContainText("average stays zero");
+  await expect(root.locator("#total")).toHaveText(energy!);
+  await root.locator("#instant").click();
+  await expect(time).toHaveValue("312");
+  await expect(root.locator("#otherV")).toHaveValue("-0.4");
+  await root.locator('[data-mode="both"]').click();
+  expect(await state()).toEqual(full);
+  await root.locator("#time .reverse").click();
+  await expect.poll(async()=>Number(await time.inputValue())).toBeLessThan(312);
+  await root.locator("#traces svg").click();
+  await expect(time).toHaveValue("480");
+  await scrub(page,312,"#time input");
+  expect(await state()).toEqual(full);
+  await scrub(page,0,"#bridge");
+  await expect(root.locator("#explain")).toContainText("orthonormal");
+  await root.locator('[data-mass="right"]').click();
+  await expect(time).toHaveValue("0");
+  await root.locator("#reset").click();
+  await capture(page,info,"modes-small",380);
+  await root.getByRole("link",{name:"Free motion"}).click();
+  await expect(root.locator("#level")).toHaveValue("engineering");
+});
