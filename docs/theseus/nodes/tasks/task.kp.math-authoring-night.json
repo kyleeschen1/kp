@@ -850,11 +850,32 @@
       "scope": "drills",
       "checkedAt": "2026-12-24T07:56:07.475Z",
       "notes": "4 passed. 43 reference rows give 30 formula roles and 13 whole cells, plus four distinct checks per row. Solutions removed before layout and MathML. All 32 derivative keys agree with centered differences. Fresh cases use existing models or dedicated worked keys. Grading is local and bounded. No learner outcomes measured."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "author-trial",
+      "checkedAt": "2026-12-24T08:01:21.341Z",
+      "notes": "157 passed. Eight prerequisite sets times three names and three factors round-trip. The familiar three-step trial costs 125 JSON bytes, the default seven-step spring drive costs 193. Reused rule table, motion, checking and grading. New writing and projection still required for the prediction, verification and lesson body."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "author-trial",
+      "checkedAt": "2026-12-24T08:01:22.204Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"a second teacher|custom calculus route|reverse a reference pair|carry an edited path|compose a checked route|a malformed student link\"",
+      "status": "passed",
+      "scope": "author-trial",
+      "checkedAt": "2026-12-24T08:01:22.766Z",
+      "notes": "6 passed. Eight prerequisite sets times three names and three factors round-trip. The familiar three-step trial costs 125 JSON bytes, the default seven-step spring drive costs 193. Reused rule table, motion, checking and grading. New writing and projection still required for the prediction, verification and lesson body."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "drills. Review course.html?view=drills&table=design&row=paired. Reveal the missing spread, judge a claim and return to the row. Try table=hessian and row=negative for the fourth power."
+    "summary": "author-trial. Review course.html?view=author-trial. Assume all three rules and change u to w. Load the sequence, open the student link and compare the differential at Replace with the numerical derivative at the end."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

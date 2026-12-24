@@ -222,7 +222,8 @@
     {
       "id": "author-trial",
       "title": "Build another explanation from the same ingredients",
-      "status": "planned"
+      "summary": "Review course.html?view=author-trial. Assume all three rules and change u to w. Load the sequence, open the student link and compare the differential at Replace with the numerical derivative at the end.",
+      "status": "complete"
     },
     {
       "id": "compiled",

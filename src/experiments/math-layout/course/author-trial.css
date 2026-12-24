@@ -1,0 +1,14 @@
+.second-source label:has(select) {display:grid;gap:4px;font-size:var(--label)}
+.second-source .controls {align-items:end}
+.second-source details p {font-size:var(--label)}
+.sub-reader .pages {gap:6px}
+.sub-reader .pages button {min-width:2.4em}
+.sub-reader #which,.sub-reader h2 {margin:0 0 8px}
+.sub-reader #premise {margin:10px 0 18px}
+.sub-reader #premise:empty {margin:0}
+.sub-reader .study-math {font-size:1.45rem;margin-block:16px;text-align:left}
+.sub-reader .proof-stage .study-math {font-size:1.3rem;margin:0;text-align:center}
+.sub-reader .verification p {margin-block:14px}
+.sub-reader .verification .controls {max-width:600px}
+.sub-reader .foot {gap:12px 18px;font-size:var(--label);margin-top:22px}
+.edit-trial {display:inline-block;font-size:var(--label);margin-top:24px}

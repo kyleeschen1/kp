@@ -41,32 +41,36 @@ export function match(factor:string){
     inner:(x:number)=>x*x+1,
     integrand:(x:number)=>(slope*x+rest)*Math.cos(x*x+1),
     matched:(x:number)=>scale*Math.sin(x*x+1),
+    recovered:(x:number)=>scale*2*x*Math.cos(x*x+1),
     remainder:(x:number)=>rest*Math.cos(x*x+1)};
 }
 
-export function backward(factor:string):Proof{
+export const names=["u","w","t"] as const;
+export type Dummy=typeof names[number];
+export function backward(factor:string,dummy:Dummy="u"):Proof{
+  const differential="d"+dummy;
   const {id,rest,scale,label}=match(factor);
   const coefficient=scale===1?[]:[part("coefficient",frac("1","2"))];
   const tail=rest?[part("remaining","+J")]:[];
-  const short=part("short","(u)");
+  const short=part("short","("+dummy+")");
   const c=part("constant","+C");
   const input=id==="exact"?rate:id==="scaled"?part("raw","x"):
     row(part("left","("),rate,part("remainder","+1"),part("right",")"));
   const initial=row(sign,input,cos,argument,dx);
   const ready=row(...coefficient,sign,rate,cos,argument,dx,...tail);
-  const reason=id==="extra"?"Only 2x belongs to du. Reserve the extra integral J for the remaining 1 times the cosine.":
+  const reason=id==="extra"?"The product 2x dx becomes "+differential+". The extra 1 leaves a cosine to integrate separately. Call its integral J.":
     id==="scaled"?"The factor x is half of 2x. Move the half outside the integral.":"The factor 2x is exactly the derivative of the argument.";
-  return {id:"rules.chain."+id,attention:["rate","raw","du","remainder","remaining","coefficient"],
+  return {id:"rules.chain."+id+(dummy==="u"?"":"."+dummy),attention:["rate","raw","du","remainder","remaining","coefficient"],
     steps:[
       {name:"Compare",notation:initial,reading:"Integrate cosine of x squared plus one with factor "+label+".",
-        explain:"The argument suggests u = x² + 1. Look for du = 2x dx. Compare that factor with "+label+"."},
-      ...id==="exact"?[{name:"Name u",notation:row(sign,rate,cos,short,dx),
-        reading:"Write u for the argument.",explain:"Let u = x² + 1. The factor 2x and the differential dx still form a pair."}]:
+        explain:"The argument suggests "+dummy+" = x² + 1. Look for "+differential+" = 2x dx. Compare that factor with "+label+"."},
+      ...id==="exact"?[{name:"Name "+dummy,notation:row(sign,rate,cos,short,dx),
+        reading:"Write "+dummy+" for the argument.",explain:"Let "+dummy+" = x² + 1. The factor 2x and the differential dx still form a pair."}]:
         [{name:rest?"Split":"Scale",notation:ready,reading:rest?"Set the extra cosine aside.":"Factor out one half.",explain:reason}],
-      {name:"Replace",notation:row(...coefficient,sign,cos,short,part("du",row({space:"thin"},"du")),...tail),
-        reading:"Use u and du in the matched integral.",explain:reason+" The matched integral now uses only u."},
+      {name:"Replace",notation:row(...coefficient,sign,cos,short,part("du",row({space:"thin"},differential)),...tail),
+        reading:"Use "+dummy+" and "+differential+" in the matched integral.",explain:reason+" The matched integral now uses only "+dummy+"."},
       {name:"Integrate",notation:row(...coefficient,sin,short,...tail,c),
-        reading:"Integrate cosine with respect to u.",explain:"The derivative of sine is cosine. Keep any outside factor and the constant of integration."},
+        reading:"Integrate cosine with respect to "+dummy+".",explain:"The derivative of sine is cosine. Keep any outside factor and the constant of integration."},
       {name:"Return",notation:row(...coefficient,sin,argument,...tail,c),
         reading:"Restore x squared plus one inside sine.",explain:"Differentiate the result to check the factor. "+
           (rest?"The sine accounts for the 2x term. J still supplies the extra cosine.":"Every part of the integrand is accounted for.")}

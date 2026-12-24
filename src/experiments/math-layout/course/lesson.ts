@@ -1,6 +1,7 @@
 import { LayoutGap } from "../layout-values.ts";
 import { explanations,levels,sectionOrder,skills,type Level,type Section,type Skill } from "./levels.ts";
 import { keys,standard,type Spring } from "./orbit.ts";
+import { sequence } from "./author-source.ts";
 import { release } from "./spring-run.ts";
 
 export const studies=["loss","drive","modes"] as const;
@@ -76,7 +77,6 @@ export function checkLesson(plan:LessonSource):LessonSource{
   if(plan.version!==1)throw new LayoutGap("version","Use lesson format 1.");
   if(!Object.hasOwn(levels,level))throw new LayoutGap("level","Choose a listed background.");
   stepFor(goal);
-  if(!Number.isInteger(at)||at<0||at>1000)throw new LayoutGap("at","Use an integer clock position from 0 to 1000.");
   // A release must be reproducible by the student's controls, including their grid.
   const input=new URLSearchParams();
   for(const k of keys)input.set(k,String(plan.release[k]));
@@ -84,18 +84,10 @@ export function checkLesson(plan:LessonSource):LessonSource{
   if(!settings.startM&&!settings.speedMPerS)
     throw new LayoutGap("release","Give the first mass a displacement or a velocity so the lesson has motion.");
   const known:readonly Skill[]=levels[level].knows;
-  const seen=new Set<Step>();
-  for(const [i,key] of steps.entries()){
-    const id=stepFor(key),card=cards[id],path=`steps[${i}]`;
-    if(seen.has(id))throw new LayoutGap(path,"Keep one copy of “"+card.name+"”.");
-    const missing=card.uses.filter(k=>!known.includes(k));
-    if(missing.length)throw new LayoutGap(path,"“"+card.name+"” assumes "+missing.map(k=>skills[k]).join(" and ")+". Change the background or goal.");
-    for(const dep of dependencies(id,level))if(!seen.has(dep)){
-      const action=steps.includes(dep)?"Move":"Add";
-      throw new LayoutGap(path,action+" “"+cards[dep].name+"” before “"+card.name+"”.");
-    }
-    seen.add(id);
-  }
-  if(!seen.has(goal))throw new LayoutGap("goal","Include “"+cards[goal].name+"” to reach this goal.");
-  return Object.freeze({version:1,goal,level,steps:Object.freeze([...steps]),release:settings,at});
+  const order=sequence(steps,goal,at,key=>{
+    const id=stepFor(key),card=cards[id];
+    return {name:card.name,after:dependencies(id,level),
+      missing:card.uses.filter(k=>!known.includes(k)).map(k=>skills[k])};
+  });
+  return Object.freeze({version:1,goal,level,steps:order,release:settings,at});
 }
