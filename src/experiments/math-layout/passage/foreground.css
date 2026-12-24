@@ -2,6 +2,7 @@
 
 .underlay, #argument .energy-derivation-rail { display: none }
 @media screen {
+  #reading:has(#argument[data-live]) { overflow-anchor: none }
   #argument[data-live] {
     position: relative;
     isolation: isolate;
@@ -44,6 +45,7 @@
     transform: translateY(var(--position,0px));
   }
   .underlay svg { display: block; overflow: visible; margin: auto; transform: translateY(-50%) }
+  .underlay path[color] { color: color-mix(in srgb,var(--accent) var(--emphasis),var(--ink)) }
   #argument[data-live] .energy-derivation-rail {
     display: block;
     position: absolute;

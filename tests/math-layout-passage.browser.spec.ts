@@ -76,3 +76,51 @@ test("foreground prose leads each exchange, including enlarged wrapped text and 
     await page.emulateMedia({reducedMotion:"no-preference"});
   }
 });
+
+test("working copy and permanent record hand off once, reverse and survive a new measure",async({page},info)=>{
+  await page.setViewportSize({width:940,height:820});
+  await page.goto(url);
+  const root=page.locator("#argument");
+  await expect(root).toHaveAttribute("data-phase",/./);
+  await expect(root.locator(".underlay")).toHaveAttribute("aria-hidden","true");
+  await expect(root.locator("math")).toHaveCount(3);
+  const dock=async(i:number,offset:number)=>root.evaluate(async(el,{i,offset})=>{
+    const paper=el.querySelectorAll<HTMLElement>("[data-state]")[i]!;
+    const band=parseFloat((el as HTMLElement).style.getPropertyValue("--reading-line"));
+    const r=paper.getBoundingClientRect();
+    scrollBy(0,r.top+r.height/2-band-offset);
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    const marks=(scope:Element)=>Array.from(scope.querySelectorAll("path"))
+      .filter(p=>getComputedStyle(p).visibility!=="hidden"&&getComputedStyle(p).opacity!=="0")
+      .map(p=>{const b=p.getBoundingClientRect();return [b.x,b.y,b.width,b.height];}).sort((a,b)=>a[0]!-b[0]!);
+    const live=el.querySelector(".underlay")!;
+    return {live:Number(getComputedStyle(live).opacity),paper:Number(getComputedStyle(paper.querySelector(".statement")!).opacity),
+      marks:marks(live),reference:marks(paper)};
+  },{i,offset});
+  for(const i of [0,1,2,1,0]){
+    const stop=await dock(i,0);
+    expect([stop.live,stop.paper]).toEqual([0,1]);
+    for(const dy of (i===0?[-1]:i===2?[1]:[1,-1])){
+      const edge=await dock(i,dy);
+      expect([edge.live,edge.paper]).toEqual([1,0]);
+      expect(edge.marks).toHaveLength(edge.reference.length);
+      edge.marks.forEach((m,j)=>m.forEach((n,k)=>expect(Math.abs(n-edge.reference[j]![k]!+(k===1?dy:0))).toBeLessThan(.6)));
+    }
+  }
+  const launch=await frame(page,0,.59);
+  await expect(root.locator("#composition .statement")).toHaveCSS("opacity","1");
+  await page.screenshot({path:info.outputPath("branch.png")});
+  const pose=()=>root.locator(".underlay path[visibility=visible]").evaluateAll(ms=>ms.map(m=>m.getAttribute("transform")));
+  const before=await pose();
+  await frame(page,1,.56);
+  await page.screenshot({path:info.outputPath("admit.png")});
+  expect((await frame(page,0,.59)).at).toBe(launch.at);
+  expect(await pose()).toEqual(before);
+  await page.setViewportSize({width:360,height:690});
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  expect(Number(await root.getAttribute("data-at"))).toBeCloseTo(launch.at,8);
+  expect(await pose()).toEqual(before);
+  await page.emulateMedia({media:"print"});
+  await expect(root.locator(".underlay")).toBeHidden();
+  for(const record of await root.locator(".statement").all())await expect(record).toHaveCSS("opacity","1");
+});

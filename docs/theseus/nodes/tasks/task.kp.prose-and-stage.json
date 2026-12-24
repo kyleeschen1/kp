@@ -73,11 +73,53 @@
       "scope": "foreground",
       "checkedAt": "2026-12-24T10:48:47.462Z",
       "notes": "The two measured passages now cover the live stage, then release it before substitution. Checked slow and fast scroll at 1024 and an enlarged 390, reduced motion and both ends. Midpoint inspection found the old second move shrinks both calls almost away. Addressed next under record."
+    },
+    {
+      "command": "node --test tests/math-layout-record.test.ts",
+      "status": "failed",
+      "scope": "record",
+      "checkedAt": "2026-12-24T10:52:34.861Z",
+      "notes": "Ink tests exposed a premature plus and detached power. Reflow mapped the exact start to the preceding hold. Repaired at the reservation, attachment and inverse-projection boundaries."
+    },
+    {
+      "command": "node --test tests/math-layout-record.test.ts",
+      "status": "passed",
+      "scope": "record",
+      "checkedAt": "2026-12-24T10:52:35.730Z",
+      "notes": "The permanent record hands ownership to one working copy at each stop. The actual fork uses the established copy profile. Both substitutions preserve the full-size argument and compatible parentheses. Checked one-pixel ownership, reversal, print and exact reflow across 940 to 360."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'foreground prose|composition article|working copy and permanent'",
+      "status": "failed",
+      "scope": "record",
+      "checkedAt": "2026-12-24T10:52:36.267Z",
+      "notes": "The first resize lost the page registration for a frame. After invalidating the page first, the exact SVG transform check found inverse-projection rounding. Carry the semantic position until a native scroll."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'foreground prose|composition article|working copy and permanent'",
+      "status": "passed",
+      "scope": "record",
+      "checkedAt": "2026-12-24T10:52:36.812Z",
+      "notes": "The permanent record hands ownership to one working copy at each stop. The actual fork uses the established copy profile. Both substitutions preserve the full-size argument and compatible parentheses. Checked one-pixel ownership, reversal, print and exact reflow across 940 to 360."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "record",
+      "checkedAt": "2026-12-24T10:52:37.354Z",
+      "notes": "The permanent record hands ownership to one working copy at each stop. The actual fork uses the established copy profile. Both substitutions preserve the full-size argument and compatible parentheses. Checked one-pixel ownership, reversal, print and exact reflow across 940 to 360."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "record",
+      "checkedAt": "2026-12-24T10:52:37.895Z",
+      "notes": "The permanent record hands ownership to one working copy at each stop. The actual fork uses the established copy profile. Both substitutions preserve the full-size argument and compatible parentheses. Checked one-pixel ownership, reversal, print and exact reflow across 940 to 360."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "The two measured passages now cover the live stage, then release it before substitution. Checked slow and fast scroll at 1024 and an enlarged 390, reduced motion and both ends. Midpoint inspection found the old second move shrinks both calls almost away. Addressed next under record."
+    "summary": "The permanent record hands ownership to one working copy at each stop. The actual fork uses the established copy profile. Both substitutions preserve the full-size argument and compatible parentheses. Checked one-pixel ownership, reversal, print and exact reflow across 940 to 360."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

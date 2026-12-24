@@ -30,7 +30,7 @@ export function stageAt(s:Span,t:number){
   const travel=Math.max(0,Math.min(1,t));
   const progress=projectKpTutorialCorridorTravel(s.corridor,travel);
   const y=s.length*travel;
-  const phase=travel===0||travel===1?"record":y<s.lead?"yield":y<=s.clear?"covered":travel<s.begin?"reveal":
+  const phase=travel===0||travel===1?"record":travel<s.lead/s.length?"yield":travel<=s.clear/s.length?"covered":travel<s.begin?"reveal":
     travel<s.finish?"changing":"hold";
   const visibility=phase==="record"?0:phase==="yield"?smooth((s.lead-y)/(.54*s.lead)):smooth((y-s.clear)/s.focus);
   return {travel,progress,phase,visibility,y:s.start+y};

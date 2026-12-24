@@ -1,7 +1,8 @@
 import {KpTutorialPageScrollCoordinator} from "../../../tutorial/kp-tutorial-page-scroll-coordinator.ts";
 import {projectEquationRail} from "../../../reader/runtime/equation-rail-presentation.ts";
 import {orders} from "../course/composition.ts";
-import {pieceTracks} from "../course/piece-tracks.ts";
+import {workingPlan} from "./working.ts";
+import {pagePosition,onNewPaper,type Position} from "./position.ts";
 import {retainedInk} from "../course/piece-ink.ts";
 import {stageAt,smooth} from "./corridor.ts";
 import {pageGeometry,type Geometry} from "./geometry.ts";
@@ -10,7 +11,7 @@ const root=document.querySelector<HTMLElement>("#argument")!;
 const records=Array.from(root.querySelectorAll<HTMLElement>("[data-state]"));
 const passages=Array.from(root.querySelectorAll<HTMLElement>("[data-move]"));
 const proof=orders.fg.proof;
-const plan=pieceTracks(proof);
+const plan=workingPlan();
 const underlay=document.createElement("div");
 underlay.className="underlay";
 underlay.setAttribute("aria-hidden","true");
@@ -24,9 +25,16 @@ root.append(underlay,rail);
 root.classList.add("energy-derivation");
 root.dataset["railRefinement"]="true";
 let geometry:Geometry;
+const paper=pagePosition();
+let last:Position|undefined;
 
 function measure(){
-  geometry=pageGeometry(root,records,passages);
+  const next=pageGeometry(root,records,passages);
+  if(last&&last.travel>0&&last.travel<1){
+    const {move,travel}=last;
+    paper.put(next,{...last,travel:onNewPaper(geometry.spans[move]!,next.spans[move]!,travel)});
+  }
+  geometry=next;
   const {centers,top,spans}=geometry;
   rail.style.top=(centers[0]!-top)+"px";
   rail.style.height=(centers.at(-1)!-centers[0]!)+"px";
@@ -36,13 +44,19 @@ function measure(){
 }
 
 const offsets=plan.states.map(({box})=>(box.rise-box.depth-plan.rise+plan.depth)/2);
-function paint(move:number,travel:number){
+function paint({move,travel,progress:preserved}:Position){
   const {spans,top,centers}=geometry,s=spans[move]!;
-  const {progress,phase,visibility,y}=stageAt(s,travel);
+  const {progress:projected,phase,visibility,y}=stageAt(s,travel);
+  // Carry the exact semantic instant over inverse projection. Round trips
+  // through two different distances can drift by a floating point unit.
+  const progress=preserved!==undefined&&Math.abs(preserved-projected)<1e-10?preserved:projected;
+  last={move,travel,progress};
   const position=(move+progress)/spans.length;
   const offset=offsets[move]!+(offsets[move+1]!-offsets[move]!)*smooth(progress);
   underlay.style.setProperty("--position",`calc(${y-top}px + ${offset}em)`);
   underlay.style.setProperty("--visibility",String(visibility));
+  const distance=Math.min(y-s.start,s.end-y)/s.em;
+  underlay.style.setProperty("--emphasis",smooth(distance/2)*100+"%");
   root.dataset["phase"]=phase;
   root.dataset["at"]=String(position);
   root.dataset["moveIndex"]=String(move);
@@ -57,16 +71,26 @@ function paint(move:number,travel:number){
 
 const coordinator=new KpTutorialPageScrollCoordinator(window,measure,projection=>{
   const active=projection.blocks.find(b=>b.ownsScroll);
-  if(active)paint(Number(active.id),active.travel);
+  if(active){
+    const at=paper.read(geometry,{move:Number(active.id),travel:active.travel});
+    paint(at);
+  }
 });
-const resize=new ResizeObserver(()=>coordinator.invalidateGeometry());
+// Invalidate the page registrations (whose ratios use viewport height)
+// before the inner scroll observer can sample them in the new viewport.
+const invalidate=()=>coordinator.invalidateGeometry();
+const resize=new ResizeObserver(invalidate);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const print=matchMedia("print");
 function edition(){
-  root.toggleAttribute("data-live",!reduce.matches);
-  if(reduce.matches){
+  const live=!reduce.matches&&!print.matches;
+  root.toggleAttribute("data-live",live);
+  if(!live){
+    window.removeEventListener("resize",invalidate);
     coordinator.disconnect();
     resize.disconnect();
   }else{
+    window.addEventListener("resize",invalidate);
     coordinator.connect();
     coordinator.invalidateGeometry();
     resize.observe(document.querySelector("#reading")!);
@@ -74,4 +98,5 @@ function edition(){
   }
 }
 reduce.addEventListener("change",edition);
+print.addEventListener("change",edition);
 edition();

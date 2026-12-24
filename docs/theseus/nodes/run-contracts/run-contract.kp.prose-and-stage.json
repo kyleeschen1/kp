@@ -54,7 +54,8 @@
     {
       "id": "record",
       "title": "Carry a copy and retain the record",
-      "status": "planned"
+      "summary": "The permanent record hands ownership to one working copy at each stop. The actual fork uses the established copy profile. Both substitutions preserve the full-size argument and compatible parentheses. Checked one-pixel ownership, reversal, print and exact reflow across 940 to 360.",
+      "status": "complete"
     },
     {
       "id": "travel",
