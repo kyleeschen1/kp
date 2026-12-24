@@ -79,6 +79,9 @@ const studies: readonly Study[] = [
   { id: "curvature", group: "Calculus · Second derivatives", title: "What does a zero eigenvalue leave open?",
     question: "Keep the Hessian at the origin fixed. Pick one of its two directions, then change the coefficient of y⁴ and follow the same point in three views.",
     open: () => import("./curvature.ts") },
+  { id: "network", group: "Diagrams · Moving endpoints", title: "How many moves from C to F?",
+    question: "Follow the cycle when the graph changes shape. A copy of t² becomes a new stop on the way to F. Watch both ends of every arrow as the direct route closes.",
+    open: () => import("./network.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

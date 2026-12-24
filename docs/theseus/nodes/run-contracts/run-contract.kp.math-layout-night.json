@@ -186,7 +186,8 @@
     {
       "id": "network",
       "title": "Reattach edges and projected labels",
-      "status": "planned"
+      "summary": "Review night.html?view=network&at=750. Follow C to F both ways, bring E close, and reverse through the copied t². Judge the reading of the detour before reuse.",
+      "status": "complete"
     },
     {
       "id": "prose",

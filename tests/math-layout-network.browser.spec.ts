@@ -1,0 +1,34 @@
+import {test,expect} from "@playwright/test";
+import {visit,capture,scrub} from "./math-layout-study.ts";
+test("a seventh stop replaces a direct arrow with two moving attachments",async({page},info)=>{
+  await visit(page,"network");
+  const fig=page.locator(".network figure");
+  const at=(v:number)=>scrub(page,v,".timeline input");
+  await expect(fig.locator("[data-stop]:visible")).toHaveCount(6);
+  const before=await fig.innerHTML();
+  await at(750);
+  await expect(fig.locator("[data-stop]:visible")).toHaveCount(7);
+  await expect(page.locator("#links")).toContainText("or");
+  expect(await fig.evaluate(svg=>[...svg.querySelectorAll("[data-projects]")].map(n=>{
+    const ref=svg.querySelector('[data-instance="'+n.getAttribute("data-projects")+'"]')!;
+    return [n.getAttribute("data-occurrence"),ref.getAttribute("data-occurrence")];
+  }))).toEqual([["rule.base","rule.base"],["rule.power","rule.power"]]);
+  await capture(page,info,"network");
+  await at(1000);
+  await expect(fig.locator("[data-edge=CF]")).toHaveAttribute("display","none");
+  await expect(page.locator("#links")).toHaveText("C → t² → F");
+  const stress=page.locator(".network .routes button");
+  await stress.press("Enter");
+  await expect(page.locator(".network [role=status]")).toContainText("B still leads to E");
+  await expect(fig.locator("[data-edge=BE]")).toHaveAttribute("display","none");
+  await capture(page,info,"network-crowd",375);
+  await stress.click();
+  await page.locator(".reverse").click();
+  await expect.poll(async()=>Number(await page.locator(".timeline input").inputValue())).toBeLessThan(1000);
+  await at(540);await at(0);
+  await expect(fig.locator("[data-stop]:visible")).toHaveCount(6);
+  expect(await fig.innerHTML()).toEqual(before);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.locator(".timeline .play").click();
+  await expect(page.locator(".timeline input")).toHaveValue("250");
+});

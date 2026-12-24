@@ -886,11 +886,39 @@
       "scope": "curvature",
       "checkedAt": "2026-12-24T04:23:24.776Z",
       "notes": "23 passed. All plotted contour samples evaluated on their typed source. Derived gradients and Hessians agree at zero, opposite fourth-order signs separate the two axes. Browser covered all six choices, restored projected probes, dark mobile and reduced motion. Guide through hidden regions is explicit."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "network",
+      "checkedAt": "2026-12-24T04:26:26.823Z",
+      "notes": "TS7022 arose on local dx and dy in the new clearance assertion. Annotate the vector and rerun."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "network",
+      "checkedAt": "2026-12-24T04:26:40.690Z",
+      "notes": "54 passed. All 1001 slider positions with both spacing settings check endpoint boundaries and clearance to third nodes. Distinct glyph instances refer to the two original occurrences. Tiny or coincident gaps never normalize a zero vector. Mobile crowding warning, replay, reduced motion and identical SVG after rewind passed after vector annotation."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "network",
+      "checkedAt": "2026-12-24T04:26:41.454Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"seventh stop\"",
+      "status": "passed",
+      "scope": "network",
+      "checkedAt": "2026-12-24T04:26:42.006Z",
+      "notes": "1 passed. All 1001 slider positions with both spacing settings check endpoint boundaries and clearance to third nodes. Distinct glyph instances refer to the two original occurrences. Tiny or coincident gaps never normalize a zero vector. Mobile crowding warning, replay, reduced motion and identical SVG after rewind passed after vector annotation."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "curvature. In night.html?view=curvature&at=1000 pick the zero diagonal and compare 1, 0 and −1 before returning to the 2 direction. Judge whether the cut reads through the existing Graph3D SVG mesh. Opt-in only."
+    "summary": "network. Review night.html?view=network&at=750. Follow C to F both ways, bring E close, and reverse through the copied t². Judge the reading of the detour before reuse."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
