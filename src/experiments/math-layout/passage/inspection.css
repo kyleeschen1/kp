@@ -1,4 +1,5 @@
 @media screen {
+  #reading .closer .statement .chosen {fill:var(--accent)}
   #reading #example .statement[tabindex] svg,
   #argument[data-live] .underlay[data-present] svg,
   #reading .inspect figure svg { cursor:help; pointer-events:bounding-box }
@@ -21,6 +22,7 @@
   .inspect .meaning p { padding-top:.6em }
   .inspect .steps { display:flex; flex-wrap:wrap; gap:.25em 1em; margin-top:.6em }
 }
+@media print { #reading rect[data-return] {display:none} }
 @media screen and (max-width:30rem) {
   #reading nav:has(#inspect) { gap:.6em }
   #reading nav:has(#inspect) > a:first-child { font-size:0 }

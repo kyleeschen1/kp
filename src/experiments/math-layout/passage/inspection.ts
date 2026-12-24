@@ -60,12 +60,23 @@ function sourceVisit(stack:Visits,model:Model,choice:Choice,trigger:HTMLElement)
   });
 }
 
-function define(stack:Visits,letter:"f"|"g",trigger:HTMLElement){
+function define(stack:Visits,letter:"f"|"g",trigger:HTMLElement,model:Model,chosen:Address,binding:string){
+  const {choice}=model.locate(chosen);
   const first=letter==="f";
   stack.enter("definition."+letter,"The rule for "+letter,"The selected symbol",trigger,body=>{
     body.innerHTML=`<div class="statement">${written(patterns[first?0:1]!)}</div>
       <p>The input may be any real number. The variable t belongs to this definition.</p>
       <p>${first?"The same input plays two roles. It is squared and then added.":"Add one to the input. The result is the number that f receives."}</p>`;
+    if(choice.site>=0){
+      const params=model.read({sheet:letter}).letters;
+      const targets=params.filter(c=>c.symbol==="t").slice(1);
+      const selected=first&&!choice.first?targets.filter((_,k)=>k===choice.site):targets;
+      const paths=body.querySelectorAll("path");
+      for(const token of selected)paths[params.indexOf(token)]!.classList.add("chosen");
+      body.dataset["from"]=choice.key;
+      body.appendChild(document.createElement("p")).textContent=!first?
+        "This t receives x. The complete result of g is the input to f.":binding;
+    }
   });
 }
 
@@ -106,7 +117,7 @@ function inspector(stack:Visits,model:Model,scene:Scene,hit:ReturnType<typeof pi
       actions.replaceChildren();
       const source=button(actions,"First use",()=>sourceVisit(stack,model,model.locate(address).choice,source));
       for(const rule of [reading.rule,reading.rule==="f"?"g":"f"] as const){
-        const go=button(actions,"Definition of "+rule,()=>define(stack,rule,go));
+        const go=button(actions,"Definition of "+rule,()=>define(stack,rule,go,model,address,reading.binding));
       }
     }
     function list(options:Choice[],ambiguous:boolean){
@@ -144,6 +155,24 @@ export function inspection(root:HTMLElement,plan:ReturnType<typeof workingPlan>,
   const names=["f","g",0,1,2] as const;
   if(papers.length!==names.length)throw new LayoutGap("article","Choose the five permanent readings.");
   let saved:Address|undefined;
+  let mark:SVGRectElement|undefined;
+  const hint=document.createElement("span");
+  hint.className="native-reading";
+  hint.id="selection-label";
+  nav.after(hint);
+  let owner:HTMLElement|undefined;
+  function release(){
+    mark?.remove();mark=undefined;
+    if(owner){
+      delete owner.dataset["selection"];
+      owner.removeAttribute("aria-describedby");
+      owner=undefined;
+    }
+    saved=undefined;
+    hint.textContent="";
+  }
+  function releaseWork(){if(saved?.surface.sheet==="work")release();}
+  root.dataset["revision"]=model.revision;
   const slots=[...papers,stage].map((host,i)=>{
     const v=host.querySelector("svg")!;
     const sheet=names[i];
@@ -151,7 +180,18 @@ export function inspection(root:HTMLElement,plan:ReturnType<typeof workingPlan>,
     const active=()=>host===stage?root.hasAttribute("data-live")&&host.hasAttribute("data-present"):
       !host.hasAttribute("data-covered");
     const trigger=host===stage?inspect:host;
-    const remember=(a:Address)=>{saved=a;trigger.dataset["selection"]=a.key;};
+    const remember=(a:Address)=>{
+      const {scene,choice}=model.locate(a);
+      release();
+      saved=a;owner=trigger;
+      trigger.dataset["selection"]=a.key;
+      trigger.setAttribute("aria-describedby",hint.id);
+      hint.textContent="Selected "+choice.name+". Reopen to inspect this occurrence.";
+      const b=extent(scene.entries.filter((_,k)=>choice.targets.includes(scene.letters[k]!.key)).map(e=>e.mark));
+      mark=svg(v,"rect",{"data-return":choice.key,x:b.left-.065,y:b.top-.075,
+        width:b.right-b.left+.13,height:b.bottom-b.top+.15,rx:.075,fill:"none",
+        stroke:"var(--relation)","stroke-width":.035,"pointer-events":"none"});
+    };
     if(host!==stage){
       host.tabIndex=0;
       host.setAttribute("aria-keyshortcuts","Enter");
@@ -174,10 +214,17 @@ export function inspection(root:HTMLElement,plan:ReturnType<typeof workingPlan>,
     return {host,v,read,active};
   });
   function open(){
+    const previous=slots.find(s=>saved&&s.host===(owner===inspect?stage:owner)&&s.active());
+    if(previous&&saved?.surface.sheet==="work")return previous.read();
     const visible=slots.filter(s=>s.active()).map(s=>({s,r:s.v.getBoundingClientRect()}))
       .filter(({r})=>r.height&&r.top<innerHeight&&r.bottom>0);
     const target=visible.find(({s})=>s.host===stage)??visible.sort((a,b)=>
       Math.abs(a.r.top-innerHeight/2)-Math.abs(b.r.top-innerHeight/2))[0];
     (target?.s??slots[0]!).read();
   }
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!stack.keys().length)release();});
+  document.addEventListener("pointerdown",e=>{
+    if(!stack.keys().length&&e.target instanceof Node&&!owner?.contains(e.target)&&!stage.contains(e.target))release();
+  });
+  return {releaseWork,release};
 }

@@ -5,7 +5,7 @@ import type {controls} from "./controls.ts";
 
 type Menu=ReturnType<typeof controls>;
 
-export function outline(root:HTMLElement,nav:Menu,change:()=>void){
+export function outline(root:HTMLElement,nav:Menu,change:()=>void,suspend:(trigger:HTMLElement)=>()=>void){
   const article=document.querySelector<HTMLElement>("#example")!;
   const panel=nav.menu.querySelector(".choices")!;
   const params=new URL(location.href).searchParams;
@@ -30,7 +30,7 @@ export function outline(root:HTMLElement,nav:Menu,change:()=>void){
     fold.setAttribute("aria-expanded",String(!closed));
     change();
   }
-  const stack=visits(()=>{nav.pause();nav.drag.cancel();nav.menu.open=false;});
+  const stack=visits(()=>{nav.pause();nav.drag.cancel();nav.menu.open=false;},suspend);
   const why=button(article,"Why?",()=>explainScope(stack,why,false,live()));
   why.id="why";
   why.setAttribute("aria-label","Why does the square cover the sum?");

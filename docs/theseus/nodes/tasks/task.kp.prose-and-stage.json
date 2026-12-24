@@ -500,11 +500,32 @@
       "scope": "depth",
       "checkedAt": "2026-12-24T12:05:27.350Z",
       "notes": "Compared the square of a sum with the sum of squares and a nested root using CSS planes. Every mark has one layer. Only the selected base lifts. Optional index and addition links leave the pose intact. Projected wires align within 1px desktop and phone. Extreme turns can occlude marks during transit, with a warning and a permanent flat reading. Reduced motion stays flat."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'symbol return|list return|inspect either|read implicit|unfold two|a closed walkthrough|list, explanation|foreground prose|working copy and permanent|direct grip|length and pace|complete static edition'",
+      "status": "passed",
+      "scope": "return",
+      "checkedAt": "2026-12-24T12:08:06.300Z",
+      "notes": "The second g(x) points to the added t in the actual definition of f. Two returns restore the inspector, then the selected ink, focus, revision, proof frame, settings and reading anchor after forced scroll, a phone resize and larger type. Verified cancellation, list mode and separation of manual offsets from proof progress."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "return",
+      "checkedAt": "2026-12-24T12:08:07.105Z",
+      "notes": "The second g(x) points to the added t in the actual definition of f. Two returns restore the inspector, then the selected ink, focus, revision, proof frame, settings and reading anchor after forced scroll, a phone resize and larger type. Verified cancellation, list mode and separation of manual offsets from proof progress."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "return",
+      "checkedAt": "2026-12-24T12:08:07.654Z",
+      "notes": "The second g(x) points to the added t in the actual definition of f. Two returns restore the inspector, then the selected ink, focus, revision, proof frame, settings and reading anchor after forced scroll, a phone resize and larger type. Verified cancellation, list mode and separation of manual offsets from proof progress."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Compared the square of a sum with the sum of squares and a nested root using CSS planes. Every mark has one layer. Only the selected base lifts. Optional index and addition links leave the pose intact. Projected wires align within 1px desktop and phone. Extreme turns can occlude marks during transit, with a warning and a permanent flat reading. Reduced motion stays flat."
+    "summary": "The second g(x) points to the added t in the actual definition of f. Two returns restore the inspector, then the selected ink, focus, revision, proof frame, settings and reading anchor after forced scroll, a phone resize and larger type. Verified cancellation, list mode and separation of manual offsets from proof progress."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

@@ -2,11 +2,14 @@ import {button} from "../night/dom.ts";
 
 // Each open reading retains its DOM, selection, scroll and own time. Returning
 // only uncovers that reading. A child percentage cannot stand in for its parent.
-export function visits(before:()=>void){
+export function visits(before:()=>void,suspend?:(trigger:HTMLElement)=>()=>void){
   const stack:{key:string;close:()=>void}[]=[];
   function enter(key:string,title:string,back:string,trigger:HTMLElement,
     fill:(body:HTMLElement)=>void|(()=>void)){
     before();
+    const parent=trigger.closest("dialog");
+    const top=parent?.scrollTop??0;
+    const resume=stack.length===0?suspend?.(trigger):undefined;
     const dialog=document.createElement("dialog");
     dialog.className="closer";
     dialog.dataset["visit"]=key;
@@ -22,7 +25,9 @@ export function visits(before:()=>void){
       dispose?.();
       dialog.close();
       dialog.remove();
+      resume?.();
       if(trigger.isConnected)trigger.focus({preventScroll:true});
+      if(parent)parent.scrollTop=top;
     };
     const backButton=button(header,"← "+back,leave);
     backButton.autofocus=true;

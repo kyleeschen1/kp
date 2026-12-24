@@ -5,6 +5,19 @@ import {heightOf,resume} from "./travel.ts";
 
 export type Position={move:number;travel:number;progress?:number};
 
+// A hand-held pose may be well away from the usual reading line. Save
+// that offset independently of mathematical time and of the child's scroll.
+export function suspendPose(g:Geometry,at:Position,scroll:number,viewport:number){
+  const offset=(heightOf(g,at)-scroll-g.band)/viewport;
+  const span=g.spans[at.move]!;
+  return (next:Geometry,height:number)=>{
+    const fresh=next.spans[at.move]!;
+    const travel=span===fresh?at.travel:onNewPaper(span,fresh,at.travel);
+    const position={...at,travel};
+    return {position,scroll:heightOf(next,position)-next.band-offset*height};
+  };
+}
+
 export function onNewPaper(s:Span,next:Span,travel:number){
   const {phase,progress}=stageAt(s,travel);
   if(phase==="changing"&&progress>0)

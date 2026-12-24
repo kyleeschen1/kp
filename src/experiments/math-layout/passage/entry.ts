@@ -2,7 +2,7 @@ import {KpTutorialPageScrollCoordinator} from "../../../tutorial/kp-tutorial-pag
 import {projectEquationRail} from "../../../reader/runtime/equation-rail-presentation.ts";
 import {orders} from "../course/composition.ts";
 import {workingPlan} from "./working.ts";
-import {pagePosition,onNewPaper,type Position} from "./position.ts";
+import {pagePosition,onNewPaper,suspendPose,type Position} from "./position.ts";
 import {retainedInk} from "../course/piece-ink.ts";
 import {stageAt,smooth} from "./corridor.ts";
 import {pageGeometry,type Geometry} from "./geometry.ts";
@@ -31,10 +31,11 @@ root.dataset["railRefinement"]="true";
 let geometry:Geometry;
 const paper=pagePosition();
 let last:Position|undefined;
+let suspended=false;
 
 function measure(){
   const next=pageGeometry(root,records,passages);
-  if(last&&last.travel>0&&last.travel<1){
+  if(!suspended&&last&&last.travel>0&&last.travel<1){
     const {move,travel}=last;
     paper.put(next,{...last,travel:onNewPaper(geometry.spans[move]!,next.spans[move]!,travel)});
   }
@@ -56,6 +57,7 @@ function paint({move,travel,progress:preserved}:Position){
   const progress=preserved!==undefined&&Math.abs(preserved-projected)<1e-10?preserved:projected;
   last={move,travel,progress};
   const position=(move+progress)/spans.length;
+  if(root.dataset["at"]!==String(position))inspectionState?.releaseWork();
   const offset=offsets[move]!+(offsets[move+1]!-offsets[move]!)*smooth(progress);
   underlay.style.setProperty("--position",`calc(${y-top}px + ${offset}em)`);
   underlay.style.setProperty("--visibility",String(visibility));
@@ -82,7 +84,7 @@ function paint({move,travel,progress:preserved}:Position){
 
 const coordinator=new KpTutorialPageScrollCoordinator(window,measure,projection=>{
   const active=projection.blocks.find(b=>b.ownsScroll);
-  if(active&&!nav.drag.active()){
+  if(active&&!suspended&&!nav.drag.active()){
     if(projection.scrollChanged&&!paper.owns())nav.pause();
     const at=paper.read(geometry,{move:Number(active.id),travel:active.travel});
     paint(at);
@@ -97,8 +99,24 @@ function show(at:Position,manual=false){
 }
 const nav=controls({root,rail,records,passages,geometry:()=>geometry,current:()=>last??{move:0,travel:0},show,invalidate});
 const resize=new ResizeObserver(invalidate);
-const reading=outline(root,nav,edition);
-inspection(root,plan,reading.stack,nav.pause,()=>2);
+const reading=outline(root,nav,edition,suspend);
+const inspectionState=inspection(root,plan,reading.stack,nav.pause,()=>2);
+function suspend(trigger:HTMLElement){
+  const live=root.hasAttribute("data-live");
+  const resume=live&&last?suspendPose(geometry,last,scrollY,innerHeight):undefined;
+  const anchor=trigger.getBoundingClientRect().top/innerHeight;
+  suspended=true;
+  return ()=>{
+    suspended=false;
+    if(resume&&root.hasAttribute("data-live")){
+      const {position,scroll}=resume(geometry,innerHeight);
+      window.scrollTo({top:scroll,behavior:"instant"});
+      show(position,true);
+    }else if(trigger.isConnected){
+      window.scrollBy({top:trigger.getBoundingClientRect().top-anchor*innerHeight,behavior:"instant"});
+    }
+  };
+}
 const print=matchMedia("print");
 function edition(){
   const wasLive=root.hasAttribute("data-live");

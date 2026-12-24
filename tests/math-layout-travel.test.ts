@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {span,stageAt} from "../src/experiments/math-layout/passage/corridor.ts";
+import {suspendPose} from "../src/experiments/math-layout/passage/position.ts";
 import {duration,timeOf,atTime,heightOf,atHeight,resume,writePosition,fromLink} from "../src/experiments/math-layout/passage/travel.ts";
 
 function page(width:number){
@@ -49,4 +50,18 @@ test("deep links keep holds and motion distinct at another length",()=>{
     }
   }
   assert.equal(fromLink(new URL("https://example.invalid/?at=NaN"),1,wide.spans[1]!),undefined);
+});
+test("a suspended question retains its manual offset independently of the operation and viewport size",()=>{
+  const a=page(280),b=page(950);
+  for(const offset of [-115,0,190])for(let t=0;t<duration;t+=9){
+    const current=atTime(a,t);
+    const top=heightOf(a,current)-a.band-offset;
+    const resume=suspendPose(a,current,top,900);
+    assert.deepEqual(resume(a,900).position,current);
+    assert.ok(Math.abs(resume(a,900).scroll-top)<1e-8);
+    const next=resume(b,675);
+    assert.equal(next.position.progress,current.progress);
+    assert.ok(Math.abs(heightOf(b,next.position)-next.scroll-b.band-offset*.75)<1e-8);
+    assert.ok(Math.abs(timeOf(b,next.position)-t)<1e-8);
+  }
 });
