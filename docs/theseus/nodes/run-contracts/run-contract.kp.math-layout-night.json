@@ -246,7 +246,8 @@
     {
       "id": "teacher-routes",
       "title": "Compose two prerequisite-sensitive tutorial routes",
-      "status": "planned"
+      "summary": "Compare night.html?view=teacher-routes. Switch With calculus with teacher notes open. Judge whether the shared story supports the changed question and marking guide.",
+      "status": "complete"
     },
     {
       "id": "market-inverse",

@@ -1,0 +1,26 @@
+import {expect,test} from "@playwright/test";
+import {visit,capture} from "./math-layout-study.ts";
+test("teacher routes keep the story and replace the marking guide and plot link",async({page},info)=>{
+  await visit(page,"teacher-routes");
+  const lesson=page.locator("#lesson"),link=lesson.locator("a");
+  const first=await lesson.locator("p").nth(1).innerText();
+  await expect(lesson).not.toContainText(/∫|integral|dp\/dt/);
+  await expect(link).toHaveAttribute("href","?view=impulse&vectors=1&calculus=0&at=1000");
+  await expect(page.locator("#mark")).toBeEmpty();
+  await page.locator("#exercise button").press("Enter");
+  await expect(page.locator("#mark")).toContainText("3 and 15");
+  await capture(page,info,"routes");
+  await page.locator("#audit summary").click();
+  await expect(page.locator("#defer")).toContainText("power rule");
+  await page.getByRole("button",{name:"With calculus",exact:true}).press("Space");
+  await expect(page.locator("#mark")).toBeEmpty();
+  await expect(lesson).toContainText(first);
+  await expect(page.locator("#assess")).toContainText("power rule");
+  await expect(page.locator("#question")).toContainText("exact");
+  await page.locator("#exercise button").click();
+  await expect(page.locator("#mark")).toContainText("16 N·s");
+  await capture(page,info,"routes-mobile",375);
+  await link.click();
+  await expect(page.locator(".impulse .sum math")).toContainText("∫");
+  await expect(page.locator(".impulse #value")).toContainText("(2, 6)");
+});

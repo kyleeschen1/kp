@@ -1166,11 +1166,32 @@
       "scope": "object-records",
       "checkedAt": "2026-12-24T04:59:49.224Z",
       "notes": "23 passed. Both products are identities in the typed matrix owner. The singular and sensitivity witnesses and three derived Hessians checked. Two independent transfer keys and stale-source rejection. Browser followed an exact Hessian link after fixing an ambiguous assertion. No tutor calls, registered library, or shear animation."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "teacher-routes",
+      "checkedAt": "2026-12-24T05:04:31.998Z",
+      "notes": "73 passed. Local typed inventory rejects a missing introduction and methods or assessments requiring a deferred skill. Both routes open the same vector scene at (2, 6). For the new pulse, signed rectangle bounds on the final vertical component are 5 to 17, exact 10. Checked that the final momentum really requires vector addition, answer resets, both initial plot modes are explicit and the calculus link resolves. Reviewed desktop and narrow screenshots. No learner profile, model call or course-wide restriction."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "teacher-routes",
+      "checkedAt": "2026-12-24T05:04:32.924Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"teacher routes\"",
+      "status": "passed",
+      "scope": "teacher-routes",
+      "checkedAt": "2026-12-24T05:04:33.526Z",
+      "notes": "1 passed. Local typed inventory rejects a missing introduction and methods or assessments requiring a deferred skill. Both routes open the same vector scene at (2, 6). For the new pulse, signed rectangle bounds on the final vertical component are 5 to 17, exact 10. Checked that the final momentum really requires vector addition, answer resets, both initial plot modes are explicit and the calculus link resolves. Reviewed desktop and narrow screenshots. No learner profile, model call or course-wide restriction."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "object-records. Open night.html?view=object-records. Try Verify without the optional test, inspect both products and compare the JSON with the Hessian entry. Check which prerequisite assumptions are appropriate for each purpose."
+    "summary": "teacher-routes. Compare night.html?view=teacher-routes. Switch With calculus with teacher notes open. Judge whether the shared story supports the changed question and marking guide."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

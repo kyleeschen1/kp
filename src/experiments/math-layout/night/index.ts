@@ -106,6 +106,9 @@ const studies: readonly Study[] = [
   { id: "object-records", group: "Author’s desk · Two objects", title: "What can a teacher reuse?",
     question: "Choose an object and a teaching purpose. Read the example, inspect its evidence, then open the exact material a tutor could receive.",
     open: () => import("./object-records.ts") },
+  { id: "teacher-routes", group: "Teaching · One collision", title: "What changes when the class knows calculus?",
+    question: "Keep both pushes and the same prediction. Switch the method, then compare what you can ask about a rising force.",
+    open: () => import("./teacher-routes.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;
