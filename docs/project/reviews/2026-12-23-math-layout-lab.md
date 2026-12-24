@@ -4,10 +4,10 @@ The user asked for a page of adversarial examples with KaTeX and MathJax
 comparisons. Can a small KP layout experiment place familiar notation well
 enough to make the remaining differences worth investigating?
 
-**Review the new motion.** [Start at Restore](http://127.0.0.1:8217/experiments/math-layout/#distribution)
-and follow [the second factor](#review-the-second-factor). The
-[brainstorm](#from-math-layout-to-connected-explanations) and
-[approved experiment](#where-the-second-a-comes-from) follow the original review.
+**Resume here.** [Play the accepted case](http://127.0.0.1:8217/experiments/math-layout/#distribution)
+from Restore. See [the first unattended run proposal](#a-first-unattended-run),
+[the review evidence](#review-the-second-factor) or
+[the broader brainstorm](#from-math-layout-to-connected-explanations).
 
 Use one local experiment at `/experiments/math-layout/`. A fixed set of
 notation fixtures owns the input. Derive TeX for both reference engines and
@@ -40,7 +40,9 @@ The 12 cases now have three additional static states under the numerator test.
 
 ### Review the second factor
 
-23 December 2026 · Awaiting visual judgment on this case alone.
+23 December 2026 · The author responded “perfect” to the case 01 review
+at `e5b9a9a96`. Treat this as visual acceptance of that example alone.
+The teaching effect, other examples and production use remain open.
 
 1. [Open the restored fraction](http://127.0.0.1:8217/experiments/math-layout/#distribution).
    Read the static rule beside it. Press **Play**. Which part explains
@@ -526,8 +528,8 @@ expanding a catalogue.
 ## Where the second a comes from
 
 **Approved by the author** · 23 December 2026 · One reversible extension
-to the math layout lab, through human review. This is the sole proposal
-from this discussion. The other questions above are saved for return.
+to the math layout lab, through human review. This was the first experiment
+selected from the discussion. See [the outcome](#review-the-second-factor).
 Execution belongs to `run-contract.kp.math-layout-distribution`.
 
 Can someone follow one factor into both products and find its source
@@ -595,11 +597,100 @@ reference renderers, explicit delimiter gap, production reader, native
 KaTeX compositor and existing semantic contracts. Approval covers this
 experiment only.
 
-**When the fraction is reviewed**, revisit [reading a symbol in context](#reading-a-symbol-in-context).
+**After reviewing the fraction**, revisit [reading a symbol in context](#reading-a-symbol-in-context).
 Could either $a$ open the same explanation and return to the precise
 instant? If the next decision concerns portability, use the
 [triangle and attached labels](#meaning-and-movement) as the contrasting
 case before proposing a shared mechanism. Both require separate selection.
+
+## A first unattended run
+
+**Proposed only · 23 December 2026.** The author wants substantial development
+with little supervision. Keep the [accepted motion](#review-the-second-factor)
+available throughout. Return with two things to try and one question a
+teacher can reuse. All three start from the accepted case independently.
+
+### Which x came from the sum?
+
+$$
+\frac{x}{q}(x+c)\longrightarrow\frac{x}{q}\,x+\frac{x}{q}\,c
+\qquad(q\ne0).
+$$
+
+All three occurrences of $x$ denote the same variable. The two numerators
+descend from the fraction. The $x$ beside the first fraction came from inside the sum.
+Can someone pick it out on the way back?
+
+1. **Move a whole factor (`whole-factor`).** Start here because the lab's
+   [current split](../../../src/experiments/math-layout/slot-motion.ts) moves
+   one glyph. KP already has a [checked two-thirds example](../../../src/semantic/fraction-fan-out-fixture.ts)
+   and [experience moving fractions together](../../../src/rendering/fraction-distribution-coherent-motion.ts).
+   Use those as controls. For real scalars, the [distribution checker](../../../src/semantic/structured-expression-rewrite.ts)
+   checks ordered subtrees. Supply the nonzero condition separately and
+   explicitly bind the children inside each quotient. Check all three
+   histories, reject a swapped $x$ or changed denominator, and keep each
+   bar with its numerator and denominator through reverse and seek.
+   Compare the natural endpoints in KP, KaTeX and MathJax. Judge whether
+   the fraction reads as a unit.
+2. **Ask about either a (`ask-here`).** On the original case, pause as
+   the copy crosses the plus. Select it by pointer or keyboard. Read
+   what it multiplies, then why both products need it. Return to the
+   same occurrence, frame and focus. Try the other $a$. Both share a
+   reason and have different destinations. Reuse the [prior inspection work](2026-09-29-symbolic-inspection-exemplar.md)
+   where applicable. Test selection when marks overlap, hidden copies,
+   Escape, resizing and stale references. Judge whether the explanation
+   helps without interrupting the reader's train of thought.
+3. **Reuse the distinction (`missing-factor`).** Give a teacher a checked
+   example of a reference entry and a practice prompt derived from case 01.
+   Ask whether $a(b+c)=ab+c$ always holds. It passes at $a=1$ but fails at
+   $(a,b,c)=(2,3,4)$, giving 10 instead of 14. Check that both readings
+   point to the same revision and step, the answer stays hidden until
+   requested, and a stale link fails explicitly. Deliver a testable
+   content example for review. Defer card UI, storage and scheduling.
+
+### What can proceed while the author is away
+
+Use the [development sheet](http://127.0.0.1:8217/experiments/math-layout/)
+and its retained SVG, one playback clock and structured fixtures. Keep
+each visible experiment opt-in and independently removable. Default case
+01, the native compositor, reader and public authoring contracts stay
+intact. Record any hand-authored mappings and the work a second author
+would still need. In particular, could that author change the letters
+without setting coordinates or retiming the split? Never fill a gap by
+guessing from the letters.
+
+**Before departure (`preflight`).** Confirm scope, browser access, server,
+fixtures, worktree and backup. At planning time `theseus plan run` found
+no active run, five items for triage and two older actions missing sources
+([authoring](2026-09-22-authoring-repeatability-closeout.md) and
+[polynomial extraction](2026-10-06-polynomial-matrix.md)). The generic
+`theseus plan checks quick` and `standard` profiles failed. They also
+flagged 15 missing file targets and size and import issues. After approval,
+verify the original records, repair substantiated source links through
+the CLI and recheck readiness. Preserve pauses and review decisions.
+Surface any remaining mandatory blockers before relying on an unattended
+session. No global cleanup or rule changes are proposed.
+
+Propose **up to eight hours, including a final 90 minutes for verification
+and handoff**. Completion time is uncertain. After approval, take the
+three items in order where possible. Save each visual candidate for
+review. Keep its dependent work on hold and continue independent work.
+The only optional fallback (`root-report`) is a bounded
+report on [case 02's indexed radical](http://127.0.0.1:8217/experiments/math-layout/?guides=1#radical)
+if required work stalls. Compare roof, index and baseline across both
+styles against the existing references. Leave the rendering unchanged.
+Stop early when the required candidates are ready or eligible work runs out.
+
+Limit repairs to demonstrated blockers within these examples. No
+publication, paid calls, new services or background jobs. Pair each
+change with its checks in a separate reversible commit. Run
+`npm run test:math-layout` and `npm run typecheck:math-layout` plus the
+affected semantic tests. For both visual candidates use `npm run visual:math-layout`
+on desktop and phone, including reduced motion. Recheck the original and
+any parked work after shared edits. Validate the combined changes, record
+evidence in Theseus and verify the branch backup. Return one review with
+links, questions and unfinished work. Only promote or extend a treatment
+after its own review and separate approval.
 
 [teaching-roadmap]: https://github.com/kyleeschen1/kp/blob/64a98469f2c6945c1c4d447684d04fc5daf1ce51/docs/project/roadmap.md#recommended-next
 [charter]: https://github.com/kyleeschen1/kp/blob/64a98469f2c6945c1c4d447684d04fc5daf1ce51/docs/project/strategy.md#how-we-teach
