@@ -28,7 +28,7 @@ function collection():Proof{
         explain:"Multiplying by 1 leaves the sum unchanged. Keep the excluded value with this answer even after its symbol disappears."}
     ],moves:[
       {ms:distributionMs,backward:true,distribution:{grouping:["open","close"]},copy:{[names.right]:names.left},collect:{open:"first",close:"second"}},
-      {ms:splitMs},
+      {ms:splitMs,release:{rule:"bar",carry:["open","first","add","second","close"]}},
       {ms:splitMs,collect:{[names.left]:"unit",[names.below]:"unit",bar:"unit"},split:{unit:"bar"}},
       {ms:splitMs,collect:{unit:"first",open:"first",close:"second"}}
     ]};

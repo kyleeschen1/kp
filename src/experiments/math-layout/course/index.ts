@@ -1,9 +1,10 @@
 import "../night/night.css";
 import "./course.css";
 import { LayoutGap } from "../layout-values.ts";
+import {studies} from "../studies/index.ts";
 
 type Reading = { pause?(): void; dispose(): void };
-type Lesson = {
+export type Lesson = {
   id: string; area: string; title: string; question: string;
   open(): Promise<{ mount(root: HTMLElement): Reading }>;
 };
@@ -83,7 +84,8 @@ const lessons: readonly Lesson[] = [
     open:()=>import("./integral.ts") },
   { id:"area", area:"Calculus", title:"Why is the derivative a height?",
     question:"Move b to change the shaded area. Then keep b still and follow the thin strip at the right edge.",
-    open:()=>import("./area.ts") }
+    open:()=>import("./area.ts") },
+  ...studies
 ];
 
 const host = document.querySelector<HTMLElement>("#course")!;

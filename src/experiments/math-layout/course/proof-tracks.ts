@@ -1,6 +1,7 @@
 import type { Notation as N } from "../cases.ts";
 import { branch,type FactorBranch } from "../slot-sample.ts";
 import { LayoutGap } from "../layout-values.ts";
+import type {Release} from "./release.ts";
 import { sampleKpLessonCanonicalDistributionMotion } from "../../../animation/distribution-motion-profile.ts";
 
 export const part = (id:string, notation:N):N => ({part:id,notation});
@@ -17,6 +18,7 @@ export type Change = {
   backward?:boolean;
   distribution?:{grouping:readonly string[]};
   openAround?: string; lowerAfterReflow?: string;
+  release?:Release;
 };
 export type ProofStep = {
   name:string; notation:N; reading:string; explain:string;

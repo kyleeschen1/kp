@@ -178,11 +178,32 @@
       "scope": "outline",
       "checkedAt": "2026-12-24T11:02:13.672Z",
       "notes": "The outline opens folded work. Detail, motion and pace change independently. Two nested explanations preserve the parent pose, child slider and keyboard focus after font changes. List and print keep their equations. Reviewed desktop and phone, repeated all three outline cases three times."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'painted rule|follow both factors|factor.*case 01'",
+      "status": "passed",
+      "scope": "clearance",
+      "checkedAt": "2026-12-24T11:06:30.562Z",
+      "notes": "The real Factor proof now separates horizontal release and descent. The painted path check witnessed control contact and none on the repaired positions. On 1001 samples per case the original minimum clearance is 0.101 em versus −0.405 em. Four stacked fractions retained 0.118 em where a fixed delay gave −0.043 em. Wide bars stay fixed. Tall comparison switches optical glyphs within fitted bounds."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "clearance",
+      "checkedAt": "2026-12-24T11:06:31.849Z",
+      "notes": "The real Factor proof now separates horizontal release and descent. The painted path check witnessed control contact and none on the repaired positions. On 1001 samples per case the original minimum clearance is 0.101 em versus −0.405 em. Four stacked fractions retained 0.118 em where a fixed delay gave −0.043 em. Wide bars stay fixed. Tall comparison switches optical glyphs within fitted bounds."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "clearance",
+      "checkedAt": "2026-12-24T11:06:32.551Z",
+      "notes": "The real Factor proof now separates horizontal release and descent. The painted path check witnessed control contact and none on the repaired positions. On 1001 samples per case the original minimum clearance is 0.101 em versus −0.405 em. Four stacked fractions retained 0.118 em where a fixed delay gave −0.043 em. Wide bars stay fixed. Tall comparison switches optical glyphs within fitted bounds."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "The outline opens folded work. Detail, motion and pace change independently. Two nested explanations preserve the parent pose, child slider and keyboard focus after font changes. List and print keep their equations. Reviewed desktop and phone, repeated all three outline cases three times."
+    "summary": "The real Factor proof now separates horizontal release and descent. The painted path check witnessed control contact and none on the repaired positions. On 1001 samples per case the original minimum clearance is 0.101 em versus −0.405 em. Four stacked fractions retained 0.118 em where a fixed delay gave −0.043 em. Wide bars stay fixed. Tall comparison switches optical glyphs within fitted bounds."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"
