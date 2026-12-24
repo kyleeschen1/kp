@@ -1,0 +1,11 @@
+.loss-controls { display:grid; gap:16px; grid-template-columns: minmax(175px,auto) 1fr auto; align-items:center; margin:14px 0; font-size:var(--label); }
+.loss-reading h2 { margin-bottom:8px; }
+.loss-reading .pairing { margin-block:20px; }
+.loss-reading .pairing p { margin:9px 0; }
+.loss-reading .lesson-note { margin-inline:0; }
+#budget { height:12px; display:flex; flex-wrap:nowrap; background:var(--rule); margin:18px 0; overflow:hidden; }
+#budget span:first-child { background:var(--accent); }
+#budget span+span { background:var(--relation); }
+@media(max-width:820px) {
+ .loss-controls { grid-template-columns:minmax(0,1fr); gap:8px; }
+}

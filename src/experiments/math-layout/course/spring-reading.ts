@@ -6,8 +6,7 @@ import type { Instant } from "./orbit.ts";
 import type { Run } from "./spring-run.ts";
 import "./spring-reading.css";
 
-export function springReading(lab:HTMLElement,search:URLSearchParams,signal:AbortSignal,commit:()=>void){
-  const panel=lab.querySelector<HTMLElement>("#teaching")!;
+export function levelSwitch(lab:HTMLElement,search:URLSearchParams){
   const top=document.createElement("div");
   top.className="controls level-switch";
   top.innerHTML=`<label>Background <select id="level"></select></label>
@@ -16,6 +15,12 @@ export function springReading(lab:HTMLElement,search:URLSearchParams,signal:Abor
   const selector=top.querySelector("select")!;
   for(const [id,spec] of Object.entries(levels))selector.add(new Option(spec.name,id));
   selector.value=levelFrom(search.get("level"));
+  return selector;
+}
+
+export function springReading(lab:HTMLElement,search:URLSearchParams,signal:AbortSignal,commit:()=>void){
+  const panel=lab.querySelector<HTMLElement>("#teaching")!;
+  const selector=levelSwitch(lab,search);
   panel.innerHTML=`<h2>One horizontal spring</h2>
     <p>Measure from the relaxed position. Assume an ideal spring on a frictionless track with no outside push after release.</p>
     <div class="notation-help">

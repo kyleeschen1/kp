@@ -234,11 +234,32 @@
       "scope": "levels",
       "checkedAt": "2026-12-24T06:13:42.098Z",
       "notes": "2 passed. Checked all five numerical relations against time samples and differentiated the free solution with the shared expression API for 1002 samples. Browser changes background and role, restores link and preserves every graph. First encounter omits formal math. Engineering currently shares the equation reading until the coupled experiment."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "loss",
+      "checkedAt": "2026-12-24T06:16:22.882Z",
+      "notes": "96 passed. Checked both sides within 1e-11 of critical damping, exact undamped and repeated root limits, 41979 force and power samples across parameter extremes, shared-clock replay and route preservation."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "loss",
+      "checkedAt": "2026-12-24T06:16:23.928Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"compare weak|same release and time|one clock connects\"",
+      "status": "passed",
+      "scope": "loss",
+      "checkedAt": "2026-12-24T06:16:24.665Z",
+      "notes": "3 passed. Checked both sides within 1e-11 of critical damping, exact undamped and repeated root limits, 41979 force and power samples across parameter extremes, shared-clock replay and route preservation."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "levels. Try course.html?view=spring&level=equation&role=x&at=341 and switch to First encounter. The diagrams preserve the same sample while roles, prerequisites and equations change. Choose v subscript zero under Inspect."
+    "summary": "loss. Compare Light, Critical and Heavy on course.html?view=loss&level=equation&at=250. The instant and release stay pinned. Distinguish the slow tail for release from rest from a pushed crossing. Judge the force and energy explanation."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

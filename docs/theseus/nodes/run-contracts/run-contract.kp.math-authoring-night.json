@@ -84,7 +84,8 @@
     {
       "id": "loss",
       "title": "Separate drag from spring force",
-      "status": "planned"
+      "summary": "Compare Light, Critical and Heavy on course.html?view=loss&level=equation&at=250. The instant and release stay pinned. Distinguish the slow tail for release from rest from a pushed crossing. Judge the force and energy explanation.",
+      "status": "complete"
     },
     {
       "id": "drive",
