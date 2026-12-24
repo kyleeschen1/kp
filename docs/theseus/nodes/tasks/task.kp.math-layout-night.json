@@ -984,11 +984,32 @@
       "scope": "books",
       "checkedAt": "2026-12-24T04:34:29.037Z",
       "notes": "23 passed. Two local readings, no external books. Checked typed matrix products, 12 round trips, incompatible source, edition and entry, both directions, restored keyboard focus and a novel nonsymmetric equal-total counterexample. Corrected scalar-value annotation and stale-edition test before the passing rerun."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "residuals",
+      "checkedAt": "2026-12-24T04:37:20.605Z",
+      "notes": "59 passed. Three exact fits and a changed response share four prerequisite readings. KP derivatives verify stationarity. Transfer uses two orthogonal columns, checks two representations after duplication, removes worked content and restores the original selection. Limited to the small integer fixtures, no general solver."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "residuals",
+      "checkedAt": "2026-12-24T04:37:21.539Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"residual routes\"",
+      "status": "passed",
+      "scope": "residuals",
+      "checkedAt": "2026-12-24T04:37:22.077Z",
+      "notes": "1 passed. Three exact fits and a changed response share four prerequisite readings. KP derivatives verify stationarity. Transfer uses two orthogonal columns, checks two representations after duplication, removes worked content and restores the original selection. Limited to the small integer fixtures, no general solver."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "books. Try night.html?view=books&cell=21. Follow the lower-left entry to the variance coefficient, select the other contribution and return. Decide whether the two reading orders and original notation are easy to recover."
+    "summary": "residuals. In night.html?view=residuals select Geometry, change the last observation to 5, then try two columns without hints. Check whether the held-out design distinguishes a constant in the span from an explicit intercept."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

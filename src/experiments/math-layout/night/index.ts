@@ -88,6 +88,9 @@ const studies: readonly Study[] = [
   { id: "books", group: "Two books · A quadratic form", title: "Where does the 2 come from?",
     question: "Choose either off-diagonal entry. Follow it into a book that starts with variance, unfold the middle term and return to the exact entry you chose.",
     open: () => import("./books.ts") },
+  { id: "residuals", group: "Statistics · Least squares", title: "Must the residuals sum to zero?",
+    question: "Compare three ordinary least-squares fits. Change one observation, then try a different design without the worked examples.",
+    open: () => import("./residuals.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

@@ -204,7 +204,8 @@
     {
       "id": "residuals",
       "title": "Check projection, violation and coincidence",
-      "status": "planned"
+      "summary": "In night.html?view=residuals select Geometry, change the last observation to 5, then try two columns without hints. Check whether the held-out design distinguishes a constant in the span from an explicit intercept.",
+      "status": "complete"
     },
     {
       "id": "noise",
