@@ -1,0 +1,11 @@
+.exchange { padding-top:20px; border-top:1px solid var(--rule); }
+.exchange textarea { font: .928rem/1.5 ui-monospace,monospace; width:100%; margin:12px 0; border:1px solid var(--rule); resize:vertical; padding:12px; background:var(--surface); color:var(--ink); }
+.exchange textarea[aria-invalid=true] { border-color:var(--accent); }
+.exchange #parse-status { min-height:3.25em; font-size:var(--label); color:var(--muted); }
+.exchange :has(>textarea[aria-invalid=true]) #parse-status { color:var(--accent); }
+.exchange p { margin:12px 0; }
+.exchange ol { padding-inline-start:22px; font-size:var(--label); line-height:1.86; }
+.exchange li { overflow-wrap:anywhere; }
+.exchange a, .study-tools { font-size:var(--label); }
+.exchange #destinations,.study-tools { gap:10px 24px; }
+.study-tools { margin-bottom:18px; }

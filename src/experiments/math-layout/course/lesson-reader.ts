@@ -76,7 +76,7 @@ export function readBook(host:HTMLElement,book:LessonBook,first=0){
     link.href="./course.html?"+state;
   }
   show(first);
-  const clock=timeline(at(".page-time"),{id:"spring.lesson",initial:book.at/1000,
+  const clock=timeline(at(".page-time"),{id:"spring.lesson",initial:book.at/1000,readQuery:false,
     durationMs:book.horizon*1000,continuousTime:true,label:"Seconds after release",
     stops:[0,1,2,3,4].map(i=>i*book.horizon/4+" s"),reading:beat=>"t = "+(beat*book.horizon/4).toFixed(3)+" s",paint});
   return {pause:clock.pause,dispose(){controller.abort();clock.dispose();}};

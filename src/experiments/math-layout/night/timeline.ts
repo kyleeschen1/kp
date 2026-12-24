@@ -5,9 +5,9 @@ import "./timeline.css";
 type Transport = Parameters<typeof mountTransport>[1];
 
 export function timeline(container: HTMLElement, options: Omit<Transport, "initial"> & {
-  label: string; initial?: number;
+  label: string; initial?: number; readQuery?: boolean;
 }) {
-  const raw = new URLSearchParams(location.search).get("at");
+  const raw = options.readQuery === false ? null : new URLSearchParams(location.search).get("at");
   if (raw !== null && (!/^\d{1,4}$/.test(raw) || Number(raw) > 1000))
     throw new LayoutGap("at", "Use a position from 0 to 1000.");
   const panel = document.createElement("div");

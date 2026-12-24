@@ -114,7 +114,8 @@
     {
       "id": "share",
       "title": "Exchange a checked lesson",
-      "status": "planned"
+      "summary": "Review course.html?view=share. Change startM and at, check and preview, then open both student links. Remove a prerequisite and check the retained preview.",
+      "status": "complete"
     },
     {
       "id": "math-face",

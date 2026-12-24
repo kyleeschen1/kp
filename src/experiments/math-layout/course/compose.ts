@@ -1,6 +1,7 @@
 import { LayoutGap } from "../layout-values.ts";
 import { levelFrom,levels,skills } from "./levels.ts";
 import { allSteps,cards,checkLesson,objectives,required,shift,stepFor,suggested,type LessonSource,type Step } from "./lesson.ts";
+import { fromFragment,packetLink } from "./lesson-packet.ts";
 import { bookFrom } from "./lesson-pages.ts";
 import { readBook } from "./lesson-reader.ts";
 import "./compose.css";
@@ -25,6 +26,7 @@ export function composer(host:HTMLElement,initial:LessonSource,onChecked?:(sourc
     <div class="controls">
       <select aria-label="Additional explanation" id="extra"></select>
       <button id="include">Add step</button><button id="undo-invalid">Restore valid lesson</button>
+      <a id="source-link" class="note">Source and student links</a>
     </div>
     <p role="status" id="check"></p>
     <div id="preview"></div>`;
@@ -75,6 +77,7 @@ export function composer(host:HTMLElement,initial:LessonSource,onChecked?:(sourc
       const first=focus?Math.max(0,next.steps.indexOf(focus)):0;
       reading=readBook(at("#preview"),book,first);
       plan=checked;
+      at("#source-link").setAttribute("href",packetLink(plan,"share"));
       check.textContent=checked.steps.length+(checked.steps.length===1?" step":" steps")+" · All prerequisites are present. Preview the sequence below.";
       check.dataset["state"]="valid";restore.hidden=true;
       onChecked?.(plan);
@@ -113,7 +116,7 @@ export function composer(host:HTMLElement,initial:LessonSource,onChecked?:(sourc
 
 export function mount(root:HTMLElement) {
   const search=new URLSearchParams(location.search);
-  const initial=suggested(stepFor(search.get("goal")??"solution"),levelFrom(search.get("level")??"equation"));
+  const initial=location.hash?fromFragment(location.hash):suggested(stepFor(search.get("goal")??"solution"),levelFrom(search.get("level")??"equation"));
   const host=document.createElement("div");root.append(host);
   return composer(host,initial);
 }

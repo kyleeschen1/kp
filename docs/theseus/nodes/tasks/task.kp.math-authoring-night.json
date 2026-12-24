@@ -353,11 +353,32 @@
       "scope": "spring-practice",
       "checkedAt": "2026-12-24T06:31:09.131Z",
       "notes": "2 passed. Each eligible goal and background has one visible key across nonzero, pushed and limiting cases. Every transfer changes the natural frequency. Scoped reruns passed after fixing the rate explanation. The answer, plot and evidence stay unmounted until submission. This tests mechanics, not learning outcomes."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "share",
+      "checkedAt": "2026-12-24T06:33:39.109Z",
+      "notes": "107 passed. Source, experiment links, numeric projections and prediction keys round trip. A 189-byte coupled lesson reopened at 3.496 s on a fresh page. Invalid units, keys, duplicates, conflicting routes and malformed links produce repairs. The reader and source are local, no hosted share service."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "share",
+      "checkedAt": "2026-12-24T06:33:39.882Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"carry an edited|malformed student|predict before|compose a checked|isolate the two modes\"",
+      "status": "passed",
+      "scope": "share",
+      "checkedAt": "2026-12-24T06:33:40.440Z",
+      "notes": "5 passed. Source, experiment links, numeric projections and prediction keys round trip. A 189-byte coupled lesson reopened at 3.496 s on a fresh page. Invalid units, keys, duplicates, conflicting routes and malformed links produce repairs. The reader and source are local, no hosted share service."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "spring-practice. Review course.html?view=spring-practice&level=observe. Pick Right, check, try the new release and compare the pull. Switch to Engineering for the pair."
+    "summary": "share. Review course.html?view=share. Change startM and at, check and preview, then open both student links. Remove a prerequisite and check the retained preview."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"
