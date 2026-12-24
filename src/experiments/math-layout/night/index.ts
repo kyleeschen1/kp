@@ -73,6 +73,9 @@ const studies: readonly Study[] = [
   { id: "impulse", group: "Mechanics · One event, four readings", title: "What happens after the first second?",
     question: "A body of constant mass starts at rest. Read the shaded area, then switch from horizontal momentum to both directions without changing time.",
     open: () => import("./impulse.ts") },
+  { id: "spectrum", group: "Fourier · Four samples", title: "Can different signals look the same?",
+    question: "Track one frequency bin through four signed contributions. Switch between A and B at the same sample, then try the constant signal C.",
+    open: () => import("./spectrum.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

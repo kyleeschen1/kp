@@ -174,7 +174,8 @@
     {
       "id": "spectrum",
       "title": "Accumulate one frequency from four samples",
-      "status": "planned"
+      "summary": "Review night.html?view=spectrum&at=1000. Choose B at k = 1 and compare both phases. Try C to close the sum at zero.",
+      "status": "complete"
     },
     {
       "id": "curvature",

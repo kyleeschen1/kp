@@ -837,11 +837,32 @@
       "scope": "impulse",
       "checkedAt": "2026-12-24T04:14:51.029Z",
       "notes": "1 passed. Original two net-force intervals, fixed mass and initial rest. The x projection omits the unobserved component, independent of the choice of calculus. Matched t = 1 and 3, subdivisions, switches, zero arrow, phone, reverse, keyboard and disposal."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "spectrum",
+      "checkedAt": "2026-12-24T04:17:37.594Z",
+      "notes": "49 passed. Unnormalized four-sample negative-exponent transform checked for all 12 bins, including independent sine and cosine values, continuous adjacent samples, zero phase handling, sign, cancellation and transfer across groups. Browser verified the pinned comparison, interruption, direct seek, keyboard, phone and disposal."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "spectrum",
+      "checkedAt": "2026-12-24T04:17:38.494Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"four samples show\"",
+      "status": "passed",
+      "scope": "spectrum",
+      "checkedAt": "2026-12-24T04:17:39.078Z",
+      "notes": "1 passed. Unnormalized four-sample negative-exponent transform checked for all 12 bins, including independent sine and cosine values, continuous adjacent samples, zero phase handling, sign, cancellation and transfer across groups. Browser verified the pinned comparison, interruption, direct seek, keyboard, phone and disposal."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "impulse. Review night.html?view=impulse&at=1000. Switch to Both components, Subdivide, then Integrate. Judge whether the unchanged horizontal reading and different prerequisite are clear."
+    "summary": "spectrum. Review night.html?view=spectrum&at=1000. Choose B at k = 1 and compare both phases. Try C to close the sum at zero."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
