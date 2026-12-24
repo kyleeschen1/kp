@@ -4,7 +4,7 @@
 .slot-view :is([data-role="factor"],[data-role="copy"]) { fill: var(--accent); }
 .slot-view input { display: block; width: calc(80% + 16px); margin: auto; }
 .slot-view .stops { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
-.slot-view .stops button { color: var(--muted); background: transparent; font-size: 13px; border: none; padding: 4px 0 10px; }
+.slot-view .stops button { color: var(--muted); background: transparent; font-size: var(--label); border: none; padding: 4px 0 10px; }
 .slot-view .stops button[aria-pressed=true], .slot-view .stops button:hover {
   color: var(--teal); text-decoration: underline; text-underline-offset: 4px;
 }
@@ -16,5 +16,5 @@
   .playback .reading { width: 100%; margin: 0; text-align: center; justify-content: center; min-height: 1.5em; }
 }
 @media(max-width: 410px) {
-  .slot-view .stops button { font-size: 12px; }
+  .slot-view .stops button { font-size: .875rem; }
 }

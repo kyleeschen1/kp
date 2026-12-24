@@ -15,7 +15,7 @@
 .plot .point { position: absolute; transform: translate(-50%,-50%); width: 32px; height: 32px; border-radius: 50%;
   border: none; padding: 0; background: transparent; display: grid; place-items: center; }
 .plot .point::before { content: ""; display: block; width: 10px; height: 10px; border-radius: 50%;
-  border: 2px solid var(--teal); background: var(--surface); }
+  border: 2px solid var(--ink); background: var(--surface); }
 .plot .point:hover::before, .plot .point[aria-pressed=true]::before {
   width: 14px; height: 14px; background: var(--accent); border: 2px solid var(--surface); outline: 2px solid var(--accent);
 }
@@ -27,7 +27,7 @@
 .linked tbody tr.chosen { background: var(--warm); color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
 .linked tbody button { min-width: 60px; background: transparent; border: 0; font-size: 16px; color: inherit; }
 .linked caption { caption-side: bottom; color: var(--muted); font-size: 14px; text-align: left; padding-top: 10px; }
-.observation { margin-top: 18px; padding: 12px 18px; border-left: 3px solid var(--teal); background: var(--tint); text-wrap: pretty; }
+.observation { margin-top: 18px; padding: 12px 0; border-top: 1px solid var(--rule); text-wrap: pretty; }
 @media (max-width: 820px) {
   .linked .change-c { grid-template-columns: 70px 1fr auto; gap: 7px; margin: 10px 0; }
   .linked .panel { padding: 14px; }

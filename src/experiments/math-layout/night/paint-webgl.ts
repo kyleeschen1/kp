@@ -30,14 +30,14 @@ export function openCamera(host:HTMLElement,pick:Pick,lost:()=>void){
       turn:createGraph3DWebGLCamera(graph,cameraAt("turn")),
       edge:createGraph3DWebGLCamera(graph,cameraAt("edge"))
     };
-    const bar=new Mesh(new BoxGeometry(1,thickness,thickness),new MeshBasicMaterial({color:0x809392}));
+    const bar=new Mesh(new BoxGeometry(1,thickness,thickness),new MeshBasicMaterial({color:0x84868d}));
     cleanup.push(()=>{bar.geometry.dispose();bar.material.dispose();});
     scene.add(bar);
     const sphere=new SphereGeometry(radius,48,32);
     cleanup.push(()=>sphere.dispose());
     host.replaceChildren(canvas);
     const layers=roles.map((role,i)=>{
-      const material=new MeshBasicMaterial({color:i?0xb44726:0x0b605b,transparent:true});
+      const material=new MeshBasicMaterial({color:i?0xb44726:0x205a92,transparent:true});
       cleanup.push(()=>material.dispose());
       const dot=new Mesh(sphere,material);
       scene.add(dot);

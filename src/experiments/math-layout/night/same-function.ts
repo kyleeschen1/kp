@@ -10,20 +10,20 @@ const y = (value: number) => 18 + (14 - value) * 14;
 const width = 460, height = 298;
 function graph(container: HTMLElement) {
   const axes = svg(container, "svg", { viewBox: "0 0 " + width + " " + height, "aria-hidden": "true" });
-  const grid = svg(axes, "g", { stroke: "var(--rule)" });
+  const grid = svg(axes, "g", { stroke: "var(--axis)", "stroke-width":1.5 });
   for (let level = -4; level <= 14; level += 2) {
-    svg(grid, "line", { x1: x(-2), x2: x(3), y1: y(level), y2: y(level) });
+    svg(grid, "line", { x1: x(-2), x2: x(-2) + 4, y1: y(level), y2: y(level) });
     svg(axes, "text", { x: 31, y: y(level) + 5, "text-anchor": "end" }, number(level));
   }
   for (let b = -2; b <= 3; b++) {
-    svg(grid, "line", { x1: x(b), x2: x(b), y1: y(-4), y2: y(14) });
+    svg(grid, "line", { x1: x(b), x2: x(b), y1: y(-4), y2: y(-4) - 4 });
     svg(axes, "text", { x: x(b), y: y(-4) + 22, "text-anchor": "middle" }, number(b));
   }
-  svg(axes, "path", { d: `M${x(-2)} ${y(0)}H${x(3)}M${x(0)} ${y(14)}V${y(-4)}`, stroke: "currentColor" });
+  svg(axes, "path", { d: `M${x(-2)} ${y(0)}H${x(3)}M${x(0)} ${y(14)}V${y(-4)}`, stroke: "var(--axis)", "stroke-width":1.5, fill:"none" });
   svg(axes, "text", { x: x(3) + 12, y: y(0) + 5, "font-style": "italic" }, "b");
   svg(axes, "text", { x: x(0) + 10, y: y(14) - 4, "font-style": "italic" }, "y");
-  const guide = svg(axes, "path", { stroke: "var(--accent)", "stroke-dasharray": "4 4", fill: "none" });
-  const line = svg(axes, "line", { x1: x(-2), x2: x(3), stroke: "var(--teal)", "stroke-width": 3 });
+  const guide = svg(axes, "path", { stroke: "var(--accent)", "stroke-dasharray": "5 4", "stroke-width":2.5, fill: "none" });
+  const line = svg(axes, "line", { x1: x(-2), x2: x(3), stroke: "var(--ink)", "stroke-width": 4, "stroke-linecap":"round" });
   return { guide, line };
 }
 

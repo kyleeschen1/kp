@@ -54,7 +54,8 @@
     {
       "id": "reading",
       "title": "Bring back the solve and FTC reading style",
-      "status": "planned"
+      "summary": "Read night.html?view=same-function before and after editing c. Compare whole-factor at 510, 650 and settlement. Dark curves, warm guides, restrained labels and quieter surfaces stay lab-only. Judge the existing launch overlap separately.",
+      "status": "complete"
     },
     {
       "id": "recognition",

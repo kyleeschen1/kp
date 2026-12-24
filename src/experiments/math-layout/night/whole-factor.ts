@@ -1,3 +1,4 @@
+import { distributionMs } from "../lesson-time.ts";
 import "katex/dist/katex.css";
 import { draw } from "../ink.ts";
 import { button, svg } from "./dom.ts";
@@ -85,7 +86,7 @@ export function mount(root: HTMLElement) {
 
   choose(selection);
   const player = timeline(at(".slider"), {
-    id: "whole-fraction", label: "Distribute the quotient", durationMs: 2700,
+    id: "whole-fraction", label: "Distribute the quotient", durationMs: distributionMs,
     stops: ["Grouped", "Distributed"],
     reading: beat => beat === 0 ? "One quotient multiplies the sum." :
       beat === 1 ? "Three x’s, two different roles." : "Follow the whole quotient.",

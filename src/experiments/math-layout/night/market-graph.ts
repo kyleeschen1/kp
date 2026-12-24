@@ -11,7 +11,7 @@ const pos=(Q:number,P:number)=>`translate(${X(Q)} ${Y(P)})`;
 
 export function marketGraph(host:HTMLElement) {
   const graph=svg(host,"svg",{viewBox:"0 0 474 307","aria-hidden":"true"});
-  const guide=svg(graph,"g",{stroke:"var(--rule)"});
+  const guide=svg(graph,"g",{stroke:"var(--rule)",opacity:.3});
   const labels=svg(graph,"g",{class:"tick","font-size":14,fill:"var(--muted)"});
   for(let i=0;i<=18;i+=3){
     svg(guide,"line",{x1:X(i),y1:Y(0),x2:X(i),y2:Y(18)});
@@ -21,15 +21,15 @@ export function marketGraph(host:HTMLElement) {
   }
   svg(labels,"text",{x:8,y:14},"Price");
   svg(labels,"text",{x:X(18),y:302,"text-anchor":"end"},"Market quantity");
-  svg(graph,"path",{d:`M${X(0)} ${Y(18)}V${Y(0)}H${X(18)}`,fill:"none",stroke:"var(--ink)"});
-  const line=(stroke:string)=>svg(graph,"line",{"stroke-width":2.6,stroke});
-  const demand=line("var(--teal)"),cost=line("var(--ink)"),revenue=line("var(--accent)");
+  svg(graph,"path",{d:`M${X(0)} ${Y(18)}V${Y(0)}H${X(18)}`,fill:"none",stroke:"var(--axis)","stroke-width":1.5});
+  const line=(stroke:string)=>svg(graph,"line",{"stroke-width":3.5,stroke,"stroke-linecap":"round"});
+  const demand=line("var(--ink)"),cost=line("var(--relation)"),revenue=line("var(--accent)");
   const tag=(text:string,fill:string)=>svg(graph,"text",{fill,class:"market-tag"},text);
-  const demandName=tag("Demand","var(--teal)"),costName=tag("MC","var(--ink)"),mr=tag("MR","var(--accent)");
-  const cursor=svg(graph,"path",{stroke:"var(--teal)",fill:"none","stroke-width":1.7,"stroke-dasharray":"5 4"});
+  const demandName=tag("Demand","var(--ink)"),costName=tag("MC","var(--relation)"),mr=tag("MR","var(--accent)");
+  const cursor=svg(graph,"path",{stroke:"var(--accent)",fill:"none","stroke-width":2.5,"stroke-dasharray":"5 4"});
   const opt=svg(graph,"circle",{r:4,fill:"var(--accent)"});
   const paired=svg(graph,"circle",{r:7,"data-pin":"other",stroke:"var(--accent)",fill:"var(--surface)","stroke-width":3});
-  const marker=svg(graph,"circle",{r:7,"data-point":"current",stroke:"var(--surface)",fill:"var(--teal)","stroke-width":2});
+  const marker=svg(graph,"circle",{r:7,"data-point":"current",stroke:"var(--surface)",fill:"var(--accent)","stroke-width":2});
   function plot(line:SVGLineElement,q1:number,p1:number,q2:number,p2:number){
     for(const [key,value] of Object.entries({x1:X(q1),y1:Y(p1),x2:X(q2),y2:Y(p2)}))
       line.setAttribute(key,String(value));

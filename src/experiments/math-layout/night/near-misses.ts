@@ -1,4 +1,5 @@
 import "katex/dist/katex.css";
+import { splitMs } from "../lesson-time.ts";
 import { button } from "./dom.ts";
 import { numerators, predict, separate, transfer, type Split } from "./substitution.ts";
 import { alignment } from "./substitution-ink.ts";
@@ -107,7 +108,7 @@ export function mount(root: HTMLElement) {
   }
   redraw();
   const player = timeline(at(".transport"), {
-    id:"compare-numerators",label:"Align and integrate", durationMs:2900,
+    id:"compare-numerators",label:"Align and integrate", durationMs:2*splitMs,
     stops:["Expand N","Align q′","Integrate"],
     reading: beat => beat === 0 ? "Write N as a sum." : beat <= 1 ? "Compare with the pinned row." :
       "Integrate each part over q.",

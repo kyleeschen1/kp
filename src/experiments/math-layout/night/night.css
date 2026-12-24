@@ -1,60 +1,39 @@
-:root {
-  --ink: #172e30;
-  --muted: #526565;
-  --paper: #f8f8f3;
-  --surface: #fffefa;
-  --rule: #cbd6cf;
-  --teal: #08655e;
-  --tint: #e1efea;
-  --accent: #ad3c20;
-  --warm: #faebe0;
-  --focus: #166ca4;
-  background: var(--paper);
-  color: var(--ink);
-  font: 16px/1.5 system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  accent-color: var(--teal);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #e9f2ee; --muted: #b5c7c5; --paper: #102124; --surface: #162d30;
-    --rule: #405a59; --teal: #84dbca; --tint: #1b4440; --accent: #ffaa83;
-    --warm: #4a3027; --focus: #91c8fd;
-  }
-}
+@import "../reading.css";
+
+/* Preserve the existing study adapter name while the page supplies its ink. */
+:root { --teal: var(--relation); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body, p, h1, h2, h3, figure { margin: 0; }
 main { width: min(1110px, calc(100% - 72px)); margin: auto; padding-bottom: 50px; }
-nav, footer { display: flex; align-items: baseline; gap: 24px; font-size: 14px; }
+nav, footer { display: flex; align-items: baseline; gap: 24px; font-size: var(--label); }
 nav { padding-block: 24px 18px; border-bottom: 1px solid var(--rule); }
-.brand { margin-right: auto; font: bold 20px Georgia, serif; letter-spacing: -.03em; }
+.brand { margin-right: auto; font: 600 1rem var(--body); letter-spacing: -.015em; color: var(--ink); }
 a, summary { cursor: pointer; color: var(--teal); text-underline-offset: .2em; }
 nav a, .index a { text-decoration: none; }
 nav a:hover, .index a:hover strong { text-decoration: underline; }
-header { margin: clamp(20px, 4vw, 44px) 0 28px; }
-.eyebrow { font-size: 11px; font-weight: 680; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
-h1, h2, h3, .index strong { font-family: Georgia, serif; line-height: 1.12; font-weight: 500; text-wrap: balance; }
-h1 { margin: 6px 0 12px; font-size: clamp(34px, 5vw, 58px); letter-spacing: -.042em; }
-h2, .index strong { font-size: clamp(24px, 3vw, 30px); letter-spacing: -.025em; }
-h3 { font-size: 21px; }
-.lead { font-size: clamp(16px, 1vw + 6px, 18px); text-wrap: pretty; color: var(--muted); }
-small, .note, footer { font-size: 14px; color: var(--muted); text-wrap: pretty; }
-footer { border-top: 1px solid var(--rule); margin-top: 36px; padding-top: 16px; justify-content: space-between; }
-.index a { display: grid; grid-template-columns: 1fr 2fr 2.2fr; align-items: center; gap: 24px; padding-block: 24px; border-top: 1px solid var(--rule); color: var(--ink); }
-.index a span:last-child { color: var(--muted); font-size: 15px; }
-button, select, input { font: inherit; accent-color: var(--teal); cursor: pointer; color: inherit; }
+header { margin: 30px 0 24px; }
+.eyebrow { font-size: var(--label); font-weight: 550; color: var(--muted); }
+h1, h2, h3, .index strong { line-height: 1.24; font-weight: 550; text-wrap: balance; }
+h1 { margin: 5px 0 10px; font: 500 1.85rem/1.2 var(--serif); letter-spacing: -.025em; }
+h2 { font-size: 1.18rem; letter-spacing: -.015em; }
+h3, .index strong { font-size: 1rem; }
+.lead { font-size: var(--reading); text-wrap: pretty; color: var(--ink); max-width: 78ch; }
+small, .note, footer { font-size: var(--label); color: var(--muted); text-wrap: pretty; }
+.index a { display: grid; grid-template-columns: 1fr 1.65fr 2.6fr; align-items: center; gap: 24px; padding-block: 18px; border-top: 1px solid var(--rule); color: var(--ink); }
+.index a span:last-child { color: var(--muted); font-size: var(--reading); }
+button, select, input { font: inherit; accent-color: var(--ink); cursor: pointer; color: inherit; }
 input[type=range] { margin: 0; min-width: 0; height: 26px; width: 100%; }
-button, select { border: 1px solid var(--rule); border-radius: 7px; color: var(--teal); padding: 8px 14px; background: var(--surface); font-size: 14px; font-weight: 600; }
+button, select { border: 1px solid var(--rule); border-radius: 3px; color: var(--ink); padding: 7px 12px; background: var(--surface); font-size: var(--label); font-weight: 500; }
 button[aria-pressed=true], button:enabled:hover { background: var(--tint); border-color: var(--teal); }
-button.primary, button.play { background: var(--teal); color: var(--surface); border-color: var(--teal); }
-button.primary:enabled:hover, button.play:enabled:hover { background: var(--ink); }
+button.primary, button.play { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+button.primary:enabled:hover, button.play:enabled:hover { background: var(--relation); }
 button:disabled { cursor: default; color: var(--muted); background: var(--paper); border-color: var(--rule); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 p, output { overflow-wrap: anywhere; }
-summary { font-size: 14px; font-weight: 600; }
-.panel { min-width: 0; padding: clamp(16px, 2.4vw, 30px); background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; }
-.pairing { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: 20px; }
+summary { font-size: var(--label); font-weight: 500; }
+.panel { min-width: 0; padding: clamp(16px, 2vw, 24px) 0; border-top: 1px solid var(--rule); }
+.pairing { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: clamp(20px,4vw,52px); }
 .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .line { border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 18px; }
 .math { font: 1.25em Georgia, serif; }
@@ -63,12 +42,11 @@ svg { max-width: 100%; }
   main { width: min(620px, calc(100% - 32px)); }
   .pairing, .index a { grid-template-columns: minmax(0,1fr); gap: 14px; }
   .index a { gap: 7px; }
-  nav { font-size: 13px; gap: 14px; padding-block: 16px; flex-wrap: wrap; }
-  .brand { font-size: 17px; }
+  nav { font-size: var(--label); gap: 14px; padding-block: 16px; flex-wrap: wrap; }
+  .brand { flex-basis: 100%; }
   header { margin: 18px 0; }
 }
 @media (forced-colors: active) {
-  :root { --ink: CanvasText; --muted: CanvasText; --surface: Canvas; --rule: CanvasText;
-    --teal: LinkText; --accent: LinkText; --focus: Highlight; --paper: Canvas; }
+  :root { --teal: LinkText; }
   button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -4px; }
 }
