@@ -746,11 +746,46 @@
       "scope": "cycle",
       "checkedAt": "2026-12-24T04:05:52.303Z",
       "notes": "1 passed. Existing differentiator verified through order 104. Four row identities retained, no selected answer while asking, measured card separation and exact return, phone and wide folds, restored exploration, reverse, reduced motion and disposal. Width-only observer removed a resize feedback loop."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "quadratic",
+      "checkedAt": "2026-12-24T04:08:18.703Z",
+      "notes": "Trace bounds are literals. Mark grid iteration variables as numbers while keeping the endpoints literal."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "quadratic",
+      "checkedAt": "2026-12-24T04:08:31.841Z",
+      "notes": "45 passed. Existing Graph2D two-unit trace and material IDs checked at both ends. Coefficients, mapped points and vertical staging sampled at 1001 positions per case. Same expansion curve, retained point on rewind, dark phone and reduced motion tested. Separate vertical example makes no extension of the horizontal trace."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "quadratic",
+      "checkedAt": "2026-12-24T04:08:32.613Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"quadratic expansion\"",
+      "status": "passed",
+      "scope": "quadratic",
+      "checkedAt": "2026-12-24T04:08:33.181Z",
+      "notes": "1 passed. Existing Graph2D two-unit trace and material IDs checked at both ends. Coefficients, mapped points and vertical staging sampled at 1001 positions per case. Same expansion curve, retained point on rewind, dark phone and reduced motion tested. Separate vertical example makes no extension of the horizontal trace."
+    },
+    {
+      "command": "npm run test:animation-domain-frontends",
+      "status": "passed",
+      "scope": "quadratic",
+      "checkedAt": "2026-12-24T04:08:33.735Z",
+      "notes": "57 passed. Existing Graph2D two-unit trace and material IDs checked at both ends. Coefficients, mapped points and vertical staging sampled at 1001 positions per case. Same expansion curve, retained point on rewind, dark phone and reduced motion tested. Separate vertical example makes no extension of the horizontal trace."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "cycle. Review night.html?view=cycle&at=500. Differentiate once, try order 17 and a fresh question, then check that Return recovers the original table."
+    "summary": "quadratic. Review night.html?view=quadratic&at=500. Pick One right and compare its coordinates with x = 0. Switch to the separate three-right two-up case."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

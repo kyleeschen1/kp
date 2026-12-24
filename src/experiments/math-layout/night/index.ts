@@ -64,6 +64,9 @@ const studies: readonly Study[] = [
   { id: "cycle", group: "Calculus · Derivatives", title: "When does sine come back?",
     question: "Choose a function and take one derivative at a time. Fold the rows into a cycle, then try an unfamiliar order.",
     open: () => import("./cycle.ts") },
+  { id: "quadratic", group: "Graphs · Rewriting and shifting", title: "Which vertex moves?",
+    question: "Expand (x + 1)² and translate x². Compare a moving point with the output at a fixed input.",
+    open: () => import("./quadratic.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

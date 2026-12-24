@@ -156,7 +156,8 @@
     {
       "id": "quadratic",
       "title": "Separate expansion from graph translation",
-      "status": "planned"
+      "summary": "Review night.html?view=quadratic&at=500. Pick One right and compare its coordinates with x = 0. Switch to the separate three-right two-up case.",
+      "status": "complete"
     },
     {
       "id": "depth-box",
