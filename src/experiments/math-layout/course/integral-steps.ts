@@ -49,13 +49,19 @@ export const integralSteps:Proof={
       explain:"Let u = (x + 1)/2. Then dx = 2 du and q = 4(1 + u²). The 2 over 4 leaves one half. Differentiating the arctangent term gives exactly 1/q."}
   ],
   moves:[
-    {ms:splitMs,collect:{constant:"two"},split:{two:"constant",join:"constant",unit:"constant"}},
-    {ms:splitMs,openAround:"unit",lowerAfterReflow:"join",copy:{"second.int":"first.int","second.bar":"first.bar","second.dx":"first.dx","copy.q":"q"}},
+    {ms:splitMs,collect:{constant:"two"},split:{two:"constant",join:"constant",unit:"constant"},
+      readable:{kind:"replace-frame",during:"Make room for the matching 2 and the extra 1."}},
+    {ms:splitMs,openAround:"unit",lowerAfterReflow:"join",copy:{"second.int":"first.int","second.bar":"first.bar","second.dx":"first.dx","copy.q":"q"},
+      readable:{kind:"receive-copy",during:"Follow + 1 out of the numerator. The new integral receives the same denominator q."}},
     {ms:distributionMs,collect:{"first.int":"log","first.bar":"log","first.dx":"log",linear:"q",plus:"q",two:"q"},
-      split:{log:"first.int"}},
-    {ms:distributionMs,collect:{"copy.q":"square"},split:{square:"copy.q",shift:"copy.q"}},
+      split:{log:"first.int"},readable:{kind:"replace-frame",during:"Move q into the logarithm. The extra integral stays intact."}},
+    {ms:distributionMs,collect:{"copy.q":"square"},split:{square:"copy.q",shift:"copy.q"},
+      readable:{kind:"replace-frame",during:"Open the denominator of the second integral to show the completed square."}},
     {ms:distributionMs,collect:{"second.int":"inverse","second.bar":"scale","second.dx":"C",square:"argument"},
       split:{scale:"second.bar","two.scale":"square",inverse:"second.int",argument:"square",ratio:"square",
-        "two.input":"square",Cplus:"second.dx",C:"second.dx"}}
+        "two.input":"square",Cplus:"second.dx",C:"second.dx"},
+      readable:{kind:"replace-frame",during:"The 1 becomes the numerator of one half. Keep x + 1 together as it rises into the arctangent input."}}
   ]
 };
+
+export const smallFrames:Proof={...integralSteps,moves:integralSteps.moves.map(({readable,...move})=>move)};

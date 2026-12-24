@@ -7,7 +7,7 @@ import type { Piece } from "./box.ts";
 // The extracted face uses absolute outline commands. Move the subpaths
 // into a common, upward-positive coordinate frame so shared connectors
 // have one coverage sample at their antialiased edges.
-function placed(m:Piece){
+export function placed(m:Piece){
   const x=m.x*face.units,y=-m.y*face.units;
   if(m.kind==="rule"){
     const half=m.height*m.size*face.units/2;

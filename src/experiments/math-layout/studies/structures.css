@@ -1,0 +1,6 @@
+#structures .construction { display:grid; place-items:center; font-size:clamp(1.875rem,3.3vw,2.45rem); min-height:5em; padding:.3em 0; grid-template-columns:minmax(0,1fr); }
+#structures .construction svg { height:auto; max-width:100%; overflow:visible; }
+#structures .problem { max-width:43em; }
+#structures .still figure { margin:0; min-width:0; align-self:end; text-align:center; }
+#structures .still .study-math { font-size:1.45rem; padding:.5em 0; }
+#structures .still figcaption { margin-top:.5em; }

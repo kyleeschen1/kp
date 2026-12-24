@@ -304,11 +304,46 @@
       "scope": "enclose",
       "checkedAt": "2026-12-24T11:23:07.080Z",
       "notes": "Compare regular print, ink-relative curves and bounded input sizing through canonical reception and release. Test multiplication versus application and grouping independently, nested and tall inputs, contour contact and the 7 versus 12 scope contrast."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "structures",
+      "checkedAt": "2026-12-24T11:30:59.136Z",
+      "notes": "The hidden outgoing differential was held while plus moved past it. Now collect its retired position to its declared anchor and preserve sign order."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "structures",
+      "checkedAt": "2026-12-24T11:31:00.094Z",
+      "notes": "Named the prepared extension series type after strict narrowing rejected the implicit array."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'assembled radical|integral travel|replay the extra one'",
+      "status": "passed",
+      "scope": "structures",
+      "checkedAt": "2026-12-24T11:31:00.690Z",
+      "notes": "Eight still and moving comparisons preserve parents, grouping, power, bound limits, absolute scope and balance. Growing radical and brackets pass measured cap overlaps at 1001 spans and connected fill in Chromium. During integral travel, full-size survivors retain their roles with a time-matched shrinking control and during-step reading."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "structures",
+      "checkedAt": "2026-12-24T11:31:01.310Z",
+      "notes": "Eight still and moving comparisons preserve parents, grouping, power, bound limits, absolute scope and balance. Growing radical and brackets pass measured cap overlaps at 1001 spans and connected fill in Chromium. During integral travel, full-size survivors retain their roles with a time-matched shrinking control and during-step reading."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "structures",
+      "checkedAt": "2026-12-24T11:31:01.937Z",
+      "notes": "Eight still and moving comparisons preserve parents, grouping, power, bound limits, absolute scope and balance. Growing radical and brackets pass measured cap overlaps at 1001 spans and connected fill in Chromium. During integral travel, full-size survivors retain their roles with a time-matched shrinking control and during-step reading."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Compare regular print, ink-relative curves and bounded input sizing through canonical reception and release. Test multiplication versus application and grouping independently, nested and tall inputs, contour contact and the 7 versus 12 scope contrast."
+    "summary": "Eight still and moving comparisons preserve parents, grouping, power, bound limits, absolute scope and balance. Growing radical and brackets pass measured cap overlaps at 1001 spans and connected fill in Chromium. During integral travel, full-size survivors retain their roles with a time-matched shrinking control and during-step reading."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

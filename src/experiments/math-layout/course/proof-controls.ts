@@ -37,11 +37,23 @@ export function readProof(host:HTMLElement,proof:Proof,
     label:"Follow the calculation",id:proof.id,intervalsMs,...(options.initial!==undefined?{initial:options.initial,readQuery:false}:{}),durationMs:intervalsMs.reduce((a,b)=>a+b),stops,
     reading:beat=>{
       const i=Math.min(last,Math.floor(beat+1e-8));
-      return Math.abs(beat-i)<1e-8?proof.steps[i]!.reading:"Moving to "+stops[i+1]!.toLowerCase()+".";
+      return Math.abs(beat-i)<1e-8?proof.steps[i]!.reading:
+        proof.moves[i]?.readable?.during??"Moving to "+stops[i+1]!.toLowerCase()+".";
     },
     paint(p){
       paintInk(p);
       options.sample?.(p);
+      const i=Math.floor(p*last+1e-8);
+      const change=proof.moves[i]?.readable;
+      if(change&&Math.abs(p*last-i)>1e-8){
+        if(shown!==-2-i){
+          shown=-2-i;
+          ink.setAttribute("aria-label",change.during);
+          host.querySelector(".spoken h2")!.textContent=proof.steps[i]!.name+" → "+proof.steps[i+1]!.name;
+          host.querySelector(".spoken p")!.textContent=proof.steps[i+1]!.explain;
+        }
+        return;
+      }
       const step=Math.min(last,Math.floor(p*last+.5));
       if(shown!==step){
         shown=step;

@@ -19,6 +19,7 @@ export type Change = {
   distribution?:{grouping:readonly string[]};
   openAround?: string; lowerAfterReflow?: string;
   release?:Release;
+  readable?:{kind:"receive-copy"|"replace-frame";during:string};
 };
 export type ProofStep = {
   name:string; notation:N; reading:string; explain:string;
@@ -84,6 +85,10 @@ function transition<M extends Mark>(a:Station<M>,b:Station<M>,change:Change,same
   const source=a.marks, target=b.marks;
   const hinge=change.openAround ? anchor(b,change.openAround,"opening") : undefined;
   const drop=change.lowerAfterReflow;
+  const readable=change.readable;
+  if(readable&&(change.distribution||change.backward||change.release||!readable.during.trim()||
+      (readable.kind==="receive-copy"?(!drop||!hinge||change.collect||change.split):!!(drop||hinge||change.copy))))
+    throw new LayoutGap("frame","Explain one forward frame replacement or one copy with a raised sign.");
   if (hinge&&!change.copy || drop&&(!a.groups.has(drop)||!b.groups.has(drop)))
     throw new LayoutGap("opening","Choose an existing pivot for the copy or a retained sign to lower.");
   for(const [from,to,links] of [[a,b,change.collect],[b,a,change.split],[b,a,change.copy]] as const)
@@ -103,6 +108,24 @@ function transition<M extends Mark>(a:Station<M>,b:Station<M>,change:Change,same
     if(from&&to){
       if(!same(from,to))
         throw new LayoutGap(part,"Changing ink needs separate names for the two roles.");
+      if(readable){
+        // Keep the traveling numerator and its sign above the passing
+        // differential. The second frame arrives only in the vacancy.
+        const receive=readable.kind==="receive-copy";
+        const crosses=receive&&(part===change.openAround||part===drop);
+        const lift=crosses?Math.max(0,from.y+a.box.rise/2)+.2:0;
+        return {key,part,mark,pose(p:number){
+          if(copy){
+            const t=smooth((p-.445)/.185);
+            return {x:to.x,y:to.y+.14*(1-t),sx:to.size*width(to),sy:to.size,opacity:t};
+          }
+          const t=receive?smooth((p-.12)/.38):smooth((p-.24)/.46);
+          const down=crosses?smooth((p-.46)/.25):t;
+          return {x:mix(from.x,to.x,t),y:mix(from.y,to.y,down)-lift*(smooth(p/.12)-down),
+            sx:mix(from.size*width(from),to.size*width(to),t),
+            sy:mix(from.size,to.size,t),opacity:1};
+        }};
+      }
       if(factor)return {key,part,mark,pose(p:number){
         const frame=sampleKpLessonCanonicalDistributionMotion(p);
         const t=part===factor.source?frame.leaderProgress:frame.addendReflowProgress;
@@ -135,6 +158,14 @@ function transition<M extends Mark>(a:Station<M>,b:Station<M>,change:Change,same
     }};
     const growing=!!to;
     const pivot=growing ? anchor(a,change.split?.[part],part) : anchor(b,change.collect?.[part],part);
+    if(readable?.kind==="replace-frame")return {key,part,mark,pose(p:number){
+      // Retire the old reading as a unit before its survivors move.
+      // A legible replacement enters around them after they settle.
+      const t=growing?smooth((p-.7)/.28):1-smooth(p/.24);
+      const travel=smooth((p-.24)/.46);
+      const x=mix(mark.x,pivot.x,growing?1-travel:travel);
+      return {x,y:mark.y+(growing?.14:-.14)*(1-t),sx:mark.size*width(mark),sy:mark.size,opacity:t};
+    }};
     return {key,part,mark,pose(p:number){
       // Ink that changes name is collected before the replacement opens.
       // Both directions evaluate this same path, including interruption.
@@ -161,7 +192,7 @@ export function proofTracks<M extends Mark>(proof:Proof,layout:(n:N)=>Sheet<M>,s
     material.set(k,v);
   }
   const width=Math.max(...states.map(s=>s.box.width))+.7;
-  const rise=Math.max(...states.map(s=>s.box.rise))+.24+(proof.moves.some(m=>m.distribution)?.55:0);
+  const rise=Math.max(...states.map(s=>s.box.rise))+.24+(proof.moves.some(m=>m.distribution||m.readable)?.55:0);
   const depth=Math.max(...states.map(s=>s.box.depth))+.24;
   function sample(p:number){
     if(!Number.isFinite(p)||p<0||p>1)throw new LayoutGap("time","Choose a time in [0,1].");
