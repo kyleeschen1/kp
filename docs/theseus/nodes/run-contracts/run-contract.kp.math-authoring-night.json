@@ -228,7 +228,8 @@
     {
       "id": "compiled",
       "title": "Deliver a prepared lesson",
-      "status": "planned"
+      "summary": "Review compiled.html?step=solution&at=98. Keep the time fixed and choose pages 2, 3 and 7. Open the interactive reading at the same instant.",
+      "status": "complete"
     },
     {
       "id": "pressure",

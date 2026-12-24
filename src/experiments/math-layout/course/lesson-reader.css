@@ -1,3 +1,4 @@
+main:has(#book) footer {flex-wrap:wrap;gap:10px 20px}
 .lesson-reader { padding-block:24px; border-top:1px solid var(--rule); }
 .lesson-reader .intro { margin-top:8px; }
 .lesson-reader .pages { margin-block:18px; gap:7px; }

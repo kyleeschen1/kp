@@ -1,3 +1,7 @@
+declare module "virtual:kp-spring-lesson" {
+  const data: import("./course/prepared-book.ts").PreparedBook;
+  export default data;
+}
 declare module "virtual:kp-prepared-slot" {
   const plan: ReturnType<typeof import("./slot-motion.ts").slotPlan>;
   export default plan;

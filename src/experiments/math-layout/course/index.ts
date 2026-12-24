@@ -92,9 +92,12 @@ async function load() {
   host.replaceChildren();
   if (chosen === null) {
     host.className="index";
-    for(const {area,id,title,question} of lessons) {
+    const entries=lessons.map(({area,id,title,question})=>({href:"?view="+id,area,title,question}));
+    entries.push({href:"compiled.html",area:"Prepared lesson",title:"A spring on a track",
+      question:"Open a fixed release. Read every step and play back the curves without the editor."});
+    for(const {area,href,title,question} of entries) {
       const link=document.createElement("a");
-      link.href="?view="+id;
+      link.href=href;
       const topic=document.createElement("span"), name=document.createElement("strong"), note=document.createElement("span");
       topic.textContent=area; topic.className="eyebrow";
       name.textContent=title; note.textContent=question;

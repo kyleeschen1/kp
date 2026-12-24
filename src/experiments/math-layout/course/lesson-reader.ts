@@ -31,7 +31,7 @@ function plot(host:HTMLElement,page:LessonPage,horizon:number) {
   };
 }
 
-export function readBook(host:HTMLElement,book:LessonBook,first=0){
+export function readBook(host:HTMLElement,book:LessonBook,first=0,bookmark?:(id:string,tick:number)=>void){
   const controller=new AbortController(),signal=controller.signal;
   host.className="lesson-reader";
   host.innerHTML=`<h2></h2><p class="intro note"></p>
@@ -72,7 +72,9 @@ export function readBook(host:HTMLElement,book:LessonBook,first=0){
   function paint(p:number){
     at("output").textContent=sample(p);
     const state=new URLSearchParams(current.link);
-    state.set("at",String(Math.round(p*1000)));
+    const tick=Math.round(p*1000);
+    state.set("at",String(tick));
+    bookmark?.(current.id,tick);
     link.href="./course.html?"+state;
   }
   show(first);

@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 import { slotPlan } from "./src/experiments/math-layout/slot-motion.ts";
+import { compileBook } from "./src/experiments/math-layout/course/compile-book.ts";
 import { prepareFormula } from "./src/experiments/math-layout/prepared-formula.ts";
 import { kpViteDevelopmentServer, kpViteProductionBuild, kpViteProjectRoot,
   kpViteScopedRootRedirectPlugin } from "./scripts/kp-vite-config-helpers.ts";
@@ -26,6 +27,7 @@ function localMathJax():Plugin {
 // The separate data import lets the probe count its actual on-wire cost.
 function preparedExample():Plugin {
   const examples=new Map<string,()=>unknown>([
+    ["virtual:kp-spring-lesson",()=>compileBook()],
     ["virtual:kp-prepared-slot",()=>slotPlan(true)],
     ["virtual:kp-mono-original",()=>prepareFormula("original")],
     ["virtual:kp-mono-repeated",()=>prepareFormula("repeated")]
@@ -54,6 +56,7 @@ export default defineConfig({
       comparison: resolve(root, "." + pathname + "index.html"),
       studies: resolve(root, "." + pathname + "night.html"),
       course: resolve(root, "." + pathname + "course.html"),
+      compiled: resolve(root, "." + pathname + "compiled.html"),
       prepared: resolve(root, "." + pathname + "prepared.html")
     }
   })
