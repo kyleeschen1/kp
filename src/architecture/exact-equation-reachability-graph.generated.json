@@ -1,7 +1,7 @@
 {
   "schemaVersion": "kp.exact-equation-reachability-graph.v1",
   "kind": "exact-equation-reachability-graph",
-  "scannedFileCount": 5502,
+  "scannedFileCount": 5667,
   "roots": [
     {
       "id": "reachability.compiler.compiler.generic-semantic-transition.src/domain-ir/semantic-equation-transition-compiler.ts",
@@ -1084,6 +1084,7 @@
         "src/domain-ir/semantic-motion-source-authority.ts",
         "src/domain-ir/terminal-equation-migration-v2.ts",
         "src/editor/diagram-svg-adapter.ts",
+        "src/experiments/math-layout/passage/syntax.ts",
         "src/math/equation-transform.ts",
         "src/math/typed-semantic-math.ts",
         "src/math/typed-semantic-optics.ts",

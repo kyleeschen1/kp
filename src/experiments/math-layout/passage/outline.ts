@@ -54,13 +54,15 @@ export function outline(root:HTMLElement,nav:Menu,change:()=>void,suspend:(trigg
     const target=reason?document.getElementById("square"):document.getElementById(id);
     if(!target||!article.contains(target))return;
     nav.pause();
+    if(target instanceof HTMLDetailsElement)target.open=true;
     if(root.contains(target)&&root.hasAttribute("data-fold"))setFold(false);
     const url=new URL(location.href);
     url.hash=hash;
-    for(const name of ["at","hold","fold"])url.searchParams.delete(name);
+    for(const name of ["at","hold","fold","edition"])url.searchParams.delete(name);
     history.replaceState(history.state,"",url);
-    target.tabIndex=-1;
-    target.focus({preventScroll:true});
+    const summary=target instanceof HTMLDetailsElement?target.querySelector("summary"):null;
+    if(!summary)target.tabIndex=-1;
+    (summary??target).focus({preventScroll:true});
     if(live()&&root.contains(target))nav.open(new URL("#"+target.id,url));
     else target.scrollIntoView();
     if(reason)explainScope(stack,why,id==="power",live(),input());
@@ -75,6 +77,7 @@ export function outline(root:HTMLElement,nav:Menu,change:()=>void,suspend:(trigg
   const id=location.hash.slice(1);
   const nested=id==="scope"||id==="power";
   const target=document.getElementById(id);
+  if(target instanceof HTMLDetailsElement&&article.contains(target))target.open=true;
   const closed=params.get("fold")==="1"&&!nested&&!(target&&root.contains(target));
   root.toggleAttribute("data-fold",closed);
   fold.textContent=closed?"Show steps":"Hide steps";
@@ -82,7 +85,11 @@ export function outline(root:HTMLElement,nav:Menu,change:()=>void,suspend:(trigg
   if(nested)window.addEventListener("load",()=>requestAnimationFrame(()=>route(location.hash)),{once:true});
   window.addEventListener("hashchange",()=>{
     const dest=document.getElementById(location.hash.slice(1));
-    if(["#scope","#power"].includes(location.hash)||(dest&&root.contains(dest)&&root.hasAttribute("data-fold")))route(location.hash);
+    if(["#scope","#power","#comparisons"].includes(location.hash)||(dest&&root.contains(dest)&&root.hasAttribute("data-fold")))route(location.hash);
   });
+  article.querySelector<HTMLAnchorElement>(".subject a")!.onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();route("#comparisons");
+  };
   return {live,stack,mode,detail};
 }

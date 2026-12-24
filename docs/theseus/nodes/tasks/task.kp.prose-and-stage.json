@@ -1116,6 +1116,125 @@
       "scope": "review",
       "checkedAt": "2026-12-24T14:18:24.399Z",
       "notes": "11 existing preservation checks passed."
+    },
+    {
+      "command": "npm run verify:impact",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:18:58.219Z",
+      "notes": "Full selection of 261 owned paths outside Theseus, promotion verification including both builds, architecture, reader behavior and costs. No production release implied."
+    },
+    {
+      "command": "npm test",
+      "status": "failed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:00.516Z",
+      "notes": "First full run passed 7685 of 7686. Exact reachability metadata predated the new lab callers."
+    },
+    {
+      "command": "npm run check:equation-reachability",
+      "status": "failed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:04.371Z",
+      "notes": "The scan count and correspondence validator callers changed."
+    },
+    {
+      "command": "npm run test:equation-reachability",
+      "status": "failed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:07.731Z",
+      "notes": "Reproduced stale generated graph independently."
+    },
+    {
+      "command": "npm run generate:equation-reachability",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:10.965Z",
+      "notes": "Inspected the exact change from 5502 to 5667 scanned files and the new syntax inspector consumer of existing validation. No new production caller."
+    },
+    {
+      "command": "npm run check:equation-reachability",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:13.333Z",
+      "notes": "68 roots current."
+    },
+    {
+      "command": "npm run test:equation-reachability",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:14.133Z",
+      "notes": "All 12 reachability tests passed."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:15.136Z",
+      "notes": "Root, browser tests, Svelte and domain checks passed. Subsequent shared browser harness change passed typecheck:tests independently."
+    },
+    {
+      "command": "npm run check:architecture",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:17.909Z",
+      "notes": "Passed in npm test, including KP dependency checks at 2785 TypeScript modules."
+    },
+    {
+      "command": "npm test",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:20.481Z",
+      "notes": "7686 passed with zero skipped or cancelled on the repaired graph."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:22.531Z",
+      "notes": "Final lab types passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:24.094Z",
+      "notes": "236 passing lab tests, none skipped."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'start with the article|every index destination|direct seeks in the numeric article'",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:25.465Z",
+      "notes": "Three built Chromium checks. The keyboard opens the index from the article. All 66 destinations were loaded. Direct numeric seeks keep the same marks with zero synchronous geometry reads."
+    },
+    {
+      "command": "/usr/local/opt/python@3.11/bin/python3.11 scripts/extract-math-grid-mono.py --check",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:27.811Z",
+      "notes": "KP Mono subset matched."
+    },
+    {
+      "command": "/usr/local/opt/python@3.11/bin/python3.11 scripts/extract-math-layout-face.py /usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf --check",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:29.117Z",
+      "notes": "761 glyphs and 56 constants matched the reference extraction."
+    },
+    {
+      "command": "npm run generate:math-layout-pairs",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:30.432Z",
+      "notes": "Generated the three size cohorts from the actual outlines."
+    },
+    {
+      "command": "git diff --exit-code -- src/experiments/math-layout/face/variable-pairs.generated.json src/experiments/math-layout/face/open-pairs.generated.json",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:19:31.910Z",
+      "notes": "Both stored pair sheets matched regenerated output."
     }
   ],
   "progress": {

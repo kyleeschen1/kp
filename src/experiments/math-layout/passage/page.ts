@@ -3,6 +3,7 @@ import { definition } from "./definition.ts";
 import {type ArticleSource,original,links,revision,question,introduction} from "./source.ts";
 import { written } from "./written.ts";
 import { checkText,sheet } from "./sheet.ts";
+import { comparisons } from "./comparisons.ts";
 export {written};
 
 export const anchors=["composition","twice","whole"] as const;
@@ -15,7 +16,7 @@ export function compositionPage(source:ArticleSource=original){
   </figure>`);
   return `<article id="example" aria-labelledby="title" data-revision="${revision(source)}" data-source="${encodeURIComponent(JSON.stringify(source))}">
     <header>
-      <p class="subject">Algebra · Function composition</p>
+      <p class="subject"><span>Algebra · Function composition</span><a href="#comparisons">Lab index</a></p>
       <h1 id="title">One input, two places</h1>
       <p class="intro">${introduction(source)}</p>
     </header>
@@ -44,5 +45,6 @@ export function compositionPage(source:ArticleSource=original){
     ${definition(input)}
     <section id="practice" data-topic="Try another input">${question(source)}</section>
     <footer><a href="${refs.order.replaceAll("&","&amp;")}">Compare the two orders</a></footer>
+    ${comparisons()}
   </article>`;
 }

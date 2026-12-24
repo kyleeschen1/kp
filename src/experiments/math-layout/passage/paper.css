@@ -21,6 +21,16 @@ body { margin: 0 }
 #reading p { text-wrap: pretty }
 #reading p + p { margin-top: .82em }
 #reading strong { font-weight: 600 }
+#reading .subject { display: flex; gap: .3rem 1rem; flex-wrap: wrap; justify-content: space-between }
+#reading .subject a { color: var(--muted); font-weight: 400 }
+#reading #comparisons { scroll-margin-top: 4.25rem; padding-bottom: 3rem; font: var(--reading)/1.48 var(--body) }
+#reading #comparisons summary { font-weight: 580; padding-block: .55rem; cursor: pointer }
+#comparisons .route { margin-block: .45rem 1.5rem; color: var(--muted) }
+#comparisons section { border-top: 1px solid var(--rule); padding-block: .85rem }
+#comparisons h3 { font: 520 1.24rem/1.4 var(--serif); margin: 0 0 .4rem }
+#comparisons ul { display: flex; flex-wrap: wrap; list-style: none; gap: .4rem 1.2rem; padding: 0; margin: 0 }
+#reading #comparisons a { color: var(--relation); display: inline-block; padding-block: .08rem; text-decoration-color: var(--axis) }
+#reading #comparisons a:hover { color: var(--accent) }
 #reading footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-block: 1.25rem }
 #reading :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px }
 #reading .native-reading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
@@ -34,6 +44,6 @@ body { margin: 0 }
   :root { color-scheme: light; --ink: black; --paper: white; --accent: black }
   #reading { padding: 0; font-size: 12pt }
   #reading h1 { font-size: 23pt }
-  #reading nav, #reading footer, .controls, .travel { display: none }
+  #reading nav, #reading footer, .controls, .travel, #comparisons, .subject a { display: none }
   #definitions, #check { break-inside: avoid }
 }
