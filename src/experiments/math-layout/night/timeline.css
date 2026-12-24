@@ -1,0 +1,14 @@
+.timeline { margin: 16px auto 0; width: min(100%,620px); }
+.timeline input { width: calc(100% - 100% / var(--n) + 16px); display: block; margin-inline: auto; }
+.timeline .stops { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.timeline .stops button { padding: 4px 1px 8px; font-size: 13px; border: none; border-radius: 0;
+  overflow-wrap: anywhere; color: var(--muted); background: transparent; }
+.timeline .stops button:hover,.timeline .stops button[aria-pressed=true] { text-decoration: underline;
+  text-underline-offset: 4px; color: var(--teal); }
+.timeline .controls { margin-top: 8px; }
+.timeline .controls button { min-width: 80px; }
+.timeline .reading { flex: 1 1 200px; }
+@media(max-width: 480px) {
+  .timeline .controls { justify-content: center; text-align: center; }
+  .timeline .reading { flex-basis: 100%; min-height: 3em; }
+}

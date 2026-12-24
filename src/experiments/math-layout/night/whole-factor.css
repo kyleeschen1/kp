@@ -1,0 +1,10 @@
+.whole { align-items: stretch; }
+.whole .bundle { margin: 8px 0; font-size: clamp(42px,5.3vw,64px); line-height: 0; }
+.whole svg { display: block; margin: auto; }
+.whole .picked { fill: var(--accent); }
+.whole .related { fill: var(--teal); }
+.whole .pick { cursor: pointer; }
+.whole .controls { gap: 7px; padding-top: 14px; }
+.whole .trace p { margin-top: 12px; }
+.whole #identity { font: 13px/1.5 ui-monospace,monospace; white-space: pre-wrap; }
+.whole .trace button { padding-inline: 11px; }

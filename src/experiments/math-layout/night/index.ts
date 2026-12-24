@@ -17,6 +17,9 @@ const studies: readonly Study[] = [
   { id: "live-layout", group: "Geometry", title: "Inside the fraction, free to move",
     question: "Choose a destination. Compare the live letter with its pinned place in the equation, then lift the whole numerator.",
     open: () => import("./live-layout.ts") },
+  { id: "whole-factor", group: "Moving a fraction", title: "Which x came from the sum?",
+    question: "Follow the fraction as it branches. Select a numerator or denominator, then follow the other copy back to its origin.",
+    open: () => import("./whole-factor.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

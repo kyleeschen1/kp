@@ -1,4 +1,4 @@
-import { createKpReaderTimelinePlaybackClock } from "../../reader/runtime/timeline-playback-clock.ts";
+import { mountTransport } from "./transport.ts";
 import { sampleSlot, slotPlan, stops } from "./slot-motion.ts";
 import { thickness, type Box, type Mark } from "./layout.ts";
 
@@ -64,91 +64,20 @@ export function mountSlot(panel: HTMLDetailsElement, display: boolean, initial: 
     if (end) node.dataset["to"] = end.occurrence ?? end.id;
     return node;
   });
-  const clock = createKpReaderTimelinePlaybackClock({ id: "layout-slot", durationMs: 6800,
-    initialProgress: initial });
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const range = panel.querySelector("input")!;
-  const play = panel.querySelector<HTMLButtonElement>(".play")!;
-  const reverse = panel.querySelector<HTMLButtonElement>(".reverse")!;
-  const status = panel.querySelector<HTMLElement>(".reading")!;
-  const last = stops.length - 1;
-  const checkpoints = stops.map((name, i) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = name;
-    button.onclick = () => clock.seek(i / last);
-    return button;
-  });
-  panel.querySelector(".stops")!.replaceChildren(...checkpoints);
-  let direction: "forward" | "rewind" = "forward";
   let previous: ReturnType<typeof sampleSlot> | undefined;
-  let previousReading: string | undefined;
-  const position = () => Math.round(clock.getSnapshot().progress * 1000) / 1000;
-  function controls() {
-    const running = clock.getStatus() === "playing";
-    play.textContent = reduced.matches ? "Next" : running && direction === "forward" ? "Pause" : "Play";
-    reverse.textContent = reduced.matches ? "Back" : running && direction === "rewind" ? "Pause" : "Reverse";
-    play.disabled = reduced.matches && position() === 1;
-  }
-  function render() {
-    const p = position();
-    const poses = sampleSlot(plan, p);
-    poses.forEach(({ x, y, stretch, opacity }, i) => {
-      const prior = previous?.[i], node = nodes[i]!;
-      if (!prior || prior.x !== x || prior.y !== y || prior.stretch !== stretch)
-        pose(plan.tracks[i]!.m, node, x, y, stretch);
-      if (prior?.opacity !== opacity) node.setAttribute("opacity", String(opacity));
-    });
-    previous = poses;
-    const beat = p * last;
-    if (reverse.disabled !== (p === 0)) reverse.disabled = p === 0;
-    range.valueAsNumber = p * 1000;
-    const label = reading(beat);
-    if (previousReading !== label) {
-      previousReading = label;
-      status.textContent = label;
-      range.setAttribute("aria-valuetext", label);
-      checkpoints.forEach((button, i) => button.setAttribute("aria-pressed", String(i === beat)));
+  const transport = mountTransport(panel, { id: "layout-slot", durationMs: 6800, initial, stops, reading,
+    paint(p) {
+      const poses = sampleSlot(plan, p);
+      poses.forEach(({ x, y, stretch, opacity }, i) => {
+        const prior = previous?.[i], node = nodes[i]!;
+        if (!prior || prior.x !== x || prior.y !== y || prior.stretch !== stretch)
+          pose(plan.tracks[i]!.m, node, x, y, stretch);
+        if (prior?.opacity !== opacity) node.setAttribute("opacity", String(opacity));
+      });
+      previous = poses;
+      onSample?.(p, poses, plan);
     }
-    if (clock.getStatus() !== "playing") controls();
-    onSample?.(p, poses, plan);
-  }
-  function pause() {
-    clock.pause();
-    controls();
-  }
-  function move(next: typeof direction) {
-    if (reduced.matches) {
-      const step = next === "forward" ? 1 : -1;
-      clock.seek((Math.round(position() * last) + step) / last);
-      return;
-    }
-    if (clock.getStatus() === "playing" && next === direction) return pause();
-    if (next === "forward" && position() === 1) clock.seek(0);
-    direction = next;
-    clock.play({ direction, stopAt: direction === "forward" ? 1 : 0 });
-    controls();
-  }
-  function motionPreference() {
-    range.step = reduced.matches ? String(1000 / last) : "1";
-    clock.seek(reduced.matches ? Math.round(position() * last) / last : position());
-  }
-  clock.subscribe(render);
-  motionPreference();
+  });
   panel.querySelector(".motion-ink")!.replaceChildren(svg);
-  reduced.addEventListener("change", motionPreference);
-  play.onclick = () => move("forward");
-  reverse.onclick = () => move("rewind");
-  range.oninput = () => clock.seek(range.valueAsNumber / 1000);
-  panel.ontoggle = () => { if (!panel.open) pause(); };
-  return {
-    pause, position, seek: (p: number) => clock.seek(p),
-    dispose() {
-      panel.ontoggle = null;
-      reduced.removeEventListener("change", motionPreference);
-      play.onclick = reverse.onclick = range.oninput = null;
-      checkpoints.forEach(button => { button.onclick = null; });
-      clock.dispose();
-    }
-  };
+  return transport;
 }

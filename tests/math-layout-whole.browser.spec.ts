@@ -1,0 +1,54 @@
+import { expect, test } from "@playwright/test";
+import { capture, scrub, visit } from "./math-layout-study.ts";
+
+test("carry the numerator, bar and denominator together and separate three x roles", async ({ page },info) => {
+  await visit(page,"whole-factor");
+  const stage = page.locator(".bundle"), copy = stage.locator('[data-bundle=second]');
+  const range = ".timeline input";
+  const select = (label: string) => page.getByRole("button",{ name: label, exact:true });
+  const seek = (p: number) => scrub(page,p,range);
+  const pose = () => copy.evaluateAll(nodes => nodes.map(n => n.getAttribute("transform")));
+  const errors: string[] = [];
+  page.on("pageerror",e => errors.push(e.message));
+  await expect(copy.first()).toHaveCSS("pointer-events","none");
+  await expect(select("Second fraction")).toBeDisabled();
+  for (const p of [510,650,840]) {
+    await seek(p);
+    const poses = await pose();
+    expect(new Set(poses).size).toBe(1);
+    await capture(page,info,"whole-" + p);
+  }
+  const original = await pose();
+  await page.locator(".reverse").click();
+  await expect.poll(async () => Number(await page.locator(range).inputValue())).toBeLessThan(840);
+  await seek(840);
+  expect(await pose()).toEqual(original);
+  await seek(1000);
+  await expect(page.locator("#identity")).toHaveText("Origin · original.factor → copy.0");
+  await expect(stage.locator("[data-member=numerator]")).toHaveCount(2);
+  await expect(stage.locator("[data-member=addend]")).toHaveCount(1);
+  await select("Top x").click();
+  await select("Second fraction").press("Enter");
+  await expect(stage.locator(".picked")).toHaveAttribute("data-to","copy.1.top");
+  await expect(stage.locator(".related")).toHaveAttribute("data-to","copy.0.top");
+  await expect(page.locator("#identity")).toContainText("original.factor.top");
+  await capture(page,info,"whole-target");
+  await stage.locator("[data-member=addend]").click();
+  await expect(stage.locator(".picked")).toHaveAttribute("data-from","original.addend");
+  await select("Bottom q").click();
+  await select("First fraction").click();
+  await expect(stage.locator(".picked")).toHaveAttribute("data-to","copy.0.bottom");
+  await page.locator(".reference-pair summary").click();
+  await expect(page.locator(".reference-pair .katex")).toHaveCount(2);
+  await expect(page.locator(".reference-pair [data-engine=MathJax] > svg path")).not.toHaveCount(0);
+  await expect(page.locator(".reference-pair [data-engine=MathJax] > svg")).toHaveCount(2);
+  await capture(page,info,"whole-mobile",375);
+  await page.emulateMedia({ reducedMotion:"reduce" });
+  await select("Back").click();
+  await expect(copy.first()).toHaveAttribute("opacity","0");
+  await expect(select("Second fraction")).toBeDisabled();
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide")));
+  await select("Next").click();
+  await expect(copy.first()).toHaveAttribute("opacity","0");
+  expect(errors).toEqual([]);
+});

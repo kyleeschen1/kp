@@ -60,7 +60,8 @@
     {
       "id": "whole-factor",
       "title": "Distribute a complete quotient by occurrence",
-      "status": "planned"
+      "summary": "Review night.html?view=whole-factor at launch, separation and arrival. Select either numerator and compare with the addend. Reversible lab only. Judge brief overdraw as the quotient leaves its source.",
+      "status": "complete"
     },
     {
       "id": "near-misses",

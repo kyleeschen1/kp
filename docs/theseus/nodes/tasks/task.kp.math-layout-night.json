@@ -200,11 +200,46 @@
       "scope": "live-layout",
       "checkedAt": "2026-12-24T02:48:17.874Z",
       "notes": "4 passed. Original and linked studies, both descendants, stable endpoint, bounds and focus under guides, seek, reverse and reduced-motion mobile checks."
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "failed",
+      "scope": "whole-factor",
+      "checkedAt": "2026-12-24T02:54:46.783Z",
+      "notes": "Whole quotient comparison test selected the wrong nesting of MathJax SVG groups. Trace showed two comparison images present. Check successful SVG roots inside explicit MathJax cells."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "whole-factor",
+      "checkedAt": "2026-12-24T02:55:20.144Z",
+      "notes": "The new engine cell needs strict index signature access under the lab config."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "whole-factor",
+      "checkedAt": "2026-12-24T02:55:44.299Z",
+      "notes": "16 passed. The verified distribution binds three children per branch with one displacement. Swapped same-letter roles and incomplete claims fail. Chromium covered reversal, exact origin, reduced motion, disposal, and local KP, KaTeX and MathJax endpoints. Inspected narrow view and departure, crossing and arrival."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "whole-factor",
+      "checkedAt": "2026-12-24T02:55:45.103Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "passed",
+      "scope": "whole-factor",
+      "checkedAt": "2026-12-24T02:55:45.755Z",
+      "notes": "12 passed. The verified distribution binds three children per branch with one displacement. Swapped same-letter roles and incomplete claims fail. Chromium covered reversal, exact origin, reduced motion, disposal, and local KP, KaTeX and MathJax endpoints. Inspected narrow view and departure, crossing and arrival."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "live-layout. Ready at night.html?view=live-layout&at=910. Compare the selected live origin with its pinned occurrence. Judge guide legibility before extending this diagnostic."
+    "summary": "whole-factor. Review night.html?view=whole-factor at launch, separation and arrival. Select either numerator and compare with the addend. Reversible lab only. Judge brief overdraw as the quotient leaves its source."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
