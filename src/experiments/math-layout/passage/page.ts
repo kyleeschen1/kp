@@ -1,21 +1,23 @@
 import { orders, patterns } from "../course/composition.ts";
-import { definition,initialInput } from "./definition.ts";
+import { definition } from "./definition.ts";
+import {type ArticleSource,original,links,revision,question,introduction} from "./source.ts";
 import { written } from "./written.ts";
 import { checkText,sheet } from "./sheet.ts";
 export {written};
 
 export const anchors=["composition","twice","whole"] as const;
 
-export function compositionPage(){
+export function compositionPage(source:ArticleSource=original){
+  const {input}=source,refs=links(source);
   const {proof}=orders.fg;
   const records=proof.steps.map((s,i)=>`<figure data-state="${i}" id="${anchors[i]}">
     <div class="statement">${written(s.notation)}</div>
   </figure>`);
-  return `<article id="example" aria-labelledby="title">
+  return `<article id="example" aria-labelledby="title" data-revision="${revision(source)}" data-source="${encodeURIComponent(JSON.stringify(source))}">
     <header>
       <p class="subject">Algebra · Function composition</p>
       <h1 id="title">One input, two places</h1>
-      <p>Give <i>f</i> a number. It squares that number, then adds the original number back. The rule for <i>g</i> is simpler. It adds one.</p>
+      <p class="intro">${introduction(source)}</p>
     </header>
     <div id="definitions" data-topic="The two rules">${patterns.map(n=>`<div class="statement">${written(n)}</div>`).join("")}</div>
     <p id="question">What happens when the input to <i>f</i> is itself the result of <i>g</i>?</p>
@@ -33,12 +35,14 @@ export function compositionPage(){
       ${records[2]}
     </div>
     <section id="check" data-topic="Check the result">
-      <div class="check-intro">${checkText(initialInput)}</div>
+      <div class="check-intro">${checkText(source)}</div>
       <div class="trial-controls"></div>
-      ${sheet(initialInput)}
-      <p class="references"><a href="course.html?view=code&amp;x=2" id="trace-code">Step through the code</a></p>
+      <div class="edit"></div>
+      ${sheet(source)}
+      <p class="references"><a href="${refs.code.replaceAll("&","&amp;")}" id="trace-code">Step through the code</a></p>
     </section>
-    ${definition(initialInput)}
-    <footer><a href="course.html?view=substitute&amp;order=gf&amp;x=2">Compare the two orders</a></footer>
+    ${definition(input)}
+    <section id="practice" data-topic="Try another input">${question(source)}</section>
+    <footer><a href="${refs.order.replaceAll("&","&amp;")}">Compare the two orders</a></footer>
   </article>`;
 }

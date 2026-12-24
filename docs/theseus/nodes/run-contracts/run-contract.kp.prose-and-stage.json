@@ -228,7 +228,8 @@
     {
       "id": "transfer-test",
       "title": "Change the lesson source",
-      "status": "planned"
+      "summary": "Change only input and assumed squaring to regenerate a signed worked article, motion, domain checks, links, trace and practice. Both prebuilt articles work without JS. 20 readings × 3001 numeric slider positions have no distinct-role ink bounds contact. 236 lab tests, math types and 21 Chromium examples passed. Added explicit signed role movement and a 2.4 s multiplication step once. No per-edit layout or timing change. See docs/project/reviews/2026-12-24-changing-the-example.md for costs and domain limits.",
+      "status": "complete"
     },
     {
       "id": "review",

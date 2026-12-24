@@ -39,6 +39,28 @@
 #reading .trace { border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: .7rem; align-items: center }
 #reading .values span { display: flex; justify-content: space-between; gap: 1.2rem; padding-block: .15rem }
 #reading .instruction { min-height: 3em; color: var(--relation) }
+#reading .evaluating { margin: .85rem auto; text-align: center }
+#reading .evaluating svg { width: auto; max-width: 100%; display: block; margin: auto; font-size: 1.58rem; overflow: visible }
+#reading .evaluating button { margin-inline: .65rem; color: var(--relation); text-decoration: underline }
+#reading .evaluating[data-operation=factors] [data-part=add] { color: var(--ink) }
+#reading .evaluating[data-operation=factors] [data-part=times] { color: var(--accent) }
+#reading .closer .runner button:not(:hover,[aria-pressed=true],:disabled) { color: var(--relation); text-decoration: none }
+#reading:not(:has(#argument[data-live])) .evaluating { display: none }
+#reading :is(.edit,.answer) { font: var(--label)/1.5 var(--body); margin-block: 1rem }
+#reading .edit { border-block: 1px solid var(--rule); padding-block: .9rem }
+#reading .edit:empty { display: none }
+#reading .edit label { display: block; margin-bottom: .45rem; font-weight: 600 }
+#reading .edit textarea { font: var(--label)/1.5 ui-monospace, monospace; width: 100%; display: block; margin-top: .85rem; resize: vertical }
+#reading .edit textarea[aria-invalid=true] { border-color: var(--accent) }
+#reading :is(.presets,.apply,.answer form) { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem 1.2rem; margin-block: .7rem }
+#reading :is(.edit textarea,.answer input,.edit button,.answer button) {
+  padding: .36rem .5rem; border: 1px solid var(--rule); color: var(--ink); background: var(--paper)
+}
+#reading .answer input { width: 5.4rem; margin-left: .25rem; font: inherit }
+#reading :is(.edit,.answer) button { cursor: pointer }
+#reading .presets button { padding-inline: 0; border: 0; color: var(--relation); text-decoration: underline }
+#reading :is(.response,.result) { color: var(--relation) }
+#reading .meaning-of-square { margin-block: .65em }
 #reading #check .references { font: var(--label)/1.5 var(--body); color: var(--relation) }
 
 #reading .closer:has(.reading-editions) { width: min(51rem,96vw); padding: 0 clamp(.85rem,2.25vw,2rem) 1.2rem }
@@ -80,7 +102,8 @@
 }
 @media print {
   html:has(.closer[open]) { overflow: visible }
-  #reading .trial-controls, #reading .trial-sheet :is(.runner,.instruction,.follow), #reading #check .references { display: none }
+  #reading :is(.trial-controls,.edit,.answer), #reading .trial-sheet :is(.runner,.instruction,.follow), #reading #check .references { display: none }
+  #reading #practice { break-inside: avoid }
   #reading .trial-sheet, #reading .trial-sheet .listing { font-size: 10pt }
   #reading .trial-sheet { break-inside: avoid; margin-block: 1rem; container-type: normal }
   #reading .pair-graphs { grid-template-columns: repeat(2,minmax(0,1fr)) }

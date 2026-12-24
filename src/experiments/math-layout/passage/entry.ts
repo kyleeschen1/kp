@@ -11,7 +11,7 @@ import {outline} from "./outline.ts";
 import {inspection} from "./inspection.ts";
 import {editions} from "./editions.ts";
 import {initialInput,type TestInput} from "./definition.ts";
-import {editionId} from "./sheet.ts";
+import {revision} from "./source.ts";
 
 const root=document.querySelector<HTMLElement>("#argument")!;
 const records=Array.from(root.querySelectorAll<HTMLElement>("[data-state]"));
@@ -108,10 +108,10 @@ const resize=new ResizeObserver(invalidate);
 let argument:TestInput=initialInput;
 const reading=outline(root,nav,edition,suspend,()=>argument);
 const inspectionState=inspection(root,plan,reading.stack,nav.pause,()=>argument);
-const trials=editions(reading.stack,x=>{
+const trials=editions(reading.stack,s=>{
   nav.pause();
-  argument=x;
-  inspectionState.revise(editionId(x));
+  argument=s.input;
+  inspectionState.revise(revision(s));
 });
 function suspend(trigger:HTMLElement){
   trials.pause();

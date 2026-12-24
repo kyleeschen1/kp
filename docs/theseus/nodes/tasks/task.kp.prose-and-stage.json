@@ -969,11 +969,46 @@
       "scope": "teaching",
       "checkedAt": "2026-12-24T13:48:28.187Z",
       "notes": "A checked request and locally assembled example response produce short and expanded readings for the same spring. Signed force, initial direction and maximum speed have separate questions. Independent vector, derivative and contrast steps, missing skills, unknown models, reordered steps, stale revisions and return to the same graph sample pass 232 lab tests and six browser examples. No live model, learner data or efficacy claim."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "transfer-test",
+      "checkedAt": "2026-12-24T14:00:02.196Z",
+      "notes": "Array.findLastIndex is outside this target library. Replaced it with ordered interval lookup."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "transfer-test",
+      "checkedAt": "2026-12-24T14:00:03.440Z",
+      "notes": "The DOM permits a non-boolean hidden value. Use the presence of the hidden attribute to control the editor."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'symbol return|list return|inspect either|read implicit|unfold two|a closed walkthrough|list, explanation|foreground prose|working copy and permanent|direct grip|length and pace|complete static edition|a single definition|domain distinction|list return between|one input drives|paper and close-up|a zero check|trace a repeated replacement|edit the input and prerequisite|signed paper and live'",
+      "status": "passed",
+      "scope": "transfer-test",
+      "checkedAt": "2026-12-24T14:00:04.084Z",
+      "notes": "Change only input and assumed squaring to regenerate a signed worked article, motion, domain checks, links, trace and practice. Both prebuilt articles work without JS. 20 readings × 3001 numeric slider positions have no distinct-role ink bounds contact. 236 lab tests, math types and 21 Chromium examples passed. Added explicit signed role movement and a 2.4 s multiplication step once. No per-edit layout or timing change. See docs/project/reviews/2026-12-24-changing-the-example.md for costs and domain limits."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "transfer-test",
+      "checkedAt": "2026-12-24T14:00:04.780Z",
+      "notes": "Change only input and assumed squaring to regenerate a signed worked article, motion, domain checks, links, trace and practice. Both prebuilt articles work without JS. 20 readings × 3001 numeric slider positions have no distinct-role ink bounds contact. 236 lab tests, math types and 21 Chromium examples passed. Added explicit signed role movement and a 2.4 s multiplication step once. No per-edit layout or timing change. See docs/project/reviews/2026-12-24-changing-the-example.md for costs and domain limits."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "transfer-test",
+      "checkedAt": "2026-12-24T14:00:05.570Z",
+      "notes": "Change only input and assumed squaring to regenerate a signed worked article, motion, domain checks, links, trace and practice. Both prebuilt articles work without JS. 20 readings × 3001 numeric slider positions have no distinct-role ink bounds contact. 236 lab tests, math types and 21 Chromium examples passed. Added explicit signed role movement and a 2.4 s multiplication step once. No per-edit layout or timing change. See docs/project/reviews/2026-12-24-changing-the-example.md for costs and domain limits."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "A checked request and locally assembled example response produce short and expanded readings for the same spring. Signed force, initial direction and maximum speed have separate questions. Independent vector, derivative and contrast steps, missing skills, unknown models, reordered steps, stale revisions and return to the same graph sample pass 232 lab tests and six browser examples. No live model, learner data or efficacy claim."
+    "summary": "Change only input and assumed squaring to regenerate a signed worked article, motion, domain checks, links, trace and practice. Both prebuilt articles work without JS. 20 readings × 3001 numeric slider positions have no distinct-role ink bounds contact. 236 lab tests, math types and 21 Chromium examples passed. Added explicit signed role movement and a 2.4 s multiplication step once. No per-edit layout or timing change. See docs/project/reviews/2026-12-24-changing-the-example.md for costs and domain limits."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

@@ -5,6 +5,7 @@ import { slotPlan } from "./src/experiments/math-layout/slot-motion.ts";
 import { compileBook } from "./src/experiments/math-layout/course/compile-book.ts";
 import { prepareFormula } from "./src/experiments/math-layout/prepared-formula.ts";
 import { compositionPage } from "./src/experiments/math-layout/passage/page.ts";
+import { signedExample } from "./src/experiments/math-layout/passage/source.ts";
 import { compileExchanges } from "./src/experiments/math-layout/studies/build-exchanges.ts";
 import { kpViteDevelopmentServer, kpViteProductionBuild, kpViteProjectRoot,
   kpViteScopedRootRedirectPlugin } from "./scripts/kp-vite-config-helpers.ts";
@@ -54,7 +55,12 @@ export default defineConfig({
   plugins: [kpViteScopedRootRedirectPlugin({ name: "math-layout", pathname }),preparedExample(),localMathJax(),{
     name:"kp-composition-article",
     transformIndexHtml: { order:"pre",handler(html){
-      return html.includes("<!-- kp:composition -->") ? html.replace("<!-- kp:composition -->",()=>compositionPage()) : html;
+      // Two checked source examples share the very same unenhanced page.
+      // The second remains readable with scripts turned off.
+      const signed=html.includes("<!-- kp:signed-composition -->");
+      const entry=signed?readFileSync(resolve(root,"."+pathname+"passage.html"),"utf8"):html;
+      return entry.includes("<!-- kp:composition -->") ?
+        entry.replace("<!-- kp:composition -->",()=>compositionPage(signed?signedExample:undefined)) : html;
     }}
   }],
   server: kpViteDevelopmentServer({ port: 8217 }),
@@ -65,6 +71,7 @@ export default defineConfig({
       studies: resolve(root, "." + pathname + "night.html"),
       course: resolve(root, "." + pathname + "course.html"),
       passage: resolve(root, "." + pathname + "passage.html"),
+      signed: resolve(root, "." + pathname + "signed.html"),
       compiled: resolve(root, "." + pathname + "compiled.html"),
       prepared: resolve(root, "." + pathname + "prepared.html")
     }
