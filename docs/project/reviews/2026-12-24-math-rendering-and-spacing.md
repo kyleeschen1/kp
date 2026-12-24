@@ -6,6 +6,8 @@ KP can typeset a substantial set of expressions independently, move individual o
 
 These are findings and design suggestions for the [lab](http://127.0.0.1:8217/experiments/math-layout/course.html). The [second round](2026-12-24-math-authoring-review.md) remains under visual review. Run `npm run dev:math-layout` if the local links are unavailable. The intermediate links assume normal motion settings. Reduced motion can snap to a reading stop.
 
+**Later discussion, December 24.** [Prose over a continuous stage](#prose-over-a-continuous-stage) connects the geometry questions to reading, inspection, reuse and static editions. The [next pass](../2026-12-24-prose-and-stage.md) is a proposal.
+
 ## A thirty-second demonstration
 
 Open [Factor](http://127.0.0.1:8217/experiments/math-layout/course.html?view=factor&at=250), [the midpoint](http://127.0.0.1:8217/experiments/math-layout/course.html?view=factor&at=375), [a little later](http://127.0.0.1:8217/experiments/math-layout/course.html?view=factor&at=400) and [Separate](http://127.0.0.1:8217/experiments/math-layout/course.html?view=factor&at=500). Watch the left parenthesis and the bottom of the letter $a$.
@@ -120,3 +122,213 @@ The [reader’s existing rearrangement timing](../../../src/rendering/equation-l
 I ran 19 focused checks under `npm run visual:math-layout` in Chromium and inspected captured states. The browser evidence includes [the comparison sheet](../../../tests/math-layout-same-input.browser.spec.ts), [table reparenting](../../../tests/math-layout-vacancy.browser.spec.ts), [graph transfer](../../../tests/math-layout-triangle.browser.spec.ts) and [page flow](../../../tests/math-layout-prose.browser.spec.ts). The [factoring checks](../../../tests/math-layout-factor.test.ts) cover identity, positive dimensions, reversal and endpoints. Those pass while the crossing described above remains.
 
 The extra geometry observations used the checked-in measurements and paths on the reviewed revision. For the pair sweep I laid out each ordered pair in A–Z and a–z at default display size and intersected filled horizontal intervals using nonzero winding. Two passes using 24 and 60 segments per cubic and scan steps of 0.002 and 0.0005 em gave the same count. The comparison sweep excluded joints belonging to one assembly. For the transfer, I used the sampled SVG transforms from the factoring proof at every slider value from 250 to 500 and 0.001 em scan spacing. These are sampled geometric diagnostics, separate from screenshots and the [compositor's acceptance rules](../principles/motif-composition-contracts.md). They cannot determine how much contact a learner can comfortably follow.
+
+## Prose over a continuous stage
+
+**December 24, 2026 · Return note.** Source is the author's discussion after the
+second math lab, from rendering and rewind through static representations,
+followed by the request to address everything in the next pass. I checked the
+current examples at `863d8271e`. The earlier conversation survives in
+[the lab notes](2026-12-23-math-layout-lab.md#from-math-layout-to-connected-explanations),
+[linked specimens](2026-12-23-linked-view-specimens.md) and
+[reference tables](2026-12-23-reference-tables.md). Some earlier replies are
+available only through those records. The parenthesis sketches were exploratory.
+No curve, type weight, speed, staging or new reader has received visual approval.
+The [single proposal](../2026-12-24-prose-and-stage.md) covers the whole discussion.
+
+### What the author wants to read
+
+The starting point was the [physics derivation](http://localhost:8000/experiments/mechanics-relations/#energy-from-momentum).
+It preserves surrounding equations and reasons during a drag and has a
+[static edition](http://localhost:8000/experiments/mechanics-relations/static.html#energy-from-momentum).
+I initially suggested keeping the chain and moving the inspected equation along
+it. The author changed the spatial relationship. **Left-aligned prose travels
+in front. A slightly indented line stretches between passages and represents
+the stage underneath.** As a passage crosses the stage it covers the drawing
+and the stage fades. As the text clears, the stage comes back into focus and
+the accompanying transformation runs over the length of that line. A completed
+equation stays in the document. A copy travels into the next operation.
+
+The author wants the text **more prominent than the stage**. My suggestion is
+to keep the sentence readable above the action as long as possible. Let the
+prose lead, let the equation command attention while inspected, then let the
+next sentence take over. Try generous line height, quiet unified reading type,
+legible lighter math, a thin line and one uninterrupted page. Compare at real
+reading size. Keep the restraint of the [Solve x and FTC references](2026-12-24-math-authoring-review.md#2-when-does-motion-help-explain-a-choice).
+Controls, boxes, borders and an autoplay button around every interval could
+compete with skimming. The previous [compressed handoff was rejected](../2026-10-29-document-theater-ui.md#readable-context-across-generous-spacing).
+The accepted treatment keeps a complete explanation readable during the exchange.
+Here the foreground changes, so protect that reading test while reversing which
+surface yields. Keep the [physics records crisp](../threads/2026-09-16-inset-equation-fenceposts.md)
+where stage and document coincide.
+
+**When arranging the first exchange**, separate coverage, attention and
+mathematical progress. Can someone skim just the sentences, then slowly reverse
+the moment a working copy leaves its written origin? Check that quiet context
+never becomes illegible, a paragraph never obscures the decisive change and a
+partial drawing never becomes a written equality. Test the first and last
+paragraph as well as the middle. Decide how long to hold the result and whether
+the rail itself needs a grip. The author liked dragging and natural scrolling.
+I would let both seek the same position. Length buys scroll distance. Time in
+seconds also depends on reader speed or the selected play rate.
+
+### Outline, return and changes of scale
+
+The author sees natural fast scrolling, a TOC, configurable line length,
+collapsible nested animations and several readings of an animation on one page.
+I suggested treating detail, motion and pacing as independent choices. A skim
+can land directly on a result. Play, drag, jump, step, pause on a symbol, reveal
+smaller steps or hide an answer for practice should all keep their place. One
+reading can span a compact outline, reference sheet, static list, narrated
+derivation and detailed tutorial. A small outline might show relative lengths
+or even follow a live step. The rail can collapse to ordinary spacing while
+definitions, links and comparisons remain usable.
+
+**When unfolding a step**, try the physics substitution, squaring and
+cancellation sequence. Explain why the denominator is squared, then open a
+definition inside that explanation. On two returns, recover the original
+occurrence, paused instant, reading offset and keyboard focus, including after
+reflow or a direct link. The [energy review](2026-09-17-chain-first-energy-review.md#try-the-exemplar)
+distinguishes a genuinely shared intermediate state from two stories sharing
+only endpoints. Reuse a named correspondence or restore the saved parent.
+Equal percentages can mean different mathematics. Preserve the prior
+[scroll and detour work](2026-10-01-discourse-scrolltelling-next-step.md#split-view-reuse-revision)
+and its separate outstanding review.
+
+**When repeating an explanation**, try completing the square in a quadratic,
+a Gaussian, the normal distribution, a conic and an optimization problem.
+Carry the actual operands and assumptions into a reusable explanation. Can
+one view be a magnified live detail, one a frozen record and one a slower
+replay? Can an experienced student open an omitted reason on demand? Keep
+spatial scale, duration and conceptual resolution separate. The earlier
+[teachers and books note](2026-12-23-math-layout-lab.md#teachers-books-and-generated-tutorials)
+supplies the curriculum context. Different books can introduce the same object
+in different orders, with independent bookmarks and reciprocal references.
+
+### What stays on paper
+
+The author asked whether dense graphs, code and definitions deserve static
+representations. My suggestion is to choose the evidence worth keeping, which
+may span several moments. Prose, a permanent illustration and a transformation
+can each be useful alone. Several passages can share one reference. A single
+definition may warrant no movement.
+
+| When returning to | What remains available | What should be easier to understand in motion |
+| --- | --- | --- |
+| A supply shift | Both curves, axes, labels, original and new equilibria | Follow a change along demand. Can the reader distinguish a shift from a movement along a curve? |
+| A function or program | The full listing with stable line references, a short trace for a chosen input | Follow execution, changing variables, control flow and the return value. Can a line open its explanation and return? |
+| A definition | The exact statement, conditions, symbols, example and near miss | Construct an example or violate one hypothesis. Can the reader identify the failed condition with motion off? |
+| An algorithm, matrix or diagram | Pseudocode and data, labeled entries or a complete diagram | Follow a sift, a row becoming a block, or a dependency forming. Can the final edit be explained from the static evidence? |
+| A derivation or reference table | Equations, reasons, selected contrasts and exceptions | Trace ancestry, inspect the first mismatch or replay just one change. Can the same distinction support a diff, cloze and transfer question? |
+
+**When choosing the static edition**, try a narrow screen, print, keyboard,
+reduced motion and a page without script. Can someone recover the comparison
+without playing the last frame? Return to [one market across models](2026-12-23-math-layout-lab.md#one-familiar-graph-through-a-whole-subject)
+and [one graph that stays still](2026-12-23-linked-view-specimens.md#a-graph-that-knows-when-to-stay-still).
+The trace of a rewritten equation need not move a graph of the same function.
+
+### What a hand can discover
+
+The author suggested “jittering the tokens in focus,” showing nesting with 3D
+transforms and making the parentheses in $f(x)$ “contain x, physically.”
+I suggested a small coordinated tug and settle. Continuous shaking could read
+as an error. Depth can show enclosure while shared movement reveals relationships
+that cross it. Keep lesson time still during a reader's inspection. Release
+restores exactly that frame. A gesture belongs to that visit. An authored cue
+must reproduce on direct seek and reversal. Provide stationary, keyboard and
+flat alternatives for readers who prefer them.
+
+- **When inspecting syntax**, touch the $j$ in $x_j$ in
+  $y_i=\sum_{j=1}^n a_{ij}x_j$. Can the counter and both references respond
+  together while $i$ and an unrelated $j$ stay still? Try $i$, then expand the
+  sum, then follow a coefficient into prose, a table and a graph. Connect the
+  [seven readings](http://127.0.0.1:8217/experiments/math-layout/night.html?view=indices)
+  to [reading a symbol in context](2026-12-23-math-layout-lab.md#reading-a-symbol-in-context).
+  A single mark may be a numerator member, function argument, substitution
+  match and graph quantity at once. Keep the initial page quiet.
+- **When drawing a function**, try $f(x)$ and $f(g(h(x)))$ at rest. Can a
+  reader see which name and parentheses belong together? Compare space, curl
+  and bounded size reduction. The [composition example](../../../src/experiments/math-layout/course/composition.ts)
+  currently uses literal parentheses in rows. The [sized enclosure](../../../src/experiments/math-layout/face/stretch.ts)
+  has a different layout path. Test $f(x)+1$ beside $f(x+1)$ as a change of
+  scope, with no claim that these expressions are equal in general. A declared
+  product $a(x)$ can look like a call. Only the declared meaning licenses the
+  behavior. Explore approaching, receiving and releasing an input, including
+  a fraction. My anticipation sketch could suggest an empty call too early.
+  Compare the existing [outside-in reception rule](../principles/animation-design-diagnostic-language.md#motion-routing-and-reception-defaults)
+  before deciding what to keep.
+- **When separating layers**, compare $(\sum_j x_j)^2$ with $\sum_j x_j^2$.
+  Which base lifts when inspecting the exponent? Try the roof, division,
+  numerator, denominator and operands of $\sqrt{(x+1)^2/(a+b)}$. Can the reader
+  tilt the structure, select an inner part and return without slipping anchors
+  or changing the math? The [matrix stack](http://127.0.0.1:8217/experiments/math-layout/night.html?view=depth-box&at=1000)
+  already turns CSS layers while keeping numbers upright. Try simple transforms
+  first. Keep WebGL available for graphics needing a real camera.
+
+My other physical analogies were shelter under a radical, separation by a
+fraction rule, attachment of a power, binding by a sum, confinement by absolute
+value bars, gathering by a brace and balance at equality. **When a motif comes
+up**, check its meaning against an unfamiliar case and a still reading. A
+metaphor that changes mathematical scope or hides a sign fails. For parent
+changes, recover the [reservation and transfer analysis](#how-a-symbol-can-change-parents)
+and the [same-width fraction failure](#a-thirty-second-demonstration). Space
+is part of the move. A parent can hold a vacancy, release it, receive a child
+or stay the same size while its interior changes.
+
+### Repetition, optical size and rewind
+
+The author values a lighter face, low processing cost for rewind and repeat
+appearances at different scales. These are four separate questions.
+
+1. **When changing size**, compare a spatial zoom with $x^{x^x}$. KP Equation
+   uses [script alternates](https://learn.microsoft.com/en-us/typography/opentype/spec/features_pt#tag-ssty)
+   from [Latin Modern Math](../../../src/assets/fonts/kp-equation/README.md).
+   At 100%, 70% and 50%, the respective italic x advances are 0.572, 0.4536
+   and 0.396 em. In font units their ink widths before scaling are 498, 535
+   and 589. In this subset 186 of 246 base forms, including all 77 variable
+   forms, have two alternates. Digits, Greek letters and some punctuation
+   change too. Plus, minus and equals keep their drawings. Operator variants,
+   assemblies and italic corrections are separate effects. Of the 186 families,
+   only 21 share an SVG command sequence at all three sizes. Even that does
+   not establish compatible control points. Can a superscript become a
+   coefficient smoothly while keeping both real endpoints? I suggested a
+   compatible variable design for optical size, weight, width and slant.
+   Try thin body type and sturdier small scripts before committing to a face.
+2. **When repeating a drawing**, compare shared glyphs in `<defs>`, a whole
+   `<symbol>` with a viewBox and per-occurrence `<use>` against retained paths.
+   [Updates to a shared source](https://www.w3.org/TR/SVG2/struct.html#UseElement)
+   can serve a live magnifier. A frozen record needs stable source geometry.
+   For different times reuse the plan and static shapes with independently
+   placed instances. Can selecting, hiding, jittering or rotating one copy
+   leave its neighbors intact? Preserve each view's accessible reading.
+3. **When optimizing many views**, count distinct layouts, motion samples
+   and paints separately. In the [power grid](../../../src/experiments/math-layout/course/power-grid.ts)
+   at `863d8271e`, 256 entries retained 2,528 marks from 23 glyph outlines.
+   Grouping ordered roles, placements and box dimensions gave 35 groups.
+   Omitting the box extents left six motion patterns for this fixture, matching
+   the digit counts of $m,n,n-1$. I checked the local keys, roles, translations,
+   scales and opacity against a representative at 1,001 positions. A small
+   Node 26.15.1 probe gave median per-position costs of 0.221 ms versus
+   0.011 ms over seven warmed sweeps, including a checksum. This was an
+   exploratory in-memory comparison. No maintained benchmark, DOM update,
+   browser rendering, grouping cost or general speedup is established by it.
+   Reproduce against [the browser baseline](2026-12-24-math-authoring-review.md#costs-and-checks).
+   Would the result survive a glyph, font, width, scale, content or timing
+   change? Never infer general interchangeability from equal digit counts.
+4. **When testing rewind**, use the [earlier comparison](2026-12-23-linked-view-specimens.md#a-fair-comparison).
+   Prepare positions, hit areas and endpoints once per relevant layout.
+   Outer flow, font changes, reparenting and real resizing can require browser
+   measurements. Can a direct jump skip all intervening work, including after
+   a change of width? Check cold setup, steady motion, disposal and actual
+   browser work. The [two paints](http://127.0.0.1:8217/experiments/math-layout/night.html?view=two-paints&at=910)
+   already share a sample. A pinned snapshot, a second live view and an
+   algebraic branch have three different responsibilities.
+
+**When passing the result to another teacher**, recover [two books and a
+tutor](2026-12-23-reference-tables.md#two-books-and-a-tutor). The earlier ambition
+includes several input formats, meaning-preserving macros, dependencies,
+intuitions, assessed distinctions, near-counterexamples and practice. Can a
+teacher or model compose two explanations from one checked object, say what
+was assumed, adapt the notation and follow a learner's question back to its
+original moment? Keep [the longer subject and level list](2026-12-23-math-layout-lab.md#applied-mathematics-and-other-entrances)
+available when choosing what to teach beyond the demonstrations.
