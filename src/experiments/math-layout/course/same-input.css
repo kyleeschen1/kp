@@ -1,5 +1,7 @@
 .proofsheet .controls label { font-size:var(--label); }
 .proofsheet .controls { gap:10px 22px; }
+.proofsheet .type-controls { margin-top:14px; }
+.proofsheet details.note { margin-top:8px; max-width:50em; }
 .proofsheet .controls+ .note { margin:16px 0 5px; }
 .proofsheet #references { margin-top:24px; }
 .comparison-row { border-top:1px solid var(--rule); padding:22px 0; scroll-margin-top:14px; }

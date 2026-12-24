@@ -1,18 +1,18 @@
 import { tex,type Notation } from "../cases.ts";
 import { LayoutGap } from "../layout-values.ts";
 import { composeBox,verified,type Placement } from "./box.ts";
-import { typeset } from "./typeset.ts";
+import { typeset,type TypeOptions } from "./typeset.ts";
 
 export type Line={id:string;left?:Notation;relation:"="|"≈"|"⇒";right:Notation};
-export function aligned(lines:readonly Line[],path="lines"){
+export function aligned(lines:readonly Line[],path="lines",options:Omit<TypeOptions,"path"|"display">={}){
   if(!lines.length)throw new LayoutGap(path,"Give a derivation at least one line.");
   const ids=new Set<string>();
   const rows=lines.map(line=>{
     if(!line.id.trim()||ids.has(line.id))throw new LayoutGap(path,"Name each line once.");
     ids.add(line.id);
     const name=path+"."+line.id;
-    const left=typeset(line.left??"",{path:name+".left"});
-    const right=typeset(line.right,{path:name+".right"});
+    const left=typeset(line.left??"",{...options,path:name+".left"});
+    const right=typeset(line.right,{...options,path:name+".right"});
     const sign=typeset(line.relation,{path:name+".relation"});
     if(!right.marks.length)throw new LayoutGap(name,"Supply the right side of the line.");
     return {line,left,right,sign};

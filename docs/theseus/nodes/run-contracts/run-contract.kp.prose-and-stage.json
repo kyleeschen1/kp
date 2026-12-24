@@ -102,7 +102,8 @@
     {
       "id": "type",
       "title": "Adversarial type comparison",
-      "status": "planned"
+      "summary": "Measure 80 same-input expressions in display and inline. Attached double-integral depth 0.901 vs 1.061 em original. Test thin, reinforced, full, bounded, italic air and fixed versus extended angles. No extra contacts across 640 checked boxes, stem variation from 0.396 px to zero at 42 px. Visual judgment of compactness remains open.",
+      "status": "complete"
     },
     {
       "id": "optical",

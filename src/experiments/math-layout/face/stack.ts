@@ -15,12 +15,15 @@ export function fraction(path:string,top:Box,bottom:Box,display:boolean,level:De
   return composeBox(width,[[top,(width-top.width)/2,-up],[rule,0,-axis],[bottom,(width-bottom.width)/2,down]]);
 }
 
-export function scripts(base:Box,sup:Box|undefined,sub:Box|undefined,cramped:boolean,operator=false){
+export function scripts(base:Box,sup:Box|undefined,sub:Box|undefined,cramped:boolean,operator=false,slanted=false){
   if(!sup&&!sub)return base;
   const compound=operator||base.marks.length!==1;
   let up=Math.max(em(cramped?"SuperscriptShiftUpCramped":"SuperscriptShiftUp"),
     compound?base.rise-em("SuperscriptBaselineDropMax"):0,(sup?.depth??0)+em("SuperscriptBottomMin"));
-  let down=Math.max(em("SubscriptShiftDown"),compound?base.depth+em("SubscriptBaselineDropMin"):0,
+  // An integral has a tail below the writing line. Use the tail as
+  // attachment, leaving one rule of air and half the italic correction.
+  const drop=slanted?em("FractionRuleThickness"):em("SubscriptBaselineDropMin");
+  let down=Math.max(em("SubscriptShiftDown"),compound?base.depth+drop:0,
     (sub?.rise??0)-em("SubscriptTopMax"));
   if(sup&&sub){
     const need=em("SubSuperscriptGapMin")-(up+down-sup.depth-sub.rise);
@@ -31,7 +34,7 @@ export function scripts(base:Box,sup:Box|undefined,sub:Box|undefined,cramped:boo
   }
   // Large sloping operators include their right overhang in the advance.
   const sx=operator?base.width:base.width+base.italic;
-  const bx=operator?base.width-base.italic:base.width;
+  const bx=operator?base.width-base.italic*(slanted?.5:1):base.width;
   const parts:Placement[]=[[base,0,0]];
   if(sup)parts.push([sup,sx,-up]);
   if(sub)parts.push([sub,bx,down]);

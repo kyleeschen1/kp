@@ -36,7 +36,9 @@ export function measure(id:string,path:string){
   return {id,width:m.advance/units,italic:m.italic/units,bearing:m.bearing/units,
     left:m.left/units,right:m.right/units,rise:m.top/units,depth:-m.bottom/units};
 }
-export type Measured=ReturnType<typeof measure>;
+export type Measured=ReturnType<typeof measure>&{
+  angle?:{source:string;opens:boolean;advance:number;lift:number};
+};
 export function lookup(char:string,path:string,depth:Depth=0,style:"variable"|"upright"="variable"){
   const c=char==="-"?"−":char;
   const names=style==="variable"&&Object.hasOwn(variables,c)?variables:roman;

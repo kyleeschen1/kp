@@ -8,9 +8,10 @@ import { composeBox } from "./box.ts";
 import { em } from "./math-face.ts";
 import { mathML,alignedMathML } from "./reading.ts";
 import { tallCases } from "./tall-cases.ts";
-import { typeset } from "./typeset.ts";
+import { typeset,type TypeOptions } from "./typeset.ts";
+import {adversarial} from "./adversarial.ts";
 
-export const packs={operators:"Large operators",tall:"Tall structures",mixed:"Enclosures",original:"Original sheet",lines:"Derivations"};
+export const packs={operators:"Large operators",stress:"Stress cases",tall:"Tall structures",mixed:"Enclosures",original:"Original sheet",lines:"Derivations"};
 export type Pack=keyof typeof packs;
 type Formula={id:string;title:string;question:string;pack:Pack}&(
   | {kind:"formula";input:Specimen["notation"]}
@@ -27,6 +28,7 @@ const quotient:Line[]=[
 ];
 
 export const comparisons:readonly Formula[]=[
+  ...formulas("stress",adversarial),
   ...formulas("operators",operatorCases),...formulas("tall",tallCases),
   ...formulas("mixed",enclosureCases),...formulas("original",[...cases,...slotChecks]),
   {id:"lines-quotient",pack:"lines",kind:"lines",title:"A quotient with a root",input:quotient,
@@ -36,15 +38,16 @@ export const comparisons:readonly Formula[]=[
     question:"Compare the two levels of indexing and the spacing between successive relations."}
 ];
 
-export function prepareComparison(id:string,display:boolean){
+export type ComparisonSettings=Omit<TypeOptions,"display"|"path">;
+export function prepareComparison(id:string,display:boolean,options:ComparisonSettings={}){
   const sample=comparisons.find(s=>s.id===id);
   if(!sample)throw new LayoutGap("sample","Choose a listed expression.");
   if(sample.kind==="formula"){
     const n=sample.input;
-    return {sample,source:tex(n),math:mathML(n,display),box:typeset(n,{display})};
+    return {sample,source:tex(n),math:mathML(n,display),box:typeset(n,{angles:"long",...options,display})};
   }
   const lines=sample.input;
-  const {box}=aligned(lines);
+  const {box}=aligned(lines,"lines",options);
   // A standalone derivation anchors on line one. Inside an aligned math
   // environment center the stack on the axis of its surrounding expression.
   const y=(box.rise-box.depth)/2-em("AxisHeight");

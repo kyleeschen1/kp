@@ -38,16 +38,15 @@ function sides(id:string){
   return rows;
 }
 
-export function pairMetrics(level:Depth){
+export function pairMetrics(level:Depth,target=face.constants.FractionRuleThickness/2){
   const variables=[...letters].map(char=>{
     const g=lookup(char,char,level);
     return {char,width:g.width*face.units,rows:sides(g.id)};
   });
   const changes:Record<string,number>={};
   let contacts=0;
-  // Half a rule of air at the closest shared scanline. An overhang by
-  // itself says nothing about the shape of the next letter.
-  const target=face.constants.FractionRuleThickness/2;
+  // An overhang by itself says nothing about the shape of the next
+  // letter. Compare the closest occupied scanline of the two contours.
   for(const a of variables)for(const b of variables){
     let min=Infinity;
     for(const [y,[,right]] of a.rows){
@@ -68,4 +67,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   });
   writeFileSync(new URL("../src/experiments/math-layout/face/variable-pairs.generated.json",import.meta.url),
     JSON.stringify(data,null,2)+"\n");
+  // A full rule of clearance after the optional 16-unit reinforcement.
+  const open=([0,1,2] as const).map(level=>pairMetrics(level,face.constants.FractionRuleThickness+16).changes);
+  writeFileSync(new URL("../src/experiments/math-layout/face/open-pairs.generated.json",import.meta.url),
+    JSON.stringify(open,null,2)+"\n");
 }

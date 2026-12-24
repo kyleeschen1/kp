@@ -19,7 +19,8 @@ export function joins(bounds:readonly number[],extra:number){
   return overlap;
 }
 
-export function stretch(id:string,char:string,want:number,level:Depth):Box {
+export type Angles="font"|"long";
+export function stretch(id:string,char:string,want:number,level:Depth,angles:Angles="font"):Box {
   if(char===".")return space();
   if(!Number.isFinite(want)||want<0||want>48)throw new LayoutGap(id,"Choose a delimiter span between 0 and 48 em.");
   const {sizes,parts}=vertical(char,id);
@@ -28,6 +29,17 @@ export function stretch(id:string,char:string,want:number,level:Depth):Box {
     const shape=glyphBox(id,char,fixed.glyph,level);
     const y=(shape.rise-shape.depth)/2-axis;
     return composeBox(shape.width,[[shape,0,y]]);
+  }
+  if(angles==="long"&&(char==="⟨"||char==="⟩")){
+    // The two long straight legs of the final design have slope 5:2.
+    // Translate its terminals, keeping the tip and its weight intact.
+    const source=sizes.at(-1)!.glyph;
+    if(want>6||Math.abs(source.rise+source.depth-3)>1e-8)
+      throw new LayoutGap(id,"This extended angle needs the 3 em design and a span of at most 6 em.");
+    const lift=(want-3)/2,advance=lift*2/5;
+    return glyphBox(id,char,{...source,id:source.id+".long."+want,
+      width:source.width+advance,right:source.right+advance,rise:source.rise+lift,depth:source.depth+lift,
+      angle:{source:source.id,opens:char==="⟨",advance,lift}},level);
   }
   if(!parts?.some(p=>p.extend))throw new LayoutGap(id,"This font has no extension pieces for "+char+".");
   for(let repeat=0;repeat<=128;repeat++){
@@ -55,9 +67,9 @@ export function stretch(id:string,char:string,want:number,level:Depth):Box {
   throw new LayoutGap(id,"This span exceeds the supported extension count.");
 }
 
-export function wrap(id:string,left:string,right:string,body:Box,level:Depth):Box{
+export function wrap(id:string,left:string,right:string,body:Box,level:Depth,angles:Angles="font"):Box{
   const span=2*Math.max(body.rise-axis,body.depth+axis)+.04;
-  const l=stretch(id+".left",left,span,level),r=stretch(id+".right",right,span,level);
+  const l=stretch(id+".left",left,span,level,angles),r=stretch(id+".right",right,span,level,angles);
   const inner=l.width+(l.width ? .045 : 0);
   const end=inner+body.width+(r.width ? .045 : 0);
   return composeBox(end+r.width,[[l,0,0],[body,inner,0],[r,end,0]]);

@@ -10,7 +10,7 @@ test("compare all independent inputs in display and inline with aligned baseline
     await expect(table).toHaveAttribute("data-state","ready",{timeout:30000});
     const errors=await table.locator('[data-status="incomplete"]').evaluateAll(items=>items.map(it=>it.id));
     expect(errors).toEqual([]);
-    await expect(root.locator("#report")).toContainText("64 of 64");
+    await expect(root.locator("#report")).toContainText("80 of 80");
     expect(await table.locator(".viewport").evaluateAll(list=>list.filter(e=>e.scrollWidth>e.clientWidth+1).length)).toBe(0);
     const summary=await table.locator("article").evaluateAll(items=>items.map(item=>{
       const cells=[...item.querySelectorAll<HTMLElement>(".area")];

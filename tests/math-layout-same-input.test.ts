@@ -5,8 +5,9 @@ import { mathML } from "../src/experiments/math-layout/face/reading.ts";
 import { LayoutGap } from "../src/experiments/math-layout/layout-values.ts";
 import { tex } from "../src/experiments/math-layout/cases.ts";
 
-test("each of 64 comparisons supplies the same expression to both references and the independent reader",()=>{
-  assert.equal(new Set(comparisons.map(c=>c.id)).size,64);
+test("each of 80 comparisons supplies the same expression to both references and the independent reader",()=>{
+  assert.equal(new Set(comparisons.map(c=>c.id)).size,80);
+  assert.equal(comparisons.filter(c=>c.pack!=="stress").length,64);
   for(const {id} of comparisons)for(const display of [false,true]){
     const {source,math,box,sample}=prepareComparison(id,display);
     assert.ok(source.length&&box.marks.length);

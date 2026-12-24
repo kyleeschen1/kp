@@ -3,9 +3,13 @@ import { distance,prepareComparison } from "../face/comparison.ts";
 import { drawBox } from "../face/paint.ts";
 import { referenceSlot } from "../reference-slot.ts";
 import { katexHtml,mathJaxSvg } from "../references.ts";
+import {face} from "../face/math-face.ts";
+import {reinforced} from "../face/connector-edges.ts";
+import type {LayoutGap} from "../layout-values.ts";
 
 const engines=["KP Equation","KaTeX","MathJax"];
-type Comparison=ReturnType<typeof prepareComparison>;
+type Prepared=ReturnType<typeof prepareComparison>;
+type Comparison=Prepared|Omit<Prepared,"box">&{box:null;repair:LayoutGap};
 type Engine=Parameters<typeof mathJaxSvg>[0];
 
 function cell(art:Element|Error,index:number,example:Comparison){
@@ -23,12 +27,12 @@ function cell(art:Element|Error,index:number,example:Comparison){
     return {section,print,area,detail,error:true};
   }
   print.prepend(art);
-  if(index){
+  if(index&&example.box){
     const copy=document.createElement("span");copy.className="comparison-overlay";
     drawBox(copy,example.box,example.source);
     area.append(copy);
     copy.style.marginTop=-example.box.rise+"em";
-  }else{
+  }else if(example.box){
     const b=extent(example.box.marks);
     const outline=document.createElement("span");
     outline.className="visible-ink";
@@ -59,21 +63,45 @@ export async function comparisonRow(example:Comparison,display:boolean,engine:En
   row.querySelector(".spoken")!.innerHTML=example.math;
   row.querySelector("pre")!.textContent=example.math;
   row.querySelector("textarea")!.value=source;
-  const kp=drawBox(document.createElement("span"),box,source).view;
+  const kp=example.box?drawBox(document.createElement("span"),example.box,source).view:
+    new Error(example.repair.path+" · "+example.repair.message);
   const ka=katexHtml(source,display);
   const jax=engine instanceof Error?engine:await mathJaxSvg(engine,source,display)
     .catch((e:unknown)=>e instanceof Error?e:new Error(String(e)));
   const cells=[kp,ka,jax].map((art,i)=>cell(art,i,example));
   row.querySelector(".three")!.append(...cells.map(c=>c.section));
-  const b=extent(box.marks);
-  row.querySelector(".ink-data")!.textContent=`KP ink extends from ${b.left.toFixed(3)} to ${b.right.toFixed(3)} em horizontally, ${(-b.top).toFixed(3)} em above and ${b.bottom.toFixed(3)} em below the baseline. ${box.marks.length} visible pieces.`;
+  if(box){
+    const b=extent(box.marks);
+    row.querySelector(".ink-data")!.textContent=`Native KP ink extends from ${b.left.toFixed(3)} to ${b.right.toFixed(3)} em horizontally, ${(-b.top).toFixed(3)} em above and ${b.bottom.toFixed(3)} em below the baseline. ${box.marks.length} visible pieces.`;
+  }
+  const contours=new Map<string,{native:string;heavier:string}>();
+  let heavier:boolean|undefined;
+  function weight(regular:boolean){
+    if(!box||heavier===regular)return;
+    heavier=regular;
+    // Reinforce the single joined owner only. Stroking each connector
+    // independently would paint the hidden hit targets a second time.
+    for(const path of row.querySelectorAll<SVGPathElement>('.equation-face path[fill="currentColor"]')){
+      const unit=path.hasAttribute("data-glyph")||path.hasAttribute("data-join")?face.units:1;
+      const assembly=path.dataset["join"];
+      if(assembly){
+        if(!contours.has(assembly))contours.set(assembly,{native:path.getAttribute("d")!,
+          heavier:reinforced(box.marks.filter(m=>m.assembly===assembly))});
+        const {native,heavier}=contours.get(assembly)!;
+        path.setAttribute("d",regular?heavier:native);
+      }
+      path.setAttribute("stroke",regular?"currentColor":"none");
+      path.setAttribute("stroke-width",String(.016*unit));
+      path.setAttribute("stroke-linejoin","round");
+    }
+  }
   function read(size:number){
     return cells.map(c=>c.error?undefined:referenceSlot(c.print,size,sample.id));
   }
   function show(metrics:ReturnType<typeof read>,address:string){
     const good=metrics.filter(m=>m!==undefined);
-    const peak=Math.max(...good.map(m=>m.rise)),depth=Math.max(...good.map(m=>m.depth));
-    const wide=Math.max(...good.map(m=>m.width));
+    const peak=Math.max(0,...good.map(m=>m.rise)),depth=Math.max(0,...good.map(m=>m.depth));
+    const wide=Math.max(0,...good.map(m=>m.width));
     heading.href=address+"#"+row.id;
     row.style.setProperty("--height",(peak+depth+.9)+"em");
     row.style.setProperty("--base",(peak+.45)+"em");
@@ -87,11 +115,12 @@ export async function comparisonRow(example:Comparison,display:boolean,engine:En
       c.area.style.setProperty("--slot-height",(m.rise+m.depth)+"em");
       c.detail.textContent=`W ${m.width.toFixed(3)}  ↑ ${m.rise.toFixed(3)}  ↓ ${m.depth.toFixed(3)}`;
     });
-    const baseline=metrics[0]!;
-    const deviations=metrics.flatMap((m,i)=>i&&m?[{...distance(baseline,m),engine:engines[i]}]:[]);
+    const baseline=metrics[0];
+    const deviations=metrics.flatMap((m,i)=>baseline&&i&&m?[{...distance(baseline,m),engine:engines[i]}]:[]);
     const largest=deviations.sort((a,b)=>Math.abs(b.change)-Math.abs(a.change))[0];
     const difference=row.querySelector(".difference")!;
-    difference.textContent=largest?`Largest difference · KP ${largest.key} ${largest.change>0?"+":""}${largest.change.toFixed(3)} em vs ${largest.engine}`:"No reference measurements.";
+    difference.textContent=largest?`Largest difference · KP ${largest.key} ${largest.change>0?"+":""}${largest.change.toFixed(3)} em vs ${largest.engine}`:
+      baseline?"No reference measurements.":"KP needs a layout repair.";
     const change=largest?Math.abs(largest.change):0;
     row.dataset["delta"]=String(change);
     row.dataset["status"]=good.length===3?"measured":"incomplete";
@@ -101,5 +130,5 @@ export async function comparisonRow(example:Comparison,display:boolean,engine:En
     const w=parseFloat(row.style.getPropertyValue("--width"))*size;
     row.classList.toggle("wide",w*3+24>px);
   }
-  return {row,read,show,fit};
+  return {row,read,show,fit,weight};
 }

@@ -339,11 +339,53 @@
       "scope": "structures",
       "checkedAt": "2026-12-24T11:31:01.937Z",
       "notes": "Eight still and moving comparisons preserve parents, grouping, power, bound limits, absolute scope and balance. Growing radical and brackets pass measured cap overlaps at 1001 spans and connected fill in Chromium. During integral travel, full-size survivors retain their roles with a time-matched shrinking control and during-step reading."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'compare integral attachment'",
+      "status": "failed",
+      "scope": "type",
+      "checkedAt": "2026-12-24T11:40:24.382Z",
+      "notes": "Reinforcement stroked internal boundaries, causing up to 0.396 px extra ink. Sew verified straight connectors into single perimeters before stroking."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "type",
+      "checkedAt": "2026-12-24T11:40:25.500Z",
+      "notes": "The 3.12 em bars have fixed designs. Derive the first assembled height per design and independently require the gap on the fixed caller."
+    },
+    {
+      "command": "npm run generate:math-layout-pairs",
+      "status": "passed",
+      "scope": "type",
+      "checkedAt": "2026-12-24T11:40:26.066Z",
+      "notes": "Measure 80 same-input expressions in display and inline. Attached double-integral depth 0.901 vs 1.061 em original. Test thin, reinforced, full, bounded, italic air and fixed versus extended angles. No extra contacts across 640 checked boxes, stem variation from 0.396 px to zero at 42 px. Visual judgment of compactness remains open."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'compare all independent inputs|unavailable local reference|measure contacts|compare integral attachment|inspect addressable math paths|sample filled ink for 2704'",
+      "status": "passed",
+      "scope": "type",
+      "checkedAt": "2026-12-24T11:40:26.617Z",
+      "notes": "Measure 80 same-input expressions in display and inline. Attached double-integral depth 0.901 vs 1.061 em original. Test thin, reinforced, full, bounded, italic air and fixed versus extended angles. No extra contacts across 640 checked boxes, stem variation from 0.396 px to zero at 42 px. Visual judgment of compactness remains open."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "type",
+      "checkedAt": "2026-12-24T11:40:27.187Z",
+      "notes": "Measure 80 same-input expressions in display and inline. Attached double-integral depth 0.901 vs 1.061 em original. Test thin, reinforced, full, bounded, italic air and fixed versus extended angles. No extra contacts across 640 checked boxes, stem variation from 0.396 px to zero at 42 px. Visual judgment of compactness remains open."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "type",
+      "checkedAt": "2026-12-24T11:40:27.728Z",
+      "notes": "Measure 80 same-input expressions in display and inline. Attached double-integral depth 0.901 vs 1.061 em original. Test thin, reinforced, full, bounded, italic air and fixed versus extended angles. No extra contacts across 640 checked boxes, stem variation from 0.396 px to zero at 42 px. Visual judgment of compactness remains open."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Eight still and moving comparisons preserve parents, grouping, power, bound limits, absolute scope and balance. Growing radical and brackets pass measured cap overlaps at 1001 spans and connected fill in Chromium. During integral travel, full-size survivors retain their roles with a time-matched shrinking control and during-step reading."
+    "summary": "Measure 80 same-input expressions in display and inline. Attached double-integral depth 0.901 vs 1.061 em original. Test thin, reinforced, full, bounded, italic air and fixed versus extended angles. No extra contacts across 640 checked boxes, stem variation from 0.396 px to zero at 42 px. Visual judgment of compactness remains open."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

@@ -4,11 +4,12 @@ import { integral,operators,type LargeOperator } from "../operators.ts";
 import { annotate,composeBox,glyphBox,scaleBox,space,verified,type Box,type Placement } from "./box.ts";
 import { face,lookup,operatorGlyph,scriptScale,type Depth } from "./math-face.ts";
 import variablePairs from "./variable-pairs.generated.json" with { type:"json" };
+import openPairs from "./open-pairs.generated.json" with {type:"json"};
 import { fraction,limits,matrix,scripts } from "./stack.ts";
-import { root,wrap } from "./stretch.ts";
+import { root,wrap,type Angles } from "./stretch.ts";
 
-type Context={level:Depth;display:boolean;cramped:boolean;optics:OpticalScale;nesting:number};
-export type TypeOptions={display?:boolean;optics?:OpticalScale;path?:string};
+type Context={level:Depth;display:boolean;cramped:boolean;optics:OpticalScale;nesting:number;angles:Angles;attached:boolean;openPairs:boolean};
+export type TypeOptions={display?:boolean;optics?:OpticalScale;path?:string;angles?:Angles;attached?:boolean;openPairs?:boolean};
 const size=(ctx:Context)=>opticalSize(scriptScale(ctx.level),ctx.optics,ctx.nesting,scriptScale(2));
 const script=(c:Context):Context=>({...c,level:c.level===0?1:2,display:false});
 const inside=(c:Context):Context=>({...c,nesting:c.nesting+1});
@@ -67,6 +68,7 @@ function inline(items:Notation[],root:string){
 }
 
 const pairs:readonly Readonly<Record<string,number>>[]=variablePairs;
+const wider:typeof pairs=openPairs;
 function variable(box:Box){
   const m=box.marks[0];
   return m?.kind==="glyph"&&m.x===0&&m.y===0&&m.size===1&&/^[A-Za-z]$/.test(m.symbol)&&
@@ -92,7 +94,7 @@ function sequence(items:Notation[],path:string,ctx:Context):Box{
     // Only a true neighboring pair uses contour clearance. A script can
     // start with a variable, but its trailing ink owns its own advance.
     const right=tag==="ordinary"?variable(box):"";
-    if(left&&right)x+=(pairs[ctx.level]![left+right]??0)/face.units;
+    if(left&&right)x+=((ctx.openPairs?wider:pairs)[ctx.level]![left+right]??0)/face.units;
     left=box.marks.length===1?right:"";
     parts.push([box,x,0]);
     x+=box.width;lastItalic=box.italic;
@@ -147,7 +149,7 @@ function compose(n:Notation,path:string,ctx:Context):Box{
     return scripts(base,sup,sub,cramped);
   }
   if("parentheses" in n)return wrap(path,"(",")",child("inside",n.parentheses,inside(ctx)),level);
-  if("fenced" in n)return wrap(path,n.left,n.right,child("inside",n.fenced,inside(ctx)),level);
+  if("fenced" in n)return wrap(path,n.left,n.right,child("inside",n.fenced,inside(ctx)),level,ctx.angles);
   if("matrix" in n){
     const rows=n.matrix.map((r,i)=>r.map((cell,j)=>child("cell"+i+"."+j,cell,{...ctx,display:false})));
     return wrap(path,"[","]",matrix(path,rows),level);
@@ -158,11 +160,12 @@ function compose(n:Notation,path:string,ctx:Context):Box{
   const symbol=operators[spec.operator];
   const base=glyphBox(path+".operator",symbol,operatorGlyph(symbol,path,display),level);
   const stack=spec.limits==="stack"||spec.limits===undefined&&display&&!integral(spec.operator);
-  return stack?limits(base,upper,lower):scripts(base,upper,lower,false,true);
+  return stack?limits(base,upper,lower):scripts(base,upper,lower,false,true,ctx.attached&&integral(spec.operator));
 }
 
 export function typeset(n:Notation,options:TypeOptions={}){
   const path=options.path??"root";
-  const ctx:Context={display:options.display??true,cramped:false,level:0,optics:options.optics??"standard",nesting:0};
+  const ctx:Context={display:options.display??true,cramped:false,level:0,optics:options.optics??"standard",nesting:0,
+    angles:options.angles??"font",attached:options.attached??true,openPairs:options.openPairs??false};
   return verified(compose(n,path,ctx),path);
 }

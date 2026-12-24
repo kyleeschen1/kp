@@ -1,5 +1,7 @@
 import "katex/dist/katex.css";
 import { LayoutGap } from "../layout-values.ts";
+import {tex} from "../cases.ts";
+import {mathML} from "../face/reading.ts";
 import { comparisons,packs,prepareComparison } from "../face/comparison.ts";
 import { loadMathJax } from "../references.ts";
 import { comparisonRow } from "./comparison-row.ts";
@@ -17,8 +19,21 @@ export function mount(root:HTMLElement){
       <label><input id="rank" type="checkbox"> Largest differences first</label>
       <label>Size <select id="size"></select></label>
     </div>
+    <div class="controls type-controls">
+      <label>KP weight <select id="weight"><option value="thin">Thin · native</option><option value="regular">Regular · reinforced</option></select></label>
+      <label>Contents <select id="contents"><option value="standard">Full</option><option value="bounded">Bounded</option></select></label>
+      <label>Integral limits <select id="limits"><option value="attached">Attached</option><option value="original">Original</option></select></label>
+      <label>Angles <select id="angles"><option value="long">Extend to 6 em</option><option value="font">Font only</option></select></label>
+      <label><input id="open-pairs" type="checkbox"> Open italic pairs</label>
+    </div>
     <p class="note" id="report" role="status"></p>
-    <p class="note">Width, rise and depth measure reserved space in em. Guides show the baseline and slot. The warm outline shows KP ink. Each formula keeps its natural size.</p>
+    <p class="note">Guides show the baseline, reserved space and native KP ink in em. The sources share a type size.</p>
+    <details class="note"><summary>What changes in KP?</summary>
+      <p>Regular adds a 0.016 em stroke to the thin outlines without changing their spacing. Bounded scales the contents of roots and fences to at least 90% and keeps scripts at or above half size.</p>
+      <p>Open italic pairs reserves a full rule of white space even with the extra stroke. Inspect PT, VV and Vb in Stress cases.</p>
+      <p>Attached brings the lower integral limit closer to the tail and gives it more room to the right.
+      The last fixed angle spans 3 em. In the extended study only its straight sides grow. Try the inner products in Stress cases.</p>
+    </details>
     <div id="references"></div>
   </div>`;
   const controller=new AbortController(),signal=controller.signal;
@@ -28,6 +43,12 @@ export function mount(root:HTMLElement){
   const sheet=at(".proofsheet"),table=at("#references"),report=at("#report");
   const group=select("#set"),size=select("#size"),inline=check("#inline"),rank=check("#rank");
   const guides=check("#guides"),overlay=check("#overlay");
+  const contents=select("#contents"),weight=select("#weight"),angles=select("#angles"),limits=select("#limits");
+  const open=check("#open-pairs");open.checked=request.get("pairs")==="open";
+  for(const picker of [contents,weight,angles,limits]){
+    picker.value=request.get(picker.id)??picker.value;
+    if(!picker.value)throw new LayoutGap(picker.id,"Choose a listed type treatment.");
+  }
   for(const [key,title] of Object.entries(packs)){
     const count=comparisons.filter(item=>item.pack===key).length;
     group.add(new Option(title+" · "+count,key));
@@ -42,6 +63,7 @@ export function mount(root:HTMLElement){
   inline.checked=request.get("style")==="inline";
   rank.checked=request.get("rank")==="1";overlay.checked=request.get("overlay")==="1";
   const address=()=>"?"+new URLSearchParams({view:"same-input",set:group.value,style:inline.checked?"inline":"display",
+    contents:contents.value,weight:weight.value,limits:limits.value,angles:angles.value,pairs:open.checked?"open":"normal",
     px:size.value,guides:guides.checked?"1":"0",overlay:overlay.checked?"1":"0",rank:rank.checked?"1":"0"});
   function options(){
     sheet.classList.toggle("draw-guides",guides.checked);
@@ -61,6 +83,7 @@ export function mount(root:HTMLElement){
   observer.observe(table);
   function measure(){
     options();
+    for(const r of rows)r.weight(weight.value==="regular");
     const metrics=rows.map(r=>r.read(Number(size.value)));
     const width=table.clientWidth;
     const status=address();
@@ -69,7 +92,7 @@ export function mount(root:HTMLElement){
     const ordered=rank.checked?results.sort((a,b)=>b.delta-a.delta):results;
     if(ordered.some((r,i)=>r.row!==table.children[i]))table.replaceChildren(...ordered.map(r=>r.row));
     const ready=results.filter(r=>r.row.dataset["status"]==="measured").length;
-    report.textContent=`${ready} of ${results.length} expressions measured in all three engines.${ready<results.length?" See the affected reference for the error.":""}`;
+    report.textContent=`${ready} of ${results.length} expressions measured in all three engines.${ready<results.length?" See each affected column for its location.":""}`;
     table.dataset["state"]="ready";
   }
   async function refresh(initial=false){
@@ -82,7 +105,15 @@ export function mount(root:HTMLElement){
     const jax=await engine;
     for(const item of list){
       if(mine!==ticket||signal.aborted)return;
-      next.push(await comparisonRow(prepareComparison(item.id,display),display,jax));
+      let example;
+      try{
+        example=prepareComparison(item.id,display,{optics:contents.value==="bounded"?"bounded":"standard",
+          angles:angles.value==="long"?"long":"font",attached:limits.value==="attached",openPairs:open.checked});
+      }catch(e){
+        if(!(e instanceof LayoutGap)||item.kind!=="formula")throw e;
+        example={sample:item,box:null,source:tex(item.input),math:mathML(item.input,display),repair:e};
+      }
+      next.push(await comparisonRow(example,display,jax));
     }
     if(mine!==ticket||signal.aborted)return;
     table.append(...next.map(r=>r.row));
@@ -100,8 +131,8 @@ export function mount(root:HTMLElement){
       report.textContent=error instanceof LayoutGap?error.path+" · "+error.message:"Cannot compare this collection. "+String(error);
     });
   }
-  for(const picker of [group,inline])picker.addEventListener("change",()=>run(),{signal});
-  for(const picker of [size,rank,guides,overlay])picker.addEventListener("change",()=>{if(rows.length)measure();else options();},{signal});
+  for(const picker of [group,inline,contents,angles,limits,open])picker.addEventListener("change",()=>run(),{signal});
+  for(const picker of [size,rank,guides,overlay,weight])picker.addEventListener("change",()=>{if(rows.length)measure();else options();},{signal});
   table.addEventListener("click",async event=>{
     if(!(event.target instanceof HTMLButtonElement))return;
     const section=event.target.closest(".copy-source")!;
