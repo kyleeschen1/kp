@@ -1,5 +1,6 @@
 @import "../reading.css";
 @import "../../../reader/presentation/reasoning-document-layout.css";
+@import "./foreground.css";
 
 * { box-sizing: border-box }
 body { margin: 0 }

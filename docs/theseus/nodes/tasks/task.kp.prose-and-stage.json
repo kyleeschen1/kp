@@ -52,11 +52,32 @@
       "scope": "paper",
       "checkedAt": "2026-12-24T10:44:33.627Z",
       "notes": "The f after g article builds as a static reading with three permanent equations, semantic math and an independently evaluated order check. Reviewed narrow, desktop and print output without script."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'foreground prose|composition article'",
+      "status": "passed",
+      "scope": "foreground",
+      "checkedAt": "2026-12-24T10:48:46.001Z",
+      "notes": "The two measured passages now cover the live stage, then release it before substitution. Checked slow and fast scroll at 1024 and an enlarged 390, reduced motion and both ends. Midpoint inspection found the old second move shrinks both calls almost away. Addressed next under record."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "foreground",
+      "checkedAt": "2026-12-24T10:48:46.915Z",
+      "notes": "The two measured passages now cover the live stage, then release it before substitution. Checked slow and fast scroll at 1024 and an enlarged 390, reduced motion and both ends. Midpoint inspection found the old second move shrinks both calls almost away. Addressed next under record."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "foreground",
+      "checkedAt": "2026-12-24T10:48:47.462Z",
+      "notes": "The two measured passages now cover the live stage, then release it before substitution. Checked slow and fast scroll at 1024 and an enlarged 390, reduced motion and both ends. Midpoint inspection found the old second move shrinks both calls almost away. Addressed next under record."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "The f after g article builds as a static reading with three permanent equations, semantic math and an independently evaluated order check. Reviewed narrow, desktop and print output without script."
+    "summary": "The two measured passages now cover the live stage, then release it before substitution. Checked slow and fast scroll at 1024 and an enlarged 390, reduced motion and both ends. Midpoint inspection found the old second move shrinks both calls almost away. Addressed next under record."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

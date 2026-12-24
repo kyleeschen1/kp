@@ -48,7 +48,8 @@
     {
       "id": "foreground",
       "title": "Stage under readable passages",
-      "status": "planned"
+      "summary": "The two measured passages now cover the live stage, then release it before substitution. Checked slow and fast scroll at 1024 and an enlarged 390, reduced motion and both ends. Midpoint inspection found the old second move shrinks both calls almost away. Addressed next under record.",
+      "status": "complete"
     },
     {
       "id": "record",

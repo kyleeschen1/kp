@@ -1,0 +1,22 @@
+import {span} from "./corridor.ts";
+
+export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTMLElement[]){
+  const height=window.innerHeight;
+  const top=window.scrollY+root.getBoundingClientRect().top;
+  const em=parseFloat(getComputedStyle(root).fontSize);
+  const rects=records.map(e=>e.getBoundingClientRect());
+  const centers=rects.map(rect=>rect.top+window.scrollY+rect.height/2);
+  // Sticky paragraphs change position during travel. Measure their natural
+  // end at the head of the space that follows, never their current inset.
+  const ends=passages.map(e=>e.querySelector(".travel")!.getBoundingClientRect().top+window.scrollY);
+  const cues=passages.map(e=>e.querySelector(".cue")!.getBoundingClientRect().height);
+  const largest=Math.max(...cues);
+  const band=Math.min(height*.77,centers[0]!,Math.max(height*.52,largest+em*4));
+  root.style.setProperty("--reading-line",band+"px");
+  root.style.setProperty("--cue-inset",Math.min(3.2*em,band-largest-2.1*em)+"px");
+  const spans=ends.map((end,i)=>span(centers[i]!,centers[i+1]!,end,rects[i]!.height/2,band,height,em,
+    end-cues[i]!-centers[i]!));
+  return {spans,top,band,centers};
+}
+
+export type Geometry=ReturnType<typeof pageGeometry>;

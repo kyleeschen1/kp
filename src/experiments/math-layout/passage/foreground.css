@@ -1,0 +1,56 @@
+@import "../../../reader/presentation/equation-rail.css";
+
+.underlay, #argument .energy-derivation-rail { display: none }
+@media screen {
+  #argument[data-live] {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    --rail-context: var(--axis);
+    --rail-paper: var(--paper);
+    --derivation-inspection-accent: var(--accent);
+    --span: clamp(13em, 44svh, 25em);
+    --expression: min(1.43em, 10.3cqi);
+    margin-top: .95em;
+  }
+  #reading #argument[data-live] [data-state] {
+    font-size: 1em;
+    height: 3.55em;
+    margin: 0;
+    display: grid;
+    align-items: center;
+  }
+  #argument[data-live] :is(.statement,.underlay) {
+    font-size: var(--expression);
+    text-align: center;
+  }
+  #argument[data-live] [data-state] .statement { opacity: var(--presence,1) }
+  #argument[data-live] .cue {
+    position: sticky;
+    top: var(--cue-inset, 1rem);
+    z-index: 2;
+    padding-block: .88em 1.12em;
+    background: var(--paper);
+  }
+  #argument[data-live] .travel { height: var(--length,var(--span)) }
+  #argument[data-live] [data-move] { padding-top: 2.7em }
+  #argument[data-live] .underlay {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0;
+    pointer-events: none;
+    opacity: var(--visibility,0);
+    transform: translateY(var(--position,0px));
+  }
+  .underlay svg { display: block; overflow: visible; margin: auto; transform: translateY(-50%) }
+  #argument[data-live] .energy-derivation-rail {
+    display: block;
+    position: absolute;
+    width: 1px;
+    left: .82em;
+    pointer-events: none;
+  }
+  #argument .energy-derivation-rail > span { position: absolute }
+  #argument[data-live] + #check { min-height: 48svh }
+}
