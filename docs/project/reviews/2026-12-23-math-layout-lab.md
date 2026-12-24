@@ -5,9 +5,10 @@ comparisons. Can a small KP layout experiment place familiar notation well
 enough to make the remaining differences worth investigating?
 
 **Resume here.** [Play the accepted case](http://127.0.0.1:8217/experiments/math-layout/#distribution)
-from Restore. See [the first unattended run proposal](#a-first-unattended-run),
-[the review evidence](#review-the-second-factor) or
-[the broader brainstorm](#from-math-layout-to-connected-explanations).
+from Restore. Open [the expanded eight-hour proposal](../2026-12-23-math-layout-overnight.md),
+[linked view specimens](2026-12-23-linked-view-specimens.md) or
+[reference tables](2026-12-23-reference-tables.md). The [review evidence](#review-the-second-factor)
+and [broader brainstorm](#from-math-layout-to-connected-explanations) follow.
 
 Use one local experiment at `/experiments/math-layout/`. A fixed set of
 notation fixtures owns the input. Derive TeX for both reference engines and
@@ -605,7 +606,12 @@ case before proposing a shared mechanism. Both require separate selection.
 
 ## A first unattended run
 
-**Proposed only · 23 December 2026.** The author wants substantial development
+**Earlier proposal · 23 December 2026.** The author asked for a deeper
+queue after noting how quickly the lab experiments finished. Use the
+[expanded proposal](../2026-12-23-math-layout-overnight.md) for the current
+choice of scope. The original reasoning below is retained for comparison.
+
+The author wants substantial development
 with little supervision. Keep the [accepted motion](#review-the-second-factor)
 available throughout. Return with two things to try and one question a
 teacher can reuse. All three start from the accepted case independently.
