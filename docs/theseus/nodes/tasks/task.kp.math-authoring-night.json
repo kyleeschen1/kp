@@ -1,0 +1,73 @@
+{
+  "id": "task.kp.math-authoring-night",
+  "kind": "task",
+  "title": "Author linked mathematical explanations from one checked source",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/2026-12-24-math-authoring-night.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.math-layout-night"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run test:math-layout",
+    "npm run typecheck:math-layout",
+    "npm run visual:math-layout",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "plan",
+      "checkedAt": "2026-12-24T05:46:27.440Z",
+      "notes": "Passed after adding the retrieval pointer. No promoted change in direction."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"compare locally rendered notation|follow the two factors in case 01|independent prepared fraction\"",
+      "status": "passed",
+      "scope": "preflight",
+      "checkedAt": "2026-12-24T05:46:42.360Z",
+      "notes": "Three baseline Chromium checks passed for the original sheet, accepted distribution and standalone prepared fraction. Shared server responded at 8217."
+    },
+    {
+      "command": "theseus plan run",
+      "status": "passed",
+      "scope": "preflight",
+      "checkedAt": "2026-12-24T05:46:43.332Z",
+      "notes": "Autonomy gate passed for the approved round two scope. Existing standard snapshot baseline from the first night is separate from scoped verification."
+    }
+  ],
+  "expectedLearning": [
+    "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"
+  ],
+  "allowedWork": [
+    "Implement approved isolated math lab experiments and teaching examples, scoped checks, dependent repairs, measurement and a joint review packet. Choose highest eligible per proposal. Start 2026-12-24T05:35:10Z."
+  ],
+  "disallowedWork": [
+    "No production migration, promotion, full TeX, unpaid or paid external model calls, unrelated repairs, publishing, deployment, merging, scheduling or extra agents."
+  ],
+  "criteria": [
+    {
+      "id": "checked-mathematics",
+      "weight": "high"
+    },
+    {
+      "id": "reversible-readings",
+      "weight": "high"
+    },
+    {
+      "id": "author-effort-and-cost",
+      "weight": "high"
+    }
+  ]
+}

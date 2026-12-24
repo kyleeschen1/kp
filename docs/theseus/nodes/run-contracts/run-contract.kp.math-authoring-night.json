@@ -1,0 +1,213 @@
+{
+  "id": "run-contract.kp.math-authoring-night",
+  "kind": "run-contract",
+  "title": "From mathematical type to a lesson a teacher can edit",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.math-authoring-night.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/2026-12-24-math-authoring-night.md",
+      "summary": "Author approved round two with the new typography, style and timing requests first and independent continuation."
+    }
+  ],
+  "verification": [
+    "npm run test:math-layout",
+    "npm run typecheck:math-layout",
+    "npm run visual:math-layout",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Implement approved isolated math lab experiments and teaching examples, scoped checks, dependent repairs, measurement and a joint review packet. Choose highest eligible per proposal. Start 2026-12-24T05:35:10Z."
+  ],
+  "disallowedWork": [
+    "No production migration, promotion, full TeX, unpaid or paid external model calls, unrelated repairs, publishing, deployment, merging, scheduling or extra agents."
+  ],
+  "goal": "Repair display scale, compare typography, follow established motion and test authoring a linked spring lesson. Continue ranked extensions within eight hours.",
+  "target": "task.kp.math-authoring-night",
+  "runMode": "run",
+  "maxSlices": 34,
+  "commitCadence": "Checked recoverable commits per experiment with hourly and final backup",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Reserve begins 2026-12-24T12:50:10Z. Hard stop 2026-12-24T13:35:10Z including handoff.",
+    "Safety or authority stop, user pause, mandatory unrepairable failure or eligible exhaustion. Preserve open decisions locally and advance eligible independent rows."
+  ],
+  "slices": [
+    {
+      "id": "operators",
+      "title": "Give large operators their proper scale",
+      "status": "planned"
+    },
+    {
+      "id": "optics",
+      "title": "Judge nested type at equal em sizes",
+      "status": "planned"
+    },
+    {
+      "id": "reading",
+      "title": "Bring back the solve and FTC reading style",
+      "status": "planned"
+    },
+    {
+      "id": "recognition",
+      "title": "Animate the reason for a substitution",
+      "status": "planned"
+    },
+    {
+      "id": "orbit",
+      "title": "Release a mass and predict its return",
+      "status": "planned"
+    },
+    {
+      "id": "spring",
+      "title": "Read one instant across a spring and three graphs",
+      "status": "planned"
+    },
+    {
+      "id": "levels",
+      "title": "Teach the same motion at different levels",
+      "status": "planned"
+    },
+    {
+      "id": "loss",
+      "title": "Separate drag from spring force",
+      "status": "planned"
+    },
+    {
+      "id": "drive",
+      "title": "Distinguish resonance from a transient",
+      "status": "planned"
+    },
+    {
+      "id": "modes",
+      "title": "Rebuild two motions from two modes",
+      "status": "planned"
+    },
+    {
+      "id": "lesson",
+      "title": "Compose a lesson out of objects",
+      "status": "planned"
+    },
+    {
+      "id": "spring-practice",
+      "title": "Probe understanding at each level",
+      "status": "planned"
+    },
+    {
+      "id": "share",
+      "title": "Exchange a checked lesson",
+      "status": "planned"
+    },
+    {
+      "id": "math-face",
+      "title": "Measure a genuine independent math font",
+      "status": "planned"
+    },
+    {
+      "id": "tall-math",
+      "title": "Keep nested math readable",
+      "status": "planned"
+    },
+    {
+      "id": "lines",
+      "title": "Lay out a whole derivation",
+      "status": "planned"
+    },
+    {
+      "id": "same-input",
+      "title": "Compare layout on adversarial inputs",
+      "status": "planned"
+    },
+    {
+      "id": "calculus",
+      "title": "Know which variable is bound",
+      "status": "planned"
+    },
+    {
+      "id": "notation",
+      "title": "Resolve meaning with declarations",
+      "status": "planned"
+    },
+    {
+      "id": "macros",
+      "title": "Connect writing to existing objects",
+      "status": "planned"
+    },
+    {
+      "id": "shelf",
+      "title": "Locate a definition and its uses",
+      "status": "planned"
+    },
+    {
+      "id": "factor",
+      "title": "Read the history of a rewrite",
+      "status": "planned"
+    },
+    {
+      "id": "substitute",
+      "title": "Trace a replacement through an expression",
+      "status": "planned"
+    },
+    {
+      "id": "square",
+      "title": "Follow an equivalent equation",
+      "status": "planned"
+    },
+    {
+      "id": "matrix-path",
+      "title": "Watch a matrix act on a vector",
+      "status": "planned"
+    },
+    {
+      "id": "rules",
+      "title": "Pick a calculus rule by structure",
+      "status": "planned"
+    },
+    {
+      "id": "linear",
+      "title": "See where linear and quadratic models differ",
+      "status": "planned"
+    },
+    {
+      "id": "probability",
+      "title": "Choose a model and a test",
+      "status": "planned"
+    },
+    {
+      "id": "models",
+      "title": "Explore two families of models",
+      "status": "planned"
+    },
+    {
+      "id": "drills",
+      "title": "Derive practice from a reference",
+      "status": "planned"
+    },
+    {
+      "id": "author-trial",
+      "title": "Build another explanation from the same ingredients",
+      "status": "planned"
+    },
+    {
+      "id": "compiled",
+      "title": "Deliver a prepared lesson",
+      "status": "planned"
+    },
+    {
+      "id": "pressure",
+      "title": "Find the cost of scale",
+      "status": "planned"
+    },
+    {
+      "id": "handoff",
+      "title": "Make the design decisions inspectable",
+      "status": "planned"
+    }
+  ]
+}

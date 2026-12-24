@@ -61,6 +61,7 @@ or scheduled review was created by recording this direction.
 ## Named retrieval
 
 - When returning to **math layout**, [case 01 and the second a](../reviews/2026-12-23-math-layout-lab.md#review-the-second-factor) passed its visual review. The [approved eight-hour plan](../2026-12-23-math-layout-overnight.md) combines [one change in several views](../reviews/2026-12-23-linked-view-specimens.md), [reference tables](../reviews/2026-12-23-reference-tables.md) and [bounded semantic LaTeX input](../2026-12-23-math-layout-overnight.md#how-much-latex-should-kp-understand). Start with the [three morning review decisions](../reviews/2026-12-24-math-layout-morning.md). Theseus owns progress. All new visual choices await review before promotion.
+- The [second round](../2026-12-24-math-authoring-night.md) begins with display operators, nested sizing and the established tutorial style and timing. One spring is the test of whether a teacher can author several readings of the same system. This remains an isolated lab.
 - When linking a symbol to a rule, diff or flashcard, revisit [reading a symbol in context](../reviews/2026-12-23-math-layout-lab.md#reading-a-symbol-in-context). Can two occurrences share an explanation and keep separate return points?
 - When composing courses or adapting a tutorial, revisit [teachers and shared objects](../reviews/2026-12-23-math-layout-lab.md#teachers-books-and-generated-tutorials) and [one market across models](../reviews/2026-12-23-math-layout-lab.md#one-familiar-graph-through-a-whole-subject). Which assumptions change?
 
