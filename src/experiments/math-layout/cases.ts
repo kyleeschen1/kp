@@ -5,6 +5,8 @@ import type { LargeOperator } from "./operators.ts";
 
 // These are fixed notation specimens. Both TeX engines and the geometry
 // experiment consume this tree, so display variants cannot drift apart.
+export type LeftFence = "(" | "[" | "{" | "⌊" | "⌈" | "|" | "∥" | "⟨" | ".";
+export type RightFence = ")" | "]" | "}" | "⌋" | "⌉" | "|" | "∥" | "⟩" | ".";
 export type Notation =
   | string
   | { occurrence: string; glyph: string }
@@ -15,6 +17,7 @@ export type Notation =
   | { root: Notation; index?: Notation }
   | { phantom: Notation }
   | { parentheses: Notation }
+  | { fenced: Notation; left: LeftFence; right: RightFence }
   | { sumFrom: Notation; to: Notation }
   | LargeOperator
   | { space: "thin" }
@@ -25,6 +28,20 @@ const row = (...parts: Notation[]): Notation => ({ row: parts });
 const frac = (numerator: Notation, denominator: Notation) => ({ numerator, denominator });
 const square = (base: Notation): Notation => ({ base, sup: "2" });
 const parens = (parentheses: Notation): Notation => ({ parentheses });
+
+function fenceTex(value:LeftFence|RightFence){
+  switch(value){
+    case "{":case "}":return "\\"+value;
+    case "⌊":return "\\lfloor ";
+    case "⌋":return "\\rfloor ";
+    case "⌈":return "\\lceil ";
+    case "⌉":return "\\rceil ";
+    case "⟨":return "\\langle ";
+    case "⟩":return "\\rangle ";
+    case "∥":return "\\Vert ";
+    default:return value;
+  }
+}
 
 export function tex(n: Notation): string {
   if (typeof n === "string") return n.replaceAll("∞", "\\infty ").replaceAll("π", "\\pi ")
@@ -44,6 +61,7 @@ export function tex(n: Notation): string {
     (n.sup ? "^{" + tex(n.sup) + "}" : "");
   if ("root" in n) return "\\sqrt" + (n.index ? "[" + tex(n.index) + "]" : "") + "{" + tex(n.root) + "}";
   if ("phantom" in n) return "\\phantom{" + tex(n.phantom) + "}";
+  if ("fenced" in n) return "\\left"+fenceTex(n.left)+tex(n.fenced)+"\\right"+fenceTex(n.right);
   if ("parentheses" in n) return "\\left(" + tex(n.parentheses) + "\\right)";
   if ("sumFrom" in n) return "\\sum_{" + tex(n.sumFrom) + "}^{" + tex(n.to) + "}";
   return "\\begin{bmatrix}" + n.matrix.map(r => r.map(tex).join(" & ")).join(" \\\\ ") + "\\end{bmatrix}";

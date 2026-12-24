@@ -126,7 +126,8 @@
     {
       "id": "tall-math",
       "title": "Keep nested math readable",
-      "status": "planned"
+      "summary": "Review course.html?view=tall-math&sample=degrees&px=54. Select i and j, compare the enclosure policies and inspect a join in the tall matrix. Guides show ink and the two axes.",
+      "status": "complete"
     },
     {
       "id": "lines",

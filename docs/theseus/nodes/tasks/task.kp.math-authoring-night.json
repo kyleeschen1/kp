@@ -402,11 +402,39 @@
       "scope": "math-face",
       "checkedAt": "2026-12-24T06:38:08.563Z",
       "notes": "Exact extract check produced 761 shapes and 56 constants. Metrics 100452 bytes and vector paths 319264 bytes before compression. The guard blocks both references and verifies independent geometry. Fixed ends and free extenders checked after correcting a test assumption about floors and ceilings."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"inspect addressable|typesetting extents|assembled bracket\"",
+      "status": "failed",
+      "scope": "tall-math",
+      "checkedAt": "2026-12-24T06:46:15.454Z",
+      "notes": "The new raster canary measured a 1.196 px stem. A detached SVG image used the default 150 px viewport. Set explicit intrinsic width and height for 54 px per em and repeat the same threshold."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "tall-math",
+      "checkedAt": "2026-12-24T06:46:41.322Z",
+      "notes": "114 passed. All 7 cases and original 12 maintain vertical containment in both styles at all three scales. Built Chromium with references blocked measured path errors under 0.09 px. At 54 px a continuous bracket stem measured 3.239 to 3.247 px of ink. Unified connector paint retains separately inspectable addresses. Original type and bracket checks passed. Tall angles still need an extension recipe."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "tall-math",
+      "checkedAt": "2026-12-24T06:46:42.158Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"inspect addressable|typesetting extents|assembled bracket\"",
+      "status": "passed",
+      "scope": "tall-math",
+      "checkedAt": "2026-12-24T06:46:42.740Z",
+      "notes": "3 passed. All 7 cases and original 12 maintain vertical containment in both styles at all three scales. Built Chromium with references blocked measured path errors under 0.09 px. At 54 px a continuous bracket stem measured 3.239 to 3.247 px of ink. Unified connector paint retains separately inspectable addresses. Original type and bracket checks passed. Tall angles still need an extension recipe."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "math-face. Reproduce with scripts/extract-math-layout-face.py and the original face identified in the KP Equation manifest. The lookup path supports script alternates, fixed operators and extension recipes without the TeX references."
+    "summary": "tall-math. Review course.html?view=tall-math&sample=degrees&px=54. Select i and j, compare the enclosure policies and inspect a join in the tall matrix. Guides show ink and the two axes."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

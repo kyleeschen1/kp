@@ -1,0 +1,122 @@
+import type { Notation } from "../cases.ts";
+import { LayoutGap,opticalSize,type OpticalScale } from "../layout-values.ts";
+import { integral,operators,type LargeOperator } from "../operators.ts";
+import { annotate,composeBox,glyphBox,scaleBox,space,verified,type Box,type Placement } from "./box.ts";
+import { lookup,operatorGlyph,scriptScale,type Depth } from "./math-face.ts";
+import { fraction,limits,matrix,scripts } from "./stack.ts";
+import { root,wrap } from "./stretch.ts";
+
+type Context={level:Depth;display:boolean;cramped:boolean;optics:OpticalScale;nesting:number};
+export type TypeOptions={display?:boolean;optics?:OpticalScale;path?:string};
+const size=(ctx:Context)=>opticalSize(scriptScale(ctx.level),ctx.optics,ctx.nesting,scriptScale(2));
+const script=(c:Context):Context=>({...c,level:c.level===0?1:2,display:false});
+const inside=(c:Context):Context=>({...c,nesting:c.nesting+1});
+
+type Class="operator"|"open"|"close"|"binary"|"sign"|"relation"|"ordinary"|"punctuation"|"glue";
+function atom(n:Notation):Class {
+  if(typeof n==="string"){
+    if(["=","<",">","≤","≥","≈","≠","→","⇒","∈","∉","⇔","∝"].includes(n))return "relation";
+    if(["-","−","+","±","∓","×","⋅","÷","∪","∩"].includes(n))return "binary";
+    if(["(","[","{","⌊","⌈","⟨"].includes(n))return "open";
+    if([")","]","}","⌋","⌉","⟩"].includes(n))return "close";
+    if(n===","||n===";")return "punctuation";
+    return "ordinary";
+  }
+  if("part" in n)return atom(n.notation);
+  if("glyph" in n)return atom(n.glyph);
+  if("base" in n)return atom(n.base);
+  if("space" in n)return "glue";
+  if("operator" in n||"sumFrom" in n||"fn" in n)return "operator";
+  return "ordinary";
+}
+function gap(before:Class|undefined,now:Class,level:Depth){
+  if(!before||before==="open"||now==="close"||now==="punctuation")return 0;
+  if(before==="operator"&&now!=="open"&&now!=="relation"||now==="operator"&&before==="ordinary")return 3/18;
+  if(level)return 0;
+  if(now==="relation"||before==="relation")return 5/18;
+  if(now==="binary"||before==="binary")return 4/18;
+  return before==="punctuation"?3/18:0;
+}
+
+function sequence(items:Notation[],path:string,ctx:Context):Box{
+  const list=items.flatMap<Notation>(n=>typeof n==="string"?[...n]:[n]);
+  const parts:Placement[]=[];
+  let x=0,prev:Class|undefined,lastItalic=0;
+  for(const [i,n] of list.entries()){
+    const rowPath=path+"."+i;
+    let tag=atom(n);
+    if(tag==="binary"){
+      const next=list[i+1];
+      if(!(prev==="ordinary"||prev==="close")||next===undefined||
+        ["relation","close","punctuation"].includes(atom(next)))tag="sign";
+    }
+    const box=typeof n==="string"?glyphBox(rowPath,n,lookup(n,rowPath,ctx.level),ctx.level):compose(n,rowPath,ctx);
+    if(tag!=="glue")x+=gap(prev,tag,ctx.level);
+    parts.push([box,x,0]);
+    x+=box.width;lastItalic=box.italic;
+    if(tag!=="glue")prev=tag;
+  }
+  return composeBox(x,parts,lastItalic);
+}
+
+function compose(n:Notation,path:string,ctx:Context):Box{
+  const {level,display,cramped}=ctx;
+  if(path.split(".").length>80)throw new LayoutGap(path,"Use a shallower notation tree.");
+  const child=(key:string,item:Notation,c=ctx)=>
+    scaleBox(compose(item,path+"."+key,c),size(c)/size(ctx));
+  if(typeof n==="string")return sequence([n],path,ctx);
+  if("part" in n)return annotate(child("part",n.notation),n.part,path);
+  if("glyph" in n){
+    const single=glyphBox(path,n.glyph,lookup(n.glyph,path,level),level);
+    return annotate(single,n.occurrence,path,true);
+  }
+  if("row" in n)return sequence(n.row,path,ctx);
+  if("space" in n)return space(3/18);
+  if("phantom" in n)return {...child("phantom",n.phantom),marks:[]};
+  if("fn" in n){
+    let x=0;
+    const items:Placement[]=[];
+    for(const [i,char] of [...n.fn].entries()){
+      const id=path+".name"+i;
+      const glyph=glyphBox(id,char,lookup(char,id,level,"upright"),level);
+      items.push([glyph,x,0]);x+=glyph.width;
+    }
+    return composeBox(x,items);
+  }
+  if("root" in n){
+    const body=child("body",n.root,{...inside(ctx),cramped:true});
+    const degree=n.index===undefined?undefined:child("index",n.index,{...ctx,display:false,level:2});
+    return root(path,body,degree,display,level);
+  }
+  if("numerator" in n){
+    const c=display?{...ctx,display:false}:script(ctx);
+    const top=child("numerator",n.numerator,c);
+    const bottom=child("denominator",n.denominator,{...c,cramped:true});
+    return fraction(path,top,bottom,display,level);
+  }
+  if("base" in n){
+    const base=child("base",n.base);
+    const sup=n.sup===undefined?undefined:child("sup",n.sup,script(ctx));
+    const sub=n.sub===undefined?undefined:child("sub",n.sub,{...script(ctx),cramped:true});
+    return scripts(base,sup,sub,cramped);
+  }
+  if("parentheses" in n)return wrap(path,"(",")",child("inside",n.parentheses,inside(ctx)),level);
+  if("fenced" in n)return wrap(path,n.left,n.right,child("inside",n.fenced,inside(ctx)),level);
+  if("matrix" in n){
+    const rows=n.matrix.map((r,i)=>r.map((cell,j)=>child("cell"+i+"."+j,cell,{...ctx,display:false})));
+    return wrap(path,"[","]",matrix(path,rows),level);
+  }
+  const spec:LargeOperator="sumFrom" in n?{operator:"sum",lower:n.sumFrom,upper:n.to}:n;
+  const upper=spec.upper===undefined?undefined:child("upper",spec.upper,script(ctx));
+  const lower=spec.lower===undefined?undefined:child("lower",spec.lower,{...script(ctx),cramped:true});
+  const symbol=operators[spec.operator];
+  const base=glyphBox(path+".operator",symbol,operatorGlyph(symbol,path,display),level);
+  const stack=spec.limits==="stack"||spec.limits===undefined&&display&&!integral(spec.operator);
+  return stack?limits(base,upper,lower):scripts(base,upper,lower,false,true);
+}
+
+export function typeset(n:Notation,options:TypeOptions={}){
+  const path=options.path??"root";
+  const ctx:Context={display:options.display??true,cramped:false,level:0,optics:options.optics??"standard",nesting:0};
+  return verified(compose(n,path,ctx),path);
+}

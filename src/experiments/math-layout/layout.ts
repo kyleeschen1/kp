@@ -3,7 +3,7 @@ import metricData from "katex/src/fontMetricsData.js";
 import type { CharacterMetricsTuple } from "katex/src/types/fonts.ts";
 import type { Notation } from "./cases.ts";
 import { integral, integralAdvance, operators, type LargeOperator } from "./operators.ts";
-import { LayoutGap, thickness } from "./layout-values.ts";
+import { LayoutGap, thickness, opticalSize, type OpticalScale } from "./layout-values.ts";
 export { LayoutGap, thickness } from "./layout-values.ts";
 
 // All lengths are in em. Positive y runs down from the local baseline.
@@ -225,14 +225,11 @@ export function bracketPart(id:string, char:"⎡"|"⎢"|"⎣"|"⎤"|"⎥"|"⎦")
   return glyph(id,char,"Size4-Regular");
 }
 
-export type OpticalScale = "standard" | "nested" | "bounded";
+export type { OpticalScale } from "./layout-values.ts";
 type Context = { face?: ControlFace | undefined; optics: OpticalScale; depth: number; extend: boolean };
 
 function sizeAt(style: Style, { optics, depth }: Context) {
-  if (optics === "standard") return scale[style];
-  const reduction = .94 ** depth;
-  return optics === "nested" ? scale[style] * reduction :
-    Math.max(scale.small, scale[style] * Math.max(.9, reduction));
+  return opticalSize(scale[style],optics,depth,scale.small);
 }
 
 function sequence(items: Notation[], style: Style, path: string, ctx: Context): Box {
@@ -312,6 +309,7 @@ function compose(n: Notation, style: Style, path: string, ctx: Context): Box {
   if ("root" in n) return radical(path, child("body", n.root, style, inside()),
     n.index ? child("index", n.index, "small") : undefined, display, ctx.extend);
   if ("phantom" in n) return { ...child("space", n.phantom), marks: [] };
+  if ("fenced" in n) throw new LayoutGap(path, "Use the independent math face for explicit delimiter pairs.");
   if ("parentheses" in n) return fenced(path, "()", child("inside", n.parentheses, style, inside()), ctx.extend);
   if ("matrix" in n) return fenced(path, "[]", matrixBody(path, n.matrix.map((r, i) =>
     r.map((cell, j) => child("cell" + i + "." + j, cell, "text")))), ctx.extend);

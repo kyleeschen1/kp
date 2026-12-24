@@ -1,0 +1,17 @@
+.tall-math select { max-width:100%; min-width:0; }
+.tall-math .controls label { font-size:var(--label); }
+.tall-math #question { margin-top:20px; }
+.tall-math #specimen { margin:12px 0; padding:26px 18px; text-align:center; line-height:1; min-height:200px; align-content:center; }
+.tall-math .equation-face { display:block; margin:auto; }
+.tall-math [data-address] { cursor:pointer; pointer-events:bounding-box; }
+.tall-math [data-address]:hover { color:var(--relation); }
+.tall-math [data-address].selected { color:var(--accent); }
+.tall-math .guides { fill:none; stroke:var(--accent); stroke-width:1; }
+.tall-math .baseline { stroke:var(--relation); }
+.tall-math .axis { stroke:var(--axis); stroke-dasharray:4 3; }
+.tall-math .glass { gap:12px; }
+.tall-math .glass input { flex:1 1 140px; max-width:280px; }
+.tall-math .glass a { margin-left:auto; font-size:var(--label); }
+.tall-math #ownership,.tall-math #source { overflow-wrap:anywhere; white-space:pre-wrap; }
+.tall-math :is(.pairing p,#piece) { margin-top:12px; }
+.tall-math .pairing>section { min-width:0; }
