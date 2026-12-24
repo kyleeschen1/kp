@@ -1,0 +1,46 @@
+import { test,expect } from "@playwright/test";
+import { lesson,capture,scrub } from "./math-layout-course.ts";
+
+test("follow both factors into a single quotient and keep invalid rewrites unavailable",async({page},info)=>{
+  const root=await lesson(page,"factor&at=0");
+  const copies=root.locator('.proof-ink path[data-symbol="x"][visibility=visible]');
+  await expect(copies).toHaveCount(3);
+  await scrub(page,85,".timeline input");
+  const pose=()=>root.locator(".proof-ink path").evaluateAll(ps=>ps.map(p=>p.getAttribute("transform")));
+  const at=await pose();
+  await capture(page,info,"two-origins");
+  await root.locator(".stops").getByText("Factor",{exact:true}).click();
+  await expect(copies).toHaveCount(2);
+  await capture(page,info,"one-factor");
+  await scrub(page,750,".timeline input");
+  await expect(root.locator("mark")).toHaveCount(3);
+  await expect(copies).toHaveCount(0);
+  await scrub(page,85,".timeline input");
+  expect(await pose()).toEqual(at);
+  await root.locator("#save").click();
+  await expect(root.locator(".timeline input")).toHaveValue("85");
+  expect(await pose()).toEqual(at);
+  await root.locator("#factor-value").selectOption("0");
+  await expect(root.locator(".timeline")).toHaveCount(0);
+  await expect(root.locator("#check")).toContainText("no value");
+  await root.locator("select").first().selectOption("missing");
+  await root.locator("#factor-value").selectOption("1");
+  await expect(root.locator("#check")).toContainText("coincidence");
+  await expect(root.locator("#check")).toContainText("3.5");
+  await expect(root.locator(".timeline")).toHaveCount(0);
+  await capture(page,info,"false-cancellation");
+  await root.locator("select").first().selectOption("shared");
+  await expect(root.locator(".timeline")).toHaveCount(1);
+  await expect(root.locator(".timeline input")).toHaveValue("85");
+});
+test("factor on the independent face with references blocked and reduced motion",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.route(/katex|mathjax/i,route=>route.abort());
+  const root=await lesson(page,"factor",390,true);
+  await root.locator(".play").click();
+  await expect(root.locator(".timeline input")).toHaveValue("250");
+  await root.locator(".reverse").click();
+  await expect(root.locator(".timeline input")).toHaveValue("0");
+  await expect(root.locator("details math")).toHaveCount(5);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

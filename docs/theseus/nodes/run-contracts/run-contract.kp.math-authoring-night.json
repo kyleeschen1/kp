@@ -168,7 +168,8 @@
     {
       "id": "factor",
       "title": "Read the history of a rewrite",
-      "status": "planned"
+      "summary": "Review course.html?view=factor&at=85. Return from Cancel to Factor, then compare xa + b at x = 1.",
+      "status": "complete"
     },
     {
       "id": "substitute",

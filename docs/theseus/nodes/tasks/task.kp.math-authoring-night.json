@@ -591,11 +591,39 @@
       "scope": "shelf",
       "checkedAt": "2026-12-24T07:16:24.566Z",
       "notes": "5 passed. 17 objects with two forms each. Every role has ink in both forms. Checked reverse links, dependency closure, distinct occurrences, phone-width Hessian, spring, macro and accessible paths. Library is local and illustrative."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"follow both factors|factor on the independent|replay the extra one\"",
+      "status": "failed",
+      "scope": "factor",
+      "checkedAt": "2026-12-24T07:20:15.146Z",
+      "notes": "The first code element changed when details were mounted and received origin marks intended for the source. Name the source target, reset hidden transforms on reverse, and reuse the numerator branch arc with separation gating."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "factor",
+      "checkedAt": "2026-12-24T07:20:44.937Z",
+      "notes": "134 passed. Every sampled returning copy agrees with the original slot path. Three ancestry spans, domain conflict, invalid coincidence, reversal and reduced motion verified. Independent built lesson runs with KaTeX and MathJax blocked. Earlier integral preserved."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "factor",
+      "checkedAt": "2026-12-24T07:20:45.712Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"follow both factors|factor on the independent|replay the extra one\"",
+      "status": "passed",
+      "scope": "factor",
+      "checkedAt": "2026-12-24T07:20:46.261Z",
+      "notes": "3 passed. Every sampled returning copy agrees with the original slot path. Three ancestry spans, domain conflict, invalid coincidence, reversal and reduced motion verified. Independent built lesson runs with KaTeX and MathJax blocked. Earlier integral preserved."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "shelf. Review course.html?view=shelf. Follow U to displacement and return to its exact parent. Compare both readings of the Hessian."
+    "summary": "factor. Review course.html?view=factor&at=85. Return from Cancel to Factor, then compare xa + b at x = 1."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

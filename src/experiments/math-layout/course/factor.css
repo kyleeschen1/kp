@@ -1,0 +1,7 @@
+.factor .controls.panel {gap:14px 20px}
+.factor #save {margin-left:auto;font-size:var(--label)}
+.factor code {font-size:1.08rem}
+.factor mark {background:var(--warm);color:var(--accent)}
+.factor #domain {color:var(--muted)}
+.factor #calculation>.study-math {font-size:2rem}
+.factor .proof-ink {padding-block:28px}

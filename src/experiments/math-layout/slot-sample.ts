@@ -1,7 +1,7 @@
 import { sampleKpLessonCanonicalDistributionMotion, type KpLessonCanonicalDistributionMotionFrame }
   from "../../animation/distribution-motion-profile.ts";
 import type { Mark } from "./layout.ts";
-import type { slotPlan, Track } from "./slot-motion.ts";
+import type { slotPlan } from "./slot-motion.ts";
 
 export const stops = ["Original", "Hold", "Release", "Restore", "Distribute"] as const;
 export const restored = stops.indexOf("Restore") / (stops.length - 1);
@@ -15,7 +15,9 @@ function ease(p: number) {
   return t * t * (3 - 2 * t);
 }
 
-function branch(track: Extract<Track, { role: "copy" }>, motion: KpLessonCanonicalDistributionMotionFrame) {
+type Location={x:number;y:number};
+export type FactorBranch={m:Location;leader:Location;end:Location;clearance:number;height:number};
+export function branch(track:FactorBranch,motion:KpLessonCanonicalDistributionMotionFrame) {
   const { m, leader, end } = track, t = motion.followerProgress;
   if (t === 1) return { x: end.x, y: end.y, stretch: 1, opacity: 1 };
   // Leave the moving first factor, clearing the intervening addend and
