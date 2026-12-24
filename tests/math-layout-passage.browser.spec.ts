@@ -77,9 +77,77 @@ test("foreground prose leads each exchange, including enlarged wrapped text and 
   }
 });
 
-test("working copy and permanent record hand off once, reverse and survive a new measure",async({page},info)=>{
+test("lifted crossing changes the equation as the sentence passes behind the working ink",async({page},info)=>{
+  const root=page.locator("#argument");
+  for(const width of [980,375]){
+    await page.setViewportSize({width,height:width===980?880:755});
+    for(const [section,p] of [["replace",.57],["replace",.64],["square",.52]] as const){
+      await page.goto(url+"?stage=lift&at="+p+"#"+section);
+      await expect(root).toHaveAttribute("data-at",String(((section==="replace"?0:1)+p)/2));
+      await page.evaluate(()=>document.fonts.ready);
+      await expect(root).toHaveAttribute("data-phase","changing");
+      await expect(root.locator(".underlay")).toHaveCSS("opacity","1");
+      const overlap=await root.evaluate((e,id)=>{
+        const words=document.createRange();
+        words.selectNodeContents(e.querySelector("#"+id+" .cue")!);
+        const stage=e.querySelector(".underlay")!;
+        const veil=getComputedStyle(stage,"::after");
+        const overText=Array.from(stage.querySelectorAll('path[visibility="visible"]')).some(mark=>{
+          const r=mark.getBoundingClientRect();
+          return Array.from(words.getClientRects()).some(b=>b.left<r.right&&b.right>r.left&&b.top<r.bottom&&b.bottom>r.top);
+        });
+        return {overText,veiled:veil.maskImage!=="none"&&veil.opacity==="1",
+          overflow:document.documentElement.scrollWidth-innerWidth};
+      },section);
+      await page.screenshot({path:info.outputPath(`lift-${width}-${Math.round(p*100)}.png`)});
+      expect.soft(overlap.overText).toBe(true);
+      expect.soft(overlap.veiled).toBe(true);
+      expect.soft(overlap.overflow).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+test("lifted crossing leaves the prose operable and a docked equation still when changing views",async({page})=>{
+  await page.setViewportSize({width:970,height:820});
+  await page.goto(url+"?stage=lift&at=.52#square");
+  const root=page.locator("#argument");
+  await expect(root).toHaveAttribute("data-at","0.76");
+  await root.locator("#square .condition-link").focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#why")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator('[data-visit="scope"]')).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(root).toHaveAttribute("data-at","0.76");
+  await page.setViewportSize({width:375,height:710});
+  await root.getByRole("slider").press("PageUp");
+  await expect(root).toHaveAttribute("data-phase","record");
+  await page.locator("#options summary").click();
+  await page.locator("#distance-0").selectOption("Generous");
+  await page.locator("#stage").selectOption("under");
+  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+  await expect(root).toHaveAttribute("data-at","0.5");
+  await expect(root).toHaveAttribute("data-phase","record");
+  const distance=await root.evaluate(el=>{
+    const r=el.querySelector("#twice")!.getBoundingClientRect();
+    return r.top+r.height/2-parseFloat(getComputedStyle(el).getPropertyValue("--reading-line"));
+  });
+  expect(Math.abs(distance)).toBeLessThan(1);
+  // Scrolling away releases the explicit stop. A change of view here
+  // must not drag the reader back from the introduction or exercises.
+  for(const [stage,at] of [["lift","0"],["under","1"]] as const){
+    await page.evaluate(start=>scrollTo(0,start?0:document.body.scrollHeight),at==="0");
+    await expect(root).toHaveAttribute("data-at",at);
+    await page.locator("#stage").selectOption(stage);
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+    if(at==="0")expect(await page.evaluate(()=>scrollY)).toBe(0);
+    else await expect(root).not.toBeInViewport();
+  }
+});
+
+for(const stage of ["under","lift"])test("working copy and permanent record hand off once, reverse and survive a new measure · "+stage,async({page},info)=>{
   await page.setViewportSize({width:940,height:820});
-  await page.goto(url);
+  await page.goto(url+(stage==="lift"?"?stage=lift":""));
   const root=page.locator("#argument");
   await expect(root).toHaveAttribute("data-phase",/./);
   await expect(root.locator(".underlay")).toHaveAttribute("aria-hidden","true");
@@ -95,11 +163,13 @@ test("working copy and permanent record hand off once, reverse and survive a new
       .map(p=>{const b=p.getBoundingClientRect();return [b.x,b.y,b.width,b.height];}).sort((a,b)=>a[0]!-b[0]!);
     const live=el.querySelector(".underlay")!;
     return {live:Number(getComputedStyle(live).opacity),paper:Number(getComputedStyle(paper.querySelector(".statement")!).opacity),
+      shadow:getComputedStyle(live,"::before").content,
       marks:marks(live),reference:marks(paper)};
   },{i,offset});
   for(const i of [0,1,2,1,0]){
     const stop=await dock(i,0);
     expect([stop.live,stop.paper]).toEqual([0,1]);
+    expect(stop.shadow).toBe("none");
     for(const dy of (i===0?[-1]:i===2?[1]:[1,-1])){
       const edge=await dock(i,dy);
       expect([edge.live,edge.paper]).toEqual([1,0]);

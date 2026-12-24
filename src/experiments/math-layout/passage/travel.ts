@@ -1,6 +1,6 @@
 import {projectKpTutorialRebasedCorridor} from "../../../tutorial/kp-tutorial-motion.ts";
 import {orders} from "../course/composition.ts";
-import {smooth,stageAt,type Span} from "./corridor.ts";
+import {holds,smooth,stageAt,type Span} from "./corridor.ts";
 import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {LayoutGap} from "../layout-values.ts";
@@ -59,15 +59,16 @@ export function resume(g:Geometry,at:Position,delta:number,offset:number):Positi
 
 // A hold has no unique inverse in mathematical time. Save its phase and
 // local fraction separately so a link survives a different reading measure.
-function breaks(s:Span){return [0,s.lead/s.length,s.clear/s.length,s.begin,s.finish,1];}
 export function writePosition(url:URL,g:Geometry,at:Position,section:string){
   const s=g.spans[at.move]!,{phase,progress}=stageAt(s,at.travel);
   url.hash=section;
+  if(s.crossing==="lift")url.searchParams.set("stage","lift");
+  else url.searchParams.delete("stage");
   url.searchParams.delete("hold");
   url.searchParams.set("at",String(at.progress??progress));
   if(phase!=="changing"){
-    const a=breaks(s),i=a.findIndex(t=>t>at.travel);
-    url.searchParams.set("hold",i<0?"end":(i-1)+"."+String((at.travel-a[i-1]!)/(a[i]!-a[i-1]!)));
+    const part=holds(s).find(({a,b})=>at.travel>=a&&at.travel<b);
+    url.searchParams.set("hold",part?part.id+"."+String((at.travel-part.a)/(part.b-part.a)):"end");
   }
 }
 export function fromLink(url:URL,move:number,s:Span):Position|undefined{
@@ -77,9 +78,10 @@ export function fromLink(url:URL,move:number,s:Span):Position|undefined{
   if(!at.trim()||!(progress>=0&&progress<=1))return undefined;
   if(hold==="end")return {move,travel:1};
   if(hold!==null){
-    const i=Number(hold[0]),t=Number(hold.slice(2)),a=breaks(s);
-    if(!/^[0124]\..+/.test(hold)||!(t>=0&&t<=1))return undefined;
-    return {move,travel:a[i]!+(a[i+1]!-a[i]!)*t};
+    const i=hold.indexOf("."),part=holds(s).find(h=>h.id===hold.slice(0,i));
+    const fraction=hold.slice(i+1),t=Number(fraction);
+    if(i<0||!part||!fraction.trim()||!(t>=0&&t<=1))return undefined;
+    return {move,travel:part.a+(part.b-part.a)*t};
   }
   return {move,travel:s.begin+(s.finish-s.begin)*progress,progress};
 }

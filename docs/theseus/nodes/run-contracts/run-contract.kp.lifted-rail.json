@@ -1,0 +1,49 @@
+{
+  "id": "run-contract.kp.lifted-rail",
+  "kind": "run-contract",
+  "title": "Lifted crossing in One input, two places",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.lifted-rail.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-lifted-rail.md",
+      "summary": "The user approved implementation after describing the foreground crossing."
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout -- --grep 'lifted crossing'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Implement and check the approved foreground crossing in the composition article, its control and its local review."
+  ],
+  "disallowedWork": [
+    "No other lesson, production or shared motif changes, deployment or generalization."
+  ],
+  "goal": "Verify one selectable rail that transforms a sharp equation over softly occluded prose and returns to print.",
+  "target": "task.kp.lifted-rail",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One checked exemplar with evidence and backup",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Stop for visual review at one local exemplar, a user pause, actual blocker, or the session ceiling."
+  ],
+  "slices": [
+    {
+      "id": "crossing",
+      "title": "Carry the working equation over its explanation",
+      "summary": "HUMAN_CHECKPOINT. One input, two places offers Over text and Behind text at the same moment. Review the two uses and the clarity of the passing sentence, particularly on narrow paper. No default change or promotion.",
+      "status": "complete"
+    }
+  ]
+}

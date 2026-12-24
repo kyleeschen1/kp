@@ -10,6 +10,7 @@ const settings=`<button type="button" id="reverse">Reverse</button>
 <details id="options"><summary>Reading</summary>
 <div class="choices">
   <div id="playback">
+    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option></select></label>
     <label>Play speed <select id="rate">${[.5,1,1.5,2].map(r=>`<option value="${r}">${r}×</option>`).join("")}</select></label>
     ${["Use the input twice","Replace both calls"].map((name,i)=>`<label>${name}
       <select id="distance-${i}" aria-label="Scroll length · ${name}">${distances.map(x=>`<option>${x}</option>`).join("")}</select>
@@ -37,6 +38,18 @@ export function controls(reader:Reader){
     if(field.selectedIndex<0)field.value=initial;
   }
   select(rate,"1");
+  const stage=nav.querySelector<HTMLSelectElement>("#stage")!;
+  select(stage,"under");
+  const solid=matchMedia("(forced-colors: active), (prefers-reduced-transparency: reduce), (prefers-contrast: more)");
+  let requested=stage.value;
+  function setStage(){
+    stage.disabled=solid.matches;
+    stage.value=solid.matches?"under":requested;
+    root.dataset["stage"]=stage.value;
+  }
+  setStage();
+  stage.onchange=()=>{pause();requested=stage.value;setStage();reader.invalidate();};
+  solid.addEventListener("change",()=>{pause();setStage();if(root.hasAttribute("data-live"))reader.invalidate();});
   passages.forEach((p,i)=>{
     const selectLength=nav.querySelector<HTMLSelectElement>("#distance-"+i)!;
     select(selectLength,"Regular");

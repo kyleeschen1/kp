@@ -1,5 +1,5 @@
 import {resolveKpTutorialCorridorTravelForProgress} from "../../../tutorial/kp-tutorial-motion.ts";
-import {stageAt,type Span} from "./corridor.ts";
+import {holds,stageAt,type Span} from "./corridor.ts";
 import type {Geometry} from "./geometry.ts";
 import {heightOf,resume} from "./travel.ts";
 
@@ -20,26 +20,40 @@ export function suspendPose(g:Geometry,at:Position,scroll:number,viewport:number
 
 export function onNewPaper(s:Span,next:Span,travel:number){
   const {phase,progress}=stageAt(s,travel);
-  if(phase==="changing"&&progress>0)
-    return resolveKpTutorialCorridorTravelForProgress({corridor:next.corridor,progress,preferredTravel:travel});
-  const sections=(q:Span)=>[0,q.lead/q.length,q.clear/q.length,q.begin,q.finish,1];
-  const old=sections(s),fresh=sections(next);
-  const i=old.findIndex(t=>t>travel);
-  if(i<=0)return travel;
-  const t=(travel-old[i-1]!)/(old[i]!-old[i-1]!);
-  return fresh[i-1]!+t*(fresh[i]!-fresh[i-1]!);
+  if(phase==="record")return travel;
+  if(phase==="changing")
+    return progress===0?next.begin:resolveKpTutorialCorridorTravelForProgress({corridor:next.corridor,progress,preferredTravel:travel});
+  const old=holds(s).find(h=>h.a<=travel&&travel<h.b);
+  if(!old)return travel;
+  const fresh=holds(next).find(h=>h.id===old.id);
+  if(!fresh)return travel/s.begin*next.begin;
+  return fresh.a+(fresh.b-fresh.a)*(travel-old.a)/(old.b-old.a);
 }
 
 // Native scrolling rounds to device pixels. Keep the requested pose while
 // still at that pixel. Real scroll immediately gives the page authority.
 export function pagePosition(){
   let fixed:{pixel:number;at:Position;offset:number}|undefined;
+  const owns=()=>fixed?.pixel===window.scrollY;
   function put(g:Geometry,at:Position,manual=false){
     const y=heightOf(g,at);
     if(!manual)window.scrollTo({top:y-g.band,behavior:"instant"});
     fixed={pixel:window.scrollY,at,offset:manual?y-window.scrollY-g.band:0};
   }
-  return {put,owns:()=>fixed?.pixel===window.scrollY,clear:()=>{fixed=undefined;},read(g:Geometry,raw:Position){
+  // A record can be an explicit stop or just the nearest endpoint while
+  // reading the introduction or exercises. Only anchor the former.
+  function reflow(g:Geometry,next:Geometry,at:Position){
+    const {move,travel}=at;
+    const pinned=owns()?fixed:undefined;
+    if(!pinned&&(travel===0||travel===1)&&Math.abs(heightOf(g,at)-g.band-window.scrollY)>.51)return at;
+    const fresh={...at,travel:onNewPaper(g.spans[move]!,next.spans[move]!,travel)};
+    if(pinned?.offset){
+      window.scrollTo({top:heightOf(next,fresh)-next.band-pinned.offset,behavior:"instant"});
+      put(next,fresh,true);
+    }else put(next,fresh);
+    return fresh;
+  }
+  return {put,owns,reflow,clear:()=>{fixed=undefined;},read(g:Geometry,raw:Position){
     if(fixed&&fixed.pixel===window.scrollY)return fixed.at;
     if(fixed?.offset){
       const delta=window.scrollY-fixed.pixel;

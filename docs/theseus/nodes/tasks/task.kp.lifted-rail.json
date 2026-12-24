@@ -1,0 +1,140 @@
+{
+  "id": "task.kp.lifted-rail",
+  "kind": "task",
+  "title": "Read the working equation as it crosses the sentence",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-lifted-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.prose-and-stage"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout -- --grep 'lifted crossing'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:52.466Z",
+      "notes": "Lab types pass with the local crossing and the existing SVG and clock."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:53.018Z",
+      "notes": "238 tests passed. The two timed operations, phase links and bidirectional projection survive both views."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'lifted crossing'",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:53.600Z",
+      "notes": "Four lifted crossing checks passed in local Chromium. An earlier run exposed a 199 px displacement at a dock. Reflow now anchors explicit stops within one pixel and releases scroll outside the proof."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'lifted crossing|foreground prose|working copy and permanent|inspect either live|length and pace|direct grip|a single definition supports|nested symbol return|list return|list, explanation|closed walkthrough|unfold two reasons|composition article|the domain distinction survives|read implicit application'",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:54.182Z",
+      "notes": "22 article checks passed. The same first rail gives 489 active pixels out of 618 on desktop and 455 out of 574 on phone. The second phone paragraph wraps by one extra line. Real text overlap, symbol return, endpoint ownership, keyboard, drag, resize, reverse, reduced motion, forced colors, print and the earlier view passed."
+    },
+    {
+      "command": "npm run check:equation-reachability",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:54.747Z",
+      "notes": "One new local source changed the file count from 5667 to 5668. The refreshed snapshot retains 68 roots."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:55.302Z",
+      "notes": "Application, node, tests, Svelte and domain types passed."
+    },
+    {
+      "command": "npm run typecheck:tests",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:55.865Z",
+      "notes": "Final test declarations passed after adding the travel measurements."
+    },
+    {
+      "command": "npm test",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:56.407Z",
+      "notes": "7,688 deterministic tests passed with the architecture checks. Scoped lab tests also passed after the reflow repair."
+    },
+    {
+      "command": "npm run test:equation-surface-preservation",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:56.950Z",
+      "notes": "All 11 checks passed."
+    },
+    {
+      "command": "npm run visual:linear-equation",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:57.502Z",
+      "notes": "39 reference states captured on the local canonical server."
+    },
+    {
+      "command": "npm run build:bundle",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:58.041Z",
+      "notes": "Production bundle passed. Existing large chunk warnings remain."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "crossing",
+      "checkedAt": "2026-12-24T16:12:58.583Z",
+      "notes": "Workspace validation passed before closing the single exemplar. Rerun at handoff."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. One input, two places offers Over text and Behind text at the same moment. Review the two uses and the clarity of the passing sentence, particularly on narrow paper. No default change or promotion."
+  },
+  "expectedLearning": [
+    "Does a local veil keep the substitution readable while reclaiming the crossing?"
+  ],
+  "allowedWork": [
+    "Implement and check the approved foreground crossing in the composition article, its control and its local review."
+  ],
+  "disallowedWork": [
+    "No other lesson, production or shared motif changes, deployment or generalization."
+  ],
+  "criteria": [
+    {
+      "id": "continuous-ink",
+      "weight": "high"
+    },
+    {
+      "id": "usable-prose",
+      "weight": "high"
+    },
+    {
+      "id": "reversible-travel",
+      "weight": "high"
+    }
+  ]
+}

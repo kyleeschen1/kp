@@ -15,7 +15,7 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
   root.style.setProperty("--reading-line",band+"px");
   root.style.setProperty("--cue-inset",Math.min(3.2*em,band-largest-2.1*em)+"px");
   const spans=ends.map((end,i)=>span(centers[i]!,centers[i+1]!,end,rects[i]!.height/2,band,height,em,
-    end-cues[i]!-centers[i]!));
+    end-cues[i]!-centers[i]!,root.dataset["stage"]==="lift"?"lift":"under"));
   return {spans,top,band,centers};
 }
 

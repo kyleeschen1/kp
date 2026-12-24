@@ -1,8 +1,8 @@
 import {expect,test} from "@playwright/test";
 
 const href="/experiments/math-layout/passage.html";
-test("inspect either live occurrence, open its common first use and return to the exact symbol",async({page},info)=>{
-  await page.goto("http://127.0.0.1:4218"+href+"?at=.64#replace");
+for(const stage of ["under","lift"])test("inspect either live occurrence, open its common first use and return to the exact symbol · "+stage,async({page},info)=>{
+  await page.goto("http://127.0.0.1:4218"+href+"?stage="+stage+"&at=.64#replace");
   const root=page.locator("#argument");
   await expect(root).toHaveAttribute("data-at","0.32");
   const inspect=page.locator('[data-visit="inspect"]');

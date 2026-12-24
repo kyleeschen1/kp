@@ -4,7 +4,7 @@ import {orders,patterns} from "../course/composition.ts";
 import {ink,type Piece,type Bounds} from "../face/box.ts";
 import {typeset} from "../face/typeset.ts";
 import {LayoutGap} from "../layout-values.ts";
-import type {workingPlan} from "./working.ts";
+import {workingEntries,type workingPlan} from "./working.ts";
 
 export type Sheet="f"|"g"|0|1|2;
 export type Surface={sheet:Sheet}|{sheet:"work";p:number};
@@ -73,14 +73,8 @@ export function syntaxModel(plan:ReturnType<typeof workingPlan>,revision="compos
     const {sheet:s}=surface;
     let entries:Entry[],width:number,rise:number,depth:number;
     if(s==="work"){
-      const poses=plan.sample(surface.p);
       ({width,rise,depth}=plan);
-      entries=poses.filter(p=>p.opacity>0&&p.sy>0).map(p=>{
-        const slot=plan.material.get(p.key);
-        if(!slot||slot.mark.kind!=="glyph"||p.sx!==p.sy)
-          throw new LayoutGap(p.key,"Inspect a retained letter of this composition.");
-        return {mark:{...slot.mark,x:p.x,y:p.y,size:p.sy},part:slot.part,alpha:p.opacity};
-      });
+      entries=workingEntries(plan,plan.sample(surface.p));
     }else{
       const isRule=s==="f"||s==="g";
       const box=isRule?definitions[s==="f"?0:1]!:plan.states[s]!.box;

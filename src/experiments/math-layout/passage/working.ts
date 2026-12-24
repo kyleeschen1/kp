@@ -7,6 +7,17 @@ import {smooth} from "./corridor.ts";
 
 type Plan=ReturnType<typeof pieceTracks>;
 type Pose=ReturnType<Plan["sample"]>[number];
+// The words behind a mark and its inspection target need exactly the
+// same placement, including a partially visible branch of the input.
+export function workingEntries(plan:Plan,poses:ReturnType<Plan["sample"]>){
+  return poses.filter(p=>p.opacity>0&&p.sy>0).map(p=>{
+    const slot=plan.material.get(p.key);
+    if(!slot||slot.mark.kind!=="glyph"||p.sx!==p.sy)
+      throw new LayoutGap(p.key,"Locate a retained letter of this composition.");
+    return {mark:{...slot.mark,x:p.x,y:p.y,size:p.sy},part:slot.part,alpha:p.opacity};
+  });
+}
+
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
 const between=(p:number,a:number,b:number)=>smooth((p-a)/(b-a));
 function place(m:Pose,x:number,y:number,k=1):Pose{

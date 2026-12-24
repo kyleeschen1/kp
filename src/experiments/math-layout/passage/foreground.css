@@ -55,4 +55,51 @@
   }
   #argument .energy-derivation-rail > span { position: absolute }
   #argument[data-live] + #check { min-height: 48svh }
+
+  /* Spend the same scroll length on both sides of the sentence. The split
+     comes later in its operation than the opening of the two sums. */
+  #argument[data-live][data-stage="lift"] [data-move] {
+    --before: .55;
+    padding-top: calc(2.7em + var(--before) * var(--length,var(--span)));
+  }
+  #argument[data-live][data-stage="lift"] [data-move="1"] { --before: .47 }
+  #argument[data-live][data-stage="lift"] .travel {
+    height: calc((1 - var(--before)) * var(--length,var(--span)));
+  }
+  #argument[data-live][data-stage="lift"] .cue { padding-inline-start: 2em }
+  #argument[data-live][data-stage="lift"] .cue:has(:focus-visible) { z-index: 5 }
+  #argument[data-live][data-stage="lift"] .energy-derivation-rail { z-index: 3 }
+  #argument[data-live][data-stage="lift"] [data-derivation-handle] { z-index: 4 }
+  #argument[data-live][data-stage="lift"] .underlay {
+    z-index: 3;
+    --magnification: calc(1 + .055 * var(--elevation,0));
+  }
+  #argument[data-live][data-stage="lift"] .underlay[data-present]::before,
+  #argument[data-live][data-stage="lift"] .underlay[data-present]::after {
+    content: "";
+    position: absolute;
+    inset: 0 3% auto;
+    height: 6em;
+    max-width: 10.5em;
+    margin-inline: auto;
+    transform: translateY(-50%) scale(var(--magnification));
+    mask-image: var(--veil);
+    opacity: var(--elevation);
+    pointer-events: none;
+  }
+  #argument[data-live][data-stage="lift"] .underlay::before {
+    margin-top: .2em;
+    background: rgb(12 14 20 / .055);
+  }
+  #argument[data-live][data-stage="lift"] .underlay::after {
+    background: color-mix(in srgb, var(--paper) 78%, transparent);
+    backdrop-filter: blur(.14em);
+  }
+  #argument[data-live][data-stage="lift"] .underlay svg {
+    position: relative;
+    z-index: 1;
+    /* Resize the SVG viewport so the browser paints the paths at their
+       destination size. The stage has zero flow height. */
+    font-size: calc(1em * var(--magnification));
+  }
 }

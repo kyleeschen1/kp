@@ -2,8 +2,8 @@ import {KpTutorialPageScrollCoordinator} from "../../../tutorial/kp-tutorial-pag
 import {projectEquationRail} from "../../../reader/runtime/equation-rail-presentation.ts";
 import {orders} from "../course/composition.ts";
 import {workingPlan} from "./working.ts";
-import {pagePosition,onNewPaper,suspendPose,type Position} from "./position.ts";
-import {retainedInk} from "../course/piece-ink.ts";
+import {pagePosition,suspendPose,type Position} from "./position.ts";
+import {workingInk} from "./lift.ts";
 import {stageAt,smooth} from "./corridor.ts";
 import {pageGeometry,type Geometry} from "./geometry.ts";
 import {controls} from "./controls.ts";
@@ -22,7 +22,7 @@ const plan=workingPlan();
 const underlay=document.createElement("div");
 underlay.className="underlay";
 underlay.setAttribute("aria-hidden","true");
-const ink=retainedInk(underlay,plan,proof.attention,"work/");
+const ink=workingInk(underlay,plan,proof.attention);
 const rail=document.createElement("div");
 rail.className="energy-derivation-rail";
 rail.setAttribute("aria-hidden","true");
@@ -38,13 +38,8 @@ let suspended=false;
 
 function measure(){
   const next=pageGeometry(root,records,passages);
-  if(!suspended&&last&&last.travel>0&&last.travel<1){
-    const {move,travel}=last;
-    // Two invalidations can run before the coordinator paints. Rebase the
-    // stored travel with the geometry so the next one uses the same paper.
-    last={...last,travel:onNewPaper(geometry.spans[move]!,next.spans[move]!,travel)};
-    paper.put(next,last);
-  }
+  // A second invalidation may arrive before the coordinator paints.
+  if(!suspended&&last)last=paper.reflow(geometry,next,last);
   geometry=next;
   const {centers,top,spans}=geometry;
   rail.style.top=(centers[0]!-top)+"px";
@@ -74,7 +69,7 @@ function paint({move,travel,progress:preserved}:Position){
   root.dataset["at"]=String(position);
   root.dataset["moveIndex"]=String(move);
   root.dataset["travel"]=String(travel);
-  ink(position);
+  ink(position,s.crossing,distance);
   records.forEach((el,i)=>{
     const presence=(i===move||i===move+1)&&phase!=="record"?smooth(Math.abs(centers[i]!-y)/s.em-1.5):1;
     el.style.setProperty("--presence",String(presence));
