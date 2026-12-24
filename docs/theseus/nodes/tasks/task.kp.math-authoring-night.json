@@ -178,11 +178,25 @@
       "scope": "recognition",
       "checkedAt": "2026-12-24T06:05:33.734Z",
       "notes": "6 passed. Replayed from source, interrupted, reversed, settled, checked slope and both sides of limit. Screen review exposed an extra stale final caption and a crossing of integral frames at 315. No quotient at zero. Copied frame now opens around its own numerator with delayed sign descent. Compare established claim durations and first-night preservation checks."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "orbit",
+      "checkedAt": "2026-12-24T06:06:53.521Z",
+      "notes": "90 passed. Compared analytic landmarks for release, push and rest. Independent differences of position and velocity, conservation and Newton law at 6480 interior instants, parameter corners, immutable input, units and invalid times."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "orbit",
+      "checkedAt": "2026-12-24T06:06:54.360Z",
+      "notes": "Scoped TypeScript clean."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "recognition. Review course.html?view=integral&at=315 through Finish, especially frame opening. In area at 500 drag b and toggle the side. Check if a strip narrowing to the selected height explains the derivative. No aesthetic promotion."
+    "summary": "orbit. Use the SI release model and at(t) to verify the return of position and velocity in one period even after a push. The UI can seek from either direction without accumulated integration error."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

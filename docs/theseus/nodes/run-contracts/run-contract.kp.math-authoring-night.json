@@ -66,7 +66,8 @@
     {
       "id": "orbit",
       "title": "Release a mass and predict its return",
-      "status": "planned"
+      "summary": "Use the SI release model and at(t) to verify the return of position and velocity in one period even after a push. The UI can seek from either direction without accumulated integration error.",
+      "status": "complete"
     },
     {
       "id": "spring",
