@@ -2,8 +2,9 @@
   "id": "run-contract.kp.math-authoring-night",
   "kind": "run-contract",
   "title": "From mathematical type to a lesson a teacher can edit",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -240,7 +241,8 @@
     {
       "id": "handoff",
       "title": "Make the design decisions inspectable",
-      "status": "planned"
+      "summary": "HUMAN_CHECKPOINT. 33 experiments and one review completed. Read docs/project/reviews/2026-12-24-math-authoring-review.md for operator scale and nesting, selective motion and teacher reuse. No approval, deployment or production migration inferred.",
+      "status": "complete"
     }
   ]
 }

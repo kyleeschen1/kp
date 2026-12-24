@@ -2,12 +2,16 @@
   "id": "task.kp.math-authoring-night",
   "kind": "task",
   "title": "Author linked mathematical explanations from one checked source",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "sourceRefs": [
     {
       "kind": "file",
       "path": "docs/project/2026-12-24-math-authoring-night.md"
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-math-authoring-review.md"
     }
   ],
   "dependsOn": {
@@ -927,11 +931,123 @@
       "scope": "pressure",
       "checkedAt": "2026-12-24T08:10:34.596Z",
       "notes": "5 passed. Verified all 256 symbolic derivatives. Chromium 149 retained 2528 glyphs with 8, 151 or 2528 changing and zero changes outside scope. No guarded geometry reads. Median handlers 0.1, 0.3 and 2.7 ms. Maximum observed frame interval 33.5 ms. Browser still laid out and painted. Table route 173037 gzip bytes. Identical SVG on reversal after unifying first placement with replay."
+    },
+    {
+      "command": "npm test",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:17:32.335Z",
+      "notes": "7611 passed across the repository with zero failures and zero skipped."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:17:33.082Z",
+      "notes": "Project and domain types passed. Svelte reported zero errors and warnings."
+    },
+    {
+      "command": "npm run check:architecture",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:17:33.662Z",
+      "notes": "All eight repository architecture checks passed."
+    },
+    {
+      "command": "npm run check:equation-reachability",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:17:34.233Z",
+      "notes": "All 68 roots match the generated reachability inventory."
+    },
+    {
+      "command": "npm run test:equation-surface-preservation",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:17:34.809Z",
+      "notes": "11 checks passed on the preserved equation surfaces."
+    },
+    {
+      "command": "npm run visual:linear-equation",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:17:35.382Z",
+      "notes": "Captured 39 existing baseline states including solve for x and the FTC reference. No human acceptance inferred."
+    },
+    {
+      "command": "npm run build:math-layout",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:17:35.950Z",
+      "notes": "Built all lab entry points. Vite still warns about large chunks including the optional camera."
+    },
+    {
+      "command": "npm run build:bundle",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:17:36.511Z",
+      "notes": "Production build passed with large chunk warnings. Inspected the Vite manifest. Nine entry points and no math layout or lab font references."
+    },
+    {
+      "command": "/usr/local/opt/python@3.11/bin/python3.11 scripts/extract-math-layout-face.py /usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf --check",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:17:37.078Z",
+      "notes": "The 761 glyph and 56 constant files match the source extraction byte for byte."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:19:15.517Z",
+      "notes": "67 checks passed after connecting the review to the current practice thread."
+    },
+    {
+      "command": "npm run git:hygiene",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:19:16.071Z",
+      "notes": "Read-only local report. No branch cleanup or changes to other worktrees."
+    },
+    {
+      "command": "theseus plan checks standard",
+      "status": "failed",
+      "scope": "baseline",
+      "checkedAt": "2026-12-24T08:19:16.624Z",
+      "notes": "Generic baseline still flags 53 oversized files, 10 long functions and 203 package import findings. No missing source targets or active contract hygiene issues in that report. This existing snapshot is separate from the product checks."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:19:54.136Z",
+      "notes": "161 passed. Final integration. Chromium 149 retained selective playback, prepared student output and all 64 comparisons. 38 local URLs returned HTTP 200 and six repository links resolved. Review remains local."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:19:54.914Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:19:55.462Z",
+      "notes": "99 passed. Final integration. Chromium 149 retained selective playback, prepared student output and all 64 comparisons. 38 local URLs returned HTTP 200 and six repository links resolved. Review remains local."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "handoff",
+      "checkedAt": "2026-12-24T08:19:56.024Z",
+      "notes": "Final integration. Chromium 149 retained selective playback, prepared student output and all 64 comparisons. 38 local URLs returned HTTP 200 and six repository links resolved. Review remains local."
     }
   ],
   "progress": {
-    "state": "partial",
-    "summary": "pressure. Review course.html?view=pressure&size=16&scope=row&at=500. Switch between one cell, a row and the entire table. Read the same derivative at each stop."
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. 33 experiments and one review completed. Read docs/project/reviews/2026-12-24-math-authoring-review.md for operator scale and nesting, selective motion and teacher reuse. No approval, deployment or production migration inferred."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"
