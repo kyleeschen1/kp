@@ -1,5 +1,5 @@
 import {createKpReaderTimelinePlaybackClock} from "../../../reader/runtime/timeline-playback-clock.ts";
-import {atTime,timeOf,duration,dock,fromLink,writePosition,heightOf} from "./travel.ts";
+import {atTime,timeOf,duration,dock,fromLink,writePosition} from "./travel.ts";
 import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {grip} from "./drag.ts";
@@ -10,7 +10,7 @@ const settings=`<button type="button" id="reverse">Reverse</button>
 <details id="options"><summary>Reading</summary>
 <div class="choices">
   <div id="playback">
-    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option></select></label>
+    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option></select></label>
     <label>Play speed <select id="rate">${[.5,1,1.5,2].map(r=>`<option value="${r}">${r}×</option>`).join("")}</select></label>
     ${["Use the input twice","Replace both calls"].map((name,i)=>`<label>${name}
       <select id="distance-${i}" aria-label="Scroll length · ${name}">${distances.map(x=>`<option>${x}</option>`).join("")}</select>
@@ -137,10 +137,10 @@ export function controls(reader:Reader){
   document.addEventListener("visibilitychange",()=>{if(document.hidden){pause();drag.cancel();}});
   window.addEventListener("wheel",pause,{passive:true});
   window.addEventListener("touchstart",pause,{passive:true});
-  return {pause,menu,drag,link,open,refresh(){
+  return {pause,menu,drag,link,open,refresh(line:number){
     const {handle}=drag;
     const at=current(),f=timeOf(g(),at)/duration;
-    handle.style.top=(heightOf(g(),at)-g().top)+"px";
+    handle.style.top=(line-g().top)+"px";
     handle.setAttribute("aria-valuenow",String(Math.round(f*1000)/10));
     handle.setAttribute("aria-valuetext",`Step ${at.move+1} of 2, ${Math.round(100*(at.progress??0))} percent`);
     if(menu.open)link();

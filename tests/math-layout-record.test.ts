@@ -49,6 +49,35 @@ test("the two full-size inputs stay legible while both calls admit the same repl
   }
 });
 
+test("continuous rail separates corresponding ink and makes room before admitting both additions",()=>{
+  for(const t of [0,.5,1])assert.deepEqual(work.sample(t,true),work.sample(t));
+  for(let i=0;i<=600;i++){
+    const t=i/600;
+    const marks=work.sample(t,true).filter(m=>m.opacity>0).map(m=>{
+      const mark=work.material.get(m.key)!.mark;
+      return {...m,symbol:mark.symbol,b:ink({...mark,x:m.x,y:m.y,size:m.sy})};
+    });
+    const inputs=marks.filter(m=>m.symbol==="x");
+    assert.ok(inputs.every(m=>m.sx===1&&m.sy===1));
+    if(t>=.5){
+      assert.equal(inputs.length,2);
+      const additions=marks.filter(m=>m.symbol==="1");
+      assert.ok(!additions.length||additions.length===2&&additions[0]!.opacity===additions[1]!.opacity);
+      const close=marks.find(m=>m.symbol===")"&&m.part.endsWith(".0"))!;
+      const exponent=marks.find(m=>m.part==="power")!;
+      const original=(k:string)=>work.states[1]!.marks.get(k)!.mark.x;
+      const right=work.sample(.5).find(m=>m.part==="call.0"&&work.material.get(m.key)!.mark.symbol===")")!;
+      assert.ok(Math.abs((exponent.x-close.x)-(original(exponent.key)-original(right.key)))<1e-9);
+    }
+    for(const [j,a] of marks.entries())for(const b of marks.slice(j+1)){
+      if(t<.28&&a.symbol===b.symbol&&a.part==="call.0"&&b.part==="call.1")continue;
+      const dx=Math.min(a.b.right,b.b.right)-Math.max(a.b.left,b.b.left);
+      const dy=Math.min(a.b.bottom,b.b.bottom)-Math.max(a.b.top,b.b.top);
+      assert.ok(dx<.001||dy<.001,`${t} ${a.key} meets ${b.key}`);
+    }
+  }
+});
+
 test("reflow preserves both motion and the separate reading phases",()=>{
   const a=span(340,940,550,35,400,800,20,80),b=span(900,1700,1390,40,360,620,24,120);
   for(let i=0;i<=300;i++){

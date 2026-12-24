@@ -34,11 +34,13 @@ export function onNewPaper(s:Span,next:Span,travel:number){
 // still at that pixel. Real scroll immediately gives the page authority.
 export function pagePosition(){
   let fixed:{pixel:number;at:Position;offset:number}|undefined;
+  let pixel=0;
   const owns=()=>fixed?.pixel===window.scrollY;
   function put(g:Geometry,at:Position,manual=false){
     const y=heightOf(g,at);
     if(!manual)window.scrollTo({top:y-g.band,behavior:"instant"});
-    fixed={pixel:window.scrollY,at,offset:manual?y-window.scrollY-g.band:0};
+    pixel=window.scrollY;
+    fixed={pixel,at,offset:manual?y-pixel-g.band:0};
   }
   // A record can be an explicit stop or just the nearest endpoint while
   // reading the introduction or exercises. Only anchor the former.
@@ -53,10 +55,17 @@ export function pagePosition(){
     }else put(next,fresh);
     return fresh;
   }
-  return {put,owns,reflow,clear:()=>{fixed=undefined;},read(g:Geometry,raw:Position){
-    if(fixed&&fixed.pixel===window.scrollY)return fixed.at;
+  // The proof can seek a fractional position, while the page actually
+  // moves by whole pixels. Absorb only that rounding, never a hand drag.
+  function align(g:Geometry,y:number){
+    const line=pixel+g.band;
+    return Math.abs(y-line)<=.51?line:y;
+  }
+  return {put,owns,reflow,align,clear:()=>{fixed=undefined;},read(g:Geometry,raw:Position){
+    pixel=window.scrollY;
+    if(fixed&&fixed.pixel===pixel)return fixed.at;
     if(fixed?.offset){
-      const delta=window.scrollY-fixed.pixel;
+      const delta=pixel-fixed.pixel;
       if(Math.abs(delta)<Math.max(2*Math.abs(fixed.offset),g.spans[fixed.at.move]!.length))
         return resume(g,fixed.at,delta,fixed.offset);
     }

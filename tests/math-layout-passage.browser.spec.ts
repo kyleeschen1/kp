@@ -77,6 +77,63 @@ test("foreground prose leads each exchange, including enlarged wrapped text and 
   }
 });
 
+test("continuous rail keeps the text in front while the same input emerges in two places",async({page},info)=>{
+  const root=page.locator("#argument");
+  for(const width of [980,375]){
+    await page.setViewportSize({width,height:width===980?880:755});
+    for(const [id,p] of [["replace",.31],["replace",.64],["square",.31],["square",.54],["square",.72]] as const){
+      await page.goto(url+"?stage=flow&at="+p+"#"+id);
+      await expect(root).toHaveAttribute("data-at",String(((id==="replace"?0:1)+p)/2));
+      await expect(root).toHaveAttribute("data-stage","flow");
+      const cue=root.locator("#"+id+" .cue");
+      await expect(cue).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+      await expect(cue).not.toHaveCSS("text-shadow","none");
+      if(p===.31){
+        const surface=await cue.evaluate(el=>{
+          const r=el.getBoundingClientRect();
+          const stage=document.querySelector(".underlay svg")!.getBoundingClientRect();
+          return document.elementFromPoint(r.left+r.width/2,stage.top+stage.height/2)?.closest(".cue")===el;
+        });
+        expect(surface).toBe(true);
+      }else if(p>=.64)await expect(root.locator(".underlay")).toHaveCSS("opacity","1");
+      await page.screenshot({path:info.outputPath(`flow-${width}-${id}-${Math.round(p*100)}.png`)});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+test("continuous rail shares a paused crossing and leaves one clean reading at each end",async({page},info)=>{
+  await page.setViewportSize({width:360,height:740});
+  await page.emulateMedia({colorScheme:"dark"});
+  await page.goto(url+"?stage=flow#composition");
+  const root=page.locator("#argument"),handle=root.getByRole("slider");
+  await expect(root).toHaveAttribute("data-phase","record");
+  await expect(root.locator(".underlay")).toHaveCSS("opacity","0");
+  await expect(root.locator("#composition .statement")).toHaveCSS("opacity","1");
+  await handle.press("PageDown");
+  for(let i=0;i<10;i++)await handle.press("ArrowRight");
+  await expect(root).toHaveAttribute("data-phase","reading");
+  const position=await root.getAttribute("data-travel");
+  await page.locator("#options summary").click();
+  const link=await page.locator("#permalink").getAttribute("href");
+  expect(new URL(link!).searchParams.get("hold")).toMatch(/^read\./);
+  await page.goto(link!);
+  await expect(root).toHaveAttribute("data-phase","reading");
+  expect(Number(await root.getAttribute("data-travel"))).toBeCloseTo(Number(position),8);
+  await page.screenshot({path:info.outputPath("flow-dark.png")});
+  await handle.press("End");
+  await expect(root.locator(".underlay")).toHaveCSS("opacity","0");
+  await expect(root.locator("#whole .statement")).toHaveCSS("opacity","1");
+  await page.emulateMedia({forcedColors:"active"});
+  await expect(root).toHaveAttribute("data-stage","under");
+  await page.emulateMedia({forcedColors:"none",reducedMotion:"reduce"});
+  await expect(root.locator(".underlay")).toBeHidden();
+  await expect(root.locator(".statement math")).toHaveCount(3);
+  await page.emulateMedia({media:"print",reducedMotion:"no-preference"});
+  await expect(root.locator(".underlay")).toBeHidden();
+  for(const record of await root.locator(".statement").all())await expect(record).toHaveCSS("opacity","1");
+});
+
 test("lifted crossing changes the equation as the sentence passes behind the working ink",async({page},info)=>{
   const root=page.locator("#argument");
   for(const width of [980,375]){

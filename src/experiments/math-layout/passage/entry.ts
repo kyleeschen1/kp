@@ -4,6 +4,7 @@ import {orders} from "../course/composition.ts";
 import {workingPlan} from "./working.ts";
 import {pagePosition,suspendPose,type Position} from "./position.ts";
 import {workingInk} from "./lift.ts";
+import {readingAt,readingRail} from "./flow.ts";
 import {stageAt,smooth} from "./corridor.ts";
 import {pageGeometry,type Geometry} from "./geometry.ts";
 import {controls} from "./controls.ts";
@@ -27,6 +28,7 @@ const rail=document.createElement("div");
 rail.className="energy-derivation-rail";
 rail.setAttribute("aria-hidden","true");
 const stops=records.map(()=>document.createElement("span"));
+const foreground=readingRail(rail,passages);
 rail.append(...stops);
 root.append(underlay,rail);
 root.classList.add("energy-derivation");
@@ -44,6 +46,7 @@ function measure(){
   const {centers,top,spans}=geometry;
   rail.style.top=(centers[0]!-top)+"px";
   rail.style.height=(centers.at(-1)!-centers[0]!)+"px";
+  foreground.measure(spans);
   stops.forEach((stop,i)=>stop.style.top=(centers[i]!-centers[0]!)+"px");
   return spans.map(({corridor},i)=>({id:String(i),passageId:passages[i]!.id,blockId:records[i]!.id,
     corridor,anchor:records[i]!}));
@@ -52,26 +55,36 @@ function measure(){
 const offsets=plan.states.map(({box})=>(box.rise-box.depth-plan.rise+plan.depth)/2);
 function paint({move,travel,progress:preserved}:Position){
   const {spans,top,centers}=geometry,s=spans[move]!;
-  const {progress:projected,phase,visibility,y}=stageAt(s,travel);
+  const {progress:projected,phase,visibility:original,y}=stageAt(s,travel);
+  const flow=s.crossing==="flow"?readingAt(spans,move,travel):undefined;
+  const visibility=flow?Number(flow.working):original;
   // Carry the exact semantic instant over inverse projection. Round trips
   // through two different distances can drift by a floating point unit.
   const progress=preserved!==undefined&&Math.abs(preserved-projected)<1e-10?preserved:projected;
   last={move,travel,progress};
   const position=(move+progress)/spans.length;
-  if(root.dataset["at"]!==String(position))inspectionState?.releaseWork();
+  if(root.dataset["at"]!==String(position)||underlay.hasAttribute("data-continuous")!==Boolean(flow))
+    inspectionState?.releaseWork();
   const offset=offsets[move]!+(offsets[move+1]!-offsets[move]!)*smooth(progress);
-  underlay.style.setProperty("--position",`calc(${y-top}px + ${offset}em)`);
+  const line=flow?paper.align(geometry,y):y;
+  underlay.style.setProperty("--position",`calc(${line-top}px + ${offset}em)`);
   underlay.style.setProperty("--visibility",String(visibility));
   underlay.toggleAttribute("data-present",visibility>0);
   const distance=Math.min(y-s.start,s.end-y)/s.em;
-  underlay.style.setProperty("--emphasis",smooth(distance/2)*100+"%");
+  underlay.style.setProperty("--emphasis",(flow?.notice??smooth(distance/2))*100+"%");
+  if(flow){
+    foreground.paint(flow);
+    underlay.style.setProperty("--passing",String(flow.crossing));
+  }
   root.dataset["phase"]=phase;
   root.dataset["at"]=String(position);
   root.dataset["moveIndex"]=String(move);
   root.dataset["travel"]=String(travel);
   ink(position,s.crossing,distance);
   records.forEach((el,i)=>{
-    const presence=(i===move||i===move+1)&&phase!=="record"?smooth(Math.abs(centers[i]!-y)/s.em-1.5):1;
+    const presence=(i===move||i===move+1)&&(flow?.working??(phase!=="record"))?
+      smooth(Math.abs(centers[i]!-y)/s.em-1.5):1;
+    el.toggleAttribute("data-context",!!flow&&(flow.working||i!==move+travel));
     el.style.setProperty("--presence",String(presence));
     const statement=statements[i]!;
     if(statement.hasAttribute("data-covered")!==!presence){
@@ -80,7 +93,7 @@ function paint({move,travel,progress:preserved}:Position){
     }
   });
   projectEquationRail({root,rail,centers,stops,passages,move,progress:travel});
-  nav.refresh();
+  nav.refresh(line);
 }
 
 const coordinator=new KpTutorialPageScrollCoordinator(window,measure,projection=>{

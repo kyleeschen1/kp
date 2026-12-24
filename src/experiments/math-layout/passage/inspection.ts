@@ -176,7 +176,8 @@ export function inspection(root:HTMLElement,plan:ReturnType<typeof workingPlan>,
   const slots=[...papers,stage].map((host,i)=>{
     const v=host.querySelector("svg")!;
     const sheet=names[i];
-    const surface=():Surface=>sheet===undefined?{sheet:"work",p:Number(root.dataset["at"])}:{sheet};
+    const surface=():Surface=>sheet===undefined?
+      {sheet:"work",p:Number(root.dataset["at"]),continuous:stage.hasAttribute("data-continuous")}:{sheet};
     const active=()=>host===stage?root.hasAttribute("data-live")&&host.hasAttribute("data-present"):
       !host.hasAttribute("data-covered");
     const trigger=host===stage?inspect:host;

@@ -21,11 +21,13 @@ function veil(plan:Plan,frame:Frame){
 
 export function workingInk(host:HTMLElement,plan:Plan,attention:readonly string[]){
   const paint=poseInk(host,plan,attention,"work/");
-  let previous:{position:number;frame:Frame}|undefined;
+  let previous:{position:number;continuous:boolean;frame:Frame}|undefined;
   let masked:Frame|undefined;
   return (position:number,crossing:Crossing,distance:number)=>{
-    if(previous?.position!==position){
-      previous={position,frame:plan.sample(position)};
+    const continuous=crossing==="flow";
+    if(previous?.position!==position||previous.continuous!==continuous){
+      previous={position,continuous,frame:plan.sample(position,continuous)};
+      host.toggleAttribute("data-continuous",continuous);
       paint(previous.frame);
     }
     if(crossing==="lift"){

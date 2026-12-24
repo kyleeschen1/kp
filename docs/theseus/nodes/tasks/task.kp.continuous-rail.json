@@ -1,0 +1,133 @@
+{
+  "id": "task.kp.continuous-rail",
+  "kind": "task",
+  "title": "Follow one working equation through consecutive passages",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-continuous-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.lifted-rail"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout -- --grep 'continuous rail'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "passage",
+      "checkedAt": "2026-12-24T18:16:57.355Z",
+      "notes": "Lab types passed including the new local stage and controls."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "passage",
+      "checkedAt": "2026-12-24T18:16:58.210Z",
+      "notes": "243 tests passed with deterministic velocity, timing, link, collision and inspection checks."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'continuous rail'",
+      "status": "passed",
+      "scope": "passage",
+      "checkedAt": "2026-12-24T18:16:58.815Z",
+      "notes": "All four continuous rail checks passed in final Chromium run. Initial 0.62 px drift on keyboard steps was repaired by reusing the actual scroll pixel. Repeat navigation now aligns native and reader anchors."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'continuous rail|lifted crossing|foreground prose|working copy and permanent|inspect either live|length and pace|direct grip|a single definition supports|nested symbol return|list return|list, explanation|closed walkthrough|unfold two reasons|composition article|the domain distinction survives|read implicit application'",
+      "status": "passed",
+      "scope": "passage",
+      "checkedAt": "2026-12-24T18:16:59.400Z",
+      "notes": "28 local article checks passed, including prior modes, emerging split, links, inspection, reflow, playback interruption, reverse, forced colors, reduced motion, dark mobile and print."
+    },
+    {
+      "command": "npm run check:equation-reachability",
+      "status": "passed",
+      "scope": "passage",
+      "checkedAt": "2026-12-24T18:16:59.947Z",
+      "notes": "One new local source required refreshing the generated file count from 5668 to 5669. All 68 roots retained."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "passage",
+      "checkedAt": "2026-12-24T18:17:00.489Z",
+      "notes": "App, server, tests, Svelte and domain checks passed."
+    },
+    {
+      "command": "npm test",
+      "status": "passed",
+      "scope": "passage",
+      "checkedAt": "2026-12-24T18:17:01.073Z",
+      "notes": "All 7693 tests passed. No failures, cancellations or skipped tests."
+    },
+    {
+      "command": "npm run test:equation-surface-preservation",
+      "status": "passed",
+      "scope": "passage",
+      "checkedAt": "2026-12-24T18:17:01.695Z",
+      "notes": "11 checks passed."
+    },
+    {
+      "command": "npm run visual:linear-equation",
+      "status": "passed",
+      "scope": "passage",
+      "checkedAt": "2026-12-24T18:17:02.257Z",
+      "notes": "39 reference states captured on the local canonical server."
+    },
+    {
+      "command": "npm run build:bundle",
+      "status": "passed",
+      "scope": "passage",
+      "checkedAt": "2026-12-24T18:17:02.804Z",
+      "notes": "Production build passed with the existing large chunk warnings."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "passage",
+      "checkedAt": "2026-12-24T18:17:03.342Z",
+      "notes": "Workspace passed before handoff, repeat after resolution."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Review one Continuous version of One input, two places for text clarity, timing, and continuity across the middle record. Earlier modes remain. No wider rollout."
+  },
+  "expectedLearning": [
+    "Can the reader follow both uses while reading through the changing stage?"
+  ],
+  "allowedWork": [
+    "Build the approved continuous derivation and foreground rail in the composition article with its local comparison, checks and review."
+  ],
+  "disallowedWork": [
+    "No shared renderer, production or other lesson changes or publication."
+  ],
+  "criteria": [
+    {
+      "id": "continuous-equation",
+      "weight": "high"
+    },
+    {
+      "id": "foreground-reading",
+      "weight": "high"
+    },
+    {
+      "id": "reversible-timing",
+      "weight": "high"
+    }
+  ]
+}

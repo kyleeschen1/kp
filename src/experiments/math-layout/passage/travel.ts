@@ -12,13 +12,36 @@ export const duration=beats.reduce((a,b)=>a+b);
 const clamp=(t:number)=>Math.max(0,Math.min(1,t));
 const until=(i:number)=>beats.slice(0,i).reduce((a,b)=>a+b,0);
 
+// Keep the two proof operations on their original clocks. Ease the paper
+// during the reading holds so its velocity agrees on both sides of each
+// boundary, even if the two passages have different lengths.
+function readingHold(g:Geometry,i:number,opening:boolean,fraction:number,inverse=false){
+  const s=g.spans[i]!;
+  if(s.crossing!=="flow"||fraction<=0||fraction>=1)return clamp(fraction);
+  const [first,second]=g.spans;
+  const speed=(s.finish-s.begin)*s.length/operation[i]!;
+  const through=Math.min((1-first!.finish)*first!.length/landMs,second!.begin*second!.length/leadMs);
+  const average=opening?s.begin*s.length/leadMs:(1-s.finish)*s.length/landMs;
+  const start=(opening?(i===0?0:through):speed)/average;
+  const end=(opening?speed:(i===0?through:0))/average;
+  const at=(t:number)=>smooth(t)+t*(1-t)*((1-t)*start-t*end);
+  if(!inverse)return at(fraction);
+  // The monotone cubic also defines the exact seek and reverse clock.
+  let a=0,b=1;
+  for(let n=0;n<42;n++){
+    const middle=(a+b)/2;
+    if(at(middle)<fraction)a=middle;else b=middle;
+  }
+  return (a+b)/2;
+}
+
 export function atTime(g:Geometry,ms:number):Position{
   const time=Math.max(0,Math.min(duration,ms));
   const move=time<beats[0]!?0:1;
   const local=time-until(move),active=operation[move]!,s=g.spans[move]!;
   const p=clamp((local-leadMs)/active);
-  const travel=local<=leadMs?s.begin*local/leadMs:
-    local>=leadMs+active?s.finish+(1-s.finish)*(local-leadMs-active)/landMs:
+  const travel=local<=leadMs?s.begin*readingHold(g,move,true,local/leadMs):
+    local>=leadMs+active?s.finish+(1-s.finish)*readingHold(g,move,false,(local-leadMs-active)/landMs):
     s.begin+p*(s.finish-s.begin);
   return {move,travel,progress:p};
 }
@@ -26,8 +49,8 @@ export function atTime(g:Geometry,ms:number):Position{
 export function timeOf(g:Geometry,at:Position){
   const {move,travel}=at,s=g.spans[move]!;
   const p=at.progress??stageAt(s,travel).progress;
-  return until(move)+(travel<=s.begin?leadMs*travel/s.begin:
-    travel>=s.finish?leadMs+operation[move]!+landMs*(travel-s.finish)/(1-s.finish):
+  return until(move)+(travel<=s.begin?leadMs*readingHold(g,move,true,travel/s.begin,true):
+    travel>=s.finish?leadMs+operation[move]!+landMs*readingHold(g,move,false,(travel-s.finish)/(1-s.finish),true):
     leadMs+operation[move]!*p);
 }
 export function dock(stop:number):Position{
@@ -62,7 +85,7 @@ export function resume(g:Geometry,at:Position,delta:number,offset:number):Positi
 export function writePosition(url:URL,g:Geometry,at:Position,section:string){
   const s=g.spans[at.move]!,{phase,progress}=stageAt(s,at.travel);
   url.hash=section;
-  if(s.crossing==="lift")url.searchParams.set("stage","lift");
+  if(s.crossing!=="under")url.searchParams.set("stage",s.crossing);
   else url.searchParams.delete("stage");
   url.searchParams.delete("hold");
   url.searchParams.set("at",String(at.progress??progress));

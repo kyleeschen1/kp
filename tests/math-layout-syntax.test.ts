@@ -38,6 +38,23 @@ test("glyph, operation, source and occurrence remain distinct through a substitu
     }
   }
 });
+test("continuous rail keeps each shrinking function with its own argument until the call clears",()=>{
+  for(const p of [.5,.555,.589,.61,.76,.88,1]){
+    const surface={sheet:"work",p,continuous:true} as const;
+    const scene=model.read(surface);
+    const calls=scene.letters.filter(c=>c.symbol==="g");
+    const apply=scene.operations.filter(c=>c.part==="apply");
+    assert.equal(calls.length,apply.length);
+    for(const c of apply){
+      assert.equal(c.targets.length,4);
+      assert.ok(c.targets.every(key=>scene.letters.find(l=>l.key===key)?.site===c.site));
+      assert.equal(model.locate(model.save(surface,c)).choice.key,c.key);
+    }
+    const inputs=scene.letters.filter(c=>c.symbol==="x");
+    assert.deepEqual(inputs.map(c=>c.site),[0,1]);
+    assert.equal(model.origin(inputs[0]!),model.origin(inputs[1]!));
+  }
+});
 test("a point between letters asks for a choice and a call gap identifies application",()=>{
   const scene=model.read({sheet:2});
   const [x,plus]=scene.letters.slice(1,3);

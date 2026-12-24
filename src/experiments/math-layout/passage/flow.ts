@@ -1,0 +1,50 @@
+import {smooth,type Span} from "./corridor.ts";
+
+const during=(p:number,start:number,end:number)=>smooth((p-start)/(end-start));
+
+// The new passage receives attention from the preceding one. It stays
+// current across the printed stop until the next sentence actually enters.
+export function readingAt(spans:readonly Span[],move:number,travel:number){
+  const s=spans[move]!;
+  const p=(travel-s.enter)/(1-s.enter);
+  const rail=during(p,0,.135),text=during(p,.035,.185);
+  const last=move===spans.length-1;
+  const release=last?during(p,.875,1):0;
+  const passages=spans.map((_,i)=>{
+    if(i===move)return {rail:rail-release,text:text-release};
+    if(i===move-1)return {rail:1-rail,text:1-text};
+    return {rail:0,text:0};
+  });
+  const notice=during(p,.10,.26)*(1-during(p,.755,.905));
+  const distance=travel*s.length;
+  const crossing=during(distance,s.lead-1.35*s.em,s.lead+.35*s.em)*
+    (1-during(distance,s.clear-.25*s.em,s.clear+1.45*s.em));
+  // The middle line is still the live expression at exact coincidence.
+  // Only the two ends of the whole proof return paint to the paper.
+  const working=(move>0||travel>0)&&(!last||travel<1);
+  return {passages,notice,crossing,working};
+}
+
+export function readingRail(rail:HTMLElement,passages:HTMLElement[]){
+  const sections=passages.map(passage=>{
+    const line=document.createElement("i");
+    line.dataset["passage"]=passage.id;
+    rail.prepend(line);
+    return {passage,line};
+  });
+  return {
+    measure(spans:Span[]){
+      sections.forEach(({line},i)=>{
+        line.style.top=(spans[i]!.start-spans[0]!.start)+"px";
+        line.style.height=spans[i]!.length+"px";
+      });
+    },
+    paint(frame:ReturnType<typeof readingAt>){
+      sections.forEach(({passage,line},i)=>{
+        const {text,rail}=frame.passages[i]!;
+        passage.style.setProperty("--reading-ink",text*100+"%");
+        line.style.opacity=String(rail);
+      });
+    }
+  };
+}

@@ -11,12 +11,13 @@
     --rail-paper: var(--paper);
     --derivation-inspection-accent: var(--accent);
     --span: clamp(13em, 44svh, 25em);
+    --record-height: 3.55em;
     --expression: min(1.43em, 10.3cqi);
     margin-top: .95em;
   }
   #reading #argument[data-live] [data-state] {
     font-size: 1em;
-    height: 3.55em;
+    height: var(--record-height);
     margin: 0;
     display: grid;
     align-items: center;
@@ -55,6 +56,56 @@
   }
   #argument .energy-derivation-rail > span { position: absolute }
   #argument[data-live] + #check { min-height: 48svh }
+  #argument .energy-derivation-rail > i { display: none }
+
+  /* Navigating to the same fragment twice leaves hashchange silent. The
+     native anchor and the proof clock must place the same record here. */
+  #reading #argument[data-live][data-stage="flow"] [data-state] {
+    scroll-margin-block-start: calc(var(--reading-line) - var(--record-height) / 2);
+  }
+  #argument[data-live][data-stage="flow"] [data-move] {
+    padding-top: calc(2.7em + .4 * var(--length,var(--span)));
+  }
+  #argument[data-live][data-stage="flow"] .travel {
+    height: calc(2em + .6 * var(--length,var(--span)));
+  }
+  /* The sentence and grip share the foreground. Leave the space around
+     the letters transparent, even in the middle of a wrapped line. */
+  #argument[data-live][data-stage="flow"] .cue {
+    padding: 0 0 0 2em;
+    background: transparent;
+    color: color-mix(in srgb, var(--ink) var(--reading-ink,0%), var(--muted));
+    text-shadow: 0 0 .045em var(--paper), 0 0 .085em var(--paper),
+      0 0 .16em var(--paper), 0 0 .26em var(--paper);
+  }
+  #argument[data-live][data-stage="flow"] .cue :is(button,a) { text-shadow: inherit }
+  #argument[data-live][data-stage="flow"] .cue #why:not(:hover,:focus-visible) {
+    color: color-mix(in srgb, var(--accent) var(--reading-ink,0%), var(--muted));
+  }
+  #argument[data-live][data-stage="flow"] [data-context] .statement:not(:has(svg:hover),:focus-visible) {
+    color: var(--muted);
+  }
+  #argument[data-live][data-stage="flow"] .underlay {
+    opacity: calc(var(--visibility,0) * (1 - .46 * var(--passing,0)));
+    filter: blur(calc(.036em * var(--passing,0)));
+  }
+  #argument[data-live][data-stage="flow"] [data-derivation-handle] { z-index: 4 }
+  #argument[data-live][data-stage="flow"] .energy-derivation-rail {
+    z-index: 3;
+    background: color-mix(in srgb,var(--axis) 45%,var(--paper));
+  }
+  #argument[data-live][data-stage="flow"] .energy-derivation-rail::before { display: none }
+  #argument[data-live][data-stage="flow"] .energy-derivation-rail > i {
+    display: block;
+    position: absolute;
+    width: 2px;
+    left: -.5px;
+    background: var(--accent);
+  }
+  #argument[data-live][data-stage="flow"] .energy-derivation-rail > span {
+    border-color: var(--axis);
+    background: var(--rail-paper);
+  }
 
   /* Spend the same scroll length on both sides of the sentence. The split
      comes later in its operation than the opening of the two sums. */

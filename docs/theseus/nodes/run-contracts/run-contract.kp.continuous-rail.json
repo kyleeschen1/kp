@@ -1,0 +1,49 @@
+{
+  "id": "run-contract.kp.continuous-rail",
+  "kind": "run-contract",
+  "title": "A continuous derivation in One input, two places",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.continuous-rail.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-continuous-rail.md",
+      "summary": "The user approved the foreground rail and all phases of the derivation."
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout -- --grep 'continuous rail'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Build the approved continuous derivation and foreground rail in the composition article with its local comparison, checks and review."
+  ],
+  "disallowedWork": [
+    "No shared renderer, production or other lesson changes or publication."
+  ],
+  "goal": "Follow the sentence through the full stage, anticipate each substitution and hold the middle equation as the page passes.",
+  "target": "task.kp.continuous-rail",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One checked local candidate, its review and backup",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Stop for visual review at one article, a user pause, an unresolvable blocker or the session limit."
+  ],
+  "slices": [
+    {
+      "id": "passage",
+      "title": "Give the reader a full passage with one continuous working equation",
+      "summary": "HUMAN_CHECKPOINT. Review one Continuous version of One input, two places for text clarity, timing, and continuity across the middle record. Earlier modes remain. No wider rollout.",
+      "status": "complete"
+    }
+  ]
+}

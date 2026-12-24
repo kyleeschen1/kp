@@ -27,7 +27,7 @@ function place(m:Pose,x:number,y:number,k=1):Pose{
 // This handoff is specific to the two bound uses in f after g. In particular
 // the two parentheses around x survive as grouping marks, while their role
 // changes. Matching by character across the whole equation would swap uses.
-export function workingPlan():Plan{
+export function workingPlan(){
   const {sites,proof}=orders.fg,plan=pieceTracks(proof);
   const endpoints=[0,.5,1].map(p=>plan.sample(p).filter(m=>m.opacity>0));
   function role(state:number,name:string,expected:string){
@@ -51,22 +51,23 @@ export function workingPlan():Plan{
       throw new LayoutGap(from.occurrence,"Preserve the argument and both compatible enclosing forms.");
   }
 
-  function duplicate(p:number){
+  function duplicate(p:number,continuous:boolean){
     const {leaderProgress:lead,followerProgress:fork,followerOpacity}=fan(p);
     const peel=1-between(p,.035,.29);
-    const shift=between(lead,.2,.83);
+    const shift=continuous?between(lead,.11,.8):between(lead,.2,.83);
     const leader=input.map((m,i)=>place(m,mix(m.x,left[i]!.x,shift),m.y));
+    const follow=continuous?leader[0]!.x-input[0]!.x:0;
     // Lift clear before crossing the exponent. The shared follower clock
     // still determines the departure, reunion and final hold.
-    const across=between(fork,.18,.73);
-    const lift=between(fork,0,.23)*(1-between(fork,.69,1));
+    const across=continuous?between(fork,.055,.94):between(fork,.18,.73);
+    const lift=continuous?1-(2*fork-1)**4:between(fork,0,.23)*(1-between(fork,.69,1));
     const follower=right.map((m,i)=>({
       ...m,x:mix(leader[i]!.x,m.x,across),y:m.y-lift*(height+.55),opacity:followerOpacity
     }));
     const open=between(p,.54,.74),expose=between(fork,.48,.8);
     return [
-      ...outer.map(m=>place(m,mix(input[0]!.x,m.x,peel),m.y,peel)),
-      ...leader,place(end,end.x,end.y,peel),...follower,
+      ...outer.map(m=>place(m,mix(input[0]!.x,m.x,peel)+follow,m.y,peel)),
+      ...leader,place(end,end.x+follow,end.y,peel),...follower,
       place(join,join.x+(1-open)*join.sx*.39,join.y,open),
       // The exponent is attached to this closing delimiter throughout.
       place(power,power.x+(leader.at(-1)!.x-left.at(-1)!.x),power.y,expose)
@@ -89,9 +90,38 @@ export function workingPlan():Plan{
     }
     return marks;
   }
-  return {...plan,sample(p){
+
+  function prepareSums(p:number){
+    const peel=1-between(p,0,.19),open=between(p,.145,.64),slide=between(p,.185,.665);
+    const receive=between(p,.565,.805);
+    const marks=[join];
+    for(const [i,{before,after}] of uses.entries()){
+      const [head,first,x,last]=before;
+      // Recenter the argument as g withdraws. The opening delimiter leads
+      // x into the new space and the power always rides its own closer.
+      const center=(head!.x-first!.x)*.5*between(p,.065,.32);
+      // Keep the call inspectable until its g disappears. Geometry can
+      // move before the delimiters take on their grouping role.
+      const keep=(from:Pose,to:Pose,t:number)=>
+        place(peel>0?from:to,mix(from.x+center,to.x,t),mix(from.y,to.y,t));
+      const leftEdge=keep(first!,after[0]!,open);
+      const rightEdge=keep(last!,after[4]!,open);
+      marks.push(place(head!,leftEdge.x+(head!.x-first!.x)*peel,head!.y,peel),
+        leftEdge,keep(x!,after[1]!,slide),rightEdge);
+      if(i===0)marks.push(place(power,power.x+(rightEdge.x-last!.x),power.y));
+      // Receive both additions as readable pairs only after each x has
+      // cleared the reservation. The two uses share one arrival.
+      for(const m of after.slice(2,4)){
+        const k=mix(.92,1,receive);
+        marks.push({...place(m,rightEdge.x+(m.x-after[4]!.x)*k,m.y,k),opacity:receive});
+      }
+    }
+    return marks;
+  }
+  return {...plan,sample(p:number,continuous=false){
     if(!(p>=0&&p<=1))throw new LayoutGap("passage","Choose a position in this proof.");
     if(p===0||p===.5||p===1)return endpoints[p*2]!;
-    return p<.5?duplicate(p*2):expand(p*2-1);
+    if(p<.5)return duplicate(p*2,continuous);
+    return continuous?prepareSums(p*2-1):expand(p*2-1);
   }};
 }

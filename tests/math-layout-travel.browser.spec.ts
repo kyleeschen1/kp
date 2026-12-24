@@ -46,6 +46,76 @@ test("direct grip, native takeover, keyboard and exact link seek the same paper"
   await expect(handle).toHaveAttribute("aria-valuetext",/Step 1/);
 });
 
+test("continuous rail starts at the lower edge, leads the sentence and reverses the handoff",async({page},info)=>{
+  const root=page.locator("#argument");
+  for(const width of [980,375]){
+    await page.setViewportSize({width,height:width===980?880:755});
+    // Reflow and repeat navigation are separate ways to revisit this stop.
+    if(width===375){
+      await tick(page);
+      await expect(root).toHaveAttribute("data-at","0.5");
+    }
+    await page.goto(path+"?stage=flow#twice");
+    await tick(page);
+    await expect(root).toHaveAttribute("data-at","0.5");
+    const pass=async(px:number)=>{
+      await root.evaluate((el,dy)=>{
+        const edge=parseFloat(getComputedStyle(el).getPropertyValue("--stage-bottom"));
+        scrollBy(0,el.querySelector("#square .cue")!.getBoundingClientRect().top-edge+dy);
+      },px);
+      await tick(page);
+      return root.evaluate(el=>["replace","square"].map(id=>{
+        const cue=el.querySelector("#"+id+" .cue")!;
+        const line=el.querySelector('[data-passage="'+id+'"]')!;
+        return {rail:Number(getComputedStyle(line).opacity),
+          text:parseFloat(getComputedStyle(cue).getPropertyValue("--reading-ink"))/100};
+      }));
+    };
+    expect(await pass(-4)).toEqual([{text:1,rail:1},{text:0,rail:0}]);
+    const early=await pass(9);
+    expect(early[1]!.rail).toBeGreaterThan(0);
+    expect(early[1]!.text).toBe(0);
+    const half=await pass(45);
+    for(const key of ["rail","text"] as const){
+      expect(half[0]![key]+half[1]![key]).toBeCloseTo(1,5);
+      expect(half[1]![key]).toBeGreaterThan(0);
+      expect(half[0]![key]).toBeGreaterThan(0);
+    }
+    await page.screenshot({path:info.outputPath("flow-exchange-"+width+".png")});
+    expect(await pass(125)).toEqual([{text:0,rail:0},{text:1,rail:1}]);
+    await expect(root).toHaveAttribute("data-at","0.5");
+    expect(await pass(45)).toEqual(half);
+    expect(await pass(9)).toEqual(early);
+  }
+});
+
+test("continuous rail passes the printed middle line through a steady working equation",async({page},info)=>{
+  await page.setViewportSize({width:960,height:845});
+  await page.goto(path+"?stage=flow#twice");
+  const root=page.locator("#argument"),grip=root.getByRole("slider");
+  await expect(root).toHaveAttribute("data-at","0.5");
+  const live=root.locator(".underlay");
+  const x=live.locator('path[visibility=visible][data-symbol="x"]').first();
+  const first=await x.elementHandle();
+  const read=async()=>{
+    await expect(live).toHaveCSS("opacity","1");
+    await expect(root).toHaveAttribute("data-at","0.5");
+    return first!.evaluate(el=>el.getBoundingClientRect().top);
+  };
+  const anchor=await read();
+  await expect(root.locator("#twice .statement")).toHaveCSS("opacity","0");
+  await page.screenshot({path:info.outputPath("flow-meeting.png")});
+  const samples=[];
+  for(const count of [-5,15,-10]){
+    for(let i=0;i<Math.abs(count);i++){
+      await grip.press(count>0?"ArrowRight":"ArrowLeft");
+      samples.push(await read());
+    }
+    await page.screenshot({path:info.outputPath("flow-hold-"+count+".png")});
+  }
+  expect(Math.max(...samples.map(y=>Math.abs(anchor-y)))).toBeLessThan(.08);
+});
+
 test("lifted crossing spends more of each rail on the operation and retraces native scroll",async({page})=>{
   const root=page.locator("#argument");
   async function sample(dy:number){
@@ -122,7 +192,7 @@ test("lifted crossing keeps the same split through a drag, change of depth, link
   await expect(root.locator(".statement math")).toHaveCount(3);
 });
 
-for(const stage of ["under","lift"])test("length and pace stay independent, backward play stops on a wheel with no pending replay · "+stage,async({page},info)=>{
+for(const stage of ["under","lift","flow"])test("length and pace stay independent, backward play stops on a wheel with no pending replay · "+stage,async({page},info)=>{
   await open(page,path+"?stage="+stage+"&at=.43#square");
   const root=page.locator("#argument");
   const getLength=async(id:string)=>(await page.locator("#"+id+" .travel").boundingBox())!.height;

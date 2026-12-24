@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {span,stageAt,type Crossing} from "../src/experiments/math-layout/passage/corridor.ts";
 import {onNewPaper,suspendPose} from "../src/experiments/math-layout/passage/position.ts";
+import {readingAt} from "../src/experiments/math-layout/passage/flow.ts";
 import {duration,timeOf,atTime,heightOf,atHeight,resume,writePosition,fromLink} from "../src/experiments/math-layout/passage/travel.ts";
 
 function page(width:number,crossing:Crossing="under"){
@@ -10,7 +11,7 @@ function page(width:number,crossing:Crossing="under"){
   return {top,band,centers,spans};
 }
 test("reading distance moves the handoff without retiming either operation",()=>{
-  for(const g of [page(200),page(750),page(200,"lift"),page(750,"lift")]){
+  for(const g of [page(200),page(750),page(200,"lift"),page(750,"lift"),page(200,"flow"),page(750,"flow")]){
     for(let ms=0;ms<=duration;ms+=5){
       const at=atTime(g,ms);
       assert.ok(Math.abs(timeOf(g,at)-ms)<1e-8);
@@ -22,6 +23,41 @@ test("reading distance moves the handoff without retiming either operation",()=>
     }
   }
 });
+test("continuous rail transfers attention on entry, keeps the middle and releases both ends",()=>{
+  const {spans}=page(315,"flow");
+  const s=spans[1]!;
+  const read=(p:number)=>readingAt(spans,1,s.enter+p*(1-s.enter));
+  assert.deepEqual(readingAt(spans,0,1),readingAt(spans,1,0));
+  assert.equal(readingAt(spans,0,0).working,false);
+  assert.equal(readingAt(spans,1,0).working,true);
+  assert.equal(readingAt(spans,1,1).working,false);
+  assert.deepEqual(read(0).passages,[{rail:1,text:1},{rail:0,text:0}]);
+  const first=read(.025).passages[1]!;
+  assert.ok(first.rail>0&&first.text===0);
+  for(const key of ["text","rail"] as const){
+    const pair=read(.08).passages.map(p=>p[key]);
+    assert.ok(pair.every(v=>v>0&&v<1));
+    assert.equal(pair[0]!+pair[1]!,1);
+  }
+  assert.ok(read(.22).notice>0);
+  assert.equal(stageAt(s,s.enter+.22*(1-s.enter)).progress,0);
+  assert.equal(read(.93).notice,0);
+});
+
+test("continuous rail keeps paper speed continuous at the holds and unequal join",()=>{
+  const g=page(110,"flow");
+  const center=g.centers[1]!;
+  g.centers[2]=center+980;
+  g.spans[1]=span(center,center+980,center+490,40,g.band,800,20,300,"flow");
+  const height=(ms:number)=>heightOf(g,atTime(g,ms));
+  for(const [i,s] of g.spans.entries())for(const travel of [0,s.begin,s.finish,1]){
+    const t=timeOf(g,{move:i,travel}),d=.01;
+    const before=(height(t)-height(t-d))/d,after=(height(t+d)-height(t))/d;
+    assert.ok(Math.abs(after-before)<.0001);
+    if(t>0&&t<duration)assert.ok(before>0&&after>0);
+  }
+});
+
 test("a manual release rebases at the pointer and native scroll resumes monotonically in either direction",()=>{
   const g=page(500);
   for(const offset of [-390,0,350])for(const ms of [500,2100,4080,6100]){
@@ -36,7 +72,7 @@ test("a manual release rebases at the pointer and native scroll resumes monotoni
     }
   }
 });
-for(const crossing of ["under","lift"] as const)test("deep links keep holds and motion distinct at another length · "+crossing,()=>{
+for(const crossing of ["under","lift","flow"] as const)test("deep links keep holds and motion distinct at another length · "+crossing,()=>{
   const small=page(200,crossing),wide=page(780,crossing);
   for(let ms=0;ms<=duration;ms+=7){
     const at=atTime(small,ms);

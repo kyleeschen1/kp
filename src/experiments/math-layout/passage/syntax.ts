@@ -7,7 +7,7 @@ import {LayoutGap} from "../layout-values.ts";
 import {workingEntries,type workingPlan} from "./working.ts";
 
 export type Sheet="f"|"g"|0|1|2;
-export type Surface={sheet:Sheet}|{sheet:"work";p:number};
+export type Surface={sheet:Sheet}|{sheet:"work";p:number;continuous?:boolean};
 export type Address={revision:string;surface:Surface;key:string;source:string};
 type Entry={mark:Piece;alpha:number;part:string};
 export type Choice={kind:"symbol"|"operation";key:string;part:string;name:string;symbol:string;
@@ -74,7 +74,7 @@ export function syntaxModel(plan:ReturnType<typeof workingPlan>,revision="compos
     let entries:Entry[],width:number,rise:number,depth:number;
     if(s==="work"){
       ({width,rise,depth}=plan);
-      entries=workingEntries(plan,plan.sample(surface.p));
+      entries=workingEntries(plan,plan.sample(surface.p,surface.continuous));
     }else{
       const isRule=s==="f"||s==="g";
       const box=isRule?definitions[s==="f"?0:1]!:plan.states[s]!.box;

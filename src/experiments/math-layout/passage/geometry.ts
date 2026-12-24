@@ -11,11 +11,16 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
   const ends=passages.map(e=>e.querySelector(".travel")!.getBoundingClientRect().top+window.scrollY);
   const cues=passages.map(e=>e.querySelector(".cue")!.getBoundingClientRect().height);
   const largest=Math.max(...cues);
-  const band=Math.min(height*.77,centers[0]!,Math.max(height*.52,largest+em*4));
+  const stage=root.dataset["stage"];
+  const crossing=stage==="flow"||stage==="lift"?stage:"under";
+  const band=Math.min(height*.77,centers[0]!,crossing==="flow"?height*.52:Math.max(height*.52,largest+em*4));
+  const leads=ends.map((end,i)=>end-cues[i]!-centers[i]!);
+  const below=Math.min(height*.235,...leads.map(lead=>lead*.86));
   root.style.setProperty("--reading-line",band+"px");
+  root.style.setProperty("--stage-bottom",band+below+"px");
   root.style.setProperty("--cue-inset",Math.min(3.2*em,band-largest-2.1*em)+"px");
   const spans=ends.map((end,i)=>span(centers[i]!,centers[i+1]!,end,rects[i]!.height/2,band,height,em,
-    end-cues[i]!-centers[i]!,root.dataset["stage"]==="lift"?"lift":"under"));
+    leads[i]!,crossing,below));
   return {spans,top,band,centers};
 }
 
