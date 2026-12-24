@@ -20,6 +20,9 @@ const studies: readonly Study[] = [
   { id: "whole-factor", group: "Moving a fraction", title: "Which x came from the sum?",
     question: "Follow the fraction as it branches. Select a numerator or denominator, then follow the other copy back to its origin.",
     open: () => import("./whole-factor.ts") },
+  { id: "near-misses", group: "Calculus · Compare", title: "What does the extra 1 change?",
+    question: "Line up the numerator with the derivative of the denominator. Predict which integral disappears when 3 becomes 2.",
+    open: () => import("./near-misses.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

@@ -1,0 +1,58 @@
+.substitution .rulebook { display:flex; align-items:center; gap:clamp(16px,3vw,36px); flex-wrap:wrap;
+  border-block:1px solid var(--rule); margin:0 0 20px; padding:14px 4px; }
+.rulebook math { font-size:24px; math-style:normal; }
+.rulebook .integrand { display:grid; height:46px; align-items:center; }
+.rulebook .math { font-size:23px; }
+.rulebook .math + .math { color:var(--teal); }
+.rulebook #exercise { margin-left:auto; }
+.substitution .compare { display:grid; grid-template-columns:1.17fr 1fr; gap:20px; align-items:start; }
+.substitution table { border-collapse:collapse; width:100%; table-layout:fixed; }
+.substitution th,.substitution td { padding:9px 4px; text-align:left; border-bottom:1px solid var(--rule); }
+.substitution th { font-size:14px; color:var(--muted); }
+.substitution th:nth-child(1) { width:21%; }
+.substitution th:nth-child(2) { width:25%; }
+.substitution th:nth-child(3) { width:31%; }
+.substitution th:nth-child(4) { width:23%; }
+.substitution td,.substitution th button { font:20px Georgia,serif; }
+.substitution tbody tr[data-source=pin] { background:var(--tint); }
+.substitution tbody .selected { box-shadow:inset 3px 0 var(--accent); }
+.substitution tbody th { padding-left:10px; }
+.substitution td:nth-child(3) { font:14px/1.25 system-ui; }
+.substitution td:nth-child(2) { color:var(--teal); }
+.substitution td button { padding:3px 6px; color:var(--accent); background:var(--warm); font:inherit; }
+.substitution td button:hover { border-color:var(--accent); }
+.substitution th button { padding:6px 9px; color:var(--ink); }
+.substitution .choices>.note { margin-top:12px; }
+.substitution .key p { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 14px; color:var(--teal); }
+.substitution .key p+p { color:var(--accent); margin-top:8px; }
+.substitution .key small { margin-left:auto; }
+.compare-tools { display:flex; gap:10px; justify-content:space-between; align-items:center; min-height:40px; flex-wrap:wrap; }
+.alignment svg { display:block; }
+.alignment { margin:10px auto; max-width:425px; }
+.alignment .unit-focus { display:none; }
+.inspect-unit .alignment .unit-focus { display:inline; }
+.substitution form,.substitution form .controls,.substitution [role=status] { margin-top:22px; }
+.substitution form,.substitution [role=status] { font:22px/1.4 Georgia,serif; }
+.substitution input[type=text] { width:3em; border:1px solid var(--rule); background:var(--surface);
+  border-radius:6px; padding:5px; cursor:text; text-align:center; }
+.substitution #working .eyebrow+h2 { margin:16px 0; }
+@media(max-width:1000px) {
+  .substitution .compare { grid-template-columns:minmax(0,1fr); }
+  .substitution .rulebook { gap:12px 26px; }
+}
+@media(max-width:600px) {
+  .substitution .panel { padding:14px; }
+  .substitution th:nth-child(3),.substitution td:nth-child(3) { display:none; }
+  .substitution th:nth-child(1) { width:30%; }
+  .substitution th:nth-child(2) { width:36%; }
+  .substitution th:nth-child(4) { width:34%; }
+  .substitution td,.substitution th button { font-size:17px; }
+  .substitution td button,.substitution th button { padding:7px 4px; }
+  .substitution tbody th { padding-left:6px; }
+  .rulebook .math { font-size:19px; }
+  .substitution .key small { margin-left:0; }
+}
+@media(max-width:375px) {
+  .substitution td,.substitution th button { font-size:16px; }
+  .substitution .compare-tools h2 { font-size:21px; }
+}

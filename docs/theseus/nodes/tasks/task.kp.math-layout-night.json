@@ -235,11 +235,39 @@
       "scope": "whole-factor",
       "checkedAt": "2026-12-24T02:55:45.755Z",
       "notes": "12 passed. The verified distribution binds three children per branch with one displacement. Swapped same-letter roles and incomplete claims fail. Chromium covered reversal, exact origin, reduced motion, disposal, and local KP, KaTeX and MathJax endpoints. Inspected narrow view and departure, crossing and arrival."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"compare five numerators\"",
+      "status": "failed",
+      "scope": "near-misses",
+      "checkedAt": "2026-12-24T02:59:58.473Z",
+      "notes": "Nested SVGs used outer viewport units and the table moved by 0.172px under a late font change. Constrain SVG glyph bounds and reserve the reference equation line."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "near-misses",
+      "checkedAt": "2026-12-24T03:00:46.876Z",
+      "notes": "18 passed. Reconstructed all numerator coefficients and checked derivatives including the held-out solution. Verified exact neighboring rectangles, SVG containment after a font and nested viewport repair, practice DOM and accessibility withholding, restoration, keyboard, replay, narrow dark reduced motion and disposal."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "near-misses",
+      "checkedAt": "2026-12-24T03:00:47.796Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"compare five numerators\"",
+      "status": "passed",
+      "scope": "near-misses",
+      "checkedAt": "2026-12-24T03:00:48.395Z",
+      "notes": "1 passed. Reconstructed all numerator coefficients and checked derivatives including the held-out solution. Verified exact neighboring rectangles, SVG containment after a font and nested viewport repair, practice DOM and accessibility withholding, restoration, keyboard, replay, narrow dark reduced motion and disposal."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "whole-factor. Review night.html?view=whole-factor at launch, separation and arrival. Select either numerator and compare with the addend. Reversible lab only. Judge brief overdraw as the quotient leaves its source."
+    "summary": "near-misses. Review night.html?view=near-misses&at=500. Compare the extra 1 before and after Change 3 to 2 at Integrate. Decide if alignment makes recognition easier before extending this table."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

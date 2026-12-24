@@ -66,7 +66,8 @@
     {
       "id": "near-misses",
       "title": "Recognize and test a substitution in five rows",
-      "status": "planned"
+      "summary": "Review night.html?view=near-misses&at=500. Compare the extra 1 before and after Change 3 to 2 at Integrate. Decide if alignment makes recognition easier before extending this table.",
+      "status": "complete"
     },
     {
       "id": "matrix-impact",
