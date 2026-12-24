@@ -126,7 +126,8 @@
     {
       "id": "square",
       "title": "Keep a square attached during rearrangement",
-      "status": "planned"
+      "summary": "Review night.html?view=square&at=1000. Compare k(t)=3t at minus one and zero. Judge whether the arrow definition stays legible in the turn.",
+      "status": "complete"
     },
     {
       "id": "prepared-player",

@@ -50,6 +50,9 @@ const studies: readonly Study[] = [
   { id: "blocks", group: "Matrix · Changing the unit", title: "Where does one entry go when we fold a matrix?",
     question: "Follow a₂₃ into a row, a column and a block. Open just the last pair and see why the two cuts have to match.",
     open: () => import("./blocks.ts") },
+  { id: "square", group: "Diagram · Two paths", title: "Do both paths give the same answer?",
+    question: "Fold the square into a diamond. Change the last map and try two inputs before deciding whether the diagram commutes.",
+    open: () => import("./square.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

@@ -550,11 +550,39 @@
       "scope": "blocks",
       "checkedAt": "2026-12-24T03:44:15.336Z",
       "notes": "1 passed. Both legal partitions recover six outputs by original pair identity, including zero. Nonintegral, exterior and mismatched cuts reject. Stable entry through seeks, reduced motion, mobile dark and disposal. Sizes are labeled groups, not assembled brackets."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"square to diamond\"",
+      "status": "failed",
+      "scope": "square",
+      "checkedAt": "2026-12-24T03:46:29.893Z",
+      "notes": "Arrow registration passed, but inspecting the captures exposed large misplaced glyphs. Chromium did not use CSS-only dimensions on these nested SVG viewports. Guard realized glyph scale as well as node and arrow geometry."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "square",
+      "checkedAt": "2026-12-24T03:46:43.764Z",
+      "notes": "38 passed. All 1001 diagram positions have four boundary-clipped arrows. Browser repeated the half pixel checks, validated actual glyph scale and orientation, retained f through rewind and narrow resize, and verified unchanged drawing across the two laws. Integer examples support an independent coefficient comparison."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "square",
+      "checkedAt": "2026-12-24T03:46:44.580Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"square to diamond\"",
+      "status": "passed",
+      "scope": "square",
+      "checkedAt": "2026-12-24T03:46:45.133Z",
+      "notes": "1 passed. All 1001 diagram positions have four boundary-clipped arrows. Browser repeated the half pixel checks, validated actual glyph scale and orientation, retained f through rewind and narrow resize, and verified unchanged drawing across the two laws. Integer examples support an independent coefficient comparison."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "blocks. Review night.html?view=blocks&at=800. Select either group, compare Open with Return, and try incompatible cuts. Inspect the change of reading from a symbol to its entries."
+    "summary": "square. Review night.html?view=square&at=1000. Compare k(t)=3t at minus one and zero. Judge whether the arrow definition stays legible in the turn."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
