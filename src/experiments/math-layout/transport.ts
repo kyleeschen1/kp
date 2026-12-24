@@ -6,6 +6,8 @@ import { createKpReaderTimelinePlaybackClock } from "../../reader/runtime/timeli
 export function mountTransport(panel: HTMLElement, options: {
   id: string; durationMs: number; initial: number; stops: readonly string[];
   intervalsMs?: readonly number[];
+  // Every sample of a physical system is a valid reading at rest.
+  continuousTime?: boolean;
   reading(beat: number): string;
   paint(progress: number): void;
 }) {
@@ -22,7 +24,8 @@ export function mountTransport(panel: HTMLElement, options: {
   const last = stops.length - 1;
   const ticks = 1000 % last === 0 ? 1000 : last * 1000;
   range.max = String(ticks);
-  const seek = (p: number) => clock.seek(timing.elapsed(reduced.matches ? Math.round(p * last) / last : p));
+  const discrete = () => reduced.matches && !options.continuousTime;
+  const seek = (p: number) => clock.seek(timing.elapsed(discrete() ? Math.round(p * last) / last : p));
   const checkpoints = stops.map((name, i) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -67,7 +70,8 @@ export function mountTransport(panel: HTMLElement, options: {
   function move(next: typeof direction) {
     if (reduced.matches) {
       const step = next === "forward" ? 1 : -1;
-      seek((Math.round(position() * last) + step) / last);
+      const beat = position() * last;
+      seek(((step > 0 ? Math.floor(beat) : Math.ceil(beat)) + step) / last);
       return;
     }
     if (clock.getStatus() === "playing" && next === direction) return pause();
@@ -77,9 +81,10 @@ export function mountTransport(panel: HTMLElement, options: {
     controls();
   }
   function motionPreference() {
-    range.step = reduced.matches ? String(ticks / last) : "1";
+    range.step = discrete() ? String(ticks / last) : "1";
     seek(position());
   }
+  if (options.continuousTime) status.setAttribute("aria-live","off");
   clock.subscribe(render);
   motionPreference();
   reduced.addEventListener("change", motionPreference);

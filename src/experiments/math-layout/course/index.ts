@@ -9,6 +9,9 @@ type Lesson = {
 };
 
 const lessons: readonly Lesson[] = [
+  { id:"spring", area:"Mechanics", title:"Where is the mass moving fastest?",
+    question:"Release the mass. Try to stop it where the spring is relaxed, then read all three graphs at that instant.",
+    open:()=>import("./spring.ts") },
   { id:"integral", area:"Integration", title:"What does the extra one contribute?",
     question:"Only part of the numerator matches a derivative. Follow the remaining 1 through the calculation.",
     open:()=>import("./integral.ts") },

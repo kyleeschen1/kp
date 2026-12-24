@@ -1,0 +1,50 @@
+.spring-lab { border-top:1px solid var(--rule); padding-top:22px; }
+.spring-pair { display:grid; grid-template-columns:.91fr 1.09fr; gap:5%; align-items:center; }
+.spring-lab :is(.bench,.paths) { min-width:0; }
+.spring-lab svg { display:block; width:100%; overflow:visible; }
+.spring-lab svg text { font:16px var(--body); fill:var(--muted); }
+.spring-lab :is(.axes,.guide,.trace,.coil,.velocity) { fill:none; stroke-linejoin:round; stroke-linecap:round; }
+.spring-lab .axes { stroke:var(--axis); stroke-width:1.5; }
+.spring-lab .guide { stroke:var(--accent); stroke-width:2; stroke-dasharray:5 4; }
+.spring-lab .trace { stroke:var(--ink); stroke-width:3.4; }
+.spring-lab :is(.pointer,.reading-dot) { fill:var(--accent); }
+.spring-lab .reading-dot { stroke:var(--surface); stroke-width:1.5; }
+.spring-lab .coil { stroke:var(--ink); stroke-width:2.25; }
+.spring-lab .velocity { stroke:var(--accent); stroke-width:2.6; }
+.spring-lab .velocity-label { fill:var(--accent); }
+.spring-lab .mass { cursor:grab; touch-action:pan-y; }
+.spring-lab .mass:active { cursor:grabbing; }
+.spring-lab .mass rect { fill:var(--warm); stroke:var(--ink); stroke-width:2; }
+.spring-lab .mass text { fill:var(--ink); font-weight:550; font-size:14px; }
+.spring-lab .paths svg { cursor:ew-resize; touch-action:pan-y; }
+.spring-lab .paths figure+figure { margin-top:5px; }
+.spring-lab figcaption { display:flex; justify-content:space-between; gap:10px; font-size:var(--label); padding-inline:8.4% 4%; }
+.spring-lab figcaption output { color:var(--accent); }
+.spring-lab .timeline .reading { text-align:right; color:var(--ink); flex:1; white-space:nowrap; }
+.spring-lab .timeline .controls { justify-content:space-between; }
+.spring-lab .timeline .stops button { font-weight:450; }
+.spring-lab #finding { min-height:4.6em; margin-top:24px; }
+.spring-lab .tune { padding:18px 0 14px; border-top:1px solid var(--rule); margin-top:18px; }
+.spring-lab .tune h2 { margin-right:auto; }
+.spring-lab .tune .controls { gap:16px; }
+.spring-lab .tune a { font-size:var(--label); }
+.spring-lab .parameters { margin:18px 0 10px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3%; }
+.spring-lab .parameters label { display:flex; align-items:center; justify-content:space-between; gap:5px; flex-wrap:wrap; font-size:var(--label); }
+.spring-lab .parameters input { flex-basis:100%; }
+@media(max-width:1000px) {
+  .spring-lab .parameters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 28px; }
+  .spring-lab .mass text { font-size:13px; }
+  .spring-lab .timeline .controls button { min-width:64px; padding-inline:9px; }
+}
+@media(max-width:820px) {
+  .spring-pair { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .spring-lab .bench { max-width:480px; margin:auto; width:100%; }
+  .spring-lab #finding { min-height:3.1em; margin:14px 0; }
+  .spring-lab .paths { max-width:520px; margin:auto; width:100%; }
+}
+@media(max-width:480px) {
+  .spring-lab .parameters { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .spring-lab .timeline .reading { flex:1; min-height:0; }
+  .spring-lab .tune .controls { gap:8px; }
+  .spring-lab .tune h2 { flex-basis:100%; }
+}

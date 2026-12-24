@@ -192,11 +192,32 @@
       "scope": "orbit",
       "checkedAt": "2026-12-24T06:06:54.360Z",
       "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "spring",
+      "checkedAt": "2026-12-24T06:10:39.502Z",
+      "notes": "92 passed. Synchronized exact samples at graph clicks, interruption, reversal, mobile and reduced motion. Reopened a parameterized link and disposed pointer events. Adjusted wire shape and separated the zero tick from its guide after screenshot inspection. A parameter edit preserves time and a dragged mass restarts the experiment."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "spring",
+      "checkedAt": "2026-12-24T06:10:40.649Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"one clock connects|replay the extra one|reduced motion and keyboard\"",
+      "status": "passed",
+      "scope": "spring",
+      "checkedAt": "2026-12-24T06:10:41.213Z",
+      "notes": "3 passed. Synchronized exact samples at graph clicks, interruption, reversal, mobile and reduced motion. Reopened a parameterized link and disposed pointer events. Adjusted wire shape and separated the zero tick from its guide after screenshot inspection. A parameter edit preserves time and a dragged mass restarts the experiment."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "orbit. Use the SI release model and at(t) to verify the return of position and velocity in one period even after a push. The UI can seek from either direction without accumulated integration error."
+    "summary": "spring. Try course.html?view=spring&at=98. Click the acceleration curve and compare the equilibrium crossing, mass and velocity. Drag the block for a fresh release. Judge graph readability before any reuse."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

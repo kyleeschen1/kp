@@ -72,7 +72,8 @@
     {
       "id": "spring",
       "title": "Read one instant across a spring and three graphs",
-      "status": "planned"
+      "summary": "Try course.html?view=spring&at=98. Click the acceleration curve and compare the equilibrium crossing, mass and velocity. Drag the block for a fresh release. Judge graph readability before any reuse.",
+      "status": "complete"
     },
     {
       "id": "levels",
