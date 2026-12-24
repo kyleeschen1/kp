@@ -1061,11 +1061,32 @@
       "scope": "heap",
       "checkedAt": "2026-12-24T04:43:49.178Z",
       "notes": "1 passed. Two comparisons produce [8,5,3,2,9]. Tests cover equal keys and a two-level sift, retained instances and mobile labels. First approach crowded a disk at tick 46. The array now exits its row by the next column and clears stationary disks through all 1001 positions. Manifest entry added and all focused checks passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "typesetting",
+      "checkedAt": "2026-12-24T04:46:07.087Z",
+      "notes": "64 passed. Two identical rounded tables. All 12 inputs in both styles at 30 px and a 22 px mobile check, aligned pins, KP viewport differences below 0.016 CSS px from its own model. Both references rendered each. KP fixed-bracket gap retained. Named probes and limitations recorded."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "typesetting",
+      "checkedAt": "2026-12-24T04:46:07.946Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"typesetting extents\"",
+      "status": "passed",
+      "scope": "typesetting",
+      "checkedAt": "2026-12-24T04:46:08.516Z",
+      "notes": "1 passed. Two identical rounded tables. All 12 inputs in both styles at 30 px and a 22 px mobile check, aligned pins, KP viewport differences below 0.016 CSS px from its own model. Both references rendered each. KP fixed-bracket gap retained. Named probes and limitations recorded."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "heap. Review night.html?view=heap&at=700. Pick 3 or 9 in either reading. Reverse from Sift to Shrink and inspect when 9 becomes fixed. Check whether comparing the pair and root feels distinct."
+    "summary": "typesetting. Review docs/project/reviews/2026-12-24-math-layout-extents.md and its original-sheet links. Inspect radical clearances before assuming that matching widths predict quality."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

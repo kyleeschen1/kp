@@ -222,7 +222,8 @@
     {
       "id": "typesetting",
       "title": "Compare fixed reference extents in both styles",
-      "status": "planned"
+      "summary": "Review docs/project/reviews/2026-12-24-math-layout-extents.md and its original-sheet links. Inspect radical clearances before assuming that matching widths predict quality.",
+      "status": "complete"
     },
     {
       "id": "two-paints",

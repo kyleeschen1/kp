@@ -172,3 +172,7 @@ two independent displays to consume one sample. A rerun of the prepared
 page probe on this build gave 62,170 bytes gzipped including fonts against
 81,625 for live layout. Prepared equation data remained 830 bytes gzipped.
 Build chunk composition can change shared JS and CSS size.
+
+## Static reference comparison
+
+[All twelve rows in display and inline styles](2026-12-24-math-layout-extents.md) give baseline placement, absolute extents and signed differences from KaTeX and MathJax. Start at the nested radicals, where equal widths hide different clearance.
