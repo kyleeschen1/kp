@@ -132,7 +132,8 @@
     {
       "id": "lines",
       "title": "Lay out a whole derivation",
-      "status": "planned"
+      "summary": "Review course.html?view=lines&at=375. Follow the third pair into its block, set b₃₂ to 1 and open the second pair. Select a different contribution in the aligned work.",
+      "status": "complete"
     },
     {
       "id": "same-input",

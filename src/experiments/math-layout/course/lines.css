@@ -1,0 +1,18 @@
+.line-study .controls label,.line-study a,.line-study figcaption { font-size:var(--label); }
+.line-study .controls { gap:10px 20px; }
+.line-study select { margin-left:4px; }
+.line-study .matrices { display:flex; gap:clamp(12px,7vw,84px); justify-content:center; align-items:baseline; margin:28px 0; }
+.line-study .matrices figure { text-align:center; }
+.line-study .matrices figure>div { display:grid; place-items:center; height:5.1em; font-size:clamp(21px,3vw,34px); }
+.line-study .divide { stroke:var(--axis); stroke-width:1.5; stroke-dasharray:4 3; }
+.line-study .chosen { color:var(--accent); }
+.line-study :is([data-entry],[data-pair]) { cursor:pointer; pointer-events:bounding-box; }
+.line-study :is([data-entry],[data-pair]):hover { color:var(--relation); }
+.line-study #working { font-size:clamp(20px,2.5vw,29px); padding:24px 4px 12px; line-height:1; }
+.line-study .readout p { margin:14px 0; }
+.line-study #result { color:var(--accent); }
+@media(max-width:550px){
+  .line-study .matrices { gap:12px; margin:20px 0; }
+  .line-study .matrices figure>div { font-size:clamp(16px,5.35vw,24px); }
+  .line-study .timeline .controls { gap:8px; }
+}

@@ -430,11 +430,39 @@
       "scope": "tall-math",
       "checkedAt": "2026-12-24T06:46:42.740Z",
       "notes": "3 passed. All 7 cases and original 12 maintain vertical containment in both styles at all three scales. Built Chromium with references blocked measured path errors under 0.09 px. At 54 px a continuous bracket stem measured 3.239 to 3.247 px of ink. Unified connector paint retains separately inspectable addresses. Original type and bracket checks passed. Tall angles still need an extension recipe."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "lines",
+      "checkedAt": "2026-12-24T06:50:42.445Z",
+      "notes": "The scalar product oracle compared signed IEEE zero via Object.is. Use exact real equality so the two zero encodings agree, retain all integer cases and rerun."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "lines",
+      "checkedAt": "2026-12-24T06:51:08.070Z",
+      "notes": "117 passed. Both cuts and all six cells, three pairs, weight states and label modes preserve the exact scalar and blocked result. Fold geometry, highlighting, reversal, selected links, narrow layout and original block and tall views passed after a signed-zero oracle correction. Timing reuses the 1350 ms split and 2400 ms distribution references."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "lines",
+      "checkedAt": "2026-12-24T06:51:08.941Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"follow the same matrix|matrix folds|inspect addressable\"",
+      "status": "passed",
+      "scope": "lines",
+      "checkedAt": "2026-12-24T06:51:09.499Z",
+      "notes": "3 passed. Both cuts and all six cells, three pairs, weight states and label modes preserve the exact scalar and blocked result. Fold geometry, highlighting, reversal, selected links, narrow layout and original block and tall views passed after a signed-zero oracle correction. Timing reuses the 1350 ms split and 2400 ms distribution references."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "tall-math. Review course.html?view=tall-math&sample=degrees&px=54. Select i and j, compare the enclosure policies and inspect a join in the tall matrix. Guides show ink and the two axes."
+    "summary": "lines. Review course.html?view=lines&at=375. Follow the third pair into its block, set b₃₂ to 1 and open the second pair. Select a different contribution in the aligned work."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"
