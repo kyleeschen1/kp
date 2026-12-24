@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Kinetic Press New Computer Modern Mono";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../../assets/fonts/kp-new-computer-modern-mono-regular.woff") format("woff");
+}
+.mono-trace svg text { font-kerning: none; }
+.mono-trace .motion-ink text[data-pickable] { cursor: pointer; }
+.mono-trace .motion-ink text[opacity="0"] { pointer-events: none; }
+.mono-trace .motion-ink text[data-selected] { fill: var(--focus); stroke: var(--focus); stroke-width: 24; }
+.mono-trace .choice { min-height: 3em; margin-block: 12px 6px; }
+.mono-trace .note { margin-top: 6px; }
+.mono-trace math { display: block; font-size: 1.35em; margin-block: 16px; }
+.mono-trace input[readonly] {
+  font-family: "Kinetic Press New Computer Modern Mono", monospace;
+  font-size: 16px;
+  padding: 6px 8px;
+  border: 1px solid var(--rule);
+  width: 100%;
+  max-width: 22em;
+  background-color: var(--surface);
+  cursor: text;
+  border-radius: 4px;
+}
+.mono-trace .pairing button { display: block; margin-top: 6px; }

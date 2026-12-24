@@ -10,7 +10,7 @@ const studies: readonly Study[] = [
   { id: "same-function", group: "Equation & graph", title: "When does the line move?",
     question: "Watch the point at b = 0. First distribute the factor, then change c from 3 to 5.",
     open: () => import("./same-function.ts") },
-  { id: "latex-input", group: "Authoring", title: "Where did the two a’s come from?",
+  { id: "latex-input", group: "Authoring", title: "Where did the two copies come from?",
     question: "Read the LaTeX or build the equation directly. After distribution, trace each factor back to its source.",
     open: () => import("./latex-input.ts") },
   { id: "live-layout", group: "Geometry", title: "Inside the fraction, free to move",

@@ -228,3 +228,114 @@ final disposal, the pool returned to zero active leases. Delaying the
 module and closing it before arrival left zero leases or canvases. The unavailable
 case kept both flat views interactive. This comparison measures registration.
 GPU throughput and support across browsers remain open questions.
+
+## Changing the example without reauthoring the motion
+
+[Try the import](http://127.0.0.1:8217/experiments/math-layout/night.html?view=latex-input&at=910).
+Replace the input with `y=\frac{f(u+u)}{d+1}+z`. Read it with `f`
+undeclared. In **Lesson vocabulary**, choose Scalar. Select each
+product and each `u`. Then change the meaning of `f` to Sine function.
+
+This is a second fixture in the original slot, with no new animation.
+It deliberately gives the two addends identical spellings and introduces
+a possible function. Under the elementary algebra convention a bare `u`
+is a free variable. A letter followed by a group still needs a decision.
+The denominator restriction remains `d ≠ −1` throughout.
+
+| Author contribution | Structured input | Bounded import |
+| --- | --- | --- |
+| Replace the numerator | `makeFractionStep("f","u","u")` | Edit 3 letters in the original 22-character equation |
+| Specify meaning | The three scalar positions include the factor role | Supply one new lesson declaration for `f` as a scalar |
+| Check | Pass the step to `directEquation` and `slotPlan` | Pass the resolved reading to `importedStep`, then its checked step to `slotPlan` |
+| Additional handwritten mappings, coordinates or timing values | 0 | 0 |
+| Source selection | Only occurrence IDs | Index 8 for `f` and indices 10 and 12 for `u`, counting from zero |
+
+The existing constructor generated eight role bindings for each route.
+One source factor has two verified descendants. The two original addends
+remain distinct, each with one destination. The slot still uses 15 tracks.
+Ten starting x coordinates changed. Measured width in em went from
+7.22127 to 7.57290 in display style and from 5.89301 to 6.13915 inline.
+The two routes agree on both plans and all 1,001 integer slider samples
+per style. The test also evaluates both right-hand sides at the same 27
+combinations of factor, addend and denominator parameter.
+
+The [independent authoring test](../../../tests/math-layout-author-cost.test.ts)
+uses Node 26.15.1. Run `npm run test:math-layout`. The
+[browser test](../../../tests/math-layout-author-cost.browser.spec.ts)
+runs via `npm run visual:math-layout -- --grep "a second author"`.
+It exercises the import on the lab host. The direct button still builds
+the original `a(b+c)` control. The new direct input lives in the test.
+Typing the new equation requires no source edits. The [saved input
+and declaration](../../../src/experiments/math-layout/prepared-formula.ts)
+live together. The test builds its direct counterpart independently.
+
+The exercise exposed a presentation cost. Two different controls both
+said “f in fu”. The inspector now adds the product number when spellings
+coincide, distinguishes edited input from menu examples and names its
+fixed direct control. The rewrite diagnostic now locates a declared
+function instead of blaming the unchanged denominator. These changes
+touched three lab modules including the study title. No new route,
+layout or choreography was needed.
+
+An undeclared `f` stays unresolved. With sine declared the equation has
+a meaning but cannot use this distribution. An explicit `\cdot` resolves
+multiplication but lacks the necessary ink binding. A third addend and a
+multi-letter factor also exceed the two-product animation. This measures
+the work for one authoring substitution with an existing outer equation.
+It supplies no estimate of teacher time, model accuracy or the cost of a
+new kind of transformation.
+
+## Can a prepared fraction run without KaTeX?
+
+**Yes for these two prepared inputs.** Open
+[case 01](http://127.0.0.1:8217/experiments/math-layout/prepared.html?mode=independent&at=910)
+or [the repeated products](http://127.0.0.1:8217/experiments/math-layout/prepared.html?mode=independent&example=repeated&at=910).
+Choose Product 2, drag back to Restore, then return to the split. Look for
+the selected factor in the original LaTeX. Select either full equation
+to copy it. The two fixed readings are native MathML. The moving text is
+SVG. Only complete equations get MathML.
+
+[Compilation](../../../src/experiments/math-layout/prepared-formula.ts)
+runs the bounded reader and checks the distribution while building.
+The same recursive layout places the rows and the fraction with one
+[alternative set of measurements](../../../src/experiments/math-layout/mono-control.ts).
+At the 1,000-unit em of the [existing Regular subset](../../../src/assets/fonts/README.md)
+I used FontTools 4.61.1, the best character map, glyph set, horizontal
+advances and BoundsPen on the CFF outlines for the 13 distinct characters.
+Each advances 525 units. Plus and equals both center at 306 units above
+the baseline. The new profile moves the rule to that axis. A file fingerprint
+pins the measured subset. Unmeasured letters and unsupported structures
+raise a layout gap. A missing font stops the example.
+
+Run `npm run visual:math-layout -- --grep "independent prepared fraction|missing independent font|prepared slot plays"`.
+The [built Chromium probe](../../../tests/math-layout-prepared.browser.spec.ts)
+checks requested files and module membership. It rejects KaTeX, MathJax,
+their fonts, the parser, layout and compilation chunks on the independent
+route. Neither example requested them. The browser reported the custom
+Kinetic Press New Computer Modern Mono face on the moving factor. All
+14 letters and signs were within 0.0103 CSS px of the measured advance
+at a viewport width of 1260. An initial 0.1 SVG-unit test failed at
+0.2623 units, a difference smaller than 1/64 CSS px at this scale.
+The test now compares screen units with a 1/32 px limit. The advance
+measurement does not check shape or reader preference.
+
+| Final built requests for case 01 | Total bytes | Gzip bytes | Of which font bytes, gzip | Prepared data, gzip |
+| --- | ---: | ---: | ---: | ---: |
+| Existing font, prepared | 104,690 | 62,946 | 42,766 | 830 |
+| Existing font, live layout | 179,315 | 82,595 | 42,766 | 0 |
+| Independent face, prepared plus two MathML endpoints and selection | 81,467 | 58,491 | 44,051 | 1,107 |
+
+Same request counting and level-9 recompression as above. The one
+independent font costs 1,285 compressed bytes more than the other two
+combined. Most savings came from the smaller stylesheet. The whole
+comparison sheet requested 791,287 gzip bytes in this build. It does
+much more work. These numbers apply to one build and include shared chunks.
+
+The KP Mono control tests a dependency boundary. Monospaced letters
+change spacing and italic corrections. It covers neither mathematical
+alphabets nor script placement, tall operators, roots or stretch assemblies.
+The shared build still installs KaTeX, imports its tables for other modes
+and packages the references for the original comparison sheet. Accessible
+markup in these two examples does not establish screen reader support
+across platforms. A production font decision and removal of the dependency
+are both open.

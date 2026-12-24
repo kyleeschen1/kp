@@ -24,6 +24,9 @@ export function importedStep(formula: Formula) {
   if (sum.kind !== "pair" || sum.op !== "+" || sum.left.kind !== "name" || sum.right.kind !== "name" ||
       [num.left, sum.left, sum.right].some(item => item.name.length !== 1))
     return unavailable(sum, "two single-letter addends and a single-letter factor");
+  const declaration = formula.symbols.find(s => s.written === num.left)?.declaration;
+  if (declaration?.value.kind === "unary")
+    return unavailable(num.left, "a scalar factor. Here " + num.left.name + " names a function applied to the entire sum");
   const step = makeFractionStep(num.left.name, sum.left.name, sum.right.name);
   const comparison = directEquation(step);
   // Strict comparison includes the outer equation and declared meaning of
@@ -31,10 +34,11 @@ export function importedStep(formula: Formula) {
   const same = JSON.stringify(value.left.expression) === JSON.stringify(comparison.source.left.expression) &&
     JSON.stringify(value.right.expression) === JSON.stringify(comparison.source.right.expression);
   const den = rhs.left.denominator;
-  if (!same || w.left.kind !== "name" || w.left.name !== "y" || rhs.right.kind !== "name" || rhs.right.name !== "z" ||
+  if (w.left.kind !== "name" || w.left.name !== "y" || rhs.right.kind !== "name" || rhs.right.name !== "z" ||
       den.kind !== "pair" || den.op !== "+" || den.left.kind !== "name" || den.left.name !== "d" ||
       den.right.kind !== "number" || den.right.literal !== "1")
     return unavailable(w, "the unchanged outer equation with denominator d + 1 and offset z");
+  if (!same) return unavailable(w, "each letter bound to the scalar of the same name in this lesson");
   const [factor, group] = step.source.factors;
   const spans = new Map<string, Written>([
     [factor.id, num.left], [group.id, sum], [group.terms[0].id, sum.left], [group.terms[1].id, sum.right]

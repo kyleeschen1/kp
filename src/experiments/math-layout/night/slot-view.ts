@@ -1,3 +1,4 @@
+import "katex/dist/katex.css";
 import { slotPanel } from "./slot-panel.ts";
 import { mountSlot } from "../ink.ts";
 import { restored } from "../slot-motion.ts";

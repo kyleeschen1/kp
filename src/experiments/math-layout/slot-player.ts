@@ -6,6 +6,10 @@ import { thickness } from "./layout-values.ts";
 
 const unit = 1000;
 const ns = "http://www.w3.org/2000/svg";
+export const monoFamily = "Kinetic Press New Computer Modern Mono";
+export function glyphFamily(face: Extract<Mark, {kind: "glyph"}>["face"]) {
+  return face === "KP-Mono" ? monoFamily : "KaTeX_" + face.split("-")[0];
+}
 
 function pose(m: Mark, node: SVGElement, x: number, y: number, stretch = 1) {
   node.setAttribute("transform", "translate(" + x * unit + " " + y * unit + ") scale(" +
@@ -29,7 +33,7 @@ export function draw(box: Box) {
       node.setAttribute("y", String(-unit * thickness / 2));
     } else {
       node.setAttribute("font-size", String(unit));
-      node.setAttribute("font-family", "KaTeX_" + m.face.split("-")[0]);
+      node.setAttribute("font-family", glyphFamily(m.face));
       if (m.face === "Math-Italic") node.setAttribute("font-style", "italic");
       node.textContent = m.char;
     }

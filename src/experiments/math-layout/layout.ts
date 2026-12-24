@@ -1,3 +1,4 @@
+import { monoAxis, monoMetrics } from "./mono-control.ts";
 import metricData from "katex/src/fontMetricsData.js";
 import type { CharacterMetricsTuple } from "katex/src/types/fonts.ts";
 import type { Notation } from "./cases.ts";
@@ -7,6 +8,7 @@ export { LayoutGap, thickness } from "./layout-values.ts";
 // All lengths are in em. Positive y runs down from the local baseline.
 // The metrics module contains numbers only. No DOM or rendered TeX is read.
 type Face = "Main-Regular" | "Math-Italic" | "Size1-Regular" | "Size2-Regular" | "Size3-Regular" | "Size4-Regular";
+type ControlFace = "KP-Mono";
 type Tables = Record<Face, Record<number, CharacterMetricsTuple>>;
 
 // KaTeX ships the metrics as an ES default in a CommonJS package. Bundler
@@ -22,20 +24,25 @@ const axis = .25;
 const sizes: Face[] = ["Main-Regular", "Size1-Regular", "Size2-Regular", "Size3-Regular", "Size4-Regular"];
 
 export type Mark = { id: string; x: number; y: number; size: number; occurrence?: string } &
-  ({ kind: "glyph"; face: Face; char: string } | { kind: "rule"; width: number });
+  ({ kind: "glyph"; face: Face | ControlFace; char: string } | { kind: "rule"; width: number });
 export type Box = { width: number; rise: number; depth: number; marks: Mark[] };
+
+function measure(face: Face | ControlFace, char: string, id: string) {
+  if (face === "KP-Mono") return monoMetrics(char, id);
+  const tuple = metrics[face][char.charCodeAt(0)];
+  if (!tuple) throw new LayoutGap(id, "Missing " + face + " metrics for " + char);
+  return tuple;
+}
 
 export function glyphHeight(m: Mark) {
   if (m.kind !== "glyph") throw new LayoutGap(m.id, "Expected a glyph for the factor.");
-  const [depth, rise] = metrics[m.face][m.char.charCodeAt(0)]!;
+  const [depth, rise] = measure(m.face, m.char, m.id);
   return (rise + depth) * m.size;
 }
 
-function glyph(id: string, char: string, face: Face = /[a-z]/i.test(char) ? "Math-Italic" : "Main-Regular",
+function glyph(id: string, char: string, face: Face | ControlFace = /[a-z]/i.test(char) ? "Math-Italic" : "Main-Regular",
   occurrence?: string) {
-  const m = metrics[face][char.charCodeAt(0)];
-  if (!m) throw new LayoutGap(id, "Missing " + face + " metrics for " + char);
-  const [depth, rise, correction, , advance] = m;
+  const [depth, rise, correction, , advance] = measure(face, char, id);
   const mark: Mark = { kind: "glyph", id, face, char, x: 0, y: 0, size: 1,
     ...(occurrence === undefined ? {} : { occurrence }) };
   return { width: advance + correction, rise, depth, marks: [mark] };
@@ -96,7 +103,7 @@ function fenced(id: string, pair: "()" | "[]", inner: Box) {
   return pack(x + r.width, [[l, 0, 0], [inner, l.width, 0], [r, x, 0]]);
 }
 
-function fraction(id: string, top: Box, bottom: Box, display: boolean) {
+function fraction(id: string, top: Box, bottom: Box, display: boolean, axis: number) {
   const w = Math.max(top.width, bottom.width);
   const gap = thickness * (display ? 3.5 : 1.5);
   const up = Math.max(display ? .677 : .394, top.depth + axis + gap);
@@ -122,7 +129,7 @@ function radical(id: string, body: Box, index: Box | undefined, display: boolean
 function scripts(base: Box, sup: Box | undefined, sub: Box | undefined, display: boolean) {
   const first = base.marks[0];
   const correction = base.marks.length === 1 && first?.kind === "glyph"
-    ? metrics[first.face][first.char.charCodeAt(0)]![2] : 0;
+    ? measure(first.face, first.char, first.id)[2] : 0;
   const up = Math.max(display ? .413 : .363, base.rise - .38, (sup?.depth ?? 0) + .11);
   const down = Math.max(sup ? .247 : .15, base.depth + .05,
     sup && sub ? sub.rise + sup.depth + .16 - up : 0);
@@ -159,7 +166,7 @@ export function bracketPart(id:string, char:"⎡"|"⎢"|"⎣"|"⎤"|"⎥"|"⎦")
   return glyph(id,char,"Size4-Regular");
 }
 
-function sequence(items: Notation[], style: Style, path: string): Box {
+function sequence(items: Notation[], style: Style, path: string, face?: ControlFace): Box {
   const atoms = items.flatMap<Notation>(item => typeof item === "string" ? [...item] : [item]);
   const value = (n: Notation | undefined) => n && typeof n !== "string" && "glyph" in n ? n.glyph : n;
   const parts: Placement[] = [];
@@ -170,8 +177,8 @@ function sequence(items: Notation[], style: Style, path: string): Box {
     const occurrence = typeof item !== "string" && "glyph" in item ? item.occurrence : undefined;
     if (typeof atom === "string" && atom.length !== 1)
       throw new LayoutGap(occurrence ?? id, "Expected one glyph per occurrence.");
-    const box = typeof atom === "string" ? glyph(id, atom === "-" ? "−" : atom, undefined, occurrence) :
-      layout(atom, style, id);
+    const box = typeof atom === "string" ? glyph(id, atom === "-" ? "−" : atom, face, occurrence) :
+      layout(atom, style, id, face);
     const next = value(atoms[i + 1]);
     // At a group boundary or after another operator, a sign is unary.
     const cls = atom === "=" ? "relation" : atom === "(" ? "open" :
@@ -189,16 +196,18 @@ function sequence(items: Notation[], style: Style, path: string): Box {
   return pack(x, parts);
 }
 
-export function layout(n: Notation, style: Style = "display", path = "root"): Box {
+export function layout(n: Notation, style: Style = "display", path = "root", face?: ControlFace): Box {
   const display = style === "display";
   const child = (name: string, part: Notation, target: Style = style) =>
-    scaled(layout(part, target, path + "." + name), scale[target] / scale[style]);
+    scaled(layout(part, target, path + "." + name, face), scale[target] / scale[style]);
   if (typeof n === "string" || "glyph" in n || "row" in n)
-    return sequence(typeof n !== "string" && "row" in n ? n.row : [n], style, path);
+    return sequence(typeof n !== "string" && "row" in n ? n.row : [n], style, path, face);
   if ("numerator" in n) {
     const inner = display ? "text" : script(style);
-    return fraction(path, child("top", n.numerator, inner), child("bottom", n.denominator, inner), display);
+    return fraction(path, child("top", n.numerator, inner), child("bottom", n.denominator, inner), display,
+      face ? monoAxis : axis);
   }
+  if (face) throw new LayoutGap(path, "The mono control covers rows and fractions only.");
   if ("root" in n) return radical(path, child("body", n.root),
     n.index ? child("index", n.index, "small") : undefined, display);
   if ("phantom" in n) return { ...child("space", n.phantom), marks: [] };

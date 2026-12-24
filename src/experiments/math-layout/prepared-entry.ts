@@ -16,7 +16,25 @@ async function start(){
   const raw=params.get("at");
   if(raw!==null&&(!/^\d{1,4}$/.test(raw)||Number(raw)>1000))
     throw new LayoutGap("at","Use a position from 0 to 1000.");
-  if(params.has("mode")&&!dynamic)throw new LayoutGap("mode","Choose relayout or omit the mode.");
+  if(params.get("mode")==="independent"){
+    const repeated=params.get("example")==="repeated";
+    if(params.has("example")&&!repeated)throw new LayoutGap("example","Use repeated or omit the example.");
+    const {loadControl,mountControl}=await import("./prepared-mono.ts");
+    const formula=await loadControl(repeated);
+    if(retired)return;
+    handle=mountControl(outlet,formula,Number(raw??0)/1000);
+    root.dataset["preparations"]="0";
+    root.querySelector("#mode")!.textContent="Prepared with KP New Computer Modern Mono";
+    root.querySelector("#explanation")!.textContent=(repeated?"Here f is a scalar factor. ":"")+
+      "The moving fraction uses measured letters from one local font. The two static readings use your browser’s MathML.";
+    root.querySelector("#counts")!.textContent="Display style   ·   "+formula.plan.tracks.length+
+      " retained marks   ·   No equation layout computed by the player";
+    alternate.href="prepared.html?mode=independent"+(repeated?"":"&example=repeated")+"&at="+(raw??0);
+    alternate.textContent=repeated?"Try the original example →":"Try identical products →";
+    return;
+  }
+  if(params.has("mode")&&!dynamic)throw new LayoutGap("mode","Choose independent, relayout or omit the mode.");
+  await import("katex/dist/katex.css");
   const load=performance.now();
   const build=dynamic?(await import("./slot-motion.ts")).slotPlan:undefined;
   const saved=dynamic?undefined:(await import("virtual:kp-prepared-slot")).default;
@@ -28,6 +46,10 @@ async function start(){
     "The file contains each mark, its identity and its destinations. The player computes each frame from your position.";
   alternate.href=dynamic?"prepared.html":"prepared.html?mode=relayout";
   alternate.textContent=dynamic?"Try prepared data →":"Try interactive relayout →";
+  const control=document.createElement("a");
+  control.href="prepared.html?mode=independent&at=910";
+  control.textContent="Try the independent font →";
+  alternate.after(control);
   function mount(){
     const p=handle?.position()??Number(raw??0)/1000;
     handle?.dispose();

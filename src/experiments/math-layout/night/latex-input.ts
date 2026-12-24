@@ -24,7 +24,7 @@ const page = `<div class="pairing importer">
     <label for="latex">LaTeX</label>
     <textarea id="latex" rows="3" spellcheck="false" maxlength="1024"></textarea>
     <div class="controls"><button class="primary" id="read">Read LaTeX</button>
-      <button id="direct">Build directly</button></div>
+      <button id="direct">Build a(b + c) directly</button></div>
     <p class="note" role="status" id="feedback"></p>
     <details><summary>Lesson vocabulary</summary>
       <p class="note">Adjacent letters are factors. The lesson declares a, b, c, d, y, z and S as scalars.
@@ -73,6 +73,9 @@ export function mount(root: HTMLElement) {
   const copies = at("#copies"), symbols = at("#symbols");
   let player: ReturnType<typeof slotView> | undefined;
   options.forEach((o,i) => menu.add(new Option(o.title,String(i))));
+  const edited = new Option("Edited input", "edited");
+  edited.disabled = true;
+  menu.add(edited);
   function select(r: Formula, start: number, end: number, text: string) {
     if (source.value !== r.source) {
       feedback.textContent = "The draft changed. Read it again to locate the new characters.";
@@ -122,11 +125,14 @@ export function mount(root: HTMLElement) {
     if (rewrite.kind === "verified") {
       player = slotView(stage, undefined, true, rewrite.step);
       at("#diagnosis").textContent = "Distributive law verified. Both forms require d ≠ −1.";
+      const products = rewrite.step.target.terms.map(p => p.factors.map(f => f.name).join(""));
       rewrite.descendants.forEach((item,i) => {
-        const product = rewrite.step.target.terms[i]!.factors.map(f => f.name).join("");
-        button(copies, item.span.name + " in " + product, () => {
+        // Equal spellings still denote two selectable target occurrences.
+        const position = products[0] === products[1] ? " · product " + (i + 1) : "";
+        const label = item.span.name + " in " + products[i] + position;
+        button(copies, label, () => {
           player?.seek(1);
-          select(r, item.span.start, item.span.end, product + " ← original factor " + item.span.name);
+          select(r, item.span.start, item.span.end, label + " ← original factor " + item.span.name);
         });
       });
       return;
@@ -165,6 +171,7 @@ export function mount(root: HTMLElement) {
   declaration.onchange = read;
   source.oninput = () => {
     player?.pause();
+    menu.value = edited.value;
     feedback.textContent = "Draft edited. Choose Read LaTeX to update the preview.";
   };
   example();

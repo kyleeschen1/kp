@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 import { slotPlan } from "./src/experiments/math-layout/slot-motion.ts";
+import { prepareFormula } from "./src/experiments/math-layout/prepared-formula.ts";
 import { kpViteDevelopmentServer, kpViteProductionBuild, kpViteProjectRoot,
   kpViteScopedRootRedirectPlugin } from "./scripts/kp-vite-config-helpers.ts";
 
@@ -24,10 +25,17 @@ function localMathJax():Plugin {
 // Compile the accepted fixture once in the build (or local dev server).
 // The separate data import lets the probe count its actual on-wire cost.
 function preparedExample():Plugin {
-  const id="virtual:kp-prepared-slot";
+  const examples=new Map<string,()=>unknown>([
+    ["virtual:kp-prepared-slot",()=>slotPlan(true)],
+    ["virtual:kp-mono-original",()=>prepareFormula("original")],
+    ["virtual:kp-mono-repeated",()=>prepareFormula("repeated")]
+  ]);
   return {name:"kp-prepared-slot",
-    resolveId(source){return source===id?"\0"+id:null;},
-    load(source){return source==="\0"+id?"export default "+JSON.stringify(slotPlan(true))+";":null;},
+    resolveId(source){return examples.has(source)?"\0"+source:null;},
+    load(source){
+      const make=source.startsWith("\0")?examples.get(source.slice(1)):undefined;
+      return make?"export default "+JSON.stringify(make())+";":null;
+    },
     generateBundle(_options,bundle){
       const chunks:Record<string,string[]>={};
       for(const item of Object.values(bundle))if(item.type==="chunk")

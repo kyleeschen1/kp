@@ -2,7 +2,7 @@
   "id": "task.kp.math-layout-night",
   "kind": "task",
   "title": "Compare the same mathematics across moving notation, linked readings and reference tables",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "sourceRefs": [
     {
@@ -1208,11 +1208,130 @@
       "scope": "market-inverse",
       "checkedAt": "2026-12-24T05:07:18.761Z",
       "notes": "1 passed. All five histories share buyer prices of 6 then 8. Each satisfies its own clearing, rationing, tax or conduct rule. All 32 observation subsets per history retain truth and narrow monotonically. A held-out 9 to 12 price pair leaves two accounts. Checked keyboard, hide, fresh records, different model link and desktop and narrow captures. Only the named single changes are compared."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"a second author\"",
+      "status": "failed",
+      "scope": "author-cost",
+      "checkedAt": "2026-12-24T05:09:09.387Z",
+      "notes": "The fresh repeated-addend fixture had two different semantic descendants but one identical control label for both. The inspector needs to distinguish the product position."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "author-cost",
+      "checkedAt": "2026-12-24T05:09:10.930Z",
+      "notes": "Two new loop variable types (span and descendant) in the author-cost assertions triggered TS7022. Add explicit source types for the test."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "author-cost",
+      "checkedAt": "2026-12-24T05:09:38.930Z",
+      "notes": "Using a locally narrowed value for the descendant type preserved a reference cycle TS2502. Resolve via the discriminant on the exported import return type."
+    },
+    {
+      "command": "theseus plan checks standard",
+      "status": "failed",
+      "scope": "integration",
+      "checkedAt": "2026-12-24T05:12:24.115Z",
+      "notes": "The generic architecture report still fails at the same totals as preflight. 53 oversized files, 10 functions and 203 package boundary findings. No new counts. The CLI returned 0 for the report, not a passing profile. Provenance and contract hygiene are clear."
+    },
+    {
+      "command": "npm test",
+      "status": "passed",
+      "scope": "integration",
+      "checkedAt": "2026-12-24T05:14:37.326Z",
+      "notes": "7528 passed, zero skipped on the integrated candidate including the repeated-product control repair, before checking independent font delivery."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"independent prepared fraction\"",
+      "status": "failed",
+      "scope": "author-cost",
+      "checkedAt": "2026-12-24T05:18:34.958Z",
+      "notes": "At the 39.06 px display size Chromium returned a glyph advance 0.262/1000 em above the outline table value. The initial 0.1 SVG-unit threshold was below browser rounding. Compare actual CSS-pixel registration and the selected platform font."
+    },
+    {
+      "command": "theseus plan checks quick",
+      "status": "passed",
+      "scope": "integration",
+      "checkedAt": "2026-12-24T05:20:18.933Z",
+      "notes": "Reran quick report against the integrated lab. All 1194 audited records have references and no paths are missing. Four checks pass, zero fail. The generic workflow queue warning remains."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"a second author\"",
+      "status": "passed",
+      "scope": "author-cost",
+      "checkedAt": "2026-12-24T05:24:39.419Z",
+      "notes": "Two identical product labels now distinguish occurrence order. After the inspector repair the same original factor and two precise addend selections pass. Changing f to sine refuses the distribution with a localized explanation."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"independent prepared fraction\"",
+      "status": "passed",
+      "scope": "author-cost",
+      "checkedAt": "2026-12-24T05:24:40.460Z",
+      "notes": "After checking CSS-pixel rounding, the measured advance differs by 0.01025 CSS px or less for 14 glyphs in Chromium. CDP identified the local KP Mono font on the factor. Both inputs played without requests for reference engines or KaTeX fonts."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "integration",
+      "checkedAt": "2026-12-24T05:25:26.716Z",
+      "notes": "Full TypeScript including application, Node, tests, Svelte and domains passed. Svelte reported zero errors and warnings."
+    },
+    {
+      "command": "npm test",
+      "status": "passed",
+      "scope": "integration",
+      "checkedAt": "2026-12-24T05:25:27.513Z",
+      "notes": "7529 tests passed with zero skipped. Includes shared parser consumers, original lab, all domains and the independent measurements."
+    },
+    {
+      "command": "npm run build:bundle",
+      "status": "passed",
+      "scope": "integration",
+      "checkedAt": "2026-12-24T05:25:28.078Z",
+      "notes": "Published examples and Vite build passed. The production manifest held 495 records and nine entries with no lab entries, prepared sample modules or KP Mono font. Existing large chunk warnings remain."
+    },
+    {
+      "command": "npm run build:math-layout",
+      "status": "passed",
+      "scope": "integration",
+      "checkedAt": "2026-12-24T05:25:28.649Z",
+      "notes": "Independent build restored the scoped preview after building production. Vite warns about the on-demand camera chunk over 500 kB. It is loaded only on request."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "integration",
+      "checkedAt": "2026-12-24T05:25:29.297Z",
+      "notes": "1271 nodes and 34339 events validated before final close. Source reference and run hygiene checks are clean. Generic architecture profile retains the separately recorded baseline issues."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "author-cost",
+      "checkedAt": "2026-12-24T05:25:42.322Z",
+      "notes": "79 passed. Fresh f(u+u) fixture. One new factor declaration, three operand edits, ten changed positions, eight derived role bindings, no manual placement or timing edits. Compared both authoring paths at 1001 seeks per style, undeclared, function, dot and third addend limits. Independent Mono uses 13 measurements for two examples, both settled MathML readings, selectable TeX and the same retained SVG transport. Blocked reference assets, checked actual font, missing font gap and selection through reversal. Full Chromium scope includes the original twelve specimens in both styles. No font migration or visual promotion."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "author-cost",
+      "checkedAt": "2026-12-24T05:25:42.912Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "passed",
+      "scope": "author-cost",
+      "checkedAt": "2026-12-24T05:25:43.505Z",
+      "notes": "52 passed. Fresh f(u+u) fixture. One new factor declaration, three operand edits, ten changed positions, eight derived role bindings, no manual placement or timing edits. Compared both authoring paths at 1001 seeks per style, undeclared, function, dot and third addend limits. Independent Mono uses 13 measurements for two examples, both settled MathML readings, selectable TeX and the same retained SVG transport. Blocked reference assets, checked actual font, missing font gap and selection through reversal. Full Chromium scope includes the original twelve specimens in both styles. No font migration or visual promotion."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "market-inverse. Review night.html?view=market-inverse. Choose C, then units sold and seller receipts. Compare the two remaining explanations before measuring cost at the old output."
+    "summary": "author-cost. See 2026-12-24-math-layout-measurements.md, night.html?view=latex-input and prepared.html?mode=independent&example=repeated&at=910. Judge whether identical products and their original remain easy to follow. The two independent font inputs are a control only."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

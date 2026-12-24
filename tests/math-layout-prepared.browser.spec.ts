@@ -24,8 +24,8 @@ function report(files:Set<string>,mode:string){
   const buckets:Record<string,{bytes:number;gzip:number;n:number}>={};
   for(const file of files){
     const data=readFileSync(dir+file),components=modules[file]??[];
-    const group=file.endsWith(".html")?"document":file.endsWith(".css")?"css":file.endsWith(".woff2")?"fonts":
-      components.includes("virtual:kp-prepared-slot")?"data":components.some(s=>compile.test(s))?"layout":
+    const group=file.endsWith(".html")?"document":file.endsWith(".css")?"css":/\.woff2?$/.test(file)?"fonts":
+      components.some(c=>c==="virtual:kp-prepared-slot"||c.startsWith("virtual:kp-mono-"))?"data":components.some(s=>compile.test(s))?"layout":
       components.some(s=>references.test(s))||file.includes("/tex-svg-")?"references":"otherJS";
     const row=buckets[group]??={bytes:0,gzip:0,n:0};
     row.bytes+=data.length;
@@ -128,4 +128,87 @@ test("dev and built prepared readers restore a URL and surface malformed control
   await expect(page.getByRole("alert")).toContainText("relayout");
   await page.goto(base+"prepared.html?at=-1");
   await expect(page.getByRole("alert")).toContainText("1000");
+});
+
+test("independent prepared fraction works with both engines and all their fonts blocked",async({page},info)=>{
+  const files=new Set<string>(),denied:string[]=[],errors:string[]=[];
+  page.on("pageerror",error=>errors.push(error.message));
+  const banned=/katex|mathjax|tex-svg|fontMetricsData|\/latex\/|prepared-formula\.ts/i;
+  await page.route("**/*",route=>{
+    const file=new URL(route.request().url()).pathname.slice(1);
+    files.add(file);
+    if(banned.test(file)||file.endsWith(".js")&&(!modules[file]||
+        modules[file]!.some(m=>banned.test(m)||compile.test(m)))||
+        file.endsWith(".css")&&banned.test(readFileSync(dir+file,"utf8"))){
+      denied.push(file);return route.abort();
+    }
+    return route.continue();
+  });
+  await page.setViewportSize({width:1260,height:890});
+  await page.goto(base+"prepared.html?mode=independent&at=910");
+  await ready(page);
+  const study=page.locator("#study"),choices=study.locator(".choice button");
+  await expect(study).not.toHaveAttribute("role","alert");
+  await expect(study).toHaveAttribute("data-preparations","0");
+  await expect(study.locator("math mfrac")).toHaveCount(2);
+  const glyphs=study.locator(".motion-ink text");
+  const widths=await glyphs.evaluateAll((nodes:SVGTextElement[])=>nodes.map(n=>{
+    const ctm=n.getScreenCTM()!;
+    return (n.getComputedTextLength()-525)*Math.hypot(ctm.a,ctm.b);
+  }));
+  expect(widths).toHaveLength(14);
+  // Chromium rounds advances in CSS pixels before reporting SVG user units.
+  for(const delta of widths)expect(Math.abs(delta)).toBeLessThan(1/32);
+  const client=await page.context().newCDPSession(page);
+  await client.send("DOM.enable");await client.send("CSS.enable");
+  const doc=await client.send("DOM.getDocument");
+  const {nodeId}=await client.send("DOM.querySelector",{nodeId:doc.root.nodeId,selector:".motion-ink text[data-role=factor]"});
+  const {fonts}=await client.send("CSS.getPlatformFontsForNode",{nodeId});
+  console.log("MOVING FONT",fonts,widths);
+  expect(fonts.some(f=>f.isCustomFont&&/Mono/i.test(f.familyName))).toBe(true);
+  await client.detach();
+  const letters=study.locator("input[readonly]");
+  const selected=(i:number)=>letters.nth(i).evaluate((el:HTMLInputElement)=>el.value.slice(el.selectionStart!,el.selectionEnd!));
+  await choices.last().press("Enter");
+  expect(await selected(0)).toBe("a");
+  await expect(glyphs.filter({hasText:"a"}).last()).toHaveAttribute("data-selected","");
+  await capture(page,info,"independent");
+  await scrub(page,750);
+  await expect(choices.last()).toBeDisabled();
+  await expect(choices.first()).toHaveAttribute("aria-pressed","true");
+  await scrub(page,910);
+  await expect(choices.last()).toHaveAttribute("aria-pressed","true");
+  await scrub(page,750);
+  await study.locator("text[data-role=factor]").click();
+  expect(await selected(0)).toBe("a");
+  const poses=await signatures(page);
+  expect(poses[4]).toEqual(poses.at(-1));
+  const download=report(files,"independent");
+  expect(download["fonts"]!.n).toBe(1);
+  expect(download["data"]!.n).toBe(1);
+  expect(download["layout"]).toBeUndefined();
+  expect([...files].filter(f=>f.endsWith("woff"))[0]).toContain("mono-regular");
+  await page.locator("#alternate").click();
+  await ready(page);
+  await expect(choices).toHaveText(["Product 1 · fu","Product 2 · fu"]);
+  await choices.last().click();
+  expect(await selected(0)).toBe("f");
+  await page.getByRole("button",{name:"Select LaTeX"}).last().click();
+  expect(await selected(1)).toBe(String.raw`y=\frac{fu+fu}{d+1}+z`);
+  await capture(page,info,"independent-mobile",360);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.getByRole("button",{name:"Distribute",exact:true}).click();
+  await page.getByRole("button",{name:"Back",exact:true}).press("Enter");
+  await expect(choices.last()).toBeDisabled();
+  await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent("pagehide")));
+  await expect(page.locator(".motion-ink")).toHaveCount(0);
+  expect(errors).toEqual([]);
+  expect(denied).toEqual([]);
+});
+
+test("a missing independent font stops before unmeasured ink is shown",async({page})=>{
+  await page.route("**/*.woff",route=>route.abort());
+  await page.goto(base+"prepared.html?mode=independent");
+  await expect(page.getByRole("alert")).toContainText("font · The mono control requires");
+  await expect(page.locator(".motion-ink")).toHaveCount(0);
 });

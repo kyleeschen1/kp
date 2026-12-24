@@ -2,8 +2,9 @@
   "id": "run-contract.kp.math-layout-night",
   "kind": "run-contract",
   "title": "A night in the math layout lab",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -258,7 +259,8 @@
     {
       "id": "author-cost",
       "title": "Measure changing a real example by two authoring routes",
-      "status": "planned"
+      "summary": "See 2026-12-24-math-layout-measurements.md, night.html?view=latex-input and prepared.html?mode=independent&example=repeated&at=910. Judge whether identical products and their original remain easy to follow. The two independent font inputs are a control only.",
+      "status": "complete"
     }
   ]
 }

@@ -1,6 +1,6 @@
 import type {slotPlan} from "../slot-motion.ts";
 import {thickness} from "../layout-values.ts";
-import {slotInk} from "../slot-player.ts";
+import {glyphFamily,slotInk} from "../slot-player.ts";
 import {name,roles,type Pick,type Role,type Sample} from "./paint-sample.ts";
 import {button} from "./dom.ts";
 
@@ -20,7 +20,7 @@ function htmlInk(host:HTMLElement,plan:Plan){
       item.style.top=em(-thickness/2);
     }else{
       item.className="html-glyph";
-      item.style.fontFamily="KaTeX_"+m.face.split("-")[0];
+      item.style.fontFamily=glyphFamily(m.face);
       if(m.face==="Math-Italic")item.style.fontStyle="italic";
       // A zero-width strut taller than these two faces gives us an
       // alphabetic baseline at exactly 2em, without measuring the DOM.

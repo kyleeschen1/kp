@@ -1,4 +1,3 @@
-import "katex/dist/katex.css";
 import "./slot.css";
 
 export function slotPanel() {

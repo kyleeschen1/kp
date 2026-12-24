@@ -85,7 +85,7 @@ parts of a changed example still needed human placement or annotation.
 
 In [the input study](http://127.0.0.1:8217/experiments/math-layout/night.html?view=latex-input),
 choose **a in ab** and **a in ac**. Both locate the same source character.
-**Build directly** uses the typed construction with its own provenance.
+**Build a(b + c) directly** uses the typed construction with its own provenance.
 Select **Function or product?** and open **Lesson vocabulary**. Changing
 the declaration changes the interpretation without changing the text.
 This is a lab convention for elementary algebra. Ordinary callers keep
@@ -108,7 +108,7 @@ treatment for its sign. Unknown commands give located repairs.
 | --- | --- |
 | `npm run test:math-layout` | All 12 original TeX inputs round-trip, with equal geometry in both styles for 11. The remaining tall matrix hits the intended bracket limit in both routes. Three additional slot states also round-trip. |
 | `npm run visual:math-layout` | The import view and direct construction share sampled glyph poses. On the development route the parser study requests neither reference engine. A failed draft leaves the preceding preview intact and stale offsets cannot select changed text. |
-| Scope of independence | Parsing, scalar construction, source links and rule verification use KP code. The [geometry](../../../src/experiments/math-layout/layout.ts) imports KaTeX font metrics. [SVG text](../../../src/experiments/math-layout/ink.ts) still uses the fonts and the lab loads the associated CSS. |
+| Scope of independence | Parsing, scalar construction, source links and rule verification use KP code. The [geometry](../../../src/experiments/math-layout/layout.ts) imports KaTeX font metrics. Default [SVG text](../../../src/experiments/math-layout/ink.ts) still uses those fonts and the associated CSS. Two [prepared inputs](2026-12-24-math-layout-measurements.md#can-a-prepared-fraction-run-without-katex) use independently measured KP Mono glyphs, built-in MathML and selectable LaTeX. |
 | Before removing KaTeX | Choose and measure an independent math font, verify scripts, joins and extensible delimiters, supply structured accessible math and copyable notation. The input study has text labels. The original [comparison sheet](../../../src/experiments/math-layout/references.ts) still gets MathML from KaTeX and retains both independent references. Production native composition is unchanged. |
 
 ## One clock and several readings

@@ -32,10 +32,11 @@ function remaining(box: Box) {
   };
 }
 
-export function slotPlan(display: boolean, step = fractionStep) {
+export function slotPlan(display: boolean, step = fractionStep, face?: "KP-Mono") {
   const style = display ? "display" : "text";
-  return bindSlot(layout(slotExpression(step.numerator), style), layout(slotExpression(""), style),
-    layout(slotExpression(step.distributed), style), step);
+  const endpoint = (top: Parameters<typeof slotExpression>[0]) =>
+    layout(slotExpression(top), style, "root", face);
+  return bindSlot(endpoint(step.numerator), endpoint(""), endpoint(step.distributed), step);
 }
 
 function checkProjection(box: Box, expected: typeof fractionStep.numerator) {
