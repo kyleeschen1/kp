@@ -23,6 +23,9 @@ const studies: readonly Study[] = [
   { id: "near-misses", group: "Calculus · Compare", title: "What does the extra 1 change?",
     question: "Line up the numerator with the derivative of the denominator. Predict which integral disappears when 3 becomes 2.",
     open: () => import("./near-misses.ts") },
+  { id: "matrix-impact", group: "Linear algebra · An edit", title: "Two zeros, two different reasons",
+    question: "Raise a₂₃ by 2. Select a cell in C to trace its dot product. Then change the weight b₃₂ and repeat the edit.",
+    open: () => import("./matrix-impact.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

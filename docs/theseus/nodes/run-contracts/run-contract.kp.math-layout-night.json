@@ -72,7 +72,8 @@
     {
       "id": "matrix-impact",
       "title": "Trace changed, masked and unrelated matrix entries",
-      "status": "planned"
+      "summary": "Review night.html?view=matrix-impact&at=1000. Compare c12 and c22 then change b32. Judge whether the dot product explains a masked dependency. Labeled grids leave the fixed bracket gap intact.",
+      "status": "complete"
     },
     {
       "id": "ask-here",

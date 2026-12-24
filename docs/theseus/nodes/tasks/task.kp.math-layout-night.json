@@ -263,11 +263,46 @@
       "scope": "near-misses",
       "checkedAt": "2026-12-24T03:00:48.395Z",
       "notes": "1 passed. Reconstructed all numerator coefficients and checked derivatives including the held-out solution. Verified exact neighboring rectangles, SVG containment after a font and nested viewport repair, practice DOM and accessibility withholding, restoration, keyboard, replay, narrow dark reduced motion and disposal."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "matrix-impact",
+      "checkedAt": "2026-12-24T03:04:07.685Z",
+      "notes": "20 passed. All 42 displayed inputs agree with the typed matrix evaluator. Changing the weight retains the same product term while row deltas move from [8,0,-2] to [8,2,-2]. Desktop and narrow Chromium covered reverse, keyboard, stable boxes, reduced motion and disposal."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "matrix-impact",
+      "checkedAt": "2026-12-24T03:04:08.698Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"a zero weight keeps\"",
+      "status": "passed",
+      "scope": "matrix-impact",
+      "checkedAt": "2026-12-24T03:04:09.297Z",
+      "notes": "1 passed. All 42 displayed inputs agree with the typed matrix evaluator. Changing the weight retains the same product term while row deltas move from [8,0,-2] to [8,2,-2]. Desktop and narrow Chromium covered reverse, keyboard, stable boxes, reduced motion and disposal."
+    },
+    {
+      "command": "npm run test:matrix-interpretations",
+      "status": "passed",
+      "scope": "matrix-impact",
+      "checkedAt": "2026-12-24T03:04:09.898Z",
+      "notes": "23 passed. All 42 displayed inputs agree with the typed matrix evaluator. Changing the weight retains the same product term while row deltas move from [8,0,-2] to [8,2,-2]. Desktop and narrow Chromium covered reverse, keyboard, stable boxes, reduced motion and disposal."
+    },
+    {
+      "command": "npm run test:matrix-comparison",
+      "status": "passed",
+      "scope": "matrix-impact",
+      "checkedAt": "2026-12-24T03:04:10.506Z",
+      "notes": "6 passed. All 42 displayed inputs agree with the typed matrix evaluator. Changing the weight retains the same product term while row deltas move from [8,0,-2] to [8,2,-2]. Desktop and narrow Chromium covered reverse, keyboard, stable boxes, reduced motion and disposal."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "near-misses. Review night.html?view=near-misses&at=500. Compare the extra 1 before and after Change 3 to 2 at Integrate. Decide if alignment makes recognition easier before extending this table."
+    "summary": "matrix-impact. Review night.html?view=matrix-impact&at=1000. Compare c12 and c22 then change b32. Judge whether the dot product explains a masked dependency. Labeled grids leave the fixed bracket gap intact."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
