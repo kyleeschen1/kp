@@ -192,7 +192,8 @@
     {
       "id": "rules",
       "title": "Pick a calculus rule by structure",
-      "status": "planned"
+      "summary": "Review course.html?view=rules&direction=reverse&pin=product&factor=extra&at=250#worked. Follow the remaining integral J. Change to x and contrast the constant multiple.",
+      "status": "complete"
     },
     {
       "id": "linear",

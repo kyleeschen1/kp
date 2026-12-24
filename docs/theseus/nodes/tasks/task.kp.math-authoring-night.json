@@ -710,11 +710,32 @@
       "scope": "matrix-path",
       "checkedAt": "2026-12-24T07:32:53.861Z",
       "notes": "3 passed. Both maps checked for five input vectors through 1001 ticks each, including basis sums and the path determinant. The first-night inverse record links to its exact vector and matrices."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "rules",
+      "checkedAt": "2026-12-24T07:37:45.437Z",
+      "notes": "143 passed. Eight reversible patterns, three executable matches, selective motion with neighboring table unchanged, exact role comparisons, mobile column and URL replay. J is explicitly left as a separate antiderivative."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "rules",
+      "checkedAt": "2026-12-24T07:37:46.258Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"reverse a reference pair|reverse calculus comparison\"",
+      "status": "passed",
+      "scope": "rules",
+      "checkedAt": "2026-12-24T07:37:46.812Z",
+      "notes": "2 passed. Eight reversible patterns, three executable matches, selective motion with neighboring table unchanged, exact role comparisons, mobile column and URL replay. J is explicitly left as a separate antiderivative."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "matrix-path. Review course.html?view=matrix-path&at=750. Undo the shear, compare the singular map and vary the input without moving the output."
+    "summary": "rules. Review course.html?view=rules&direction=reverse&pin=product&factor=extra&at=250#worked. Follow the remaining integral J. Change to x and contrast the constant multiple."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

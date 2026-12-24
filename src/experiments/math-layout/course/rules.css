@@ -1,0 +1,9 @@
+.rules #convention {margin-bottom:12px}
+.rules #worked {scroll-margin-top:12px}
+.rules #worked>.controls {margin-bottom:16px;gap:12px 20px}
+.rules #worked h2 {margin-right:auto}
+.rules #reserved:not(:empty) {margin-bottom:12px;max-width:72ch}
+.rules .proof-ink {margin:12px 0}
+.rules #flip {color:var(--relation)}
+.rules #reference .plain {width:36%}
+.rules .reference .math-cell {width:auto}

@@ -1,0 +1,41 @@
+.reference .narrow-column {display:none}
+.reference .columns {padding-bottom:12px;gap:8px 20px}
+.reference .columns select {max-width:100%}
+.reference .table-scroll {overflow:auto;max-width:100%}
+.reference table {width:100%;border-collapse:separate;border-spacing:0;font-size:var(--label)}
+.reference th,.reference td {text-align:left;border-bottom:1px solid var(--rule);padding:9px 13px;vertical-align:middle}
+.reference th {font-weight:550}
+.reference th:first-child {position:sticky;left:0;z-index:1;background:var(--surface)}
+.reference th:first-child {padding-left:2px}
+.reference thead th {border-top:1px solid var(--rule);color:var(--muted)}
+.reference .active th,.reference .active td {background:var(--warm);color:var(--ink)}
+.reference tbody th {min-width:8rem}
+.reference tbody td {cursor:pointer}
+.reference tbody button {background:none;border:0;padding:4px 7px;text-align:left;color:var(--relation);text-underline-offset:.24em}
+.reference tbody button:hover,.reference tbody .active button {text-decoration:underline;color:var(--accent)}
+.reference tbody .active button {font-weight:600}
+.reference .study-math {font-size:1.28rem;overflow:visible;white-space:nowrap;padding:7px 2px;text-align:left}
+.reference .math-cell {width:1%;white-space:nowrap}
+.reference .math-cell .note {display:block;white-space:normal}
+.reference .plain {min-width:12em}
+.reference .row-reading {margin:20px 0 0}
+.reference .row-reading h2,.reference .row-reading h3 {margin-bottom:8px}
+.reference .contrast {margin-top:16px}
+.reference .related:not(:empty){margin-top:12px;font-size:var(--label)}
+.reference .related a+a {margin-left:1.25em}
+.ref-controls {justify-content:space-between;gap:12px;margin-bottom:14px}
+.ref-controls a {font-size:var(--label)}
+.ref-controls select {max-width:100%}
+@media(max-width:640px){
+  .reference .narrow-column {display:block}
+  .reference .wide-column {display:none}
+  .reference .columns {align-items:start}
+  .reference .columns label {flex:1 0 45%;min-width:0}
+  .reference .columns select {width:100%;display:block}
+  .reference .columns span {flex-basis:100%}
+  .reference .math-cell {width:auto}
+  .reference th,.reference td {padding:7px 10px}
+  .reference tbody th {min-width:6.25rem;max-width:8rem}
+  .reference .plain {min-width:10rem}
+  .reference .study-math {font-size:1.125rem}
+}

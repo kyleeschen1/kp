@@ -1,0 +1,45 @@
+import { test,expect } from "@playwright/test";
+import { lesson,capture,scrub } from "./math-layout-course.ts";
+
+test("reverse a reference pair, pin two rules and animate the selected example alone",async({page},info)=>{
+  const root=await lesson(page,"rules");
+  await expect(root.locator("tbody tr")).toHaveCount(8);
+  const resting=()=>root.locator("tbody").innerHTML();
+  const before=await resting();
+  await capture(page,info,"calculus-rules");
+  await scrub(page,600,".timeline input");
+  expect(await resting()).toBe(before);
+  await root.locator(".pin").selectOption("product");
+  await expect(root.locator("tbody tr:visible")).toHaveCount(2);
+  await root.locator("#flip").click();
+  await expect(root.locator("thead")).toContainText("Integrand");
+  await root.locator("#multiplier").selectOption("extra");
+  await root.locator(".stops").getByText("Split").click();
+  await expect(root.locator("#reserved")).toContainText("separately");
+  await expect(root.locator('.proof-ink path[data-symbol=J][visibility=visible]')).toHaveCount(1);
+  await capture(page,info,"calculus-reverse");
+  await root.locator("#save").click();
+  await expect(root.locator(".timeline input")).toHaveValue("250");
+  await expect(root.locator(".pin")).toHaveValue("product");
+  await root.locator('[data-row="product"] button').click();
+  await expect(root.locator(".timeline")).toHaveCount(0);
+  await expect(root.locator(".pin")).toHaveValue("chain");
+  await expect(root.locator(".reason")).toContainText("2x");
+  await root.locator("#jump").click();
+  await expect(root.locator(".timeline")).toHaveCount(1);
+  await root.locator("#multiplier").selectOption("scaled");
+  await root.locator(".stops").getByText("Return").click();
+  await expect(root.locator('[data-part="coefficient"][visibility=visible]')).toHaveCount(3);
+});
+test("keep a reverse calculus comparison legible at phone width",async({page},info)=>{
+  const root=await lesson(page,"rules&row=log&pin=power&direction=reverse",390);
+  await expect(root.locator(".claim")).toContainText("divide by zero");
+  await expect(root.locator("tbody tr:visible")).toHaveCount(2);
+  await expect(root.locator(".table-scroll")).toHaveAttribute("tabindex","0");
+  await root.getByLabel("Reference column").selectOption("2");
+  await expect(root.locator('[data-row="log"] td:visible')).toHaveText("Positive real x.");
+  expect(await root.locator(".table-scroll").evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  await capture(page,info,"rules-phone");
+  await root.locator("#save").click();
+  await expect(root.getByLabel("Reference column")).toHaveValue("2");
+});

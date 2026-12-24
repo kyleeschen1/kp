@@ -25,7 +25,7 @@ const chain:Entry={
   forms:[["Derivative of a composition",row(frac("d","dx"),outside,"(",inside,"(x))")],
     ["Product of local rates",row(exp(outside,"′"),"(",inside,"(x))",exp(part("inner","g","inner.rate"),"′"),"(x)")]],
   requires:[["calculus.derivative","Apply one local rate after the other."]],
-  readings:[["Match the inner derivative in reverse","?view=integral&at=315"]]
+  readings:[["Read the chain rule backward","?view=rules&direction=reverse&factor=extra&at=250#worked"],["Match the inner derivative in a quotient","?view=integral&at=315"]]
 };
 const lower=part("lower","a"),upper=part("upper","b");
 const integral:Entry={
