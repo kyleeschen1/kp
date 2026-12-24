@@ -113,6 +113,36 @@ test("paper and close-up share a revision but have separate time and selection",
   await expect(page.locator("#check .values b")).toHaveText(["−2","−1","1","0"]);
 });
 
+test("both equations clear the return bar when using the paired desktop controls",async({page},info)=>{
+  const dialog=page.getByRole("dialog");
+  const samples=[];
+  for(const [width,height,signed] of [[1460,1050,false],[1280,900,false],[1440,900,true]] as const){
+    await page.setViewportSize({width,height});
+    const source=signed?"x=-3&square=explain":"x=-2";
+    await page.goto(host+"?"+source+"&edition=compare#check");
+    await dialog.getByRole("button",{name:signed?"Multiply":"Add one"}).click();
+    await page.evaluate(()=>document.fonts.ready);
+    const fit=await dialog.evaluate(d=>{
+      // With the final controls fully in view, both columns still have to
+      // explain the highlighted value above without the header covering ink.
+      d.scrollTop=d.scrollHeight;
+      const bar=d.querySelector("header")!.getBoundingClientRect().bottom;
+      const space=[...d.querySelectorAll("h3,.numerical svg")].map(node=>node.getBoundingClientRect().top-bar);
+      const ink=d.querySelector(".runner .evaluating svg")!.getBoundingClientRect();
+      const clock=d.querySelector(".runner .timeline")!.getBoundingClientRect();
+      const bottom=d.querySelector(".close-up .runner")!.getBoundingClientRect().bottom;
+      return {space,controls:d.getBoundingClientRect().bottom-bottom,gutter:clock.left-ink.right,overflow:d.scrollWidth-d.clientWidth};
+    });
+    samples.push({width,...fit});
+    await page.screenshot({path:info.outputPath("paired-"+width+".png")});
+  }
+  for(const fit of samples){
+    expect(fit.space,JSON.stringify(samples)).toHaveLength(4);
+    expect(Math.min(...fit.space,fit.controls,fit.gutter),JSON.stringify(samples)).toBeGreaterThan(0);
+    expect(fit.overflow).toBeLessThanOrEqual(1);
+  }
+});
+
 test("a zero check names the accidental match and list mode offers a still reading",async({page})=>{
   await page.goto(host+"?x=0&motion=paper#scope");
   await expect(page.getByRole("dialog")).toContainText("happen to agree");

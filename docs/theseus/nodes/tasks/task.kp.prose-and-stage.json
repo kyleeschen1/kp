@@ -1235,6 +1235,41 @@
       "scope": "review",
       "checkedAt": "2026-12-24T14:19:31.910Z",
       "notes": "Both stored pair sheets matched regenerated output."
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:22:59.893Z",
+      "notes": "156 passed on the built and dev lab in Chromium 149.0.7827.55. Visual inspection found that scrolling to the final controls could leave numeric statements under the sticky return bar on desktop."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'both equations clear'",
+      "status": "failed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:23:03.049Z",
+      "notes": "Confirmed the occlusion with a new regression. Equation tops fell 16 and 138 px behind the bar at 1460 × 1050 and 1280 × 900. Aligning the controls alone still hid 45 px on the shorter window."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'both equations clear'",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:23:04.777Z",
+      "notes": "Both column headings, equations, working ink and controls now fit at the lower scroll limit in three representative desktop views. Inspected the longer negative multiplication at 1440 × 900. Narrow layouts keep natural scrolling."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:23:06.104Z",
+      "notes": "Passed after adding the desktop layout test."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:23:07.482Z",
+      "notes": "All 236 lab tests passed after compacting the paired comparison."
     }
   ],
   "progress": {
