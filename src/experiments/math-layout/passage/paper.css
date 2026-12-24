@@ -3,6 +3,7 @@
 @import "./foreground.css";
 @import "./navigation.css";
 @import "./outline.css";
+@import "./definition.css";
 
 * { box-sizing: border-box }
 body { margin: 0 }

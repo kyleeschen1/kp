@@ -9,6 +9,8 @@ import {pageGeometry,type Geometry} from "./geometry.ts";
 import {controls} from "./controls.ts";
 import {outline} from "./outline.ts";
 import {inspection} from "./inspection.ts";
+import {construct} from "./construct.ts";
+import {initialInput} from "./definition.ts";
 
 const root=document.querySelector<HTMLElement>("#argument")!;
 const records=Array.from(root.querySelectorAll<HTMLElement>("[data-state]"));
@@ -100,8 +102,10 @@ function show(at:Position,manual=false){
 const nav=controls({root,rail,records,passages,geometry:()=>geometry,current:()=>last??{move:0,travel:0},show,invalidate});
 const resize=new ResizeObserver(invalidate);
 const reading=outline(root,nav,edition,suspend);
-const inspectionState=inspection(root,plan,reading.stack,nav.pause,()=>2);
+const inspectionState=inspection(root,plan,reading.stack,nav.pause,()=>initialInput);
+const definitionStudy=construct(document.querySelector("#conditions")!,initialInput);
 function suspend(trigger:HTMLElement){
+  definitionStudy.pause();
   const live=root.hasAttribute("data-live");
   const resume=live&&last?suspendPose(geometry,last,scrollY,innerHeight):undefined;
   const anchor=trigger.getBoundingClientRect().top/innerHeight;
@@ -123,6 +127,7 @@ function edition(){
   const live=reading.live()&&!print.matches;
   root.toggleAttribute("data-live",live);
   if(!live){
+    definitionStudy.pause();
     for(const host of statements){host.removeAttribute("data-covered");host.tabIndex=0;}
     nav.pause();
     nav.drag.cancel();

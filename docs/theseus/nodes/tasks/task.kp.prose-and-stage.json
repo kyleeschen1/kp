@@ -521,11 +521,32 @@
       "scope": "return",
       "checkedAt": "2026-12-24T12:08:07.654Z",
       "notes": "The second g(x) points to the added t in the actual definition of f. Two returns restore the inspector, then the selected ink, focus, revision, proof frame, settings and reading anchor after forced scroll, a phone resize and larger type. Verified cancellation, list mode and separation of manual offsets from proof progress."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'symbol return|list return|inspect either|read implicit|unfold two|a closed walkthrough|list, explanation|foreground prose|working copy and permanent|direct grip|length and pace|complete static edition|a single definition|domain distinction'",
+      "status": "passed",
+      "scope": "definition",
+      "checkedAt": "2026-12-24T12:11:13.077Z",
+      "notes": "One linked definition and the two input rows remain on the article in print and without JavaScript. Restricting f leaves a zero distinct from an undefined result. The optional four-step construction supports direct selection and reverse, with playback off in list mode. Verified all ten bounded inputs including the exact boundary."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "definition",
+      "checkedAt": "2026-12-24T12:11:13.914Z",
+      "notes": "One linked definition and the two input rows remain on the article in print and without JavaScript. Restricting f leaves a zero distinct from an undefined result. The optional four-step construction supports direct selection and reverse, with playback off in list mode. Verified all ten bounded inputs including the exact boundary."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "definition",
+      "checkedAt": "2026-12-24T12:11:14.471Z",
+      "notes": "One linked definition and the two input rows remain on the article in print and without JavaScript. Restricting f leaves a zero distinct from an undefined result. The optional four-step construction supports direct selection and reverse, with playback off in list mode. Verified all ten bounded inputs including the exact boundary."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "The second g(x) points to the added t in the actual definition of f. Two returns restore the inspector, then the selected ink, focus, revision, proof frame, settings and reading anchor after forced scroll, a phone resize and larger type. Verified cancellation, list mode and separation of manual offsets from proof progress."
+    "summary": "One linked definition and the two input rows remain on the article in print and without JavaScript. Restricting f leaves a zero distinct from an undefined result. The optional four-step construction supports direct selection and reverse, with playback off in list mode. Verified all ten bounded inputs including the exact boundary."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"
