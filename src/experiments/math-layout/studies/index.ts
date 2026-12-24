@@ -9,5 +9,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./spacing.ts")},
   {id:"transfer",area:"Equation motion",title:"Where did this value come from?",
     question:"Carry a weight into a numerator or a signed change into a formula. A move empties its old place. A copy leaves the original behind.",
-    open:()=>import("./transfer.ts")}
+    open:()=>import("./transfer.ts")},
+  {id:"enclose",area:"Type and scope",title:"What fits inside the call?",
+    question:"Inspect the x at rest. Try a longer input, then release it and watch how the two sides receive it again.",
+    open:()=>import("./enclose.ts")}
 ];

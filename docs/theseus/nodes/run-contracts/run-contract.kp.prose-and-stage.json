@@ -90,7 +90,8 @@
     {
       "id": "enclose",
       "title": "Physically enclosing parentheses",
-      "status": "planned"
+      "summary": "Compare regular print, ink-relative curves and bounded input sizing through canonical reception and release. Test multiplication versus application and grouping independently, nested and tall inputs, contour contact and the 7 versus 12 scope contrast.",
+      "status": "complete"
     },
     {
       "id": "structures",

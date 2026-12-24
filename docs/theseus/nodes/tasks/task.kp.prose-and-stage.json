@@ -276,11 +276,39 @@
       "scope": "transfer",
       "checkedAt": "2026-12-24T11:17:53.481Z",
       "notes": "A factor travels from a table cell under a radical. Moves and copies of the same directed change reach slope and distance with independent clipping and scroll, measured outer frames and one moving SVG instance. Verified live attachment, reversal, resize, cancellation, signs and blocked vertical slope. The camera is planar."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "enclose",
+      "checkedAt": "2026-12-24T11:23:05.073Z",
+      "notes": "First typecheck caught missing narrowing of output and a callback. Guarded scalar proof and captured narrowed call before rerunning."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'physical containment|enclosure variants'",
+      "status": "passed",
+      "scope": "enclose",
+      "checkedAt": "2026-12-24T11:23:05.910Z",
+      "notes": "Compare regular print, ink-relative curves and bounded input sizing through canonical reception and release. Test multiplication versus application and grouping independently, nested and tall inputs, contour contact and the 7 versus 12 scope contrast."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "enclose",
+      "checkedAt": "2026-12-24T11:23:06.475Z",
+      "notes": "Compare regular print, ink-relative curves and bounded input sizing through canonical reception and release. Test multiplication versus application and grouping independently, nested and tall inputs, contour contact and the 7 versus 12 scope contrast."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "enclose",
+      "checkedAt": "2026-12-24T11:23:07.080Z",
+      "notes": "Compare regular print, ink-relative curves and bounded input sizing through canonical reception and release. Test multiplication versus application and grouping independently, nested and tall inputs, contour contact and the 7 versus 12 scope contrast."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "A factor travels from a table cell under a radical. Moves and copies of the same directed change reach slope and distance with independent clipping and scroll, measured outer frames and one moving SVG instance. Verified live attachment, reversal, resize, cancellation, signs and blocked vertical slope. The camera is planar."
+    "summary": "Compare regular print, ink-relative curves and bounded input sizing through canonical reception and release. Test multiplication versus application and grouping independently, nested and tall inputs, contour contact and the 7 versus 12 scope contrast."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"
