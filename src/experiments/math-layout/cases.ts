@@ -1,7 +1,11 @@
+import { distributed, numerator } from "./distribution.ts";
+export { numerator };
+
 // These are fixed notation specimens. Both TeX engines and the geometry
 // experiment consume this tree, so display variants cannot drift apart.
 export type Notation =
   | string
+  | { occurrence: string; glyph: string }
   | { row: Notation[] }
   | { numerator: Notation; denominator: Notation }
   | { base: Notation; sup?: Notation; sub?: Notation }
@@ -18,6 +22,7 @@ const parens = (parentheses: Notation): Notation => ({ parentheses });
 
 export function tex(n: Notation): string {
   if (typeof n === "string") return n;
+  if ("glyph" in n) return n.glyph;
   if ("row" in n) return n.row.map(tex).join("");
   if ("numerator" in n) return "\\frac{" + tex(n.numerator) + "}{" + tex(n.denominator) + "}";
   if ("base" in n) return tex(n.base) + (n.sub ? "_{" + tex(n.sub) + "}" : "") +
@@ -29,7 +34,6 @@ export function tex(n: Notation): string {
   return "\\begin{bmatrix}" + n.matrix.map(r => r.map(tex).join(" & ")).join(" \\\\ ") + "\\end{bmatrix}";
 }
 
-export const numerator = "a(b+c)";
 export const slotExpression = (top: Notation) => row("y=", frac(top, "d+1"), "+z");
 const growth = (rate: string) => row("S", { base: "(" + rate + ")", sup: "t" });
 
@@ -50,6 +54,11 @@ export const slotChecks: readonly Specimen[] = [
     id: "release", title: "Release the space",
     question: "An empty numerator has no width. How far does the final term move?",
     notation: slotExpression("")
+  },
+  {
+    id: "distributed", title: "After distribution",
+    question: "How much did the bar change? Both forms require a nonzero denominator.",
+    notation: slotExpression(distributed)
   }
 ];
 

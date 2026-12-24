@@ -1,0 +1,48 @@
+{
+  "id": "run-contract.kp.math-layout-distribution",
+  "kind": "run-contract",
+  "title": "Where the second a comes from",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.math-layout-distribution.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-23-math-layout-lab.md",
+      "summary": "Approved December 23 proposal for the case 01 extension only"
+    }
+  ],
+  "verification": [
+    "npm run test:math-layout",
+    "npm run typecheck:math-layout",
+    "npm run visual:math-layout",
+    "node --disable-warning=ExperimentalWarning --test tests/structured-expression-rewrite.test.ts"
+  ],
+  "allowedWork": [
+    "One case in the existing comparison sheet using verified distribution, structural bindings, retained SVG and the same reader clock, focused checks, and review evidence."
+  ],
+  "disallowedWork": [
+    "No broader generalization, production changes, new renderer or other lesson."
+  ],
+  "goal": "Make distribution and restoration of the original numerator reversible for one human visual review",
+  "target": "task.kp.math-layout-distribution",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One reversible checkpoint with the checked exemplar and evidence",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Stop for human visual judgment of the two copies, context, grouping and reversal before any second caller or promotion."
+  ],
+  "slices": [
+    {
+      "id": "distribution",
+      "title": "Restore the numerator and show one factor reaching both products",
+      "summary": "Delivered the reversible case 01 and comparison rows for human visual review. Both factor instances can be traced to one source. No promotion or second caller.",
+      "status": "complete"
+    }
+  ]
+}

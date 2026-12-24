@@ -60,7 +60,7 @@ or scheduled review was created by recording this direction.
 
 ## Named retrieval
 
-- When returning to **math layout**, revisit [case 01 and the second a](../reviews/2026-12-23-math-layout-lab.md#where-the-second-a-comes-from). Can one factor be followed into both products and back? Proposed only.
+- When returning to **math layout**, [review case 01 and the second a](../reviews/2026-12-23-math-layout-lab.md#review-the-second-factor). Can one factor be followed into both products and back? This is the human checkpoint for the [approved experiment](../reviews/2026-12-23-math-layout-lab.md#where-the-second-a-comes-from).
 - When linking a symbol to a rule, diff or flashcard, revisit [reading a symbol in context](../reviews/2026-12-23-math-layout-lab.md#reading-a-symbol-in-context). Can two occurrences share an explanation and keep separate return points?
 - When composing courses or adapting a tutorial, revisit [teachers and shared objects](../reviews/2026-12-23-math-layout-lab.md#teachers-books-and-generated-tutorials) and [one market across models](../reviews/2026-12-23-math-layout-lab.md#one-familiar-graph-through-a-whole-subject). Which assumptions change?
 

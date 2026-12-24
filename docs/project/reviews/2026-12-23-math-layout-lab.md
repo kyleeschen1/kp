@@ -4,9 +4,10 @@ The user asked for a page of adversarial examples with KaTeX and MathJax
 comparisons. Can a small KP layout experiment place familiar notation well
 enough to make the remaining differences worth investigating?
 
-**Returning to the conversation?** Start with [where we stopped](#where-we-stopped).
-The [brainstorm](#from-math-layout-to-connected-explanations) and
-[proposed next experiment](#where-the-second-a-comes-from) follow the original review.
+**Review the new motion.** [Start at Restore](http://127.0.0.1:8217/experiments/math-layout/#distribution)
+and follow [the second factor](#review-the-second-factor). The
+[brainstorm](#from-math-layout-to-connected-explanations) and
+[approved experiment](#where-the-second-a-comes-from) follow the original review.
 
 Use one local experiment at `/experiments/math-layout/`. A fixed set of
 notation fixtures owns the input. Derive TeX for both reference engines and
@@ -26,7 +27,7 @@ judge legibility, rhythm and the usefulness of owning more layout.
 ## Review
 
 Run `npm run dev:math-layout` and [open the sheet](http://127.0.0.1:8217/experiments/math-layout/).
-The 12 cases have two additional states under the numerator test.
+The 12 cases now have three additional static states under the numerator test.
 
 - Turn on **Guides** and **Overlay KP**. The coral layer is the prototype
   anchored to the reference baseline and left edge. Compare the indexed root,
@@ -36,6 +37,62 @@ The 12 cases have two additional states under the numerator test.
 - In case 12 the prototype reports a missing assembled delimiter. Both
   references can draw a three-row matrix. The prototype deliberately stops at
   the largest fixed bracket.
+
+### Review the second factor
+
+23 December 2026 · Awaiting visual judgment on this case alone.
+
+1. [Open the restored fraction](http://127.0.0.1:8217/experiments/math-layout/#distribution).
+   Read the static rule beside it. Press **Play**. Which part explains
+   why the factor has to reach both terms?
+2. Press **Reverse** while the second $a$ is moving. Pause or scrub
+   a little past halfway from **Restore** to **Distribute**, when the
+   second $a$ is above the inner plus. Does the second $a$ seem to
+   come from the first? Do the parentheses disappear at the right moment?
+   Can you keep track of $d+1$ and $+z$ while the bar changes width?
+3. Try **Original → Hold → Release**. The incomplete fraction is a
+   spacing experiment. Playing on from **Release** reopens the space
+   before the numerator returns. With reduced motion, **Next**, **Back**
+   and the slider go directly to checkpoints. Switch to **Inline** to
+   repeat the comparison with smaller symbols. [Row 01c with guides](http://127.0.0.1:8217/experiments/math-layout/?guides=1&source=1#distributed)
+   shows the full result in all three engines.
+
+**What the lab now checks.** The [numerator fixture](../../../src/experiments/math-layout/distribution.ts)
+binds two ordered expressions to the existing distribution checker.
+Both targets descend from the same factor. The first reuses its visible
+mark. Only the second needs another SVG text element. The [motion sampler](../../../src/experiments/math-layout/slot-motion.ts)
+uses the existing distribution timing profile and a path over the first
+addend and inner plus. The slot and the outer equation remain local
+fixture responsibilities. The checker validates the numerator rewrite.
+The same surrounding expression and the condition $d\ne -1$ are supplied
+explicitly. KaTeX and MathJax remain static comparisons.
+
+During frame inspection the first split produced a briefly heavy double
+contour. The copy now becomes legible as it separates from the moving
+source. The parentheses withdraw with that same change so the grouping
+is still visible before the second factor takes over. This choice and
+the copper emphasis are provisional. The visual question is whether
+following the change adds anything to reading the pair alone.
+
+**Evidence.** [Unit checks](../../../tests/math-layout.test.ts) exercise
+the two descendants and their shared source, swapped or missing bindings,
+restoration, the unchanged context and natural endpoints. [Chromium checks](../../../tests/math-layout.browser.spec.ts)
+compare the rendered marks with the static KP endpoints relative to the
+baseline, exercise direction changes, interruptions and direct seeks,
+and cover keyboard, reduced motion, display, inline and a 390 px viewport.
+In the synchronous scrub probe only SVG transforms and opacity changed
+inside the moving equation, with no `getBoundingClientRect` calls. Layout
+and typesetting happen at preparation. Inspection guides still use
+measurements. These observations do not measure browser-wide paint
+cost or establish learning, cross-browser parity or renderer promotion.
+
+The focused commands in the [experiment](#where-the-second-a-comes-from)
+passed, including eight Chromium checks. The full test suite, type checks
+and application build also passed. The lab's comparison script totals
+355.83 kB (104.51 kB gzip) in the isolated build, with MathJax separate.
+The application manifest has no lab entry. Regenerating the equation
+reachability graph changed only the scanned file count. Nine files
+predated this extension and two came from it. All 68 roots stayed the same.
 
 ## Observations
 
@@ -84,7 +141,7 @@ of the learner. Each needs to know exactly which $a$ they meant.
 
 | To pick up a question | Return to |
 | --- | --- |
-| Where did the math work stop? | [Current lab](#where-we-stopped) · [Proposed fraction experiment](#where-the-second-a-comes-from) |
+| Where did the math work stop? | [Initial lab](#where-we-stopped) · [Fraction review](#review-the-second-factor) |
 | What can move and still mean the same thing? | [Motion, graphs and 3D](#meaning-and-movement) · [Nested objects and blocks](#objects-that-open-into-other-objects) |
 | How do I learn to read this? | [Syntax](#reading-a-symbol-in-context) · [Spotting a pattern](#seeing-why-a-pattern-fits) · [Diffs and cards](#tables-differences-and-practice) |
 | How could different teachers reuse it? | [Books, course choices and LLMs](#teachers-books-and-generated-tutorials) · [Economics](#one-familiar-graph-through-a-whole-subject) · [Other subjects](#applied-mathematics-and-other-entrances) |
@@ -103,10 +160,10 @@ and the [separate teaching reviews][teaching-roadmap] in place.
 ### Where we stopped
 
 The author liked the [comparison sheet](http://127.0.0.1:8217/experiments/math-layout/#slot)
-at `0ff8ea6b3`. Open **Test the numerator slot** in case 01. The current
-sequence ends at **Release**. The lifted numerator still exists and the
-incomplete fraction is a temporary display. The handoff also imagined
-restoring the expression and distributing the numerator. That part is open.
+at `0ff8ea6b3`. The original sequence ended at **Release**. The lifted
+numerator still existed and the incomplete fraction was a temporary
+display. The handoff also imagined restoring the expression and
+distributing the numerator. [That extension is now ready for review](#review-the-second-factor).
 
 - **Nested to compute, flat to move.** The [fixed notation](../../../src/experiments/math-layout/cases.ts)
   feeds TeX to both comparison engines and [recursive layout](../../../src/experiments/math-layout/layout.ts)
@@ -120,8 +177,8 @@ restoring the expression and distributing the numerator. That part is open.
   uses precisely $a(b+c)\to ab+ac$. The [inspection exemplar](2026-09-29-symbolic-inspection-exemplar.md)
   follows occurrences both ways in a different equation. Its visual treatment
   is still unaccepted. Its audit distinguishes a declared law from checks.
-  Reuse the mathematical evidence where it applies. The missing experiment
-  is connecting it to this lab's marks so someone can see the relationship.
+  The next experiment connected that mathematical evidence to this lab's
+  marks so someone can see the relationship.
 - **What changed our priorities within the lab.** Both references already
   hold space with a phantom and release it. See [measurements](#observations).
   The interesting question became what survives a change in mathematical
@@ -468,9 +525,10 @@ expanding a catalogue.
 
 ## Where the second a comes from
 
-**Proposed · awaiting go** · 23 December 2026 · One reversible extension
+**Approved by the author** · 23 December 2026 · One reversible extension
 to the math layout lab, through human review. This is the sole proposal
 from this discussion. The other questions above are saved for return.
+Execution belongs to `run-contract.kp.math-layout-distribution`.
 
 Can someone follow one factor into both products and find its source
 again without losing the surrounding fraction?
@@ -534,8 +592,8 @@ generalizing. A clean check cannot answer those questions.
 **Boundary.** Roll back only the case-01 extension, its bindings and
 checks together. Preserve the original slot behavior, other specimens,
 reference renderers, explicit delimiter gap, production reader, native
-KaTeX compositor and existing semantic contracts. No new execution
-record until approval. A go covers this experiment only.
+KaTeX compositor and existing semantic contracts. Approval covers this
+experiment only.
 
 **When the fraction is reviewed**, revisit [reading a symbol in context](#reading-a-symbol-in-context).
 Could either $a$ open the same explanation and return to the precise

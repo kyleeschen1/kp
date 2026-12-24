@@ -1,0 +1,127 @@
+{
+  "id": "task.kp.math-layout-distribution",
+  "kind": "task",
+  "title": "Follow the common factor into both products in case 01 of the math layout lab",
+  "status": "resolved",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-23-math-layout-lab.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.math-layout-lab"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run test:math-layout",
+    "npm run typecheck:math-layout",
+    "npm run visual:math-layout",
+    "node --disable-warning=ExperimentalWarning --test tests/structured-expression-rewrite.test.ts"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-24T01:35:00.411Z",
+      "notes": "Seven checks including missing and swapped role bindings, both descendants, unchanged context, restore and endpoints."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-24T01:35:01.294Z"
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-24T01:35:01.902Z",
+      "notes": "Eight Chromium checks passed. Compared static and moving KP endpoints against the baseline. Inspected the split, grouped source and settled target in display and inline with a phone viewport. Review of the teaching effect remains open."
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test tests/structured-expression-rewrite.test.ts",
+      "status": "passed",
+      "scope": "focused",
+      "checkedAt": "2026-12-24T01:35:02.534Z",
+      "notes": "The existing three distribution rewrite checks passed."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-12-24T01:35:03.218Z"
+    },
+    {
+      "command": "npm run check:architecture",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-12-24T01:35:04.303Z"
+    },
+    {
+      "command": "npm run check:equation-reachability",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-12-24T01:35:05.692Z",
+      "notes": "Regenerated the scanned-file count only, preserving all 68 roots."
+    },
+    {
+      "command": "npm run test:equation-reachability",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-12-24T01:35:07.126Z"
+    },
+    {
+      "command": "npm run build:bundle -- --outDir tmp/codex/math-layout-production-check",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-12-24T01:35:08.362Z",
+      "notes": "Isolated the production build to keep the review page intact. The application manifest had no math layout lab entry."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-12-24T01:35:09.020Z"
+    },
+    {
+      "command": "npm test",
+      "status": "passed",
+      "scope": "standard",
+      "checkedAt": "2026-12-24T01:37:29.845Z",
+      "notes": "Final full run passed all 7456 tests with no skips or failures."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "The fraction is ready for visual judgment at /experiments/math-layout/#distribution. Compare the static rule with forward, paused and reverse motion. Whether grouping, both products and the denominator stay understandable is open."
+  },
+  "expectedLearning": [
+    "Can a reader follow both descendants of one factor through an in-place rewrite and reversal without losing the denominator?"
+  ],
+  "allowedWork": [
+    "Isolated case 01 motion, static comparison endpoints, their checks and review evidence."
+  ],
+  "disallowedWork": [
+    "New renderer, inspector, changes to production, other callers, publication or promotion."
+  ],
+  "criteria": [
+    {
+      "id": "verified-numerator-lineage",
+      "weight": "high"
+    },
+    {
+      "id": "retained-reversible-motion",
+      "weight": "high"
+    },
+    {
+      "id": "review-on-phone-and-desktop",
+      "weight": "high"
+    }
+  ]
+}

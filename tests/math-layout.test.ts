@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { cases, numerator, slotChecks, slotExpression, tex } from "../src/experiments/math-layout/cases.ts";
 import { layout, LayoutGap } from "../src/experiments/math-layout/layout.ts";
-import { slotPlan } from "../src/experiments/math-layout/ink.ts";
+import { bindSlot, restored, sampleSlot, slotPlan } from "../src/experiments/math-layout/slot-motion.ts";
+import { distributed, numeratorBindings, verifyNumerator } from "../src/experiments/math-layout/distribution.ts";
 import { renderLatexToHtml } from "../src/rendering/katex-adapter.ts";
 
 test("both styles have deterministic geometry or an explicit limit with a working reference", () => {
@@ -42,7 +43,7 @@ test("releasing the slot reaches the recomputed geometry using only retained mar
     const full = layout(slotExpression(numerator), style);
     const held = layout(slotExpression({ phantom: numerator }), style);
     assert.deepEqual(held, { ...full, marks: full.marks.filter(m => !m.id.includes(".top.")) });
-    const { tracks } = slotPlan(display);
+    const plan = slotPlan(display), { tracks } = plan;
     const released = layout(slotExpression(""), display ? "display" : "text");
     const survivors = tracks.filter(t => !t.lifted);
     assert.deepEqual(survivors.map(t => t.m.id), released.marks.map(m => m.id));
@@ -54,9 +55,90 @@ test("releasing the slot reaches the recomputed geometry using only retained mar
         assert.ok(scale < 1 && Math.abs(m.width * scale - end.width) < 1e-9);
       } else assert.equal(scale, 1);
     }
-    const lifted = tracks.filter(t => t.lifted);
+    const lifted = tracks.filter(t => t.lifted && t.role !== "copy");
     assert.equal(lifted.length, 6);
+    const heldFrame = sampleSlot(plan, .25);
+    assert.equal(heldFrame.filter(p => p.opacity === 1).length, full.marks.length);
     assert.ok(lifted.every(t => t.dx === 0 && t.dy < 0 && t.dy === lifted[0]!.dy));
+  }
+});
+
+test("the same factor reaches both products through distinct verified occurrences", () => {
+  assert.equal(tex(slotExpression(numerator)), "y=\\frac{a(b+c)}{d+1}+z");
+  assert.equal(tex(slotExpression(distributed)), "y=\\frac{ab+ac}{d+1}+z");
+  const { intent, targets } = verifyNumerator();
+  assert.deepEqual(intent.sourceEntityIds, ["source.factor.a"]);
+  assert.deepEqual(intent.targetEntityIds, ["target.factor.a.0", "target.factor.a.1"]);
+  for (const id of intent.targetEntityIds) {
+    const from = [...targets].filter(([, ids]) => ids.includes(id)).map(([source]) => source);
+    assert.deepEqual(from, intent.sourceEntityIds);
+  }
+  assert.deepEqual(targets.get("source.addend.b"), ["target.addend.0"]);
+  assert.deepEqual(targets.get("source.addend.c"), ["target.addend.1"]);
+  assert.deepEqual(targets.get("source.group.plus"), ["target.root.plus"]);
+  assert.deepEqual(targets.get("source.group.open"), []);
+  assert.deepEqual(targets.get("source.group.close"), []);
+});
+
+test("missing, swapped or duplicated bindings produce a located gap even for identical glyphs", () => {
+  const gap = (err: unknown) => err instanceof LayoutGap && err.path.length > 0;
+  for (const ids of [[], ["target.factor.a.0"], ["target.factor.a.0", "target.factor.a.0"],
+    ["target.factor.a.1", "target.factor.a.0"], ["target.addend.0", "target.factor.a.1"]]) {
+    assert.throws(() => verifyNumerator({ ...numeratorBindings, "factor-copies": ids }), gap);
+  }
+  const first = layout(slotExpression(numerator)), empty = layout(slotExpression(""));
+  const last = layout(slotExpression(distributed));
+  const swapped = last.marks.map(m => m.occurrence === "target.factor.a.1" ? { ...m, occurrence: "target.factor.a.0" } :
+    m.occurrence === "target.factor.a.0" ? { ...m, occurrence: "target.factor.a.1" } : m);
+  assert.throws(() => bindSlot(first, empty, { ...last, marks: swapped }), gap);
+  assert.throws(() => bindSlot(first, empty, layout({ row: ["y=", { numerator: distributed,
+    denominator: "d-1" }, "+z"] })), gap);
+  assert.throws(() => bindSlot(first, empty, { ...last, marks: last.marks.slice(1) }), gap);
+  assert.throws(() => bindSlot(first, empty, { ...last, marks: [...last.marks, last.marks[0]!] }), gap);
+});
+
+test("restoration retraces the vacancy and distribution settles to exactly the new layout", () => {
+  for (const display of [true, false]) {
+    const plan = slotPlan(display);
+    const target = layout(slotExpression(distributed), display ? "display" : "text");
+    assert.deepEqual(sampleSlot(plan, restored), sampleSlot(plan, 0));
+    assert.deepEqual(sampleSlot(plan, .625), sampleSlot(plan, .25));
+    assert.deepEqual(sampleSlot(plan, .5625), sampleSlot(plan, .375));
+    const settled = sampleSlot(plan, 1);
+    const remaining = new Set(target.marks.map(m => m.id));
+    for (const [i, track] of plan.tracks.entries()) {
+      const pose = settled[i]!;
+      if (track.role === "grouping") {
+        assert.equal(pose.opacity, 0);
+        continue;
+      }
+      const m = target.marks.find(m => m.id === track.end.id)!;
+      assert.ok(remaining.delete(m.id));
+      assert.equal(pose.opacity, 1);
+      assert.equal(pose.x, m.x);
+      assert.equal(pose.y, m.y);
+      if (track.m.kind === "rule" && m.kind === "rule")
+        assert.ok(Math.abs(track.m.width * pose.stretch - m.width) < 1e-9);
+      else assert.equal(pose.stretch, 1);
+    }
+    assert.equal(remaining.size, 0);
+    const factor = plan.tracks.findIndex(t => t.role === "factor");
+    const copy = plan.tracks.findIndex(t => t.role === "copy");
+    const halfway = sampleSlot(plan, .91);
+    assert.ok(halfway[copy]!.y < halfway[factor]!.y);
+    assert.equal(halfway[copy]!.opacity, 1);
+    for (const p of [0, .25, .5, restored, .865, .88, .885, .91, .94, .975, 1, .91, restored]) {
+      const frame = sampleSlot(plan, p);
+      const a = frame[factor]!, b = frame[copy]!;
+      assert.equal(a.opacity, 1);
+      if (p <= restored || (a.x === b.x && a.y === b.y)) assert.equal(b.opacity, 0);
+      // Neither direction should read as ab+c while the second a is absent.
+      plan.tracks.forEach((track, i) => {
+        if (track.role === "grouping") assert.ok(frame[i]!.opacity + b.opacity >= 1);
+      });
+      assert.ok(frame.every(pose => pose.y >= -plan.box.rise && pose.y <= plan.box.depth));
+      if (p === .91) assert.deepEqual(frame, halfway);
+    }
   }
 });
 

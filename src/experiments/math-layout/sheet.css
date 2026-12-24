@@ -102,18 +102,36 @@ h2 { margin: 4px 0 7px; font: 500 22px/1.12 Georgia, serif; letter-spacing: -.02
 #slot { border-bottom: 1px dashed var(--rule); }
 .motion:not([open]) { border-bottom: 1px solid var(--rule); }
 .motion summary { padding: 12px 0; }
-.demo { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: center; background: #eaf1ec; padding: 20px 24px; }
+.demo {
+  display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 20px; align-items: center;
+  background: #eaf1ec; padding: 22px 24px; scroll-margin-top: 124px;
+}
+.demo h3 { font: 500 25px/1.16 Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
+.pair { margin: 14px 0 12px; font-size: 19px; }
 .demo p { max-width: 44ch; margin-top: 8px; }
 .transport { min-width: 0; max-width: 600px; width: 100%; margin: auto; }
-.motion-ink { font-size: var(--em); text-align: center; overflow: auto; padding: .3em; line-height: 0; }
-.scrub { display: flex; align-items: baseline; margin-top: 14px; gap: 20px; }
-.scrub > div { flex: 1; }
-.scrub input { width: 100%; vertical-align: middle; }
+.motion-ink { font-size: var(--em); overflow: auto; padding: .2em 0; line-height: 0; }
+.motion-ink svg { display: block; margin-inline: auto; }
+.motion-ink :is([data-role="factor"], [data-role="copy"]) { fill: #af381c; }
+.scrub { margin-top: 14px; }
+/* Center each label on the corresponding position of the native thumb. */
+.scrub input { display: block; width: calc(80% + 16px); margin: auto; }
 button { border: none; font: 600 14px system-ui, sans-serif; background: transparent; color: var(--muted); }
-.play { color: white; background: var(--green); border-radius: 6px; min-width: 74px; padding: 10px; }
-.stops { display: flex; justify-content: space-between; }
+.actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.actions button { border-radius: 6px; min-width: 78px; padding: 9px 10px; border: 1px solid var(--green); }
+.reverse { color: var(--green); }
+.actions button:disabled { opacity: .55; cursor: default; }
+.actions button:enabled:hover { text-decoration: underline; text-underline-offset: 3px; }
+.reading { font-size: 14px; margin-left: 8px; text-wrap: pretty; }
+@media (min-width: 721px) and (max-width: 925px) {
+  .reading { display: flex; align-items: center; min-height: 3em; }
+}
+.stops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .stops button { padding: 9px 0; }
 .stops button[aria-pressed="true"] { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+@media (forced-colors: active) {
+  .motion-ink svg, .motion-ink [data-role] { fill: CanvasText; }
+}
 #status { font-size: 14px; color: var(--muted); padding: 24px 0; }
 @media (max-width: 910px) {
   main { padding-top: 24px; }
@@ -138,10 +156,13 @@ button { border: none; font: 600 14px system-ui, sans-serif; background: transpa
   .cell { border-left: none; border-top: 1px solid #e2e8e4; padding: 10px 0; }
   .mobile-label { display: block; text-align: center; }
   .demo { padding: 14px; gap: 8px; }
-  .scrub { gap: 10px; }
-  .play { min-width: 54px; }
+  .demo h3 { font-size: 22px; }
+  .pair { margin: 8px 0; font-size: 17px; }
+  .actions { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .reading { text-align: center; width: 100%; margin: 0; min-height: 3em; }
+  .scrub { margin-top: 8px; }
   .stops button { font-size: 12px; }
   header > p { font-size: 16px; }
   .motion summary { padding: 14px 0; }
-  .case { scroll-margin-top: 106px; }
+  .case, .demo { scroll-margin-top: 106px; }
 }

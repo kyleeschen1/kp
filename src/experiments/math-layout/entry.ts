@@ -1,6 +1,8 @@
 import "katex/dist/katex.css";
 import "./sheet.css";
-import { cases, slotChecks, tex } from "./cases.ts";
+import { cases, numerator, slotChecks, tex } from "./cases.ts";
+import { distributed } from "./distribution.ts";
+import { restored } from "./slot-motion.ts";
 import { layout, LayoutGap } from "./layout.ts";
 import { draw, mountSlot } from "./ink.ts";
 import { katexHtml, loadMathJax, mathJaxSvg } from "./references.ts";
@@ -104,7 +106,8 @@ async function render() {
     const link = document.createElement("a");
     link.href = "#" + specimen.id;
     const slotCheck = index >= cases.length;
-    link.textContent = slotCheck ? (index === cases.length ? "01a" : "01b") : String(index + 1).padStart(2, "0");
+    link.textContent = slotCheck ? "01" + String.fromCharCode(97 + index - cases.length) :
+      String(index + 1).padStart(2, "0");
     link.setAttribute("aria-label", "Link to " + specimen.title);
     description.append(link, element("h2", "", specimen.title), element("p", "", specimen.question));
     const source = tex(specimen.notation);
@@ -125,14 +128,28 @@ async function render() {
   }
   if (ticket !== generation) return;
   const firstLoad = !player;
-  const position = motion.querySelector("input")!.valueAsNumber / 1000;
+  const position = player?.position() ?? (location.hash === "#distribution" ? restored : 0);
+  const pair = katexHtml(tex(numerator) + "\\longrightarrow " + tex(distributed), large);
+  if (pair instanceof Error) throw pair;
+  motion.querySelector(".pair")!.replaceChildren(pair);
   player?.dispose();
   sheet.replaceChildren(fragment);
   motion.querySelector(".slot-checks")!.replaceChildren(checks);
   sheet.querySelector("#slot")!.after(motion);
   const target = firstLoad && location.hash ? document.getElementById(location.hash.slice(1)) : null;
   if (target && motion.contains(target)) motion.open = true;
-  player = mountSlot(motion, large, position);
+  const transport = motion.querySelector<HTMLElement>(".transport")!;
+  motion.querySelector(".demo .gap")?.remove();
+  try {
+    player = mountSlot(motion, large, position);
+    transport.hidden = false;
+  } catch (error) {
+    if (!(error instanceof LayoutGap)) throw error;
+    // A rejected pairing must leave the independent reference rows usable.
+    player = undefined;
+    transport.hidden = true;
+    transport.after(element("p", "gap", "Motion unavailable at " + error.path + ". " + error.message));
+  }
   await document.fonts.ready;
   if (ticket !== generation) return;
   measure();

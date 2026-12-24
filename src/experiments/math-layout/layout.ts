@@ -20,7 +20,7 @@ const axis = .25;
 export const thickness = .04;
 const sizes: Face[] = ["Main-Regular", "Size1-Regular", "Size2-Regular", "Size3-Regular", "Size4-Regular"];
 
-export type Mark = { id: string; x: number; y: number; size: number } &
+export type Mark = { id: string; x: number; y: number; size: number; occurrence?: string } &
   ({ kind: "glyph"; face: Face; char: string } | { kind: "rule"; width: number });
 export type Box = { width: number; rise: number; depth: number; marks: Mark[] };
 
@@ -33,11 +33,19 @@ export class LayoutGap extends Error {
   }
 }
 
-function glyph(id: string, char: string, face: Face = /[a-z]/i.test(char) ? "Math-Italic" : "Main-Regular") {
+export function glyphHeight(m: Mark) {
+  if (m.kind !== "glyph") throw new LayoutGap(m.id, "Expected a glyph for the factor.");
+  const [depth, rise] = metrics[m.face][m.char.charCodeAt(0)]!;
+  return (rise + depth) * m.size;
+}
+
+function glyph(id: string, char: string, face: Face = /[a-z]/i.test(char) ? "Math-Italic" : "Main-Regular",
+  occurrence?: string) {
   const m = metrics[face][char.charCodeAt(0)];
   if (!m) throw new LayoutGap(id, "Missing " + face + " metrics for " + char);
   const [depth, rise, correction, , advance] = m;
-  const mark: Mark = { kind: "glyph", id, face, char, x: 0, y: 0, size: 1 };
+  const mark: Mark = { kind: "glyph", id, face, char, x: 0, y: 0, size: 1,
+    ...(occurrence === undefined ? {} : { occurrence }) };
   return { width: advance + correction, rise, depth, marks: [mark] };
 }
 
@@ -142,12 +150,18 @@ function matrix(id: string, rows: Box[][]) {
 
 function sequence(items: Notation[], style: Style, path: string): Box {
   const atoms = items.flatMap<Notation>(item => typeof item === "string" ? [...item] : [item]);
+  const value = (n: Notation | undefined) => n && typeof n !== "string" && "glyph" in n ? n.glyph : n;
   const parts: Placement[] = [];
   let x = 0, previous = "start";
-  atoms.forEach((atom, i) => {
+  atoms.forEach((item, i) => {
+    const atom = value(item)!;
     const id = path + "." + i;
-    const box = typeof atom === "string" ? glyph(id, atom === "-" ? "−" : atom) : layout(atom, style, id);
-    const next = atoms[i + 1];
+    const occurrence = typeof item !== "string" && "glyph" in item ? item.occurrence : undefined;
+    if (typeof atom === "string" && atom.length !== 1)
+      throw new LayoutGap(occurrence ?? id, "Expected one glyph per occurrence.");
+    const box = typeof atom === "string" ? glyph(id, atom === "-" ? "−" : atom, undefined, occurrence) :
+      layout(atom, style, id);
+    const next = value(atoms[i + 1]);
     // At a group boundary or after another operator, a sign is unary.
     const cls = atom === "=" ? "relation" : atom === "(" ? "open" :
       (atom === "-" || atom === "+") && previous === "ordinary" && next && next !== ")" && next !== "="
@@ -168,8 +182,8 @@ export function layout(n: Notation, style: Style = "display", path = "root"): Bo
   const display = style === "display";
   const child = (name: string, part: Notation, target: Style = style) =>
     scaled(layout(part, target, path + "." + name), scale[target] / scale[style]);
-  if (typeof n === "string" || "row" in n)
-    return sequence(typeof n === "string" ? [n] : n.row, style, path);
+  if (typeof n === "string" || "glyph" in n || "row" in n)
+    return sequence(typeof n !== "string" && "row" in n ? n.row : [n], style, path);
   if ("numerator" in n) {
     const inner = display ? "text" : script(style);
     return fraction(path, child("top", n.numerator, inner), child("bottom", n.denominator, inner), display);
