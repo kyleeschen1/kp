@@ -1,0 +1,20 @@
+.teaching fieldset{border:0;margin:18px 0 10px;padding:0;min-width:0}
+.teaching legend{padding:0;font-weight:600;margin-bottom:6px}
+.teaching fieldset .controls{gap:10px 19px}
+.teaching :is(#issue,#review):not(:empty){margin:16px 0}
+.teaching :is(#issue,#review[data-state=unsupported]){color:var(--accent)}
+.teaching #choices h2{margin-top:24px}
+.teaching #plans{margin-top:14px}
+.teaching #plans ol{padding-left:1.45em;margin:8px 0 14px}
+.teaching #assessment{margin-top:16px}
+.teaching :is(label,select){max-width:100%}
+.teaching label select{margin-left:4px}
+.teaching #exchange :is(p,details){margin-block:14px}
+.teaching #request,.teaching #source{display:block;font:var(--label)/1.45 monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;max-height:24rem;overflow:auto}
+.teaching textarea{resize:vertical;width:100%;border:1px solid var(--rule);padding:10px;color:var(--ink);background:var(--surface);margin:10px 0}
+.teaching .lesson-reader{padding-bottom:10px}
+.teaching .lesson-reader .math-scroll{max-width:100%;min-width:0;overflow:auto}
+.teaching #trial{margin-top:12px}
+@media(max-width:550px){
+  .teaching label select{display:block;margin:4px 0}
+}

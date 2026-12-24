@@ -57,5 +57,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./tables.ts")},
   {id:"books",area:"Reference",title:"Why does the same square appear in two books?",
     question:"Follow one coefficient from a quadratic equation to an integral. Return to the exact passage or open the earlier edition.",
-    open:()=>import("./books.ts")}
+    open:()=>import("./books.ts")},
+  {id:"teaching",area:"Teaching",title:"What changes when you know more physics?",
+    question:"A mass moves on a straight track. Follow the same release with different explanations, then make a prediction.",
+    open:()=>import("./teaching.ts")}
 ];
