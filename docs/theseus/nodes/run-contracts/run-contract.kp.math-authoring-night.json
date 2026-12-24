@@ -78,7 +78,8 @@
     {
       "id": "levels",
       "title": "Teach the same motion at different levels",
-      "status": "planned"
+      "summary": "Try course.html?view=spring&level=equation&role=x&at=341 and switch to First encounter. The diagrams preserve the same sample while roles, prerequisites and equations change. Choose v subscript zero under Inspect.",
+      "status": "complete"
     },
     {
       "id": "loss",

@@ -1,3 +1,4 @@
+import { springReading } from "./spring-reading.ts";
 import { timeline } from "../night/timeline.ts";
 import { number } from "../night/dom.ts";
 import { controls,horizon,keys,standard,type Setting } from "./orbit.ts";
@@ -36,6 +37,7 @@ export function mount(root:HTMLElement) {
   const link=root.querySelector<HTMLAnchorElement>("#instant")!;
   const controller=new AbortController(),signal=controller.signal;
   const sliders=new Map<Setting,HTMLInputElement>();
+  const showReading=springReading(at(".spring-lab"),search,signal,()=>{clock.pause();paint(clock.position());});
   const traces=graphs(at(".paths"),signal,p=>{clock.pause();clock.seek(p);});
   const mass=apparatus(at("#apparatus"),signal,x=>{
     const input=sliders.get("startM")!;
@@ -74,7 +76,7 @@ export function mount(root:HTMLElement) {
 
   function paint(p:number){
     const f=run.at(horizon*p);
-    mass.show(run,f);traces.show(run,f);
+    mass.show(run,f);traces.show(run,f);showReading(run,f);
     const ratio=run.amplitude?Math.abs(f.x)/run.amplitude:0;
     const observation=run.amplitude===0?"With no push or displacement the mass stays put.":
       ratio<.04?"Near equilibrium the speed is close to its maximum and acceleration is close to zero.":

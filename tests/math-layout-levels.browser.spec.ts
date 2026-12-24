@@ -1,0 +1,31 @@
+import { test,expect } from "@playwright/test";
+import { lesson,scrub,capture } from "./math-layout-course.ts";
+
+test("the same release and time can have a different explanation without changing the plotted samples",async({page},info)=>{
+  const root=await lesson(page,"spring&level=observe&at=341");
+  const trace=()=>root.locator(".spring-pair svg").evaluateAll(nodes=>nodes.map(n=>n.outerHTML));
+  const before=await trace();
+  const level=root.locator("#level");
+  await expect(root.locator("#teaching math")).toHaveCount(0);
+  await level.selectOption("energy");
+  await expect(root.locator("#teaching math")).toHaveCount(2);
+  await expect(root.locator("#definition-links")).toContainText("Account for the speed");
+  await level.selectOption("calculus");
+  await expect(root.locator("#definition-links")).toContainText("Connect the slopes");
+  await level.selectOption("equation");
+  await expect(root.locator("#teaching math")).toHaveCount(5);
+  await root.locator('[data-section=solution] [data-symbol="w"]').first().click();
+  await expect(root.locator("#definition-links")).toContainText("Find the natural rate");
+  expect(await trace()).toEqual(before);
+  await root.getByRole("button",{name:"Inspect initial velocity"}).click();
+  await scrub(page,-.35,"#speedMPerS");
+  await expect(root.locator("#definition-title")).toContainText("v₀ = −0.35 m/s");
+  await root.locator("#teaching").screenshot({path:info.outputPath("levels.png")});
+  await root.locator("#instant").click();
+  await expect(root.locator("#definition-title")).toContainText("v₀ = −0.35 m/s");
+  await expect(root.locator("#time input")).toHaveValue("341");
+  await expect(root.locator("#level")).toHaveValue("equation");
+  await capture(page,info,"levels-mobile",375);
+  await root.locator("#level").selectOption("observe");
+  await expect(root.locator(".notation-help")).toBeHidden();
+});
