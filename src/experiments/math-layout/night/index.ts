@@ -35,6 +35,9 @@ const studies: readonly Study[] = [
   { id: "root-growth", group: "Case 02 · Indexed radical", title: "Can the root grow in one piece?",
     question: "Follow the corner where the stem meets the roof. First widen the expression, then make it taller. Each stop is a different expression.",
     open: () => import("./root-growth.ts") },
+  { id: "triangle", group: "Geometry · Linked readings", title: "Can the label leave the graph?",
+    question: "Send Δy into the slope fraction. Then keep the diagram labeled while a second reading travels into the distance formula.",
+    open: () => import("./triangle.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

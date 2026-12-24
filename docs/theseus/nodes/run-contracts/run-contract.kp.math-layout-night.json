@@ -96,7 +96,8 @@
     {
       "id": "triangle",
       "title": "Move a label between a triangle and a calculation",
-      "status": "planned"
+      "summary": "Review night.html?view=triangle&at=500. Move the label into slope, then choose Copy into distance and swap point order. Judge the contrast before extending graph handoffs.",
+      "status": "complete"
     },
     {
       "id": "market",

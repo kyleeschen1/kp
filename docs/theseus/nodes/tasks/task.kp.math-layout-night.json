@@ -389,11 +389,53 @@
       "scope": "root-growth",
       "checkedAt": "2026-12-24T03:20:07.983Z",
       "notes": "1 passed. Tested native placements and continuous corner and index clearance across 1001 samples per indexed expression. Opening the fraction waits on descender clearance. Chromium observed transforms, visibility and accessible label writes, with path data changes only when opted in. Inspected normal and narrow views, reversal, both reference engines, both indexed and unindexed roots and disposal."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"one triangle label\"",
+      "status": "failed",
+      "scope": "triangle",
+      "checkedAt": "2026-12-24T03:24:26.106Z",
+      "notes": "Although assertions passed, Vite reported a ResizeObserver feedback loop when switching aspect ratios, and the reversed label overlapped an axis tick. Check both and include page errors."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "triangle",
+      "checkedAt": "2026-12-24T03:24:45.910Z",
+      "notes": "Unused dx read after the revised label position."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "triangle",
+      "checkedAt": "2026-12-24T03:24:59.993Z",
+      "notes": "27 passed. One Graph2D projection, checked correspondence and native KP target slots. Tests cover signed reversal, undefined slope, coincident points, per-mode ownership, resize and reverse at the same instant, tick clearance, reduced motion, disposal and page error absence after decoupling width observation."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "triangle",
+      "checkedAt": "2026-12-24T03:25:00.838Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"one triangle label\"",
+      "status": "passed",
+      "scope": "triangle",
+      "checkedAt": "2026-12-24T03:25:01.433Z",
+      "notes": "1 passed. One Graph2D projection, checked correspondence and native KP target slots. Tests cover signed reversal, undefined slope, coincident points, per-mode ownership, resize and reverse at the same instant, tick clearance, reduced motion, disposal and page error absence after decoupling width observation."
+    },
+    {
+      "command": "npm run test:graph-2d-runtime",
+      "status": "passed",
+      "scope": "triangle",
+      "checkedAt": "2026-12-24T03:25:02.006Z",
+      "notes": "5 passed. One Graph2D projection, checked correspondence and native KP target slots. Tests cover signed reversal, undefined slope, coincident points, per-mode ownership, resize and reverse at the same instant, tick clearance, reduced motion, disposal and page error absence after decoupling width observation."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "root-growth. Review night.html?view=root-growth&at=880. Compare joined pieces against Redraw the hook at the same sample and judge the custom stroke beside the discrete fixed glyphs. No font or original case replacement."
+    "summary": "triangle. Review night.html?view=triangle&at=500. Move the label into slope, then choose Copy into distance and swap point order. Judge the contrast before extending graph handoffs."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

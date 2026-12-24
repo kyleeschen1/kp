@@ -1,0 +1,22 @@
+.triangle .settings { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.triangle .stage { max-width:920px; margin:10px auto 0; }
+.triangle .stage svg { display:block; width:100%; }
+.triangle .stage text.tick { font-size:14px; fill:var(--muted); }
+.triangle .stage text.point-label { font-size:16px; font-weight:600; fill:var(--ink);
+  paint-order:stroke; stroke:var(--surface); stroke-width:4px; }
+.triangle .stage text.formula-title { fill:var(--teal); font:21px Georgia,serif; }
+.triangle .stage text.undefined { fill:var(--accent); font:22px Georgia,serif; }
+.triangle .figures { display:flex; justify-content:center; flex-wrap:wrap; gap:0 26px; font:21px/1.6 Georgia,serif;
+  margin-top:0; padding-top:12px; }
+.triangle #handover { text-align:center; margin-top:14px; min-height:1.5em; }
+@media(max-width:820px){
+  .triangle .stage { max-width:390px; }
+  .triangle .figures { font-size:18px; display:grid; grid-template-columns:auto auto; }
+  .triangle .controls { gap:5px; }
+  .triangle button { padding-inline:9px; }
+}
+@media(max-width:450px) {
+  .triangle.panel { padding:12px; }
+  .triangle .settings { gap:10px; }
+  .triangle button { font-size:13px; }
+}
