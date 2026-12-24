@@ -186,7 +186,8 @@
     {
       "id": "matrix-path",
       "title": "Watch a matrix act on a vector",
-      "status": "planned"
+      "summary": "Review course.html?view=matrix-path&at=750. Undo the shear, compare the singular map and vary the input without moving the output.",
+      "status": "complete"
     },
     {
       "id": "rules",

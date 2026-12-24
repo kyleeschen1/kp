@@ -2,8 +2,8 @@ import {constant} from "../../../math/expression.ts";
 import {createKpScalarExpression,createKpTypedMatrix,evaluateKpTypedMatrix} from "../../../math/typed-semantic-math.ts";
 import {matrixProduct} from "../../../math/matrix-product.ts";
 
-type Pair=readonly [number,number];
-type Square=readonly [Pair,Pair];
+export type Pair=readonly [number,number];
+export type Square=readonly [Pair,Pair];
 
 function matrix(name:string,values:Square){
   const id="inverse."+name;
@@ -32,6 +32,7 @@ export const singular=[[1,1],[2,2]] as const;
 export const sensitive=[[1,1],[1,1+1/1024]] as const;
 export const identity=[[1,0],[0,1]] as const;
 const a=matrix("A",A),b=matrix("B",B);
+export const maps={shear:a,inverse:b,collapse:matrix("collapse",singular)};
 export const both=[compose(a,b),compose(b,a)];
 export const transfer=[[1,-2],[0,1]] as const;
 export const undo=[[1,2],[0,1]] as const;

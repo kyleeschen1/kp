@@ -47,7 +47,7 @@ function fenceTex(value:LeftFence|RightFence){
 
 export function tex(n: Notation): string {
   if (typeof n === "string") return n.replaceAll("∞", "\\infty ").replaceAll("π", "\\pi ")
-    .replaceAll("σ", "\\sigma ").replaceAll("μ", "\\mu ").replaceAll("∂","\\partial ").replaceAll("→","\\to ").replaceAll("⋅","\\cdot ").replaceAll("≈","\\approx ").replaceAll("⇒","\\Rightarrow ");
+    .replaceAll("σ", "\\sigma ").replaceAll("μ", "\\mu ").replaceAll("∂","\\partial ").replaceAll("→","\\to ").replaceAll("↦","\\mapsto ").replaceAll("⋅","\\cdot ").replaceAll("≈","\\approx ").replaceAll("⇒","\\Rightarrow ");
   if ("operator" in n) {
     const mode = n.limits === "stack" ? "\\limits" : n.limits === "side" ? "\\nolimits" : "";
     return "\\" + n.operator + mode + (n.lower ? "_{" + tex(n.lower) + "}" : "") +

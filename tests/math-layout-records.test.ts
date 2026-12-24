@@ -13,7 +13,8 @@ test("a teacher can commission a verified inverse, failure and transfer without 
     assert.doesNotMatch(JSON.stringify(packet),/determinant|det\(/i);
     assert.deepEqual(packet.prerequisites,routes.inverse[route]!.needs);
     assert.equal(packet.available[0]!.href,"#evidence");
-    assert.equal(packet.gaps.length,1);
+    assert.equal(packet.gaps.length,0);
+    assert.equal(packet.available[1]!.href,"course.html?view=matrix-path&map=shear&input=example");
     assert.ok(!("answer" in packet.check));
   }
   assert.match(commission("inverse",r.revision,2,true).optional[0]!,/det\(A\) = 1/);

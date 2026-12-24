@@ -26,7 +26,7 @@ export const records={
     demos:[
       {kind:"available",label:"Both products on this page",href:"#evidence"},
       {kind:"related",label:"Separate 2 × 3 by 3 × 3 example",href:"?view=matrix-impact"},
-      {kind:"gap",label:"There is no animation of this shear with these exact two matrices."}
+      {kind:"available",label:"Shear and return (2, 3)",href:"course.html?view=matrix-path&map=shear&input=example"}
     ],
     check:{id:"inverse.transfer",text:"C = [[1, −2], [0, 1]]. What operation undoes C? Verify both compositions.",input:transfer}
   },

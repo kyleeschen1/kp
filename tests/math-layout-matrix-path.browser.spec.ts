@@ -1,0 +1,41 @@
+import { test,expect } from "@playwright/test";
+import { lesson,capture,scrub } from "./math-layout-course.ts";
+import { visit } from "./math-layout-study.ts";
+
+test("the inverse record links to the same shear, vector, unit area and return",async({page},info)=>{
+  await visit(page,"object-records");
+  await page.locator('#demos a[href*="matrix-path"]').click();
+  const root=page.locator("#course");
+  await expect(root.locator("#vector")).toHaveText("Vector now (2, 3)");
+  await root.locator('#operation [data-concept="input.example.0"]').click();
+  await expect(root.locator("#follow")).toHaveValue("column0");
+  await root.locator('#operation [data-concept="inverse.A.2.1"]').click();
+  await expect(root.locator("#follow")).toHaveValue("row1");
+  await root.locator("#follow").selectOption("auto");
+  await root.locator(".stops").getByText("Apply").click();
+  await expect(root.locator("#vector")).toContainText("(5, 3)");
+  await expect(root.locator("#basis")).toContainText("Area 1");
+  await capture(page,info,"matrix-shear");
+  const current=await root.locator(".image").getAttribute("d");
+  await root.locator(".stops").getByText("Undo").click();
+  await expect(root.locator("#direction")).toContainText("inverse");
+  await expect(root.locator("#vector")).toContainText("(2, 3)");
+  await scrub(page,750,".timeline input");
+  await expect(root.locator(".image")).toHaveAttribute("d",current!);
+  await root.locator("#save").click();
+  await expect(root.locator("#vector")).toContainText("(5, 3)");
+});
+test("collapse a square to a line and compare different inputs while the output stays put",async({page},info)=>{
+  const root=await lesson(page,"matrix-path&map=collapse&input=kernel&at=750",390);
+  await expect(root.locator("#basis")).toContainText("Area 0");
+  await expect(root.locator("#vector")).toContainText("(0, 0)");
+  await expect(root.getByRole("button",{name:"Undo"})).toHaveCount(0);
+  await root.locator(".stops").getByText("Compare").click();
+  await expect(root.locator("#vector")).toContainText("Other input (2, −2)");
+  await expect(root.locator(".witness")).toHaveAttribute("visibility","visible");
+  await capture(page,info,"matrix-collapse");
+  await root.locator("#input").selectOption("example");
+  await expect(root.locator(".timeline input")).toHaveValue("0");
+  await root.locator("#map").selectOption("shear");
+  await expect(root.locator(".timeline")).toHaveCount(1);
+});

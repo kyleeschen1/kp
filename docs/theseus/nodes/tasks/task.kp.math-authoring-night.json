@@ -675,11 +675,46 @@
       "scope": "square",
       "checkedAt": "2026-12-24T07:28:05.949Z",
       "notes": "1 passed. All six coefficient differences are identical. Exported equations evaluated independently at 65 points each. Every tick preserves all four landmarks. Sorted SVG attributes and order agree after reversal. Phone places graph directly below equation."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "matrix-path",
+      "checkedAt": "2026-12-24T07:32:18.008Z",
+      "notes": "The interpolation uses (1−t)I+tA. Its determinant for the singular example is (1−t)(1+2t), and first grows slightly. Use the correct area polynomial in the test."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "matrix-path",
+      "checkedAt": "2026-12-24T07:32:18.866Z",
+      "notes": "A nested function declaration loses narrowing of the optional input. Use the validated binding inside a closure created after the guard."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "matrix-path",
+      "checkedAt": "2026-12-24T07:32:52.504Z",
+      "notes": "141 passed. Both maps checked for five input vectors through 1001 ticks each, including basis sums and the path determinant. The first-night inverse record links to its exact vector and matrices."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "matrix-path",
+      "checkedAt": "2026-12-24T07:32:53.313Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"inverse record links|collapse a square|object records separate\"",
+      "status": "passed",
+      "scope": "matrix-path",
+      "checkedAt": "2026-12-24T07:32:53.861Z",
+      "notes": "3 passed. Both maps checked for five input vectors through 1001 ticks each, including basis sums and the path determinant. The first-night inverse record links to its exact vector and matrices."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "square. Review course.html?view=square&at=600. Follow the vertex through Balance, then choose either root and reverse."
+    "summary": "matrix-path. Review course.html?view=matrix-path&at=750. Undo the shear, compare the singular map and vary the input without moving the output."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

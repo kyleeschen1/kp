@@ -15,7 +15,7 @@ const inside=(c:Context):Context=>({...c,nesting:c.nesting+1});
 type Class="operator"|"open"|"close"|"binary"|"sign"|"relation"|"ordinary"|"punctuation"|"glue";
 function atom(n:Notation):Class {
   if(typeof n==="string"){
-    if(["=","<",">","≤","≥","≈","≠","→","⇒","∈","∉","⇔","∝"].includes(n))return "relation";
+    if(["=","<",">","≤","≥","≈","≠","→","↦","⇒","∈","∉","⇔","∝"].includes(n))return "relation";
     if(["-","−","+","±","∓","×","⋅","÷","∪","∩"].includes(n))return "binary";
     if(["(","[","{","⌊","⌈","⟨"].includes(n))return "open";
     if([")","]","}","⌋","⌉","⟩"].includes(n))return "close";

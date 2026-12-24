@@ -1,0 +1,33 @@
+.matrix-path .panel.controls {gap:10px 18px}
+.matrix-path .pairing {align-items:stretch}
+.matrix-path #save {margin-left:auto;font-size:var(--label)}
+.matrix-path #plane {max-width:410px;margin:auto}
+.matrix-path #plane svg {display:block;width:100%;overflow:hidden}
+.matrix-path #plane path {fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.matrix-path #plane text {font:italic 19px var(--serif);fill:var(--ink)}
+.matrix-path #plane .mesh {stroke:var(--rule);stroke-width:1}
+.matrix-path #plane .axes {stroke:var(--axis);stroke-width:1.4}
+.matrix-path #plane .unit {fill:var(--tint);stroke:var(--relation);stroke-width:1}
+.matrix-path #plane .original {stroke:var(--muted);stroke-dasharray:5 5;stroke-width:1.5}
+.matrix-path #plane .projection {stroke:var(--accent);stroke-dasharray:4 4;stroke-width:1.5}
+.matrix-path #plane .unit-one,.matrix-path #plane .unit-two {stroke:var(--relation)}
+.matrix-path #plane .image {stroke-width:3}
+.matrix-path #plane path.lit {stroke:var(--accent);stroke-width:3.6}
+.matrix-path #plane .tip {fill:var(--ink)}
+.matrix-path #plane .tip.lit {fill:var(--accent)}
+.matrix-path #plane .component {fill:none;stroke:var(--accent);stroke-width:1.8}
+.matrix-path #plane .undo-unit {stroke-linecap:butt}
+.matrix-path #plane .witness {stroke:var(--accent);stroke-width:2;fill:var(--paper)}
+.matrix-path #operation .study-math {padding:34px 8px 20px;font-size:1.8rem}
+.matrix-path #calculation .study-math {padding-block:12px 20px;font-size:1.35rem}
+.matrix-path #pairing {min-height:6em}
+.matrix-path #play {margin-top:6px}
+.matrix-path figcaption {text-align:center}
+.matrix-path .lesson-note a {font-size:var(--label)}
+@media(max-width:820px){
+  .matrix-path #save {margin-left:0}
+  .matrix-path #pairing {min-height:0;margin-bottom:8px}
+  .matrix-path #operation .study-math {font-size:1.45rem;padding-block:16px}
+  .matrix-path #plane {max-width:330px}
+  .matrix-path #play .stops button {padding-inline:2px}
+}

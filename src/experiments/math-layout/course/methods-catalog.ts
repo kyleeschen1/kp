@@ -61,7 +61,7 @@ const inverse:Entry={
   roles:[role("forward","Forward map","Send the input to its image. In the worked example A shears horizontally."),role("undo","Return map",inv.roles[1].meaning)],
   forms:[["Inverse notation",row(undo,"=",exp(forward,"-1"))],["Both orders",row(forward,undo,"=",part("undo","B","return.first"),part("forward","A","forward.last"),"=I")]],
   requires:[["matrix.product","Test both compositions against the identity."]],
-  readings:[["Check the two products","night.html?view=object-records"]]
+  readings:[["Check the two products","night.html?view=object-records"],["Move and undo this shear","?view=matrix-path&map=shear&input=example&at=750"]]
 };
 const xy=part("mixed",sub("f","xy")),yx=part("mixed",sub("f","yx"),"mixed.yx");
 const hessian:Entry={
