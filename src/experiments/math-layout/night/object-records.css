@@ -1,0 +1,7 @@
+.object-records .pairing { gap:clamp(20px,5vw,72px); }
+.object-records h2,.object-records p,.object-records #demos a,.object-records label,
+.object-records #purpose,.object-records #transfer button { display:block; margin-top:12px; }
+.object-records #purpose { display:flex; }
+.object-records label { font-size:14px; }
+.object-records #transfer p { max-width:68ch; }
+.object-records pre { background:var(--paper); padding:16px; overflow:auto; max-height:28rem; font-size:13px; white-space:pre-wrap; overflow-wrap:anywhere; }

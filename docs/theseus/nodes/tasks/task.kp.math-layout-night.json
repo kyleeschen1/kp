@@ -1131,11 +1131,46 @@
       "scope": "tool-traces",
       "checkedAt": "2026-12-24T04:56:05.302Z",
       "notes": "1 passed. Simulation only. Distinct identities survive equal values. Verified mean 3 and 9 with aligned [3,9,3], six matched pairs and four after changing a key, commit v2 vs unstaged v3, two preserved lines and error attribution. Keyboard and small view checks passed."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"object records separate\"",
+      "status": "failed",
+      "scope": "object-records",
+      "checkedAt": "2026-12-24T04:59:15.041Z",
+      "notes": "The browser assertion for purpose also matched the failure label. Scope the selector to the named purpose tag and repeat."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "object-records",
+      "checkedAt": "2026-12-24T04:59:47.291Z",
+      "notes": "71 passed. Both products are identities in the typed matrix owner. The singular and sensitivity witnesses and three derived Hessians checked. Two independent transfer keys and stale-source rejection. Browser followed an exact Hessian link after fixing an ambiguous assertion. No tutor calls, registered library, or shear animation."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "object-records",
+      "checkedAt": "2026-12-24T04:59:48.016Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"object records separate\"",
+      "status": "passed",
+      "scope": "object-records",
+      "checkedAt": "2026-12-24T04:59:48.590Z",
+      "notes": "1 passed. Both products are identities in the typed matrix owner. The singular and sensitivity witnesses and three derived Hessians checked. Two independent transfer keys and stale-source rejection. Browser followed an exact Hessian link after fixing an ambiguous assertion. No tutor calls, registered library, or shear animation."
+    },
+    {
+      "command": "npm run test:matrix-interpretations",
+      "status": "passed",
+      "scope": "object-records",
+      "checkedAt": "2026-12-24T04:59:49.224Z",
+      "notes": "23 passed. Both products are identities in the typed matrix owner. The singular and sensitivity witnesses and three derived Hessians checked. Two independent transfer keys and stale-source rejection. Browser followed an exact Hessian link after fixing an ambiguous assertion. No tutor calls, registered library, or shear animation."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "tool-traces. Try night.html?view=tool-traces. Pick L3 in the first two readings, then compare the Git index with the working file and try the missing file in Pipeline. Judge the distinctions and follow-up questions."
+    "summary": "object-records. Open night.html?view=object-records. Try Verify without the optional test, inspect both products and compare the JSON with the Hessian entry. Check which prerequisite assumptions are appropriate for each purpose."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

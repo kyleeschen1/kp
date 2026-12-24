@@ -240,7 +240,8 @@
     {
       "id": "object-records",
       "title": "Describe inverse and Hessian objects and failures",
-      "status": "planned"
+      "summary": "Open night.html?view=object-records. Try Verify without the optional test, inspect both products and compare the JSON with the Hessian entry. Check which prerequisite assumptions are appropriate for each purpose.",
+      "status": "complete"
     },
     {
       "id": "teacher-routes",

@@ -103,6 +103,9 @@ const studies: readonly Study[] = [
   { id: "tool-traces", group: "Tools · Four short readings", title: "What reaches the next step?",
     question: "Follow one row into a group, a join or a stream. Then compare a staged file with an edit that happened later. These examples run on invented data.",
     open: () => import("./tool-traces.ts") },
+  { id: "object-records", group: "Author’s desk · Two objects", title: "What can a teacher reuse?",
+    question: "Choose an object and a teaching purpose. Read the example, inspect its evidence, then open the exact material a tutor could receive.",
+    open: () => import("./object-records.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;
