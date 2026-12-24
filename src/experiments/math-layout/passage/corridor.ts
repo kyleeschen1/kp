@@ -1,8 +1,10 @@
-import {projectKpTutorialCorridorTravel,type KpTutorialMotionCorridor} from "../../../tutorial/kp-tutorial-motion.ts";
+import {projectKpTutorialCorridorTravel,resolveKpTutorialCorridorTravelForProgress,
+  type KpTutorialMotionCorridor} from "../../../tutorial/kp-tutorial-motion.ts";
 import {LayoutGap} from "../layout-values.ts";
 
 export type Crossing="under"|"lift"|"flow";
 export type Span=ReturnType<typeof span>;
+export const readingBeats={lead:.245,settle:.15};
 
 // Distances belong to the paper. The ease and holds inside the operation
 // belong to the proof. Rewrapping a sentence must never play part of it.
@@ -20,16 +22,34 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
   // The foreground handoff starts at the *natural* top of the sentence.
   // The moving ink can grow above or below the baseline without retiming it.
   const enter=crossing==="flow"?(lead-below)/length:0;
-  const hold=crossing==="flow"?(length-lead+below)*.15:Math.min(room*(lifted ? .5 : .2),2.7*em);
+  // In a tight layout the landing must fit *after* the wrapped sentence.
+  // The long layout has room to keep the original share of the whole beat.
+  const compact=crossing==="flow"?smooth((11-room/em)/5):0;
+  const hold=crossing==="flow"?(length-lead+below)*readingBeats.settle*(1-compact)+room*.18*compact:
+    Math.min(room*(lifted ? .5 : .2),2.7*em);
   // A raised copy can change over the sentence. Its takeoff only needs
   // enough paper to separate it from the printed source.
-  const begin=crossing==="flow"?enter+(1-enter)*.245:(lifted?Math.min(clear*.65,3.6*em):clear+focus)/length;
+  const begin=crossing==="flow"?enter+(1-enter)*readingBeats.lead:(lifted?Math.min(clear*.65,3.6*em):clear+focus)/length;
   const finish=1-hold/length;
+  // Pass the words as the second copy rises. Sample once at layout so
+  // autoplay, manual travel and links all use the same invertible curve.
+  // Both ends retain the same linear slope for the adjacent reading holds.
+  const edgeRate=1-.7*compact;
+  const steps=compact?40:1;
+  const middle=Array.from({length:steps-1},(_,i)=>{
+    const progress=(i+1)/steps;
+    const part=edgeRate*progress+(1-edgeRate)*smooth((progress-.125)/.475);
+    return {progress,travel:begin+(finish-begin)*part};
+  });
   const corridor:KpTutorialMotionCorridor={
     startViewportRatio:(band-halfHeight)/height,endViewportRatio:(band-halfHeight-length)/height,
-    keyframes:[{travel:0,progress:0},{travel:begin,progress:0},{travel:finish,progress:1},{travel:1,progress:1}]
+    keyframes:[{travel:0,progress:0},{travel:begin,progress:0},...middle,{travel:finish,progress:1},{travel:1,progress:1}]
   };
-  return {start,end,length,clear,lead,focus,hold,begin,finish,corridor,em,crossing,enter};
+  return {start,end,length,clear,lead,focus,hold,begin,finish,corridor,em,crossing,enter,edgeRate,compact};
+}
+
+export function movingAt(s:Span,progress:number){
+  return resolveKpTutorialCorridorTravelForProgress({corridor:s.corridor,progress,preferredTravel:s.begin});
 }
 
 // Preserve the original numeric bookmark segments for the behind-text rail.

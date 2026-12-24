@@ -11,7 +11,7 @@ function page(width:number,crossing:Crossing="under"){
   return {top,band,centers,spans};
 }
 test("reading distance moves the handoff without retiming either operation",()=>{
-  for(const g of [page(200),page(750),page(200,"lift"),page(750,"lift"),page(200,"flow"),page(750,"flow")]){
+  for(const g of [page(200),page(750),page(200,"lift"),page(750,"lift"),page(90,"flow"),page(200,"flow"),page(750,"flow")]){
     for(let ms=0;ms<=duration;ms+=5){
       const at=atTime(g,ms);
       assert.ok(Math.abs(timeOf(g,at)-ms)<1e-8);
@@ -20,6 +20,27 @@ test("reading distance moves the handoff without retiming either operation",()=>
     for(const [i,s] of g.spans.entries()){
       const time=(n:number)=>timeOf(g,{move:i,travel:n});
       assert.ok(Math.abs(time(s.finish)-time(s.begin)-(i===0?2400:1350))<1e-10);
+    }
+  }
+});
+
+test("compact and generous rails seek the same substitution and keep the input in focus",()=>{
+  const compact=page(90,"flow"),long=page(750,"flow");
+  for(const [g,next] of [[compact,long],[long,compact]] as const){
+    let previous=-Infinity;
+    for(let ms=0;ms<=duration;ms+=11){
+      const at=atTime(g,ms),y=heightOf(g,at);
+      assert.ok(y>previous);
+      previous=y;
+      const i=at.move,s=g.spans[i]!,other=next.spans[i]!;
+      const url=new URL("https://example.invalid");
+      writePosition(url,g,at,"step");
+      const restored=fromLink(url,i,other)!;
+      assert.ok(Math.abs(restored.travel-onNewPaper(s,other,at.travel))<1e-9);
+      assert.ok(Math.abs(stageAt(other,restored.travel).progress-at.progress!)<1e-9);
+      const before=readingAt(g.spans,i,at.travel),after=readingAt(next.spans,i,restored.travel);
+      assert.ok(Math.abs(before.notice-after.notice)<1e-9);
+      assert.ok(Math.abs(before.passages[i]!.text-after.passages[i]!.text)<1e-9);
     }
   }
 });
@@ -59,7 +80,7 @@ test("continuous rail keeps paper speed continuous at the holds and unequal join
 });
 
 test("a manual release rebases at the pointer and native scroll resumes monotonically in either direction",()=>{
-  const g=page(500);
+  for(const g of [page(500),page(90,"flow")])
   for(const offset of [-390,0,350])for(const ms of [500,2100,4080,6100]){
     const at=atTime(g,ms);
     let prior=-1;

@@ -1,0 +1,49 @@
+{
+  "id": "run-contract.kp.compact-rail",
+  "kind": "run-contract",
+  "title": "Bring the sentences closer in One input, two places",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.compact-rail.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-compact-rail.md",
+      "summary": "User requested substantially tighter spacing."
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout -- --grep 'continuous rail'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Tighten the spacing in the Continuous example, retain the timing and review on desktop and phone with focused checks."
+  ],
+  "disallowedWork": [
+    "No other lessons, shared renderer changes, graph treatment, migration or publication."
+  ],
+  "goal": "Read both sentences around the same equation with much less empty paper and the same autoplay time.",
+  "target": "task.kp.compact-rail",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One local candidate with tests and evidence, backed up before review",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "One article ready for human judgment, a user pause, a genuine blocker or session limit."
+  ],
+  "slices": [
+    {
+      "id": "spacing",
+      "title": "Read the two explanations closer together without rushing the substitutions",
+      "summary": "HUMAN_CHECKPOINT. Review the shorter spacing in One input, two places, particularly dragging through the split on a phone. Generous retains the former default. No other lesson or view changed.",
+      "status": "complete"
+    }
+  ]
+}

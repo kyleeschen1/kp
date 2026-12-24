@@ -1,0 +1,112 @@
+{
+  "id": "task.kp.compact-rail",
+  "kind": "task",
+  "title": "Bring the two explanations closer in the continuous derivation",
+  "status": "resolved",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-compact-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.continuous-rail"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout -- --grep 'continuous rail'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T18:43:35.061Z",
+      "notes": "Math layout types passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T18:43:36.065Z",
+      "notes": "244 tests passed. Compact links, grip release, clock inversion, motion duration and input emphasis are covered."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'continuous rail'",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T18:43:36.755Z",
+      "notes": "Five checks passed in Chromium. Reducing the gap alone let a rising copy overlap the last line. A later start changed the crossing. Distributing the existing paper motion preserves the crossing and the steady middle stop. The rail test now uses relative distances to check both sides of the same handoff at the new scale. The resting gaps fell from 556px to 190px at 980×880 and 464px to 176px at 375×755."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'continuous rail|lifted crossing|foreground prose|working copy and permanent|inspect either live|length and pace|direct grip|a single definition supports|nested symbol return|list return|list, explanation|closed walkthrough|unfold two reasons|composition article|the domain distinction survives|read implicit application'",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T18:43:37.524Z",
+      "notes": "All 29 article checks passed including original modes, symbol inspection, repeat links, keyboard stops, reflow, interrupted play and print."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T18:43:38.625Z",
+      "notes": "App, server, tests, Svelte and domain typechecks passed."
+    },
+    {
+      "command": "npm test",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T18:43:39.365Z",
+      "notes": "All 7694 repository tests passed. No skips or failures."
+    },
+    {
+      "command": "npm run build:bundle",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T18:43:40.080Z",
+      "notes": "Production build passed with existing warnings about chunk size."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "spacing",
+      "checkedAt": "2026-12-24T18:43:40.756Z",
+      "notes": "Workspace passed after opening the review. Rechecked at closeout."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Review the shorter spacing in One input, two places, particularly dragging through the split on a phone. Generous retains the former default. No other lesson or view changed."
+  },
+  "expectedLearning": [
+    "How tightly can the reader keep both sentences in view while the equation still clears the prose?"
+  ],
+  "allowedWork": [
+    "Tighten the spacing in the Continuous example, retain the timing and review on desktop and phone with focused checks."
+  ],
+  "disallowedWork": [
+    "No other lessons, shared renderer changes, graph treatment, migration or publication."
+  ],
+  "criteria": [
+    {
+      "id": "shorter-gap",
+      "weight": "high"
+    },
+    {
+      "id": "clear-middle-record",
+      "weight": "high"
+    },
+    {
+      "id": "stable-time",
+      "weight": "high"
+    }
+  ]
+}

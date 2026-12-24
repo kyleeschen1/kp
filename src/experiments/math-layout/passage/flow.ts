@@ -1,12 +1,16 @@
-import {smooth,type Span} from "./corridor.ts";
+import {readingBeats,smooth,stageAt,type Span} from "./corridor.ts";
 
 const during=(p:number,start:number,end:number)=>smooth((p-start)/(end-start));
 
 // The new passage receives attention from the preceding one. It stays
 // current across the printed stop until the next sentence actually enters.
-export function readingAt(spans:readonly Span[],move:number,travel:number){
+export function readingAt(spans:readonly Span[],move:number,travel:number,progress=stageAt(spans[move]!,travel).progress){
   const s=spans[move]!;
-  const p=(travel-s.enter)/(1-s.enter);
+  // The words enter at a physical edge. After that, follow the operation
+  // so moving the paper faster never releases the input mid-substitution.
+  const {lead,settle}=readingBeats;
+  const p=travel<=s.begin?(travel-s.enter)/(1-s.enter):
+    travel<s.finish?lead+(1-lead-settle)*progress:1-settle*(1-travel)/(1-s.finish);
   const rail=during(p,0,.135),text=during(p,.035,.185);
   const last=move===spans.length-1;
   const release=last?during(p,.875,1):0;

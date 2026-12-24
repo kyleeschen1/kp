@@ -46,6 +46,49 @@ test("direct grip, native takeover, keyboard and exact link seek the same paper"
   await expect(handle).toHaveAttribute("aria-valuetext",/Step 1/);
 });
 
+test("continuous rail keeps both sentences close around the middle equation",async({page},info)=>{
+  const root=page.locator("#argument");
+  for(const width of [980,375]){
+    await page.setViewportSize({width,height:width===980?880:755});
+    const measure=async(distance="")=>{
+      const settings=distance?"&distance-0="+distance+"&distance-1="+distance:"";
+      await page.goto(path+"?stage=flow"+settings+"#twice");
+      await expect(root).toHaveAttribute("data-at","0.5");
+      await page.evaluate(()=>document.fonts.ready);
+      await tick(page);
+      const gap=await root.evaluate(el=>{
+        const box=(selector:string)=>el.querySelector(selector)!.getBoundingClientRect();
+        const before=box("#replace .cue"),after=box("#square .cue"),stage=box(".underlay svg");
+        const nav=document.querySelector("nav")!.getBoundingClientRect();
+        return {size:after.top-before.bottom,above:stage.top-before.bottom,below:after.top-stage.bottom,
+          visible:before.top>=nav.bottom&&after.bottom<=innerHeight};
+      });
+      await page.screenshot({path:info.outputPath(`flow-spacing-${width}-${distance||"default"}.png`)});
+      expect(gap.visible).toBe(true);
+      expect(gap.above).toBeGreaterThan(0);
+      expect(gap.below).toBeGreaterThan(0);
+      return gap.size;
+    };
+    const original=await measure("Generous"),regular=await measure(),short=await measure("Short");
+    expect(regular).toBeLessThan(original/2);
+    expect(short).toBeLessThan(regular);
+    await info.attach("Sentence spacing at "+width,{body:JSON.stringify({original,regular,short}),contentType:"application/json"});
+    for(const distance of ["Regular","Short"]){
+      for(const p of [.54,.6,.64]){
+        await page.goto(path+"?stage=flow&distance-0="+distance+"&at="+p+"#replace");
+        await expect(root).toHaveAttribute("data-at",String(p/2));
+        const clearance=await root.evaluate(el=>{
+          const cue=el.querySelector("#replace .cue")!.getBoundingClientRect();
+          const marks=el.querySelectorAll('.underlay path[data-part="call.1"][visibility=visible]');
+          return marks.length?Math.min(...Array.from(marks,m=>m.getBoundingClientRect().top))-cue.bottom:0;
+        });
+        expect(clearance).toBeGreaterThan(0);
+        if(p===.6)await page.screenshot({path:info.outputPath(`flow-rise-${width}-${distance}.png`)});
+      }
+    }
+  }
+});
+
 test("continuous rail starts at the lower edge, leads the sentence and reverses the handoff",async({page},info)=>{
   const root=page.locator("#argument");
   for(const width of [980,375]){
@@ -58,6 +101,15 @@ test("continuous rail starts at the lower edge, leads the sentence and reverses 
     await page.goto(path+"?stage=flow#twice");
     await tick(page);
     await expect(root).toHaveAttribute("data-at","0.5");
+    // Sample the same parts of the handoff even when the rail is shorter
+    // or a line wraps. The sentence enters at the lower edge, and the
+    // interval ends when the final statement reaches the reading line.
+    const span=await root.evaluate(el=>{
+      const top=el.querySelector("#square .cue")!.getBoundingClientRect().top;
+      const rect=el.querySelector("#whole")!.getBoundingClientRect(),style=getComputedStyle(el);
+      return rect.top+rect.height/2-top+parseFloat(style.getPropertyValue("--stage-bottom"))-
+        parseFloat(style.getPropertyValue("--reading-line"));
+    });
     const pass=async(px:number)=>{
       await root.evaluate((el,dy)=>{
         const edge=parseFloat(getComputedStyle(el).getPropertyValue("--stage-bottom"));
@@ -72,20 +124,20 @@ test("continuous rail starts at the lower edge, leads the sentence and reverses 
       }));
     };
     expect(await pass(-4)).toEqual([{text:1,rail:1},{text:0,rail:0}]);
-    const early=await pass(9);
+    const early=await pass(span*.015);
     expect(early[1]!.rail).toBeGreaterThan(0);
     expect(early[1]!.text).toBe(0);
-    const half=await pass(45);
+    const half=await pass(span*.08);
     for(const key of ["rail","text"] as const){
       expect(half[0]![key]+half[1]![key]).toBeCloseTo(1,5);
       expect(half[1]![key]).toBeGreaterThan(0);
       expect(half[0]![key]).toBeGreaterThan(0);
     }
     await page.screenshot({path:info.outputPath("flow-exchange-"+width+".png")});
-    expect(await pass(125)).toEqual([{text:0,rail:0},{text:1,rail:1}]);
+    expect(await pass(span*.21)).toEqual([{text:0,rail:0},{text:1,rail:1}]);
     await expect(root).toHaveAttribute("data-at","0.5");
-    expect(await pass(45)).toEqual(half);
-    expect(await pass(9)).toEqual(early);
+    expect(await pass(span*.08)).toEqual(half);
+    expect(await pass(span*.015)).toEqual(early);
   }
 });
 

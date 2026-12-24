@@ -1,6 +1,6 @@
 import {projectKpTutorialRebasedCorridor} from "../../../tutorial/kp-tutorial-motion.ts";
 import {orders} from "../course/composition.ts";
-import {holds,smooth,stageAt,type Span} from "./corridor.ts";
+import {holds,movingAt,smooth,stageAt,type Span} from "./corridor.ts";
 import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {LayoutGap} from "../layout-values.ts";
@@ -19,7 +19,7 @@ function readingHold(g:Geometry,i:number,opening:boolean,fraction:number,inverse
   const s=g.spans[i]!;
   if(s.crossing!=="flow"||fraction<=0||fraction>=1)return clamp(fraction);
   const [first,second]=g.spans;
-  const speed=(s.finish-s.begin)*s.length/operation[i]!;
+  const speed=s.edgeRate*(s.finish-s.begin)*s.length/operation[i]!;
   const through=Math.min((1-first!.finish)*first!.length/landMs,second!.begin*second!.length/leadMs);
   const average=opening?s.begin*s.length/leadMs:(1-s.finish)*s.length/landMs;
   const start=(opening?(i===0?0:through):speed)/average;
@@ -42,7 +42,7 @@ export function atTime(g:Geometry,ms:number):Position{
   const p=clamp((local-leadMs)/active);
   const travel=local<=leadMs?s.begin*readingHold(g,move,true,local/leadMs):
     local>=leadMs+active?s.finish+(1-s.finish)*readingHold(g,move,false,(local-leadMs-active)/landMs):
-    s.begin+p*(s.finish-s.begin);
+    movingAt(s,p);
   return {move,travel,progress:p};
 }
 
@@ -106,5 +106,5 @@ export function fromLink(url:URL,move:number,s:Span):Position|undefined{
     if(i<0||!part||!fraction.trim()||!(t>=0&&t<=1))return undefined;
     return {move,travel:part.a+(part.b-part.a)*t};
   }
-  return {move,travel:s.begin+(s.finish-s.begin)*progress,progress};
+  return {move,travel:movingAt(s,progress),progress};
 }
