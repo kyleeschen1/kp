@@ -234,7 +234,8 @@
     {
       "id": "pressure",
       "title": "Find the cost of scale",
-      "status": "planned"
+      "summary": "Review course.html?view=pressure&size=16&scope=row&at=500. Switch between one cell, a row and the entire table. Read the same derivative at each stop.",
+      "status": "complete"
     },
     {
       "id": "handoff",

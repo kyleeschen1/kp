@@ -899,11 +899,39 @@
       "scope": "compiled",
       "checkedAt": "2026-12-24T08:05:19.086Z",
       "notes": "4 passed. Four complete sources agreed on every sample. Compared 42 browser states with checked authoring, solver and TeX dependencies blocked during prepared replay. Unfiltered binary64 was 41500 gzip bytes. Lossless word differencing and byte grouping preserved every sample and reduced this to 27602 versus 36347 for the live route across the same steps. No deployment or general file importer."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"move a row of powers|built power table|reverse a reference pair|a second teacher|follow both factors|two origins\"",
+      "status": "failed",
+      "scope": "pressure",
+      "checkedAt": "2026-12-24T08:09:54.727Z",
+      "notes": "A seek to the end and back preserved all coordinates but reordered the first transform relative to other attributes. Give all transient transforms one writer and require identical SVG serialization on reversal."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "pressure",
+      "checkedAt": "2026-12-24T08:10:33.130Z",
+      "notes": "161 passed. Verified all 256 symbolic derivatives. Chromium 149 retained 2528 glyphs with 8, 151 or 2528 changing and zero changes outside scope. No guarded geometry reads. Median handlers 0.1, 0.3 and 2.7 ms. Maximum observed frame interval 33.5 ms. Browser still laid out and painted. Table route 173037 gzip bytes. Identical SVG on reversal after unifying first placement with replay."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "pressure",
+      "checkedAt": "2026-12-24T08:10:34.042Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"move a row of powers|built power table|reverse a reference pair|a second teacher|follow both factors|two origins\"",
+      "status": "passed",
+      "scope": "pressure",
+      "checkedAt": "2026-12-24T08:10:34.596Z",
+      "notes": "5 passed. Verified all 256 symbolic derivatives. Chromium 149 retained 2528 glyphs with 8, 151 or 2528 changing and zero changes outside scope. No guarded geometry reads. Median handlers 0.1, 0.3 and 2.7 ms. Maximum observed frame interval 33.5 ms. Browser still laid out and painted. Table route 173037 gzip bytes. Identical SVG on reversal after unifying first placement with replay."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "compiled. Review compiled.html?step=solution&at=98. Keep the time fixed and choose pages 2, 3 and 7. Open the interactive reading at the same instant."
+    "summary": "pressure. Review course.html?view=pressure&size=16&scope=row&at=500. Switch between one cell, a row and the entire table. Read the same derivative at each stop."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

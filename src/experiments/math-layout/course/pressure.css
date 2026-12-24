@@ -1,0 +1,25 @@
+.power-grid .controls {gap:10px 20px}
+.power-grid a {font-size:var(--label)}
+.power-grid #time {margin-top:16px}
+.power-grid .chosen {margin-block:18px;min-height:3.2em}
+.power-grid #point {font-weight:550}
+.power-grid #reason {flex:1 1 26em}
+.power-grid #powers {max-height:min(60vh,580px);overflow:auto;overscroll-behavior:contain}
+.power-grid table {width:100%;border-spacing:0}
+.power-grid td,.power-grid th {padding:0;border-bottom:1px solid var(--rule)}
+.power-grid th {font-size:var(--label);white-space:nowrap;font-weight:500;color:var(--muted);padding:10px 12px}
+.power-grid thead th {position:sticky;top:0;z-index:2;background:var(--surface)}
+.power-grid th:first-child {position:sticky;left:0;background:var(--surface);z-index:1}
+.power-grid thead th:first-child {z-index:3}
+.power-grid td button {border:0;background:transparent;border-radius:0;display:grid;place-items:center;font-size:1.16rem;min-height:3em;width:100%;padding:6px}
+.power-grid td button:focus-visible {outline-offset:-3px}
+.power-grid td button svg {max-width:none;overflow:visible}
+.power-grid td button:not(.moves) path {color:var(--muted)}
+.power-grid td button[aria-pressed=true] {background:var(--warm)}
+.power-grid .accessible {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.power-grid #powers+p,.power-grid .foot,.power-grid details p {margin-top:12px}
+@media(max-width:650px){
+  .power-grid .chosen {min-height:6em}
+  .power-grid th {padding:8px}
+  .power-grid td button {font-size:1.1rem}
+}
