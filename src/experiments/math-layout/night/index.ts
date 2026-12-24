@@ -32,6 +32,9 @@ const studies: readonly Study[] = [
   { id: "missing-factor", group: "Practice · A missing term", title: "What belongs in the blank?",
     question: "Complete the identity for all real values. Explain where each letter in your answer comes from.",
     open: () => import("./missing-factor.ts") },
+  { id: "root-growth", group: "Case 02 · Indexed radical", title: "Can the root grow in one piece?",
+    question: "Follow the corner where the stem meets the roof. First widen the expression, then make it taller. Each stop is a different expression.",
+    open: () => import("./root-growth.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

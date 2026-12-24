@@ -1,0 +1,17 @@
+.radicals .switches { gap:12px 28px; margin-bottom:19px; }
+.radicals .switches label { display:flex; gap:6px; align-items:center; cursor:pointer; }
+.radicals .switches input { width:17px; height:17px; }
+.radicals #radical { height:245px; display:grid; place-items:center; font-size:clamp(44px,5.3vw,68px); }
+.radicals #radical svg { max-width:100%; height:auto !important; }
+.radicals #measurement { text-align:center; font-size:13px; }
+.radicals #fixed { margin-top:14px; }
+.radicals #fixed>div { display:grid; grid-template-columns:1fr 2fr 1fr; gap:10px;
+  align-items:center; text-align:center; min-height:84px; padding:10px 0; }
+.radicals #fixed>div+div { border-top:1px solid var(--rule); }
+.radicals #fixed [role=img] { font-size:31px; }
+.radicals #fixed .current { background:var(--tint); border-radius:5px; }
+.radicals #mode { min-height:5em; }
+@media(max-width:520px) {
+  .radicals #radical { height:176px; }
+  .radicals #fixed [role=img] { font-size:24px; }
+}

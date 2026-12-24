@@ -340,11 +340,60 @@
       "scope": "missing-factor",
       "checkedAt": "2026-12-24T03:14:52.407Z",
       "notes": "16 passed. One revision supplies the cloze, rule, origins, coincidence at a=1, and witness yielding 14 versus 10. Checked stale targets, negative cases, disclosure in DOM and accessible text, preservation of the typed response, and return to the real occurrence. Combined Chromium pass includes all eight priority items and the original sheet."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "integration",
+      "checkedAt": "2026-12-24T03:16:03.698Z",
+      "notes": "After the eight priority lab studies, combined repository check passed."
+    },
+    {
+      "command": "npm run build:bundle",
+      "status": "passed",
+      "scope": "integration",
+      "checkedAt": "2026-12-24T03:16:04.687Z",
+      "notes": "After the eight priority lab studies, combined repository check passed. Vite still warns about large application chunks."
+    },
+    {
+      "command": "npm test",
+      "status": "passed",
+      "scope": "integration",
+      "checkedAt": "2026-12-24T03:18:17.539Z",
+      "notes": "Reran the full repository suite after regenerating the equation inventory and completing all eight primary studies. All 7473 tests passed. No skipped tests."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"a growing root\"",
+      "status": "failed",
+      "scope": "root-growth",
+      "checkedAt": "2026-12-24T03:18:49.278Z",
+      "notes": "The mutation test omitted the accessible stage label. Assert the full set of wrapper writes and distinguish path data from transforms."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "root-growth",
+      "checkedAt": "2026-12-24T03:20:06.459Z",
+      "notes": "25 passed. Tested native placements and continuous corner and index clearance across 1001 samples per indexed expression. Opening the fraction waits on descender clearance. Chromium observed transforms, visibility and accessible label writes, with path data changes only when opted in. Inspected normal and narrow views, reversal, both reference engines, both indexed and unindexed roots and disposal."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "root-growth",
+      "checkedAt": "2026-12-24T03:20:07.389Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"a growing root\"",
+      "status": "passed",
+      "scope": "root-growth",
+      "checkedAt": "2026-12-24T03:20:07.983Z",
+      "notes": "1 passed. Tested native placements and continuous corner and index clearance across 1001 samples per indexed expression. Opening the fraction waits on descender clearance. Chromium observed transforms, visibility and accessible label writes, with path data changes only when opted in. Inspected normal and narrow views, reversal, both reference engines, both indexed and unindexed roots and disposal."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "missing-factor. Review night.html?view=missing-factor. Explain the missing term before revealing. Follow its link into the same revision at the distributed endpoint. This exercise is a local self-check."
+    "summary": "root-growth. Review night.html?view=root-growth&at=880. Compare joined pieces against Redraw the hook at the same sample and judge the custom stroke beside the discrete fixed glyphs. No font or original case replacement."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
