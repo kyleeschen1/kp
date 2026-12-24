@@ -70,6 +70,9 @@ const studies: readonly Study[] = [
   { id: "depth-box", group: "Linear algebra · Depth", title: "Where does this zero belong?",
     question: "Choose one product in the stack. Find it in a flat layer and in the sum that produces a single entry of AB.",
     open: () => import("./depth-box.ts") },
+  { id: "impulse", group: "Mechanics · One event, four readings", title: "What happens after the first second?",
+    question: "A body of constant mass starts at rest. Read the shaded area, then switch from horizontal momentum to both directions without changing time.",
+    open: () => import("./impulse.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

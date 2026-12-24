@@ -1,0 +1,26 @@
+.impulse .set-up{justify-content:space-evenly;margin-bottom:26px;}
+.impulse .controls label{cursor:pointer;font-size:14px;}
+.impulse .pairing {text-align:center;}
+.impulse figure svg{display:block;width:min(100%,425px);margin:12px auto 2px;}
+.impulse figure text{fill:var(--muted);font:16px system-ui;text-anchor:middle;}
+.impulse .x{color:var(--teal);}
+.impulse .y{color:var(--accent);}
+.impulse .note span{margin-inline:6px;font-weight:650;}
+.impulse .grid,.impulse .axis{stroke:var(--rule);}
+.impulse .axis{stroke:var(--muted);stroke-width:1.4;fill:none;}
+.impulse .head{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:4 4;}
+.impulse rect{fill:var(--tint);stroke:var(--surface);}
+.impulse rect.y{fill:var(--warm);}
+.impulse .step,.impulse .line-force{stroke:currentColor;fill:none;stroke-width:4;}
+.impulse .step{stroke-dasharray:6 4;stroke-width:3;}
+.impulse .result{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;}
+.impulse :is(.arrowhead,circle){fill:var(--ink);}
+.impulse #value{font:22px Georgia,serif;}
+.impulse .sum{text-align:center;}
+.impulse .sum math{font-size:24px;min-height:62px;}
+.impulse .sum p:first-of-type{font:clamp(19px,2.2vw,26px) Georgia,serif;margin:12px 0;}
+.impulse #require{margin-top:7px;}
+@media(max-width:440px){
+  .impulse .controls button{padding:7px 10px;}
+  .impulse .set-up{justify-content:center;}
+}

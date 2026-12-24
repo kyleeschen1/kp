@@ -168,7 +168,8 @@
     {
       "id": "impulse",
       "title": "Read an impulse with four prerequisite choices",
-      "status": "planned"
+      "summary": "Review night.html?view=impulse&at=1000. Switch to Both components, Subdivide, then Integrate. Judge whether the unchanged horizontal reading and different prerequisite are clear.",
+      "status": "complete"
     },
     {
       "id": "spectrum",

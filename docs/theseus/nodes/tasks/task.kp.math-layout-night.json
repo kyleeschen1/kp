@@ -816,11 +816,32 @@
       "scope": "depth-box",
       "checkedAt": "2026-12-24T04:12:14.668Z",
       "notes": "23 passed. All eighteen products reuse the real pair objects. Separate camera contexts keep label interiors clear of the shelves. Actual hit targets, sampled raster, keyboard, motion, reduced motion and resize passed. Worst projected center error under 0.001 CSS px at the tested angles. No WebGL required."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "impulse",
+      "checkedAt": "2026-12-24T04:14:49.624Z",
+      "notes": "48 passed. Original two net-force intervals, fixed mass and initial rest. The x projection omits the unobserved component, independent of the choice of calculus. Matched t = 1 and 3, subdivisions, switches, zero arrow, phone, reverse, keyboard and disposal."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "impulse",
+      "checkedAt": "2026-12-24T04:14:50.462Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"one impulse has\"",
+      "status": "passed",
+      "scope": "impulse",
+      "checkedAt": "2026-12-24T04:14:51.029Z",
+      "notes": "1 passed. Original two net-force intervals, fixed mass and initial rest. The x projection omits the unobserved component, independent of the choice of calculus. Matched t = 1 and 3, subdivisions, switches, zero arrow, phone, reverse, keyboard and disposal."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "depth-box. Review night.html?view=depth-box&at=1000. Follow T232 in the layer, dot and stack, then choose another circle. Judge whether depth helps over the adjacent flat view."
+    "summary": "impulse. Review night.html?view=impulse&at=1000. Switch to Both components, Subdivide, then Integrate. Judge whether the unchanged horizontal reading and different prerequisite are clear."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"
