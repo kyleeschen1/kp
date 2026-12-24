@@ -1,0 +1,31 @@
+.layer-study .panel {margin-top:1rem;padding-block:1rem}
+.layer-study .modes label {margin-left:auto}
+.layer-study .scope-note {margin:.75rem 0}
+.layer-study .scenes {text-align:center;gap:1rem}
+.layer-study .single {display:block}
+.layer-study .sample {min-width:0}
+.layer-study .sample p {max-width:50ch;margin:auto;text-wrap:balance}
+.layer-study .study-math {font-size:1.375rem}
+.layer-study .flat-copy svg path {cursor:pointer;pointer-events:bounding-box}
+.layer-study .camera {position:relative;margin:auto;font-size:min(2.4rem,9.6vw);transform-style:preserve-3d}
+.layer-study .depth-layer,.layer-study .edges {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.layer-study .depth-layer rect {pointer-events:all;cursor:pointer}
+.layer-study .depth-layer svg {display:block}
+.layer-study .edges {stroke:var(--axis);stroke-width:.025;stroke-dasharray:.08 .07;transform:translateZ(-6em)}
+.layer-study [data-family=red] {color:var(--accent)}
+.layer-study [data-family=blue] {color:var(--relation);stroke:currentColor;stroke-width:15}
+.layer-study .turn,.layer-study .turn label {display:flex;align-items:center;justify-content:center;gap:1rem}
+.layer-study .turn {margin:.5rem 0}
+.layer-study .turn label {max-width:60%;width:20rem}
+.layer-study .obstruction {text-align:center;min-height:1.55em;margin-top:.75rem;color:var(--accent)}
+@media (max-width:820px){
+  .layer-study .modes label {margin-left:0}
+  .layer-study .camera {font-size:min(1.85rem,9vw)}
+  .layer-study .scenes:not(.single) .sample {display:grid;grid-template-columns:40% 60%;align-items:center}
+  .layer-study .scenes:not(.single) .camera {grid-column:2;grid-row:1/3;font-size:min(1.8rem,6.2vw)}
+  .layer-study .sample p {grid-column:1/-1}
+  .layer-study .scenes:not(.single) .study-math {font-size:1.2rem;padding:.3rem}
+  .layer-study .scenes:not(.single) h3 {align-self:end}
+  .layer-study .scenes.rest .sample {grid-template-columns:100%}
+}
+@media (forced-colors:active){.layer-study [data-family=red],.layer-study [data-family=blue] {fill:Highlight}}

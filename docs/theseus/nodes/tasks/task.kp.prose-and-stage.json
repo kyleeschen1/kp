@@ -465,11 +465,46 @@
       "scope": "tug",
       "checkedAt": "2026-12-24T12:00:18.886Z",
       "notes": "Index focus reaches the declared uses and concrete descendants plus one verbal reading. The two 2s in a_22 resolve independently. Single lift, pull and still outline preserve a separate problem. Verified keyboard, drag, cancellation, fixed targets, reduced motion and exact rewind. Combined lift stays clear of the sum."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "depth",
+      "checkedAt": "2026-12-24T12:05:24.764Z",
+      "notes": "The term clears the exponent at the endpoint. Added the actual intermediate occlusion and recovery."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "depth",
+      "checkedAt": "2026-12-24T12:05:25.661Z",
+      "notes": "Removed redundant roof branch after redirecting the attachment to the bar."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'scope planes'",
+      "status": "passed",
+      "scope": "depth",
+      "checkedAt": "2026-12-24T12:05:26.218Z",
+      "notes": "Compared the square of a sum with the sum of squares and a nested root using CSS planes. Every mark has one layer. Only the selected base lifts. Optional index and addition links leave the pose intact. Projected wires align within 1px desktop and phone. Extreme turns can occlude marks during transit, with a warning and a permanent flat reading. Reduced motion stays flat."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "depth",
+      "checkedAt": "2026-12-24T12:05:26.788Z",
+      "notes": "Compared the square of a sum with the sum of squares and a nested root using CSS planes. Every mark has one layer. Only the selected base lifts. Optional index and addition links leave the pose intact. Projected wires align within 1px desktop and phone. Extreme turns can occlude marks during transit, with a warning and a permanent flat reading. Reduced motion stays flat."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "depth",
+      "checkedAt": "2026-12-24T12:05:27.350Z",
+      "notes": "Compared the square of a sum with the sum of squares and a nested root using CSS planes. Every mark has one layer. Only the selected base lifts. Optional index and addition links leave the pose intact. Projected wires align within 1px desktop and phone. Extreme turns can occlude marks during transit, with a warning and a permanent flat reading. Reduced motion stays flat."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Index focus reaches the declared uses and concrete descendants plus one verbal reading. The two 2s in a_22 resolve independently. Single lift, pull and still outline preserve a separate problem. Verified keyboard, drag, cancellation, fixed targets, reduced motion and exact rewind. Combined lift stays clear of the sum."
+    "summary": "Compared the square of a sum with the sum of squares and a nested root using CSS planes. Every mark has one layer. Only the selected base lifts. Optional index and addition links leave the pose intact. Projected wires align within 1px desktop and phone. Extreme turns can occlude marks during transit, with a warning and a permanent flat reading. Reduced motion stays flat."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

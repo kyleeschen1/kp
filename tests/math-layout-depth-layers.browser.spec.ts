@@ -1,0 +1,50 @@
+import {expect,test} from "@playwright/test";
+import {capture,lesson,scrub} from "./math-layout-course.ts";
+test("scope planes keep wires attached and distinguish the two bases through return and occlusion",async({page},info)=>{
+  const root=await lesson(page,"depth&at=870",1220,true);
+  const lifts=()=>root.locator("section:not([hidden]) .depth-layer").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("style")));
+  const wires=async()=>{
+    const gaps=await root.locator(".sample:visible .edges line:visible").evaluateAll(lines=>lines.flatMap(node=>{
+      const line=node as SVGLineElement;
+      const k=[...line.parentElement!.children].indexOf(line);
+      return [1,2].map(n=>{
+        const pin=line.closest(".camera")!.querySelector(`[data-attach="${k}-${n}"]`)!.getBoundingClientRect();
+        const end=new DOMPoint(Number(line.getAttribute("x"+n)),Number(line.getAttribute("y"+n))).matrixTransform(line.getScreenCTM()!);
+        return Math.hypot(end.x-pin.x-pin.width/2,end.y-pin.y-pin.height/2);
+      });
+    }));
+    expect(gaps.length).toBeGreaterThan(1);
+    expect(Math.max(...gaps)).toBeLessThan(1);
+  };
+  await wires();
+  const pose=await lifts();
+  await capture(page,info,"depth-sums");
+  await root.getByText("Sum the squares",{exact:true}).click();
+  await root.locator(".modes input").check();
+  await expect(root.locator('[data-example=inside] .camera [data-family=blue]')).toHaveCount(2);
+  await expect(root.locator('[data-example=inside] [data-plane=sum]')).toHaveAttribute("data-depth","0");
+  await expect(root.locator('[data-example=inside] [data-plane=item]')).not.toHaveAttribute("data-depth","0");
+  await scrub(page,1000,".timeline input");
+  await wires();
+  await scrub(page,0,".timeline input");
+  await root.getByText("Square the sum",{exact:true}).click();
+  await scrub(page,870,".timeline input");
+  expect(await lifts()).toEqual(pose);
+  await root.getByText("Inside a radical").click();
+  const before=await lifts();
+  await root.getByText("Numerator",{exact:true}).click();
+  expect(await lifts()).toEqual(before);
+  await wires();
+  await capture(page,info,"depth-root",390);
+  await wires();
+  await scrub(page,42,".turn input");
+  await expect(root.locator(".obstruction")).toContainText("overlap");
+  await root.getByText("Reset angle").click();
+  await expect(root.locator(".obstruction")).toBeEmpty();
+  await root.getByText("Flat",{exact:true}).click();
+  await expect(root.locator(".camera:visible")).toHaveCount(0);
+  await root.getByText("Separate layers").click();
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(root.locator(".camera:visible")).toHaveCount(0);
+  await expect(root.locator(".flat-copy:visible math")).toHaveCount(1);
+});

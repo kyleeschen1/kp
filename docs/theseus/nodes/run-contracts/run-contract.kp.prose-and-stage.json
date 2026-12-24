@@ -126,7 +126,8 @@
     {
       "id": "depth",
       "title": "Inspect semantic depth",
-      "status": "planned"
+      "summary": "Compared the square of a sum with the sum of squares and a nested root using CSS planes. Every mark has one layer. Only the selected base lifts. Optional index and addition links leave the pose intact. Projected wires align within 1px desktop and phone. Extreme turns can occlude marks during transit, with a warning and a permanent flat reading. Reduced motion stays flat.",
+      "status": "complete"
     },
     {
       "id": "return",

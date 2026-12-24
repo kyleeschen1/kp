@@ -21,5 +21,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./optical.ts")},
   {id:"tug",area:"Following a symbol",title:"Which 2 belongs to which index?",
     question:"Pick an index. In the middle term the two digits look identical. Only one of them changes as you move along the row.",
-    open:()=>import("./tug.ts")}
+    open:()=>import("./tug.ts")},
+  {id:"depth",area:"Following a symbol",title:"What gets squared?",
+    question:"Choose a 2. Follow the base of that power as it lifts. Turn the layers or read the same structure flat.",
+    open:()=>import("./depth.ts")}
 ];
