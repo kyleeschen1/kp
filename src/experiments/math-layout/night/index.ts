@@ -29,6 +29,9 @@ const studies: readonly Study[] = [
   { id: "ask-here", group: "Reading notation", title: "Ask about this letter",
     question: "Play the step or move to Distribute. Select either a, follow it back to the grouped expression, then press Escape twice.",
     open: () => import("./ask-here.ts") },
+  { id: "missing-factor", group: "Practice · A missing term", title: "What belongs in the blank?",
+    question: "Complete the identity for all real values. Explain where each letter in your answer comes from.",
+    open: () => import("./missing-factor.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

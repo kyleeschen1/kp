@@ -84,7 +84,8 @@
     {
       "id": "missing-factor",
       "title": "One checked step for a reference and a practice card",
-      "status": "planned"
+      "summary": "Review night.html?view=missing-factor. Explain the missing term before revealing. Follow its link into the same revision at the distributed endpoint. This exercise is a local self-check.",
+      "status": "complete"
     },
     {
       "id": "root-growth",
