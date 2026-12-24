@@ -9,7 +9,7 @@ export type Written = Name | Calculus | Span & (
   | { kind: "number"; literal: string }
   | { kind: "negate"; body: Written }
   | { kind: "group"; fence: "sized" | "round" | "braces"; body: Written }
-  | { kind: "call"; name: "sin" | "cos" | "ln"; argument: Written }
+  | { kind: "call"; name: "sin" | "cos" | "ln" | "det"; argument: Written }
   | { kind: "pair"; op: "+" | "-" | "*" | "/" | "=" | "adjacent"; left: Written; right: Written }
   | { kind: "fraction"; numerator: Written; denominator: Written }
   | { kind: "root"; body: Written; index?: Written }
@@ -178,7 +178,7 @@ class Reader {
         const index = this.at("[") ? this.delimited("[", "]") : undefined;
         return { kind: "root", ...(index ? { index } : {}), body: this.delimited("{", "}"), start, end: this.end };
       }
-      case "sin": case "cos": case "ln": {
+      case "sin": case "cos": case "ln": case "det": {
         const argument = this.at("(") || this.at("{") || this.at("\\left") ? this.primary() : this.expression(3);
         return { kind: "call", name: token.value, argument, start, end: this.end };
       }

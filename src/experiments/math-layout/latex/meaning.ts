@@ -2,13 +2,13 @@ import { constant, variable, type MathExpression } from "../../../math/expressio
 import { LatexParseError } from "../../../math/latex-parser.ts";
 import { LatexTokenError } from "../../../math/latex-tokenizer.ts";
 import { createKpScalarExpression, createKpScalarParameter, createKpTypedEquation, createKpTypedMatrixFromRows,
-  type KpMathProvenance, type KpScalarValue } from "../../../math/typed-semantic-math.ts";
+  type KpMathProvenance, type KpScalarValue, type KpTypedFunction, type KpTypedMatrix } from "../../../math/typed-semantic-math.ts";
 import { occurrences,operations } from "./projection.ts";
 import { readWritten, type Span, type Written } from "./written.ts";
 
 export type Declaration = {
   role: string;
-  value: KpScalarValue | { kind: "unary"; name: "sin" | "cos" };
+  value: KpScalarValue | KpTypedMatrix | KpTypedFunction | { kind: "unary"; name: "sin" | "cos" };
 };
 export type Vocabulary = ReadonlyMap<string, Declaration>;
 export const lesson: Vocabulary = new Map([
@@ -40,6 +40,8 @@ function scalar(w: Written, names: Vocabulary): MathExpression {
     case "name": {
       const ref = names.get(w.name);
       if (!ref) return variable(w.name);
+      if (ref.value.kind === "typed-matrix") throw new Missing(w,"Matrix retained with its shape.");
+      if (ref.value.kind === "typed-function") throw new Missing(w,"Declared function retained symbolically.");
       if (ref.value.kind === "unary") throw new Missing(w, "Supply the function argument.");
       return ref.value.expression;
     }
@@ -50,6 +52,7 @@ function scalar(w: Written, names: Vocabulary): MathExpression {
     case "group": return lower(w.body);
     case "negate": return { kind: "negate", value: lower(w.body) };
     case "call":
+      if (w.name === "det") throw new Missing(w,"A determinant needs a square matrix.");
       if (w.name === "ln") throw new Missing(w, "Natural logarithms are symbolic here.");
       return { kind: w.name, value: lower(w.argument) };
     case "pair": {

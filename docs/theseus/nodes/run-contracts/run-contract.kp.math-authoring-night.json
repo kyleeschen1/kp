@@ -150,7 +150,8 @@
     {
       "id": "notation",
       "title": "Resolve meaning with declarations",
-      "status": "planned"
+      "summary": "Read f(x)^2 both ways from one input. Resolve known objects and reject a matrix mismatch at its operand.",
+      "status": "complete"
     },
     {
       "id": "macros",

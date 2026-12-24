@@ -23,7 +23,7 @@ export type Notation =
   | { space: "thin" }
   | { upright:"d" }
   | { namedOperator:"lim"; lower:Notation }
-  | { fn: "sin" | "cos" | "ln" | "arctan" | "exp" }
+  | { fn: "sin" | "cos" | "ln" | "det" | "arctan" | "exp" }
   | { matrix: Notation[][] };
 
 const row = (...parts: Notation[]): Notation => ({ row: parts });

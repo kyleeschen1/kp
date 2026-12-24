@@ -507,11 +507,32 @@
       "scope": "calculus",
       "checkedAt": "2026-12-24T07:01:47.883Z",
       "notes": "11 passed. Checked nested scopes, source span links, one-sided approaches, ordered partial and ordinary derivatives, order conflicts and typed repairs. Thin-space syntax is limited to notation mode. Existing scalar reader checks passed. Objects describe operations and do not promise evaluation."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "notation",
+      "checkedAt": "2026-12-24T07:06:03.344Z",
+      "notes": "Depth pressure at 24 nested calls hit the existing 40 expression-frame reader limit. Assert the located refusal as well as shared branches at the supported boundary of 19 calls."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "notation",
+      "checkedAt": "2026-12-24T07:06:18.744Z",
+      "notes": "127 passed. Nested ambiguity preserves shared nodes and the 40-frame bound. Matrix product, determinant, transpose, power, inverse assumption and 1 by 1 distinction checked. Symbolic shape checking does not evaluate a matrix inverse."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "notation",
+      "checkedAt": "2026-12-24T07:06:19.522Z",
+      "notes": "Scoped TypeScript clean."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "calculus. Inspect readFormula and projectMath with the nested equal-name case in tests/math-layout-calculus.test.ts. Only the integrand binds the definite integration variable. An antiderivative preserves dependence."
+    "summary": "notation. Read f(x)^2 both ways from one input. Resolve known objects and reject a matrix mismatch at its operand."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"
