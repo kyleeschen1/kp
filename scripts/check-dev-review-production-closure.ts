@@ -11,6 +11,7 @@ const forbidden = [
   "data-kp-dev-review-shell",
   "kp-exact-review-sheet",
   "data-kp-dev-toolbar",
+  ".kp-dev-toolbar__",
   "Development tools",
   "kp.dev-toolbar.v1",
   "kp.dev-toolbar.pages",

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import test from "node:test";
 
 import {
@@ -10,6 +12,15 @@ import {
 } from "./vite-production-development-erasure.ts";
 
 const root = "/workspace/kp";
+
+test("reader styles leave the development toolbar and its pages menu to the development stylesheet", () => {
+  const reader = "src/reader";
+  for (const name of readdirSync(reader, { recursive: true })) {
+    if (typeof name !== "string" || !name.endsWith(".css")) continue;
+    const source = readFileSync(join(reader, name), "utf8");
+    assert.doesNotMatch(source, /data-kp-dev-toolbar|\.kp-dev-toolbar__/u, name);
+  }
+});
 
 test("production development policy is immutable and explicit", () => {
   assert.ok(Object.isFrozen(kpProductionDevelopmentPathPrefixes));

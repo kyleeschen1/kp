@@ -30,6 +30,16 @@ export async function checkFractionalRisingPassages(page: Page, baseUrl: string,
     assert.equal(await page.locator('.kp-caption-pin [data-kp-reader-motion-preference]').count(), 0);
     assert.equal(await page.locator('.kp-reader-masthead [data-kp-reader-motion-preference]').count(), 1);
     await page.locator('.kp-rising-navigation > summary').click();
+    const toolbar = page.locator('.kp-reader-options [data-kp-dev-toolbar]');
+    const position = await toolbar.evaluate(element => {
+      const menu = element.querySelector('.kp-dev-toolbar__pages > nav');
+      return {
+        toolbar: getComputedStyle(element).position,
+        pages: menu ? getComputedStyle(menu).position : null
+      };
+    });
+    assert.deepEqual(position, { toolbar: 'static', pages: 'static' },
+      'Both development controls stay in the reader options flow');
     await page.getByRole('combobox', { name: 'Motion preference' }).selectOption('reduced');
     await settle(page);
     assert.equal(await page.locator('body').getAttribute('data-kp-reader-motion-preference'), 'reduced');

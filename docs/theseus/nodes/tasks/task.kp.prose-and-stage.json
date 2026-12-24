@@ -1004,6 +1004,76 @@
       "scope": "transfer-test",
       "checkedAt": "2026-12-24T14:00:05.570Z",
       "notes": "Change only input and assumed squaring to regenerate a signed worked article, motion, domain checks, links, trace and practice. Both prebuilt articles work without JS. 20 readings × 3001 numeric slider positions have no distinct-role ink bounds contact. 236 lab tests, math types and 21 Chromium examples passed. Added explicit signed role movement and a 2.4 s multiplication step once. No per-edit layout or timing change. See docs/project/reviews/2026-12-24-changing-the-example.md for costs and domain limits."
+    },
+    {
+      "command": "npm run check:dev-review-production",
+      "status": "failed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:11:50.398Z",
+      "notes": "Existing fractional-rising-passages.css shipped development toolbar and menu selectors. The application build had 57449 bytes of fractional CSS and the toolbar marker failed the normal production scan."
+    },
+    {
+      "command": "npm run test:production-development-erasure",
+      "status": "failed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:11:55.132Z",
+      "notes": "Reproduced the misplaced development selectors with a reader stylesheet ownership test before moving them."
+    },
+    {
+      "command": "npm run test:production-development-erasure",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:11:57.435Z",
+      "notes": "All ten ownership and erasure checks passed after moving the exact rules to the development toolbar stylesheet."
+    },
+    {
+      "command": "npm run test:dev-toolbar",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:14:07.959Z",
+      "notes": "31 toolbar controls and route checks passed."
+    },
+    {
+      "command": "npm run visual:fractional-linear-equation -- --rising --base-url=http://localhost:8000",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:14:08.880Z",
+      "notes": "Original and repaired desktop 1280 and phone 390 Options captures have identical bytes. In-flow position, opening review, focus return, reversal, document and static/print behavior passed on the canonical fractional reader."
+    },
+    {
+      "command": "npm run build:bundle",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:14:09.559Z",
+      "notes": "Production build passed. The fractional CSS is 56900 bytes after removing the 549 bytes of development-only styling. Existing Vite chunk warning retained."
+    },
+    {
+      "command": "npm run check:reader-production",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:14:10.271Z",
+      "notes": "12 manifest routes passed."
+    },
+    {
+      "command": "npm run check:dev-review-production",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:14:10.930Z",
+      "notes": "616 files and 13 forbidden markers passed, including the toolbar pages selector."
+    },
+    {
+      "command": "npm run check:native-katex-compositor-conformance-production",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:14:11.714Z",
+      "notes": "9 native compositor test markers excluded."
+    },
+    {
+      "command": "npm run check:reader-budgets",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:14:12.528Z",
+      "notes": "All existing reader route budgets passed with unchanged ceilings."
     }
   ],
   "progress": {
