@@ -180,7 +180,8 @@
     {
       "id": "use",
       "title": "SVG sharing with retained control",
-      "status": "planned"
+      "summary": "Compared paths, per-glyph references and complete symbols with local colors, crops, optical forms, point/keyboard selection and a fixed copy. The built 64-scene trace measured 10,048 vs 157 SVG writes across five seeks. Three runs, 110.6–114.7 vs 51.6–75.1 ms per 120 jumps, no frame-rate win. Keep independent paths for the lens. Recorded tradeoffs and paint costs in the sharing review.",
+      "status": "complete"
     },
     {
       "id": "reuse",

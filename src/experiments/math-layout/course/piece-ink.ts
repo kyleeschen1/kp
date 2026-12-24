@@ -4,7 +4,9 @@ import { svg } from "../night/dom.ts";
 import type { pieceTracks } from "./piece-tracks.ts";
 
 type Plan=ReturnType<typeof pieceTracks>;
-type Slot={path:SVGPathElement;k:number;ky:number;seen:number;shown?:boolean;transform:string;opacity:string};
+type InkNode=SVGPathElement|SVGUseElement;
+type Material=NonNullable<ReturnType<Plan["material"]["get"]>>;
+type Slot={path:InkNode;k:number;ky:number;seen:number;shown?:boolean;transform:string;opacity:string};
 
 // Each entry has its own namespace. Geometry comes from the settled
 // endpoints. Neither a repeated seek nor a change to another cell should
@@ -25,7 +27,7 @@ export function poseInk(ink:HTMLElement,plan:Plan,attention:readonly string[],pr
   const {width,rise,depth}=plan;
   const surface=svg(ink,"svg",{viewBox:`${-width/2} ${-rise} ${width} ${rise+depth}`,"aria-hidden":"true"});
   surface.style.width=width+"em";
-  const paths=new Map<string,Slot>([...plan.material].map(([key,{part,mark}])=>{
+  return bindPoses(plan.material,(key,{part,mark})=>{
     const path=paintMark(surface,mark.kind==="glyph"?mark:{...mark,width:1});
     // The still-image helper places ink at its source. Discard that
     // placement before the clock takes over, including on its first frame.
@@ -33,6 +35,15 @@ export function poseInk(ink:HTMLElement,plan:Plan,attention:readonly string[],pr
     path.setAttribute("data-address",prefix+key);
     path.setAttribute("data-part",part);
     if(attention.includes(part))path.setAttribute("color","var(--accent)");
+    return path;
+  });
+}
+
+// The comparison of paths and references uses the same unchanged-pose
+// check and visibility lifecycle for every placement strategy.
+export function bindPoses(material:ReadonlyMap<string,Material>,create:(key:string,item:Material)=>InkNode){
+  const paths=new Map<string,Slot>([...material].map(([key,item])=>{
+    const path=create(key,item),{mark}=item;
     const k=mark.kind==="glyph"?1/face.units:1;
     return [key,{path,k,ky:mark.kind==="glyph"?-k:k,seen:0,transform:"",opacity:""}];
   }));

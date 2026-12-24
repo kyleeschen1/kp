@@ -696,11 +696,53 @@
       "scope": "scales",
       "checkedAt": "2026-12-24T12:43:15.811Z",
       "notes": "Three synchronized SVGs use one prepared frame, an independent replay changes speed or takes the current moment, and the last complete written equation survives rewinds and order edits. The lens admits only whole glyphs after a clipped plus looked like a minus. Tested both descendants over 1,001 positions in both orders and at three zooms. 209 unit and four focused Chromium passes."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'shared SVG references'",
+      "status": "failed",
+      "scope": "use",
+      "checkedAt": "2026-12-24T12:50:43.545Z",
+      "notes": "A zero channel-change premise failed on antialiased cropped curves. Measure serialized results separately from raster agreement."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'shared SVG references'",
+      "status": "failed",
+      "scope": "use",
+      "checkedAt": "2026-12-24T12:50:44.653Z",
+      "notes": "Keyboard focus tinted only the last tile in the screenshot comparison. Keep focus on the control during all three captures, check the actual color, and bound both channel maximum and integrated error."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'built SVG cost|shared SVG references|three scales|working copy and permanent|move a row of powers'",
+      "status": "passed",
+      "scope": "use",
+      "checkedAt": "2026-12-24T12:50:45.222Z",
+      "notes": "Compared paths, per-glyph references and complete symbols with local colors, crops, optical forms, point/keyboard selection and a fixed copy. The built 64-scene trace measured 10,048 vs 157 SVG writes across five seeks. Three runs, 110.6–114.7 vs 51.6–75.1 ms per 120 jumps, no frame-rate win. Keep independent paths for the lens. Recorded tradeoffs and paint costs in the sharing review."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "use",
+      "checkedAt": "2026-12-24T12:50:45.763Z",
+      "notes": "Compared paths, per-glyph references and complete symbols with local colors, crops, optical forms, point/keyboard selection and a fixed copy. The built 64-scene trace measured 10,048 vs 157 SVG writes across five seeks. Three runs, 110.6–114.7 vs 51.6–75.1 ms per 120 jumps, no frame-rate win. Keep independent paths for the lens. Recorded tradeoffs and paint costs in the sharing review."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "use",
+      "checkedAt": "2026-12-24T12:50:46.325Z",
+      "notes": "Compared paths, per-glyph references and complete symbols with local colors, crops, optical forms, point/keyboard selection and a fixed copy. The built 64-scene trace measured 10,048 vs 157 SVG writes across five seeks. Three runs, 110.6–114.7 vs 51.6–75.1 ms per 120 jumps, no frame-rate win. Keep independent paths for the lens. Recorded tradeoffs and paint costs in the sharing review."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'built SVG cost' --repeat-each 3",
+      "status": "passed",
+      "scope": "use",
+      "checkedAt": "2026-12-24T12:50:46.904Z",
+      "notes": "Compared paths, per-glyph references and complete symbols with local colors, crops, optical forms, point/keyboard selection and a fixed copy. The built 64-scene trace measured 10,048 vs 157 SVG writes across five seeks. Three runs, 110.6–114.7 vs 51.6–75.1 ms per 120 jumps, no frame-rate win. Keep independent paths for the lens. Recorded tradeoffs and paint costs in the sharing review."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Three synchronized SVGs use one prepared frame, an independent replay changes speed or takes the current moment, and the last complete written equation survives rewinds and order edits. The lens admits only whole glyphs after a clipped plus looked like a minus. Tested both descendants over 1,001 positions in both orders and at three zooms. 209 unit and four focused Chromium passes."
+    "summary": "Compared paths, per-glyph references and complete symbols with local colors, crops, optical forms, point/keyboard selection and a fixed copy. The built 64-scene trace measured 10,048 vs 157 SVG writes across five seeks. Three runs, 110.6–114.7 vs 51.6–75.1 ms per 120 jumps, no frame-rate win. Keep independent paths for the lens. Recorded tradeoffs and paint costs in the sharing review."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"
