@@ -12,7 +12,11 @@ export type Role=typeof roles[number];
 export type Letter="j"|"k";
 const declaration=id("row.index");
 export const uses={counter:declaration,column:id("row.matrix-index"),component:id("row.vector-index")};
-const row=id("row.free-i");
+export const row=id("row.free-i");
+export const fixedRow={
+  output:"row.output",matrix:"row.matrix",result:"row.output.2",
+  at:(column:number)=>"row.matrix.2."+column
+};
 const term = product.cell(1,1);
 const {value} = impact(0,0);
 
@@ -62,11 +66,11 @@ export function notation(model:IndexedSum,visibleTimes:boolean){
   const index=(role:Role)=>({occurrence:uses[role],glyph:model.letter});
   const times=visibleTimes?[{glyph:"⋅",occurrence:"pair.times"}]:[];
   const sum:Notation={row:[
-    {base:"y",sub:"i"},"=",{sumFrom:{row:[index("counter"),"=1"]},to:"n"},
-    {base:"a",sub:{row:["i",index("column")]}},...times,{base:"x",sub:index("component")}
+    {base:"y",sub:{glyph:"i",occurrence:fixedRow.output}},"=",{sumFrom:{row:[index("counter"),"=1"]},to:"n"},
+    {base:"a",sub:{row:[{glyph:"i",occurrence:fixedRow.matrix},index("column")]}},...times,{base:"x",sub:index("component")}
   ]};
-  const expansion:Notation={row:[{base:"y",sub:"2"},"=", ...model.terms.flatMap(({index,refs})=>[
-    ...(index===1?[]:["+"]), {base:"a",sub:{row:["2",{glyph:String(index),occurrence:refs[0]!.id}]}},
+  const expansion:Notation={row:[{base:"y",sub:{glyph:"2",occurrence:fixedRow.result}},"=", ...model.terms.flatMap(({index,refs})=>[
+    ...(index===1?[]:["+"]), {base:"a",sub:{row:[{glyph:"2",occurrence:fixedRow.at(index)},{glyph:String(index),occurrence:refs[0]!.id}]}},
     ...(visibleTimes?[{glyph:"⋅",occurrence:"times."+index}]:[]),
     {base:"x",sub:{glyph:String(index),occurrence:refs[1]!.id}}
   ])]};

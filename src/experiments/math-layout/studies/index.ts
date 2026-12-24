@@ -18,5 +18,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./structures.ts")},
   {id:"optical",area:"Type and scope",title:"Is a superscript just a smaller letter?",
     question:"Watch the space reserved for each x. Then follow one copy of an exponent into the full-size coefficient of a derivative.",
-    open:()=>import("./optical.ts")}
+    open:()=>import("./optical.ts")},
+  {id:"tug",area:"Following a symbol",title:"Which 2 belongs to which index?",
+    question:"Pick an index. In the middle term the two digits look identical. Only one of them changes as you move along the row.",
+    open:()=>import("./tug.ts")}
 ];

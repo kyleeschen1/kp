@@ -444,11 +444,32 @@
       "scope": "syntax",
       "checkedAt": "2026-12-24T11:55:09.567Z",
       "notes": "Inspect written or traveling glyphs and implied applications or powers with pronunciation, scope, binding, expansion and numerical interpretation. Both branches trace through the validated fan-out to the same first use. Ambiguous taps offer a choice. Hidden and stale addresses fail. Keyboard and pointer checks preserve the record and pause state."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'index tug|a fresh name|counter and|rename'",
+      "status": "passed",
+      "scope": "tug",
+      "checkedAt": "2026-12-24T12:00:17.496Z",
+      "notes": "Index focus reaches the declared uses and concrete descendants plus one verbal reading. The two 2s in a_22 resolve independently. Single lift, pull and still outline preserve a separate problem. Verified keyboard, drag, cancellation, fixed targets, reduced motion and exact rewind. Combined lift stays clear of the sum."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "tug",
+      "checkedAt": "2026-12-24T12:00:18.302Z",
+      "notes": "Index focus reaches the declared uses and concrete descendants plus one verbal reading. The two 2s in a_22 resolve independently. Single lift, pull and still outline preserve a separate problem. Verified keyboard, drag, cancellation, fixed targets, reduced motion and exact rewind. Combined lift stays clear of the sum."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "tug",
+      "checkedAt": "2026-12-24T12:00:18.886Z",
+      "notes": "Index focus reaches the declared uses and concrete descendants plus one verbal reading. The two 2s in a_22 resolve independently. Single lift, pull and still outline preserve a separate problem. Verified keyboard, drag, cancellation, fixed targets, reduced motion and exact rewind. Combined lift stays clear of the sum."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Inspect written or traveling glyphs and implied applications or powers with pronunciation, scope, binding, expansion and numerical interpretation. Both branches trace through the validated fan-out to the same first use. Ambiguous taps offer a choice. Hidden and stale addresses fail. Keyboard and pointer checks preserve the record and pause state."
+    "summary": "Index focus reaches the declared uses and concrete descendants plus one verbal reading. The two 2s in a_22 resolve independently. Single lift, pull and still outline preserve a separate problem. Verified keyboard, drag, cancellation, fixed targets, reduced motion and exact rewind. Combined lift stays clear of the sum."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

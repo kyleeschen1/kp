@@ -1,0 +1,15 @@
+.tug .study-math {font-size:1.85rem}
+.tug .pairing:not(:last-of-type) .study-math {display:grid;min-height:7.75rem;align-items:center;justify-content:safe center}
+.tug .linked-reading,.tug .tip,.tug .lesson-note {text-align:center;text-wrap:balance}
+.tug .linked-reading button {margin:.25rem;touch-action:none}
+.tug .linked-reading span {display:inline-block}
+.tug .tip {margin:1rem auto}
+.tug [data-hit] {cursor:ns-resize;touch-action:none}
+[data-treatment=still] .tug rect.linked {stroke:currentColor;stroke-width:.029}
+[data-treatment=still] .tug [data-hit] {cursor:pointer;touch-action:auto}
+.tug .independent .study-math {padding-top:0;font-size:1.4rem}
+@media (max-width:820px){
+  .tug .pairing:not(:last-of-type) .study-math {min-height:0;font-size:1.5rem}
+  .tug .treatments {gap:.45rem}
+}
+@media (forced-colors:active){.tug rect.linked {stroke:Highlight;stroke-width:.04}}

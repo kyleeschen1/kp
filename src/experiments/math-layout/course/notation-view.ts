@@ -31,5 +31,5 @@ export function notationView(host:HTMLElement,n:Notation,display=true){
   function pick(target:EventTarget|null){
     return target instanceof SVGPathElement?address.get(target)?.[0]:undefined;
   }
-  return {holder,focus,pick,view};
+  return {holder,focus,pick,view,box,paths};
 }
