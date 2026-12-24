@@ -1,0 +1,27 @@
+.complete-square #resume {font-size:var(--label);margin-left:auto}
+.complete-square .proof-ink {padding:26px 0;font-size:clamp(24px,2.9vw,32px)}
+.complete-square .timeline .stops {grid-template-columns:repeat(3,1fr)}
+.complete-square .timeline .stops button {padding:7px 2px}
+.complete-square .linked {color:var(--accent)}
+.complete-square figure svg {display:block;max-width:450px;width:100%;margin:auto}
+.complete-square #plot {margin-top:10px}
+.complete-square svg text {fill:var(--muted);font:16px var(--body)}
+.complete-square #plot path {fill:none;stroke:var(--axis);stroke-width:1.4}
+.complete-square #plot .curve {stroke:var(--ink);stroke-width:3.4;stroke-linecap:round}
+.complete-square #plot .guide {stroke:var(--accent);stroke-dasharray:5 4}
+.complete-square #plot .reach {stroke:var(--relation);stroke-width:4}
+.complete-square #plot .dot {fill:currentColor;stroke:var(--paper);stroke-width:2}
+.complete-square g[data-point] {cursor:pointer}
+.complete-square #position {font-weight:550;color:var(--accent)}
+.complete-square figcaption p+p {margin-top:6px}
+@media(max-width:820px){
+  .complete-square .pairing {display:flex;flex-direction:column;align-items:stretch}
+  .complete-square #steps,.complete-square .proof-stage {display:contents}
+  .complete-square .proof-ink {order:-2;padding-block:8px}
+  .complete-square figure {order:-1;padding-block:10px 0}
+  .complete-square figure svg {max-width:370px}
+  .complete-square #plot {margin-top:0}
+  .complete-square #resume {margin-left:0}
+  .complete-square #landmarks button {padding-inline:8px}
+  .complete-square .proof-stage .spoken {min-height:0}
+}

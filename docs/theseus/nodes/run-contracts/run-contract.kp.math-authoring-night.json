@@ -180,7 +180,8 @@
     {
       "id": "square",
       "title": "Follow an equivalent equation",
-      "status": "planned"
+      "summary": "Review course.html?view=square&at=600. Follow the vertex through Balance, then choose either root and reverse.",
+      "status": "complete"
     },
     {
       "id": "matrix-path",

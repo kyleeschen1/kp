@@ -640,11 +640,46 @@
       "scope": "substitute",
       "checkedAt": "2026-12-24T07:24:53.411Z",
       "notes": "5 passed. Both orders use direct evaluation of the composed scalar expression. Integral, sum and limit scopes, nested capture, coordinate refusal and annotated row spacing checked. Three-renderer comparison and independent playback reran clean."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "square",
+      "checkedAt": "2026-12-24T07:27:26.888Z",
+      "notes": "At x = −5 the factored product evaluates to negative zero. Compare real roots exactly with === instead of testing the sign bit of zero."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"complete a square while\"",
+      "status": "failed",
+      "scope": "square",
+      "checkedAt": "2026-12-24T07:27:27.734Z",
+      "notes": "All 24 paths carried identical names and values, but attribute serialization order changed on reattachment. Compare sorted attributes and path order. Offset axis labels away from the curve."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "square",
+      "checkedAt": "2026-12-24T07:28:04.557Z",
+      "notes": "139 passed. All six coefficient differences are identical. Exported equations evaluated independently at 65 points each. Every tick preserves all four landmarks. Sorted SVG attributes and order agree after reversal. Phone places graph directly below equation."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "square",
+      "checkedAt": "2026-12-24T07:28:05.371Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"complete a square while\"",
+      "status": "passed",
+      "scope": "square",
+      "checkedAt": "2026-12-24T07:28:05.949Z",
+      "notes": "1 passed. All six coefficient differences are identical. Exported equations evaluated independently at 65 points each. Every tick preserves all four landmarks. Sorted SVG attributes and order agree after reversal. Phone places graph directly below equation."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "substitute. Review course.html?view=substitute&at=1000. Change order at x = −0.5 and x = 2, then compare the integral before and after renaming its local variable."
+    "summary": "square. Review course.html?view=square&at=600. Follow the vertex through Balance, then choose either root and reverse."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"
