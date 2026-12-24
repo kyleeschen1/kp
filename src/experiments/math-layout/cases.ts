@@ -8,6 +8,7 @@ import type { LargeOperator } from "./operators.ts";
 export type Notation =
   | string
   | { occurrence: string; glyph: string }
+  | { part: string; notation: Notation }
   | { row: Notation[] }
   | { numerator: Notation; denominator: Notation }
   | { base: Notation; sup?: Notation; sub?: Notation }
@@ -35,6 +36,7 @@ export function tex(n: Notation): string {
   }
   if ("space" in n) return "\\,";
   if ("fn" in n) return "\\" + n.fn + " ";
+  if ("part" in n) return tex(n.notation);
   if ("glyph" in n) return n.glyph;
   if ("row" in n) return n.row.map(tex).join("");
   if ("numerator" in n) return "\\frac{" + tex(n.numerator) + "}{" + tex(n.denominator) + "}";

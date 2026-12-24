@@ -143,11 +143,46 @@
       "scope": "reading",
       "checkedAt": "2026-12-24T05:57:38.395Z",
       "notes": "56 passed. 56 Chromium checks after shared style changes. Then rechecked camera color, graph, quotient and numerator after the final two local adjustments. Unit comparisons exercise the live 2400 ms distribution and 1350 ms split assets and existing copy profile. No production changes."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"FTC strip follows\"",
+      "status": "failed",
+      "scope": "recognition",
+      "checkedAt": "2026-12-24T06:04:11.062Z",
+      "notes": "First run assertions passed but final screenshot still showed a rectangle caption. The hidden ratio tried to format a null average. Added explicit no-quotient state for either endpoint, refreshed caption and asserted browser error absence."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "recognition",
+      "checkedAt": "2026-12-24T06:05:31.509Z",
+      "notes": "87 passed. Replayed from source, interrupted, reversed, settled, checked slope and both sides of limit. Screen review exposed an extra stale final caption and a crossing of integral frames at 315. No quotient at zero. Copied frame now opens around its own numerator with delayed sign descent. Compare established claim durations and first-night preservation checks."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "recognition",
+      "checkedAt": "2026-12-24T06:05:32.514Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"replay the extra one|FTC strip follows\"",
+      "status": "passed",
+      "scope": "recognition",
+      "checkedAt": "2026-12-24T06:05:33.125Z",
+      "notes": "2 passed. Replayed from source, interrupted, reversed, settled, checked slope and both sides of limit. Screen review exposed an extra stale final caption and a crossing of integral frames at 315. No quotient at zero. Copied frame now opens around its own numerator with delayed sign descent. Compare established claim durations and first-night preservation checks."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"replay the extra one|FTC strip follows|operator sheet|compare five numerators|play, change direction|reduced motion and keyboard\"",
+      "status": "passed",
+      "scope": "recognition",
+      "checkedAt": "2026-12-24T06:05:33.734Z",
+      "notes": "6 passed. Replayed from source, interrupted, reversed, settled, checked slope and both sides of limit. Screen review exposed an extra stale final caption and a crossing of integral frames at 315. No quotient at zero. Copied frame now opens around its own numerator with delayed sign descent. Compare established claim durations and first-night preservation checks."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "reading. Read night.html?view=same-function before and after editing c. Compare whole-factor at 510, 650 and settlement. Dark curves, warm guides, restrained labels and quieter surfaces stay lab-only. Judge the existing launch overlap separately."
+    "summary": "recognition. Review course.html?view=integral&at=315 through Finish, especially frame opening. In area at 500 drag b and toggle the side. Check if a strip narrowing to the selected height explains the derivative. No aesthetic promotion."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

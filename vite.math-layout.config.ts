@@ -53,6 +53,7 @@ export default defineConfig({
     entries: {
       comparison: resolve(root, "." + pathname + "index.html"),
       studies: resolve(root, "." + pathname + "night.html"),
+      course: resolve(root, "." + pathname + "course.html"),
       prepared: resolve(root, "." + pathname + "prepared.html")
     }
   })

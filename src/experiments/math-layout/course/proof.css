@@ -1,0 +1,17 @@
+.proof-ink { display:grid; place-items:center; min-width:0; font-size:clamp(26px,3.1vw,36px); padding:16px 0 18px; }
+.proof-ink svg { min-width:0; display:block; height:auto; overflow:visible; }
+.proof-stage { border-top:1px solid var(--rule); }
+.proof-stage .lesson-note { max-width:720px; }
+.proof-stage .spoken { min-height:7em; border-top:1px solid var(--rule); padding-top:1em; }
+.proof-stage .timeline .reading { min-height:3em; }
+.proof-stage ol { margin:1em 0 0; padding-left:1.35em; }
+.proof-stage li { padding:12px 0; border-block-start:1px solid var(--rule); }
+.proof-stage .formula { padding:.4em 0; font-size:1.35rem; margin-bottom:8px; }
+.proof-stage code { overflow-wrap:anywhere; font-size:.875rem; }
+.proof-stage .timeline .stops button { text-wrap:balance; }
+@media(max-width:560px){
+  .proof-stage .timeline .stops { grid-template-columns:repeat(3,1fr); }
+  .proof-stage .timeline .stops button { padding:6px 2px; }
+  .proof-stage .timeline input { width:100%; }
+  .proof-ink { font-size:25px; min-height:104px; }
+}

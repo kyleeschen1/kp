@@ -20,6 +20,7 @@ export function mount(root: HTMLElement) {
     <div class="math"><i>q</i> = <i>x</i>² + 2<i>x</i> + 5 = (<i>x</i> + 1)² + 4</div>
     <div class="math"><i>q</i>′ = 2<i>x</i> + 2</div>
     <div id="exercise"></div>
+    <a href="course.html?view=integral">Work through 2x+3 →</a>
   </div><div class="compare">
     <section class="panel choices">
       <table aria-label="Five numerators for one denominator">

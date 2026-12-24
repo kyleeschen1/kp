@@ -1,5 +1,5 @@
 import { mountTransport } from "../transport.ts";
-import { LayoutGap } from "../layout.ts";
+import { LayoutGap } from "../layout-values.ts";
 import "./timeline.css";
 
 type Transport = Parameters<typeof mountTransport>[1];

@@ -238,16 +238,21 @@ function sizeAt(style: Style, { optics, depth }: Context) {
 function sequence(items: Notation[], style: Style, path: string, ctx: Context): Box {
   const { face } = ctx;
   const atoms = items.flatMap<Notation>(item => typeof item === "string" ? [...item] : [item]);
-  const value = (n: Notation | undefined) => n && typeof n !== "string" && "glyph" in n ? n.glyph : n;
+  function value(n: Notation | undefined): Notation | undefined {
+    if (!n || typeof n === "string") return n;
+    if ("part" in n) return value(n.notation);
+    return "glyph" in n ? n.glyph : n;
+  }
   const parts: Placement[] = [];
   let x = 0, previous = "start";
   atoms.forEach((item, i) => {
     const atom = value(item)!;
     const id = path + "." + i;
     const occurrence = typeof item !== "string" && "glyph" in item ? item.occurrence : undefined;
-    if (typeof atom === "string" && atom.length !== 1)
+    if (typeof atom === "string" && atom.length !== 1 && !(typeof item !== "string" && "part" in item))
       throw new LayoutGap(occurrence ?? id, "Expected one glyph per occurrence.");
-    const box = typeof atom === "string" ? glyph(id, atom === "-" ? "−" : atom, face, occurrence) :
+    const box = typeof item !== "string" && "part" in item ? compose(item, style, id, ctx) :
+      typeof atom === "string" ? glyph(id, atom === "-" ? "−" : atom, face, occurrence) :
       compose(atom, style, id, ctx);
     const next = value(atoms[i + 1]);
     // At a group boundary or after another operator, a sign is unary.
@@ -283,6 +288,14 @@ function compose(n: Notation, style: Style, path: string, ctx: Context): Box {
   const inside = () => ({ ...ctx, depth:ctx.depth + 1 });
   const child = (name: string, part: Notation, target: Style = style, next = ctx) =>
     scaled(compose(part, target, path + "." + name, next), sizeAt(target, next) / sizeAt(style, ctx));
+  if (typeof n !== "string" && "part" in n) {
+    if (!n.part || n.part.includes("::")) throw new LayoutGap(path, "Expected a named part without ::.");
+    const box = compose(n.notation,style,path,ctx);
+    // Inner roles take precedence. Addresses survive a move into another
+    // fraction or row because they are local to the named part.
+    return { ...box, marks:box.marks.map(m=>m.occurrence ? m :
+      { ...m, occurrence:n.part+"::"+m.id.slice(path.length) }) };
+  }
   if (typeof n === "string" || "glyph" in n || "row" in n)
     return sequence(typeof n !== "string" && "row" in n ? n.row : [n], style, path, ctx);
   if ("numerator" in n) {

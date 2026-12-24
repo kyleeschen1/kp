@@ -1,16 +1,19 @@
+import { intervals } from "./intervals.ts";
 import { createKpReaderTimelinePlaybackClock } from "../../reader/runtime/timeline-playback-clock.ts";
 
 // The original slot and each opt-in study use one reader clock. Views
 // consume the same normalized sample and never schedule their own frames.
 export function mountTransport(panel: HTMLElement, options: {
   id: string; durationMs: number; initial: number; stops: readonly string[];
+  intervalsMs?: readonly number[];
   reading(beat: number): string;
   paint(progress: number): void;
 }) {
   const { stops } = options;
   if (stops.length < 2) throw new Error("A timeline needs two endpoints.");
+  const timing = intervals(stops.length,options.durationMs,options.intervalsMs);
   const clock = createKpReaderTimelinePlaybackClock({ id: options.id, durationMs: options.durationMs,
-    initialProgress: options.initial });
+    initialProgress: timing.elapsed(options.initial) });
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const range = panel.querySelector("input")!;
   const play = panel.querySelector<HTMLButtonElement>(".play")!;
@@ -19,7 +22,7 @@ export function mountTransport(panel: HTMLElement, options: {
   const last = stops.length - 1;
   const ticks = 1000 % last === 0 ? 1000 : last * 1000;
   range.max = String(ticks);
-  const seek = (p: number) => clock.seek(reduced.matches ? Math.round(p * last) / last : p);
+  const seek = (p: number) => clock.seek(timing.elapsed(reduced.matches ? Math.round(p * last) / last : p));
   const checkpoints = stops.map((name, i) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -31,7 +34,7 @@ export function mountTransport(panel: HTMLElement, options: {
   let direction: "forward" | "rewind" = "forward";
   let previousReading: string | undefined;
   let previousStop: number | undefined;
-  const position = () => Math.round(clock.getSnapshot().progress * ticks) / ticks;
+  const position = () => Math.round(timing.progress(clock.getSnapshot().progress) * ticks) / ticks;
   function controls() {
     const running = clock.getStatus() === "playing";
     play.textContent = reduced.matches ? "Next" : running && direction === "forward" ? "Pause" : "Play";
@@ -64,7 +67,7 @@ export function mountTransport(panel: HTMLElement, options: {
   function move(next: typeof direction) {
     if (reduced.matches) {
       const step = next === "forward" ? 1 : -1;
-      clock.seek((Math.round(position() * last) + step) / last);
+      seek((Math.round(position() * last) + step) / last);
       return;
     }
     if (clock.getStatus() === "playing" && next === direction) return pause();
@@ -75,14 +78,14 @@ export function mountTransport(panel: HTMLElement, options: {
   }
   function motionPreference() {
     range.step = reduced.matches ? String(ticks / last) : "1";
-    clock.seek(reduced.matches ? Math.round(position() * last) / last : position());
+    seek(position());
   }
   clock.subscribe(render);
   motionPreference();
   reduced.addEventListener("change", motionPreference);
   play.onclick = () => move("forward");
   reverse.onclick = () => move("rewind");
-  range.oninput = () => clock.seek(range.valueAsNumber / ticks);
+  range.oninput = () => seek(range.valueAsNumber / ticks);
   if (panel instanceof HTMLDetailsElement) panel.ontoggle = () => { if (!panel.open) pause(); };
   return {
     pause, position, seek,

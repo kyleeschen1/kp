@@ -1,0 +1,61 @@
+import "../night/night.css";
+import "./course.css";
+import { LayoutGap } from "../layout-values.ts";
+
+type Reading = { pause?(): void; dispose(): void };
+type Lesson = {
+  id: string; area: string; title: string; question: string;
+  open(): Promise<{ mount(root: HTMLElement): Reading }>;
+};
+
+const lessons: readonly Lesson[] = [
+  { id:"integral", area:"Integration", title:"What does the extra one contribute?",
+    question:"Only part of the numerator matches a derivative. Follow the remaining 1 through the calculation.",
+    open:()=>import("./integral.ts") },
+  { id:"area", area:"Calculus", title:"Why is the derivative a height?",
+    question:"Move b to change the shaded area. Then keep b still and follow the thin strip at the right edge.",
+    open:()=>import("./area.ts") }
+];
+
+const host = document.querySelector<HTMLElement>("#course")!;
+const chosen = new URLSearchParams(location.search).get("view");
+let reading: Reading | undefined;
+let retired = false;
+
+async function load() {
+  host.replaceChildren();
+  if (chosen === null) {
+    host.className="index";
+    for(const {area,id,title,question} of lessons) {
+      const link=document.createElement("a");
+      link.href="?view="+id;
+      const topic=document.createElement("span"), name=document.createElement("strong"), note=document.createElement("span");
+      topic.textContent=area; topic.className="eyebrow";
+      name.textContent=title; note.textContent=question;
+      link.append(topic,name,note);
+      host.append(link);
+    }
+    return;
+  }
+  const lesson=lessons.find(l=>l.id===chosen);
+  if(!lesson)throw new LayoutGap("view","Choose a listed lesson.");
+  document.title=lesson.title+" · Kinetic Press";
+  document.querySelector("h1")!.textContent=lesson.title;
+  document.querySelector(".lead")!.textContent=lesson.question;
+  host.dataset["lesson"]=lesson.id;
+  const {mount}=await lesson.open();
+  if(retired)return;
+  reading=mount(host);
+  await document.fonts.ready;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)reading?.pause?.();});
+window.addEventListener("pagehide",event=>{
+  if(event.persisted)return reading?.pause?.();
+  retired=true;
+  reading?.dispose();
+  reading=undefined;
+});
+load().catch((error:unknown)=>{
+  host.setAttribute("role","alert");
+  host.textContent=error instanceof LayoutGap ? error.path+" · "+error.message : "Cannot show this lesson. "+String(error);
+}).finally(()=>host.setAttribute("aria-busy","false"));
