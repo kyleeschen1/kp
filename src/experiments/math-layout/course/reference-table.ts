@@ -16,7 +16,7 @@ export type Selection={row:string;pin:string;column?:string};
 // Only the active row feeds the explanatory surface. Pinning never copies
 // its DOM or transfers its selection to a neighboring row.
 export function referenceTable(host:HTMLElement,table:Reference,initial:Selection,
-  change:(selection:Selection)=>void){
+  change:(selection:Selection)=>void,practice?:(row:string)=>string){
   checkReference(table);
   let active=selectedRow(table,initial.row);
   if(initial.pin)selectedRow(table,initial.pin);
@@ -30,7 +30,7 @@ export function referenceTable(host:HTMLElement,table:Reference,initial:Selectio
     <div class="table-scroll" tabindex="0" role="region">
       <table><thead><tr><th scope="col">Case</th></tr></thead><tbody></tbody></table>
     </div>
-    <section class="row-reading">
+    <section class="row-reading" id="row-explanation">
       <h2></h2><p class="claim"></p><div class="pairing contrast">
         <div><h3>A tempting conclusion</h3><p class="trap"></p></div>
         <div><h3>Check the assumption</h3><p class="reason"></p></div>
@@ -95,6 +95,12 @@ export function referenceTable(host:HTMLElement,table:Reference,initial:Selectio
     if(active.link){
       const a=document.createElement("a");a.textContent=active.link[0];a.href=active.link[1];
       q(".related").append(a);
+    }
+    if(practice){
+      const link=document.createElement("a");
+      link.className="practice-row";link.href=practice(active.id);
+      link.textContent="Practice this row";
+      q(".related").append(link);
     }
   }
   function focus(role:string){

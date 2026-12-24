@@ -829,11 +829,32 @@
       "scope": "models",
       "checkedAt": "2026-12-24T07:51:28.993Z",
       "notes": "3 passed. Two interventions across five market rows, including the deliberate gap for distinct products. Six evolutions checked by time differences at 21 rates. Phone and desktop plus first-night graph preservation passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "drills",
+      "checkedAt": "2026-12-24T07:56:06.058Z",
+      "notes": "154 passed. 43 reference rows give 30 formula roles and 13 whole cells, plus four distinct checks per row. Solutions removed before layout and MathML. All 32 derivative keys agree with centered differences. Fresh cases use existing models or dedicated worked keys. Grading is local and bounded. No learner outcomes measured."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "drills",
+      "checkedAt": "2026-12-24T07:56:06.926Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"a practice link|grade a counterexample|a reverse rule survives|reverse a reference pair\"",
+      "status": "passed",
+      "scope": "drills",
+      "checkedAt": "2026-12-24T07:56:07.475Z",
+      "notes": "4 passed. 43 reference rows give 30 formula roles and 13 whole cells, plus four distinct checks per row. Solutions removed before layout and MathML. All 32 derivative keys agree with centered differences. Fresh cases use existing models or dedicated worked keys. Grading is local and bounded. No learner outcomes measured."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "models. Review course.html?view=models&pin=competition&at=1000#explore. Switch shock and reverse. Compare critical and heavy damping at one second in Differential equations."
+    "summary": "drills. Review course.html?view=drills&table=design&row=paired. Reveal the missing spread, judge a claim and return to the row. Try table=hessian and row=negative for the fourth power."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

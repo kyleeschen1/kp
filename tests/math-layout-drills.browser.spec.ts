@@ -1,0 +1,63 @@
+import { expect,test } from "@playwright/test";
+import { lesson,capture } from "./math-layout-course.ts";
+
+test("a practice link hides the spread in the numerator and restores the source row",async({page},info)=>{
+  const root=await lesson(page,"probability&table=design&row=paired&column=1");
+  await root.locator(".practice-row").click();
+  await expect(root.locator("#missing math")).toContainText("⋯");
+  await expect(root.locator("#missing .chosen").first()).toHaveAttribute("data-concept","blank");
+  await expect(root.locator("#missing math msqrt")).toHaveCount(1);
+  await expect(root.locator("#missing math mfrac > :first-child")).not.toContainText("s");
+  await expect(root.locator("#after")).toBeHidden();
+  await capture(page,info,"recall-pair");
+  await root.locator("#show").click();
+  await expect(root.locator("#missing math mfrac > :first-child")).toContainText("sD");
+  await expect(root.locator("#missing .chosen").first()).toHaveAttribute("data-concept","spread");
+  await root.locator("#explain").click();
+  await expect(root.locator(".reference tr.active")).toHaveAttribute("data-row","paired");
+  await expect(root.locator("#table")).toHaveValue("design");
+  await expect(page).toHaveURL(/#row-explanation$/);
+});
+test("grade a counterexample only on submission and change the inputs without retaining feedback",async({page},info)=>{
+  const root=await lesson(page,"drills&table=hessian&row=negative&mode=distinction",390);
+  await expect(root.locator(".feedback")).toBeEmpty();
+  await expect(root.locator(".check-answer")).toBeDisabled();
+  await root.locator("input").first().check();
+  await expect(root.locator("#after")).toBeHidden();
+  await root.locator(".check-answer").click();
+  await expect(root.locator(".feedback")).toContainText("fourth");
+  await root.locator(".transfer").click();
+  await expect(root.locator("legend")).toContainText("(0, 0.25)");
+  await expect(root.locator(".feedback")).toBeEmpty();
+  await expect(root.locator("input:checked")).toHaveCount(0);
+  await root.locator("label").filter({hasText:"−0.00390625"}).click();
+  await root.locator(".check-answer").click();
+  await expect(root.locator(".feedback")).toHaveAttribute("data-result","right");
+  await capture(page,info,"fourth-answer");
+  await root.locator(".transfer").click();
+  await expect(root.locator("legend")).toContainText("(0, 0.5)");
+  await root.locator("#share").click();
+  await expect(root.locator("legend")).toContainText("(0, 0.5)");
+  await root.locator("input").first().check();
+  await root.locator(".check-answer").click();
+  await root.locator("#explain").click();
+  await expect(root.locator("#distance")).toHaveValue("50");
+  await expect(root.locator("#actual")).toContainText("−0.0625");
+});
+
+test("a reverse rule survives the recall round trip, and choosing a new table clears the reveal",async({page})=>{
+  const root=await lesson(page,"rules&direction=reverse&row=cosine",390,true);
+  await root.locator(".practice-row").click();
+  await expect(root.locator("#task .purpose")).toContainText("Integrand");
+  await root.locator("#show").click();
+  await expect(root.locator("#explain")).toHaveAttribute("href",/direction=reverse/);
+  await root.locator("#deck").selectOption("markets");
+  await expect(root.locator("#after")).toBeHidden();
+  await expect(root.locator("#missing")).toHaveText("⋯");
+  await root.locator("#mode").selectOption("fresh");
+  await root.locator("input").first().check();
+  await root.locator(".check-answer").click();
+  await root.locator("#explain").click();
+  await expect(root.locator("#time input")).toHaveValue("500");
+  await expect(root.locator("#active")).toContainText("P = 3.5");
+});

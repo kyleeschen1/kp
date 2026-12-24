@@ -1,6 +1,6 @@
 import { LayoutGap } from "../layout-values.ts";
 import { referenceTable,type Selection } from "./reference-table.ts";
-import type { Reference } from "./reference.ts";
+import { practiceUrl,type Reference } from "./reference.ts";
 
 export type Context={
   host:HTMLElement;params:URLSearchParams;signal:AbortSignal;save:()=>void;focus:(role:string)=>void;
@@ -53,7 +53,7 @@ export function readTables(root:HTMLElement,view:string,chapters:readonly Chapte
       selected=next;
       if(changed)study?.select(next.row,next.pin);
       save();
-    });
+    },id=>practiceUrl(key,id));
     selected=table.selection();
     host.replaceChildren();
     study=current.study({host,signal:controller.signal,params:search,save,focus:table.focus});
@@ -64,6 +64,7 @@ export function readTables(root:HTMLElement,view:string,chapters:readonly Chapte
   }
   render();
   if(location.hash==="#explore")host.scrollIntoView();
+  if(location.hash==="#row-explanation")q("row-explanation").scrollIntoView();
   tab.onchange=()=>{stop();render();};
   return {pause(){pause();},dispose(){stop();tab.onchange=null;}};
 }

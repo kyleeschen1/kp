@@ -26,6 +26,10 @@ export function checkReference(data:Reference){
   return data;
 }
 
+export function practiceUrl(table:string,row:string,reverse=false){
+  return "?"+new URLSearchParams({view:"drills",table,row,...reverse?{direction:"reverse"}:{}});
+}
+
 export function selectedRow(data:Reference,id:string){
   const row=data.rows.find(r=>r.id===id);
   if(!row)throw new LayoutGap(id,"Choose a row of "+data.id+".");

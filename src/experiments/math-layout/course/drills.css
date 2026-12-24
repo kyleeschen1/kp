@@ -1,0 +1,16 @@
+.drills .practice-picker {align-items:flex-end;gap:12px 20px}
+.drills .practice-picker a {padding:7px 0;font-size:var(--label)}
+.drills #given {max-width:70ch}
+.drills #given>* {margin-top:8px}
+.drills .study-math {font-size:1.5rem;text-align:left}
+.drills #task {margin-top:20px;max-width:70ch}
+.drills #task.predict {margin-top:0;padding-bottom:0}
+.drills #missing {font-size:1.2rem;padding:18px 0}
+.drills #missing .study-math {font-size:1.7rem}
+.drills h2 {margin-top:8px}
+.drills #why:not(:empty) {margin-top:16px}
+.drills #after {gap:20px;font-size:var(--label)}
+@media (max-width:640px){
+  .drills .practice-picker label {flex:1 1 42%}
+  .drills .study-math,.drills #missing .study-math {font-size:1.3rem}
+}

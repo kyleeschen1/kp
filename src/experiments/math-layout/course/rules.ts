@@ -3,6 +3,7 @@ import { calculusTable } from "./calculus-table.ts";
 import { backward,forward,variants } from "./chain-example.ts";
 import { piecePlayer } from "./piece-player.ts";
 import { referenceTable,type Selection } from "./reference-table.ts";
+import { practiceUrl } from "./reference.ts";
 import "./rules.css";
 
 export function mount(root:HTMLElement){
@@ -65,7 +66,7 @@ export function mount(root:HTMLElement){
       const changed=next.row!==chosen.row;
       chosen=next;
       if(changed)work();else save(at);
-    });
+    },id=>practiceUrl("rules",id,reverse()));
     work(initial);
   }
   direction.addEventListener("change",()=>render(),{signal});
@@ -73,6 +74,7 @@ export function mount(root:HTMLElement){
   multiplier.addEventListener("change",()=>work(),{signal});
   q("flip").addEventListener("click",()=>{direction.value=reverse()?"forward":"reverse";render();q("worked").scrollIntoView();},{signal});
   render(true);
+  if(location.hash==="#row-explanation")q("row-explanation").scrollIntoView();
   if(location.hash==="#worked"&&!q("worked").hidden)q("worked").scrollIntoView();
   return {pause(){clock?.pause();},dispose(){controller.abort();table.dispose();clock?.dispose();}};
 }

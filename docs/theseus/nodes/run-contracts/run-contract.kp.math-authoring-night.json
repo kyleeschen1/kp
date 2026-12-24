@@ -216,7 +216,8 @@
     {
       "id": "drills",
       "title": "Derive practice from a reference",
-      "status": "planned"
+      "summary": "Review course.html?view=drills&table=design&row=paired. Reveal the missing spread, judge a claim and return to the row. Try table=hessian and row=negative for the fourth power.",
+      "status": "complete"
     },
     {
       "id": "author-trial",
