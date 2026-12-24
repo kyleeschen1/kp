@@ -2,7 +2,7 @@
   "id": "task.kp.prose-and-stage",
   "kind": "task",
   "title": "An article you can skim inspect and unfold",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
   "sourceRefs": [
     {
@@ -1270,11 +1270,74 @@
       "scope": "review",
       "checkedAt": "2026-12-24T14:23:07.482Z",
       "notes": "All 236 lab tests passed after compacting the paired comparison."
+    },
+    {
+      "command": "theseus plan checks standard",
+      "status": "failed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:28:09.758Z",
+      "notes": "Generic profile reports failure. It still counts 53 files, 10 functions and 203 imports plus the aggregate failure, as in the previous round. Four hygiene/provenance checks pass and one queue warning remains. Local audit of 141 changed src TypeScript files finds at most 342 lines per file and 167 per function and zero static relative imports outside src. KP architecture passes. No ceilings changed."
+    },
+    {
+      "command": "theseus source-size-gate",
+      "status": "failed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:28:10.971Z",
+      "notes": "Legacy command uses its own 500-line default, 181 files flagged. The standard generic profile uses 850. Outside this lab's repair scope."
+    },
+    {
+      "command": "theseus source-function-size-gate",
+      "status": "failed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:28:11.600Z",
+      "notes": "Legacy command uses its own 80-line default. 893 functions flagged including 27 in touched source files. The generic standard profile uses 440. No change to the profile."
+    },
+    {
+      "command": "theseus theseus-import-boundary-gate --source-root src",
+      "status": "failed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:28:12.233Z",
+      "notes": "Confirmed generic 203 existing findings against src. The compatibility tool without the explicit source root looks for a missing src/theseus here. No cross-root imports found among 739 static relative imports in the changed TypeScript sources."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:28:12.970Z",
+      "notes": "Passed on the complete code including final desktop regression. Svelte had zero errors and warnings."
+    },
+    {
+      "command": "npm run build:math-layout",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:28:13.606Z",
+      "notes": "Final Vite lab build passed as previsual. Both builds retain large chunk warnings."
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:28:14.402Z",
+      "notes": "Final run passed all 157 Chromium cases. Direct visits to 66 distinct index destinations succeeded. No reference engines fetched by the built article. 30 files, 657657 raw and 228369 gzip bytes. Small rewind example 25412 vs 188363 gzip bytes. Existing case 01, all eight type configurations, 2704 pairs and nested return passed."
+    },
+    {
+      "command": "npm run test:project-vision",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:28:15.155Z",
+      "notes": "67 passed with the review linked from the active thread. This lab decision leaves existing priorities intact."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "review",
+      "checkedAt": "2026-12-24T14:28:15.936Z",
+      "notes": "Valid after the final code checkpoint. The review links to the approved plan and execution evidence. All eight file links resolve. All 34 local web links in the review are in the set of 70 successful local-server responses on port 8217."
     }
   ],
   "progress": {
-    "state": "partial",
-    "summary": "Change only input and assumed squaring to regenerate a signed worked article, motion, domain checks, links, trace and practice. Both prebuilt articles work without JS. 20 readings × 3001 numeric slider positions have no distinct-role ink bounds contact. 236 lab tests, math types and 21 Chromium examples passed. Added explicit signed role movement and a 2.4 s multiplication step once. No per-edit layout or timing change. See docs/project/reviews/2026-12-24-changing-the-example.md for costs and domain limits."
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. All 33 approved lab outcomes have checked evidence. Open docs/project/reviews/2026-12-24-reading-review.md for the article, its 66 comparison links, findings, costs and limits. Reverse the working copy, inspect the second x, compare paper, edit the input and review enclosure and emphasis. No visual acceptance, adoption, learner study or deployment inferred."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

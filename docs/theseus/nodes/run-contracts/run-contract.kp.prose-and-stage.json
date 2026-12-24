@@ -2,8 +2,9 @@
   "id": "run-contract.kp.prose-and-stage",
   "kind": "run-contract",
   "title": "Foreground article and reversible mathematical explanations",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -234,7 +235,8 @@
     {
       "id": "review",
       "title": "Combined review and evidence",
-      "status": "in-progress"
+      "summary": "HUMAN_CHECKPOINT. All 33 approved lab outcomes have checked evidence. Open docs/project/reviews/2026-12-24-reading-review.md for the article, its 66 comparison links, findings, costs and limits. Reverse the working copy, inspect the second x, compare paper, edit the input and review enclosure and emphasis. No visual acceptance, adoption, learner study or deployment inferred.",
+      "status": "complete"
     }
   ]
 }
