@@ -81,6 +81,36 @@ frame is a drawing. Test that a change in one category cannot slip
 silently into another. A useful authoring result reports exactly which
 parts of a changed example still needed human placement or annotation.
 
+### Reading a formula without a typesetter
+
+In [the input study](http://127.0.0.1:8217/experiments/math-layout/night.html?view=latex-input),
+choose **a in ab** and **a in ac**. Both locate the same source character.
+**Build directly** uses the typed construction with its own provenance.
+Select **Function or product?** and open **Lesson vocabulary**. Changing
+the declaration changes the interpretation without changing the text.
+This is a lab convention for elementary algebra. Ordinary callers keep
+their own policies for names and unknown syntax.
+
+The [bounded reader](../../../src/experiments/math-layout/latex/written.ts)
+uses KP's tokenizer with extra separators enabled. It reads the input
+once. One projection preserves written groups, scripts and positions.
+[Elaboration](../../../src/experiments/math-layout/latex/meaning.ts)
+refers to declared objects directly. A sum binds its index in its body.
+Subscript intent, symbolic exponents, a general indexed root, or a
+vacated layout slot can remain symbolic. A rectangular matrix of resolved
+scalars produces a typed matrix. Only an exact
+[checked distribution](../../../src/experiments/math-layout/latex/rewrite.ts)
+with the specified outer equation enters the existing motion path.
+Explicit multiplication is readable even where the layout has no spacing
+treatment for its sign. Unknown commands give located repairs.
+
+| Check | Observed boundary |
+| --- | --- |
+| `npm run test:math-layout` | All 12 original TeX inputs round-trip, with equal geometry in both styles for 11. The remaining tall matrix hits the intended bracket limit in both routes. Three additional slot states also round-trip. |
+| `npm run visual:math-layout` | The import view and direct construction share sampled glyph poses. On the development route the parser study requests neither reference engine. A failed draft leaves the preceding preview intact and stale offsets cannot select changed text. |
+| Scope of independence | Parsing, scalar construction, source links and rule verification use KP code. The [geometry](../../../src/experiments/math-layout/layout.ts) imports KaTeX font metrics. [SVG text](../../../src/experiments/math-layout/ink.ts) still uses the fonts and the lab loads the associated CSS. |
+| Before removing KaTeX | Choose and measure an independent math font, verify scripts, joins and extensible delimiters, supply structured accessible math and copyable notation. The input study has text labels. The original [comparison sheet](../../../src/experiments/math-layout/references.ts) still gets MathML from KaTeX and retains both independent references. Production native composition is unchanged. |
+
 ## One clock and several readings
 
 | Comparison | What is shared | What must remain independent | A decisive test |

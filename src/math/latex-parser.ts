@@ -201,7 +201,8 @@ class LatexParser {
       return {
         kind: "unary",
         operator: "-",
-        value: this.parseUnaryExpression()
+        // A leading sign covers a power, but stops before a product or sum.
+        value: this.parseExpression(binaryPrecedence("^"))
       };
     }
 
@@ -318,7 +319,10 @@ class LatexParser {
       );
     }
 
-    return this.parseUnaryExpression();
+    // An undelimited function takes the powered argument. A radical
+    // consumes one TeX argument, so a following power applies to the root.
+    return commandName === "sqrt" ? this.parseUnaryExpression() :
+      this.parseExpression(binaryPrecedence("^"));
   }
 
   private parseExplicitBaseLogExpression(): ParsedLatexExplicitBaseLogExpression {

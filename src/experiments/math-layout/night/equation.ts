@@ -33,9 +33,9 @@ export function sampleLinks(): KpCrossViewCorrespondenceMap {
 
 // The outer function is fixed across the rewrite. Bind the numerator from
 // the same operands whose fan-out and target order the motion verifies.
-export function directEquation() {
-  const { source, target } = fractionStep;
-  const { intent } = verifyNumerator();
+export function directEquation(step = fractionStep) {
+  const { source, target } = step;
+  const { intent } = verifyNumerator(step.bindings, step);
   const [factor, group] = source.factors;
   const y = createKpScalarParameter({ id: "fraction.y", name: "y" });
   const denominator = add(variable("d"), constant(1));

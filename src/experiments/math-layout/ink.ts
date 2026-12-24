@@ -51,8 +51,9 @@ function reading(beat: number) {
 }
 
 export function mountSlot(panel: HTMLDetailsElement, display: boolean, initial: number,
-  onSample?: (progress: number, poses: ReturnType<typeof sampleSlot>) => void) {
-  const plan = slotPlan(display);
+  onSample?: (progress: number, poses: ReturnType<typeof sampleSlot>) => void,
+  step?: Parameters<typeof slotPlan>[1]) {
+  const plan = slotPlan(display, step);
   const svg = draw(plan.box);
   const elements = new Map([...svg.querySelectorAll<SVGElement>("[data-instance]")]
     .map(node => [node.dataset["instance"], node]));

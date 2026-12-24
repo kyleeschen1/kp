@@ -95,11 +95,74 @@
       "scope": "same-function",
       "checkedAt": "2026-12-24T02:32:31.572Z",
       "notes": "1 passed. A fixed graph, linked point and table, parameter change, zero factor and withheld invalid values. Covered playback, pause, reverse, narrow screen, keyboard, reduced motion and disposal."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "latex-input",
+      "checkedAt": "2026-12-24T02:40:55.408Z",
+      "notes": "Parser study had an unused direct fixture import. Removed it and reran the scoped check."
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "failed",
+      "scope": "latex-input",
+      "checkedAt": "2026-12-24T02:41:58.565Z",
+      "notes": "Nine passed. The parser test attempted to select a hidden option in the closed Lesson vocabulary disclosure and timed out. Open the disclosure with its visible summary first."
+    },
+    {
+      "command": "npm run build:bundle",
+      "status": "passed",
+      "scope": "latex-input",
+      "checkedAt": "2026-12-24T02:44:09.529Z",
+      "notes": "Application bundle and publication integrity checks passed at the parser boundary."
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "passed",
+      "scope": "latex-input",
+      "checkedAt": "2026-12-24T02:44:11.207Z",
+      "notes": "Application, node, tests, Svelte and domains all passed. No svelte-check warnings."
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning --test tests/latex-tokenizer.test.ts tests/latex-parser.test.ts tests/latex-to-expression.test.ts tests/typed-latex-elaborator.test.ts tests/typed-math-construct-latex.test.ts tests/equation-latex-endpoint-normalizer.test.ts tests/common-factor-boundaries.test.ts",
+      "status": "passed",
+      "scope": "latex-input",
+      "checkedAt": "2026-12-24T02:44:12.514Z",
+      "notes": "All 27 focused checks pass, including distinction between leading signs, powered arguments, and grouped powers."
+    },
+    {
+      "command": "npm run check:architecture",
+      "status": "passed",
+      "scope": "latex-input",
+      "checkedAt": "2026-12-24T02:44:13.582Z",
+      "notes": "Dependency directions and equation authority checks clean."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "latex-input",
+      "checkedAt": "2026-12-24T02:44:25.851Z",
+      "notes": "13 passed. Compared both layout styles, identity, spans and rule conditions. Same bracket gap, visible draft repair, declarations, keyboard and phone routes. Playback still uses KaTeX font assets. Broad test run tracked for integration."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "latex-input",
+      "checkedAt": "2026-12-24T02:44:27.261Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout",
+      "status": "passed",
+      "scope": "latex-input",
+      "checkedAt": "2026-12-24T02:44:28.002Z",
+      "notes": "10 passed. Compared both layout styles, identity, spans and rule conditions. Same bracket gap, visible draft repair, declarations, keyboard and phone routes. Playback still uses KaTeX font assets. Broad test run tracked for integration."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "same-function. Ready for review at night.html?view=same-function. Select a sample from either view. The graph holds through distribution and changes only with inputs. Judge the two steps separately before reuse."
+    "summary": "latex-input. Ready for review at night.html?view=latex-input. Twelve inputs round-trip. Both routes share the same checked rewrite and poses, with exact source spans on import. Keep unresolved forms symbolic. Compare the lesson vocabulary choices before extending meaning."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

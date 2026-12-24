@@ -48,7 +48,8 @@
     {
       "id": "latex-input",
       "title": "Compare direct objects and bounded LaTeX in the same rewrite",
-      "status": "planned"
+      "summary": "Ready for review at night.html?view=latex-input. Twelve inputs round-trip. Both routes share the same checked rewrite and poses, with exact source spans on import. Keep unresolved forms symbolic. Compare the lesson vocabulary choices before extending meaning.",
+      "status": "complete"
     },
     {
       "id": "live-layout",

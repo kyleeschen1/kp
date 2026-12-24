@@ -1,0 +1,18 @@
+.importer .panel { align-self: stretch; }
+.importer select { max-width: 100%; min-width: 0; }
+.importer label { display: block; margin: 12px 0 6px; font-size: 14px; font-weight: 550; }
+.importer .controls label { margin: 0; }
+.importer textarea { display: block; width: 100%; resize: vertical; padding: 14px; background: var(--paper);
+  color: var(--ink); border-radius: 7px; border: 1px solid var(--rule); font: 16px/1.5 ui-monospace, monospace; margin-bottom: 14px; }
+.importer textarea[aria-invalid=true] { border-color: var(--accent); }
+#feedback { margin: 12px 0; color: var(--accent); }
+.preview { margin-block: 15px; overflow-x: auto; }
+.preview[role=img] { font-size: 32px; padding: 30px 0; }
+.preview > svg { display: block; margin: auto; max-width: none; }
+#copies { margin-top: 10px; }
+#copies button { color: var(--accent); }
+.source-inspect { margin-top: 18px; }
+.source-inspect p { margin-top: 10px; }
+#symbols { gap: 6px; margin-top: 15px; }
+#symbols button { font: italic 22px Georgia, serif; min-width: 42px; }
+#detail { color: var(--teal); }

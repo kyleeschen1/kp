@@ -48,8 +48,24 @@ export interface LatexPunctuationToken {
   offset: number;
 }
 
-export function tokenizeLatex(input: string): readonly LatexToken[] {
-  const tokens: LatexToken[] = [];
+type NotationSeparator = {
+  kind: "separator"; value: "[" | "]" | "&" | "\\\\"; offset: number;
+};
+export type LatexNotationToken = LatexToken | NotationSeparator;
+
+export class LatexTokenError extends Error {
+  readonly offset: number;
+  constructor(message: string, offset: number) {
+    super(message);
+    this.offset = offset;
+  }
+}
+
+// Keep matrix syntax and root indices out of existing scalar readers.
+export function tokenizeLatex(input: string): readonly LatexToken[];
+export function tokenizeLatex(input: string, mode: "notation"): readonly LatexNotationToken[];
+export function tokenizeLatex(input: string, mode?: "notation"): readonly LatexNotationToken[] {
+  const tokens: LatexNotationToken[] = [];
   let offset = 0;
 
   while (offset < input.length) {
@@ -61,6 +77,14 @@ export function tokenizeLatex(input: string): readonly LatexToken[] {
 
     if (/\s/.test(character)) {
       offset += 1;
+      continue;
+    }
+
+    if (mode === "notation" && (character === "[" || character === "]" || character === "&" ||
+        (character === "\\" && input[offset + 1] === "\\"))) {
+      const value = character === "\\" ? "\\\\" : character;
+      tokens.push({ kind: "separator", value, offset });
+      offset += value.length;
       continue;
     }
 
@@ -147,7 +171,7 @@ export function tokenizeLatex(input: string): readonly LatexToken[] {
       continue;
     }
 
-    throw new Error(`Unexpected character "${character}" at offset ${offset}.`);
+    throw new LatexTokenError(`Unexpected character "${character}" at offset ${offset}.`, offset);
   }
 
   tokens.push({ kind: "end", value: "", offset: input.length });
@@ -185,7 +209,7 @@ function readNumber(
   const value = input.slice(offset, nextOffset);
 
   if (value === ".") {
-    throw new Error(`Unexpected character "." at offset ${offset}.`);
+    throw new LatexTokenError(`Unexpected character "." at offset ${offset}.`, offset);
   }
 
   return { value, nextOffset };
@@ -199,7 +223,7 @@ function readCommand(
   const token = readWhile(input, commandOffset, isIdentifierPart);
 
   if (token.value.length === 0) {
-    throw new Error(`Expected LaTeX command name at offset ${offset}.`);
+    throw new LatexTokenError(`Expected LaTeX command name at offset ${offset}.`, offset);
   }
 
   return token;

@@ -1,5 +1,7 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
+import { compileExpression } from "../src/math/expression.ts";
+import { parseLatexMathExpression } from "../src/math/latex-to-expression.ts";
 
 import {
   collectLatexExpressionSelectorPaths,
@@ -74,6 +76,18 @@ test("parseLatexExpression parses functions and unary minus", () => {
       argument: { kind: "identifier", name: "x" }
     }
   });
+});
+
+test("powers bind inside a leading sign and an ungrouped function argument", () => {
+  const value = (source: string) => compileExpression(parseLatexMathExpression(source))({ x: 2 });
+  assert.equal(value("-x^2"), -4);
+  assert.equal(value("(-x)^2"), 4);
+  assert.equal(value("-x^2*3+1"), -11);
+  assert.equal(value("-\\sin x^2"), -Math.sin(4));
+  assert.equal(value("\\sin(x)^2"), Math.sin(2) ** 2);
+  assert.equal(value("\\cos{x}^2"), Math.cos(2) ** 2);
+  assert.deepEqual(parseLatexExpression("\\sqrt x^2"), parseLatexExpression("(\\sqrt{x})^2"));
+  assert.deepEqual(parseLatexExpression("x^-y^2"), parseLatexExpression("x^{-(y^2)}"));
 });
 
 test("parseLatexExpression preserves bounded explicit logarithm bases", () => {

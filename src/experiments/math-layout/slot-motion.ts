@@ -1,7 +1,7 @@
 import { sampleKpLessonCanonicalDistributionMotion, type KpLessonCanonicalDistributionMotionFrame }
   from "../../animation/distribution-motion-profile.ts";
-import { numerator, slotExpression } from "./cases.ts";
-import { distributed, verifyNumerator } from "./distribution.ts";
+import { slotExpression } from "./cases.ts";
+import { fractionStep, verifyNumerator } from "./distribution.ts";
 import { glyphHeight, layout, LayoutGap, type Box, type Mark } from "./layout.ts";
 
 export const stops = ["Original", "Hold", "Release", "Restore", "Distribute"] as const;
@@ -38,13 +38,13 @@ function remaining(box: Box) {
   };
 }
 
-export function slotPlan(display: boolean) {
+export function slotPlan(display: boolean, step = fractionStep) {
   const style = display ? "display" : "text";
-  return bindSlot(layout(slotExpression(numerator), style), layout(slotExpression(""), style),
-    layout(slotExpression(distributed), style));
+  return bindSlot(layout(slotExpression(step.numerator), style), layout(slotExpression(""), style),
+    layout(slotExpression(step.distributed), style), step);
 }
 
-function checkProjection(box: Box, expected: typeof numerator) {
+function checkProjection(box: Box, expected: typeof fractionStep.numerator) {
   const actual = box.marks.filter(m => m.occurrence !== undefined);
   if (actual.length !== expected.row.length) throw new LayoutGap("slot", "Missing or extra numerator mark.");
   expected.row.forEach(({ occurrence, glyph }, i) => {
@@ -54,10 +54,10 @@ function checkProjection(box: Box, expected: typeof numerator) {
   });
 }
 
-export function bindSlot(full: Box, released: Box, expanded: Box) {
-  const { targets, intent } = verifyNumerator();
-  checkProjection(full, numerator);
-  checkProjection(expanded, distributed);
+export function bindSlot(full: Box, released: Box, expanded: Box, step = fractionStep) {
+  const { targets, intent } = verifyNumerator(step.bindings, step);
+  checkProjection(full, step.numerator);
+  checkProjection(expanded, step.distributed);
   const empty = remaining(released), end = remaining(expanded);
   const bar = full.marks.find(m => m.kind === "rule");
   if (!bar) throw new LayoutGap("slot", "Expected a fraction rule.");
