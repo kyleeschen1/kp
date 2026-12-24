@@ -1,10 +1,11 @@
 import "katex/dist/katex.css";
 import "./sheet.css";
+import { enclosureCases } from "./enclosure-cases.ts";
 import { operatorCases } from "./operator-cases.ts";
 import { cases as original, numerator, slotChecks, tex } from "./cases.ts";
 import { distributed } from "./distribution.ts";
 import { restored } from "./slot-motion.ts";
-import { layout, LayoutGap } from "./layout.ts";
+import { layout, LayoutGap, opticalLayout, type OpticalScale } from "./layout.ts";
 import { draw, mountSlot } from "./ink.ts";
 import { katexHtml, loadMathJax, mathJaxSvg } from "./references.ts";
 
@@ -16,11 +17,30 @@ const display = form.querySelector<HTMLInputElement>('[value="display"]')!;
 const switches = form.querySelectorAll<HTMLInputElement>('[type="checkbox"]');
 const motion = document.querySelector<HTMLTemplateElement>("#motion")!.content.querySelector("details")!;
 let player: ReturnType<typeof mountSlot> | undefined;
-const engine = loadMathJax().catch((error: unknown) => error instanceof Error ? error : new Error(String(error)));
 let generation = 0;
 const params = new URLSearchParams(location.search);
-const set = params.get("set") === "operators" ? "operators" : "original";
-const cases = set === "operators" ? operatorCases : original;
+const requested = params.get("set");
+const set = requested === "operators" || requested === "mixed" || requested === "enclosures" ? requested : "original";
+const optical = set === "enclosures";
+const engine = optical ? undefined :
+  loadMathJax().catch((error: unknown) => error instanceof Error ? error : new Error(String(error)));
+const cases = set === "operators" ? operatorCases : set === "original" ? original : enclosureCases;
+const treatments = ["Full size", "94% per level", "Stop at 90%"];
+if (optical || set === "mixed") {
+  document.querySelector("h1")!.textContent = optical ? "How small should the inside be?" : "Mixed expressions";
+  document.querySelector("header > p")!.textContent = optical ?
+    "The middle column shrinks each radicand and each pair’s contents by 6%. The last stops at 90% and keeps the smallest index at half an em. Compare the x and the deepest subscript." :
+    "Inspect the full-size interior next to both reference engines. Try the same formulas with smaller interiors.";
+  const alternative = document.createElement("a");
+  alternative.textContent = optical ? "Compare with KaTeX and MathJax" : "Compare three KP sizes";
+  alternative.id = "alternative";
+  document.querySelector("header > p")!.append(" ",alternative);
+  if (optical) {
+    document.querySelectorAll(".heading span:not(#count)").forEach((node,i) => { node.textContent = treatments[i]!; });
+    document.querySelector(".notes p")!.textContent =
+      "All three columns use KP geometry with the same outer em size. The overlay shows the full-size reading. Guides measure reserved space. No expression is scaled to fit its column.";
+  }
+}
 document.querySelector(`[data-set="${set}"]`)!.setAttribute("aria-current", "page");
 if (set === "operators") {
   document.querySelector("h1")!.textContent = "Large operators";
@@ -121,19 +141,32 @@ async function render() {
     link.setAttribute("aria-label", "Link to " + specimen.title);
     description.append(link, element("h2", "", specimen.title), element("p", "", specimen.question));
     const source = tex(specimen.notation);
-    let probe: SVGSVGElement | LayoutGap;
-    try {
-      probe = draw(layout(specimen.notation, large ? "display" : "text"));
-    } catch (error) {
-      if (!(error instanceof LayoutGap)) throw error;
-      probe = error;
+    function renderKP(mode: OpticalScale) {
+      const style = large ? "display" : "text";
+      try {
+        return draw(set === "original" ? layout(specimen.notation,style) : opticalLayout(specimen.notation,style,mode));
+      } catch (error) {
+        if (!(error instanceof LayoutGap)) throw error;
+        return error;
+      }
     }
+    const probe = renderKP("standard");
     const overlay = () => probe instanceof LayoutGap ? undefined : probe.cloneNode(true);
     const ka = katexHtml(source, large);
-    const mj = jax instanceof Error ? jax : await mathJaxSvg(jax, source, large)
-      .catch((error: unknown) => error instanceof Error ? error : new Error(String(error)));
-    row.append(description, cell("KP prototype", probe), cell("KaTeX", ka, overlay()),
-      cell("MathJax", mj, overlay()), element("code", "source", source));
+    if (optical) {
+      // Supply a single selectable reading without counting a fourth layout.
+      if (!(ka instanceof Error)) {
+        const spoken = ka.querySelector(".katex-mathml");
+        if (spoken) description.append(spoken);
+      }
+      row.append(description, cell(treatments[0]!, probe), cell(treatments[1]!, renderKP("nested"),overlay()),
+        cell(treatments[2]!, renderKP("bounded"),overlay()));
+    } else {
+      const mj = !jax || jax instanceof Error ? jax ?? new Error("MathJax unavailable") : await mathJaxSvg(jax, source, large)
+        .catch((error: unknown) => error instanceof Error ? error : new Error(String(error)));
+      row.append(description, cell("KP prototype", probe), cell("KaTeX", ka, overlay()), cell("MathJax", mj, overlay()));
+    }
+    row.append(element("code", "source", source));
     (slotCheck ? checks : fragment).append(row);
   }
   if (ticket !== generation) return;
@@ -150,7 +183,7 @@ async function render() {
   const gaps = sheet.querySelectorAll(".gap").length;
   const failures = sheet.querySelectorAll(".failure").length;
   status.textContent = gaps + " unsupported KP case" + (gaps === 1 ? "" : "s") + " · " +
-    (failures ? failures + " reference errors" : "Both reference engines rendered every case");
+    (failures ? failures + " reference errors" : optical ? "Three KP treatments" : "Both reference engines rendered every case");
 }
 
 function attachMotion(large: boolean, checks: DocumentFragment) {
@@ -195,6 +228,11 @@ function settings() {
     if (input.checked) params.set(input.id, "1");
   });
   history.replaceState(null, "", location.pathname + (params.size ? "?" + params : "") + location.hash);
+  const alternative = document.querySelector<HTMLAnchorElement>("#alternative");
+  if (alternative) {
+    params.set("set", optical ? "mixed" : "enclosures");
+    alternative.href = "?" + params + location.hash;
+  }
 }
 
 if (params.get("style") === "inline") form.querySelector<HTMLInputElement>('[value="text"]')!.checked = true;
@@ -206,6 +244,7 @@ form.oninput = event => {
   if (event.target === size) measure();
   if (event.target instanceof HTMLInputElement && event.target.name === "style") update();
 };
+window.addEventListener("hashchange",settings);
 motion.addEventListener("toggle", () => { if (motion.open) measure(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) player?.pause(); });
 window.addEventListener("pagehide", event => {

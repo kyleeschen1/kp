@@ -87,19 +87,45 @@ function pack(width: number, placements: Placement[]): Box {
   return { width, rise, depth, marks };
 }
 
-function sized(id: string, char: string, extent: number): Box {
+const components = new Map([
+  ["(", "⎛⎜⎝"], [")", "⎞⎟⎠"], ["[", "⎡⎢⎣"], ["]", "⎤⎥⎦"], ["√", "\ue001\ue000⎷"]
+]);
+
+function assembled(id: string, sign: string, extent: number) {
+  const pieces = components.get(sign);
+  if (!pieces || !Number.isFinite(extent) || extent > 30)
+    throw new LayoutGap(id, "Expected a known enclosure with a finite span up to 30 em.");
+  const part = (name: string, index: number) => glyph(id + "." + name, pieces[index]!, "Size4-Regular");
+  const top = part("cap", 0), middle = part("stem", 1), bottom = part("foot", 2);
+  const height = (b: Box) => b.rise + b.depth;
+  const base = height(top) + height(bottom);
+  // Shape ends keep their native size. Shorten the pitch, never the
+  // pieces, so fractional pixel positions leave no transparent seam.
+  const count = Math.max(0, Math.ceil((extent - base + .02) / (height(middle) - .04)));
+  const span = Math.max(base - .02, extent);
+  const rise = span / 2 + axis, start = height(top) - rise;
+  const parts: Placement[] = [[top, 0, top.rise - rise], [bottom, 0, span - rise - bottom.depth]];
+  for (let i = 0; i < count; i++) {
+    const center = start + (span - base) * (i + .5) / count;
+    parts.push([part("stem" + i, 1), 0, center + (middle.rise - middle.depth) / 2]);
+  }
+  return pack(top.width, parts);
+}
+
+function sized(id: string, char: string, extent: number, extend: boolean): Box {
   for (const face of sizes) {
     const candidate = glyph(id, char, face);
     if (candidate.rise + candidate.depth >= extent) return candidate;
   }
+  if (extend) return assembled(id, char, extent);
   throw new LayoutGap(id, "Unsupported above 3 em. This size needs an assembled delimiter.");
 }
 
-function fenced(id: string, pair: "()" | "[]", inner: Box) {
+function fenced(id: string, pair: "()" | "[]", inner: Box, extend: boolean) {
   // Balance the fences on the math axis even for an asymmetric body.
   const span = 2 * Math.max(inner.rise - axis, inner.depth + axis);
   const extent = Math.max(span * .901, span - .5);
-  const l = sized(id + ".left", pair[0]!, extent), r = sized(id + ".right", pair[1]!, extent);
+  const l = sized(id + ".left", pair[0]!, extent, extend), r = sized(id + ".right", pair[1]!, extent, extend);
   const x = l.width + inner.width;
   return pack(x + r.width, [[l, 0, 0], [inner, l.width, 0], [r, x, 0]]);
 }
@@ -114,9 +140,9 @@ function fraction(id: string, top: Box, bottom: Box, display: boolean, axis: num
     [rule(id + ".bar", w), .12, -axis]]);
 }
 
-function radical(id: string, body: Box, index: Box | undefined, display: boolean) {
+function radical(id: string, body: Box, index: Box | undefined, display: boolean, extend: boolean) {
   const gap = display ? .15 : .08;
-  const hook = sized(id + ".hook", "√", body.rise + body.depth + gap);
+  const hook = sized(id + ".hook", "√", body.rise + body.depth + gap, extend);
   const extra = hook.rise + hook.depth - body.rise - body.depth - gap;
   const roof = body.rise + gap + extra / 2;
   const overhang = index ? Math.max(0, index.width - .52) : 0;
@@ -199,7 +225,18 @@ export function bracketPart(id:string, char:"⎡"|"⎢"|"⎣"|"⎤"|"⎥"|"⎦")
   return glyph(id,char,"Size4-Regular");
 }
 
-function sequence(items: Notation[], style: Style, path: string, face?: ControlFace): Box {
+export type OpticalScale = "standard" | "nested" | "bounded";
+type Context = { face?: ControlFace | undefined; optics: OpticalScale; depth: number; extend: boolean };
+
+function sizeAt(style: Style, { optics, depth }: Context) {
+  if (optics === "standard") return scale[style];
+  const reduction = .94 ** depth;
+  return optics === "nested" ? scale[style] * reduction :
+    Math.max(scale.small, scale[style] * Math.max(.9, reduction));
+}
+
+function sequence(items: Notation[], style: Style, path: string, ctx: Context): Box {
+  const { face } = ctx;
   const atoms = items.flatMap<Notation>(item => typeof item === "string" ? [...item] : [item]);
   const value = (n: Notation | undefined) => n && typeof n !== "string" && "glyph" in n ? n.glyph : n;
   const parts: Placement[] = [];
@@ -211,7 +248,7 @@ function sequence(items: Notation[], style: Style, path: string, face?: ControlF
     if (typeof atom === "string" && atom.length !== 1)
       throw new LayoutGap(occurrence ?? id, "Expected one glyph per occurrence.");
     const box = typeof atom === "string" ? glyph(id, atom === "-" ? "−" : atom, face, occurrence) :
-      layout(atom, style, id, face);
+      compose(atom, style, id, ctx);
     const next = value(atoms[i + 1]);
     // At a group boundary or after another operator, a sign is unary.
     const cls = atom === "=" ? "relation" : atom === "(" ? "open" :
@@ -231,11 +268,23 @@ function sequence(items: Notation[], style: Style, path: string, face?: ControlF
 }
 
 export function layout(n: Notation, style: Style = "display", path = "root", face?: ControlFace): Box {
+  return compose(n, style, path, { face, optics:"standard", depth:0, extend:false });
+}
+
+export function opticalLayout(n: Notation, style: Style, optics: OpticalScale) {
+  return compose(n, style, "root", { optics, depth:0, extend:true });
+}
+
+function compose(n: Notation, style: Style, path: string, ctx: Context): Box {
+  const { face } = ctx;
   const display = style === "display";
-  const child = (name: string, part: Notation, target: Style = style) =>
-    scaled(layout(part, target, path + "." + name, face), scale[target] / scale[style]);
+  // Reflow at natural sizes first. Only an actual radicand or fenced
+  // interior deepens optical nesting. Expressions and rows do not.
+  const inside = () => ({ ...ctx, depth:ctx.depth + 1 });
+  const child = (name: string, part: Notation, target: Style = style, next = ctx) =>
+    scaled(compose(part, target, path + "." + name, next), sizeAt(target, next) / sizeAt(style, ctx));
   if (typeof n === "string" || "glyph" in n || "row" in n)
-    return sequence(typeof n !== "string" && "row" in n ? n.row : [n], style, path, face);
+    return sequence(typeof n !== "string" && "row" in n ? n.row : [n], style, path, ctx);
   if ("numerator" in n) {
     const inner = display ? "text" : script(style);
     return fraction(path, child("top", n.numerator, inner), child("bottom", n.denominator, inner), display,
@@ -247,12 +296,12 @@ export function layout(n: Notation, style: Style = "display", path = "root", fac
   if ("operator" in n) return largeOperator(path, n, style,
     n.upper ? child("upper", n.upper, script(style)) : undefined,
     n.lower ? child("lower", n.lower, script(style)) : undefined);
-  if ("root" in n) return radical(path, child("body", n.root),
-    n.index ? child("index", n.index, "small") : undefined, display);
+  if ("root" in n) return radical(path, child("body", n.root, style, inside()),
+    n.index ? child("index", n.index, "small") : undefined, display, ctx.extend);
   if ("phantom" in n) return { ...child("space", n.phantom), marks: [] };
-  if ("parentheses" in n) return fenced(path, "()", child("inside", n.parentheses));
+  if ("parentheses" in n) return fenced(path, "()", child("inside", n.parentheses, style, inside()), ctx.extend);
   if ("matrix" in n) return fenced(path, "[]", matrixBody(path, n.matrix.map((r, i) =>
-    r.map((cell, j) => child("cell" + i + "." + j, cell, "text")))));
+    r.map((cell, j) => child("cell" + i + "." + j, cell, "text")))), ctx.extend);
   if ("base" in n) return scripts(child("base", n.base),
     n.sup ? child("sup", n.sup, script(style)) : undefined,
     n.sub ? child("sub", n.sub, script(style)) : undefined, display);

@@ -48,7 +48,8 @@
     {
       "id": "optics",
       "title": "Judge nested type at equal em sizes",
-      "status": "planned"
+      "summary": "Try ?set=enclosures#deep and follow the reference link. Judge the j, nested roofs and formula 16. The standard lens preserves body size. Optical alternatives remain local.",
+      "status": "complete"
     },
     {
       "id": "reading",

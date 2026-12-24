@@ -87,11 +87,39 @@
       "scope": "operators",
       "checkedAt": "2026-12-24T05:50:27.525Z",
       "notes": "5 passed. 22 cases rendered with three engines in both styles. Checked actual composite advances and family match, single moving numerator and original comparison and distribution after reconnecting the legacy sum. Display quotient measures 5.46 em by 1.36 above and 0.88 below for KP and KaTeX. No general parity claim."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "optics",
+      "checkedAt": "2026-12-24T05:53:18.167Z",
+      "notes": "Optical path produced 0.49999999999999994 after composing ratios. Compare to intended half-em within a small numeric tolerance."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "optics",
+      "checkedAt": "2026-12-24T05:53:22.222Z",
+      "notes": "83 passed. 18 mixed cases across three engines at matched sizes in display and inline. 18 three-way KP readings. Five levels pressure the 0.5 em floor. Fixed pieces for tall roots and parens. The original twelve retain their documented 3 em ceiling. At 27 px example 16 KP and KaTeX widths round to 11.38 em but ascent differs by 0.17 em."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "optics",
+      "checkedAt": "2026-12-24T05:53:22.790Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"enclosure variants|operator sheet|compare locally rendered notation\"",
+      "status": "passed",
+      "scope": "optics",
+      "checkedAt": "2026-12-24T05:53:23.353Z",
+      "notes": "3 passed. 18 mixed cases across three engines at matched sizes in display and inline. 18 three-way KP readings. Five levels pressure the 0.5 em floor. Fixed pieces for tall roots and parens. The original twelve retain their documented 3 em ceiling. At 27 px example 16 KP and KaTeX widths round to 11.38 em but ascent differs by 0.17 em."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "operators. Compare ?set=operators&guides=1 and night.html?view=near-misses&at=1000. Review display, inline and scripted signs with their limits and body. Candidate only."
+    "summary": "optics. Try ?set=enclosures#deep and follow the reference link. Judge the j, nested roofs and formula 16. The standard lens preserves body size. Optical alternatives remain local."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

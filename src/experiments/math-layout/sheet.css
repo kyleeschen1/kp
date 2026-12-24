@@ -13,6 +13,7 @@
 * { box-sizing: border-box; }
 body, p, h1, h2, h3 { margin: 0; }
 main { width: min(94%, 1400px); margin: auto; padding: 42px 0 60px; }
+.description .katex-mathml { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
 .sets { display:flex; flex-wrap:wrap; gap: 8px 24px; margin: 16px 0; }
 .sets a { color:inherit; text-underline-offset: .25em; text-decoration-color: var(--rule); }
 .sets a[aria-current] { font-weight:600; text-decoration-color:currentColor; }
