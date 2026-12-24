@@ -1,0 +1,28 @@
+.depth .holder{width:min(100%,368px);position:relative;aspect-ratio:342/390;margin:10px auto;}
+.depth .camera,.depth .space,.depth .rotor,.depth .plane,.depth .wire,.depth .bead,.depth .tier{position:absolute;}
+.depth .camera{top:50%;left:50%;}
+.depth .space{inset:0;}
+.depth .labels{z-index:1;}
+.depth .rotor{width:0;height:0;transform-style:preserve-3d;transform:rotateX(calc(-1 * var(--tilt))) rotateY(var(--yaw));}
+.depth .plane{width:246px;height:174px;top:-87px;left:-123px;border:1.6px solid var(--rule);
+  background:color-mix(in srgb,var(--paper) 65%,transparent);border-radius:10px;pointer-events:none;}
+.depth .plane.current{border:2px solid var(--teal);background:color-mix(in srgb,var(--tint) 72%,transparent);}
+.depth .wire{width:3px;left:-1.5px;top:0;background:var(--accent);pointer-events:none;}
+.depth .bead {width:var(--diameter);height:var(--diameter);top:calc(-.5 * var(--diameter));left:calc(-.5 * var(--diameter));
+  padding:0;font:20px Georgia,serif;border:1.5px solid var(--muted);background:var(--surface);color:var(--ink);border-radius:50%;}
+.depth .tier{font:17px Georgia,serif;left:0;transform:translateY(-50%);color:var(--muted);pointer-events:none;}
+.depth .tier.current{color:var(--teal);text-decoration:underline;text-underline-offset:4px;}
+.depth .in-layer{color:var(--teal);background:var(--tint);border-color:var(--teal);}
+.depth .in-dot {border:2px solid var(--accent);}
+.depth :is(.bead,.flat button,.summands button)[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--surface);}
+.depth :is(#sum,#axes,.focus-term){text-align:center;}
+.depth #axes{font:21px Georgia,serif;color:var(--teal);}
+.depth #sum{font-size:clamp(22px,2.4vw,30px);margin:16px 0;}
+.depth #layers {margin:16px 0;justify-content:center;}
+.depth .flat,.depth .summands {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.depth .flat {max-width:284px;margin:14px auto;}
+.depth .flat button{font:23px Georgia,serif;background:var(--tint);}
+.depth .summands button{padding:9px 2px;font-weight:500;}
+.depth .summands span{display:block;font-weight:650;margin-bottom:2px;}
+.depth .focus-term h3 {margin-bottom:7px;color:var(--accent);}
+@media(max-width:410px){.depth .summands button{font-size:13px;}}

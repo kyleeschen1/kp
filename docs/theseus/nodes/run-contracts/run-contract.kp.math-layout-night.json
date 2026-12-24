@@ -162,7 +162,8 @@
     {
       "id": "depth-box",
       "title": "Compare a dot product and an outer layer",
-      "status": "planned"
+      "summary": "Review night.html?view=depth-box&at=1000. Follow T232 in the layer, dot and stack, then choose another circle. Judge whether depth helps over the adjacent flat view.",
+      "status": "complete"
     },
     {
       "id": "impulse",

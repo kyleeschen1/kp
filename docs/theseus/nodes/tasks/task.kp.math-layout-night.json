@@ -781,11 +781,46 @@
       "scope": "quadratic",
       "checkedAt": "2026-12-24T04:08:33.735Z",
       "notes": "57 passed. Existing Graph2D two-unit trace and material IDs checked at both ends. Coefficients, mapped points and vertical staging sampled at 1001 positions per case. Same expansion curve, retained point on rewind, dark phone and reduced motion tested. Separate vertical example makes no extension of the horizontal trace."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"depth layer share\"",
+      "status": "failed",
+      "scope": "depth-box",
+      "checkedAt": "2026-12-24T04:11:54.713Z",
+      "notes": "Centers, upright circles and hit tests passed, but the rendered CSS planes intersected the labels, washing out half of each number. Separate depth contexts under one camera and verify actual paint inside the selected disk."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "depth-box",
+      "checkedAt": "2026-12-24T04:12:12.752Z",
+      "notes": "47 passed. All eighteen products reuse the real pair objects. Separate camera contexts keep label interiors clear of the shelves. Actual hit targets, sampled raster, keyboard, motion, reduced motion and resize passed. Worst projected center error under 0.001 CSS px at the tested angles. No WebGL required."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "depth-box",
+      "checkedAt": "2026-12-24T04:12:13.518Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"depth layer share\"",
+      "status": "passed",
+      "scope": "depth-box",
+      "checkedAt": "2026-12-24T04:12:14.105Z",
+      "notes": "1 passed. All eighteen products reuse the real pair objects. Separate camera contexts keep label interiors clear of the shelves. Actual hit targets, sampled raster, keyboard, motion, reduced motion and resize passed. Worst projected center error under 0.001 CSS px at the tested angles. No WebGL required."
+    },
+    {
+      "command": "npm run test:matrix-interpretations",
+      "status": "passed",
+      "scope": "depth-box",
+      "checkedAt": "2026-12-24T04:12:14.668Z",
+      "notes": "23 passed. All eighteen products reuse the real pair objects. Separate camera contexts keep label interiors clear of the shelves. Actual hit targets, sampled raster, keyboard, motion, reduced motion and resize passed. Worst projected center error under 0.001 CSS px at the tested angles. No WebGL required."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "quadratic. Review night.html?view=quadratic&at=500. Pick One right and compare its coordinates with x = 0. Switch to the separate three-right two-up case."
+    "summary": "depth-box. Review night.html?view=depth-box&at=1000. Follow T232 in the layer, dot and stack, then choose another circle. Judge whether depth helps over the adjacent flat view."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

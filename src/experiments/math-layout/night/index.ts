@@ -67,6 +67,9 @@ const studies: readonly Study[] = [
   { id: "quadratic", group: "Graphs · Rewriting and shifting", title: "Which vertex moves?",
     question: "Expand (x + 1)² and translate x². Compare a moving point with the output at a fixed input.",
     open: () => import("./quadratic.ts") },
+  { id: "depth-box", group: "Linear algebra · Depth", title: "Where does this zero belong?",
+    question: "Choose one product in the stack. Find it in a flat layer and in the sum that produces a single entry of AB.",
+    open: () => import("./depth-box.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;
