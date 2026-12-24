@@ -150,7 +150,8 @@
     {
       "id": "cycle",
       "title": "Relate a derivative cycle to a fixed table",
-      "status": "planned"
+      "summary": "Review night.html?view=cycle&at=500. Differentiate once, try order 17 and a fresh question, then check that Return recovers the original table.",
+      "status": "complete"
     },
     {
       "id": "quadratic",

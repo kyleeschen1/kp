@@ -61,6 +61,9 @@ const studies: readonly Study[] = [
   { id: "enclosures", group: "Case 12 · Tall brackets", title: "How do we make room for a third row?",
     question: "Watch the two corners of each bracket. Stop halfway to see how the straight section fills the gap before the new row enters.",
     open: () => import("./enclosures.ts") },
+  { id: "cycle", group: "Calculus · Derivatives", title: "When does sine come back?",
+    question: "Choose a function and take one derivative at a time. Fold the rows into a cycle, then try an unfamiliar order.",
+    open: () => import("./cycle.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;
