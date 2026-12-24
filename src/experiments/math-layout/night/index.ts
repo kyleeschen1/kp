@@ -109,6 +109,9 @@ const studies: readonly Study[] = [
   { id: "teacher-routes", group: "Teaching · One collision", title: "What changes when the class knows calculus?",
     question: "Keep both pushes and the same prediction. Switch the method, then compare what you can ask about a rising force.",
     open: () => import("./teacher-routes.ts") },
+  { id: "market-inverse", group: "Economics · Evidence", title: "Price went up. What happened?",
+    question: "Choose one record. Look up sales, then seller receipts. Decide what you would still need to know. Open any account to see the argument.",
+    open: () => import("./market-inverse.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

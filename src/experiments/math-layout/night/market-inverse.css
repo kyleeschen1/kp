@@ -1,0 +1,20 @@
+.histories .note, .histories p + p, .histories h2 + p, .histories details p, .histories #clues,
+.histories h3 + p, .histories a, .histories #holdout details { margin-top: 8px; }
+.histories a { display: inline-block; }
+.histories #known:not(:empty) { margin-top: 18px; padding: 12px; background: var(--tint); }
+.histories #known p { margin: 0; padding-right: 16px; }
+.histories #accounts { margin-top: 16px; }
+.histories #accounts details { border-top: 1px solid var(--rule); padding: 14px 10px; }
+.histories #accounts summary { display: grid; grid-template-columns: 1em 1fr 1fr 1.3fr; align-items: baseline; gap: 12px; }
+.histories #accounts summary::before { content: "+"; }
+.histories #accounts details[open] summary::before { content: "−"; }
+.histories #accounts summary span:nth-child(2) { color: var(--muted); font-weight: 400; }
+.histories #accounts [data-fits="false"] span:last-child { color: var(--accent); }
+.histories #accounts [data-fits="true"] { background: var(--tint); }
+@media(max-width:820px) {
+  .histories #files { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .histories #files span { grid-column: 1 / -1; }
+  .histories #files button { padding-inline: 0; }
+  .histories #accounts summary { grid-template-columns: 1em 1fr; gap: 3px 12px; }
+  .histories #accounts span { grid-column: 2; }
+}

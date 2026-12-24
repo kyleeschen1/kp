@@ -1,0 +1,37 @@
+import {expect,test} from "@playwright/test";
+import {visit,capture} from "./math-layout-study.ts";
+
+test("higher prices allow incompatible histories until a separating observation",async({page},info)=>{
+  await visit(page,"market-inverse");
+  const matches=page.locator("#accounts [data-fits=true]");
+  const field=(name:string)=>page.locator("#clues").getByRole("button",{name});
+  const record=(name:string)=>page.locator("#files").getByRole("button",{name,exact:true});
+  await expect(matches).toHaveCount(5);
+  await expect(page.locator("#known")).toBeEmpty();
+  await field("Units").press("Space");
+  await expect(matches).toHaveCount(3);
+  await expect(page.locator("#known")).toContainText("6 → 4");
+  await matches.nth(1).locator("summary").press("Enter");
+  await capture(page,info,"histories");
+  await field("Seller receipts").click();
+  await expect(matches).toHaveCount(1);
+  await expect(matches).toContainText("tax");
+  await field("Seller receipts").click();
+  await expect(matches).toHaveCount(3);
+  await record("C").click();
+  await expect(page.locator("#known")).toBeEmpty();
+  for(const name of ["Units","Seller receipts","Unfilled"])await field(name).click();
+  await expect(matches).toHaveCount(2);
+  await field("Marginal cost").click();
+  await expect(matches).toContainText("One seller");
+  await record("D").press("Enter");
+  await field("Units").click();
+  await field("Unfilled").click();
+  await expect(matches).toContainText("ceiling");
+  await page.locator("#holdout summary").click();
+  await expect(page.locator("#holdout details")).toContainText("9 → 15");
+  await capture(page,info,"histories-mobile",360);
+  await page.locator(".histories > details summary").click();
+  await page.locator(".histories a").click();
+  await expect(page.locator("#chosen-result")).toContainText("Q = 12");
+});

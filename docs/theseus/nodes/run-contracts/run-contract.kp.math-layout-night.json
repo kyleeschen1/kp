@@ -252,7 +252,8 @@
     {
       "id": "market-inverse",
       "title": "Separate possible causes of a higher price",
-      "status": "planned"
+      "summary": "Review night.html?view=market-inverse. Choose C, then units sold and seller receipts. Compare the two remaining explanations before measuring cost at the old output.",
+      "status": "complete"
     },
     {
       "id": "author-cost",
