@@ -318,11 +318,46 @@
       "scope": "lesson",
       "checkedAt": "2026-12-24T06:28:00.233Z",
       "notes": "3 passed. Nine goals by five backgrounds, every minimal route and each dependency removal checked. Generated readings come from the mechanics models. Three Chromium checks include reorder, omission, last valid preview and a matched-time jump. These proposed prerequisites remain teaching judgments."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "spring-practice",
+      "checkedAt": "2026-12-24T06:30:42.805Z",
+      "notes": "The rate explanation referenced an undeclared mass. Read massKg from the same checked release, strengthen transfer to always change the rate and rerun."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "spring-practice",
+      "checkedAt": "2026-12-24T06:30:43.628Z",
+      "notes": "The rate explanation referenced an undeclared mass. Read massKg from the same checked release, strengthen transfer to always change the rate and rerun."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "spring-practice",
+      "checkedAt": "2026-12-24T06:31:07.489Z",
+      "notes": "105 passed. Each eligible goal and background has one visible key across nonzero, pushed and limiting cases. Every transfer changes the natural frequency. Scoped reruns passed after fixing the rate explanation. The answer, plot and evidence stay unmounted until submission. This tests mechanics, not learning outcomes."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "spring-practice",
+      "checkedAt": "2026-12-24T06:31:08.486Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"predict before|compose a checked\"",
+      "status": "passed",
+      "scope": "spring-practice",
+      "checkedAt": "2026-12-24T06:31:09.131Z",
+      "notes": "2 passed. Each eligible goal and background has one visible key across nonzero, pushed and limiting cases. Every transfer changes the natural frequency. Scoped reruns passed after fixing the rate explanation. The answer, plot and evidence stay unmounted until submission. This tests mechanics, not learning outcomes."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "lesson. Review course.html?view=lesson. Add the energy explanation, move it up, remove the force explanation and restore the working draft. Open the last experiment at the preview time."
+    "summary": "spring-practice. Review course.html?view=spring-practice&level=observe. Pick Right, check, try the new release and compare the pull. Switch to Engineering for the pair."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

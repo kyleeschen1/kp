@@ -108,7 +108,8 @@
     {
       "id": "spring-practice",
       "title": "Probe understanding at each level",
-      "status": "planned"
+      "summary": "Review course.html?view=spring-practice&level=observe. Pick Right, check, try the new release and compare the pull. Switch to Engineering for the pair.",
+      "status": "complete"
     },
     {
       "id": "share",

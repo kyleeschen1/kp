@@ -1,0 +1,15 @@
+.predict { padding:22px 0; max-width:74ch; }
+.predict .purpose { margin-bottom:8px; }
+.predict fieldset { padding:0; border:none; margin:0 0 16px; min-inline-size:0; }
+.predict legend { font-size:1.15rem; line-height:1.45; font-weight:520; display:block; padding:0; margin:0 0 14px; }
+.predict label { display:flex; align-items:baseline; gap:12px; padding:10px 0; border-top:1px solid var(--rule); cursor:pointer; }
+.predict label:has(input:checked) { color:var(--accent); }
+.predict input { margin:0; }
+.predict fieldset:disabled label { cursor:default; }
+.predict .feedback:not(:empty) { margin:5px 0 18px; }
+.predict .feedback p { margin-top:8px; }
+.predict .feedback[data-result=revisit] h3 { color:var(--accent); }
+.predict .primary:disabled { background:var(--paper); color:var(--muted); border:1px solid var(--rule); }
+.practice-picker label { display:grid; gap:4px; font-size:var(--label); min-width:0; }
+.practice-picker select { min-width:0; max-width:100%; }
+.practice-settings { margin-top:20px; }
