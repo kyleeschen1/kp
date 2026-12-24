@@ -18,6 +18,9 @@ const products = group.terms.map((term, i) => ({
 } as const));
 const target = { id: "target.root", kind: "sum", terms: products } as const;
 
+// Numerical readings and the compositor consume the same checked operands.
+export const fractionStep = { source, target } as const;
+
 export const numeratorBindings = {
   [roles.sourceRoot]: source.id, [roles.commonFactor]: factor.id,
   [roles.sourceGroupedSum]: group.id, [roles.sourceAddends]: group.terms.map(t => t.id),

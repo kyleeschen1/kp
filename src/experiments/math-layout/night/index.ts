@@ -1,0 +1,72 @@
+import "./night.css";
+import { LayoutGap } from "../layout.ts";
+
+type Handle = { pause?: () => void; dispose(): void };
+type Study = {
+  id: string; group: string; title: string; question: string;
+  open(): Promise<{ mount(root: HTMLElement): Handle }>;
+};
+
+const studies: readonly Study[] = [
+  { id: "same-function", group: "Equation & graph", title: "When does the line move?",
+    question: "Watch the point at b = 0. First distribute the factor, then change c from 3 to 5.",
+    open: () => import("./same-function.ts") },
+];
+
+const root = document.querySelector<HTMLElement>("#study")!;
+const footer = document.querySelector("footer")!;
+const active = new URLSearchParams(location.search).get("view");
+let handle: Handle | undefined;
+let retired = false;
+
+function link(study: Study, label: string) {
+  const anchor = document.createElement("a");
+  anchor.href = "?view=" + study.id;
+  anchor.textContent = label;
+  return anchor;
+}
+
+function index() {
+  root.className = "index";
+  for (const item of studies) {
+    const row = link(item, "");
+    const group = document.createElement("span"), title = document.createElement("strong");
+    const question = document.createElement("span");
+    group.className = "eyebrow";
+    group.textContent = item.group;
+    title.textContent = item.title;
+    question.textContent = item.question;
+    row.append(group, title, question);
+    root.append(row);
+  }
+  footer.hidden = true;
+}
+
+async function open() {
+  if (active === null) return index();
+  const study = studies.find(s => s.id === active);
+  if (!study) throw new LayoutGap("view", "Unknown study. Choose a question from All studies.");
+  document.title = study.title + " · Kinetic Press";
+  document.querySelector("#series")!.textContent = "Math layout lab   /   " + study.group;
+  document.querySelector("h1")!.textContent = study.title;
+  document.querySelector(".lead")!.textContent = study.question;
+  const next = studies[studies.indexOf(study) + 1];
+  if (next) footer.append(link(next, next.title + " →"));
+  const { mount } = await study.open();
+  if (retired) return;
+  handle = mount(root);
+  await document.fonts.ready;
+}
+
+document.addEventListener("visibilitychange", () => { if (document.hidden) handle?.pause?.(); });
+window.addEventListener("pagehide", event => {
+  if (event.persisted) return handle?.pause?.();
+  retired = true;
+  handle?.dispose();
+  handle = undefined;
+});
+open().catch((error: unknown) => {
+  root.setAttribute("role", "alert");
+  root.textContent = error instanceof LayoutGap ? error.path + " · " + error.message :
+    "Could not open this study. " + String(error);
+}).finally(() => root.setAttribute("aria-busy", "false"));

@@ -50,7 +50,8 @@ function reading(beat: number) {
   return "Both products share the same factor.";
 }
 
-export function mountSlot(panel: HTMLDetailsElement, display: boolean, initial: number) {
+export function mountSlot(panel: HTMLDetailsElement, display: boolean, initial: number,
+  onSample?: (progress: number, poses: ReturnType<typeof sampleSlot>) => void) {
   const plan = slotPlan(display);
   const svg = draw(plan.box);
   const elements = new Map([...svg.querySelectorAll<SVGElement>("[data-instance]")]
@@ -109,6 +110,7 @@ export function mountSlot(panel: HTMLDetailsElement, display: boolean, initial: 
       checkpoints.forEach((button, i) => button.setAttribute("aria-pressed", String(i === beat)));
     }
     if (clock.getStatus() !== "playing") controls();
+    onSample?.(p, poses);
   }
   function pause() {
     clock.pause();
@@ -139,7 +141,7 @@ export function mountSlot(panel: HTMLDetailsElement, display: boolean, initial: 
   range.oninput = () => clock.seek(range.valueAsNumber / 1000);
   panel.ontoggle = () => { if (!panel.open) pause(); };
   return {
-    pause, position,
+    pause, position, seek: (p: number) => clock.seek(p),
     dispose() {
       panel.ontoggle = null;
       reduced.removeEventListener("change", motionPreference);

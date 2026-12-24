@@ -42,7 +42,8 @@
     {
       "id": "same-function",
       "title": "Distinguish an equivalent rewrite from a parameter change",
-      "status": "planned"
+      "summary": "Ready for review at night.html?view=same-function. Select a sample from either view. The graph holds through distribution and changes only with inputs. Judge the two steps separately before reuse.",
+      "status": "complete"
     },
     {
       "id": "latex-input",

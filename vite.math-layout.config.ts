@@ -10,6 +10,9 @@ export default defineConfig({
   server: kpViteDevelopmentServer({ port: 8217 }),
   build: kpViteProductionBuild({
     outDir: "dist/math-layout",
-    entries: { comparison: resolve(root, "." + pathname + "index.html") }
+    entries: {
+      comparison: resolve(root, "." + pathname + "index.html"),
+      studies: resolve(root, "." + pathname + "night.html")
+    }
   })
 });
