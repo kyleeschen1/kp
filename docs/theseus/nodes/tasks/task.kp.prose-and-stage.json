@@ -563,11 +563,46 @@
       "scope": "graph",
       "checkedAt": "2026-12-24T12:14:49.261Z",
       "notes": "A fixed Graph2D frame holds baseline and ending curves and equilibria. The marker follows 1001 distinct monopoly prices. Selected measures drive a five-model tour and printable comparison. A rewrite stays put and differentiated products require demand, cost and entry assumptions. Checked firm optima, surplus, no fabricated point, phone and original studies."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'selectable program|pure extraction|heap extraction'",
+      "status": "failed",
+      "scope": "code",
+      "checkedAt": "2026-12-24T12:20:26.523Z",
+      "notes": "Located the price selector by explicit accessible name and role, including a narrow screen."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "code",
+      "checkedAt": "2026-12-24T12:20:27.555Z",
+      "notes": "Removed placeholder callback and assigned the proper selection behavior for each example."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'selectable program|pure extraction|heap extraction'",
+      "status": "passed",
+      "scope": "code",
+      "checkedAt": "2026-12-24T12:20:28.469Z",
+      "notes": "Keep a selectable complete JS listing while following a checked call. Select either a statement or a trace step. A lifted product changes parent, preserves token IDs under wrapping and splits its binding from the use. A heap step keeps the same item in the tree and array through return. Verified exact copied text during transit, phone, print and existing controls."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "code",
+      "checkedAt": "2026-12-24T12:20:29.189Z",
+      "notes": "Keep a selectable complete JS listing while following a checked call. Select either a statement or a trace step. A lifted product changes parent, preserves token IDs under wrapping and splits its binding from the use. A heap step keeps the same item in the tree and array through return. Verified exact copied text during transit, phone, print and existing controls."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "code",
+      "checkedAt": "2026-12-24T12:20:29.857Z",
+      "notes": "Keep a selectable complete JS listing while following a checked call. Select either a statement or a trace step. A lifted product changes parent, preserves token IDs under wrapping and splits its binding from the use. A heap step keeps the same item in the tree and array through return. Verified exact copied text during transit, phone, print and existing controls."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "A fixed Graph2D frame holds baseline and ending curves and equilibria. The marker follows 1001 distinct monopoly prices. Selected measures drive a five-model tour and printable comparison. A rewrite stays put and differentiated products require demand, cost and entry assumptions. Checked firm optima, surplus, no fabricated point, phone and original studies."
+    "summary": "Keep a selectable complete JS listing while following a checked call. Select either a statement or a trace step. A lifted product changes parent, preserves token IDs under wrapping and splits its binding from the use. A heap step keeps the same item in the tree and array through return. Verified exact copied text during transit, phone, print and existing controls."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

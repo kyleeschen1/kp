@@ -1,0 +1,21 @@
+@import "../passage/listing.css";
+.code-study .options {margin-top:1rem}
+.code-study .options:empty {display:none}
+.code-study .options label {font-size:var(--label)}
+.code-study .execution {list-style:none;padding:0;margin:.6rem 0}
+.code-study .execution li {display:grid;grid-template-columns:7rem 1fr;align-items:baseline;gap:.75em;margin:.24rem 0}
+.code-study .reason {margin:.85rem auto .4rem;min-height:3.15em}
+.code-study .program {overflow:auto}
+.code-study .program code {font-size:1rem;user-select:none;margin:auto}
+.code-study .illustration .note {margin-top:.45rem}
+.code-study .heap figure svg {width:100%;max-height:15rem}
+.code-study .picked {color:var(--relation);text-align:center}
+@media(max-width:540px){
+  .code-study .timeline .stops {display:flex;gap:.3rem .6rem;flex-wrap:wrap;justify-content:center}
+  .code-study .timeline .stops button {font-size:var(--label)}
+  .code-study .timeline input {width:100%}
+}
+@media print{
+  .code-study :is(.controls,.scrub,.illustration,.related) {display:none}
+  .code-study .execution button {border:none}
+}

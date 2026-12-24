@@ -27,5 +27,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./depth.ts")},
   {id:"shock",area:"Permanent readings",title:"How much of a cost increase reaches buyers?",
     question:"Keep the axes still. Trace one change through four ways of setting a price, then see why a fifth needs more information.",
-    open:()=>import("./shock.ts")}
+    open:()=>import("./shock.ts")},
+  {id:"code",area:"Permanent readings",title:"What does this line do?",
+    question:"Select a statement or a step in the trace. Keep the program on paper while you follow an edit, a value or a return.",
+    open:()=>import("./code.ts")}
 ];

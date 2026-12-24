@@ -1,0 +1,9 @@
+.listing {font:1rem/1.7 ui-monospace,Menlo,monospace;font-variant-ligatures:none;tab-size:2;
+  background:var(--surface);text-align:left;margin:.4rem 0;padding:.6rem .2rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.listing code {font:inherit}
+.listing [data-instruction] {cursor:text}
+.listing .keyword {color:var(--relation)}
+@media screen {
+  .listing [data-active] {background:var(--warm);box-shadow:0 0 0 .14em var(--warm)}
+  .listing [data-instruction]:hover {text-decoration:underline;text-decoration-color:var(--axis);text-underline-offset:.24em}
+}

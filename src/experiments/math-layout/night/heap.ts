@@ -42,7 +42,7 @@ function slots(art:SVGSVGElement,view:View){
   };
 }
 
-function board(host:HTMLElement,view:View,pick:(item:Token)=>void){
+export function board(host:HTMLElement,view:View,pick:(item:Token)=>void){
   const art=svg(host,"svg",{viewBox:view==="tree"?"0 0 520 317":"0 0 520 256",role:"group",
     "aria-label":view==="tree"?"Tree and extracted output":"Array with zero-based indices"});
   const show=slots(art,view);

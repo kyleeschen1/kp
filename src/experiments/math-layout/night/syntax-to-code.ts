@@ -4,6 +4,28 @@ import { LayoutGap } from "../layout-values.ts";
 import { timeline } from "./timeline.ts";
 import "./syntax-to-code.css";
 
+export function drawEdit(code:HTMLElement,start:ReturnType<typeof extraction>){
+  const instances=start.tracks.map(({token,inserted,carried})=>{
+    const span=document.createElement("span");
+    span.textContent=token.text;
+    span.dataset["occurrence"]=token.id;
+    span.className=carried?"carried-code":token.id===start.binding.declaration||token.id===start.binding.reference?
+      "bound-name":token.kind;
+    if(inserted)span.dataset["new"]="true";
+    code.append(span);
+    return span;
+  });
+  return (plan:ReturnType<typeof extraction>,progress:number)=>{
+    const poses=plan.sample(progress);
+    for(const [i,node] of instances.entries()){
+      const {x,y,reveal,id}=poses[i]!;
+      if(node.dataset["occurrence"]!==id)throw new LayoutGap(id,"Rebind a changed source before positioning its words.");
+      node.style.transform=`translate(${x}ch,${y*2.25}em)`;
+      if(node.dataset["new"])node.style.clipPath="inset(0 "+((1-reveal)*100)+"% 0 0)";
+    }
+  };
+}
+
 export function mount(root:HTMLElement) {
   root.innerHTML=`<div class="panel extract">
     <div class="controls"><span>Line width</span><div id="wrap"></div><span>Indent</span><div id="indent"></div></div>
@@ -34,16 +56,7 @@ export function mount(root:HTMLElement) {
   const available=()=>Math.floor(10*source.getBoundingClientRect().width/measure.getBoundingClientRect().width);
   const start=extraction(48,indent);
   let plan=start;
-  const instances=start.tracks.map(({token,inserted,carried})=>{
-    const span=document.createElement("span");
-    span.textContent=token.text;
-    span.dataset["occurrence"]=token.id;
-    span.className=carried?"carried-code":token.id===start.binding.declaration||token.id===start.binding.reference?
-      "bound-name":token.kind;
-    if(inserted)span.dataset["new"]="true";
-    code.append(span);
-    return span;
-  });
+  const edit=drawEdit(code,start);
   const modes=[false,true].map(compact=>button(at("#wrap"),compact?"24 columns":"Fit",()=>{
     force=compact;reset();
   }));
@@ -79,12 +92,7 @@ export function mount(root:HTMLElement) {
     examples[1]!.textContent=plan.after.sourceText;
   }
   function paint(p:number){
-    const poses=plan.sample(p);
-    for(const [i,node] of instances.entries()){
-      const {x,y,reveal}=poses[i]!;
-      node.style.transform=`translate(${x}ch,${y*2.25}em)`;
-      if(node.dataset["new"])node.style.clipPath="inset(0 "+((1-reveal)*100)+"% 0 0)";
-    }
+    edit(plan,p);
     const text=p===0?plan.before.sourceText:p===1?plan.after.sourceText:"Editing the code. Both snippets are available below.";
     if(source.getAttribute("aria-label")!==text)source.setAttribute("aria-label",text);
   }

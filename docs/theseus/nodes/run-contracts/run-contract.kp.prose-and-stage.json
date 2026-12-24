@@ -150,7 +150,8 @@
     {
       "id": "code",
       "title": "Listings with worked traces",
-      "status": "planned"
+      "summary": "Keep a selectable complete JS listing while following a checked call. Select either a statement or a trace step. A lifted product changes parent, preserves token IDs under wrapping and splits its binding from the use. A heap step keeps the same item in the tree and array through return. Verified exact copied text during transit, phone, print and existing controls.",
+      "status": "complete"
     },
     {
       "id": "diagram",

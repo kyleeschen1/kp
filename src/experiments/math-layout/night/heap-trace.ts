@@ -1,4 +1,4 @@
-import {LayoutGap} from "../layout.ts";
+import {LayoutGap} from "../layout-values.ts";
 
 export type Token={readonly id:string;readonly value:number};
 type Event="heap"|"exchange"|"shrink"|"siblings"|"parent"|"sift";
