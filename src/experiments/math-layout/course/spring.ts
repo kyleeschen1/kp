@@ -33,7 +33,7 @@ const template=`<div class="spring-lab">
 
 type Study<T extends Run>={
   prepare(s:Spring,search:URLSearchParams):T;
-  read(lab:HTMLElement,search:URLSearchParams,signal:AbortSignal,commit:()=>void):(run:T,f:Instant)=>void;
+  read(lab:HTMLElement,search:URLSearchParams,signal:AbortSignal,commit:()=>void,seek:(p:number)=>void):(run:T,f:Instant)=>void;
   observation(run:T,f:Instant):string;
 };
 
@@ -45,16 +45,17 @@ export function springLab<T extends Run>(root:HTMLElement,study:Study<T>) {
   const link=root.querySelector<HTMLAnchorElement>("#instant")!;
   const controller=new AbortController(),signal=controller.signal;
   const sliders=new Map<Setting,HTMLInputElement>();
+  const seek=(p:number)=>{clock.pause();clock.seek(p);};
   const showReading=study.read(at(".spring-lab"),search,signal,()=>{
     clock.pause();run=study.prepare(run.s,search);rebuild();paint(clock.position());
-  });
-  const systems=[["spring","Free motion"],["loss","Add damping"]] as const;
+  },seek);
+  const systems=[["spring","Free motion"],["loss","Damping"],["drive","Periodic drive"]] as const;
   const links=systems.filter(([key])=>key!==search.get("view")).map(([key,title])=>{
     const a=document.createElement("a");a.textContent=title;
     at("#systems").append(a);
     return {key,a};
   });
-  const traces=graphs(at(".paths"),signal,p=>{clock.pause();clock.seek(p);});
+  const traces=graphs(at(".paths"),signal,seek);
   const mass=apparatus(at("#apparatus"),signal,x=>{
     const input=sliders.get("startM")!;
     input.value=String(x);

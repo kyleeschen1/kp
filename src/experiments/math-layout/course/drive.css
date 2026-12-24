@@ -1,0 +1,8 @@
+.drive-controls { display:flex; gap:24px; flex-wrap:wrap; align-items:center; font-size:var(--label); margin:14px 0; }
+.drive-controls label { flex:1 1 215px; }
+.drive-controls output { float:right; }
+.spring-lab #decomposition svg { cursor:ew-resize; touch-action:pan-y; }
+.spring-lab .transient { stroke:var(--relation); stroke-dasharray:5 5; stroke-width:2.2; }
+.spring-lab .periodic { stroke-width:3; }
+#decomposition figcaption { justify-content:center; padding:0; }
+#parts { font-size:var(--label); }

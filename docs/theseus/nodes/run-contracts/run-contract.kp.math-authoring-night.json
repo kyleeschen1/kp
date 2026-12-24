@@ -90,7 +90,8 @@
     {
       "id": "drive",
       "title": "Distinguish resonance from a transient",
-      "status": "planned"
+      "summary": "Try course.html?view=drive&level=engineering&at=653&ratio=1&zeta=0. Compare the growing solid component and the dashed adjustment. Switch to Light. Judge the component labels at the pinned time.",
+      "status": "complete"
     },
     {
       "id": "modes",
