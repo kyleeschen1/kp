@@ -24,25 +24,26 @@ export function participates(grid:Grid,spot:Spot){
 export const times=[distributionMs,splitMs];
 export const names=["Function","Bring down n","Simplify"];
 
-export function monomial({m,n}:Spot):Proof{
+export function monomial({m,n}:Spot,variable:"x"|"y"="x"):Proof{
   if(!Number.isInteger(m)||!Number.isInteger(n)||m<1||n<2||m>16||n>17)
     throw new LayoutGap("power","Use a displayed pair of powers.");
-  const base=part("base","x"),power=part("power",String(n));
-  const fixed=part("fixed",exp("y",String(m)));
+  const held=variable==="x"?"y":"x";
+  const base=part("base",variable),power=part("power",String(n));
+  const fixed=part("fixed",exp(held,String(m)));
   const coefficient=part("coefficient",String(n));
   const lower=part("lower",String(n-1));
   const original=row(exp(base,power),fixed);
   const first=row(coefficient,exp(base,row(power,part("subtract","-1"))),fixed);
   const result=row(coefficient,exp(base,lower),fixed);
-  const given="y to power "+m;
-  return {id:`powers.${m}.${n}`,attention:["power","lower","coefficient","subtract"],
+  const given=held+" to power "+m;
+  return {id:`powers.${m}.${n}`+(variable==="x"?"":".dy"),attention:["power","lower","coefficient","subtract"],
     steps:[
-      {name:names[0]!,notation:original,reading:`x to power ${n} times ${given}.`,
-        explain:`Take the partial derivative with respect to x. Hold y fixed, so ${given} is a constant factor.`},
-      {name:names[1]!,notation:first,reading:`${n} times x to power ${n} minus one, times ${given}.`,
-        explain:`The original exponent ${n} gives the coefficient. Subtract one from the exponent of x.`},
-      {name:names[2]!,notation:result,reading:`${n} times x to power ${n-1}, times ${given}.`,
-        explain:`The new exponent is ${n-1}. The power of y is still ${m}.`}
+      {name:names[0]!,notation:original,reading:`${variable} to power ${n} times ${given}.`,
+        explain:`Take the partial derivative with respect to ${variable}. Hold ${held} fixed, so ${given} is a constant factor.`},
+      {name:names[1]!,notation:first,reading:`${n} times ${variable} to power ${n} minus one, times ${given}.`,
+        explain:`The original exponent ${n} gives the coefficient. Subtract one from the exponent of ${variable}.`},
+      {name:names[2]!,notation:result,reading:`${n} times ${variable} to power ${n-1}, times ${given}.`,
+        explain:`The new exponent is ${n-1}. The power of ${held} is still ${m}.`}
     ],
     // The coefficient uses a full-size optical glyph. Give it a distinct
     // birth at the power instead of pretending its outline matches a script.

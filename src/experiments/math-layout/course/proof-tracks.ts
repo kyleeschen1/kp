@@ -175,6 +175,13 @@ function transition<M extends Mark>(a:Station<M>,b:Station<M>,change:Change,same
   });
 }
 
+export function proofBounds(proof:Proof,boxes:readonly Pick<Sheet<Mark>,"width"|"rise"|"depth">[]){
+  const width=Math.max(...boxes.map(b=>b.width))+.7;
+  const rise=Math.max(...boxes.map(b=>b.rise))+.24+(proof.moves.some(m=>m.distribution||m.readable)?.55:0);
+  const depth=Math.max(...boxes.map(b=>b.depth))+.24;
+  return {width,rise,depth};
+}
+
 export function proofTracks<M extends Mark>(proof:Proof,layout:(n:N)=>Sheet<M>,same:(a:M,b:M)=>boolean,height?:(m:M)=>number){
   const n=proof.moves.length;
   if(!n||proof.steps.length!==n+1||proof.moves.some(m=>!(m.ms>0&&Number.isFinite(m.ms))))
@@ -191,9 +198,7 @@ export function proofTracks<M extends Mark>(proof:Proof,layout:(n:N)=>Sheet<M>,s
       throw new LayoutGap(k,"A reused address must still carry its original ink.");
     material.set(k,v);
   }
-  const width=Math.max(...states.map(s=>s.box.width))+.7;
-  const rise=Math.max(...states.map(s=>s.box.rise))+.24+(proof.moves.some(m=>m.distribution||m.readable)?.55:0);
-  const depth=Math.max(...states.map(s=>s.box.depth))+.24;
+  const {width,rise,depth}=proofBounds(proof,states.map(s=>s.box));
   function sample(p:number){
     if(!Number.isFinite(p)||p<0||p>1)throw new LayoutGap("time","Choose a time in [0,1].");
     const i=Math.min(n-1,Math.floor(p*n));

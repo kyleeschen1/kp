@@ -1,6 +1,11 @@
 # Kinetic Press New Computer Modern Mono web subsets
 
-The opt-in math layout lab measures Regular in a prepared fraction. Book
+The opt-in math layout lab measures Regular in a prepared fraction. Its
+power-grid comparison also uses 13 outlines and bounds from that same
+Regular subset. Regenerate `kp-grid-mono.generated.json` with
+`python3 scripts/extract-math-grid-mono.py` (fontTools 4.61.1) or add
+`--check` to verify the data and source fingerprint. The derived grid
+subset retains the license and attribution below. Book
 and Bold remain rollback material. Internal Studio and the Animation Catalogue
 use the platform system sans stack and do not ship these files in their
 production closure.

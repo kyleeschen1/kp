@@ -42,5 +42,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./scales.ts")},
   {id:"use",area:"Several readings",title:"How much ink can the copies share?",
     question:"Select a letter in one copy. Compare a complete drawing, a reference for each glyph and a single reference for the whole scene.",
-    open:()=>import("./use.ts")}
+    open:()=>import("./use.ts")},
+  {id:"reuse",area:"Several readings",title:"Which entries can move together?",
+    question:"Hold the second factor fixed. Differentiate one entry, one row or the whole table, then give every cell a different start.",
+    open:()=>import("./reuse.ts")}
 ];

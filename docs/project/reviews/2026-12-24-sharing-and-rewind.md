@@ -81,3 +81,77 @@ interval exceeded 25 ms in the last symbol run. Nothing here establishes a
 frame-rate win, a memory saving or browser parity. For the three different
 views of the article I kept the shared sample and independent SVGs. That
 allows the lens to omit a partial glyph without touching the whole equation.
+
+## Which uses of a power can move together?
+
+[Try one row](http://127.0.0.1:8217/experiments/math-layout/course.html?view=reuse&scope=row&at=500)
+and then all 256. Change **Timing** to **By cell**. Change the variable to y
+and try KP Mono. Look for the same reference to the held power in the text,
+the formula and the highlighted entry. The two faces use their own outlines
+and measured advances, with KP Equation's script rules in both. The Mono
+experiment covers only these [13 shapes](../../../src/assets/fonts/README.md).
+
+The [pool](../../../src/experiments/math-layout/studies/power-pool.ts) handles
+only the two declared monomial transitions. Each copy retains the correct
+letters, digits, local addresses and accessible reading. For this sampler
+the ordered roles, centered positions, scales, levels and transition links
+determine the trajectory. A layout also needs the dimensions of all three
+written states. That distinction reproduces **6 motions, 35 layouts, 80
+prepared parts, 23 unique outlines and 2,528 placements**. The Mono face
+with the same variable and natural gap needs 37 layouts and 13 outlines.
+The [test](../../../tests/math-layout-reuse.test.ts) compares every key,
+role, position, scale and opacity in all 256 entries at 1,001 times with
+the original sampler. This does not qualify unrelated motifs, assemblies
+or optical changes for the same equivalence.
+
+An edition includes the binding and revision. A changed face fingerprint,
+table size or exact gap gets a different presentation. Each source retains
+up to two warm presentations of its current revision. Dropping the older
+one leaves already open readers intact. Tests reject an older revision,
+conflicting binding, invalid measurement and reuse after release. Even a gap
+one machine epsilon away misses. Only samples at equal time on the same
+motion are reused within one frame. A second table can read the same plan
+independently. No server or long-lived global cache is involved.
+
+Run `npm run visual:math-layout -- --grep "built power table compares|built power reuse cost|reused power entries"`.
+The [original control](../../../tests/math-layout-pressure.browser.spec.ts)
+again changed 8, 151 or 2,528 marks for a cell, row or all. Median event
+times were 0.1, 0.3 and 2.4 ms. Its 24 files measured 181,682 gzip bytes,
+up from the [earlier 173,037](2026-12-24-math-authoring-review.md#costs-and-checks).
+The lab's common entry now lists more studies.
+
+Here is a paired [built run](../../../tests/math-layout-reuse.browser.spec.ts)
+at 1280 × 905. Both use identical retained SVG path updates. The direct
+control prepares individual proofs and samples them separately. Reuse
+also formats identical glyph transforms once per frame in synchronized
+groups. The reader seeks forward, interrupts, backs up and goes forward
+again across 60 rAF ticks. Batch time covers 120 direct seeks without
+waiting for paint. The sample count is at the midpoint.
+
+| Active and timing | Direct / shared samples | Median event ms | p95 event ms | Batch ms | Distinct marks changed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cell together | 1 / 1 | 0.1 / 0.1 | 0.3 / 0.2 | 5.4 / 3.6 | 8 |
+| Cell offset | 1 / 1 | 0.1 / 0.1 | 0.2 / 0.2 | 3.8 / 4.0 | 8 |
+| Row together | 16 / 3 | 0.2 / 0.2 | 0.3 / 0.3 | 17.6 / 14.8 | 151 |
+| Row offset | 16 / 16 | 0.2 / 0.2 | 0.3 / 0.3 | 17.3 / 17.5 | 151 |
+| All together | 256 / 6 | 2.2 / 1.5 | 3.0 / 2.2 | 256.4 / 212.3 | 2,528 |
+| All offset | 256 / 256 | 2.6 / 2.3 | 3.8 / 3.0 | 274.8 / 280.8 | 2,528 |
+
+The median of five cold table preparations was 15.2 / 3.8 ms. A warm
+lookup rounded to 0 ms at browser timer resolution. Remounting still
+cost 5.1 ms on the warm path. No monitored synchronous geometry reads,
+out-of-scope writes, redundant seeks or lost nodes were observed. All
+synchronized samples still issued 19,248 SVG writes across six test jumps.
+The separate traces saw 80 Paint events at 68.52 / 62.56 ms total and
+40 Layout events at 69.91 / 68.78 ms. All p95 frame intervals were below
+18 ms in this pass. In the first comparison the offset lookup slowed the
+120 jumps from 326.1 to 340.7 ms with two intervals over 25 ms. That result
+prompted the direct sampling path for disjoint instants. The same run's
+synchronized samples without string reuse took 246.3 against 267.5 ms.
+
+**Keep selective playback first.** Warm layouts and synchronized sampling
+help the large repeated case. Avoid pooling samples when all times differ.
+The result gives no broad paint or frame-rate guarantee. The old grid's
+coefficient can still cross the base during a split. This benchmark preserves
+that transition for comparison. The [optical candidate](http://127.0.0.1:8217/experiments/math-layout/course.html?view=optical&at=640)
+is a separate decision.

@@ -186,7 +186,8 @@
     {
       "id": "reuse",
       "title": "Repeated mathematics benchmark",
-      "status": "planned"
+      "summary": "256 products reproduce 2,528 marks, 23 outlines, 80 prepared parts, 35 layouts, six synchronized motions. Every pose agrees at 1,001 times. Compared variable, Mono font, gap, revision and release. Fresh median preparation 15.2 vs 3.8 ms. All-together 120-seek batch 256.4 vs 212.3 ms, individually timed 274.8 vs 280.8 ms. Unchanged affected marks 8/151/2528. Kept selective and disjoint-time paths.",
+      "status": "complete"
     },
     {
       "id": "rewind",

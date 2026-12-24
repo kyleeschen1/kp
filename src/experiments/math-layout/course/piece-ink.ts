@@ -6,7 +6,22 @@ import type { pieceTracks } from "./piece-tracks.ts";
 type Plan=ReturnType<typeof pieceTracks>;
 type InkNode=SVGPathElement|SVGUseElement;
 type Material=NonNullable<ReturnType<Plan["material"]["get"]>>;
+type Pose=ReturnType<Plan["sample"]>[number];
 type Slot={path:InkNode;k:number;ky:number;seen:number;shown?:boolean;transform:string;opacity:string};
+
+function transform(m:Pose,k:number,ky:number){
+  return `translate(${m.x} ${m.y}) scale(${k*m.sx} ${ky*m.sy})`;
+}
+// A point in a shared frame is the key. Never equate independently
+// generated poses by rounding their floating point positions.
+export function glyphStrings(){
+  const strings=new Map<Pose,string>();
+  return (pose:Pose)=>{
+    let result=strings.get(pose);
+    if(!result){result=transform(pose,1/face.units,-1/face.units);strings.set(pose,result);}
+    return result;
+  };
+}
 
 // Each entry has its own namespace. Geometry comes from the settled
 // endpoints. Neither a repeated seek nor a change to another cell should
@@ -27,7 +42,7 @@ export function poseInk(ink:HTMLElement,plan:Plan,attention:readonly string[],pr
   const {width,rise,depth}=plan;
   const surface=svg(ink,"svg",{viewBox:`${-width/2} ${-rise} ${width} ${rise+depth}`,"aria-hidden":"true"});
   surface.style.width=width+"em";
-  return bindPoses(plan.material,(key,{part,mark})=>{
+  const paint=bindPoses(plan.material,(key,{part,mark})=>{
     const path=paintMark(surface,mark.kind==="glyph"?mark:{...mark,width:1});
     // The still-image helper places ink at its source. Discard that
     // placement before the clock takes over, including on its first frame.
@@ -37,6 +52,9 @@ export function poseInk(ink:HTMLElement,plan:Plan,attention:readonly string[],pr
     if(attention.includes(part))path.setAttribute("color","var(--accent)");
     return path;
   });
+  // Frame subscribers can also receive a numeric time. This adapter
+  // exposes only the pose list, keeping the batch formatter internal.
+  return (poses:ReturnType<Plan["sample"]>)=>paint(poses);
 }
 
 // The comparison of paths and references uses the same unchanged-pose
@@ -48,7 +66,7 @@ export function bindPoses(material:ReadonlyMap<string,Material>,create:(key:stri
     return [key,{path,k,ky:mark.kind==="glyph"?-k:k,seen:0,transform:"",opacity:""}];
   }));
   let frame=0;
-  return (poses:ReturnType<Plan["sample"]>)=>{
+  return (poses:ReturnType<Plan["sample"]>,reuse?:ReturnType<typeof glyphStrings>)=>{
     frame++;
     for(const m of poses){
       if(!m.opacity)continue;
@@ -56,8 +74,8 @@ export function bindPoses(material:ReadonlyMap<string,Material>,create:(key:stri
       const {path,k,ky}=slot;
       slot.seen=frame;
       if(!slot.shown){path.setAttribute("visibility","visible");slot.shown=true;}
-      const transform=`translate(${m.x} ${m.y}) scale(${k*m.sx} ${ky*m.sy})`;
-      if(slot.transform!==transform){path.setAttribute("transform",transform);slot.transform=transform;}
+      const text=reuse&&ky<0?reuse(m):transform(m,k,ky);
+      if(slot.transform!==text){path.setAttribute("transform",text);slot.transform=text;}
       const opacity=String(m.opacity);
       if(slot.opacity!==opacity){path.setAttribute("opacity",opacity);slot.opacity=opacity;}
     }
