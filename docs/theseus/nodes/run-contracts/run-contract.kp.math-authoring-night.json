@@ -138,7 +138,8 @@
     {
       "id": "same-input",
       "title": "Compare layout on adversarial inputs",
-      "status": "planned"
+      "summary": "Review course.html?view=same-input&set=all&guides=1#operators-double. Sort by largest differences, inspect the visible ink versus the slot and copy settled TeX. Compare inline and display.",
+      "status": "complete"
     },
     {
       "id": "calculus",

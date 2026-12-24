@@ -10,7 +10,9 @@ declare global {
 }
 
 export async function loadMathJax(): Promise<MathJax> {
-  const { default: mathJaxUrl } = await import("mathjax/tex-svg.js?url");
+  const { default: mathJaxUrl } = await import("mathjax/tex-svg.js?url").catch((cause:unknown)=>{
+    throw new Error("The local MathJax component failed to load.",{cause});
+  });
   // Load the local combined component only on this page. The sheet supplies
   // accessible MathML via KaTeX and never asks MathJax to scan the document.
   Object.assign(window, { MathJax: {

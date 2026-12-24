@@ -7,6 +7,7 @@ import { distributed } from "./distribution.ts";
 import { restored } from "./slot-motion.ts";
 import { layout, LayoutGap, opticalLayout, type OpticalScale } from "./layout.ts";
 import { draw, mountSlot } from "./ink.ts";
+import { referenceSlot } from "./reference-slot.ts";
 import { katexHtml, loadMathJax, mathJaxSvg } from "./references.ts";
 
 const sheet = document.querySelector<HTMLElement>("#sheet")!;
@@ -90,15 +91,7 @@ function measure() {
   const rows = visible.map(row => {
     const cells = [...row.querySelectorAll<HTMLElement>(".surface")].map(surface => {
       const ink = surface.querySelector<HTMLElement>(".ink")!;
-      const rect = ink.getBoundingClientRect();
-      const baseline = ink.querySelector(".pin")!.getBoundingClientRect().top;
-      const boxes = [...ink.querySelectorAll(":scope > svg, :scope > .katex > .katex-html > .base > .strut")]
-        .map(b => b.getBoundingClientRect());
-      const rise = (baseline - Math.min(...boxes.map(b => b.top))) / em;
-      const depth = (Math.max(...boxes.map(b => b.bottom)) - baseline) / em;
-      const width = rect.width / em;
-      if (!Number.isFinite(rise + depth) || width <= 0) throw new Error("No layout bounds for " + row.id);
-      return { surface, rise, depth, width, offset: (baseline - rect.top) / em };
+      return { surface,...referenceSlot(ink,em,row.id) };
     });
     return { row, cells };
   });

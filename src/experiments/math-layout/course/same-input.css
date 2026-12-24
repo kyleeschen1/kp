@@ -1,0 +1,42 @@
+.proofsheet .controls label { font-size:var(--label); }
+.proofsheet .controls { gap:10px 22px; }
+.proofsheet .controls+ .note { margin:16px 0 5px; }
+.proofsheet #references { margin-top:24px; }
+.comparison-row { border-top:1px solid var(--rule); padding:22px 0; scroll-margin-top:14px; }
+.comparison-row .row-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; }
+.comparison-row h2 a { text-decoration:none; color:var(--ink); }
+.comparison-row h2 a:hover { text-decoration:underline; }
+.comparison-row .prompt { margin:6px 0 14px; }
+.comparison-row .spoken { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.comparison-row .three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.comparison-row .sample { min-width:0; }
+.comparison-row.wide .three { grid-template-columns:minmax(0,1fr); }
+@media(min-width:861px){
+  .comparison-row.wide .sample { display:grid; grid-template-columns:128px minmax(0,1fr); align-items:center; }
+  .comparison-row.wide .dimensions { grid-column:2; }
+}
+.comparison-row .viewport { width:100%; overflow:auto; font-size:var(--type); margin-block:.28em; }
+.comparison-row .area { position:relative; width:max(100%,var(--width)); height:var(--height); }
+.comparison-row .print,.comparison-row .comparison-overlay {
+  display:inline-block; position:absolute; left:.45em; top:calc(var(--base) - var(--offset)); width:max-content; line-height:normal; white-space:nowrap;
+}
+.comparison-row .print>.katex { font-size:1em; }
+.comparison-row .print>svg,.comparison-row .comparison-overlay svg { overflow:visible; max-width:none; }
+.comparison-row .pin { display:inline-block; width:0; height:0; }
+.comparison-row .dimensions { white-space:pre-wrap; font-size:var(--label); }
+.comparison-row .slot,.comparison-row .visible-ink,.comparison-row .comparison-overlay { display:none; pointer-events:none; }
+.draw-guides .area::after { content:""; position:absolute; left:0; right:0; top:var(--base); border-top:1px dashed var(--axis); }
+.draw-guides .slot,.draw-guides .visible-ink {
+  display:block; position:absolute; left:.45em; top:calc(var(--base) - var(--rise));
+  width:var(--slot-width); height:var(--slot-height); outline:1px solid var(--relation);
+}
+.draw-guides .visible-ink { top:var(--base); outline-color:var(--accent); }
+.overlay-kp .comparison-overlay { display:block; top:var(--base); color:var(--accent); opacity:.62; }
+.comparison-row .comparison-overlay svg { display:block; }
+.comparison-row .copy-source { margin-top:14px; }
+.comparison-row textarea,.comparison-row pre { font:var(--label)/1.55 ui-monospace,monospace; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; }
+.comparison-row textarea { width:100%; padding:8px; resize:vertical; border:1px solid var(--rule); margin-top:10px; background:var(--surface); }
+.comparison-row .ink-data { margin:12px 0; }
+@media(max-width:860px){
+  .comparison-row .three { grid-template-columns:minmax(0,1fr); gap:18px; }
+}

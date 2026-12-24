@@ -458,11 +458,39 @@
       "scope": "lines",
       "checkedAt": "2026-12-24T06:51:09.499Z",
       "notes": "3 passed. Both cuts and all six cells, three pairs, weight states and label modes preserve the exact scalar and blocked result. Fold geometry, highlighting, reversal, selected links, narrow layout and original block and tall views passed after a signed-zero oracle correction. Timing reuses the 1350 ms split and 2400 ms distribution references."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"compare all independent|unavailable local reference|typesetting extents|inspect addressable\"",
+      "status": "failed",
+      "scope": "same-input",
+      "checkedAt": "2026-12-24T06:55:45.583Z",
+      "notes": "Blocking the MathJax URL also blocked the module that supplies the URL before script insertion. Surface the same readable component error for both stages. Keep the KP and accessible readings, and stack overwide formulas at full size."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "same-input",
+      "checkedAt": "2026-12-24T06:56:23.061Z",
+      "notes": "119 passed. Chromium measured all 64 cases in three engines in both styles. Single display integral rise 1.361, 1.360 and 1.361 em. Double integral row KP 0.269 em narrower than KaTeX. Unavailable reference, narrow viewport, source copy, changed selection and original sheet preservation passed after normalizing the loader failure. No broad parity claim."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "same-input",
+      "checkedAt": "2026-12-24T06:56:23.871Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"compare all independent|unavailable local reference|typesetting extents|inspect addressable\"",
+      "status": "passed",
+      "scope": "same-input",
+      "checkedAt": "2026-12-24T06:56:24.418Z",
+      "notes": "4 passed. Chromium measured all 64 cases in three engines in both styles. Single display integral rise 1.361, 1.360 and 1.361 em. Double integral row KP 0.269 em narrower than KaTeX. Unavailable reference, narrow viewport, source copy, changed selection and original sheet preservation passed after normalizing the loader failure. No broad parity claim."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "lines. Review course.html?view=lines&at=375. Follow the third pair into its block, set b₃₂ to 1 and open the second pair. Select a different contribution in the aligned work."
+    "summary": "same-input. Review course.html?view=same-input&set=all&guides=1#operators-double. Sort by largest differences, inspect the visible ink versus the slot and copy settled TeX. Compare inline and display."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"
