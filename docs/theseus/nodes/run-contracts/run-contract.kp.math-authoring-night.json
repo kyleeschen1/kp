@@ -204,7 +204,8 @@
     {
       "id": "probability",
       "title": "Choose a model and a test",
-      "status": "planned"
+      "summary": "Review course.html?view=probability&pin=normal&x=3.5#explore and switch to Sampling designs. Compare the paired and independent standard errors when B reverses.",
+      "status": "complete"
     },
     {
       "id": "models",

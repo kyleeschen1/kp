@@ -1,0 +1,19 @@
+#course[data-lesson=probability] .reference td.plain {min-width:6em}
+#course[data-lesson=probability] .reference td:nth-child(2) {min-width:10em}
+#course[data-lesson=probability] #explore .controls {margin-block:14px}
+#course[data-lesson=probability] .sample {border-collapse:collapse;width:min(100%,460px)}
+#course[data-lesson=probability] .sample th {text-align:left}
+#course[data-lesson=probability] .sample caption {text-align:left;color:var(--muted);font-size:var(--label)}
+#course[data-lesson=probability] .sample td {text-align:right}
+#course[data-lesson=probability] .sample tr {border-bottom:1px solid var(--rule)}
+#course[data-lesson=probability] .sample td,#course[data-lesson=probability] .sample th {padding:6px}
+#course[data-lesson=probability] #explore .pairing {margin-block:20px}
+#course[data-lesson=probability] #explore h3 {margin-bottom:8px}
+#laws svg {width:100%;display:block}
+#laws svg text {font:16px var(--body);fill:var(--muted)}
+#laws path {stroke:var(--ink);stroke-width:3;fill:none}
+#laws .axes {stroke:var(--axis);stroke-width:1.6}
+#laws .atom {fill:var(--ink)}
+#laws .cursor {stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 4}
+#laws .pick {fill:var(--accent)}
+#laws figcaption {font:inherit;color:inherit}

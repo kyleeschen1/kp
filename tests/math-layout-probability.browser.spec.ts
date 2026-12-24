@@ -1,0 +1,37 @@
+import { test,expect } from "@playwright/test";
+import { lesson,capture,scrub } from "./math-layout-course.ts";
+test("same observation, different support and point mass",async({page},info)=>{
+  const root=await lesson(page,"probability&pin=normal&x=3.5#explore");
+  const readings=root.locator("#laws figcaption");
+  await expect(readings.first()).toContainText("outside");
+  await expect(readings.last()).toContainText("z ≈ 0.25");
+  await expect(root.locator("#laws .pick").first()).toBeHidden();
+  await capture(page,info,"model-support");
+  await scrub(page,3,"#x");
+  await expect(readings.first()).toContainText("0.3125");
+  await expect(readings.last()).toContainText("probability zero");
+  await root.locator(".pin").selectOption("fixed");
+  await expect(readings.last()).toContainText("z is undefined");
+  await root.locator('[data-row="fixed"] button').click();
+  await expect(readings.first()).toContainText("z is undefined");
+  await root.locator("#permalink").click();
+  await expect(readings.first()).toContainText("z is undefined");
+  await expect(readings.last()).toContainText("0.3125");
+});
+test("the sampling unit changes the denominator, and reordering unrelated groups has no effect",async({page},info)=>{
+  const root=await lesson(page,"probability&table=design&pin=welch&column=1",390);
+  const paired=root.locator('[data-test="paired"]'),welch=root.locator('[data-test="welch"]');
+  await expect(paired).toContainText("0.548");
+  const before=await welch.textContent();
+  await root.locator("#pairing").selectOption("reverse");
+  await expect(paired).toContainText("3.05");
+  expect(await welch.textContent()).toBe(before);
+  await capture(page,info,"paired-phone");
+  await root.locator("#permalink").click();
+  await expect(paired).toContainText("3.05");
+  await root.locator(".pin").selectOption("one");
+  await expect(root.locator('[data-test="one"]')).toContainText("benchmark 12");
+  await root.locator("#table").selectOption("distributions");
+  await root.locator("#table").selectOption("design");
+  await expect(root.locator("#pairing")).toHaveValue("reverse");
+});

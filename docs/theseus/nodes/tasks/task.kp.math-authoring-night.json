@@ -780,11 +780,32 @@
       "scope": "linear",
       "checkedAt": "2026-12-24T07:42:28.594Z",
       "notes": "3 passed. 81 pairs of shapes, conditional inverse, seven gradients and Hessians, fourth-order remainder, restored bindings and tiny observable differences checked. At zero three outcomes share identical second derivatives."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "probability",
+      "checkedAt": "2026-12-24T07:47:39.874Z",
+      "notes": "148 passed. Eight models reproduce mass or integrated density and two moments. One fixed benchmark, five matched pairs and two independent groups share a difference of two. Phone and desktop restore, undefined spread and unsupported observations checked."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "probability",
+      "checkedAt": "2026-12-24T07:47:40.799Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"same observation, different support|sampling unit changes\"",
+      "status": "passed",
+      "scope": "probability",
+      "checkedAt": "2026-12-24T07:47:41.419Z",
+      "notes": "2 passed. Eight models reproduce mass or integrated density and two moments. One fixed benchmark, five matched pairs and two independent groups share a difference of two. Phone and desktop restore, undefined spread and unsupported observations checked."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "linear. Review course.html?view=linear&pin=negative&axis=y&t=80#explore. Compare the two fourth powers, switch directions and inspect H. Try incompatible shapes in Matrix operations."
+    "summary": "probability. Review course.html?view=probability&pin=normal&x=3.5#explore and switch to Sampling designs. Compare the paired and independent standard errors when B reverses."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"
