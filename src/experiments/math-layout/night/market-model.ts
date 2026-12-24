@@ -1,4 +1,4 @@
-import { LayoutGap } from "../layout.ts";
+import { LayoutGap } from "../layout-values.ts";
 import { number } from "./dom.ts";
 
 // The published competitive example requires upward-sloping supply.

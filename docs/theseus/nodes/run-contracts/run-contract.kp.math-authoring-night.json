@@ -210,7 +210,8 @@
     {
       "id": "models",
       "title": "Explore two families of models",
-      "status": "planned"
+      "summary": "Review course.html?view=models&pin=competition&at=1000#explore. Switch shock and reverse. Compare critical and heavy damping at one second in Differential equations.",
+      "status": "complete"
     },
     {
       "id": "drills",

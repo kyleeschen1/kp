@@ -801,11 +801,39 @@
       "scope": "probability",
       "checkedAt": "2026-12-24T07:47:41.419Z",
       "notes": "2 passed. Eight models reproduce mass or integrated density and two moments. One fixed benchmark, five matched pairs and two independent groups share a difference of two. Phone and desktop restore, undefined spread and unsupported observations checked."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "models",
+      "checkedAt": "2026-12-24T07:51:09.246Z",
+      "notes": "The DOM hidden property may also be a string. Derive both controls from the boolean availability of an outcome and recheck."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "models",
+      "checkedAt": "2026-12-24T07:51:27.694Z",
+      "notes": "150 passed. Two interventions across five market rows, including the deliberate gap for distinct products. Six evolutions checked by time differences at 21 rates. Phone and desktop plus first-night graph preservation passed."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "models",
+      "checkedAt": "2026-12-24T07:51:28.429Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"one cost increase|two return paths|compare a market shock\"",
+      "status": "passed",
+      "scope": "models",
+      "checkedAt": "2026-12-24T07:51:28.993Z",
+      "notes": "3 passed. Two interventions across five market rows, including the deliberate gap for distinct products. Six evolutions checked by time differences at 21 rates. Phone and desktop plus first-night graph preservation passed."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "probability. Review course.html?view=probability&pin=normal&x=3.5#explore and switch to Sampling designs. Compare the paired and independent standard errors when B reverses."
+    "summary": "models. Review course.html?view=models&pin=competition&at=1000#explore. Switch shock and reverse. Compare critical and heavy damping at one second in Differential equations."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

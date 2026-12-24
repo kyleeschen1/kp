@@ -34,7 +34,7 @@ export function marketGraph(host:HTMLElement) {
     for(const [key,value] of Object.entries({x1:X(q1),y1:Y(p1),x2:X(q2),y2:Y(p2)}))
       line.setAttribute(key,String(value));
   }
-  return (result:Outcome)=>{
+  return (result:Outcome,comparison?:Outcome|null)=>{
     host.hidden=result.kind==="conditional";
     if(result.kind==="conditional"){
       host.removeAttribute("aria-label");
@@ -54,11 +54,16 @@ export function marketGraph(host:HTMLElement) {
       opt.setAttribute("transform",pos(Q,m));
       mr.setAttribute("transform",pos(1.2,A-6.5));
     }
-    const pair=game==="cournot"||game==="bertrand";
-    paired.setAttribute("visibility",pair?"visible":"hidden");
-    if(pair){
-      const other=market(game==="cournot"?"bertrand":"cournot",{A,m});
-      if(other.kind==="computed") paired.setAttribute("transform",pos(other.Q,other.P));
+    // The original walkthrough supplies the other duopoly implicitly.
+    // A reference table can explicitly choose no pin or any other row.
+    const other=comparison!==undefined?comparison:game==="cournot"||game==="bertrand"?
+      market(game==="cournot"?"bertrand":"cournot",{A,m}):null;
+    paired.setAttribute("visibility",other?.kind==="computed"?"visible":"hidden");
+    if(other?.kind==="computed"){
+      paired.setAttribute("transform",pos(other.Q,other.P));
+      paired.setAttribute("r",other.Q===Q&&other.P===P?"11":"7");
+      host.setAttribute("aria-label",host.getAttribute("aria-label")+" "+profiles[other.game].name+
+        " output "+number(other.Q)+", price "+number(other.P)+".");
     }
     cursor.setAttribute("d",`M${X(0)} ${Y(P)}H${X(Q)}V${Y(0)}`);
     marker.setAttribute("transform",pos(Q,P));

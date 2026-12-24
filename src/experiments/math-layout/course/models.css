@@ -1,0 +1,16 @@
+#course[data-lesson=models] .reference td.plain {min-width:10rem}
+#course[data-lesson=models] .reference .study-math {font-size:1.18rem}
+#course[data-lesson=models] #explore .detail {align-self:center}
+#course[data-lesson=models] #explore .detail .controls {margin-bottom:14px}
+#course[data-lesson=models] #outcome svg,#history svg {display:block;width:100%}
+#course[data-lesson=models] #time [type=range] {width:100%}
+#course[data-lesson=models] #time {margin-top:15px}
+#course[data-lesson=models] #legend {font-size:var(--label)}
+#course[data-lesson=models] .market-tag {font:600 15px var(--body);stroke:var(--surface);stroke-width:5px;paint-order:stroke}
+#history path {fill:none;stroke-width:3;stroke:var(--ink)}
+#history .axes {stroke:var(--axis);stroke-width:1.5}
+#history .cursor {stroke:var(--accent);stroke-dasharray:4 5;stroke-width:1.5}
+#history path.other {stroke:var(--relation);stroke-dasharray:7 5}
+#history circle.other {fill:none;stroke:var(--relation);stroke-width:2}
+#history circle.main {fill:var(--accent)}
+#history text {fill:var(--muted);font:16px var(--body)}
