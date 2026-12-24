@@ -374,11 +374,39 @@
       "scope": "share",
       "checkedAt": "2026-12-24T06:33:40.440Z",
       "notes": "5 passed. Source, experiment links, numeric projections and prediction keys round trip. A 189-byte coupled lesson reopened at 3.496 s on a fresh page. Invalid units, keys, duplicates, conflicting routes and malformed links produce repairs. The reader and source are local, no hosted share service."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "math-face",
+      "checkedAt": "2026-12-24T06:37:50.348Z",
+      "notes": "Initial connector check assumed every assembly had fixed caps at both ends. Floor and ceiling recipes begin or end with a repeatable part. Check a fixed end only where present and validate all repeated junctions."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "math-face",
+      "checkedAt": "2026-12-24T06:38:07.132Z",
+      "notes": "111 passed. Exact extract check produced 761 shapes and 56 constants. Metrics 100452 bytes and vector paths 319264 bytes before compression. The guard blocks both references and verifies independent geometry. Fixed ends and free extenders checked after correcting a test assumption about floors and ceilings."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "math-face",
+      "checkedAt": "2026-12-24T06:38:07.966Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "/usr/local/opt/python@3.11/bin/python3.11 scripts/extract-math-layout-face.py /usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf --check",
+      "status": "passed",
+      "scope": "math-face",
+      "checkedAt": "2026-12-24T06:38:08.563Z",
+      "notes": "Exact extract check produced 761 shapes and 56 constants. Metrics 100452 bytes and vector paths 319264 bytes before compression. The guard blocks both references and verifies independent geometry. Fixed ends and free extenders checked after correcting a test assumption about floors and ceilings."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "share. Review course.html?view=share. Change startM and at, check and preview, then open both student links. Remove a prerequisite and check the retained preview."
+    "summary": "math-face. Reproduce with scripts/extract-math-layout-face.py and the original face identified in the KP Equation manifest. The lookup path supports script alternates, fixed operators and extension recipes without the TeX references."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

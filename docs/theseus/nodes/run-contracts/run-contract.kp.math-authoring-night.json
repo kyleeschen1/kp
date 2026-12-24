@@ -120,7 +120,8 @@
     {
       "id": "math-face",
       "title": "Measure a genuine independent math font",
-      "status": "planned"
+      "summary": "Reproduce with scripts/extract-math-layout-face.py and the original face identified in the KP Equation manifest. The lookup path supports script alternates, fixed operators and extension recipes without the TeX references.",
+      "status": "complete"
     },
     {
       "id": "tall-math",
