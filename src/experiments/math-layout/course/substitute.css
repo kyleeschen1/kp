@@ -1,0 +1,12 @@
+.substitute #rules {justify-content:center;gap:10px 42px}
+.substitute #rules .study-math {padding-top:0;font-size:1.4rem}
+.substitute #working>.study-math {font-size:2rem}
+.substitute #capture button,.substitute #evaluate>*+* {margin-top:14px}
+.substitute table {border-collapse:collapse;width:100%;text-align:left}
+.substitute th {font-weight:540}
+.substitute th,.substitute td {padding:9px 5px;border-bottom:1px solid var(--rule)}
+.substitute tr.current {color:var(--accent);background:var(--warm)}
+.substitute #evaluate .controls {display:grid;grid-template-columns:6rem minmax(0,1fr)}
+.substitute #evaluate a,.substitute #save {font-size:var(--label);display:inline-block}
+.substitute #evaluate details p {margin-top:10px}
+.substitute select {max-width:100%}

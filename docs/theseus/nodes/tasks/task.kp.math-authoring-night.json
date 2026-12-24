@@ -619,11 +619,32 @@
       "scope": "factor",
       "checkedAt": "2026-12-24T07:20:46.261Z",
       "notes": "3 passed. Every sampled returning copy agrees with the original slot path. Three ancestry spans, domain conflict, invalid coincidence, reversal and reduced motion verified. Independent built lesson runs with KaTeX and MathJax blocked. Earlier integral preserved."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "substitute",
+      "checkedAt": "2026-12-24T07:24:52.024Z",
+      "notes": "137 passed. Both orders use direct evaluation of the composed scalar expression. Integral, sum and limit scopes, nested capture, coordinate refusal and annotated row spacing checked. Three-renderer comparison and independent playback reran clean."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "substitute",
+      "checkedAt": "2026-12-24T07:24:52.870Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"trace a repeated|capture blocks|follow both factors|shelf search|compare all independent\"",
+      "status": "passed",
+      "scope": "substitute",
+      "checkedAt": "2026-12-24T07:24:53.411Z",
+      "notes": "5 passed. Both orders use direct evaluation of the composed scalar expression. Integral, sum and limit scopes, nested capture, coordinate refusal and annotated row spacing checked. Three-renderer comparison and independent playback reran clean."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "factor. Review course.html?view=factor&at=85. Return from Cancel to Factor, then compare xa + b at x = 1."
+    "summary": "substitute. Review course.html?view=substitute&at=1000. Change order at x = −0.5 and x = 2, then compare the integral before and after renaming its local variable."
   },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"

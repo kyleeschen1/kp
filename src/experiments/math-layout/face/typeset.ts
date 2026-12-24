@@ -38,19 +38,46 @@ function gap(before:Class|undefined,now:Class,level:Depth){
   return before==="punctuation"?3/18:0;
 }
 
+type Owner={path:string;role:string;instance?:string};
+type Atom={n:Notation;path:string;owners:readonly Owner[]};
+
+// A role can begin on a binary plus and continue into another operand.
+// Determine spacing across this entire row before projecting the owners.
+function inline(items:Notation[],root:string){
+  const list:Atom[]=[];
+  function visit(n:Notation,path:string,owners:readonly Owner[]){
+    if(path.split(".").length>80)throw new LayoutGap(path,"Use a shallower notation tree.");
+    if(typeof n!=="string"&&"part" in n){
+      const layers=[{path,role:n.part,...n.instance!==undefined?{instance:n.instance}:{}},...owners];
+      if(typeof n.notation==="string")walk([n.notation],path+".part",layers);
+      else visit(n.notation,path+".part",layers);
+    }else if(typeof n!=="string"&&"row" in n)walk(n.row,path,owners);
+    else list.push({n,path,owners});
+  }
+  function walk(row:Notation[],path:string,owners:readonly Owner[]){
+    let i=0;
+    for(const n of row){
+      if(typeof n==="string")for(const c of n)visit(c,path+"."+i++,owners);
+      else visit(n,path+"."+i++,owners);
+    }
+  }
+  walk(items,root,[]);
+  return list;
+}
+
 function sequence(items:Notation[],path:string,ctx:Context):Box{
-  const list=items.flatMap<Notation>(n=>typeof n==="string"?[...n]:[n]);
+  const list=inline(items,path);
   const parts:Placement[]=[];
   let x=0,prev:Class|undefined,lastItalic=0;
-  for(const [i,n] of list.entries()){
-    const rowPath=path+"."+i;
+  for(const [i,{n,path:rowPath,owners}] of list.entries()){
     let tag=atom(n);
     if(tag==="binary"){
-      const next=list[i+1];
+      const next=list[i+1]?.n;
       if(!(prev==="ordinary"||prev==="close")||next===undefined||
         ["relation","close","punctuation"].includes(atom(next)))tag="sign";
     }
-    const box=typeof n==="string"?glyphBox(rowPath,n,lookup(n,rowPath,ctx.level),ctx.level):compose(n,rowPath,ctx);
+    let box=typeof n==="string"?glyphBox(rowPath,n,lookup(n,rowPath,ctx.level),ctx.level):compose(n,rowPath,ctx);
+    for(const owner of owners)box=annotate(box,owner.role,owner.path,false,owner.instance);
     if(tag!=="glue")x+=gap(prev,tag,ctx.level);
     parts.push([box,x,0]);
     x+=box.width;lastItalic=box.italic;

@@ -174,7 +174,8 @@
     {
       "id": "substitute",
       "title": "Trace a replacement through an expression",
-      "status": "planned"
+      "summary": "Review course.html?view=substitute&at=1000. Change order at x = −0.5 and x = 2, then compare the integral before and after renaming its local variable.",
+      "status": "complete"
     },
     {
       "id": "square",
