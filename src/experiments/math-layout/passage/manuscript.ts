@@ -44,7 +44,7 @@ export function wordOrder(passage:HTMLElement){
       const span=document.createElement("span");
       span.className="spoken";
       span.textContent=word;
-      words.push(span);
+      if(!node.parentElement?.closest(".short"))words.push(span);
       return span;
     });
     const fragment=document.createDocumentFragment();

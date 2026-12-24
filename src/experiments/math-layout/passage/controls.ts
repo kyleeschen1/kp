@@ -11,7 +11,7 @@ const settings=`<button type="button" id="reverse">Reverse</button>
 <details id="options"><summary>Reading</summary>
 <div class="choices">
   <div id="playback">
-    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option><option value="quiet">Quiet rail</option><option value="lit">Illuminated</option></select></label>
+    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option><option value="quiet">Quiet rail</option><option value="lit">Illuminated</option><option value="anticipate">Stage · read ahead</option><option value="front">Stage in front</option><option value="back">Prose in front</option></select></label>
     <label>Play speed <select id="rate">${[.5,1,1.5,2].map(r=>`<option value="${r}">${r}×</option>`).join("")}</select></label>
     ${["Use the input twice","Replace both calls"].map((name,i)=>`<label>${name}
       <select id="distance-${i}" aria-label="Scroll length · ${name}">${distances.map(x=>`<option>${x}</option>`).join("")}</select>
@@ -47,8 +47,11 @@ export function controls(reader:Reader){
   function setStage(){
     stage.disabled=solid.matches;
     stage.value=solid.matches?"under":requested;
-    root.dataset["stage"]=stage.value;
-    menu.querySelector<HTMLElement>("#rail-keys")!.hidden=stage.value!=="quiet"&&stage.value!=="lit";
+    const fixed=["anticipate","front","back"].includes(stage.value);
+    if(fixed)root.dataset["plane"]=stage.value;
+    else delete root.dataset["plane"];
+    root.dataset["stage"]=fixed?"lit":stage.value;
+    menu.querySelector<HTMLElement>("#rail-keys")!.hidden=!fixed&&stage.value!=="quiet"&&stage.value!=="lit";
   }
   setStage();
   stage.onchange=()=>{pause();requested=stage.value;setStage();tuner.switchMode();reader.invalidate();};
@@ -157,7 +160,7 @@ export function controls(reader:Reader){
       show(dock(k==="PageUp"?Math.max(0,Math.ceil(i)-1):Math.min(2,Math.floor(i)+1)));
     if(k.startsWith("Arrow"))show(atTime(g(),timeOf(g(),at)+(["ArrowDown","ArrowRight"].includes(k)?75:-75)));
   }
-  const drag=grip(root,rail,g,current,at=>{pause();show(at,true);},key,()=>(root.dataset["stage"]==="prose"||g().quiet)?tuner.values().gain:1);
+  const drag=grip(root,rail,g,current,at=>{pause();show(at,!g().spans[0]?.fixed);},key,()=>(root.dataset["stage"]==="prose"||g().quiet)?tuner.values().gain:1);
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"){
       pause();drag.cancel();

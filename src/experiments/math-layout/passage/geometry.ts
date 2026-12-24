@@ -28,8 +28,21 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
   root.style.setProperty("--cue-inset",Math.min(3.2*em,band-largest-2.1*em)+"px");
   // Only the illuminated treatment hands off at the *next* paragraph top.
   // Stay in document coordinates so wrapping changes both intervals together.
+  const plane=root.dataset["plane"];
+  // Keep reading cues independent of the physical rail. In read-ahead
+  // mode the next instruction takes focus while it is still below the ink.
+  const advance=plane==="anticipate"?Math.min(radius+tune.preview*em*.72,height*.2,...leads.map(n=>n*.8)):0;
+  const starts=ends.map((end,i)=>end-cues[i]!);
+  const triggers=starts.map(y=>y-advance);
   const spans=ends.map((end,i)=>{
     const source=centers[i]!,target=centers[i+1]!;
+    if(plane){
+      const start=i===0?source:triggers[i]!;
+      const finish=triggers[i+1]??target;
+      const fixed={top:starts[i]!,bottom:end,railStart:ends[i-1]??top,railEnd:starts[i+1]??target+(target-end)};
+      return span(start,finish,advance?fixed.top:end,rects[i]!.height/2,band,height,em,
+        triggers[i]!-start,"lit",below,{source,target},fixed);
+    }
     const start=quiet&&i===0?source-leads[i]!:lit?source+leads[i]!:source;
     const finish=quiet&&i===ends.length-1?target+(target-end):lit?target+leads[i+1]!:target;
     return span(start,finish,end,rects[i]!.height/2,band,height,em,

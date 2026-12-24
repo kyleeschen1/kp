@@ -43,12 +43,22 @@ export function workingInk(host:HTMLElement,plan:Plan,attention:readonly string[
   const paint=poseInk(host,plan,attention,"work/");
   let previous:{position:number;continuous:boolean;frame:Frame}|undefined;
   let masked:Frame|undefined;
-  return (position:number,crossing:Crossing,distance:number,overlap:number)=>{
+  let aligned:Frame|undefined;
+  return (position:number,crossing:Crossing,distance:number,overlap:number,fixed=false)=>{
     const feather=crossing==="feather",continuous=feather||crossing==="flow"||crossing==="prose"||crossing==="quiet"||crossing==="lit";
     if(previous?.position!==position||previous.continuous!==continuous){
       previous={position,continuous,frame:plan.sample(position,continuous)};
       host.toggleAttribute("data-continuous",continuous);
       paint(previous.frame);
+    }
+    if(fixed&&aligned!==previous.frame){
+      aligned=previous.frame;
+      // Offset the shared SVG and its shadow together. Its viewBox stays
+      // intact so picking, inspection and the motion share one coordinate system.
+      const bounds=extent(workingEntries(plan,aligned).map(e=>e.mark));
+      host.style.setProperty("--edge",em(-bounds.left));
+      host.style.setProperty("--middle",em((bounds.left+bounds.right)/2));
+      host.style.setProperty("--cover",groupVeil(plan,aligned));
     }
     if(feather||crossing==="lift"){
       if(masked!==previous.frame&&(!feather||overlap>0)){

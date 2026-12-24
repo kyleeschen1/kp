@@ -1,0 +1,57 @@
+#studio .depth-options, #studio:not([data-fixed]) details:has(#t-indent) {display:none}
+@media screen {
+  body:not(:has(#argument[data-plane="anticipate"])) #studio .knob:has(#t-preview),
+  body:has(#argument[data-plane="back"]) #studio .knob:has(:is(#t-shadow,#t-spread)) { display:none }
+  #studio[data-fixed] .depth-options { display:block; margin-bottom:.8rem }
+  #studio[data-fixed] :is(.lighting-options,details:has(#t-lineCover),.knob:has(:is(#t-offset,#t-departure,#t-split,#t-historyInk,#t-saturation,#t-outer,#t-inner,#t-strength))) { display:none }
+  #argument[data-live][data-plane] .short { display:inline }
+  #argument[data-live][data-plane] .long { display:none }
+  :root:has(#argument[data-live][data-plane][data-paper]) {
+    --paper:#151515; --ink:#e5e3df; --rule:#383736; --accent:#deb881;
+    --idle-rail:#484745; --focus:#f1cf96; --muted:#a29f9b; --relation:#debe8d;
+  }
+  #reading:has(#argument[data-live][data-plane]) #question { text-shadow:none }
+  #reading #argument[data-live][data-plane][data-paper] {
+    --live-rail:color-mix(in srgb,white calc(var(--t-railInk) * 1%),var(--paper));
+    --expression:min(calc(var(--t-scale) * 1em),calc(94cqi / var(--box-width)));
+    --record-height:max(4em,calc(var(--t-height) * 1em));
+    --rail-power:0;
+    overflow-x:clip;
+  }
+  #reading #argument[data-live][data-plane] .energy-derivation-rail > i { box-shadow:none }
+  #reading #argument[data-live][data-plane] [data-derivation-handle] { z-index:1 }
+  #reading #argument[data-live][data-plane] [data-derivation-handle] span { filter:none }
+  #reading #argument[data-live][data-plane]:not([data-plane="back"]) .cue {
+    text-shadow:none;
+  }
+  #argument[data-live][data-plane]:not([data-plane="back"]) .cue::before { display:none }
+  #reading #argument[data-live][data-plane] .underlay {
+    /* The stage origin stays at the rail. Clamp the gutter once against
+       the widest proof state so expansion never shifts the whole stage. */
+    --gutter:clamp(0px,calc(var(--t-indent) * var(--t-size) * 1px),100cqi - var(--box-width) * 1em);
+    --align:calc(var(--t-align) * .01);
+    left:calc((var(--gutter) + var(--edge,0em)) * (1 - var(--align)) + (50cqi - var(--middle,0em)) * var(--align));
+    width:0;
+    z-index:3;
+  }
+  #reading #argument[data-live][data-plane] .underlay svg {
+    position:relative; z-index:1; left:calc(-.5em * var(--box-width));
+    pointer-events:none;
+  }
+  #argument[data-live][data-plane] .underlay[data-present] path[visibility="visible"] { pointer-events:bounding-box }
+  #reading #argument[data-live][data-plane="back"] .underlay { z-index:1 }
+  #argument[data-live][data-plane]:not([data-plane="back"]) .underlay::before {
+    content:""; position:absolute; pointer-events:none;
+    width:calc((var(--box-width) + 6) * 1em); height:8em;
+    transform:translate(-50%,-50%); mask-image:var(--cover);
+    /* Leave the pointer and rule crisp at the edge of the shadow. */
+    clip-path:inset(0 0 0 calc(50% - var(--edge,0em) - .62em));
+    background:var(--paper);
+    backdrop-filter:blur(calc(var(--t-spread) * 1px));
+    opacity:calc(var(--t-shadow) * .01 * (.8 + .2 * var(--passing,0)));
+  }
+  #reading #argument[data-live][data-plane]:not([data-plane="back"]) .underlay svg {
+    filter:drop-shadow(0 2px 2px color-mix(in srgb,var(--paper) calc(1% * var(--t-shadow)),transparent));
+  }
+  #reading #argument[data-live][data-plane] .cue:has(:focus-visible) {z-index:5}
+}

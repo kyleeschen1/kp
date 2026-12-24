@@ -1,6 +1,6 @@
 @import "../../../reader/presentation/equation-rail.css";
 
-.underlay, #argument .energy-derivation-rail { display: none }
+#argument .short, .underlay, #argument .energy-derivation-rail { display: none }
 @media screen {
   #reading:has(#argument[data-live]) { overflow-anchor: none }
   #argument[data-live] {

@@ -8,6 +8,7 @@ import "./manuscript.css";
 import "./studio.css";
 import "./quiet.css";
 import "./illumination.css";
+import "./stationary.css";
 
 type Reader={
   root:HTMLElement;rate:HTMLSelectElement;passages:HTMLElement[];
@@ -24,6 +25,9 @@ function panel(){
     <header><b>Layout</b><button id="guides" aria-pressed="false">Guides</button><button id="hide">Hide</button><button id="close-desk" aria-label="Close layout">×</button></header>
     <div class="freezes">${["Departure","Crossing","Transform","Landing"].map((n,i)=>`<button data-freeze="${i}">${n}</button>`).join("")}</div>
     <div class="scroll">
+    <div class="depth-options">
+      <label>Math ink<select id="math-tone"><option>Parchment gold</option><option>Apricot</option><option>Rose</option><option>Lavender</option><option>Ivory</option><option disabled>Custom</option></select></label>
+    </div>
     <div class="lighting-options">
       <label>Background<select id="paper"><option value="dark">Dark manuscript</option><option value="light">Luminous paper</option></select></label>
       <label>Behind the prose<select id="separation"><option>Blur and feather</option><option>Feather only</option><option>Blur only</option><option>Letters only</option><option disabled>Custom</option></select></label>
@@ -68,7 +72,7 @@ export function studio(reader:Reader){
   const paperChoice=host.querySelector<HTMLSelectElement>("#paper")!;
   const separation=host.querySelector<HTMLSelectElement>("#separation")!;
   paperChoice.value=entry.get("paper")==="light"?"light":"dark";
-  const selectedPaper=():Paper|undefined=>illuminated()?paperChoice.value==="light"?"light":"dark":undefined;
+  const selectedPaper=():Paper|undefined=>root.hasAttribute("data-plane")?"desk":illuminated()?paperChoice.value==="light"?"light":"dark":undefined;
   const treatments=[
     {lineCover:62,broadCover:15,defocus:1,strength:100},
     {lineCover:62,broadCover:15,defocus:0,strength:100},
@@ -86,11 +90,14 @@ export function studio(reader:Reader){
   if(entry.has("rate")&&Array.from(rate.options).some(o=>o.value===entry.get("rate")))values.speed=Number(rate.value);
   const write=(url:URL)=>{
     const data=encode(values,quiet,paper);
-    if(illuminated()&&paper)url.searchParams.set("paper",paper);
+    if(illuminated()&&paper&&paper!=="desk")url.searchParams.set("paper",paper);
     else url.searchParams.delete("paper");
     if(available()&&data!=="{}")url.searchParams.set("layout",data);
     else url.searchParams.delete("layout");
   };
+  const tone=host.querySelector<HTMLSelectElement>("#math-tone")!;
+  const inks=["#e9c58c","#ffc09e","#eba9b9","#c6b5f2","#e3d6b6"];
+  tone.onchange=()=>update({math:inks[tone.selectedIndex]});
   const update=(change:object,refresh=true)=>{
     values=settings(JSON.stringify({...values,...change}),quiet,paper);
     typeface.selectedIndex=values.roman?0:1;
@@ -99,7 +106,11 @@ export function studio(reader:Reader){
     root.toggleAttribute("data-triangle",values.triangle);
     host.toggleAttribute("data-quiet",quiet);
     host.toggleAttribute("data-lit",!!paper);
-    if(paper)root.dataset["paper"]=paper;
+    host.toggleAttribute("data-fixed",paper==="desk");
+    tone.selectedIndex=inks.includes(values.math)?inks.indexOf(values.math):inks.length;
+    const labels=paper==="desk"?["Read","Crossing","Transform","Result"]:["Departure","Crossing","Transform","Landing"];
+    host.querySelectorAll("[data-freeze]").forEach((b,i)=>b.textContent=labels[i]!);
+    if(paper)root.dataset["paper"]=paper==="desk"?"dark":paper;
     else delete root.dataset["paper"];
     const effect=treatments.findIndex(t=>Object.entries(t).every(([k,n])=>Reflect.get(values,k)===n));
     separation.selectedIndex=effect<0?4:effect;
@@ -190,9 +201,11 @@ export function studio(reader:Reader){
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-freeze]"))b.onclick=()=>{
     pause();
     const {move}=reader.current(),s=reader.geometry().spans[move]!;
-    const travel=[quiet?s.enter+(s.begin-s.enter)*.2:Math.min(.55*Math.max(1,values.departure*s.em),.55*s.lead)/s.length,
-      (s.enter+s.begin)/2,movingAt(s,.56),paper?movingAt(s,.94):(s.finish+s.midpoint)/2][Number(b.dataset["freeze"])]!;
-    reader.show({move,travel});
+    const stops=s.fixed?
+      [s.enter,((s.fixed.top+s.fixed.bottom)/2-s.start)/s.length,movingAt(s,.56),1]:
+      [quiet?s.enter+(s.begin-s.enter)*.2:Math.min(.55*Math.max(1,values.departure*s.em),.55*s.lead)/s.length,
+        (s.enter+s.begin)/2,movingAt(s,.56),paper?movingAt(s,.94):(s.finish+s.midpoint)/2];
+    reader.show({move,travel:stops[Number(b.dataset["freeze"])]!});
   };
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-reset]"))b.onclick=()=>{
     const key=b.dataset["reset"]!;

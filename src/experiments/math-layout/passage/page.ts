@@ -25,12 +25,12 @@ export function compositionPage(source:ArticleSource=original){
     <div id="argument">
       ${records[0]}
       <section data-move="0" id="replace" data-topic="One input in two places">
-        <p class="cue"><span class="explain">Read the rule for <i>f</i> again. Each time you see <i>t</i>, put <span class="inline-math"><i>g</i>(<i>x</i>)</span> in its place. </span><strong>The <a class="condition-link" href="#accept-inner">same input</a> occurs twice.</strong></p>
+        <p class="cue"><span class="long"><span class="explain">Read the rule for <i>f</i> again. Each time you see <i>t</i>, put <span class="inline-math"><i>g</i>(<i>x</i>)</span> in its place. </span></span><strong><span class="long">The </span><span class="short">Use the </span><a class="condition-link" href="#accept-inner">same input</a> <span class="long">occurs </span>twice.</strong></p>
         <div class="travel"></div>
       </section>
       ${records[1]}
       <section data-move="1" id="square" data-topic="Which sum is squared?">
-        <p class="cue">Now replace <a class="condition-link" href="#accept-x">both copies</a> with <span class="inline-math"><i>x</i> + 1</span>. <span class="explain">The parentheses matter. </span><strong>The square applies to the whole sum.</strong></p>
+        <p class="cue"><span class="long">Now replace</span><span class="short">Replace</span> <a class="condition-link" href="#accept-x">both copies</a> with <span class="inline-math"><i>x</i> + 1</span>. <span class="long"><span class="explain">The parentheses matter. </span><strong>The square applies to the whole sum.</strong></span></p>
         <div class="travel"></div>
       </section>
       ${records[2]}

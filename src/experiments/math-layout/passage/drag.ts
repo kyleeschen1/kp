@@ -15,7 +15,7 @@ export function grip(root:HTMLElement,rail:HTMLElement,g:()=>Geometry,current:()
   handle.dataset["derivationHandle"]="";
   handle.append(document.createElement("span"));
   root.append(handle);
-  let drag:{pointer:number;origin:number;start:number;gain:number}|undefined;
+  let drag:{pointer:number;origin:number;client:number;start:number;gain:number}|undefined;
   const abort=new AbortController();
   const edge=createInspectionEdgeScroll({
     signal:abort.signal,
@@ -24,15 +24,21 @@ export function grip(root:HTMLElement,rail:HTMLElement,g:()=>Geometry,current:()
       if(drag)seek(atHeight(g(),drag.start+(window.scrollY+client-drag.origin)*drag.gain,6));
     }
   });
+  function move(client:number){
+    // Seeking on the pinned stage scrolls the page itself. Including that
+    // scroll in the next pointer delta would feed it back into the drag.
+    if(drag&&g().spans[0]?.fixed)seek(atHeight(g(),drag.start+(client-drag.client)*drag.gain));
+    else edge.update(client);
+  }
   function start(event:PointerEvent){
     if(!event.isPrimary||event.button!==0||drag)return;
     event.preventDefault();
     const origin=window.scrollY+event.clientY;
-    drag={pointer:event.pointerId,origin,gain:gain(),start:event.currentTarget===rail?origin:heightOf(g(),current())};
+    drag={pointer:event.pointerId,client:event.clientY,origin,gain:gain(),start:event.currentTarget===rail?origin:heightOf(g(),current())};
     root.dataset["derivationDragging"]="true";
     handle.focus({preventScroll:true});
     handle.setPointerCapture(drag.pointer);
-    edge.update(event.clientY);
+    move(event.clientY);
   }
   function cancel(){
     edge.stop();

@@ -280,3 +280,29 @@ test("lit positions survive rewind and shared links after rewrapping either para
     assert.ok(Math.abs(onNewPaper(g.spans[at.move]!,fresh,at.travel)-back.travel)<1e-8);
   }
 });
+
+test("read ahead lights the next instruction before the pointer passes under its words",()=>{
+  const tune=settings(null,true,"desk");
+  const spans=[
+    span(90,320,180,55,400,800,20,30,"lit",20,{source:90,target:300},
+      {top:180,bottom:220,railStart:0,railEnd:380}),
+    span(320,520,380,55,400,800,20,0,"lit",20,{source:300,target:520},
+      {top:380,bottom:420,railStart:220,railEnd:620})
+  ];
+  const g={spans,top:0,band:400,centers:[90,320,520],quiet:quietClock(spans,tune)};
+  assert.deepEqual(readingAt(spans,0,1),readingAt(spans,1,0));
+  for(const [i,s] of spans.entries()){
+    const ready=readingAt(spans,i,s.enter);
+    assert.deepEqual(ready.passages[i],{text:1,rail:1});
+    assert.equal(ready.crossing,0);
+    assert.equal(stageAt(s,s.begin).progress,0);
+    const crossing=(s.fixed!.top+20-s.start)/s.length;
+    assert.equal(readingAt(spans,i,crossing).crossing,1);
+    assert.ok(stageAt(s,crossing).progress>0);
+    assert.equal(readingAt(spans,i,1).crossing,0);
+  }
+  for(let ms=durationOf(g);ms>0;ms-=13){
+    const at=atTime(g,ms);
+    assert.ok(Math.abs(timeOf(g,atHeight(g,heightOf(g,at)))-ms)<1e-6);
+  }
+});

@@ -111,3 +111,23 @@ composition proof and KP Equation SVG in the passage reader. Select
 This remains an article experiment. The unqualified page still opens with
 Behind text. Use the scope checks above and `npm run visual:math-layout:shared`
 for the live server. The final choice of contrast and feathering is open.
+
+## Fifth treatment · Stationary stage
+
+Try [Stage · read ahead](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=anticipate#replace).
+Press **Play**, then **Reverse**. The same KP Equation SVG shows both
+substitutions from the composition proof. Its baseline and left edge stay
+put while the two instructions scroll. Only **Reading → List** retains
+the written steps in this treatment.
+
+Compare [Stage in front](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=front&at=0&hold=read.0.5#replace)
+and [Prose in front](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=back&at=0&hold=read.0.5#replace)
+at the same crossing. Both start the operation after the words clear.
+Read ahead lights the instruction below the equation and starts changing
+the math as the first line reaches it. Judge whether that leaves enough
+reading time, especially when the foreground equation covers a link.
+
+Use **Layout → Stationary stage** to adjust alignment, indentation, shadow,
+rail brightness and the advance distance where applicable. **Math ink**
+compares five colors. The stationary modes are confined to this reader.
+Check the live server with `npm run visual:math-layout:shared -- --grep 'stationary layout studio'`.

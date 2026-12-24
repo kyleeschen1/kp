@@ -635,3 +635,73 @@ test("illuminated layout studio joins each sentence to its rail and runs to the 
   }
   expect(errors).toEqual([]);
 });
+
+test("stationary layout studio holds one equation above short instructions and can swap layers",async({page},info)=>{
+  const root=page.locator("#argument"),pointer=root.getByRole("slider");
+  const errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  for(const width of [1080,375]){
+    await page.setViewportSize({width,height:width===375?815:880});
+    await page.goto(url+"?stage=anticipate#replace");
+    await expect(root).toHaveAttribute("data-phase","reading");
+    await page.evaluate(()=>document.fonts.ready);
+    await expect(page.locator("vite-error-overlay")).toHaveCount(0);
+    const sample=()=>root.evaluate(el=>{
+      const svg=el.querySelector(".underlay svg")!.getBoundingClientRect();
+      const cue=el.querySelector("#replace .cue")!.getBoundingClientRect();
+      const marks=Array.from(el.querySelectorAll('.underlay path[visibility="visible"]'),m=>m.getBoundingClientRect());
+      return {baseline:svg.y,below:cue.top-svg.bottom,left:Math.min(...marks.map(r=>r.left))-cue.left,
+        right:Math.max(...marks.map(r=>r.right)),center:cue.top+cue.height/2-svg.top-svg.height/2,
+        layer:Number(getComputedStyle(el.querySelector(".underlay")!).zIndex),
+        position:Number(el.getAttribute("data-at"))};
+    });
+    const read=await sample();
+    await page.screenshot({path:info.outputPath("fixed-read-"+width+".png")});
+    expect(read.below).toBeGreaterThan(10);
+    expect(read.layer).toBeGreaterThan(2);
+    await expect(root.locator("#replace .cue")).toHaveText("Use the same input twice.",{useInnerText:true});
+    await expect(root.locator('[data-passage="replace"]')).toHaveCSS("box-shadow","none");
+    await page.evaluate(d=>scrollBy(0,d),read.center);
+    await expect.poll(async()=>(await sample()).position).toBeGreaterThan(0);
+    await page.screenshot({path:info.outputPath("fixed-cross-"+width+".png")});
+    await expect(pointer).toHaveCSS("opacity","0");
+    await page.locator("#tune").click();
+    await page.locator('[data-freeze="2"]').click();
+    await page.locator("#close-desk").click();
+    await page.screenshot({path:info.outputPath("fixed-split-"+width+".png")});
+    const moving=await sample();
+    const handle=(await pointer.boundingBox())!;
+    await page.mouse.move(handle.x+handle.width/2,handle.y+handle.height/2);
+    await page.mouse.down();
+    await page.mouse.move(handle.x+handle.width/2,handle.y+handle.height/2+24,{steps:4});
+    await page.mouse.up();
+    await expect.poll(async()=>(await sample()).position).toBeGreaterThan(moving.position);
+    expect(Math.abs((await sample()).baseline-read.baseline)).toBeLessThan(1.1);
+    await pointer.press("End");
+    await page.screenshot({path:info.outputPath("fixed-end-"+width+".png")});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+    for(const state of [moving,await sample()]){
+      expect(Math.abs(state.baseline-read.baseline)).toBeLessThan(1.1);
+      expect(Math.abs(state.left-read.left)).toBeLessThan(1.5);
+      expect(state.right).toBeLessThan(width);
+    }
+    for(const node of await root.locator(".statement").all())await expect(node).toHaveCSS("opacity","0");
+    await pointer.press("Shift+ArrowUp");
+    expect((await sample()).position).toBeLessThan(1);
+    await page.locator("#reverse").click();
+    await expect.poll(async()=>(await sample()).position).toBeLessThan(.94);
+    await page.locator("#reverse").click();
+    expect(Math.abs((await sample()).baseline-read.baseline)).toBeLessThan(1.1);
+    await page.locator("#options summary").click();
+    for(const layer of ["front","back"]){
+      await page.locator("#stage").selectOption(layer);
+      await expect(root).toHaveAttribute("data-plane",layer);
+      expect((await sample()).layer).toBe(layer==="front"?3:1);
+    }
+    await page.locator("#motion").selectOption("paper");
+    await expect(root.locator(".underlay")).toBeHidden();
+    for(const node of await root.locator(".statement").all())await expect(node).toBeVisible();
+    await page.goto("about:blank");
+  }
+  expect(errors).toEqual([]);
+});

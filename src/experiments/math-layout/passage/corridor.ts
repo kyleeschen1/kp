@@ -10,7 +10,7 @@ export const readingBeats={lead:.245,settle:.15};
 // belong to the proof. Rewrapping a sentence must never play part of it.
 export function span(start:number,end:number,cueEnd:number,halfHeight:number,band:number,height:number,em:number,lead=0,
   crossing:Crossing="under",below=Math.min(height*.235,lead*.86),
-  stops={source:start,target:end}){
+  stops={source:start,target:end},fixed?:{top:number;bottom:number;railStart:number;railEnd:number}){
   const length=end-start,room=end-cueEnd;
   if(![start,end,cueEnd,halfHeight,band,height,em,lead].every(Number.isFinite)||
     !(lead>=0&&cueEnd>start+lead&&room>0&&halfHeight>0&&height>0&&em>0))
@@ -26,7 +26,9 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
   // A lit passage lasts until the next sentence. The equation is printed
   // halfway down the gap, independent of the two temporal boundaries.
   const origin=Math.max(0,(stops.source-start)/length),midpoint=lit?1:(stops.target-start)/length;
-  if(lit&&!(stops.source<=start+lead&&cueEnd<stops.target&&stops.target<end))
+  if(fixed&&!(lit&&fixed.railStart<fixed.top&&start<=fixed.top&&fixed.top<fixed.bottom&&fixed.bottom<end&&end<=fixed.railEnd))
+    throw new LayoutGap("passage","Keep the complete instruction on its own stage interval.");
+  if(lit&&!fixed&&!(stops.source<=start+lead&&cueEnd<stops.target&&stops.target<end))
     throw new LayoutGap("passage","Place the landing inside the rail attached to this sentence.");
   if(quiet&&!(origin>=0&&(lit?origin*length<=lead:origin*length<lead)&&midpoint*length>clear&&midpoint<=1))
     throw new LayoutGap("passage","Keep the prose between two equation centers.");
@@ -62,7 +64,7 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
     startViewportRatio:anchor/height,endViewportRatio:(anchor-length)/height,
     keyframes:[{travel:0,progress:0},{travel:begin,progress:0},...middle,{travel:finish,progress:1},...(lit?[]:[{travel:1,progress:1}])]
   };
-  return {start,end,source:stops.source,target:stops.target,origin,midpoint,length,clear,lead,focus,hold,begin,finish,corridor,em,crossing,enter,below,edgeRate,compact,continuous};
+  return {start,end,fixed,source:stops.source,target:stops.target,origin,midpoint,length,clear,lead,focus,hold,begin,finish,corridor,em,crossing,enter,below,edgeRate,compact,continuous};
 }
 
 export function movingAt(s:Span,progress:number){

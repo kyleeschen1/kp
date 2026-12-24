@@ -22,7 +22,13 @@ export function readingAt(spans:readonly Span[],move:number,travel:number,progre
     const emerges=during(distance,s.clear,s.clear+ramp);
     const vanishes=during(distance,s.lead-ramp,s.lead);
     const next=move<spans.length-1?during(distance,s.length-ramp,s.length):0;
-    const crossing=vanishes*(1-emerges)+next;
+    // Reading ahead changes focus early. The pointer only disappears
+    // where the actual line of type passes it, including at a shared edge.
+    const y=s.start+distance;
+    const crossing=s.fixed?
+      during(y,s.fixed.top-ramp,s.fixed.top)*(1-during(y,s.fixed.bottom,s.fixed.bottom+ramp))+
+        (s.end===spans[move+1]?.fixed?.top?next:0):
+      vanishes*(1-emerges)+next;
     const notice=during(distance,s.lead,s.clear)*(1-during(progress,.7,1));
     return {passages,notice,crossing,beside:0,working:travel>s.enter&&travel<1,prose:true};
   }
@@ -86,9 +92,10 @@ export function readingRail(rail:HTMLElement,passages:HTMLElement[]){
       const first=spans[0]!;
       opening.hidden=first.crossing!=="lit";
       if(!opening.hidden){
-        const gap=Math.min(ends*first.em,first.lead*.2);
+        const lead=first.fixed?first.fixed.top-first.fixed.railStart:first.lead;
+        const gap=Math.min(ends*first.em,lead*.2);
         opening.style.top=gap+"px";
-        opening.style.height=(first.lead-2*gap)+"px";
+        opening.style.height=(lead-2*gap)+"px";
       }
       sections.forEach(({line},i)=>{
         const s=spans[i]!,next=spans[i+1];
@@ -96,9 +103,11 @@ export function readingRail(rail:HTMLElement,passages:HTMLElement[]){
         // the actual lines free to select and their links free to click.
         const prose=s.crossing==="prose";
         if(s.crossing==="lit"){
-          const gap=Math.min(ends*s.em,(s.length-s.clear)*.2);
-          line.style.top=(s.start+s.clear+gap-first.start)+"px";
-          line.style.height=(s.length-s.clear-2*gap)+"px";
+          const y=s.fixed?.bottom??s.start+s.clear;
+          const length=(s.fixed?.railEnd??s.end)-y;
+          const gap=Math.min(ends*s.em,length*.2);
+          line.style.top=(y+gap-(first.fixed?.railStart??first.start))+"px";
+          line.style.height=(length-2*gap)+"px";
           return;
         }
         const top=prose?s.start+s.clear+Math.min(ends*s.em,(s.length-s.clear)*.85):s.start;
