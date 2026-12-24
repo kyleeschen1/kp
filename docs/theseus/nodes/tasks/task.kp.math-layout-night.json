@@ -529,11 +529,32 @@
       "scope": "vacant-row",
       "checkedAt": "2026-12-24T03:41:24.524Z",
       "notes": "22 passed. Paired cells agreed within 0.035 CSS pixels across eleven desktop samples. Narrow baselines, reversal, identity, restore and disposal checked. Built single-engine probes retained twelve cells each with 0 versus 42 placement reads, no monitored geometry calls during 241 seeks, unchanged mutation counts. Timings in 2026-12-24-math-layout-measurements.md."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "blocks",
+      "checkedAt": "2026-12-24T03:44:13.818Z",
+      "notes": "36 passed. Both legal partitions recover six outputs by original pair identity, including zero. Nonintegral, exterior and mismatched cuts reject. Stable entry through seeks, reduced motion, mobile dark and disposal. Sizes are labeled groups, not assembled brackets."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "blocks",
+      "checkedAt": "2026-12-24T03:44:14.720Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"matrix folds\"",
+      "status": "passed",
+      "scope": "blocks",
+      "checkedAt": "2026-12-24T03:44:15.336Z",
+      "notes": "1 passed. Both legal partitions recover six outputs by original pair identity, including zero. Nonintegral, exterior and mismatched cuts reject. Stable entry through seeks, reduced motion, mobile dark and disposal. Sizes are labeled groups, not assembled brackets."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "vacant-row. Review night.html?view=vacant-row&at=400. Compare the space under the lifted fraction through Close, Restore and Transpose. Reserve policy remains open."
+    "summary": "blocks. Review night.html?view=blocks&at=800. Select either group, compare Open with Return, and try incompatible cuts. Inspect the change of reading from a symbol to its entries."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

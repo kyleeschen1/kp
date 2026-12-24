@@ -120,7 +120,8 @@
     {
       "id": "blocks",
       "title": "Regroup a product into matrix partitions",
-      "status": "planned"
+      "summary": "Review night.html?view=blocks&at=800. Select either group, compare Open with Return, and try incompatible cuts. Inspect the change of reading from a symbol to its entries.",
+      "status": "complete"
     },
     {
       "id": "square",

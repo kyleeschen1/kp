@@ -47,6 +47,9 @@ const studies: readonly Study[] = [
   { id: "vacant-row", group: "Layout · KP and CSS Grid", title: "What happens to the empty row?",
     question: "Insert a column and lift row B. Watch the space below it close and reopen before the row returns. End by transposing the table.",
     open: () => import("./vacant-row.ts") },
+  { id: "blocks", group: "Matrix · Changing the unit", title: "Where does one entry go when we fold a matrix?",
+    question: "Follow a₂₃ into a row, a column and a block. Open just the last pair and see why the two cuts have to match.",
+    open: () => import("./blocks.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

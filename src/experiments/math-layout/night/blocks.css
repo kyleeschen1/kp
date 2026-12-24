@@ -1,0 +1,27 @@
+.partition .inputs,.partition .sums { display:flex; justify-content:center;align-items:center; gap:clamp(8px,3vw,34px);
+  font:24px Georgia,serif; text-align:center; }
+.partition .inputs { margin:18px auto 0;max-width:800px; }
+.partition .inputs figure { width:min(100%,335px); }
+.partition svg { text-anchor:middle;display:block;width:100%; }
+.partition rect { fill:var(--paper); stroke:var(--rule);stroke-width:1; }
+.partition [data-group] { fill:var(--tint);stroke:var(--teal); }
+.partition text { fill:var(--ink);font:23px Georgia,serif; }
+.partition .dimensions { font:14px system-ui;fill:var(--muted); }
+.partition .selected rect,.partition rect.selected { fill:var(--warm);stroke:var(--accent);stroke-width:2.5; }
+.partition .selected text,#owner { color:var(--accent);fill:var(--accent); }
+.partition .partial { display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 16px;gap:2px;font-size:clamp(16px,2.5vw,22px); }
+.partition .partial span { background:var(--paper);width:clamp(21px,6.6vw,58px);padding-block:4px; }
+.partition .sums figcaption { font-size:21px;color:var(--teal); }
+.partition .sums + p { text-align:center; max-width:650px;margin:auto; }
+.partition .controls { justify-content:center; }
+@media(max-width:650px){
+  .partition .inputs{flex-direction:column;gap:0;}
+  .partition .inputs figure{max-width:270px;}
+  .partition .sums{gap:6px;font-size:17px;}
+  .partition .inputs > span{font-size:16px;}
+}
+@media(max-width:370px){
+  .partition {padding-inline:9px;}
+  .partition .partial span{width:20px;}
+}
+.partition .stops button:focus-visible {outline-offset:-2px;}
