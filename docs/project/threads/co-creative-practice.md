@@ -58,6 +58,12 @@ integrated workflow; [source and feedback evidence](../reviews/2026-10-28-workbe
 records what exists and what remains unproved. No dashboard UI, background agent
 or scheduled review was created by recording this direction.
 
+## Named retrieval
+
+- When returning to **math layout**, revisit [case 01 and the second a](../reviews/2026-12-23-math-layout-lab.md#where-the-second-a-comes-from). Can one factor be followed into both products and back? Proposed only.
+- When linking a symbol to a rule, diff or flashcard, revisit [reading a symbol in context](../reviews/2026-12-23-math-layout-lab.md#reading-a-symbol-in-context). Can two occurrences share an explanation and keep separate return points?
+- When composing courses or adapting a tutorial, revisit [teachers and shared objects](../reviews/2026-12-23-math-layout-lab.md#teachers-books-and-generated-tutorials) and [one market across models](../reviews/2026-12-23-math-layout-lab.md#one-familiar-graph-through-a-whole-subject). Which assumptions change?
+
 ## Existing evidence to reuse
 
 - `proof-memory-medium.md`: exact prompt-to-proof return and manual rehearsal,
