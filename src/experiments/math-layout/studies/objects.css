@@ -1,0 +1,20 @@
+.objects :is(input,select){max-width:100%}
+.objects input{background:var(--surface);cursor:text;border:1px solid var(--rule);border-radius:3px;padding:7px 10px}
+.objects article{margin-top:26px}
+.objects #share{margin-left:auto}
+.objects p,.objects #kinds,.objects #relation,.objects details{margin-top:9px}
+.objects :is(#forms,#action){margin-top:18px}
+.objects #forms h3,.objects #action h3{text-align:center;color:var(--muted);font-weight:500}
+.objects .study-math{padding-inline:4px}
+.objects table{width:100%;border-collapse:collapse;margin-top:14px}
+.objects th,.objects td{padding:4px 10px;text-align:center;border-top:1px solid var(--rule)}
+.objects #example :is(th,td,select).chosen{background:var(--warm);color:var(--accent)}
+.objects #result{font-weight:500}
+.objects pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--label);max-height:30rem;overflow:auto}
+.objects .changes{margin-bottom:22px}
+.objects #relation a{display:inline-block}
+@media(max-width:510px){
+  .objects th,.objects td{padding:5px}
+  .objects #share{margin-left:0}
+  .objects #matches{width:100%}
+}

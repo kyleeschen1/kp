@@ -204,7 +204,8 @@
     {
       "id": "objects",
       "title": "Queryable compositional objects",
-      "status": "planned"
+      "summary": "A revisioned local inventory exposes 25 definitions, both forms, roles, conditions, dependency and return edges, examples, contrasts and checks. Fourier bin and Hessian direction links restore the selected role with its numbers. All roles have ink in both forms. Independent exponentials and second differences agree. Corrected the cropped right end of the phone quadratic form. Only the named records are supported.",
+      "status": "complete"
     },
     {
       "id": "tables",

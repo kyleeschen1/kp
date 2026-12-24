@@ -48,5 +48,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./reuse.ts")},
   {id:"rewind",area:"Several readings",title:"Can we go straight to step 23?",
     question:"Put the highest power first by exchanging neighbors. Fold the sum, jump several steps and unfold. The value of the sum never changes.",
-    open:()=>import("./rewind.ts").then(m=>m.openReading())}
+    open:()=>import("./rewind.ts").then(m=>m.openReading())},
+  {id:"objects",area:"Reference",title:"Where else does this part appear?",
+    question:"Choose a role in either expression. Follow it into the example, then look for a case where the same reasoning would fail.",
+    open:()=>import("./objects.ts")}
 ];

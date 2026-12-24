@@ -857,11 +857,39 @@
       "scope": "input",
       "checkedAt": "2026-12-24T13:17:37.794Z",
       "notes": "The lab keeps explicit thin space on printed joins with source offsets and no added operand. a then b measures 0.958 em, or 1.12467 em with one space. Differential spacing, macro expansion with braces, shared spring objects, local binders, unresolved and declared calls, domain notes, source links and invalid drafts are covered. Incompatible fixed motion returns a located gap. Scalar tokenizer and prepared playback remain isolated."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "objects",
+      "checkedAt": "2026-12-24T13:24:13.711Z",
+      "notes": "Constrained the highlighting query to actual HTML table cells."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'search objects by role|the object library|shelf role links|shelf search|a fixed Hessian|phone reference restores'",
+      "status": "passed",
+      "scope": "objects",
+      "checkedAt": "2026-12-24T13:24:14.618Z",
+      "notes": "A revisioned local inventory exposes 25 definitions, both forms, roles, conditions, dependency and return edges, examples, contrasts and checks. Fourier bin and Hessian direction links restore the selected role with its numbers. All roles have ink in both forms. Independent exponentials and second differences agree. Corrected the cropped right end of the phone quadratic form. Only the named records are supported."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "objects",
+      "checkedAt": "2026-12-24T13:24:15.216Z",
+      "notes": "A revisioned local inventory exposes 25 definitions, both forms, roles, conditions, dependency and return edges, examples, contrasts and checks. Fourier bin and Hessian direction links restore the selected role with its numbers. All roles have ink in both forms. Independent exponentials and second differences agree. Corrected the cropped right end of the phone quadratic form. Only the named records are supported."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "objects",
+      "checkedAt": "2026-12-24T13:24:15.843Z",
+      "notes": "A revisioned local inventory exposes 25 definitions, both forms, roles, conditions, dependency and return edges, examples, contrasts and checks. Fourier bin and Hessian direction links restore the selected role with its numbers. All roles have ink in both forms. Independent exponentials and second differences agree. Corrected the cropped right end of the phone quadratic form. Only the named records are supported."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "The lab keeps explicit thin space on printed joins with source offsets and no added operand. a then b measures 0.958 em, or 1.12467 em with one space. Differential spacing, macro expansion with braces, shared spring objects, local binders, unresolved and declared calls, domain notes, source links and invalid drafts are covered. Incompatible fixed motion returns a located gap. Scalar tokenizer and prepared playback remain isolated."
+    "summary": "A revisioned local inventory exposes 25 definitions, both forms, roles, conditions, dependency and return edges, examples, contrasts and checks. Fourier bin and Hessian direction links restore the selected role with its numbers. All roles have ink in both forms. Independent exponentials and second differences agree. Corrected the cropped right end of the phone quadratic form. Only the named records are supported."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"
