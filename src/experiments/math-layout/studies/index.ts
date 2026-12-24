@@ -54,5 +54,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./objects.ts")},
   {id:"tables",area:"Reference",title:"How much of the numerator fits?",
     question:"Pick a row. Change one constant and compare the steps. Then turn the table around to check the calculation.",
-    open:()=>import("./tables.ts")}
+    open:()=>import("./tables.ts")},
+  {id:"books",area:"Reference",title:"Why does the same square appear in two books?",
+    question:"Follow one coefficient from a quadratic equation to an integral. Return to the exact passage or open the earlier edition.",
+    open:()=>import("./books.ts")}
 ];

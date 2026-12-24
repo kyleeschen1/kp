@@ -1,0 +1,23 @@
+.editions #places,.editions #routes{gap:12px 24px}
+.editions a[aria-current=page],.editions .why{text-decoration-thickness:2px;font-weight:600;color:var(--ink)}
+.editions #address{margin-left:auto}
+.editions p,.editions .controls:not(#places),.editions details{margin-block:12px}
+.editions .expressions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:center;margin-top:22px}
+.editions .expressions.pairing{grid-template-columns:repeat(2,minmax(0,1fr))}
+.editions .expressions h3{color:var(--muted);font-weight:500}
+.editions table{width:100%;border-collapse:collapse;text-align:center}
+.editions th,.editions td{border-block:1px solid var(--rule);padding:6px}
+.editions table .study-math{font-size:1.375rem;padding:4px}
+.editions table tr[aria-current=true]{background:var(--tint)}
+.editions input{background:var(--surface);border:1px solid var(--axis);padding:7px;width:6em;cursor:text}
+.editions form button{margin-left:10px}
+.editions #bounds span{display:block;color:var(--muted)}
+.editions ol{list-style:none;padding:0}
+.editions li{padding-block:4px}
+@media(max-width:680px){
+  .editions .expressions,.editions .expressions.pairing{grid-template-columns:minmax(0,1fr);gap:8px}
+  .editions #address{margin-left:0}
+  .editions #places{gap:8px 18px}
+  .editions .study-math{padding-block:10px}
+  .editions form button{margin:8px}
+}

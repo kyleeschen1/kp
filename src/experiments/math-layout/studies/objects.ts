@@ -190,6 +190,8 @@ export function mount(root:HTMLElement){
   }
   for(const [label,href] of entry.readings)el("readings").append(link(label,href));
   if(id==="function.composition")el("readings").append(link("Follow the two uses","passage.html?at=.64#replace"));
+  if(id==="complete.square")el("readings").append(link("See this reason in two books","?view=books&show=reason&rev="+entry.revision));
+  if(id==="calculus.substitution")el("readings").append(link("Compare both numerators","?view=tables&at=315"));
   const options=kinds.map(kind=>{
     const relation=data.changes.find(c=>c.kind===kind)??changes.find(c=>c.kind===kind)!;
     const b=control(changeNames[kind]);

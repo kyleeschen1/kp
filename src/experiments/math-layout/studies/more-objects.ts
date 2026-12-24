@@ -54,7 +54,7 @@ const complete:Entry={
   roles:[role("linear","Linear coefficient","To obtain bx from 2hx choose h = b/2. The shift also determines the correction.","algebra.binomial"),
     role("constant","Original constant","Keep c and subtract the square supplied to make the group.")],
   forms:[["Polynomial",row(exp("x"),"+",b,"x+",c)],
-    ["Square and correction",row(exp(row("(", "x+",frac(b,"2"),")")),"+",c,"-",frac(exp(part("linear","b","correction")),"4"))]],
+    ["Square and correction",row(exp({parentheses:row("x+",frac(b,"2"))}),"+",c,"-",frac(exp(part("linear","b","correction")),"4"))]],
   requires:[],readings:[["Follow the insertion of 9","?view=square&at=300"]]
 };
 const arg=part("input","x"),inner=part("inner","g"),outer=part("outer","f");

@@ -216,7 +216,8 @@
     {
       "id": "books",
       "title": "Two books and return",
-      "status": "planned"
+      "summary": "Two algebra editions, a calculus passage, a table, a problem and three qualified uses refer to complete.square at its checked revision. Earlier links keep their original coefficients. Back and forward restore separate visits, role, keyboard focus and an answer in memory. The share link omits the answer. Three counterexamples block stronger conclusions. Repaired undersized parentheses and checked both fences against the actual fraction ink.",
+      "status": "complete"
     },
     {
       "id": "teaching",

@@ -26,6 +26,7 @@ const contents=`<div class="keys pairing">
   <div class="line" id="rule">
     <h2>Why this rule fits</h2><div class="pairing"><div id="pattern"></div><p></p></div>
     <p><a href="?view=objects&id=calculus.substitution&role=rate">Where the inner derivative comes from</a>
+      · <a href="?view=books&edition=integrals.1">Why complete the square?</a>
       · <a href="?view=integral&at=315">Compare the original split</a></p>
   </div>
   <div class="line"><h2>Practice this distinction</h2>
