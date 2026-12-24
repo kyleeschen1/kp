@@ -1,0 +1,37 @@
+.shock .premises {margin:1rem 0}
+.shock figure {min-width:0}
+.shock .games {scroll-margin-top:.75rem}
+.shock figure svg {display:block;width:100%}
+.shock .keys,.shock .ends {display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;font-size:var(--label)}
+.shock .keys span::before {display:inline-block;content:"";border-top:2px solid;width:1em;vertical-align:middle;margin-right:.25em}
+.shock .keys span:nth-child(2) {color:var(--relation)}
+.shock .keys span:nth-child(3) {color:var(--accent)}
+.shock p:not(.premises),.shock h2,.shock .ends {margin-top:.75rem;text-wrap:pretty}
+.shock .ends,.shock .current {color:var(--relation);font-weight:550}
+.shock .rule {font:1.3rem var(--serif)}
+.shock .missing {border-left:2px solid var(--accent);padding:.2em 1em 1em}
+.shock fieldset {border:none;margin-inline:0;padding-inline:0}
+.shock legend {font-weight:550;padding:0}
+.shock label {cursor:pointer}
+.shock .ledger {overflow:auto}
+.shock table {width:100%;border-collapse:collapse;font-size:var(--label)}
+.shock th,.shock td {padding:.55em;text-align:left;border-bottom:1px solid var(--rule);min-width:7em}
+.shock th {font-weight:550}
+.shock tr[aria-current] {background:var(--tint)}
+.shock table button {background:none;border:none;text-align:left;padding:0;text-decoration:underline;text-underline-offset:.22em}
+.shock caption {padding:.6rem 0;text-align:left}
+.shock tr:not([data-game=variety]) td {white-space:nowrap}
+@media(max-width:510px){
+  .shock .tick {font-size:17px}
+  .shock .controls {gap:.4rem}
+  .shock .games button,.shock .change button {padding-inline:.46rem}
+  .shock th,.shock td {min-width:5.4em;padding:.45em .21em}
+  .shock table button {overflow-wrap:anywhere}
+}
+@media print{
+  .shock :is(.controls,.variable,fieldset,.crosslink,[data-current],[data-live]) {display:none}
+  .shock table {font-size:9pt}
+  .shock .pairing {break-inside:avoid}
+  .shock .ledger {overflow:visible}
+  .shock th,.shock td {min-width:0;white-space:normal!important}
+}

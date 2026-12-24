@@ -9,7 +9,8 @@ const X=(q:number)=>42+projectGraphPoint(axes,{x:q,y:0}).x;
 const Y=(p:number)=>24+projectGraphPoint(axes,{x:0,y:p}).y;
 const pos=(Q:number,P:number)=>`translate(${X(Q)} ${Y(P)})`;
 
-export function marketGraph(host:HTMLElement) {
+export const marketPlane={axes,X,Y,pos};
+export function marketFrame(host:HTMLElement) {
   const graph=svg(host,"svg",{viewBox:"0 0 474 307","aria-hidden":"true"});
   const guide=svg(graph,"g",{stroke:"var(--rule)",opacity:.3});
   const labels=svg(graph,"g",{class:"tick","font-size":14,fill:"var(--muted)"});
@@ -22,6 +23,11 @@ export function marketGraph(host:HTMLElement) {
   svg(labels,"text",{x:8,y:14},"Price");
   svg(labels,"text",{x:X(18),y:302,"text-anchor":"end"},"Market quantity");
   svg(graph,"path",{d:`M${X(0)} ${Y(18)}V${Y(0)}H${X(18)}`,fill:"none",stroke:"var(--axis)","stroke-width":1.5});
+  return graph;
+}
+
+export function marketGraph(host:HTMLElement) {
+  const graph=marketFrame(host);
   const line=(stroke:string)=>svg(graph,"line",{"stroke-width":3.5,stroke,"stroke-linecap":"round"});
   const demand=line("var(--ink)"),cost=line("var(--relation)"),revenue=line("var(--accent)");
   const tag=(text:string,fill:string)=>svg(graph,"text",{fill,class:"market-tag"},text);

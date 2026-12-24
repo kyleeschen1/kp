@@ -144,7 +144,8 @@
     {
       "id": "graph",
       "title": "Permanent market comparisons",
-      "status": "planned"
+      "summary": "A fixed Graph2D frame holds baseline and ending curves and equilibria. The marker follows 1001 distinct monopoly prices. Selected measures drive a five-model tour and printable comparison. A rewrite stays put and differentiated products require demand, cost and entry assumptions. Checked firm optima, surplus, no fabricated point, phone and original studies.",
+      "status": "complete"
     },
     {
       "id": "code",

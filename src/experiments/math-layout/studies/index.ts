@@ -24,5 +24,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./tug.ts")},
   {id:"depth",area:"Following a symbol",title:"What gets squared?",
     question:"Choose a 2. Follow the base of that power as it lifts. Turn the layers or read the same structure flat.",
-    open:()=>import("./depth.ts")}
+    open:()=>import("./depth.ts")},
+  {id:"shock",area:"Permanent readings",title:"How much of a cost increase reaches buyers?",
+    question:"Keep the axes still. Trace one change through four ways of setting a price, then see why a fifth needs more information.",
+    open:()=>import("./shock.ts")}
 ];

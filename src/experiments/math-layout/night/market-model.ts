@@ -34,12 +34,12 @@ export const profiles = {
   }
 } as const;
 
-export function conditions(shock:Shock,p:number) {
+export function conditions(shock:Shock,p:number,sampling:"tenths"|"continuous"="tenths") {
   if (!Number.isFinite(p) || p<0 || p>1 || (shock!=="cost" && shock!=="demand"))
     throw new LayoutGap("market","Choose one intervention and a progress value from zero to one.");
   // The two interventions are alternatives. Never carry the other change
   // through an experiment boundary.
-  const step = Math.round(p*30)/10;
+  const step = sampling==="continuous"?p*3:Math.round(p*30)/10;
   return {A:14+(shock==="demand"?step:0),m:2+(shock==="cost"?step:0)};
 }
 

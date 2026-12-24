@@ -542,11 +542,32 @@
       "scope": "definition",
       "checkedAt": "2026-12-24T12:11:14.471Z",
       "notes": "One linked definition and the two input rows remain on the article in print and without JavaScript. Restricting f leaves a zero distinct from an undefined result. The optional four-step construction supports direct selection and reverse, with playback off in list mode. Verified all ten bounded inputs including the exact boundary."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'fixed market paper|compare a market|one cost increase'",
+      "status": "passed",
+      "scope": "graph",
+      "checkedAt": "2026-12-24T12:14:47.864Z",
+      "notes": "A fixed Graph2D frame holds baseline and ending curves and equilibria. The marker follows 1001 distinct monopoly prices. Selected measures drive a five-model tour and printable comparison. A rewrite stays put and differentiated products require demand, cost and entry assumptions. Checked firm optima, surplus, no fabricated point, phone and original studies."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "graph",
+      "checkedAt": "2026-12-24T12:14:48.712Z",
+      "notes": "A fixed Graph2D frame holds baseline and ending curves and equilibria. The marker follows 1001 distinct monopoly prices. Selected measures drive a five-model tour and printable comparison. A rewrite stays put and differentiated products require demand, cost and entry assumptions. Checked firm optima, surplus, no fabricated point, phone and original studies."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "graph",
+      "checkedAt": "2026-12-24T12:14:49.261Z",
+      "notes": "A fixed Graph2D frame holds baseline and ending curves and equilibria. The marker follows 1001 distinct monopoly prices. Selected measures drive a five-model tour and printable comparison. A rewrite stays put and differentiated products require demand, cost and entry assumptions. Checked firm optima, surplus, no fabricated point, phone and original studies."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "One linked definition and the two input rows remain on the article in print and without JavaScript. Restricting f leaves a zero distinct from an undefined result. The optional four-step construction supports direct selection and reverse, with playback off in list mode. Verified all ten bounded inputs including the exact boundary."
+    "summary": "A fixed Graph2D frame holds baseline and ending curves and equilibria. The marker follows 1001 distinct monopoly prices. Selected measures drive a five-model tour and printable comparison. A rewrite stays put and differentiated products require demand, cost and entry assumptions. Checked firm optima, surplus, no fabricated point, phone and original studies."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"
