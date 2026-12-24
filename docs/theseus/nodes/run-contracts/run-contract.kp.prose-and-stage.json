@@ -174,7 +174,8 @@
     {
       "id": "scales",
       "title": "One plan across scales",
-      "status": "planned"
+      "summary": "Three synchronized SVGs use one prepared frame, an independent replay changes speed or takes the current moment, and the last complete written equation survives rewinds and order edits. The lens admits only whole glyphs after a clipped plus looked like a minus. Tested both descendants over 1,001 positions in both orders and at three zooms. 209 unit and four focused Chromium passes.",
+      "status": "complete"
     },
     {
       "id": "use",

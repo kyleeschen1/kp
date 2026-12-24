@@ -668,11 +668,39 @@
       "scope": "editions",
       "checkedAt": "2026-12-24T12:39:02.308Z",
       "notes": "Ten checked inputs refit the article, two exact curves and points, listing trace, definitions, nested scope and links. Static, close and parallel readings share the revision and preserve independent time. The whole listing remains selected across edits. Aligned both displays and repaired same-turn layout rebasing. 207 unit and 19 focused Chromium checks, including print and no script."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "scales",
+      "checkedAt": "2026-12-24T12:43:13.835Z",
+      "notes": "The lens check relied on a field unavailable on an HTML locator. Now find the owning SVG by ancestry."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'three scales|working copy and permanent|a list return between|trace a repeated replacement'",
+      "status": "passed",
+      "scope": "scales",
+      "checkedAt": "2026-12-24T12:43:14.712Z",
+      "notes": "Three synchronized SVGs use one prepared frame, an independent replay changes speed or takes the current moment, and the last complete written equation survives rewinds and order edits. The lens admits only whole glyphs after a clipped plus looked like a minus. Tested both descendants over 1,001 positions in both orders and at three zooms. 209 unit and four focused Chromium passes."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "scales",
+      "checkedAt": "2026-12-24T12:43:15.262Z",
+      "notes": "Three synchronized SVGs use one prepared frame, an independent replay changes speed or takes the current moment, and the last complete written equation survives rewinds and order edits. The lens admits only whole glyphs after a clipped plus looked like a minus. Tested both descendants over 1,001 positions in both orders and at three zooms. 209 unit and four focused Chromium passes."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "scales",
+      "checkedAt": "2026-12-24T12:43:15.811Z",
+      "notes": "Three synchronized SVGs use one prepared frame, an independent replay changes speed or takes the current moment, and the last complete written equation survives rewinds and order edits. The lens admits only whole glyphs after a clipped plus looked like a minus. Tested both descendants over 1,001 positions in both orders and at three zooms. 209 unit and four focused Chromium passes."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Ten checked inputs refit the article, two exact curves and points, listing trace, definitions, nested scope and links. Static, close and parallel readings share the revision and preserve independent time. The whole listing remains selected across edits. Aligned both displays and repaired same-turn layout rebasing. 207 unit and 19 focused Chromium checks, including print and no script."
+    "summary": "Three synchronized SVGs use one prepared frame, an independent replay changes speed or takes the current moment, and the last complete written equation survives rewinds and order edits. The lens admits only whole glyphs after a clipped plus looked like a minus. Tested both descendants over 1,001 positions in both orders and at three zooms. 209 unit and four focused Chromium passes."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

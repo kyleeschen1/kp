@@ -1,0 +1,26 @@
+.scales { margin-top: 1.5rem }
+.scales .controls h2 { margin-right: auto }
+.scales .mini { font-size: 1rem; margin: 0 .6rem }
+.scales #pin { margin-left: auto }
+.scales :is(.mini,.frame) svg { display: block; margin-inline: auto; overflow: visible }
+.scales .frame { min-height: 9.2rem; display: grid; place-items: center; margin-top: .4rem }
+.scales .lens { background: var(--tint); overflow: hidden; height: 9.2rem }
+.scales .lens svg { width: auto !important; height: 100%; max-height: 9.2rem; max-width: 100%; overflow: hidden }
+.scales .lens path { color: var(--ink) }
+.scales .lens path[data-outside] { display: none }
+.scales .lens path.target { color: var(--accent) }
+.scales .echo { font-size: 1.65rem; min-height: 6rem }
+.scales .reason { margin: 1rem auto 0; max-width: 45rem }
+.scales .reason p { padding-top: .4rem; min-height: 3.4em }
+.scales .fixed { text-align: center; padding: 2rem 0; font-size: 1.8rem }
+.scales .fixed svg { max-width: 100% !important }
+.scales .native { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.scales .pinned .note { margin-top: .65rem }
+.scales .pinned #stamp { color: var(--relation) }
+.scales #samples { margin: .6rem auto }
+@media(max-width:820px){
+  .scales .whole { min-height: 6rem }
+  .scales .lens,.scales .lens svg { min-height: 6.8rem; height: 6.8rem }
+  .scales #pin { margin: 0 }
+  .scales .fixed { padding: 1rem 0 }
+}

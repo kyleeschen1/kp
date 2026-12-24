@@ -36,5 +36,8 @@ export const studies:readonly Lesson[]=[
     open:()=>import("./diagram.ts")},
   {id:"matrix",area:"Permanent readings",title:"Two ways for an edit to do nothing",
     question:"Select any entry. Read across a row and down a column, then turn the stack to see the same product in another direction.",
-    open:()=>import("./matrix.ts")}
+    open:()=>import("./matrix.ts")},
+  {id:"scales",area:"Several readings",title:"Can you keep one copy still?",
+    question:"Follow the second x in the close-up as it leaves the first. Pin an equation, reverse the main reading, then try a different order.",
+    open:()=>import("./scales.ts")}
 ];

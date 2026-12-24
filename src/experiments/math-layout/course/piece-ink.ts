@@ -10,6 +10,18 @@ type Slot={path:SVGPathElement;k:number;ky:number;seen:number;shown?:boolean;tra
 // endpoints. Neither a repeated seek nor a change to another cell should
 // touch this surface if the pose is already current.
 export function retainedInk(ink:HTMLElement,plan:Plan,attention:readonly string[],prefix=""){
+  const paint=poseInk(ink,plan,attention,prefix);
+  let previous:number|undefined;
+  return (p:number)=>{
+    if(p===previous)return;
+    paint(plan.sample(p));
+    previous=p;
+  };
+}
+
+// A single published frame can drive several SVGs. Each keeps its own
+// visibility and transform history because a view can pause independently.
+export function poseInk(ink:HTMLElement,plan:Plan,attention:readonly string[],prefix:string){
   const {width,rise,depth}=plan;
   const surface=svg(ink,"svg",{viewBox:`${-width/2} ${-rise} ${width} ${rise+depth}`,"aria-hidden":"true"});
   surface.style.width=width+"em";
@@ -24,11 +36,9 @@ export function retainedInk(ink:HTMLElement,plan:Plan,attention:readonly string[
     const k=mark.kind==="glyph"?1/face.units:1;
     return [key,{path,k,ky:mark.kind==="glyph"?-k:k,seen:0,transform:"",opacity:""}];
   }));
-  let previous:number|undefined,frame=0;
-  return (p:number)=>{
-    if(p===previous)return;
-    const poses=plan.sample(p);
-    previous=p;frame++;
+  let frame=0;
+  return (poses:ReturnType<Plan["sample"]>)=>{
+    frame++;
     for(const m of poses){
       if(!m.opacity)continue;
       const slot=paths.get(m.key)!;
