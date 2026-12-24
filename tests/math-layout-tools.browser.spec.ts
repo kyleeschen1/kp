@@ -1,0 +1,34 @@
+import {test,expect} from "@playwright/test";
+import {visit,capture} from "./math-layout-study.ts";
+
+test("synthetic tool readings expose aligned rows, pairs, staged versions and stream origins",async({page},info)=>{
+  await visit(page,"tool-traces");
+  const stage=page.locator(".tools-demo .pairing"),selected=stage.locator(".chosen");
+  const choose=(label:string)=>page.getByRole("button",{name:label,exact:true}).press("Enter");
+  await choose("Follow L3");
+  await expect(selected).toHaveText(["L3A4","A3L1, L3","L3A3"]);
+  await expect(stage).not.toContainText("[4, 9, 4]");
+  await choose("Check");
+  await expect(stage).toContainText("[4, 9, 4]");
+  await choose("Join");
+  await choose("Follow L3");
+  await expect(selected).toHaveCount(4);
+  await expect(stage.locator("table").last().locator("tbody tr")).toHaveCount(6);
+  await capture(page,info,"tools");
+  await choose("Git index");
+  await choose("Commit");
+  await expect(selected).toHaveText("Commitv2v2v3");
+  await expect(stage).toContainText("unstaged edit to v3");
+  await capture(page,info,"tools-git",375);
+  await choose("Pipeline");
+  const lines=await stage.locator("table").last().textContent();
+  await choose("Pipe");
+  await expect(stage).toContainText("3 lines from cat");
+  expect(await stage.locator("table").last().textContent()).toBe(lines);
+  await choose("Try missing file");
+  await expect(stage).toContainText("cat cannot open");
+  await expect(stage.locator("table").last()).toContainText("No lines");
+  await choose("File argument");
+  await expect(stage).toContainText("grep cannot open");
+  await capture(page,info,"tools-pipe",375);
+});

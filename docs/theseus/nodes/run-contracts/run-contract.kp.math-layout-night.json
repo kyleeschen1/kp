@@ -234,7 +234,8 @@
     {
       "id": "tool-traces",
       "title": "Check grouped means, joins, staging and piping",
-      "status": "planned"
+      "summary": "Try night.html?view=tool-traces. Pick L3 in the first two readings, then compare the Git index with the working file and try the missing file in Pipeline. Judge the distinctions and follow-up questions.",
+      "status": "complete"
     },
     {
       "id": "object-records",

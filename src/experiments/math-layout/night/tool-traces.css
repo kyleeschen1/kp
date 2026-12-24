@@ -1,0 +1,16 @@
+.tools-demo .pairing { gap:clamp(22px,5vw,60px); }
+.tools-demo .pairing>div { min-width:0; }
+.tools-demo table { width:100%; text-align:left; border-collapse:collapse; margin-bottom:22px; }
+.tools-demo caption { text-align:left; font:22px Georgia,serif; padding-bottom:10px; }
+.tools-demo td,.tools-demo th { padding:8px 6px; border-bottom:1px solid var(--rule); overflow-wrap:anywhere; }
+.tools-demo th { color:var(--muted); font-size:14px; }
+.tools-demo .chosen { background:var(--tint); color:var(--teal); }
+.tools-demo pre { margin:0 0 16px; background:var(--paper); padding:16px; font:15px/1.7 ui-monospace,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+.tools-demo .pairing button,.tools-demo .pairing .controls { margin-bottom:14px; }
+.tools-demo .pairing .controls button { margin-bottom:0; }
+.tools-demo h3,.tools-demo .pairing p { margin-bottom:12px; }
+@media (max-width:480px) {
+  .tools-demo table { font-size:14px; }
+  .tools-demo th,.tools-demo td { padding:7px 3px; }
+  .tools-demo th { font-size:13px; }
+}

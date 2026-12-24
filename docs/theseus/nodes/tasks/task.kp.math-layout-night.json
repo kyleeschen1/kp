@@ -1110,11 +1110,32 @@
       "scope": "two-paints",
       "checkedAt": "2026-12-24T04:53:05.629Z",
       "notes": "42 passed. Flat registration within 0.018 CSS px in the sampled glyphs. Chromium actually drew WebGL 2 geometry, with 22 marker centroids within 0.046 px of the HTML labels. The rear marker loses its hit target when hidden. Tested context loss, closing during import, unavailable WebGL, release and return. Scoped measurements note records coverage and limitations."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "tool-traces",
+      "checkedAt": "2026-12-24T04:56:03.713Z",
+      "notes": "69 passed. Simulation only. Distinct identities survive equal values. Verified mean 3 and 9 with aligned [3,9,3], six matched pairs and four after changing a key, commit v2 vs unstaged v3, two preserved lines and error attribution. Keyboard and small view checks passed."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "tool-traces",
+      "checkedAt": "2026-12-24T04:56:04.678Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"synthetic tool\"",
+      "status": "passed",
+      "scope": "tool-traces",
+      "checkedAt": "2026-12-24T04:56:05.302Z",
+      "notes": "1 passed. Simulation only. Distinct identities survive equal values. Verified mean 3 and 9 with aligned [3,9,3], six matched pairs and four after changing a key, commit v2 vs unstaged v3, two preserved lines and error attribution. Keyboard and small view checks passed."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "two-paints. Try night.html?view=two-paints&at=910. Open the camera, Turn, Split and Edge on. Compare picking and the shapes of both flat equations. WebGL draws the two marker positions and the bar only."
+    "summary": "tool-traces. Try night.html?view=tool-traces. Pick L3 in the first two readings, then compare the Git index with the working file and try the missing file in Pipeline. Judge the distinctions and follow-up questions."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

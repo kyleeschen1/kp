@@ -100,6 +100,9 @@ const studies: readonly Study[] = [
   { id: "two-paints", group: "Rendering · One prepared fraction", title: "Can the same motion drive two renderers?",
     question: "Pause with the second a in flight. Check its position in both views, then open the camera to see which labels stay reachable after a turn.",
     open: () => import("./two-paints.ts") },
+  { id: "tool-traces", group: "Tools · Four short readings", title: "What reaches the next step?",
+    question: "Follow one row into a group, a join or a stream. Then compare a staged file with an edit that happened later. These examples run on invented data.",
+    open: () => import("./tool-traces.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;
