@@ -1,6 +1,8 @@
 import { distributed, numerator } from "./distribution.ts";
 export { numerator };
 
+import type { LargeOperator } from "./operators.ts";
+
 // These are fixed notation specimens. Both TeX engines and the geometry
 // experiment consume this tree, so display variants cannot drift apart.
 export type Notation =
@@ -13,6 +15,9 @@ export type Notation =
   | { phantom: Notation }
   | { parentheses: Notation }
   | { sumFrom: Notation; to: Notation }
+  | LargeOperator
+  | { space: "thin" }
+  | { fn: "sin" | "cos" | "ln" | "arctan" | "exp" }
   | { matrix: Notation[][] };
 
 const row = (...parts: Notation[]): Notation => ({ row: parts });
@@ -21,7 +26,15 @@ const square = (base: Notation): Notation => ({ base, sup: "2" });
 const parens = (parentheses: Notation): Notation => ({ parentheses });
 
 export function tex(n: Notation): string {
-  if (typeof n === "string") return n;
+  if (typeof n === "string") return n.replaceAll("∞", "\\infty ").replaceAll("π", "\\pi ")
+    .replaceAll("σ", "\\sigma ").replaceAll("μ", "\\mu ");
+  if ("operator" in n) {
+    const mode = n.limits === "stack" ? "\\limits" : n.limits === "side" ? "\\nolimits" : "";
+    return "\\" + n.operator + mode + (n.lower ? "_{" + tex(n.lower) + "}" : "") +
+      (n.upper ? "^{" + tex(n.upper) + "}" : "") + " ";
+  }
+  if ("space" in n) return "\\,";
+  if ("fn" in n) return "\\" + n.fn + " ";
   if ("glyph" in n) return n.glyph;
   if ("row" in n) return n.row.map(tex).join("");
   if ("numerator" in n) return "\\frac{" + tex(n.numerator) + "}{" + tex(n.denominator) + "}";
@@ -37,7 +50,7 @@ export function tex(n: Notation): string {
 export const slotExpression = (top: Notation) => row("y=", frac(top, "d+1"), "+z");
 const growth = (rate: string) => row("S", { base: "(" + rate + ")", sup: "t" });
 
-type Specimen = {
+export type Specimen = {
   id: string;
   title: string;
   question: string;

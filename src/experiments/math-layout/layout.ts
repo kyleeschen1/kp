@@ -2,6 +2,7 @@ import { monoAxis, monoMetrics } from "./mono-control.ts";
 import metricData from "katex/src/fontMetricsData.js";
 import type { CharacterMetricsTuple } from "katex/src/types/fonts.ts";
 import type { Notation } from "./cases.ts";
+import { integral, integralAdvance, operators, type LargeOperator } from "./operators.ts";
 import { LayoutGap, thickness } from "./layout-values.ts";
 export { LayoutGap, thickness } from "./layout-values.ts";
 
@@ -40,7 +41,7 @@ export function glyphHeight(m: Mark) {
   return (rise + depth) * m.size;
 }
 
-function glyph(id: string, char: string, face: Face | ControlFace = /[a-z]/i.test(char) ? "Math-Italic" : "Main-Regular",
+function glyph(id: string, char: string, face: Face | ControlFace = /[a-zπσμ]/i.test(char) ? "Math-Italic" : "Main-Regular",
   occurrence?: string) {
   const [depth, rise, correction, , advance] = measure(face, char, id);
   const mark: Mark = { kind: "glyph", id, face, char, x: 0, y: 0, size: 1,
@@ -126,17 +127,49 @@ function radical(id: string, body: Box, index: Box | undefined, display: boolean
   return pack(x + body.width, parts);
 }
 
-function scripts(base: Box, sup: Box | undefined, sub: Box | undefined, display: boolean) {
+function scripts(base: Box, sup: Box | undefined, sub: Box | undefined, display: boolean,
+  drop = { upper: .38, lower: .05 }) {
   const first = base.marks[0];
   const correction = base.marks.length === 1 && first?.kind === "glyph"
     ? measure(first.face, first.char, first.id)[2] : 0;
-  const up = Math.max(display ? .413 : .363, base.rise - .38, (sup?.depth ?? 0) + .11);
-  const down = Math.max(sup ? .247 : .15, base.depth + .05,
+  const up = Math.max(display ? .413 : .363, base.rise - drop.upper, (sup?.depth ?? 0) + .11);
+  const down = Math.max(sup ? .247 : .15, base.depth + drop.lower,
     sup && sub ? sub.rise + sup.depth + .16 - up : 0);
   const parts: Placement[] = [[base, 0, 0]];
   if (sup) parts.push([sup, base.width, -up]);
   if (sub) parts.push([sub, base.width - correction, down]);
   return pack(base.width + Math.max(sup?.width ?? 0, (sub?.width ?? 0) - correction) + .05, parts);
+}
+
+function largeOperator(id: string, item: LargeOperator, style: Style, upper?: Box, lower?: Box) {
+  const display = style === "display";
+  const char = operators[item.operator], face = display ? "Size2-Regular" : "Size1-Regular";
+  const [, , italic, , advance] = measure(face, char, id);
+  const sign = glyph(id + ".sign", char, face);
+  sign.width = integralAdvance(item.operator, display, advance) + italic;
+  const centered = pack(sign.width, [[sign, 0, (sign.rise - sign.depth) / 2 - axis]]);
+  if (!lower && !upper) return centered;
+  const stack = item.limits ? item.limits === "stack" : display && !integral(item.operator);
+  if (!stack) {
+    const ratio = scale[script(style)] / scale[style];
+    return scripts(centered, upper, lower, display, {
+      upper: (scale[style] === 1 ? .353 : .494) * ratio,
+      lower: (scale[style] === 1 ? .071 : .1) * ratio
+    });
+  }
+  // The italic operator's upper and lower attachments are on opposite
+  // sides of its axis. Reserve room for both even with asymmetric limits.
+  const left = Math.min(-centered.width / 2, upper ? (italic - upper.width) / 2 : 0,
+    lower ? (-italic - lower.width) / 2 : 0);
+  const right = Math.max(centered.width / 2, upper ? (italic + upper.width) / 2 : 0,
+    lower ? (-italic + lower.width) / 2 : 0);
+  const parts: Placement[] = [[centered, -left - centered.width / 2, 0]];
+  if (upper) parts.push([upper, (italic - upper.width) / 2 - left,
+    -centered.rise - Math.max(.111 + upper.depth, .2)]);
+  if (lower) parts.push([lower, (-italic - lower.width) / 2 - left,
+    centered.depth + Math.max(.166 + lower.rise, .6)]);
+  const result = pack(right - left, parts);
+  return { ...result, rise: result.rise + (upper ? .1 : 0), depth: result.depth + (lower ? .1 : 0) };
 }
 
 // The opt-in bracket assembly uses precisely the same row placements
@@ -183,11 +216,12 @@ function sequence(items: Notation[], style: Style, path: string, face?: ControlF
     // At a group boundary or after another operator, a sign is unary.
     const cls = atom === "=" ? "relation" : atom === "(" ? "open" :
       (atom === "-" || atom === "+") && previous === "ordinary" && next && next !== ")" && next !== "="
-        ? "binary" : typeof atom !== "string" && "sumFrom" in atom ? "operator" : "ordinary";
+        ? "binary" : typeof atom !== "string" && ("sumFrom" in atom || "operator" in atom || "fn" in atom)
+          ? "operator" : "ordinary";
     if (i && scale[style] === 1) {
       const pair = [previous, cls];
       x += pair.includes("relation") ? 5 / 18 : pair.includes("binary") ? 4 / 18 :
-        pair.includes("operator") ? 3 / 18 : 0;
+        pair.includes("operator") && cls !== "open" && previous !== "open" ? 3 / 18 : 0;
     }
     parts.push([box, x, 0]);
     x += box.width;
@@ -208,6 +242,11 @@ export function layout(n: Notation, style: Style = "display", path = "root", fac
       face ? monoAxis : axis);
   }
   if (face) throw new LayoutGap(path, "The mono control covers rows and fractions only.");
+  if ("space" in n) return pack(3 / 18, []);
+  if ("fn" in n) return tableLabel(n.fn, path);
+  if ("operator" in n) return largeOperator(path, n, style,
+    n.upper ? child("upper", n.upper, script(style)) : undefined,
+    n.lower ? child("lower", n.lower, script(style)) : undefined);
   if ("root" in n) return radical(path, child("body", n.root),
     n.index ? child("index", n.index, "small") : undefined, display);
   if ("phantom" in n) return { ...child("space", n.phantom), marks: [] };
@@ -217,11 +256,6 @@ export function layout(n: Notation, style: Style = "display", path = "root", fac
   if ("base" in n) return scripts(child("base", n.base),
     n.sup ? child("sup", n.sup, script(style)) : undefined,
     n.sub ? child("sub", n.sub, script(style)) : undefined, display);
-  const sign = glyph(path + ".sum", "∑", display ? "Size2-Regular" : "Size1-Regular");
-  const upper = child("upper", n.to, script(style)), lower = child("lower", n.sumFrom, script(style));
-  if (!display) return scripts(sign, upper, lower, false);
-  const w = Math.max(upper.width, lower.width, sign.width);
-  return pack(w, [[sign, (w - sign.width) / 2, 0],
-    [upper, (w - upper.width) / 2, -sign.rise - upper.depth - .14],
-    [lower, (w - lower.width) / 2, sign.depth + lower.rise + .17]]);
+  return largeOperator(path, { operator: "sum" }, style,
+    child("upper", n.to, script(style)), child("lower", n.sumFrom, script(style)));
 }

@@ -1,6 +1,7 @@
 import "katex/dist/katex.css";
 import "./sheet.css";
-import { cases, numerator, slotChecks, tex } from "./cases.ts";
+import { operatorCases } from "./operator-cases.ts";
+import { cases as original, numerator, slotChecks, tex } from "./cases.ts";
 import { distributed } from "./distribution.ts";
 import { restored } from "./slot-motion.ts";
 import { layout, LayoutGap } from "./layout.ts";
@@ -17,6 +18,15 @@ const motion = document.querySelector<HTMLTemplateElement>("#motion")!.content.q
 let player: ReturnType<typeof mountSlot> | undefined;
 const engine = loadMathJax().catch((error: unknown) => error instanceof Error ? error : new Error(String(error)));
 let generation = 0;
+const params = new URLSearchParams(location.search);
+const set = params.get("set") === "operators" ? "operators" : "original";
+const cases = set === "operators" ? operatorCases : original;
+document.querySelector(`[data-set="${set}"]`)!.setAttribute("aria-current", "page");
+if (set === "operators") {
+  document.querySelector("h1")!.textContent = "Large operators";
+  document.querySelector("header > p")!.innerHTML = `Compare each sign to its body at the same em size.
+    Switch styles to check the bounds. <a href="night.html?view=near-misses&at=1000">See the quotient in motion.</a>`;
+}
 
 function element(tag: string, cls: string, text = "") {
   const node = document.createElement(tag);
@@ -98,7 +108,7 @@ async function render() {
   const jax = await engine;
   const fragment = document.createDocumentFragment();
   const checks = document.createDocumentFragment();
-  for (const [index, specimen] of [...cases, ...slotChecks].entries()) {
+  for (const [index, specimen] of [...cases, ...(set === "original" ? slotChecks : [])].entries()) {
     if (ticket !== generation) return;
     const row = element("section", "case columns");
     row.id = specimen.id;
@@ -127,17 +137,30 @@ async function render() {
     (slotCheck ? checks : fragment).append(row);
   }
   if (ticket !== generation) return;
-  const firstLoad = !player;
+  const firstLoad = ticket === 1;
+  sheet.replaceChildren(fragment);
+  if (set === "original") attachMotion(large, checks);
+  const target = firstLoad && location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  if (target && motion.contains(target)) motion.open = true;
+  await document.fonts.ready;
+  if (ticket !== generation) return;
+  measure();
+  target?.scrollIntoView();
+  sheet.setAttribute("aria-busy", "false");
+  const gaps = sheet.querySelectorAll(".gap").length;
+  const failures = sheet.querySelectorAll(".failure").length;
+  status.textContent = gaps + " unsupported KP case" + (gaps === 1 ? "" : "s") + " · " +
+    (failures ? failures + " reference errors" : "Both reference engines rendered every case");
+}
+
+function attachMotion(large: boolean, checks: DocumentFragment) {
   const position = player?.position() ?? (location.hash === "#distribution" ? restored : 0);
   const pair = katexHtml(tex(numerator) + "\\longrightarrow " + tex(distributed), large);
   if (pair instanceof Error) throw pair;
   motion.querySelector(".pair")!.replaceChildren(pair);
   player?.dispose();
-  sheet.replaceChildren(fragment);
   motion.querySelector(".slot-checks")!.replaceChildren(checks);
   sheet.querySelector("#slot")!.after(motion);
-  const target = firstLoad && location.hash ? document.getElementById(location.hash.slice(1)) : null;
-  if (target && motion.contains(target)) motion.open = true;
   const transport = motion.querySelector<HTMLElement>(".transport")!;
   motion.querySelector(".demo .gap")?.remove();
   try {
@@ -150,15 +173,6 @@ async function render() {
     transport.hidden = true;
     transport.after(element("p", "gap", "Motion unavailable at " + error.path + ". " + error.message));
   }
-  await document.fonts.ready;
-  if (ticket !== generation) return;
-  measure();
-  target?.scrollIntoView();
-  sheet.setAttribute("aria-busy", "false");
-  const gaps = sheet.querySelectorAll(".gap").length;
-  const failures = sheet.querySelectorAll(".failure").length;
-  status.textContent = gaps + " unsupported KP case" + (gaps === 1 ? "" : "s") + " · " +
-    (failures ? failures + " reference errors" : "Both reference engines rendered every case");
 }
 
 function update() {
@@ -173,6 +187,7 @@ function settings() {
   document.documentElement.style.setProperty("--em", size.value + "px");
   form.querySelector("output")!.value = size.value + " px";
   const params = new URLSearchParams();
+  if (set !== "original") params.set("set", set);
   if (!display.checked) params.set("style", "inline");
   if (size.value !== size.defaultValue) params.set("size", size.value);
   switches.forEach(input => {
@@ -182,7 +197,6 @@ function settings() {
   history.replaceState(null, "", location.pathname + (params.size ? "?" + params : "") + location.hash);
 }
 
-const params = new URLSearchParams(location.search);
 if (params.get("style") === "inline") form.querySelector<HTMLInputElement>('[value="text"]')!.checked = true;
 if (params.has("size")) size.value = params.get("size")!;
 switches.forEach(input => { input.checked = params.has(input.id); });

@@ -1,4 +1,5 @@
 import { draw } from "../ink.ts";
+import { integralFraction } from "../operators.ts";
 import { layout, type Box } from "../layout.ts";
 import { svg } from "./dom.ts";
 import { numerators, separate, type Split } from "./substitution.ts";
@@ -10,7 +11,7 @@ const em = 27;
 // Separate the coefficient comparison from the integration step. The
 // retained groups take up their own native numerator positions at the end.
 export function alignment(host: HTMLElement, row: Split) {
-  const ink = svg(host,"svg",{viewBox:"0 0 384 180", "aria-hidden":"true"});
+  const ink = svg(host,"svg",{viewBox:"0 0 384 188", "aria-hidden":"true"});
   const left = 134, right = 306, mid = 231;
   const hasBoth = !!row.a && !!row.r;
   const dy = row.r < 0 ? "−" : "+";
@@ -31,20 +32,21 @@ export function alignment(host: HTMLElement, row: Split) {
   const part = (top: string, x: number, role: string,color: string) => {
     const box = layout(top);
     const move = put(box,role,color);
-    const base = layout({ numerator:top,denominator:"q" });
-    const y = base.marks.find(m => m.id.startsWith("root.top."))!.y;
-    put({...base,marks:base.marks.filter(m => !m.id.startsWith("root.top."))},
+    // The numerator is already in flight. Keep that one owner and use the
+    // same destination box as the static comparison for everything else.
+    const base = layout(integralFraction(top,"q"));
+    const held = (mark: Box["marks"][number]) => mark.id.startsWith("root.1.top.");
+    const first = base.marks.find(held)!;
+    const offset = (base.width/2 - first.x - box.width/2) * em;
+    put({...base,marks:base.marks.filter(m => !held(m))},
       role + ".division",color);
     const frame = ink.lastElementChild!;
-    svg(frame,"text",{x:-base.width*em/2-23,y:5,"font-family":"KaTeX_Size1","font-size":37},"∫");
-    svg(frame,"text",{x:base.width*em/2+4,y:0,"font-family":"KaTeX_Math","font-style":"italic",
-      "font-size":24},"dx");
     return (start: number,s: number,t: number) => {
-      move(blend(start,x,s),blend(94,151+y*em,t));
+      move(blend(start,x,s),blend(94,151+first.y*em,t));
       // A division and integral are introduced together, only after both
       // parts of the numerator have their own column.
       frame.setAttribute("visibility", t === 0 ? "hidden" : "visible");
-      frame.setAttribute("transform",`translate(${x} ${blend(102,151,t)}) scale(${t})`);
+      frame.setAttribute("transform",`translate(${x+offset*t} ${blend(102,151,t)}) scale(${t})`);
     };
   };
   const a = row.a ? part(row.left,left,"match","var(--teal)") : undefined;

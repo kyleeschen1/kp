@@ -42,7 +42,8 @@
     {
       "id": "operators",
       "title": "Give large operators their proper scale",
-      "status": "planned"
+      "summary": "Compare ?set=operators&guides=1 and night.html?view=near-misses&at=1000. Review display, inline and scripted signs with their limits and body. Candidate only.",
+      "status": "complete"
     },
     {
       "id": "optics",

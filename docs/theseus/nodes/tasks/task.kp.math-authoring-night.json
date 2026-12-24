@@ -45,8 +45,54 @@
       "scope": "preflight",
       "checkedAt": "2026-12-24T05:46:43.332Z",
       "notes": "Autonomy gate passed for the approved round two scope. Existing standard snapshot baseline from the first night is separate from scoped verification."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "failed",
+      "scope": "operators",
+      "checkedAt": "2026-12-24T05:50:02.370Z",
+      "notes": "Removed legacy summation local variables still referenced. Both new Chromium tests passed but original sheet, unit tests and type checks caught the old route. Reconnected original summation bounds to same operator."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "operators",
+      "checkedAt": "2026-12-24T05:50:03.312Z",
+      "notes": "Removed legacy summation local variables still referenced. Both new Chromium tests passed but original sheet, unit tests and type checks caught the old route. Reconnected original summation bounds to same operator."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"operator sheet|moving quotient uses|compare five numerators|compare locally rendered notation|follow the two factors in case 01\"",
+      "status": "failed",
+      "scope": "operators",
+      "checkedAt": "2026-12-24T05:50:03.904Z",
+      "notes": "Removed legacy summation local variables still referenced. Both new Chromium tests passed but original sheet, unit tests and type checks caught the old route. Reconnected original summation bounds to same operator."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "operators",
+      "checkedAt": "2026-12-24T05:50:26.269Z",
+      "notes": "81 passed. 22 cases rendered with three engines in both styles. Checked actual composite advances and family match, single moving numerator and original comparison and distribution after reconnecting the legacy sum. Display quotient measures 5.46 em by 1.36 above and 0.88 below for KP and KaTeX. No general parity claim."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "operators",
+      "checkedAt": "2026-12-24T05:50:26.967Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"operator sheet|moving quotient uses|compare five numerators|compare locally rendered notation|follow the two factors in case 01\"",
+      "status": "passed",
+      "scope": "operators",
+      "checkedAt": "2026-12-24T05:50:27.525Z",
+      "notes": "5 passed. 22 cases rendered with three engines in both styles. Checked actual composite advances and family match, single moving numerator and original comparison and distribution after reconnecting the legacy sum. Display quotient measures 5.46 em by 1.36 above and 0.88 below for KP and KaTeX. No general parity claim."
     }
   ],
+  "progress": {
+    "state": "partial",
+    "summary": "operators. Compare ?set=operators&guides=1 and night.html?view=near-misses&at=1000. Review display, inline and scripted signs with their limits and body. Candidate only."
+  },
   "expectedLearning": [
     "How much can a teacher change by editing a source alone while preserving mathematical meaning, legibility and motion?"
   ],
