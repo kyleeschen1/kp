@@ -76,6 +76,9 @@ const studies: readonly Study[] = [
   { id: "spectrum", group: "Fourier · Four samples", title: "Can different signals look the same?",
     question: "Track one frequency bin through four signed contributions. Switch between A and B at the same sample, then try the constant signal C.",
     open: () => import("./spectrum.ts") },
+  { id: "curvature", group: "Calculus · Second derivatives", title: "What does a zero eigenvalue leave open?",
+    question: "Keep the Hessian at the origin fixed. Pick one of its two directions, then change the coefficient of y⁴ and follow the same point in three views.",
+    open: () => import("./curvature.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

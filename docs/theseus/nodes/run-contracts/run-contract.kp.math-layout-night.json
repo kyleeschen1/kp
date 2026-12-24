@@ -180,7 +180,8 @@
     {
       "id": "curvature",
       "title": "Change curvature while holding the Hessian fixed",
-      "status": "planned"
+      "summary": "In night.html?view=curvature&at=1000 pick the zero diagonal and compare 1, 0 and −1 before returning to the 2 direction. Judge whether the cut reads through the existing Graph3D SVG mesh. Opt-in only.",
+      "status": "complete"
     },
     {
       "id": "network",
