@@ -1,32 +1,13 @@
 import { orders, patterns } from "../course/composition.ts";
-import type { Notation } from "../cases.ts";
-import { mathML } from "../face/reading.ts";
-import { typeset } from "../face/typeset.ts";
-import { face } from "../face/math-face.ts";
-import { outline } from "../face/outlines.ts";
-import { LayoutGap } from "../layout-values.ts";
 import { definition,initialInput } from "./definition.ts";
-
-// Use the same natural widths as the moving ink. Reserve one reading in the
-// document for assistive technology, including when enhancement never starts.
-export function written(n:Notation){
-  const box=typeset(n);
-  const h=box.rise+box.depth;
-  const paths=box.marks.map(m=>{
-    if(m.kind!=="glyph"||m.assembly)throw new LayoutGap(m.id,"The composition needs a simple, complete outline.");
-    const s=m.size/face.units;
-    return `<path transform="translate(${m.x} ${m.y}) scale(${s} ${-s})" d="${outline(m.glyph.id,m.id)}"/>`;
-  });
-  return `<svg aria-hidden="true" width="${box.width}em" height="${h}em" viewBox="0 ${-box.rise} ${box.width} ${h}" fill="currentColor">${paths.join("")}</svg>
-    <span class="native-reading">${mathML(n)}</span>`;
-}
+import { written } from "./written.ts";
+import { checkText,sheet } from "./sheet.ts";
+export {written};
 
 export const anchors=["composition","twice","whole"] as const;
 
 export function compositionPage(){
-  const {proof,at}=orders.fg;
-  const v=at(initialInput);
-  if(v.outer!==v.result)throw new LayoutGap("check","The two evaluations disagree.");
+  const {proof}=orders.fg;
   const records=proof.steps.map((s,i)=>`<figure data-state="${i}" id="${anchors[i]}">
     <div class="statement">${written(s.notation)}</div>
   </figure>`);
@@ -52,9 +33,10 @@ export function compositionPage(){
       ${records[2]}
     </div>
     <section id="check" data-topic="Check the result">
-      <h2>Try it with ${v.x}</h2>
-      <p>Start on the inside. Adding one gives ${v.inner}. Squaring ${v.inner} gives ${v.inner**2}, and adding ${v.inner} back gives <strong>${v.result}</strong>.</p>
-      <p>Reverse the order. Now <i>f</i> acts first, giving ${orders.gf.at(v.x).inner}. Adding one gives <strong>${orders.gf.at(v.x).result}</strong>. The order changes the answer.</p>
+      <div class="check-intro">${checkText(initialInput)}</div>
+      <div class="trial-controls"></div>
+      ${sheet(initialInput)}
+      <p class="references"><a href="course.html?view=code&amp;x=2" id="trace-code">Step through the code</a></p>
     </section>
     ${definition(initialInput)}
     <footer><a href="course.html?view=substitute&amp;order=gf&amp;x=2">Compare the two orders</a></footer>

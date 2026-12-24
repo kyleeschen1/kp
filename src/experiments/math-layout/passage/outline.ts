@@ -5,7 +5,7 @@ import type {controls} from "./controls.ts";
 
 type Menu=ReturnType<typeof controls>;
 
-export function outline(root:HTMLElement,nav:Menu,change:()=>void,suspend:(trigger:HTMLElement)=>()=>void){
+export function outline(root:HTMLElement,nav:Menu,change:()=>void,suspend:(trigger:HTMLElement)=>()=>void,input:()=>number){
   const article=document.querySelector<HTMLElement>("#example")!;
   const panel=nav.menu.querySelector(".choices")!;
   const params=new URL(location.href).searchParams;
@@ -31,7 +31,7 @@ export function outline(root:HTMLElement,nav:Menu,change:()=>void,suspend:(trigg
     change();
   }
   const stack=visits(()=>{nav.pause();nav.drag.cancel();nav.menu.open=false;},suspend);
-  const why=button(article,"Why?",()=>explainScope(stack,why,false,live()));
+  const why=button(article,"Why?",()=>explainScope(stack,why,false,live(),input()));
   why.id="why";
   why.setAttribute("aria-label","Why does the square cover the sum?");
   root.querySelector("#square .cue")!.append(" ",why);
@@ -63,7 +63,7 @@ export function outline(root:HTMLElement,nav:Menu,change:()=>void,suspend:(trigg
     target.focus({preventScroll:true});
     if(live()&&root.contains(target))nav.open(new URL("#"+target.id,url));
     else target.scrollIntoView();
-    if(reason)explainScope(stack,why,id==="power",live());
+    if(reason)explainScope(stack,why,id==="power",live(),input());
   }
   detail.onchange=()=>{
     article.dataset["detail"]=detail.value;

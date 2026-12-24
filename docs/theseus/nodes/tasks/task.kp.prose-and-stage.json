@@ -640,11 +640,39 @@
       "scope": "matrix",
       "checkedAt": "2026-12-24T12:28:19.708Z",
       "notes": "Choose any input, output or stack product. One pair stays linked to the permanent matrices, grouped row and column, compatible block products and dot. Outside the edited row and multiplication by zero remain distinct. Verified all 18 terms at both weights, edits and legal partitions. Bad cuts retain the last valid view. Desktop, phone and print smoke pass."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'symbol return|list return|inspect either|read implicit|unfold two|a closed walkthrough|list, explanation|foreground prose|working copy and permanent|direct grip|length and pace|complete static edition|a single definition|domain distinction|trace a repeated replacement'",
+      "status": "failed",
+      "scope": "editions",
+      "checkedAt": "2026-12-24T12:39:00.264Z",
+      "notes": "A rapid list return used a new span with the previous travel. Rebase both before another invalidation and pin the single-turn reproducer."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep 'symbol return|list return|inspect either|read implicit|unfold two|a closed walkthrough|list, explanation|foreground prose|working copy and permanent|direct grip|length and pace|complete static edition|a single definition|domain distinction|list return between|one input drives|paper and close-up|a zero check|trace a repeated replacement'",
+      "status": "passed",
+      "scope": "editions",
+      "checkedAt": "2026-12-24T12:39:01.205Z",
+      "notes": "Ten checked inputs refit the article, two exact curves and points, listing trace, definitions, nested scope and links. Static, close and parallel readings share the revision and preserve independent time. The whole listing remains selected across edits. Aligned both displays and repaired same-turn layout rebasing. 207 unit and 19 focused Chromium checks, including print and no script."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "editions",
+      "checkedAt": "2026-12-24T12:39:01.755Z",
+      "notes": "Ten checked inputs refit the article, two exact curves and points, listing trace, definitions, nested scope and links. Static, close and parallel readings share the revision and preserve independent time. The whole listing remains selected across edits. Aligned both displays and repaired same-turn layout rebasing. 207 unit and 19 focused Chromium checks, including print and no script."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "editions",
+      "checkedAt": "2026-12-24T12:39:02.308Z",
+      "notes": "Ten checked inputs refit the article, two exact curves and points, listing trace, definitions, nested scope and links. Static, close and parallel readings share the revision and preserve independent time. The whole listing remains selected across edits. Aligned both displays and repaired same-turn layout rebasing. 207 unit and 19 focused Chromium checks, including print and no script."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "Choose any input, output or stack product. One pair stays linked to the permanent matrices, grouped row and column, compatible block products and dot. Outside the edited row and multiplication by zero remain distinct. Verified all 18 terms at both weights, edits and legal partitions. Bad cuts retain the last valid view. Desktop, phone and print smoke pass."
+    "summary": "Ten checked inputs refit the article, two exact curves and points, listing trace, definitions, nested scope and links. Static, close and parallel readings share the revision and preserve independent time. The whole listing remains selected across edits. Aligned both displays and repaired same-turn layout rebasing. 207 unit and 19 focused Chromium checks, including print and no script."
   },
   "expectedLearning": [
     "Can one source support skimming, accurate manipulation, a usable static reading and teacher edits at reasonable cost?"

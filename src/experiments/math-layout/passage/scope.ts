@@ -9,23 +9,24 @@ import type {Visits} from "./visits.ts";
 
 export function scopeReading(x=2){
   const {inner:v,result}=orders.fg.at(x);
+  const literal=(n:number)=>n<0?"("+String(n)+")":String(n);
   const base=row("(",String(x),"+1",")");
   const square=v**2,other=x**2+1;
   const proof:Proof={id:"square-a-value",attention:["left","right"],steps:[
-    {name:"Square",notation:{base:part("left",String(v)),sup:part("exponent","2")},
+    {name:"Square",notation:{base:part("left",literal(v)),sup:part("exponent","2")},
       reading:v+" squared",explain:"The exponent is two."},
-    {name:"Multiply",notation:row(part("left",String(v)),part("multiply","×"),part("right",String(v))),
+    {name:"Multiply",notation:row(part("left",literal(v)),part("multiply","×"),part("right",literal(v))),
       reading:v+" times "+v,explain:"Use the same value for both factors."}
   ],moves:[{ms:distributionMs,collect:{exponent:"multiply"},split:{multiply:"exponent"},copy:{right:"left"}}]};
   // The two still sides coexist. Give each its own occurrence, even though
   // the moving proof follows the left factor from one state to the next.
-  const identity=row({base:String(v),sup:"2"},"=",String(v),"×",String(v),"=",String(square));
+  const identity=row({base:literal(v),sup:"2"},"=",literal(v),"×",literal(v),"=",String(square));
   return {x,v,square,result,other,proof,identity,
-    full:row({base,sup:"2"},"=",String(square)),short:row({base:String(x),sup:"2"},"+1=",String(other))};
+    full:row({base,sup:"2"},"=",String(square)),short:row({base:literal(x),sup:"2"},"+1=",String(other))};
 }
 
-export function explainScope(stack:Visits,trigger:HTMLElement,deep=false,motion=true){
-  const item=scopeReading();
+export function explainScope(stack:Visits,trigger:HTMLElement,deep=false,motion=true,x=2){
+  const item=scopeReading(x);
   function power(open:HTMLElement){
     stack.enter("power","What does the 2 mean?","Back to the parentheses",open,body=>{
       const {v,identity}=item;
@@ -37,8 +38,9 @@ export function explainScope(stack:Visits,trigger:HTMLElement,deep=false,motion=
   stack.enter("scope","Where does the square stop?","Back to the example",trigger,body=>{
     body.innerHTML=`<p>Try ${item.x} for <i>x</i>. The parentheses put the addition inside the base. Add first, then square ${item.v}.</p>
       <div class="statement">${written(item.full)}</div>
-      <p>Take away the parentheses and only ${item.x} gets squared. Now the addition comes last.</p>
-      <div class="statement">${written(item.short)}</div>`;
+      <p>Leave the addition outside the base and only ${item.x} gets squared. Now the addition comes last.</p>
+      <div class="statement">${written(item.short)}</div>
+      ${item.square===item.other?"<p>At zero these values happen to agree. Try 2 to see the difference.</p>":""}`;
     if(motion){
       const {proof}=item;
       const figure=document.createElement("div");

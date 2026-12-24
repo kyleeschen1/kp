@@ -4,6 +4,7 @@ import { number } from "../night/dom.ts";
 import { patterns,orders,captureExample } from "./composition.ts";
 import { notationView } from "./notation-view.ts";
 import { piecePlayer } from "./piece-player.ts";
+import { inputs } from "../passage/definition.ts";
 import "./substitute.css";
 
 export function mount(root:HTMLElement){
@@ -22,7 +23,7 @@ export function mount(root:HTMLElement){
     <section id="evaluate" class="lesson-note line">
       <div class="controls">
         <label for="trial">x = <output></output></label>
-        <input type="range" id="trial" min="-3" max="3" step=".5">
+        <input type="range" id="trial" min="${Math.min(...inputs)}" max="${Math.max(...inputs)}" step=".5">
       </div>
       <table><thead><tr><th>Order</th><th>After one function</th><th>After both</th></tr></thead>
         <tbody><tr id="fg"><th scope="row">f(g(x))</th><td></td><td></td></tr>
@@ -38,7 +39,8 @@ export function mount(root:HTMLElement){
   const params=new URLSearchParams(location.search);
   field.value=params.get("order")??"fg";
   const x=Number(params.get("x")??"2");
-  if(!Number.isInteger(2*x)||Math.abs(x)>3)throw new LayoutGap("x","Choose a half step from −3 to 3.");
+  if(!Number.isInteger(2*x)||x<Number(trial.min)||x>Number(trial.max))
+    throw new LayoutGap("x","Choose a half step from −4 to 5.");
   trial.value=String(x);
   let clock:ReturnType<typeof piecePlayer>|undefined,at=0;
   for(const rule of patterns)notationView(q("#rules"),rule);

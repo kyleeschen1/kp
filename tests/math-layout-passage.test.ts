@@ -17,7 +17,8 @@ test("the permanent article follows the three checked states and both orders",()
     assert.ok(page.slice(start,end).includes(mathML(step.notation)));
     prior=end;
   }
-  assert.equal(page.match(/<math /g)?.length,5);
+  assert.equal(page.slice(0,page.indexOf('id="check"')).match(/<math /g)?.length,5);
+  assert.equal(page.match(/<math /g)?.length,6);
   for(const c of Object.values(orders))assert.ok(page.includes("<strong>"+c.at(2).result+"</strong>"));
 });
 

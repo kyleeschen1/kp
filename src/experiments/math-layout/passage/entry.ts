@@ -9,8 +9,9 @@ import {pageGeometry,type Geometry} from "./geometry.ts";
 import {controls} from "./controls.ts";
 import {outline} from "./outline.ts";
 import {inspection} from "./inspection.ts";
-import {construct} from "./construct.ts";
-import {initialInput} from "./definition.ts";
+import {editions} from "./editions.ts";
+import {initialInput,type TestInput} from "./definition.ts";
+import {editionId} from "./sheet.ts";
 
 const root=document.querySelector<HTMLElement>("#argument")!;
 const records=Array.from(root.querySelectorAll<HTMLElement>("[data-state]"));
@@ -39,7 +40,10 @@ function measure(){
   const next=pageGeometry(root,records,passages);
   if(!suspended&&last&&last.travel>0&&last.travel<1){
     const {move,travel}=last;
-    paper.put(next,{...last,travel:onNewPaper(geometry.spans[move]!,next.spans[move]!,travel)});
+    // Two invalidations can run before the coordinator paints. Rebase the
+    // stored travel with the geometry so the next one uses the same paper.
+    last={...last,travel:onNewPaper(geometry.spans[move]!,next.spans[move]!,travel)};
+    paper.put(next,last);
   }
   geometry=next;
   const {centers,top,spans}=geometry;
@@ -101,13 +105,19 @@ function show(at:Position,manual=false){
 }
 const nav=controls({root,rail,records,passages,geometry:()=>geometry,current:()=>last??{move:0,travel:0},show,invalidate});
 const resize=new ResizeObserver(invalidate);
-const reading=outline(root,nav,edition,suspend);
-const inspectionState=inspection(root,plan,reading.stack,nav.pause,()=>initialInput);
-const definitionStudy=construct(document.querySelector("#conditions")!,initialInput);
+let argument:TestInput=initialInput;
+const reading=outline(root,nav,edition,suspend,()=>argument);
+const inspectionState=inspection(root,plan,reading.stack,nav.pause,()=>argument);
+const trials=editions(reading.stack,x=>{
+  nav.pause();
+  argument=x;
+  inspectionState.revise(editionId(x));
+});
 function suspend(trigger:HTMLElement){
-  definitionStudy.pause();
+  trials.pause();
   const live=root.hasAttribute("data-live");
-  const resume=live&&last?suspendPose(geometry,last,scrollY,innerHeight):undefined;
+  const resume=live&&last&&(root.contains(trigger)||trigger.id==="inspect")?
+    suspendPose(geometry,last,scrollY,innerHeight):undefined;
   const anchor=trigger.getBoundingClientRect().top/innerHeight;
   suspended=true;
   return ()=>{
@@ -127,7 +137,7 @@ function edition(){
   const live=reading.live()&&!print.matches;
   root.toggleAttribute("data-live",live);
   if(!live){
-    definitionStudy.pause();
+    trials.pause();
     for(const host of statements){host.removeAttribute("data-covered");host.tabIndex=0;}
     nav.pause();
     nav.drag.cancel();

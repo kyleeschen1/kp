@@ -4,6 +4,7 @@
 @import "./navigation.css";
 @import "./outline.css";
 @import "./definition.css";
+@import "./editions.css";
 
 * { box-sizing: border-box }
 body { margin: 0 }

@@ -1,0 +1,87 @@
+@import "./listing.css";
+
+#reading .trial-controls, #reading .runner .controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem 1.2rem;
+  margin-block: 1rem;
+}
+#reading :is(.trial-controls,.trial-sheet) { --teal: var(--accent); font: var(--label)/1.5 var(--body) }
+#reading .trial-controls:empty, #reading .trial-controls span:empty, #reading .instruction:empty { display: none }
+#reading .trial-controls label { white-space: nowrap }
+#reading .trial-controls select { padding: .25em; border: 1px solid var(--rule); color: inherit; background: var(--paper) }
+#reading :is(.trial-controls,.runner) button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  min-width: auto;
+  color: inherit;
+  padding: .32em .1em;
+  text-decoration: none;
+}
+#reading .trial-controls button, #reading .runner button:is(:hover,[aria-pressed=true]) { color: var(--accent); text-decoration: underline }
+#reading .runner button:disabled { cursor: default; color: var(--muted); text-decoration: none }
+#reading .trial-sheet { container-type: inline-size; margin-block: 1.35rem 1rem }
+#reading .numerical { font-size: 1.65rem; text-align: center; margin-bottom: 1.25rem }
+#reading :is(.numerical,.shared-rules,.paper-states) svg { display: block; max-width: 100%; overflow: visible; margin-inline: auto }
+.pair-graphs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem }
+.pair-graphs figure { text-align: center; break-inside: avoid }
+.pair-graphs figcaption { font: 1.2rem/1.2 var(--serif) }
+.pair-graphs svg { width: 100%; display: block; overflow: visible }
+.pair-graphs path { fill: none; stroke: currentColor; stroke-width: 2 }
+.pair-graphs .axes path { stroke: var(--axis); stroke-width: .95 }
+.pair-graphs text { font: 14px var(--body); fill: var(--muted) }
+.pair-graphs .guide { stroke: var(--axis); stroke-width: 1.25; stroke-dasharray: 3 3 }
+.pair-graphs .follow { stroke: var(--accent); stroke-width: 1.75 }
+.pair-graphs circle { fill: var(--accent); stroke: var(--paper); stroke-width: 1.25 }
+#reading .trial-sheet .caption { color: var(--muted); margin: .6rem 0 1.1rem }
+#reading .trace { border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: .7rem; align-items: center }
+#reading .values span { display: flex; justify-content: space-between; gap: 1.2rem; padding-block: .15rem }
+#reading .instruction { min-height: 3em; color: var(--relation) }
+#reading #check .references { font: var(--label)/1.5 var(--body); color: var(--relation) }
+
+#reading .closer:has(.reading-editions) { width: min(51rem,96vw); padding: 0 clamp(.85rem,2.25vw,2rem) 1.2rem }
+#reading .closer:has(.paired) { width: min(84rem,96vw) }
+#reading .closer:has(.reading-editions) header { position: sticky; top: 0; z-index: 1; background: var(--paper); padding-block: .5rem }
+#reading .closer:has(.reading-editions) h2 { margin: .5em 0 }
+#reading .reading-editions h3 { margin: 0; font: 500 1rem/1.5 var(--body); color: var(--muted) }
+#reading :is(.shared-rules,.paper-states) { display: flex; gap: 1em 2em; flex-wrap: wrap; justify-content: center; margin: 1.3em auto }
+#reading .editions { padding-top: 1rem; border-top: 1px solid var(--rule) }
+#reading .paired { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem }
+#reading .editions:not(.paired) .numerical { font-size: 2rem }
+@media (min-width: 66.01rem) {
+  #reading .paired .trial-sheet { display: flex; flex-direction: column }
+  #reading .paired .runner { order: 1 }
+}
+
+@container (max-width: 36rem) {
+  .pair-graphs text { font-size: 16px }
+}
+@container (max-width: 29rem) {
+  .pair-graphs { grid-template-columns: 1fr; justify-items: center }
+  .pair-graphs figure { max-width: 21rem; width: 100% }
+  #reading .trace { display: block }
+  #reading .values { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; margin-bottom: .75rem }
+  #reading .values span { gap: .4rem }
+}
+@media (max-width: 66rem) {
+  #reading .paired { grid-template-columns: minmax(0,1fr); gap: 1rem }
+  #reading .closer:has(.paired) { width: min(43rem,96vw) }
+  #reading .paired .close-up { padding-top: 1rem; border-top: 1px solid var(--rule) }
+}
+@media screen {
+  #reading:not(:has(#argument[data-live])) .trial-sheet :is(.play,.reverse) { display: none }
+  .trial-sheet [data-active] b, .trial-sheet[data-step=inner] [data-rule=g] figcaption,
+  .trial-sheet[data-step=result] [data-rule=f] figcaption { color: var(--accent); text-decoration: underline; text-underline-offset: .25em }
+  .trial-sheet[data-step=input] [data-value=input], .trial-sheet[data-step=inner] :is([data-value=base],[data-value=add]),
+  .trial-sheet[data-step=square] :is([data-value=base],[data-value=power]),
+  .trial-sheet[data-step=result] [data-value=result] { fill: var(--accent) }
+}
+@media print {
+  html:has(.closer[open]) { overflow: visible }
+  #reading .trial-controls, #reading .trial-sheet :is(.runner,.instruction,.follow), #reading #check .references { display: none }
+  #reading .trial-sheet, #reading .trial-sheet .listing { font-size: 10pt }
+  #reading .trial-sheet { break-inside: avoid; margin-block: 1rem; container-type: normal }
+  #reading .pair-graphs { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}

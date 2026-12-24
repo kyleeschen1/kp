@@ -75,3 +75,20 @@ test("list, explanation and play speed stay independent midway through a move",a
   await expect(root.locator(".explain").first()).toBeVisible();
   await expect(page.locator("#fold")).toBeHidden();
 });
+
+test("a list return between layout invalidations in a single turn keeps the operation exact",async({page})=>{
+  await page.goto(path+"?at=.45#replace");
+  const root=page.locator("#argument");
+  await expect(root).toHaveAttribute("data-at","0.225");
+  await page.evaluate(async()=>{
+    for(const [id,value] of [["detail","brief"],["motion","paper"],["motion","live"],["distance-0","Generous"]] as const){
+      const field=document.querySelector<HTMLSelectElement>("#"+id)!;
+      field.value=value;
+      field.dispatchEvent(new Event("change",{bubbles:true}));
+    }
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  });
+  await expect(root).toHaveAttribute("data-at","0.225");
+  await expect(root.locator(".explain").first()).toBeHidden();
+  await expect(root.locator(".underlay svg")).toBeVisible();
+});

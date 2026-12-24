@@ -145,7 +145,7 @@ function inspector(stack:Visits,model:Model,scene:Scene,hit:ReturnType<typeof pi
 
 export function inspection(root:HTMLElement,plan:ReturnType<typeof workingPlan>,stack:Visits,pause:()=>void,
   input:()=>number){
-  const model=syntaxModel(plan);
+  let model=syntaxModel(plan);
   const nav=document.querySelector("nav")!;
   const inspect=button(nav,"Inspect",()=>open());
   inspect.id="inspect";
@@ -226,5 +226,10 @@ export function inspection(root:HTMLElement,plan:ReturnType<typeof workingPlan>,
   document.addEventListener("pointerdown",e=>{
     if(!stack.keys().length&&e.target instanceof Node&&!owner?.contains(e.target)&&!stage.contains(e.target))release();
   });
-  return {releaseWork,release};
+  return {releaseWork,release,revise(revision:string){
+    if(revision===model.revision)return;
+    release();
+    model=syntaxModel(plan,revision);
+    root.dataset["revision"]=model.revision;
+  }};
 }
