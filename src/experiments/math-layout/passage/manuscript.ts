@@ -5,18 +5,23 @@ import type {Values} from "./tuning.ts";
 // departs from it, then locks to the next line before ownership changes.
 // The two samples at a join must produce exactly the same visible page.
 export function manuscript(s:Span,move:number,travel:number,line:number,tune:Values){
-  const distance=travel*s.length;
+  const quiet=s.crossing==="quiet";
+  const start=quiet?s.enter:0;
+  const distance=(travel-start)*s.length;
+  const source=s.start+s.origin*s.length,target=s.start+s.midpoint*s.length;
+  const reached=travel>=s.midpoint;
   const opening=Math.min(s.lead,Math.max(1,tune.departure*s.em));
   const separate=smooth(distance/opening);
-  const peel=smooth(distance/Math.max(1,s.lead*tune.split/30));
-  const land=smooth((travel-s.finish)/(1-s.finish));
-  const y=s.start+(line-s.start)*peel;
+  const run=quiet?(s.clear-s.lead):s.lead;
+  const peel=smooth(distance/Math.max(1,run*tune.split/30));
+  const land=smooth((travel-s.finish)/(s.midpoint-s.finish));
+  const y=source+(line-source)*peel;
   return {
-    y:y+(s.end-y)*land,
-    copy:travel===1?0:separate,
+    y:y+(target-y)*land,
+    copy:reached?0:separate,
     record:(index:number)=>({
-      present:index<=move||index===move+1&&travel===1,
-      emphasis:index===move?1-separate:index===move+1&&travel===1?1:0
+      present:index<=move||index===move+1&&reached,
+      emphasis:index===move?1-separate:index===move+1&&reached?1:0
     })
   };
 }

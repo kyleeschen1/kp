@@ -6,6 +6,20 @@ const during=(p:number,start:number,end:number)=>smooth((p-start)/(end-start));
 // current across the printed stop until the next sentence actually enters.
 export function readingAt(spans:readonly Span[],move:number,travel:number,progress=stageAt(spans[move]!,travel).progress,focus=1){
   const s=spans[move]!;
+  if(s.crossing==="quiet"){
+    const distance=travel*s.length;
+    const edge=Math.max(1,Math.min(focus*s.em,(s.enter-s.origin)*s.length*.7,(s.clear-s.lead)*.4));
+    const receive=during(distance,s.lead-edge,s.lead);
+    const leave=during(distance,s.clear-edge,s.clear);
+    // Keep the thought current through its demonstration. Only the pointer
+    // changes material at the last line, then the next thought takes over.
+    const passages=spans.map((_,i)=>{
+      const text=i===move?receive:i===move-1?1-receive:0;
+      return {rail:text,text};
+    });
+    const notice=during(distance,s.lead,s.clear)*(1-during(progress,.72,1));
+    return {passages,notice,crossing:receive*(1-leave),beside:0,working:travel>s.enter&&travel<s.midpoint,prose:true};
+  }
   // The words enter at a physical edge. After that, follow the operation
   // so moving the paper faster never releases the input mid-substitution.
   const {lead,settle}=readingBeats;

@@ -36,6 +36,7 @@ const timing={
   clear:["Motion clearance",.25,0,2,.05,"em"],
   departure:["Copy separation",1.25,0,3,.05,"em"],
   split:["Departure ease",18,0,30,1,"%"],
+  restMs:["Time after midpoint",1200,200,3000,50,"ms"],
   prepare:["Preparation",1350,350,3000,50,"ms"],
   land:["Landing",440,100,1000,20,"ms"],
   speed:["Play speed",1,.25,3,.05,"×"],
@@ -45,28 +46,36 @@ export const groups=[["Spacing",geometry],["Type",type],["Focus & feather",focus
 export const ranges={...geometry,...type,...focus,...timing};
 export const colors={voice:"Active prose",quiet:"Quiet prose",math:"Math ink",rest:"Settled equations",thread:"Rail & input"};
 export const palettes={
+  "Oxford":["#292826","#66625d","#244d83","#506787","#a63f25"],
+  "Manuscript red":["#38302b","#685f5a","#852f40","#84545f","#27598c"],
+  "Blueprint":["#213b56","#586776","#994522","#875743","#294e90"],
+  "Indigo":["#252427","#635e68","#49438a","#615e82","#a0412b"],
   "Ink and graphite":["#203550","#596879","#272727","#54555b","#214d87"],
   "Manuscript":["#704534","#786055","#17283d","#475a70","#99431c"],
   "Technical":["#222222","#63656b","#254da0","#455e8b","#973515"],
   "Burgundy":["#802d40","#775c65","#30343a","#585860","#a12d47"],
   "Slate":["#405f78","#5e6c79","#171717","#505159","#1b598a"]
 } as const;
-export type Values=Record<keyof typeof ranges,number>&Record<keyof typeof colors,string>&{linked:boolean};
+export type Values=Record<keyof typeof ranges,number>&Record<keyof typeof colors,string>&{linked:boolean;roman:boolean;triangle:boolean};
 export function palette(values:readonly string[]){
   return Object.fromEntries(Object.keys(colors).map((key,i)=>[key,values[i]!]));
 }
-export function settings(raw:string|null):Values{
+export function settings(raw:string|null,quiet=false):Values{
   let source:unknown;
   try{source=JSON.parse(raw??"{}");}catch{source={};}
   const get=(key:string):unknown=>source&&typeof source==="object"&&Object.hasOwn(source,key)?Reflect.get(source,key):undefined;
-  const linked=get("linked")!==false;
-  const result:Record<string,unknown>={linked};
+  const linked=quiet||get("linked")!==false;
+  const choice=(key:string)=>typeof get(key)==="boolean"?get(key):quiet;
+  const style:Record<string,number> = quiet?
+    {leading:1.65,tracking:0,weight:400,size:21,scale:1.18,inset:0,inner:1.8,outer:.55,strength:100,focus:.85,prepare:2500,land:300,split:12,grade:0,sweep:0,slide:0}:{};
+
+  const result:Record<string,unknown>={linked,roman:choice("roman"),triangle:choice("triangle")};
   for(const [key,[,base,min,max,step]] of Object.entries(ranges)){
     const n=get(linked&&key==="below"?"above":key);
     result[key]=typeof n==="number"&&Number.isFinite(n)?
-      Number((min+step*Math.round((Math.min(max,Math.max(min,n))-min)/step)).toFixed(4)):base;
+      Number((min+step*Math.round((Math.min(max,Math.max(min,n))-min)/step)).toFixed(4)):style[key]??base;
   }
-  for(const [key,base] of Object.entries(palette(palettes["Ink and graphite"]))){
+  for(const [key,base] of Object.entries(palette(quiet?palettes.Oxford:palettes["Ink and graphite"]))){
     const ink=get(key);
     result[key]=typeof ink==="string"&&/^#[0-9a-f]{6}$/i.test(ink)?ink:base;
   }
@@ -74,11 +83,11 @@ export function settings(raw:string|null):Values{
   return result;
 }
 function complete(v:Record<string,unknown>):v is Values{
-  return typeof v["linked"]==="boolean"&&Object.keys(ranges).every(k=>Number.isFinite(v[k]))&&
+  return typeof v["roman"]==="boolean"&&typeof v["triangle"]==="boolean"&&typeof v["linked"]==="boolean"&&Object.keys(ranges).every(k=>Number.isFinite(v[k]))&&
     Object.keys(colors).every(k=>typeof v[k]==="string");
 }
-export function encode(values:Values){
-  const defaults=settings(null);
+export function encode(values:Values,quiet=false){
+  const defaults=settings(null,quiet);
   return JSON.stringify(Object.fromEntries(Object.entries(values).filter(([key,value])=>
     value!==Reflect.get(defaults,key)||key==="below"&&!values.linked)));
 }

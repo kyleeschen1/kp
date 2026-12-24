@@ -44,7 +44,7 @@ export function workingInk(host:HTMLElement,plan:Plan,attention:readonly string[
   let previous:{position:number;continuous:boolean;frame:Frame}|undefined;
   let masked:Frame|undefined;
   return (position:number,crossing:Crossing,distance:number,overlap:number)=>{
-    const feather=crossing==="feather",continuous=feather||crossing==="flow"||crossing==="prose";
+    const feather=crossing==="feather",continuous=feather||crossing==="flow"||crossing==="prose"||crossing==="quiet";
     if(previous?.position!==position||previous.continuous!==continuous){
       previous={position,continuous,frame:plan.sample(position,continuous)};
       host.toggleAttribute("data-continuous",continuous);

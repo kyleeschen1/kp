@@ -1,5 +1,5 @@
 import {createKpReaderTimelinePlaybackClock} from "../../../reader/runtime/timeline-playback-clock.ts";
-import {atTime,timeOf,duration,durationOf,dock,fromLink,writePosition} from "./travel.ts";
+import {atHeight,heightOf,atTime,timeOf,duration,durationOf,dock,fromLink,writePosition} from "./travel.ts";
 import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {studio} from "./studio.ts";
@@ -11,12 +11,13 @@ const settings=`<button type="button" id="reverse">Reverse</button>
 <details id="options"><summary>Reading</summary>
 <div class="choices">
   <div id="playback">
-    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option></select></label>
+    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option><option value="quiet">Quiet rail</option></select></label>
     <label>Play speed <select id="rate">${[.5,1,1.5,2].map(r=>`<option value="${r}">${r}×</option>`).join("")}</select></label>
     ${["Use the input twice","Replace both calls"].map((name,i)=>`<label>${name}
       <select id="distance-${i}" aria-label="Scroll length · ${name}">${distances.map(x=>`<option>${x}</option>`).join("")}</select>
     </label>`).join("")}
     <p>Drag the line or use its arrow keys. Press Space to play or pause.</p>
+    <p id="rail-keys" hidden>Up and down visit equations. Left and right visit sentence edges. Hold Shift for fine steps. Click a sentence to reread it.</p>
     <a id="permalink" href="#composition">Link to this moment</a>
   </div>
 </div></details>`;
@@ -47,10 +48,11 @@ export function controls(reader:Reader){
     stage.disabled=solid.matches;
     stage.value=solid.matches?"under":requested;
     root.dataset["stage"]=stage.value;
+    menu.querySelector<HTMLElement>("#rail-keys")!.hidden=stage.value!=="quiet";
   }
   setStage();
-  stage.onchange=()=>{pause();requested=stage.value;setStage();reader.invalidate();};
-  solid.addEventListener("change",()=>{pause();setStage();if(root.hasAttribute("data-live"))reader.invalidate();});
+  stage.onchange=()=>{pause();requested=stage.value;setStage();tuner.switchMode();reader.invalidate();};
+  solid.addEventListener("change",()=>{pause();setStage();tuner.switchMode();if(root.hasAttribute("data-live"))reader.invalidate();});
   passages.forEach((p,i)=>{
     const selectLength=nav.querySelector<HTMLSelectElement>("#distance-"+i)!;
     select(selectLength,"Regular");
@@ -74,7 +76,8 @@ export function controls(reader:Reader){
     const i=passages.findIndex(p=>p.id===hash),j=records.findIndex(r=>r.id===hash);
     if(i<0&&j<0)return;
     pause();
-    const at=i<0?dock(j):fromLink(url,i,g().spans[i]!)??{move:i,travel:g().spans[i]!.begin};
+    const s=g().spans[i];
+    const at=i<0?dock(j,g()):fromLink(url,i,s!)??{move:i,travel:s!.crossing==="quiet"?s!.enter:s!.begin};
     show(at);
   }
   window.addEventListener("hashchange",()=>open(new URL(location.href)));
@@ -127,16 +130,34 @@ export function controls(reader:Reader){
   play.onclick=()=>run("forward");
   reverse.onclick=()=>run("rewind");
   rate.onchange=()=>{pause();tuner.speed();link();};
-  function key(k:string){
+  passages.forEach((passage,move)=>passage.querySelector(".cue")!.addEventListener("click",e=>{
+    if(!root.hasAttribute("data-live")||!g().quiet||!window.getSelection()?.isCollapsed||
+        e.target instanceof Element&&e.target.closest("button,a"))return;
+    pause();
+    show({move,travel:g().spans[move]!.enter});
+  }));
+  function key(k:string,fine:boolean){
     if(k===" "&&clock.getStatus()!=="playing"){run("forward");return;}
     pause();
     const at=current(),i=at.move+at.travel;
+    if(g().quiet){
+      const forward=["ArrowRight","ArrowDown","PageDown"].includes(k);
+      if(k==="Home"||k==="End"){show(atTime(g(),k==="Home"?0:durationOf(g())));return;}
+      if(!k.startsWith("Arrow")&&!k.startsWith("Page"))return;
+      if(fine){show(atTime(g(),timeOf(g(),at)+(forward?30:-30)));return;}
+      const y=heightOf(g(),at);
+      const lines=k==="ArrowLeft"||k==="ArrowRight"?
+        g().spans.flatMap(s=>[s.start+s.lead,s.start+s.clear]):g().centers;
+      const next=forward?lines.find(c=>c>y+.51):[...lines].reverse().find(c=>c<y-.51);
+      if(next!==undefined)show(atHeight(g(),next));
+      return;
+    }
     if(k==="Home"||k==="End")show(dock(k==="Home"?0:2));
     if(k==="PageUp"||k==="PageDown")
       show(dock(k==="PageUp"?Math.max(0,Math.ceil(i)-1):Math.min(2,Math.floor(i)+1)));
     if(k.startsWith("Arrow"))show(atTime(g(),timeOf(g(),at)+(["ArrowDown","ArrowRight"].includes(k)?75:-75)));
   }
-  const drag=grip(root,rail,g,current,at=>{pause();show(at,true);},key,()=>root.dataset['stage']==='prose'?tuner.values().gain:1);
+  const drag=grip(root,rail,g,current,at=>{pause();show(at,true);},key,()=>(root.dataset["stage"]==="prose"||g().quiet)?tuner.values().gain:1);
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"){
       pause();drag.cancel();

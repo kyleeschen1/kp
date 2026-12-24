@@ -60,3 +60,29 @@ and `npm run visual:math-layout -- --grep 'prose landing|layout studio|prose fir
 The landing check compares actual path bounds just before the handoff with
 the stationary line in both substitutions. Review the timing and legibility
 before considering another article. Arbitrary custom colors can reduce contrast.
+
+## Third treatment · Quiet rail
+
+Open [One input, two places](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=quiet#composition)
+and press **Play**. The passage uses the same composition proof and retained
+KP Equation SVG. Latin Modern Roman supplies the prose and italic letters.
+Compare with **Reading → Equation → Prose first**. Switching presets retains
+the current operation and the previous layout choices. Behind text remains
+the unqualified page default. This is one reversible article experiment.
+
+* The pointer stays on one vertical line. At [the crossing](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=quiet&at=0&hold=read.0.5#replace)
+  the complete paragraph takes focus without moving. Inspect the inline call
+  where it passes over the working copy at phone width.
+* Each equation sits at the center of its interval, including the first and
+  last. A static result stays put as the pointer continues. The next copy
+  separates at the next paragraph and starts transforming at its lower edge.
+  Check [the last half](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=quiet&at=1&hold=after.0.5#square)
+  and try Reverse. The post-result time is adjustable under Layout → Motion.
+* Drag near a tick to settle on it. Native scrolling remains unsnapped except
+  for pixel rounding. Click prose to reread it. With focus on the pointer,
+  up and down visit results, left and right visit passage edges, Shift with
+  arrows makes fine steps, and Home and End reach the outer rail ends.
+* Use `npm run visual:math-layout:shared` with the server on port 8217.
+  The clock and reflow checks run in `npm run test:math-layout`. The trial
+  covers the static and moving equations here. Graph and code hosts keep
+  their previous behavior pending visual review.

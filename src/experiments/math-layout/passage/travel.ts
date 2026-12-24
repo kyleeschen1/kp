@@ -10,6 +10,7 @@ const operation=orders.fg.proof.moves.map(m=>m.ms);
 const standard={lead:leadMs,land:landMs};
 export const duration=operation[0]!+operation[1]!+2*(leadMs+landMs);
 export function durationOf(g:Geometry){
+  if(g.quiet)return g.quiet.duration;
   const {lead,land}=g.timing??standard;
   return operation[0]!+operation[1]!+2*(lead+land);
 }
@@ -42,6 +43,7 @@ function readingHold(g:Geometry,i:number,opening:boolean,fraction:number,inverse
 }
 
 export function atTime(g:Geometry,ms:number):Position{
+  if(g.quiet)return g.quiet.atTime(ms);
   const {lead:leadMs,land:landMs}=g.timing??standard;
   const time=Math.max(0,Math.min(durationOf(g),ms));
   const move=time<until(g,1)?0:1;
@@ -54,6 +56,7 @@ export function atTime(g:Geometry,ms:number):Position{
 }
 
 export function timeOf(g:Geometry,at:Position){
+  if(g.quiet)return g.quiet.timeOf(at);
   const {lead:leadMs,land:landMs}=g.timing??standard;
   const {move,travel}=at,s=g.spans[move]!;
   const p=at.progress??stageAt(s,travel).progress;
@@ -61,13 +64,13 @@ export function timeOf(g:Geometry,at:Position){
     travel>=s.finish?leadMs+operation[move]!+landMs*readingHold(g,move,false,(travel-s.finish)/(1-s.finish),true):
     leadMs+operation[move]!*p);
 }
-export function dock(stop:number):Position{
+export function dock(stop:number,g?:Geometry):Position{
   if(!Number.isInteger(stop)||stop<0||stop>2)throw new LayoutGap("record","Choose a written state.");
-  return stop===2?{move:1,travel:1}:{move:stop,travel:0};
+  return stop===2?{move:1,travel:g?.spans[1]?.midpoint??1}:{move:stop,travel:g?.spans[stop]?.origin??0};
 }
 export function atHeight(g:Geometry,y:number,snap=0):Position{
   const stop=g.centers.findIndex(c=>Math.abs(c-y)<=snap);
-  if(stop!==-1)return dock(stop);
+  if(stop!==-1)return dock(stop,g);
   const move=y<g.centers[1]!?0:1,s=g.spans[move]!;
   return {move,travel:clamp((y-s.start)/s.length)};
 }

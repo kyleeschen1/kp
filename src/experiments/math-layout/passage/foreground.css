@@ -60,7 +60,7 @@
 
   /* Navigating to the same fragment twice leaves hashchange silent. The
      native anchor and the proof clock must place the same record here. */
-  #reading #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="feather"]) [data-state] {
+  #reading #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="quiet"],[data-stage="feather"]) [data-state] {
     scroll-margin-block-start: calc(var(--reading-line) - var(--record-height) / 2);
   }
   /* The printed line already reserves its own height. Keep most of the
@@ -80,25 +80,25 @@
   #argument[data-live]:is([data-stage="flow"],[data-stage="feather"]) .travel { height: var(--after) }
   /* The sentence and grip share the foreground. Leave the space around
      the letters transparent, even in the middle of a wrapped line. */
-  #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="feather"]) .cue {
+  #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="quiet"],[data-stage="feather"]) .cue {
     padding: 0 0 0 2em;
     background: transparent;
     color: color-mix(in srgb, var(--ink) var(--reading-ink,0%), var(--muted));
     text-shadow: 0 0 .045em var(--paper), 0 0 .085em var(--paper),
       0 0 .16em var(--paper), 0 0 .26em var(--paper);
   }
-  #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="feather"]) .cue :is(button,a) { text-shadow: inherit }
-  #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="feather"]) .cue #why:not(:hover,:focus-visible) {
+  #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="quiet"],[data-stage="feather"]) .cue :is(button,a) { text-shadow: inherit }
+  #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="quiet"],[data-stage="feather"]) .cue #why:not(:hover,:focus-visible) {
     color: color-mix(in srgb, var(--accent) var(--reading-ink,0%), var(--muted));
   }
-  #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="feather"]) [data-context] .statement:not(:has(svg:hover),:focus-visible) {
+  #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="quiet"],[data-stage="feather"]) [data-context] .statement:not(:has(svg:hover),:focus-visible) {
     color: var(--muted);
   }
   #argument[data-live][data-stage="flow"] .underlay {
     opacity: calc(var(--visibility,0) * (1 - .46 * var(--passing,0)));
     filter: blur(calc(.036em * var(--passing,0)));
   }
-  #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="feather"]) [data-derivation-handle] { z-index: 4 }
+  #argument[data-live]:is([data-stage="flow"],[data-stage="prose"],[data-stage="quiet"],[data-stage="feather"]) [data-derivation-handle] { z-index: 4 }
   #argument[data-live]:is([data-stage="flow"],[data-stage="feather"]) .energy-derivation-rail {
     z-index: 3;
     background: color-mix(in srgb,var(--axis) 45%,var(--paper));
@@ -118,15 +118,15 @@
 
   /* The paragraph fills the reading measure. Only its trailing rule
      indents. The grip slips into the margin while crossing the words. */
-  #argument[data-live][data-stage="prose"] {
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) {
     --record-height: 3.1em;
     --inset: 1.05em;
   }
-  #argument[data-live][data-stage="prose"] [data-move] { padding-top: 0 }
-  #argument[data-live][data-stage="prose"] .travel { height: 2.25em }
-  #argument[data-live][data-stage="prose"] [data-distance="Short"] .travel { height: 1.95em }
-  #argument[data-live][data-stage="prose"] [data-distance="Generous"] .travel { height: 7em }
-  #argument[data-live][data-stage="prose"] .cue {
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-move] { padding-top: 0 }
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .travel { height: 2.25em }
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-distance="Short"] .travel { height: 1.95em }
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-distance="Generous"] .travel { height: 7em }
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .cue {
     position: relative;
     top: auto;
     padding: 0;
@@ -135,17 +135,17 @@
     text-shadow: 0 0 .045em var(--paper), 0 0 .1em var(--paper),
       0 0 .22em var(--paper), 0 0 .42em var(--paper);
   }
-  #argument[data-live][data-stage="prose"] .cue strong { font-weight: 450 }
-  #argument[data-live][data-stage="prose"] .cue i { font-family: var(--serif) }
-  #argument[data-live][data-stage="prose"] .underlay {
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .cue strong { font-weight: 450 }
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .cue i { font-family: var(--serif) }
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .underlay {
     opacity: calc(var(--visibility,0) * (1 - .73 * var(--passing,0)));
   }
-  #argument[data-live][data-stage="prose"] .energy-derivation-rail {
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .energy-derivation-rail {
     left: var(--inset);
     background: none;
     pointer-events: none;
   }
-  #argument[data-live][data-stage="prose"] .energy-derivation-rail::before {
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .energy-derivation-rail::before {
     visibility: visible;
     width: 1px;
     top: calc(-.5 * var(--record-height));
@@ -153,8 +153,8 @@
     height: calc(var(--record-height) - .28em);
     background: var(--axis);
   }
-  #argument[data-live][data-stage="prose"] .energy-derivation-rail::after { display: none }
-  #argument[data-live][data-stage="prose"] .energy-derivation-rail > i {
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .energy-derivation-rail::after { display: none }
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .energy-derivation-rail > i {
     position: absolute;
     display: block;
     width: 1px;
@@ -162,21 +162,21 @@
     pointer-events: auto;
     touch-action: none;
   }
-  #argument[data-live][data-stage="prose"] .energy-derivation-rail > i::after {
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .energy-derivation-rail > i::after {
     content: "";
     position: absolute;
     inset: 0 -1.15rem;
   }
-  #argument[data-live][data-stage="prose"] [data-derivation-handle] {
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-derivation-handle] {
     left: calc(var(--inset) + .5px - 1.43em * var(--beside-text,0));
   }
-  #argument[data-live][data-stage="prose"] [data-derivation-handle] span {
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-derivation-handle] span {
     width: .55rem;
     height: 1.15rem;
   }
 
-  #reading #argument[data-live][data-stage="prose"] [data-derivation-handle]:focus-visible { outline: none }
-  #argument[data-live][data-stage="prose"] [data-derivation-handle]:focus-visible span {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-derivation-handle]:focus-visible { outline: none }
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-derivation-handle]:focus-visible span {
     outline: 2px solid var(--focus);
     outline-offset: 1px;
   }

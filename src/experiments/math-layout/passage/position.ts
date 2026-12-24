@@ -20,7 +20,8 @@ export function suspendPose(g:Geometry,at:Position,scroll:number,viewport:number
 
 export function onNewPaper(s:Span,next:Span,travel:number){
   const {phase,progress}=stageAt(s,travel);
-  if(phase==="record")return travel;
+  if(phase==="record")return travel===s.origin?next.origin:next.midpoint;
+  if(phase==="rest"&&next.crossing!=="quiet")return travel<s.origin?next.origin:next.midpoint;
   if(phase==="changing")
     return progress===0?next.begin:resolveKpTutorialCorridorTravelForProgress({corridor:next.corridor,progress,preferredTravel:travel});
   const old=holds(s).find(h=>h.a<=travel&&travel<h.b);
@@ -72,6 +73,9 @@ export function pagePosition(){
     fixed=undefined;
     const s=g.spans[raw.move]!;
     const edge=.51/s.length;
-    return {move:raw.move,travel:raw.travel<=edge?0:raw.travel>=1-edge?1:raw.travel};
+    // Native anchor jumps round to CSS pixels. Quiet rail stops can be
+    // inside a corridor, including the first and last equation centers.
+    const stop=[0,s.origin,s.midpoint,1].find(t=>Math.abs(t-raw.travel)<=edge);
+    return {move:raw.move,travel:stop??raw.travel};
   }};
 }

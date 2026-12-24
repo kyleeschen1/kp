@@ -182,6 +182,8 @@ test("continuous rail keeps the text in front while the same input emerges in tw
 });
 
 test("continuous rail shares a paused crossing and leaves one clean reading at each end",async({page},info)=>{
+  const errors:string[]=[];
+  page.on("pageerror",err=>errors.push(err.message));
   await page.setViewportSize({width:360,height:740});
   await page.emulateMedia({colorScheme:"dark"});
   await page.goto(url+"?stage=flow#composition");
@@ -211,6 +213,9 @@ test("continuous rail shares a paused crossing and leaves one clean reading at e
   await page.emulateMedia({media:"print",reducedMotion:"no-preference"});
   await expect(root.locator(".underlay")).toBeHidden();
   for(const record of await root.locator(".statement").all())await expect(record).toHaveCSS("opacity","1");
+  await page.emulateMedia({media:"screen"});
+  await expect(root).toHaveAttribute("data-live","");
+  expect(errors).toEqual([]);
 });
 
 test("lifted crossing changes the equation as the sentence passes behind the working ink",async({page},info)=>{
@@ -282,6 +287,8 @@ test("lifted crossing leaves the prose operable and a docked equation still when
 });
 
 for(const stage of ["under","lift"])test("working copy and permanent record hand off once, reverse and survive a new measure · "+stage,async({page},info)=>{
+  const errors:string[]=[];
+  page.on("pageerror",err=>errors.push(err.message));
   await page.setViewportSize({width:940,height:820});
   await page.goto(url+(stage==="lift"?"?stage=lift":""));
   const root=page.locator("#argument");
@@ -329,6 +336,9 @@ for(const stage of ["under","lift"])test("working copy and permanent record hand
   await page.emulateMedia({media:"print"});
   await expect(root.locator(".underlay")).toBeHidden();
   for(const record of await root.locator(".statement").all())await expect(record).toHaveCSS("opacity","1");
+  await page.emulateMedia({media:"screen"});
+  await expect(root).toHaveAttribute("data-live","");
+  expect(errors).toEqual([]);
 });
 
 test("layout studio loads both styles on the running Vite server",async({page})=>{
@@ -422,4 +432,127 @@ test("prose landing matches the stationary glyphs before the copy releases",asyn
     },record);
     expect(delta).toBeLessThan(.15);
   }
+});
+
+test("quiet layout studio keeps the arrow on a continuous line with three true midpoints",async({page},info)=>{
+  const errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const root=page.locator("#argument"),pointer=root.getByRole("slider");
+  for(const width of [1080,375]){
+    // A same-fragment navigation can preserve the manually scrubbed pose.
+    await page.goto("about:blank");
+    await page.setViewportSize({width,height:width===375?810:880});
+    await page.goto(url+"?stage=quiet#composition");
+    await expect(root).toHaveAttribute("data-stage","quiet");
+    await expect(page.locator("vite-error-overlay")).toHaveCount(0);
+    await page.evaluate(()=>document.fonts.ready);
+    await expect(root).toHaveAttribute("data-phase","record");
+    const sample=()=>root.evaluate(el=>{
+      const box=(s:string)=>el.querySelector(s)!.getBoundingClientRect();
+      const rail=box(".energy-derivation-rail"),handle=box("[data-derivation-handle]");
+      const cue=box("#replace .cue"),next=box("#square .cue");
+      const point=handle.top+handle.height/2;
+      const pairs=[[rail.top,cue.top],[cue.bottom,next.top],[next.bottom,rail.bottom]];
+      const centers=Array.from(el.querySelectorAll("[data-state] svg"),svg=>{
+        const b=svg.getBoundingClientRect();return b.top+b.height/2;
+      });
+      const style=getComputedStyle(el.querySelector("#replace .spoken")!);
+      return {errors:pairs.map(([a,b],i)=>Math.abs((a!+b!)/2-centers[i]!)),
+        x:handle.left-rail.left+handle.width/2,
+        y:point-rail.top,remaining:rail.bottom-point,
+        start:point-cue.top,end:point-cue.bottom,mid:point-centers[1]!,
+        font:style.fontFamily,weight:style.fontWeight,color:style.color,
+        textLeft:box("#replace .spoken").left,arrow:getComputedStyle(el.querySelector("[data-derivation-handle] span")!).clipPath,
+        stroke:style.webkitTextStrokeWidth};
+    });
+    const first=await sample();
+    expect(Math.max(...first.errors)).toBeLessThan(.3);
+    expect(first.font).toContain("LM Roman");
+    expect(first.arrow).toContain("polygon");
+    await pointer.press("Home");
+    expect(Math.abs((await sample()).y)).toBeLessThan(.6);
+    await pointer.press("ArrowRight");
+    const read=await sample();
+    expect(Math.abs(read.start)).toBeLessThan(.6);
+    expect(read.x).toBe(first.x);
+    expect(read.textLeft).toBe(first.textLeft);
+    expect(read.color).not.toBe(first.color);
+    expect(read.weight).toBe(first.weight);
+    expect(read.stroke).toBe(first.stroke);
+    await pointer.press("ArrowRight");
+    expect(Math.abs((await sample()).end)).toBeLessThan(.6);
+    await expect(root).toHaveAttribute("data-at","0");
+    await pointer.press("Shift+ArrowRight");
+    expect(Number(await root.getAttribute("data-at"))).toBeGreaterThan(0);
+    await pointer.press("ArrowDown");
+    expect(Math.abs((await sample()).mid)).toBeLessThan(.6);
+    await expect(root.locator("#twice .statement")).toHaveCSS("opacity","1");
+    await expect(root.locator(".underlay")).toHaveCSS("opacity","0");
+    await page.screenshot({path:info.outputPath("center-"+width+".png")});
+    await root.locator("#replace .spoken").first().click();
+    expect(Math.abs((await sample()).start)).toBeLessThan(.6);
+    await page.locator("#tune").click();
+    await page.locator('[data-freeze="1"]').click();
+    await page.locator("#close-desk").click();
+    await page.screenshot({path:info.outputPath("cross-"+width+".png")});
+    expect((await sample()).x).toBe(first.x);
+    await pointer.press("End");
+    expect(Math.abs((await sample()).remaining)).toBeLessThan(.6);
+    await expect(root.locator("#whole .statement")).toHaveCSS("opacity","1");
+    await page.screenshot({path:info.outputPath("rest-"+width+".png")});
+    await pointer.press("ArrowUp");
+    await expect(root).toHaveAttribute("data-phase","record");
+    await pointer.press("ArrowLeft");
+    await expect(root).toHaveAttribute("data-at","0.5");
+    await page.emulateMedia({media:"print"});
+    await expect(pointer).toBeHidden();
+    await page.emulateMedia({media:"screen"});
+    await expect(pointer).toBeVisible();
+  }
+  expect(errors).toEqual([]);
+});
+
+test("quiet layout studio follows native scroll, drag, the final pause and reverse",async({page})=>{
+  await page.setViewportSize({width:1060,height:810});
+  await page.goto(url+"?stage=quiet&rate=2#composition");
+  const root=page.locator("#argument"),pointer=root.getByRole("slider");
+  await expect(root).toHaveAttribute("data-phase","record");
+  const step=()=>root.evaluate(el=>Number(el.getAttribute("data-at")));
+  const travel=()=>root.evaluate(el=>Number(el.getAttribute("data-travel")));
+  for(const [i,id] of ["replace","square"].entries()){
+    for(const offset of [-2,2]){
+      await page.evaluate(({id,offset})=>{
+        const line=parseFloat(getComputedStyle(document.querySelector("#argument")!).getPropertyValue("--reading-line"));
+        scrollBy(0,document.querySelector("#"+id+" .cue")!.getBoundingClientRect().bottom-line+offset);
+      },{id,offset});
+      await expect(root).toHaveAttribute("data-phase",offset<0?"reading":"changing");
+      if(offset<0)expect(await step()).toBe(i/2);
+      else expect(await step()).toBeGreaterThan(i/2);
+    }
+  }
+  const last=await page.locator("#whole").boundingBox();
+  const h=(await pointer.boundingBox())!;
+  const x=h.x+h.width/2;
+  await page.mouse.move(x,h.y+h.height/2);
+  await page.mouse.down();
+  await page.mouse.move(x,last!.y+last!.height/2+3,{steps:5});
+  await page.mouse.up();
+  await expect(root).toHaveAttribute("data-phase","record");
+  await page.locator("#play").click();
+  await expect(root).toHaveAttribute("data-phase","rest");
+  await expect(root).toHaveAttribute("data-playing","false");
+  expect(await travel()).toBe(1);
+  await page.locator("#reverse").click();
+  await expect.poll(step).toBeLessThan(.95);
+  await page.locator("#reverse").click();
+  const stopped=await step();
+  await page.locator("#options summary").click();
+  await page.locator("#stage").selectOption("prose");
+  await expect(root).toHaveAttribute("data-stage","prose");
+  await page.locator("#stage").selectOption("quiet");
+  await expect(root).toHaveAttribute("data-stage","quiet");
+  await expect.poll(step).toBeCloseTo(stopped,5);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(pointer).toBeHidden();
+  await expect(root.locator(".statement math")).toHaveCount(3);
 });

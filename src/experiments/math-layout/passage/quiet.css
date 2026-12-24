@@ -1,0 +1,87 @@
+@font-face {
+  font-family:"LM Roman"; font-display:swap;
+  src:url("../../../assets/fonts/lmroman10-regular.otf") format("opentype");
+}
+@font-face {
+  font-family:"LM Roman"; font-style:italic; font-display:swap;
+  src:url("../../../assets/fonts/lmroman10-italic.otf") format("opentype");
+}
+@media screen {
+  #studio .variants { display:flex; gap:.5rem; margin-bottom:.65rem }
+  #studio .variants label { flex:auto; display:grid; gap:.2rem; font-size:.8rem }
+  #studio .variants select { font-size:.85rem }
+  #studio[data-quiet] :is(.lock,.knob:has(:is(#t-below,#t-grade,#t-slide,#t-sweep,#t-clear,#t-dim,#t-ends))),
+  #studio[data-roman] .knob:has(#t-weight),#studio:not([data-quiet]) .knob:has(#t-restMs) { display:none }
+  #reading #argument[data-live][data-roman]:is([data-stage="quiet"],[data-stage="prose"]) .cue,
+  #reading #argument[data-live][data-roman]:is([data-stage="quiet"],[data-stage="prose"]) .cue i {
+    font-family:"LM Roman",var(--serif); font-weight:400; font-synthesis:none;
+  }
+  #reading:has(#argument[data-live][data-roman][data-stage="quiet"]) #example :is(.intro,#question,.check-intro p,h1,.check-intro h2) {
+    font-family:"LM Roman",var(--serif); font-weight:400; font-synthesis:none;
+  }
+  #reading:has(#argument[data-live][data-stage="quiet"]) #example :is(.intro,#question,.check-intro p) {
+    line-height:var(--t-leading); font-size:calc(var(--t-size) * 1px);
+  }
+  #reading:has(#argument[data-live][data-stage="quiet"]) #example :is(#definitions,.intro i,#question i,.check-intro i,.numerical) {
+    color:light-dark(var(--t-math),color-mix(in srgb,var(--t-math) 27%,white));
+  }
+  #reading #argument[data-live][data-stage="quiet"] {
+    --t-clear:0;
+    --t-slide:0;
+    --t-grade:0;
+    --t-sweep:0;
+    --t-dim:0;
+    --axis-line:color-mix(in srgb,var(--axis) 63%,var(--paper));
+    --last:1;
+    padding-block:calc(var(--t-above) * 1em) calc(var(--t-above) * var(--last) * 1em);
+  }
+  #reading #argument[data-live][data-stage="quiet"]:has(#square[data-distance="Short"]) { --last:.65 }
+  #reading #argument[data-live][data-stage="quiet"]:has(#square[data-distance="Generous"]) { --last:3.2 }
+  #reading #argument[data-live][data-stage="quiet"] .cue {
+    cursor:pointer; text-wrap:pretty;
+    /* Close the diagonal gaps around fine serifs without putting a
+       rectangular background over the rail between lines. */
+    --diagonal:calc(.72 * var(--rim));
+    --opposite:calc(-1 * var(--diagonal));
+    text-shadow:var(--rim) 0 1px var(--halo),var(--back) 0 1px var(--halo),
+      0 var(--rim) 1px var(--halo),0 var(--back) 1px var(--halo),
+      var(--diagonal) var(--diagonal) 1px var(--halo),var(--diagonal) var(--opposite) 1px var(--halo),
+      var(--opposite) var(--diagonal) 1px var(--halo),var(--opposite) var(--opposite) 1px var(--halo),
+      0 0 var(--rim) var(--halo),0 0 var(--rim) var(--halo),
+      0 0 calc(var(--t-outer) * .33em) var(--halo),0 0 calc(var(--t-outer) * .5em) var(--halo),
+      0 0 calc(var(--t-outer) * 1em) var(--halo);
+  }
+  #reading #argument[data-live][data-stage="quiet"] .cue strong { font-weight:inherit }
+  #reading #argument[data-live][data-stage="quiet"] .cue :is(i,.inline-math) .spoken { color:color-mix(in srgb,var(--math) var(--reading-ink),var(--rest)) }
+  #reading #argument[data-live][data-stage="quiet"] .cue #why { font:inherit }
+  #reading #argument[data-live][data-stage="quiet"] .cue :is(.condition-link,#why) .spoken { color:inherit }
+  #reading #argument[data-live][data-stage="quiet"] .cue :is(.condition-link,#why):not(:hover,:focus-visible) {
+    color:inherit; text-decoration-color:currentColor;
+  }
+  /* The same hairline passes beneath each paragraph. Its larger transparent
+     hit strip stays behind the prose so links and text selection still work. */
+  #reading #argument[data-live][data-stage="quiet"] .energy-derivation-rail {
+    background:var(--axis-line); pointer-events:auto; z-index:1;
+  }
+  #reading #argument[data-live][data-stage="quiet"] .energy-derivation-rail > i,
+  #reading #argument[data-live][data-stage="quiet"] .energy-derivation-rail::before { display:none }
+  #reading #argument[data-live][data-stage="quiet"] .energy-derivation-rail::after {
+    display:block; inset:0 -.8rem;
+  }
+  #reading #argument[data-live][data-stage="quiet"] .energy-derivation-rail > span {
+    width:.58rem; height:1px; border:none; background:var(--axis); border-radius:0;
+  }
+  #reading #argument[data-live][data-stage="quiet"] [data-derivation-handle] {
+    left:calc(var(--inset) + .5px); color:color-mix(in srgb,var(--voice) var(--pointer-prose,0%),var(--math));
+  }
+  #reading #argument[data-live][data-triangle]:is([data-stage="quiet"],[data-stage="prose"]) [data-derivation-handle] span {
+    width:.46rem; height:.56rem; border:0; border-radius:0; background:currentColor;
+    clip-path:polygon(0 0,100% 50%,0 100%); transform:translateX(-50%);
+  }
+  #reading #argument[data-live][data-triangle] [data-derivation-handle] span::before { display:none }
+  #reading #argument[data-live][data-triangle] [data-derivation-handle]:focus-visible { outline:none }
+  #reading #argument[data-live][data-triangle] [data-derivation-handle]:focus-visible::after {
+    content:""; position:absolute; right:50%; width:.68rem; height:1rem;
+    border-block:2px solid var(--focus);
+  }
+}

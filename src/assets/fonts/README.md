@@ -1,3 +1,12 @@
+# Latin Modern Roman
+
+The Quiet rail experiment pairs KP Equation with the unmodified
+`lmroman10-regular.otf` and `lmroman10-italic.otf` from Latin Modern
+2.005 (TeX Live, `fonts/opentype/public/lm`). Copyright 2003–2021
+B. Jackowski and J. M. Nowacki on behalf of TeX Users Groups.
+See [GUST Font License](GUST-FONT-LICENSE.txt) and the
+[complete distribution](https://ctan.org/pkg/lm).
+
 # Kinetic Press New Computer Modern Mono web subsets
 
 The opt-in math layout lab measures Regular in a prepared fraction. Its

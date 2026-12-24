@@ -1,4 +1,4 @@
-import {colors,groups,palettes,palette,ranges,settings,encode} from "./tuning.ts";
+import {colors,groups,palettes,palette,ranges,settings,encode,type Values} from "./tuning.ts";
 import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {movingAt} from "./corridor.ts";
@@ -6,6 +6,7 @@ import {movingAt} from "./corridor.ts";
 // stay unresolved in a long-running server after the file appears.
 import "./manuscript.css";
 import "./studio.css";
+import "./quiet.css";
 
 type Reader={
   root:HTMLElement;rate:HTMLSelectElement;passages:HTMLElement[];
@@ -16,13 +17,17 @@ const options=(names:string[])=>names.map(n=>`<option>${n}</option>`).join("");
 function panel(){
   const host=document.createElement("aside");
   host.id="studio";
-  host.setAttribute("aria-label","Prose first layout");
+  host.setAttribute("aria-label","Equation layout");
   host.innerHTML=`<button type="button" id="tune" aria-expanded="false" aria-controls="desk">Layout</button>
   <section id="desk" hidden>
     <header><b>Layout</b><button id="guides" aria-pressed="false">Guides</button><button id="hide">Hide</button><button id="close-desk" aria-label="Close layout">×</button></header>
     <div class="freezes">${["Departure","Crossing","Transform","Landing"].map((n,i)=>`<button data-freeze="${i}">${n}</button>`).join("")}</div>
     <div class="scroll">
     <details open><summary>Palette</summary>
+    <div class="variants">
+      <label>Prose<select id="typeface"><option>Latin Modern</option><option>Sans</option></select></label>
+      <label>Pointer<select id="pointer"><option>Triangle</option><option>Grip</option></select></label>
+    </div>
     <select id="palette" aria-label="Palette">${options(Object.keys(palettes))}<option disabled>Custom</option></select>
     <div class="swatches">${Object.entries(colors).map(([id,label])=>`<label title="${label}"><input type="color" name="${id}" aria-label="${label}"><span>${label.split(" ").at(0)}</span></label>`).join("")}</div>
     <button data-group="palette">Reset palette</button></details>
@@ -53,15 +58,27 @@ export function studio(reader:Reader){
   const scheme=host.querySelector<HTMLSelectElement>("#palette")!;
   const inputs=Array.from(host.querySelectorAll<HTMLInputElement>("input[name]"));
   const entry=new URL(location.href).searchParams;
-  let values=settings(root.dataset["stage"]==="prose"?entry.get("layout"):null);
+  const available=()=>root.dataset["stage"]==="prose"||root.dataset["stage"]==="quiet";
+  const typeface=host.querySelector<HTMLSelectElement>("#typeface")!;
+  const pointer=host.querySelector<HTMLSelectElement>("#pointer")!;
+  let quiet=root.dataset["stage"]==="quiet";
+  let values=settings(available()?entry.get("layout"):null,quiet);
+  let defaults=settings(null,quiet);
+  const previous=new Map<boolean,Values>();
   if(entry.has("rate")&&Array.from(rate.options).some(o=>o.value===entry.get("rate")))values.speed=Number(rate.value);
   const write=(url:URL)=>{
-    const data=encode(values);
-    if(root.dataset["stage"]==="prose"&&data!=="{}")url.searchParams.set("layout",data);
+    const data=encode(values,quiet);
+    if(available()&&data!=="{}")url.searchParams.set("layout",data);
     else url.searchParams.delete("layout");
   };
   const update=(change:object,refresh=true)=>{
-    values=settings(JSON.stringify({...values,...change}));
+    values=settings(JSON.stringify({...values,...change}),quiet);
+    typeface.selectedIndex=values.roman?0:1;
+    pointer.selectedIndex=values.triangle?0:1;
+    root.toggleAttribute("data-roman",values.roman);
+    root.toggleAttribute("data-triangle",values.triangle);
+    host.toggleAttribute("data-quiet",quiet);
+    host.toggleAttribute("data-roman",values.roman);
     for(const input of inputs){
       const key=input.name,value=Reflect.get(values,key);
       if(input.type==="checkbox"){input.checked=values.linked;continue;}
@@ -90,7 +107,16 @@ export function studio(reader:Reader){
     }
   };
   update({},false);
-  const defaults=settings(null);
+  typeface.onchange=()=>update({roman:typeface.selectedIndex===0});
+  pointer.onchange=()=>update({triangle:pointer.selectedIndex===0});
+  function switchMode(){
+    const next=root.dataset["stage"]==="quiet";
+    if(!available()||next===quiet)return;
+    previous.set(quiet,values);
+    quiet=next;
+    defaults=settings(null,quiet);
+    update(previous.get(quiet)??defaults,false);
+  }
   for(const input of inputs)input.oninput=()=>update({[input.name]:input.type==="checkbox"?input.checked:
     input.type==="range"?input.valueAsNumber:input.value});
   scheme.onchange=()=>update(palette(Object.values(palettes)[scheme.selectedIndex]!));
@@ -117,7 +143,7 @@ export function studio(reader:Reader){
   button("hide").onclick=hide;
   document.addEventListener("keydown",event=>{
     if(event.key==="Escape"){open(false);document.body.removeAttribute("data-clean");}
-    if(root.dataset["stage"]==="prose"&&root.hasAttribute("data-live")&&event.key.toLowerCase()==="h"&&!event.metaKey&&!event.ctrlKey&&!event.altKey&&
+    if(available()&&root.hasAttribute("data-live")&&event.key.toLowerCase()==="h"&&!event.metaKey&&!event.ctrlKey&&!event.altKey&&
       !(event.target instanceof HTMLInputElement&&event.target.type==="text"))hide();
   });
   document.addEventListener("click",event=>{
@@ -127,8 +153,8 @@ export function studio(reader:Reader){
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-freeze]"))b.onclick=()=>{
     pause();
     const {move}=reader.current(),s=reader.geometry().spans[move]!;
-    const travel=[Math.min(.55*Math.max(1,values.departure*s.em),.55*s.lead)/s.length,
-      (s.enter+s.begin)/2,movingAt(s,.56),(s.finish+1)/2][Number(b.dataset["freeze"])]!;
+    const travel=[quiet?s.enter+(s.begin-s.enter)*.2:Math.min(.55*Math.max(1,values.departure*s.em),.55*s.lead)/s.length,
+      (s.enter+s.begin)/2,movingAt(s,.56),(s.finish+s.midpoint)/2][Number(b.dataset["freeze"])]!;
     reader.show({move,travel});
   };
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-reset]"))b.onclick=()=>{
@@ -144,16 +170,16 @@ export function studio(reader:Reader){
   button("reset-all").onclick=()=>update(defaults);
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-save],[data-load]")){
     const slot=b.dataset["load"]??b.dataset["save"]!;
-    const key="kp.prose.layout.1."+slot;
     b.onclick=()=>{
+      const key=(quiet?"kp.quiet.layout.1.":"kp.prose.layout.1.")+slot;
       try{
         if(b.dataset["save"]){
-          localStorage.setItem(key,encode(values));
+          localStorage.setItem(key,encode(values,quiet));
           announce.textContent="Saved "+slot;
         }else{
           const saved=localStorage.getItem(key);
           if(saved===null){announce.textContent="Save "+slot+" first";return;}
-          update(settings(saved));
+          update(settings(saved,quiet));
           announce.textContent="Showing "+slot;
         }
       }catch{announce.textContent="Storage unavailable. Copy a link instead.";}
@@ -165,5 +191,5 @@ export function studio(reader:Reader){
     try{await navigator.clipboard.writeText(url);announce.textContent="Link copied";}
     catch{fallback.hidden=false;fallback.value=url;fallback.select();announce.textContent="Copy the selected link";}
   };
-  return {values:()=>values,write,speed:()=>update({speed:Number(rate.value)})};
+  return {values:()=>values,switchMode,write,speed:()=>update({speed:Number(rate.value)})};
 }

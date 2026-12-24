@@ -1,8 +1,8 @@
 @media screen {
-  #reading:has(#argument[data-live][data-stage="prose"]) {
+  #reading:has(#argument[data-live]:is([data-stage="prose"],[data-stage="quiet"])) {
     max-width:calc(var(--t-width) * var(--t-size) * 1px + 2.5rem);
   }
-  #reading #argument[data-live][data-stage="prose"] {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) {
     font-size:calc(1px * var(--t-size));
     --inset:calc(var(--t-inset) * 1em);
     --expression:min(calc(var(--t-scale) * 1em),10.3cqi);
@@ -19,18 +19,18 @@
     --derivation-inspection-accent:var(--thread);
     --halo:color-mix(in srgb,var(--paper) calc(var(--t-strength) * 1%),transparent);
   }
-  #reading #argument[data-live][data-stage="prose"] [data-move] {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-move] {
     --space:1;
     padding-top:calc(var(--t-below) * var(--prior,1) * 1em);
   }
-  #reading #argument[data-live][data-stage="prose"] [data-distance="Short"] { --space:.65 }
-  #reading #argument[data-live][data-stage="prose"] [data-distance="Generous"] { --space:3.2 }
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-distance="Short"] { --space:.65 }
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-distance="Generous"] { --space:3.2 }
   #argument:has(#replace[data-distance="Generous"]) #square { --prior:3.2 }
   #argument:has(#replace[data-distance="Short"]) #square { --prior:.65 }
-  #reading #argument[data-live][data-stage="prose"] .travel {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .travel {
     height:calc(var(--t-above) * var(--space) * 1em);
   }
-  #reading #argument[data-live][data-stage="prose"] .cue {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .cue {
     font-weight:var(--t-weight);
     line-height:var(--t-leading);
     letter-spacing:calc(var(--t-tracking) * 1em);
@@ -42,7 +42,7 @@
        0 0 var(--rim) var(--halo),0 0 var(--rim) var(--halo),
        0 0 calc(var(--t-outer) * .5em) var(--halo),0 0 calc(var(--t-outer) * 1em) var(--halo);
   }
-  #reading #argument[data-live][data-stage="prose"] .spoken {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .spoken {
     --sweep:calc(var(--t-sweep) * .0075);
     --local:clamp(0,(var(--arrival,0) - var(--sweep) * var(--order)) / (1 - var(--sweep)),1);
     --arriving:oklch(from var(--voice) l calc(c * var(--t-saturation) / 100) h);
@@ -51,52 +51,52 @@
     left:calc((1 - var(--arrival,0)) * var(--t-slide) * 1px);
     -webkit-text-stroke:calc(var(--local) * var(--t-grade) * 1px) currentColor;
   }
-  #reading #argument[data-live][data-stage="prose"] :is(.condition-link,#why) .spoken {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) :is(.condition-link,#why) .spoken {
     --voice:color-mix(in srgb,var(--thread) calc(var(--t-handoff) * 1%),var(--t-voice));
   }
-  #reading #argument[data-live][data-stage="prose"] #why { position:relative; left:calc((1 - var(--arrival,0)) * var(--t-slide) * 1px) }
-  #reading #argument[data-live][data-stage="prose"] #why:not(:hover,:focus-visible),
-  #reading #argument[data-live][data-stage="prose"] .condition-link { color:color-mix(in srgb,var(--thread) var(--reading-ink),var(--quiet)); text-decoration-color:currentColor }
-  #reading #argument[data-live][data-stage="prose"] :is(.statement,.underlay) {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) #why { position:relative; left:calc((1 - var(--arrival,0)) * var(--t-slide) * 1px) }
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) #why:not(:hover,:focus-visible),
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .condition-link { color:color-mix(in srgb,var(--thread) var(--reading-ink),var(--quiet)); text-decoration-color:currentColor }
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) :is(.statement,.underlay) {
     color:color-mix(in srgb,var(--math) var(--current,100%),var(--rest));
     --room:max(0px,50cqi - var(--box-width) * .5em - .35em);
     left:clamp(calc(-1 * var(--room)),calc(var(--t-offset) * 1em),var(--room));
   }
-  #reading #argument[data-live][data-stage="prose"] .underlay {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .underlay {
     right:auto; width:100%;
     opacity:calc(var(--visibility,0) * (1 - var(--t-dim) * .01 * var(--passing,0)));
   }
-  #reading #argument[data-live][data-stage="prose"] path {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) path {
     stroke:currentColor; stroke-width:calc(var(--t-stroke) * 1px);
     stroke-linejoin:round; vector-effect:non-scaling-stroke;
   }
-  #reading #argument[data-live][data-stage="prose"] .underlay path[color] {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .underlay path[color] {
     color:color-mix(in srgb,var(--thread) calc(var(--emphasis) * var(--t-handoff) * .01),var(--math));
   }
-  #reading #argument[data-live][data-stage="prose"] [data-derivation-handle] {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) [data-derivation-handle] {
     color:var(--thread);
     left:calc(var(--inset) + .5px - (var(--inset) + .38em) * var(--beside-text,0));
   }
-  #reading #argument[data-live][data-stage="prose"] .energy-derivation-rail::before {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .energy-derivation-rail::before {
     height:calc(var(--record-height) + (var(--t-below) - var(--t-ends)) * 1em);
   }
-  #reading #argument[data-live][data-stage="prose"] .energy-derivation-rail > i {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) .energy-derivation-rail > i {
     --lit:color-mix(in srgb,var(--thread) var(--rail-ink,0%),var(--axis));
     background:linear-gradient(var(--lit),var(--lit) var(--advance),var(--axis));
   }
-  #argument[data-live][data-stage="prose"][data-guides] .cue { outline:1px dashed var(--relation) }
-  #argument[data-live][data-stage="prose"][data-guides] [data-state] {
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"])[data-guides] .cue { outline:1px dashed var(--relation) }
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"])[data-guides] [data-state] {
     background:linear-gradient(transparent calc(50% - .5px),var(--axis) 50%,transparent calc(50% + .5px));
     outline:1px dotted var(--axis);
   }
-  #argument[data-live][data-stage="prose"][data-guides] svg { outline:1px solid var(--accent) }
-  #argument[data-live][data-stage="prose"][data-guides]::after {
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"])[data-guides] svg { outline:1px solid var(--accent) }
+  #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"])[data-guides]::after {
     content:""; position:fixed; pointer-events:none; inset:var(--reading-line) 0 auto;
     border-top:1px dashed var(--focus); z-index:3;
   }
 }
 @media screen and (prefers-color-scheme:dark) {
-  #reading #argument[data-live][data-stage="prose"] {
+  #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"]) {
     --voice:color-mix(in srgb,var(--t-voice) 30%,white);
     --math:color-mix(in srgb,var(--t-math) 15%,white);
     --quiet:color-mix(in srgb,color-mix(in srgb,var(--t-quiet) 50%,white) calc(var(--t-inactive) * 1%),var(--paper));

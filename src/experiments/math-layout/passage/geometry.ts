@@ -1,5 +1,6 @@
 import {span} from "./corridor.ts";
 
+import {quietClock} from "./quiet-clock.ts";
 import type {Values} from "./tuning.ts";
 
 export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTMLElement[],stageHost:HTMLElement,stageHeight:number,tune:Values){
@@ -14,19 +15,27 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
   const cues=passages.map(e=>e.querySelector(".cue")!.getBoundingClientRect().height);
   const largest=Math.max(...cues);
   const stage=root.dataset["stage"];
-  const crossing=stage==="prose"||stage==="feather"||stage==="flow"||stage==="lift"?stage:"under";
-  const band=Math.min(height*.77,centers[0]!,crossing==="prose"?height*tune.band/100:crossing==="flow"||crossing==="feather"?height*.52:Math.max(height*.52,largest+em*4));
+  const quiet=stage==="quiet",tuned=quiet||stage==="prose";
+  const crossing=stage==="quiet"||stage==="prose"||stage==="feather"||stage==="flow"||stage==="lift"?stage:"under";
+  const band=Math.min(height*.77,quiet?top:centers[0]!,tuned?height*tune.band/100:crossing==="flow"||crossing==="feather"?height*.52:Math.max(height*.52,largest+em*4));
   const leads=ends.map((end,i)=>end-cues[i]!-centers[i]!);
   // The live copy changes shape. Use the largest settled box once per
   // layout so its motion cannot shift the edges that control the clock.
-  const radius=crossing==="prose"?stageHeight*parseFloat(getComputedStyle(stageHost).fontSize)/2+tune.clear*em:height*.235;
+  const radius=tuned?stageHeight*parseFloat(getComputedStyle(stageHost).fontSize)/2+tune.clear*em:height*.235;
   const below=Math.min(radius,height*.235,...leads.map(lead=>lead*.86));
   root.style.setProperty("--reading-line",band+"px");
   root.style.setProperty("--stage-bottom",band+below+"px");
   root.style.setProperty("--cue-inset",Math.min(3.2*em,band-largest-2.1*em)+"px");
-  const spans=ends.map((end,i)=>span(centers[i]!,centers[i+1]!,end,rects[i]!.height/2,band,height,em,
-    leads[i]!,crossing,below));
-  return {spans,top,band,centers,...(crossing==="prose"?{timing:{lead:tune.prepare,land:tune.land}}:{})};
+  // Keep real centers as the navigation stops. Only the outer intervals
+  // extend past a stop, so the first and last lines have both halves.
+  const spans=ends.map((end,i)=>{
+    const source=centers[i]!,target=centers[i+1]!;
+    const start=quiet&&i===0?source-leads[i]!:source;
+    const finish=quiet&&i===ends.length-1?target+(target-end):target;
+    return span(start,finish,end,rects[i]!.height/2,band,height,em,
+      leads[i]!+source-start,crossing,below,{source,target});
+  });
+  return {spans,top,band,centers,...(quiet?{quiet:quietClock(spans,tune)}:{}),...(tuned?{timing:{lead:tune.prepare,land:tune.land}}:{})};
 }
 
 export type Geometry=ReturnType<typeof pageGeometry>;

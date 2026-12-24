@@ -45,16 +45,20 @@ let last:Position|undefined;
 let suspended=false;
 
 function measure(){
+  // Print styles can remove the travel blocks before the media listener
+  // disconnects the coordinator. Static paper has no scroll intervals.
+  if(print.matches||!root.hasAttribute("data-live"))return [];
   const tune=nav.tuner.values();
   const next=pageGeometry(root,records,passages,underlay,stageHeight,tune);
   // A second invalidation may arrive before the coordinator paints.
   if(!suspended&&last)last=paper.reflow(geometry,next,last);
   geometry=next;
   const {centers,top,spans}=geometry;
-  rail.style.top=(centers[0]!-top)+"px";
-  rail.style.height=(centers.at(-1)!-centers[0]!)+"px";
+  const first=spans[0]!.start;
+  rail.style.top=(first-top)+"px";
+  rail.style.height=(spans.at(-1)!.end-first)+"px";
   foreground.measure(spans,tune.ends);
-  stops.forEach((stop,i)=>stop.style.top=(centers[i]!-centers[0]!)+"px");
+  stops.forEach((stop,i)=>stop.style.top=(centers[i]!-first)+"px");
   return spans.map(({corridor},i)=>({id:String(i),passageId:passages[i]!.id,blockId:records[i]!.id,
     corridor,anchor:records[i]!}));
 }
@@ -83,6 +87,7 @@ function paint({move,travel,progress:preserved}:Position){
   underlay.style.setProperty("--emphasis",(flow?.notice??smooth(distance/2))*100+"%");
   if(flow){
     foreground.paint(flow,travel,move);
+    if(s.crossing==="quiet")root.style.setProperty("--pointer-prose",flow.crossing*100+"%");
     if(s.crossing==="prose")root.style.setProperty("--beside-text",String(flow.beside));
     underlay.style.setProperty("--passing",String(flow.crossing));
   }
@@ -106,7 +111,8 @@ function paint({move,travel,progress:preserved}:Position){
       statement.tabIndex=presence?0:-1;
     }
   });
-  projectEquationRail({root,rail,centers,stops,passages,move,progress:travel});
+  const relative=Math.max(0,Math.min(1,(travel-s.origin)/(s.midpoint-s.origin)));
+  projectEquationRail({root,rail,centers,stops,passages,move,progress:relative});
   nav.refresh(line);
 }
 

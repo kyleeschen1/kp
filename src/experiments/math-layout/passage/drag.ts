@@ -4,7 +4,7 @@ import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 
 export function grip(root:HTMLElement,rail:HTMLElement,g:()=>Geometry,current:()=>Position,
-  seek:(at:Position)=>void,step:(key:string)=>void,gain:()=>number){
+  seek:(at:Position)=>void,step:(key:string,fine:boolean)=>void,gain:()=>number){
   const handle=document.createElement("div");
   handle.tabIndex=0;
   handle.setAttribute("role","slider");
@@ -19,7 +19,7 @@ export function grip(root:HTMLElement,rail:HTMLElement,g:()=>Geometry,current:()
   const abort=new AbortController();
   const edge=createInspectionEdgeScroll({
     signal:abort.signal,
-    bounds:()=>({top:g().centers[0]!,bottom:g().centers.at(-1)!}),
+    bounds:()=>({top:g().spans[0]!.start,bottom:g().spans.at(-1)!.end}),
     sample:client=>{
       if(drag)seek(atHeight(g(),drag.start+(window.scrollY+client-drag.origin)*drag.gain,6));
     }
@@ -52,7 +52,7 @@ export function grip(root:HTMLElement,rail:HTMLElement,g:()=>Geometry,current:()
     if(!["ArrowDown","ArrowUp","ArrowLeft","ArrowRight","PageUp","PageDown","Home","End"," ","Escape"].includes(event.key))return;
     event.preventDefault();
     cancel();
-    step(event.key);
+    step(event.key,event.shiftKey);
   });
   return {handle,cancel,active:()=>Boolean(drag),dispose(){cancel();abort.abort();handle.remove();rail.removeEventListener("pointerdown",start);}};
 }

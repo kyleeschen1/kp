@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {span,stageAt,type Crossing} from "../src/experiments/math-layout/passage/corridor.ts";
 import {onNewPaper,suspendPose} from "../src/experiments/math-layout/passage/position.ts";
 import {readingAt} from "../src/experiments/math-layout/passage/flow.ts";
+import {quietClock} from "../src/experiments/math-layout/passage/quiet-clock.ts";
 import {settings,encode} from "../src/experiments/math-layout/passage/tuning.ts";
 import {manuscript} from "../src/experiments/math-layout/passage/manuscript.ts";
 import {duration,durationOf,timeOf,atTime,heightOf,atHeight,resume,writePosition,fromLink} from "../src/experiments/math-layout/passage/travel.ts";
@@ -183,4 +184,51 @@ test("saved looks are bounded and preserve independent whitespace and ink",()=>{
   assert.equal(v.below,.5);
   assert.deepEqual(settings(encode(v)),v);
   assert.equal(settings('{"above":3}').below,3);
+});
+
+function quietPage(wrap:number){
+  const first=span(0,120+wrap+60,120+wrap,30,400,800,20,120,"quiet",25,
+    {source:60,target:180+wrap});
+  const join=first.end;
+  const last=span(join,join+60+wrap+140,join+60+wrap,30,400,800,20,60,"quiet",25,
+    {source:join,target:join+60+wrap+70});
+  const spans=[first,last];
+  return {spans,top:0,band:400,centers:[60,join,last.end-70],quiet:quietClock(spans,settings(null,true))};
+}
+test("quiet rail reserves both outer halves, departs at prose and docks at the midpoint",()=>{
+  const g=quietPage(94);
+  const tune=settings(null,true);
+  for(const [i,s] of g.spans.entries()){
+    const sample=(t:number)=>manuscript(s,i,t,s.start+t*s.length,tune);
+    const ms=(t:number)=>timeOf(g,{move:i,travel:t});
+    assert.equal(sample(s.enter).copy,0);
+    assert.ok(sample(s.enter+.01).copy>0);
+    assert.equal(stageAt(s,s.clear/s.length).progress,0);
+    assert.ok(stageAt(s,(s.clear+.1)/s.length).progress>0);
+    assert.equal(sample(s.midpoint).copy,0);
+    assert.ok(sample(s.midpoint).record(i+1).present);
+    assert.equal(ms(s.enter)-ms(s.origin),tune.restMs);
+    assert.equal(ms(s.begin)-ms(s.enter),tune.prepare);
+    assert.equal(ms(s.finish)-ms(s.begin),i?1350:2400);
+    assert.equal(ms(s.midpoint)-ms(s.finish),tune.land);
+    assert.equal(readingAt(g.spans,i,s.midpoint).passages[i]!.text,1);
+  }
+  const last=g.spans[1]!;
+  assert.equal(durationOf(g)-timeOf(g,{move:1,travel:last.midpoint}),tune.restMs);
+});
+
+test("quiet motion retraces each hold, including a resized first and last half",()=>{
+  const g=quietPage(81),wide=quietPage(173);
+  let y=-1;
+  for(let t=0;t<=durationOf(g);t+=7){
+    const at=atTime(g,t);
+    assert.ok(heightOf(g,at)>y);
+    y=heightOf(g,at);
+    assert.ok(Math.abs(timeOf(g,at)-t)<1e-6);
+    const url=new URL("https://example.invalid");
+    writePosition(url,g,at,"reading");
+    const fresh=wide.spans[at.move]!;
+    const back=fromLink(url,at.move,fresh)!;
+    assert.ok(Math.abs(onNewPaper(g.spans[at.move]!,fresh,at.travel)-back.travel)<1e-8);
+  }
 });
