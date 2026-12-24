@@ -192,7 +192,8 @@
     {
       "id": "prose",
       "title": "Compare reserved and settled inline layout",
-      "status": "planned"
+      "summary": "In night.html?view=prose use Narrow, Lift and Split. Compare the gap after a against the moving paragraph. Two views use the same slot sample and retained SVG painter.",
+      "status": "complete"
     },
     {
       "id": "books",

@@ -52,8 +52,9 @@ function reading(beat: number) {
   return "Both products share the same factor.";
 }
 
-export function playSlot(panel: HTMLDetailsElement, plan: ReturnType<typeof slotPlan>, initial: number,
-  onSample?: (progress: number, poses: ReturnType<typeof sampleSlot>, plan: ReturnType<typeof slotPlan>) => void) {
+// A single sample can drive several independent views, each with its own
+// retained marks. Only the host owns the clock.
+export function slotInk(plan: ReturnType<typeof slotPlan>) {
   const svg = draw(plan.box);
   const elements = new Map([...svg.querySelectorAll<SVGElement>("[data-instance]")]
     .map(node => [node.dataset["instance"], node]));
@@ -65,19 +66,27 @@ export function playSlot(panel: HTMLDetailsElement, plan: ReturnType<typeof slot
     return node;
   });
   let previous: ReturnType<typeof sampleSlot> | undefined;
+  return {svg,paint(poses: ReturnType<typeof sampleSlot>) {
+    poses.forEach(({ x, y, stretch, opacity }, i) => {
+      const prior = previous?.[i], node = nodes[i]!;
+      if (!prior || prior.x !== x || prior.y !== y || prior.stretch !== stretch)
+        pose(plan.tracks[i]!.m, node, x, y, stretch);
+      if (prior?.opacity !== opacity) node.setAttribute("opacity", String(opacity));
+    });
+    previous = poses;
+  }};
+}
+
+export function playSlot(panel: HTMLDetailsElement, plan: ReturnType<typeof slotPlan>, initial: number,
+  onSample?: (progress: number, poses: ReturnType<typeof sampleSlot>, plan: ReturnType<typeof slotPlan>) => void) {
+  const ink = slotInk(plan);
   const transport = mountTransport(panel, { id: "layout-slot", durationMs: 6800, initial, stops, reading,
     paint(p) {
       const poses = sampleSlot(plan, p);
-      poses.forEach(({ x, y, stretch, opacity }, i) => {
-        const prior = previous?.[i], node = nodes[i]!;
-        if (!prior || prior.x !== x || prior.y !== y || prior.stretch !== stretch)
-          pose(plan.tracks[i]!.m, node, x, y, stretch);
-        if (prior?.opacity !== opacity) node.setAttribute("opacity", String(opacity));
-      });
-      previous = poses;
+      ink.paint(poses);
       onSample?.(p, poses, plan);
     }
   });
-  panel.querySelector(".motion-ink")!.replaceChildren(svg);
+  panel.querySelector(".motion-ink")!.replaceChildren(ink.svg);
   return transport;
 }

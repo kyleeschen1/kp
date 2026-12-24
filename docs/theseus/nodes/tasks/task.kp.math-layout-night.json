@@ -914,11 +914,46 @@
       "scope": "network",
       "checkedAt": "2026-12-24T04:26:42.006Z",
       "notes": "1 passed. All 1001 slider positions with both spacing settings check endpoint boundaries and clearance to third nodes. Distinct glyph instances refer to the two original occurrences. Tiny or coincident gaps never normalize a zero vector. Mobile crowding warning, replay, reduced motion and identical SVG after rewind passed after vector annotation."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "failed",
+      "scope": "prose",
+      "checkedAt": "2026-12-24T04:29:58.344Z",
+      "notes": "Use the returned factorTopics.available data instead of private tracks. Add concrete probe result type."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"prose holds|prepared slot plays|dev and built prepared|live geometry follows|both authoring routes\"",
+      "status": "failed",
+      "scope": "prose",
+      "checkedAt": "2026-12-24T04:30:04.828Z",
+      "notes": "The paragraph tried to access private tracks on first mount. Other four checks passed. Recheck the public slot choices."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "prose",
+      "checkedAt": "2026-12-24T04:31:15.172Z",
+      "notes": "55 passed. The paragraph probe at three widths found zero measured baseline offset and 74.35 px paragraph shift on the narrow desktop column with resize, zero with reservation. A 1001-step check guards settled extents. Focused rerun includes original authoring, live fraction and built readers after fixing the initial access to private tracks. See the measurements note for sizes and limits."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "prose",
+      "checkedAt": "2026-12-24T04:31:16.028Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"prose holds|prepared slot plays|dev and built prepared|live geometry follows|both authoring routes\"",
+      "status": "passed",
+      "scope": "prose",
+      "checkedAt": "2026-12-24T04:31:16.573Z",
+      "notes": "5 passed. The paragraph probe at three widths found zero measured baseline offset and 74.35 px paragraph shift on the narrow desktop column with resize, zero with reservation. A 1001-step check guards settled extents. Focused rerun includes original authoring, live fraction and built readers after fixing the initial access to private tracks. See the measurements note for sizes and limits."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "network. Review night.html?view=network&at=750. Follow C to F both ways, bring E close, and reverse through the copied t². Judge the reading of the detour before reuse."
+    "summary": "prose. In night.html?view=prose use Narrow, Lift and Split. Compare the gap after a against the moving paragraph. Two views use the same slot sample and retained SVG painter."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

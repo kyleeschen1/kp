@@ -1,0 +1,19 @@
+.prose #measure { margin-bottom:14px; }
+.prose .column { margin:20px auto 0; font:clamp(18px,2vw,21px)/1.6 Georgia,serif; }
+.prose .narrow .column { max-width:13.5em; }
+.prose .phrase { display:inline; white-space:nowrap; }
+.prose .phrase i { display:inline-block; width:0; height:0; }
+.prose .fit { position:relative; display:inline-block; overflow:hidden; }
+.prose .window,.prose .column button { position:absolute; left:0; top:0; }
+.prose .window { overflow:hidden; }
+.prose .column svg { max-width:none; display:block; }
+.prose .column button { font:inherit; height:100%; border-radius:2px; padding:0; border:none; background:transparent; }
+.prose .column button:hover,.prose .column button:focus-visible { outline:2px solid var(--focus); outline-offset:-2px; }
+.prose .column .formula { position:relative; margin:1em auto; font-size:1.36em; }
+.prose .formula svg { position:absolute; left:0; bottom:0; }
+.prose .formula button { top:auto; width:.85em; height:1em; transform:translate(-50%,50%); }
+.prose .formula [data-role=factor],.prose .formula [data-role=copy] { fill:var(--accent); }
+.prose .alt { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.prose .picked { margin:1.2em 0; color:var(--teal); font-weight:600; }
+.prose .neighbor { text-decoration:underline; text-decoration-color:var(--teal); text-underline-offset:.18em; }
+.prose .after { padding-top:10px; border-top:1px solid var(--rule); }

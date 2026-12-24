@@ -82,6 +82,9 @@ const studies: readonly Study[] = [
   { id: "network", group: "Diagrams · Moving endpoints", title: "How many moves from C to F?",
     question: "Follow the cycle when the graph changes shape. A copy of t² becomes a new stop on the way to F. Watch both ends of every arrow as the direct route closes.",
     open: () => import("./network.ts") },
+  { id: "prose", group: "Typesetting · Surrounding text", title: "Does the next paragraph move?",
+    question: "Try Lift and Split at both widths. Follow the first word after the inline expression, then the line below the fraction. Select the a in either place.",
+    open: () => import("./prose.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

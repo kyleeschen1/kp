@@ -135,3 +135,40 @@ a script syntax error. An isolated rerun passed. Vite's transformed script
 was 9,974,676 bytes, compared to 1,849,625 installed. The local server now
 returns the original classic script at that exact path and the whole-factor
 check compares the bytes. The precise transient cause remains uncertain.
+
+## A fraction in a paragraph
+
+[Read both columns](http://127.0.0.1:8217/experiments/math-layout/night.html?view=prose).
+Try Narrow, then Lift and Split. The same [prepared poses](../../../src/experiments/math-layout/night/paragraph-frame.ts)
+drive both fractions. The inline word expands from the common factor to
+the original numerator, then contracts. The available space changes at
+rest in the second column. One run of `npm run visual:math-layout -- --grep "prose holds"`
+used the development page in Chromium 149.0.7827.55 at device scale 1.
+Each distance below is relative to the top or left of its own reading column,
+in CSS pixels. Width 243 used a 375 px viewport. The others used 1260 px.
+
+| Column width | Lines at Start → Lift when resizing | Shift of “stays” right | Following paragraph moves down | Following paragraph up from Lift to Split |
+| ---: | --- | ---: | ---: | ---: |
+| 483 | 2 → 2 | 60.10 | 40.75 | 42.34 |
+| 283.5 | 3 → 4 | 60.10 | 74.35 | 75.94 |
+| 243 | 3 → 4 | 51.52 | 63.72 | 65.09 |
+
+The reserved column had zero displacement within each width. On the
+narrower columns it used an extra line even at rest. That is a real
+cost for a paragraph. Reserving vertical space around a display equation
+and keeping inline transitions short is worth testing with readers.
+
+The [browser probe](../../../tests/math-layout-prose.browser.spec.ts)
+compares the first inline glyph's SVG baseline to an adjacent zero-height
+inline box. The observed differences rounded to 0.00 px. At seven positions
+per width including a return, each visible factor's measured glyph-box
+center landed inside its button. No horizontal overflow was reported.
+These are local measurements of the tested sizes and font faces.
+The check covers keyboard and pointer activation separately. It does not
+establish whether a reader can follow the movement.
+
+Extracting the existing retained SVG painter from its clock also allowed
+two independent displays to consume one sample. A rerun of the prepared
+page probe on this build gave 62,170 bytes gzipped including fonts against
+81,625 for live layout. Prepared equation data remained 830 bytes gzipped.
+Build chunk composition can change shared JS and CSS size.
