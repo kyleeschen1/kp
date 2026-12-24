@@ -94,6 +94,9 @@ const studies: readonly Study[] = [
   { id: "noise", group: "Statistics · Shared error", title: "Can enough readings remove the error?",
     question: "Increase the count from one to ten thousand. Watch the variance approach its limit, then switch the common shift in one batch.",
     open: () => import("./noise.ts") },
+  { id: "heap", group: "Algorithms · One extraction", title: "Where does the 3 go?",
+    question: "Take the largest value out of a max heap. Select any value in the tree or the array to follow it through the swap and the sift.",
+    open: () => import("./heap.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

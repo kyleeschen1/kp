@@ -216,7 +216,8 @@
     {
       "id": "heap",
       "title": "Follow one extraction in two heap representations",
-      "status": "planned"
+      "summary": "Review night.html?view=heap&at=700. Pick 3 or 9 in either reading. Reverse from Sift to Shrink and inspect when 9 becomes fixed. Check whether comparing the pair and root feels distinct.",
+      "status": "complete"
     },
     {
       "id": "typesetting",

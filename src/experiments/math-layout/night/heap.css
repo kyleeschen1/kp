@@ -1,0 +1,28 @@
+.heap .pairing { align-items:center; }
+.heap figure svg { width:100%; display:block; margin-top:16px; }
+.heap .branch { stroke:var(--muted); stroke-width:2.2; }
+.heap .well { fill:var(--paper); stroke:var(--rule); stroke-width:1.5; }
+.heap svg text { font-size:30px; text-anchor:middle; fill:var(--ink); }
+.heap .token { cursor:pointer; outline:none; }
+.heap .token circle { fill:var(--tint); stroke:var(--teal); stroke-width:2; }
+.heap .token circle,.heap .well { vector-effect:non-scaling-stroke; }
+.heap .token text { pointer-events:none; }
+.heap .token.out circle,.heap .well.out { fill:var(--warm); stroke:var(--accent); }
+.heap .heap-limit { fill:none; stroke:var(--accent); stroke-width:3; }
+.heap .token[aria-pressed=true] text { fill:var(--accent); font-weight:700; }
+.heap .token[aria-pressed=true] circle { stroke:var(--accent); fill:var(--surface); }
+.heap .token .selection { fill:none; stroke:none; }
+.heap .token[aria-pressed=true] .selection { stroke:var(--accent); stroke-width:2; }
+.heap .token.compared circle { stroke-dasharray:4 3; stroke-width:3; }
+.heap .token:focus-visible { outline:3px solid var(--focus); outline-offset:6px; }
+.heap svg .index-label { font-size:19px; fill:var(--muted); }
+.heap .indicators { display:flex; gap:12px 28px; flex-wrap:wrap; justify-content:space-between; font-weight:600; }
+.heap #chosen { color:var(--accent); }
+.heap #comparisons { white-space:pre; }
+.heap .timeline { width:min(100%,760px); }
+.heap details { margin-top:14px; }
+@media(max-width:520px) {
+  .heap .timeline .stops button { font-size:12px; }
+  .heap .indicators { font-size:14px; gap:8px 16px; }
+  .heap svg .index-label { font-size:22px; }
+}
