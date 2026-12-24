@@ -44,6 +44,9 @@ const studies: readonly Study[] = [
   { id: "indices", group: "Notation · Seven readings", title: "How much does one j mean?",
     question: "Choose a subscript. Follow it to the counter, the pair of values it selects and the output of the whole sum.",
     open: () => import("./indices.ts") },
+  { id: "vacant-row", group: "Layout · KP and CSS Grid", title: "What happens to the empty row?",
+    question: "Insert a column and lift row B. Watch the space below it close and reopen before the row returns. End by transposing the table.",
+    open: () => import("./vacant-row.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

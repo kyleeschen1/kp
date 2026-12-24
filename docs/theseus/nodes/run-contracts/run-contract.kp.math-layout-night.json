@@ -114,7 +114,8 @@
     {
       "id": "vacant-row",
       "title": "Compare reserved and closing cells to CSS Grid",
-      "status": "planned"
+      "summary": "Review night.html?view=vacant-row&at=400. Compare the space under the lifted fraction through Close, Restore and Transpose. Reserve policy remains open.",
+      "status": "complete"
     },
     {
       "id": "blocks",

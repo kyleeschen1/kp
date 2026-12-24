@@ -54,6 +54,19 @@ function rule(id: string, width: number): Box {
     marks: [{ id, kind: "rule", x: 0, y: 0, width, size: 1 }] };
 }
 
+// The table experiment needs roman headers with real word spaces. Keep
+// them outside the math atom classifier and its operator spacing.
+export function tableLabel(text: string, id: string): Box {
+  const parts: Placement[] = [];
+  let x = 0;
+  for (const [i,char] of [...text].entries()) {
+    const cell = glyph(id+"."+i,char,"Main-Regular");
+    parts.push([cell,x,0]);
+    x += cell.width;
+  }
+  return pack(x,parts);
+}
+
 function scaled(box: Box, k: number): Box {
   if (k === 1) return box;
   return {

@@ -1,0 +1,20 @@
+.vacancy .board { margin:12px 0; position:relative;
+  background:linear-gradient(to bottom,var(--warm) 0 24%,transparent 24%); border-radius:6px; }
+.vacancy .homes,.vacancy .carried { position:absolute; inset:0; }
+.vacancy .grid-endpoint { position:absolute; left:0; width:100%; display:grid; grid-auto-columns:max-content;
+  grid-auto-rows:max-content; align-items:first baseline; justify-content:center; font-size:0; line-height:0; }
+.vacancy .grid-endpoint span { display:inline-block; position:relative; }
+.vacancy .board svg { display:block; position:absolute; left:0; top:0; max-width:none;
+  transform-origin:50% 50%; }
+.vacancy .board [data-row="1"] { color:var(--accent); }
+.vacancy .reserved { position:absolute; width:100%; background:var(--tint); border:1px dashed var(--teal);
+  border-radius:5px; transform-origin:top; }
+.vacancy .timeline { width:min(100%,830px); margin-top:22px; }
+.vacancy .timeline .controls { justify-content:center; }
+.vacancy .timeline .reading { flex-grow:0; flex-basis:270px; }
+.vacancy details p { max-width:78ch; margin-top:12px; }
+@media(max-width:520px) {
+  .vacancy .timeline .stops { margin-inline:-8px; }
+  .vacancy .timeline .stops button { font-size:11px; letter-spacing:-.2px; white-space:nowrap; }
+  .vacancy .board { margin:6px 0; }
+}
