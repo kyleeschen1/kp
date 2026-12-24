@@ -97,6 +97,9 @@ const studies: readonly Study[] = [
   { id: "heap", group: "Algorithms · One extraction", title: "Where does the 3 go?",
     question: "Take the largest value out of a max heap. Select any value in the tree or the array to follow it through the swap and the sift.",
     open: () => import("./heap.ts") },
+  { id: "two-paints", group: "Rendering · One prepared fraction", title: "Can the same motion drive two renderers?",
+    question: "Pause with the second a in flight. Check its position in both views, then open the camera to see which labels stay reachable after a turn.",
+    open: () => import("./two-paints.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

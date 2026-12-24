@@ -228,7 +228,8 @@
     {
       "id": "two-paints",
       "title": "Try a second paint adapter on the same geometry",
-      "status": "planned"
+      "summary": "Try night.html?view=two-paints&at=910. Open the camera, Turn, Split and Edge on. Compare picking and the shapes of both flat equations. WebGL draws the two marker positions and the bar only.",
+      "status": "complete"
     },
     {
       "id": "tool-traces",

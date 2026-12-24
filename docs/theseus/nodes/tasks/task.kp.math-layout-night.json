@@ -1082,11 +1082,39 @@
       "scope": "typesetting",
       "checkedAt": "2026-12-24T04:46:08.516Z",
       "notes": "1 passed. Two identical rounded tables. All 12 inputs in both styles at 30 px and a 22 px mobile check, aligned pins, KP viewport differences below 0.016 CSS px from its own model. Both references rendered each. KP fixed-bracket gap retained. Named probes and limitations recorded."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "two-paints",
+      "checkedAt": "2026-12-24T04:53:03.428Z",
+      "notes": "65 passed. Flat registration within 0.018 CSS px in the sampled glyphs. Chromium actually drew WebGL 2 geometry, with 22 marker centroids within 0.046 px of the HTML labels. The rear marker loses its hit target when hidden. Tested context loss, closing during import, unavailable WebGL, release and return. Scoped measurements note records coverage and limitations."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "two-paints",
+      "checkedAt": "2026-12-24T04:53:04.440Z",
+      "notes": "Scoped TypeScript clean."
+    },
+    {
+      "command": "npm run visual:math-layout -- --grep \"one prepared sample|projected labels meet|unavailable camera|closing while camera\"",
+      "status": "passed",
+      "scope": "two-paints",
+      "checkedAt": "2026-12-24T04:53:05.029Z",
+      "notes": "4 passed. Flat registration within 0.018 CSS px in the sampled glyphs. Chromium actually drew WebGL 2 geometry, with 22 marker centroids within 0.046 px of the HTML labels. The rear marker loses its hit target when hidden. Tested context loss, closing during import, unavailable WebGL, release and return. Scoped measurements note records coverage and limitations."
+    },
+    {
+      "command": "npm run test:graph-3d-runtime",
+      "status": "passed",
+      "scope": "two-paints",
+      "checkedAt": "2026-12-24T04:53:05.629Z",
+      "notes": "42 passed. Flat registration within 0.018 CSS px in the sampled glyphs. Chromium actually drew WebGL 2 geometry, with 22 marker centroids within 0.046 px of the HTML labels. The rear marker loses its hit target when hidden. Tested context loss, closing during import, unavailable WebGL, release and return. Scoped measurements note records coverage and limitations."
     }
   ],
   "progress": {
     "state": "partial",
-    "summary": "typesetting. Review docs/project/reviews/2026-12-24-math-layout-extents.md and its original-sheet links. Inspect radical clearances before assuming that matching widths predict quality."
+    "summary": "two-paints. Try night.html?view=two-paints&at=910. Open the camera, Turn, Split and Edge on. Compare picking and the shapes of both flat equations. WebGL draws the two marker positions and the bar only."
   },
   "expectedLearning": [
     "Can an author supply one mathematical change for several views and show where individual symbols came from without a second hand-tuned animation?"

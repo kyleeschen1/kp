@@ -176,3 +176,55 @@ Build chunk composition can change shared JS and CSS size.
 ## Static reference comparison
 
 [All twelve rows in display and inline styles](2026-12-24-math-layout-extents.md) give baseline placement, absolute extents and signed differences from KaTeX and MathJax. Start at the nested radicals, where equal widths hide different clearance.
+
+## Two flat renderers and a camera
+
+[Open at the moving copy](http://127.0.0.1:8217/experiments/math-layout/night.html?view=two-paints&at=910).
+Compare the two boxes with the guides on, then off. Open the camera and
+use Turn, Split and Edge on. The second factor covers the first at the
+last angle. Try selecting the first factor in either flat panel.
+
+- The two panels consume one serialized [case 01](../../../src/experiments/math-layout/slot-motion.ts)
+  and the same 15 [sampled poses](../../../src/experiments/math-layout/night/paint-sample.ts).
+  The [SVG painter](../../../src/experiments/math-layout/slot-player.ts)
+  updates glyph transforms and stretches the rule. The
+  [HTML painter](../../../src/experiments/math-layout/night/paint-flat.ts)
+  uses one absolutely placed span per mark and a zero-width baseline
+  strut per glyph. Both still use KaTeX fonts. The click centers use the
+  advance between a and its opening fence, specific to this specimen.
+- The optional [WebGL 2 panel](../../../src/experiments/math-layout/night/paint-webgl.ts)
+  draws just the bar and two spheres with Three. HTML draws the upright
+  letters. KP's camera and batch projection map the same points. A covered
+  center no longer offers a button. This is a bounded occlusion check for
+  those markers. There is no WebGL equation renderer in the experiment.
+
+Run `npm run visual:math-layout -- --grep "one prepared sample|projected labels meet|unavailable camera|closing while camera"`.
+The [probe](../../../tests/math-layout-paints.browser.spec.ts) used Chromium
+149.0.7827.55 at device scale 1. Flat poses were sampled 15 times each
+at 1260 and 375 px including jumps, reversal and return. WebGL actually
+rendered into a 960 × 480 drawing buffer. The development route supplied
+the readings. A separate built-page check disabled WebGL 2.
+
+| Compared quantities | Maximum observed distance, CSS px |
+| --- | ---: |
+| HTML strut baseline vs SVG first character baseline | 0.01194 |
+| Two-dimensional glyph origins | 0.01782 |
+| Rule position, width or height | 0.01435 |
+| Flat hit center vs corresponding flat hit center | 0.00004 |
+| WebGL marker centroid vs HTML label center, at 910 | 0.04556 |
+| WebGL marker centroid vs HTML label center, at 1000 | 0.02468 |
+
+Numbers round upward. No sampled visible text box crossed a flat panel's
+clipping boundary. Coordinate agreement does not imply identical
+rasterization, contrast or selection quality. The camera probe compared
+22 visible labels with color-separated pixel centroids at three angles
+and both widths. The two covered readings had zero rear-marker pixels and
+no exposed rear button. A [separate test](../../../tests/math-layout-paints.test.ts)
+compares projection math with the Three camera at all 1,001 slider
+positions and all three angles. The angles are discrete choices.
+
+After close, context loss, document hiding, a cached page departure and
+final disposal, the pool returned to zero active leases. Delaying the
+module and closing it before arrival left zero leases or canvases. The unavailable
+case kept both flat views interactive. This comparison measures registration.
+GPU throughput and support across browsers remain open questions.

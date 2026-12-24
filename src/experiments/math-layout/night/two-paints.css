@@ -1,0 +1,29 @@
+.paints figure { text-align:center; }
+.paints .paint-host { container-type:inline-size; margin-top:8px; padding-block:12px; overflow:hidden; }
+.paints .paint-plane { font-size:min(48px,12cqw); position:relative; margin:auto; text-align:left; }
+.paints .paint-plane svg { display:block; overflow:visible; max-width:none; pointer-events:none; }
+.paints .paint-baseline { position:absolute; left:0; width:100%; height:0; }
+.paints:not(.quiet) .paint-baseline::before { content:""; position:absolute; left:-.4em; right:-.4em;
+  border-top:1px dashed var(--rule); }
+.paints .html-glyph,.paints .html-rule { position:absolute; left:0; white-space:nowrap; pointer-events:none; }
+.paints .html-glyph { top:-2em; font-weight:400; line-height:1; transform-origin:0 2em; }
+.paints .html-glyph i { display:inline-block; width:0; height:2em; vertical-align:baseline; }
+.paints .html-rule { background:currentColor; transform-origin:left center; }
+.paints [data-role=factor],.paints [data-role=copy] { color:var(--accent); fill:var(--accent); }
+.paints .paint-hit { position:absolute; z-index:1; left:0; top:0; font:inherit; width:.8em; height:.85em;
+  border-radius:5px; padding:0; background:transparent; border:1px dashed var(--teal); }
+.paints .paint-hit[aria-pressed=true] { border:2px solid var(--accent); background:transparent; }
+.paints .paint-hit:hover { border-color:var(--focus); background:transparent; }
+.paints.quiet .paint-hit { border:0; }
+.paints .paint-key { text-align:center; font-size:14px; color:var(--muted); }
+.paints #mark { justify-content:space-between; font-size:14px; }
+.paints #pick { color:var(--accent); }
+.paints .camera .controls { margin-top:14px; }
+.paints .camera-note,.paints .legend { margin-top:12px; }
+.paints .world { container-type:inline-size; position:relative; max-width:480px; margin:12px auto; background:var(--paper); border-radius:10px; }
+.paints canvas { display:block; width:100%; height:auto; }
+.paints .world button { position:absolute; transform:translate(-50%,-50%); padding:0;
+  width:7.29cqw; height:7.29cqw; border:0; border-radius:50%; background:transparent; color:white;
+  font:italic 5.5cqw/1 KaTeX_Math; display:grid; place-items:center; }
+.paints .world button[aria-pressed=true] { outline:2px solid var(--ink); outline-offset:3px; }
+.paints .world button:focus-visible { outline:3px solid var(--focus); }
