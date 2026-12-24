@@ -210,7 +210,8 @@
     {
       "id": "noise",
       "title": "Measure the effect of shared error on an average",
-      "status": "planned"
+      "summary": "In night.html?view=noise compare 1, 10, 100 and 10,000. Flip the illustrated common offset without changing the variance curve. Inspect the gap at the limit and the scope notes for other settings.",
+      "status": "complete"
     },
     {
       "id": "heap",

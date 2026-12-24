@@ -91,6 +91,9 @@ const studies: readonly Study[] = [
   { id: "residuals", group: "Statistics · Least squares", title: "Must the residuals sum to zero?",
     question: "Compare three ordinary least-squares fits. Change one observation, then try a different design without the worked examples.",
     open: () => import("./residuals.ts") },
+  { id: "noise", group: "Statistics · Shared error", title: "Can enough readings remove the error?",
+    question: "Increase the count from one to ten thousand. Watch the variance approach its limit, then switch the common shift in one batch.",
+    open: () => import("./noise.ts") },
 ];
 
 const root = document.querySelector<HTMLElement>("#study")!;

@@ -1,0 +1,17 @@
+.noise p,.noise .controls { margin-top:10px; }
+.noise>.math { font-size:28px; margin-top:0; }
+.noise svg { display:block; width:100%; font-size:16px; }
+.noise .shifts { max-width:400px; margin:16px auto; font-size:14px; }
+.noise table { width:100%; border-collapse:collapse; font-size:15px; text-align:right; margin-top:12px; }
+.noise th,.noise td { padding:5px; border-bottom:1px solid var(--rule); }
+.noise tr.selected { background:var(--tint); }
+.noise table button { padding:4px 8px; font-weight:550; }
+.noise td:nth-child(2) { color:var(--accent); font-weight:650; }
+.noise #current { margin-top:12px; color:var(--teal); font-weight:600; white-space:pre-wrap; }
+@media(max-width:530px) {
+  .noise table,.noise table button { font-size:13px; }
+  .noise table button { padding:4px; }
+  .noise th,.noise td { padding:5px 2px; }
+  .noise .average-chart { font-size:20px; }
+  .noise .shifts { font-size:16px; }
+}
