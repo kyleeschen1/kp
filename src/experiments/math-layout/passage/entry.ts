@@ -47,6 +47,7 @@ root.style.setProperty("--envelope",String(plan.rise+plan.depth+2*plan.excursion
 root.style.setProperty("--excursion",String(plan.excursion));
 root.style.setProperty("--box-width",String(plan.width));
 let last:Position|undefined;
+let requested:Position|undefined;
 let suspended=false;
 
 function measure(){
@@ -58,6 +59,7 @@ function measure(){
   // A second invalidation may arrive before the coordinator paints.
   if(!suspended&&last)last=paper.reflow(geometry,next,last);
   geometry=next;
+  requested=undefined;
   const {centers,top,spans}=geometry;
   const radius=spans[0]!.fixed?.radius;
   if(radius)root.style.setProperty("--line-height",2*radius+"px");
@@ -137,6 +139,10 @@ const coordinator=new KpTutorialPageScrollCoordinator(window,measure,projection=
   if(active&&!suspended&&!nav.drag.active()){
     if(projection.scrollChanged&&!paper.owns())nav.pause();
     const at=paper.read(geometry,{move:Number(active.id),travel:active.travel});
+    // Programmatic scrolling echoes the exact pose already drawn by show.
+    // A new native pixel or a reflow takes ownership immediately.
+    if(at===requested)return;
+    requested=undefined;
     paint(at);
   }
 });
@@ -145,6 +151,7 @@ const coordinator=new KpTutorialPageScrollCoordinator(window,measure,projection=
 const invalidate=()=>coordinator.invalidateGeometry();
 function show(at:Position,manual=false){
   paper.put(geometry,at,manual);
+  requested=at;
   paint(at);
 }
 const nav=controls({root,rail,records,passages,geometry:()=>geometry,current:()=>last??{move:0,travel:0},show,invalidate});

@@ -505,3 +505,57 @@ a paint adjustment and can be changed without moving a line break.
 The scoped browser check reads the fonts Chromium actually used and
 varies the grade while checking layout. Rail behavior, timing and
 scroll distance remain separate review questions.
+
+## Simplicity and performance
+
+The first loop established the type family, grade and graph treatment.
+The next question is how close the reader can feel to ordinary text while
+keeping the same live mathematics.
+
+**Loop 2 · Simplicity and performance (approved).** Use only
+[One input, two places](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails)
+in the passage reader. Keep the KP Equation SVG, `orders.fg.proof`,
+semantic timing, alternate editions, gestures, URL restoration and print.
+First measure native scrolling, jumps, reverse travel, frame and layout
+work, and compare short and long documents. Bound steady scroll work and
+diagnose uneven progress. Keep that checkpoint independently reversible.
+Then try a single reading size, 1.15em display math and 1.25em headings,
+one spacing unit and controls on demand. Leave the rail and illustration
+behind the prose with soft local occlusion. Compare the cost with and
+without occlusion. Review on a phone and desktop before generalizing.
+Can the reader follow the moving symbol, read the crossing line immediately
+and recover the same instant by link? Leave blur, shadows and 3D lift aside.
+
+**Loop 3 · Rail semantics and mathematical computation (proposed).**
+Distinguish static reading, explanation of an unchanged object and a
+transformation. Reserve long travel for motion. Keep stage ownership
+through the transitions. Try computing a rotation from the displayed
+matrix and deriving the equation, graph and table from the same state.
+
+**Loop 4 · Intuitions in Trigonometry (proposed).** Build a substantial
+lesson around one persistent circle. Connect turns, radians, projections,
+identities, limits and complex numbers. Show why multiplying by `i` and
+applying the quarter-turn matrix give the same point. Reuse those objects
+for an interactive reference table and deep links into the explanation.
+
+### Scroll evidence
+
+Run `npm run visual:math-layout:shared -- --grep 'reader performance'`
+with the shared Vite server. Chromium at 390 × 844 sampled 48 frame
+callbacks including one-pixel native scrolling and reversal. At the
+original defaults the largest single step was 2.22% of a move. With
+extra travel under just the two transformations it was 0.67% in one
+run. The exact first sample varies with rounding from a fractional URL
+position. The tradeoff is more space between instructions. Playback
+wrote the article position 78 times before and 48 times after. Skipping
+redundant pause updates also cut the native layout count from 94 to 47.
+The median frame stayed near 16.7 ms. This tests a 60 Hz browser and
+does not measure high refresh hardware, real touch inertia or GPU time.
+
+Six distant jumps in synthetic documents with 10 and 1,000 real section
+anchors reached the intended passages. The page adapter built an ID index
+on every frame even with cached geometry. Average ID reads went from
+12.8 and 1,002.8 to 2.8 for both. The coordinator projects at most five
+blocks and retains up to three nearby IDs. Initial geometry and full
+invalidation still scale with the number of anchors. This is evidence
+about the coordinator, not a thousand live illustrations.

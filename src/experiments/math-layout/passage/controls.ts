@@ -129,6 +129,7 @@ export function controls(reader:Reader){
   }
   bind();
   function pause(){
+    if(clock.getStatus()!=="playing")return;
     clock.pause();
     project();
   }

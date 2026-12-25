@@ -66,12 +66,25 @@ export function projectKpTutorialPageScrollFrame<
   >[];
   readonly projection: KpTutorialCoordinatedScrollProjection<RegistrationId>;
 }): KpTutorialPageScrollProjection<RegistrationId, PassageId, BlockId> {
-  const registrationsById = new Map(input.registrations.map(
+  return projectIndexedFrame(indexRegistrations(input.registrations), input);
+}
+
+function indexRegistrations<R extends KpTutorialPageScrollBlockRegistration>(
+  registrations: readonly R[]
+): ReadonlyMap<R["id"], R> {
+  const registrationsById = new Map(registrations.map(
     (registration) => [registration.id, registration] as const
   ));
-  if (registrationsById.size !== input.registrations.length) {
+  if (registrationsById.size !== registrations.length) {
     throw new Error("Tutorial page scroll registration ids must be unique.");
   }
+  return registrationsById;
+}
+
+function projectIndexedFrame<I extends string, P extends string, B extends string>(
+  registrationsById: ReadonlyMap<I, KpTutorialPageScrollBlockRegistration<I, P, B>>,
+  input: { readonly projection: KpTutorialCoordinatedScrollProjection<I> }
+): KpTutorialPageScrollProjection<I, P, B> {
   const blocks = Object.freeze(input.projection.blocks.map((block) => {
     const registration = registrationsById.get(block.id);
     if (registration === undefined) {
@@ -143,11 +156,11 @@ export class KpTutorialPageScrollCoordinator<
     projection: KpTutorialPageScrollProjection<RegistrationId, PassageId, BlockId>
   ) => void;
   private readonly coordinator: KpTutorialScrollCoordinator<RegistrationId>;
-  private registrationSnapshot: readonly KpTutorialPageScrollBlockRegistration<
+  private registrationSnapshot: ReadonlyMap<RegistrationId, KpTutorialPageScrollBlockRegistration<
     RegistrationId,
     PassageId,
     BlockId
-  >[] | undefined;
+  >> | undefined;
 
   constructor(
     view: Window,
@@ -165,7 +178,7 @@ export class KpTutorialPageScrollCoordinator<
     this.onProjection = onProjection;
     this.coordinator = new KpTutorialScrollCoordinator(
       view,
-      () => this.currentRegistrations().map((registration) => ({
+      () => Array.from(this.currentRegistrations().values(), (registration) => ({
         id: registration.id,
         anchor: registration.anchor,
         corridor: registration.corridor,
@@ -210,24 +223,12 @@ export class KpTutorialPageScrollCoordinator<
   private readonly handleProjection = (
     projection: KpTutorialCoordinatedScrollProjection<RegistrationId>
   ): void => {
-    this.onProjection(projectKpTutorialPageScrollFrame({
-      registrations: this.currentRegistrations(),
-      projection
-    }));
+    this.onProjection(projectIndexedFrame(this.currentRegistrations(), { projection }));
   };
 
-  private currentRegistrations(): readonly KpTutorialPageScrollBlockRegistration<
-    RegistrationId,
-    PassageId,
-    BlockId
-  >[] {
-    if (this.registrationSnapshot !== undefined) return this.registrationSnapshot;
-    const registrations = this.registrations();
-    const ids = new Set(registrations.map(({ id }) => id));
-    if (ids.size !== registrations.length) {
-      throw new Error("Tutorial page scroll registration ids must be unique.");
-    }
-    this.registrationSnapshot = Object.freeze([...registrations]);
-    return this.registrationSnapshot;
+  private currentRegistrations() {
+    // Rebuild with the geometry. Projecting a small cue window must not
+    // enumerate every passage again on each scroll frame.
+    return this.registrationSnapshot ??= indexRegistrations(this.registrations());
   }
 }

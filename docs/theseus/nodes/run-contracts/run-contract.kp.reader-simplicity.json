@@ -1,0 +1,53 @@
+{
+  "id": "run-contract.kp.reader-simplicity",
+  "kind": "run-contract",
+  "title": "Simplicity and performance",
+  "status": "ready",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.reader-simplicity.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md",
+      "summary": "Loop 2 approved for one article and shared scroll costs"
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run test:tutorial-motion-page-scale",
+    "npm run visual:math-layout:shared -- --grep 'reader performance|enclosing layout studio'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "One composition article, shared scroll invalidation and lookup repair, scoped measurements and tests"
+  ],
+  "disallowedWork": [
+    "No other readers restyled, pedagogical retiming, other loops or promotion"
+  ],
+  "goal": "Bound scroll work and test quiet reading on the enclosing rail",
+  "target": "task.kp.reader-simplicity",
+  "runMode": "run",
+  "maxSlices": 2,
+  "commitCadence": "One verified checkpoint per slice",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "One article ready for human judgment, user pause, genuine blocker or session limit"
+  ],
+  "slices": [
+    {
+      "id": "scroll",
+      "title": "Measure and bound scrolling",
+      "summary": "Measured scale and frame work, repaired full scans and duplicate writes, extended transformation travel",
+      "status": "complete"
+    },
+    {
+      "id": "reading",
+      "title": "Quiet reader and occlusion",
+      "status": "planned"
+    }
+  ]
+}

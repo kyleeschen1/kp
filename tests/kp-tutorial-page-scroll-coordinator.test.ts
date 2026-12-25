@@ -114,9 +114,10 @@ test("twelve passages share one listener, one pending frame, and cached geometry
       listeners.get(type)?.delete(listener);
     }
   } as unknown as Window;
+  let idReads = 0;
   const registrations = kpTutorialTwelvePassagePageFixture.passages.map(
     (passage) => ({
-      id: `registration.${passage.id}`,
+      get id() { idReads++; return `registration.${passage.id}`; },
       passageId: passage.id,
       blockId: "primary",
       anchor: {
@@ -166,12 +167,14 @@ test("twelve passages share one listener, one pending frame, and cached geometry
   );
   assert.equal(layoutReads, 12);
 
+  idReads = 0;
   scrollY = 720;
   dispatch(listeners, "scroll");
   dispatch(listeners, "scroll");
   assert.equal(frameCallbacks.size, 1);
   runNextFrame(frameCallbacks);
   assert.equal(projections.length, 2);
+  assert.ok(idReads <= 3, "only near-viewport IDs may be read on steady scroll");
   assert.equal(layoutReads, 12);
   assert.deepEqual(coordinator.snapshotMetrics(), {
     scrollEvents: 2,
@@ -186,6 +189,11 @@ test("twelve passages share one listener, one pending frame, and cached geometry
     longestExecutionMs: 0
   });
 
+  registrations.splice(0, registrations.length, ...registrations.map(row => ({ ...row, blockId: "revised" })));
+  coordinator.invalidateGeometry();
+  runNextFrame(frameCallbacks);
+  assert.equal(projections.at(-1)?.activeBlockId, "revised");
+  assert.equal(layoutReads, 24);
   coordinator.disconnect();
   assert.equal(listeners.get("scroll")?.size, 0);
   assert.equal(listeners.get("resize")?.size, 0);

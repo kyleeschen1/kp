@@ -1,0 +1,95 @@
+{
+  "id": "task.kp.reader-simplicity",
+  "kind": "task",
+  "title": "Measure and simplify One input, two places",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.reader-appearance"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run test:tutorial-motion-page-scale",
+    "npm run visual:math-layout:shared -- --grep 'reader performance|enclosing layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "scroll",
+      "checkedAt": "2026-12-25T09:48:41.457Z",
+      "notes": "Shared coordinator and lab typecheck"
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "scroll",
+      "checkedAt": "2026-12-25T09:48:44.358Z",
+      "notes": "259 passed"
+    },
+    {
+      "command": "npm run test:tutorial-motion-page-scale",
+      "status": "passed",
+      "scope": "scroll",
+      "checkedAt": "2026-12-25T09:48:44.970Z",
+      "notes": "59 passed including an index rebuild after registration replacement"
+    },
+    {
+      "command": "npm run test:discourse-scrolltelling",
+      "status": "passed",
+      "scope": "scroll",
+      "checkedAt": "2026-12-25T09:48:45.636Z",
+      "notes": "17 passed"
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'reader performance|enclosing layout studio'",
+      "status": "passed",
+      "scope": "scroll",
+      "checkedAt": "2026-12-25T09:48:54.851Z",
+      "notes": "8 passed including 1000 anchors, playback, native reversal and paint traces"
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "scroll",
+      "checkedAt": "2026-12-25T09:48:55.530Z",
+      "notes": "Valid project graph"
+    }
+  ],
+  "progress": {
+    "state": "partial",
+    "summary": "Bounded ID lookup, native travel resolution and one position write per playback sample. Reading treatment next."
+  },
+  "expectedLearning": [
+    "Can the same derivation read like ordinary prose and remain responsive at scale?"
+  ],
+  "allowedWork": [
+    "One composition article, shared scroll invalidation and lookup repair, scoped measurements and tests"
+  ],
+  "disallowedWork": [
+    "No other readers restyled, pedagogical retiming, other loops or promotion"
+  ],
+  "criteria": [
+    {
+      "id": "bounded",
+      "weight": "high"
+    },
+    {
+      "id": "readable",
+      "weight": "high"
+    }
+  ]
+}

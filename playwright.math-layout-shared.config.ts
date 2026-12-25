@@ -5,7 +5,7 @@ import base from "./playwright.math-layout.config.ts";
 // fresh server here would discard stale transform and resolution errors.
 export default defineConfig({
   testDir:"./tests",
-  testMatch:"math-layout-passage.browser.spec.ts",
+  testMatch:["math-layout-passage.browser.spec.ts","math-layout-reader-performance.browser.spec.ts"],
   grep:/layout studio/,
   outputDir:"tmp/codex/math-layout-shared",
   use:{...base.use,baseURL:"http://127.0.0.1:8217"}

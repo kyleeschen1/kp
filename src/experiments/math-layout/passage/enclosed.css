@@ -23,6 +23,9 @@
     --idle-rail:var(--rule);
     --live-rail:color-mix(in srgb,var(--t-thread) calc(1% * var(--t-railInk)),var(--idle-rail));
     --active-math:var(--t-voice);
+    /* Give each actual transformation enough native scroll pixels.
+       The instruction and the standing equation keep their own sizes. */
+    & [data-move] .travel {height:calc((9 + var(--t-above)) * var(--space) * 1em)}
     & .energy-derivation-rail {display:block;z-index:1}
     & .energy-derivation-rail > i {
       box-shadow:none;
