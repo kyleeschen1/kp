@@ -687,3 +687,27 @@ produced 47 distinct proof positions. The median frame interval was
 momentum still need human judgment. The touch check caught a covered
 equation accepting a tap beside the live ink. Both the covered wrapper
 and SVG now leave that gesture to the page.
+
+## Loop 3 · One turn, two descriptions
+
+Approved after the Hybrid review. A returning toolbar interrupts reading.
+First isolate tool visibility on the enclosing composition page. Inspect
+idle load, incidental interaction and deliberate access without changing
+`orders.fg.proof` or the KP Equation stage. Check touch, keyboard and
+static reading, then checkpoint that fix independently.
+
+The next question for readers is whether a single point can make a matrix
+and complex multiplication feel like the same operation. Use one local
+`rotation.html` exemplar on the math-layout host. Let a typed rotation
+act on a vector and project KP Equation notation, one retained SVG plot,
+numerical values and the complex product. Try read, introduce, explain,
+transform and compare passages. Give motion extra space and keep ordinary
+reading short. Preserve native scrolling, direct inspection, accessible
+static text, reverse and linked positions. Check algebra, seek equivalence,
+phone and desktop geometry and the built page before a second checkpoint.
+
+One interactive pass, two bounded changes with time reserved for verification
+and backup. Estimate tens of minutes with a one-hour ceiling. Allow local
+repairs to those paths. Stop at a working comparison for human judgment of
+attention and pacing, an external blocker or a pause. No shared framework,
+catalogue changes, full trig chapter or library extraction.

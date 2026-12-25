@@ -1,0 +1,46 @@
+{
+  "id": "run-contract.kp.rotation-reader",
+  "kind": "run-contract",
+  "title": "Loop 3 • Rotation reader",
+  "status": "superseded",
+  "summary": "Correct creation metadata only in run-contract.kp.rotation-reader-v1. Identical approved work and order, with required cadence and gates.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.rotation-reader.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md",
+      "summary": "Approved Loop 3 and reading control repair"
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'rotation layout studio|enclosing layout studio|hybrid layout studio'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Enclosing toolbar and one rotation lesson with scoped verification"
+  ],
+  "disallowedWork": [
+    "No global rollout, chapter or shared library"
+  ],
+  "goal": "Quiet reading and one computable rotation across five passages",
+  "target": "task.kp.rotation-reader",
+  "slices": [
+    {
+      "id": "tools",
+      "title": "Keep reading tools under reader control",
+      "summary": "Trace and guard enclosed reader visibility.",
+      "status": "in-progress"
+    },
+    {
+      "id": "turn",
+      "title": "Show one rotation in several forms",
+      "status": "planned"
+    }
+  ]
+}

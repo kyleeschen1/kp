@@ -290,11 +290,11 @@ export function studio(reader:Reader){
     const target=event.target;
     if(!(target instanceof Element)||target.closest("button,a,input,select,svg,summary"))return;
     if(paper==="rails"){
-      // A drag, a reread and a text selection each own their gesture.
-      if(!root.hasAttribute("data-live")||!window.getSelection()?.isCollapsed||
-          target.closest("nav,#studio,dialog,details,textarea,label,.cue,.energy-derivation-rail,[data-derivation-handle]"))return;
-      if(target.matches("body,#reading,#example,#argument,.travel,[data-state],[data-move]"))hide();
-      else reveal();
+      // Only a touch on empty stage paper is a tool gesture. Reading,
+      // clicking prose or returning focus to the page must leave it alone.
+      if(event instanceof PointerEvent&&event.pointerType==="touch"&&root.hasAttribute("data-live")&&
+          window.getSelection()?.isCollapsed&&root.contains(target)&&
+          target.matches("#argument,.travel,[data-state],[data-move]"))hide();
     }else reveal();
   });
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-freeze]"))b.onclick=()=>{

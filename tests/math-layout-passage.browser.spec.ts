@@ -1106,11 +1106,33 @@ test("enclosing layout studio opens directly on the foreground sentence",async({
   }
 });
 
+test("enclosing layout studio keeps tools hidden through idle reading, text clicks and scrolling",async({page})=>{
+  await page.goto(url+"?stage=rails");
+  const nav=page.locator("#reading nav");
+  await expect(page.locator("#argument")).toHaveAttribute("data-live","");
+  await expect(nav).toBeHidden();
+  await page.waitForTimeout(5500);
+  await expect(nav).toBeHidden();
+  await page.locator(".intro").click();
+  await expect(nav).toBeHidden();
+  await page.locator("#argument").click({position:{x:6,y:7}});
+  await page.mouse.wheel(0,160);
+  await page.keyboard.press("Escape");
+  await expect(nav).toBeHidden();
+  await page.keyboard.press("h");
+  await expect(nav).toBeVisible();
+  await page.keyboard.press("h");
+  await expect(nav).toBeHidden();
+});
+
 test("enclosing layout studio leaves gestures and the selected instant intact on touch",async({browser})=>{
   const page=await browser.newPage({hasTouch:true,viewport:{width:375,height:815}});
   try{
-    await page.goto(url+"?stage=rails&at=.6#replace");
+    await page.goto(url+"?stage=rails");
     const root=page.locator("#argument"),tools=page.locator("#reading nav");
+    await page.locator(".intro").tap();
+    await expect(tools).toBeHidden();
+    await page.goto(url+"?stage=rails&at=.6#replace");
     await expect(root).toHaveAttribute("data-at","0.3");
     await page.evaluate(()=>document.fonts.ready);
     const cue=root.locator("#replace .cue");

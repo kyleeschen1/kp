@@ -1,0 +1,73 @@
+{
+  "id": "task.kp.rotation-reader",
+  "kind": "task",
+  "title": "Teach one rotation through one persistent point",
+  "status": "ready",
+  "domain": "kp",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.hybrid-reader"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'rotation layout studio|enclosing layout studio|hybrid layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "tools",
+      "checkedAt": "2026-12-25T10:36:49.149Z",
+      "notes": "Passed"
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "tools",
+      "checkedAt": "2026-12-25T10:36:50.022Z",
+      "notes": "265 passed"
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'rotation layout studio|enclosing layout studio|hybrid layout studio'",
+      "status": "passed",
+      "scope": "tools",
+      "checkedAt": "2026-12-25T10:36:50.630Z",
+      "notes": "11 passed. Idle alone did not reproduce. A prose click exposed the header before the fix. Verified quiet prose clicks and explicit touch toggle."
+    }
+  ],
+  "progress": {
+    "state": "partial",
+    "summary": "Composition header remains quiet in idle and click tests. Rotation still pending."
+  },
+  "expectedLearning": [
+    "Can prose and a shared mathematical state explain the quarter turn together?"
+  ],
+  "allowedWork": [
+    "Enclosing toolbar and one rotation lesson with scoped verification"
+  ],
+  "disallowedWork": [
+    "No global rollout, chapter or shared library"
+  ],
+  "criteria": [
+    {
+      "id": "stable",
+      "weight": "high"
+    },
+    {
+      "id": "rotation",
+      "weight": "high"
+    }
+  ]
+}
