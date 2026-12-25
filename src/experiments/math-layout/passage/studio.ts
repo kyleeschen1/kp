@@ -32,10 +32,10 @@ function panel(){
         <option value="selective">Selective lift</option><option value="whole">Whole lift</option>
         <option value="above">Always above</option><option value="behind">Always behind</option>
       </select></label>
-      <label>Reading size<select id="reading-size"><option>Compact · 20</option><option>Balanced · 24</option><option>Reading · 28</option><option>Large · 32</option><option disabled>Custom</option></select></label>
+      <label>Reading size<select id="reading-size"><option>Standard · 20</option><option>Balanced · 24</option><option>Reading · 28</option><option>Large · 32</option><option disabled>Custom</option></select></label>
     </div>
     <div class="depth-options">
-      <label>Math ink<select id="math-tone"><option>Parchment gold</option><option>Apricot</option><option>Rose</option><option>Lavender</option><option>Ivory</option><option>Ice blue</option><option disabled>Custom</option></select></label>
+      <label>Math ink<select id="math-tone"><option>Parchment</option><option>Soft apricot</option><option>Pale rose</option><option>Dusty lavender</option><option>Ivory</option><option>Ice blue</option><option>Cornflower</option><option disabled>Custom</option></select></label>
     </div>
     <div class="lighting-options">
       <label>Background<select id="paper"><option value="dark">Dark manuscript</option><option value="light">Luminous paper</option></select></label>
@@ -115,7 +115,7 @@ export function studio(reader:Reader){
     else url.searchParams.delete("layout");
   };
   const tone=host.querySelector<HTMLSelectElement>("#math-tone")!;
-  const inks=["#e9c58c","#ffc09e","#eba9b9","#c6b5f2","#e3d6b6","#a6ceff"];
+  const inks=["#eacb99","#f2b795","#e7afba","#c5b4ec","#e3d6b6","#a6ceff","#91aeff"];
   tone.onchange=()=>update({math:inks[tone.selectedIndex]});
   const update=(change:object,refresh=true)=>{
     values=settings(JSON.stringify({...values,...change}),quiet,paper);
@@ -133,9 +133,10 @@ export function studio(reader:Reader){
     host.toggleAttribute("data-lit",!!paper);
     host.toggleAttribute("data-fixed",paper==="desk"||paper==="line");
     host.toggleAttribute("data-line",paper==="line");
-    host.querySelector('label[for="t-land"]')!.textContent=paper==="line"?"After clearance":"Landing";
+    host.querySelector('label[for="t-land"]')!.textContent=paper==="line"?"Study result":"Landing";
+    host.querySelector('label[for="t-indent"]')!.textContent=paper==="line"?"Gap after rail":"Stage indent";
     tone.selectedIndex=inks.includes(values.math)?inks.indexOf(values.math):inks.length;
-    const labels=paper==="line"?["Read","Contact","Halfway","Clear"]:paper==="desk"?["Read","Crossing","Transform","Result"]:["Departure","Crossing","Transform","Landing"];
+    const labels=paper==="line"?["Read","Start","Halfway","Result"]:paper==="desk"?["Read","Crossing","Transform","Result"]:["Departure","Crossing","Transform","Landing"];
     host.querySelectorAll("[data-freeze]").forEach((b,i)=>b.textContent=labels[i]!);
     if(paper)root.dataset["paper"]=paper==="light"?"light":"dark";
     else delete root.dataset["paper"];
@@ -230,7 +231,7 @@ export function studio(reader:Reader){
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-freeze]"))b.onclick=()=>{
     pause();
     const {move}=reader.current(),s=reader.geometry().spans[move]!;
-    const stops=s.fixed?.radius?[s.enter,s.begin,(s.begin+s.finish)/2,s.finish]:s.fixed?
+    const stops=s.fixed?.radius?[s.fixed.steps==="actions"? .15 : s.enter,s.begin,(s.begin+s.finish)/2,s.finish]:s.fixed?
       [s.enter,((s.fixed.top+s.fixed.bottom)/2-s.start)/s.length,movingAt(s,.56),1]:
       [quiet?s.enter+(s.begin-s.enter)*.2:Math.min(.55*Math.max(1,values.departure*s.em),.55*s.lead)/s.length,
         (s.enter+s.begin)/2,movingAt(s,.56),paper?movingAt(s,.94):(s.finish+s.midpoint)/2];

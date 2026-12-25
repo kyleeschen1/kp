@@ -712,7 +712,7 @@ test("fixed line layout studio clocks just the overlap and holds the result in w
   page.on("pageerror",e=>errors.push(e.message));
   for(const width of [1080,375]){
     await page.setViewportSize({width,height:width===375?815:880});
-    await page.goto(url+"?stage=line&at=0#replace");
+    await page.goto(url+"?stage=line&steps=contact&layout="+encodeURIComponent(JSON.stringify({size:28,height:6.2}))+"&at=0#replace");
     await expect(root).toHaveAttribute("data-plane","line");
     await page.evaluate(()=>document.fonts.ready);
     await expect(page.locator("vite-error-overlay")).toHaveCount(0);
@@ -754,7 +754,7 @@ test("fixed line layout studio clocks just the overlap and holds the result in w
     }
     await line.press("End");
     expect((await sample()).at).toBe(1);
-    await page.goto(url+"?stage=line&marker=fill&layout="+encodeURIComponent(JSON.stringify({size:24,padding:.9}))+"&at=.5#square");
+    await page.goto(url+"?stage=line&steps=contact&marker=fill&layout="+encodeURIComponent(JSON.stringify({size:24,padding:.9}))+"&at=.5#square");
     await expect(root).toHaveAttribute("data-at","0.75");
     await expect(line.locator("span")).toHaveCSS("background-image",/linear-gradient/);
     const wrapped=await sample();
@@ -794,7 +794,7 @@ test("fixed line layout studio clocks just the overlap and holds the result in w
 
 test("depth layout studio raises only the two bound inputs and keeps their addresses",async({page},info)=>{
   await page.setViewportSize({width:1100,height:880});
-  await page.goto(url+"?stage=line&at=.64#replace");
+  await page.goto(url+"?stage=line&steps=contact&depth=selective&layout="+encodeURIComponent(JSON.stringify({size:28}))+"&at=.64#replace");
   const root=page.locator("#argument"),work=root.locator(".underlay");
   await expect(root).toHaveAttribute("data-at","0.32");
   await expect(root.locator("#replace .cue")).toHaveCSS("font-size","28px");
@@ -811,7 +811,7 @@ test("depth layout studio raises only the two bound inputs and keeps their addre
     await expect(root).toHaveAttribute("data-at","0.32");
     await page.keyboard.press("Escape");
   }
-  await page.goto(url+"?stage=line&at=.5#square");
+  await page.goto(url+"?stage=line&depth=selective&at=.5#square");
   await expect(root).toHaveAttribute("data-at","0.75");
   await page.locator("#tune").click();
   const depth=page.locator("#depth");
@@ -834,4 +834,65 @@ test("depth layout studio raises only the two bound inputs and keeps their addre
   await root.getByRole("slider").press("End");
   await expect(raised).toHaveCount(0);
   expect(await addresses()).toEqual(original);
+});
+
+test("action layout studio keeps the proof behind expandable steps and preserves the playhead",async({page},info)=>{
+  const errors:string[]=[];
+  page.on("pageerror",error=>errors.push(error.message));
+  for(const width of [1080,375]){
+    await page.setViewportSize({width,height:815});
+    await page.goto(url+"?stage=line&at=0&hold=read.0.55#replace");
+    const root=page.locator("#argument"),stage=root.locator(".underlay"),line=root.getByRole("slider");
+    await expect(root).toHaveAttribute("data-depth","behind");
+    await page.evaluate(()=>document.fonts.ready);
+    const button=root.getByRole("button",{name:"Use twice",exact:true});
+    await expect(button).toHaveCSS("font-size","17.5px");
+    await expect(stage).toHaveCSS("font-size","27px");
+    await expect(stage).toHaveCSS("color",/234.*203.*153|0\.9176/);
+    const edge=()=>stage.locator('path[visibility="visible"]').evaluateAll(nodes=>Math.min(...nodes.map(n=>n.getBoundingClientRect().left)));
+    const start=await edge();
+    expect(start-(await line.locator("span").boundingBox())!.x).toBeCloseTo(20,0);
+    await page.screenshot({path:info.outputPath("actions-read-"+width+".png")});
+    const labelTop=(await button.boundingBox())!.y;
+    await button.click();
+    await expect(root.locator("#replace .action-detail")).toBeVisible();
+    await expect(root.locator("#replace .cue")).toHaveCSS("font-size","20px");
+    await page.screenshot({path:info.outputPath("actions-expanded-"+width+".png")});
+    expect(Math.abs((await button.boundingBox())!.y-labelTop)).toBeLessThan(1.1);
+    await button.click();
+    await line.press("ArrowRight");
+    await expect(root).toHaveAttribute("data-at","0");
+    await line.press("ArrowRight");
+    await expect(root).toHaveAttribute("data-at","0.5");
+    expect(Math.abs(await edge()-start)).toBeLessThan(1);
+    await page.screenshot({path:info.outputPath("actions-result-"+width+".png")});
+    await page.goto(url+"?stage=line&at=.6#square");
+    await expect(root).toHaveAttribute("data-at","0.8");
+    await expect(stage.locator(".flight")).toHaveCount(0);
+    await page.screenshot({path:info.outputPath("actions-transform-"+width+".png")});
+    await root.locator("#square .action").click();
+    await expect(root.locator("#why")).toBeVisible();
+    await page.locator("#options summary").click();
+    await expect(page.locator("#permalink")).toHaveAttribute("href",/steps=square/);
+    const saved=await page.locator("#permalink").getAttribute("href");
+    for(const mode of ["continuous","explained","actions"]){
+      await page.locator("#steps").selectOption(mode);
+      await expect(root).toHaveAttribute("data-steps",mode);
+      await expect(page.locator("#permalink")).toHaveAttribute("href",new RegExp("steps="+mode));
+      await expect(root).toHaveAttribute("data-at","0.8");
+      await expect(root.locator(".action:visible")).toHaveCount(mode==="continuous"?0:2);
+      await expect(root.locator(".action-detail:visible")).toHaveCount(mode==="explained"?2:0);
+    }
+    await page.locator("#options summary").click();
+    await line.press("End");
+    await expect(root).toHaveAttribute("data-at","1");
+    expect(Math.abs(await edge()-start)).toBeLessThan(1);
+    await page.goto(saved!);
+    await expect(root.locator("#why")).toBeVisible();
+    await expect(root).toHaveAttribute("data-at","0.8");
+    await page.locator("#reverse").click();
+    await expect.poll(async()=>Number(await root.getAttribute("data-at"))).toBeLessThan(.78);
+    await page.goto("about:blank");
+  }
+  expect(errors).toEqual([]);
 });

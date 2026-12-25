@@ -8,6 +8,16 @@ export function readingAt(spans:readonly Span[],move:number,travel:number,progre
   const s=spans[move]!;
   if(s.fixed?.radius){
     const edge=Math.max(1,focus*s.em)/s.length;
+    if(s.fixed.steps){
+      const visible=s.fixed.steps==="actions";
+      const crossing=visible?during(travel,0,Math.min(.18,edge*2/(1+anticipation)))*(1-during(travel,s.finish,1)):0;
+      // Give the words the first fifth. Transfer attention back to the
+      // two bound inputs as the instruction clears the baseline.
+      const prepared=during(travel,.2,s.begin);
+      const text=crossing*(1-.2*prepared-.28*during(travel,s.begin,s.finish));
+      return {passages:spans.map((_,i)=>i===move?{rail:crossing,text}:{rail:0,text:0}),
+        crossing,notice:crossing*prepared*(1-progress),beside:0,working:true,prose:true};
+    }
     const ready=Math.max(s.begin*.35,s.begin-anticipation*s.em/s.length);
     const enter=during(travel,Math.max(0,ready-edge),ready);
     const exit=during(travel,s.finish,Math.min(1,s.finish+edge));

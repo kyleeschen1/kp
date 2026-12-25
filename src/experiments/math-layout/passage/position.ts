@@ -20,6 +20,14 @@ export function suspendPose(g:Geometry,at:Position,scroll:number,viewport:number
 
 export function onNewPaper(s:Span,next:Span,travel:number){
   const {phase,progress}=stageAt(s,travel);
+  if(next.fixed?.steps==="continuous")return progress;
+  // Expanding an instruction while reading should leave the disclosure
+  // under the pointer. During motion the proof's progress takes priority.
+  if(s.fixed?.steps==="actions"&&next.fixed?.steps==="actions"&&phase==="reading"&&
+      s.fixed.bottom-s.fixed.top!==next.fixed.bottom-next.fixed.top){
+    const offset=s.fixed.top-s.start-s.length*travel;
+    return Math.max(0,Math.min(next.begin,(next.fixed.top-next.start-offset)/next.length));
+  }
   if(phase==="record")return travel===s.origin?next.origin:next.midpoint;
   if(phase==="rest"&&next.crossing!=="quiet"&&next.crossing!=="lit")return travel<s.origin?next.origin:next.midpoint;
   if(phase==="changing")

@@ -7,7 +7,7 @@ export function lineVeils(passages:HTMLElement[]){
       const rows:{left:number;right:number;top:number;bottom:number}[]=[];
       if(!active)return rows;
       const origin=cue.getBoundingClientRect();
-      for(const word of cue.querySelectorAll(".spoken,#why")){
+      for(const word of cue.querySelectorAll(".spoken,#why,.action")){
         for(const r of word.getClientRects()){
           if(!r.width||!r.height)continue;
           const row=rows.at(-1);

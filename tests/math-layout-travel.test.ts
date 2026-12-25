@@ -310,7 +310,7 @@ test("read ahead lights the next instruction before the pointer passes under its
 
 test("each crossing lifts and returns the same inputs on a reversible clock",()=>{
   const tune=settings(null,true,"line");
-  assert.equal(tune.treatment,"selective");
+  assert.equal(tune.treatment,"behind");
   for(const p of [0,.5,1]){
     assert.deepEqual(elevationAt("selective",p),{front:false,lift:0});
     assert.deepEqual(elevationAt("whole",p),{front:false,lift:0});
@@ -374,4 +374,31 @@ test("fixed line progress spans only contact through clearance, even with wrappe
   }
   assert.throws(()=>span(0,180,120,60,400,800,20,0,"lit",20,
     {source:0,target:180},{top:60,bottom:120,railStart:0,railEnd:180,radius:65}),/clear the fixed line/);
+});
+
+test("action reading holds give the operation a clear baseline and keep the settled answer still",()=>{
+  const make=(height:number,steps:"actions"|"continuous")=>{
+    const end=432+height;
+    return span(0,end,108+height,78,400,800,20,0,"lit",78,{source:0,target:end},
+      {top:108,bottom:108+height,railStart:0,railEnd:end,radius:78,steps});
+  };
+  const short=make(32,"actions"),wrapped=make(140,"actions"),unbroken=make(1,"continuous");
+  assert.equal(short.begin,.35);
+  assert.equal(short.finish,.75);
+  assert.equal(unbroken.begin,0);
+  assert.equal(unbroken.finish,1);
+  assert.ok(wrapped.begin*wrapped.length>=wrapped.clear+20);
+  assert.equal(onNewPaper(short,wrapped,.15)*wrapped.length,.15*short.length);
+  for(const s of [short,wrapped,unbroken]){
+    const clock=quietClock([s],settings(null,true,"line"));
+    for(let i=0;i<=100;i++){
+      const travel=i/100,at=stageAt(s,travel);
+      if(travel<=s.begin)assert.equal(at.progress,0);
+      if(travel>=s.finish)assert.equal(at.progress,1);
+      const t=clock.timeOf({move:0,travel});
+      assert.ok(Math.abs(clock.atTime(t).travel-travel)<1e-9);
+      for(const next of [short,wrapped,unbroken])
+        assert.ok(Math.abs(stageAt(next,onNewPaper(s,next,travel)).progress-at.progress)<1e-9);
+    }
+  }
 });

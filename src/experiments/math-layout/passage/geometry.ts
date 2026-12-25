@@ -39,7 +39,9 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
     if(plane==="line"){
       // The three invisible record boxes have the same reserved height,
       // including the split's excursion. Their centers bracket each move.
-      const fixed={top:starts[i]!,bottom:end,railStart:source,railEnd:target,radius:rects[0]!.height/2};
+      const mode=root.dataset["steps"];
+      const steps=mode==="contact"?{}:mode==="continuous"?{steps:"continuous" as const}:{steps:"actions" as const};
+      const fixed={...steps,top:starts[i]!,bottom:end,railStart:source,railEnd:target,radius:rects[0]!.height/2};
       return span(source,target,end,rects[i]!.height/2,band,height,em,0,"lit",below,{source,target},fixed);
     }
     if(plane){

@@ -1,3 +1,4 @@
+import {actionLabels} from "./actions.ts";
 import {button} from "../night/dom.ts";
 import {explainScope} from "./scope.ts";
 import {visits} from "./visits.ts";
@@ -35,6 +36,7 @@ export function outline(root:HTMLElement,nav:Menu,change:()=>void,suspend:(trigg
   why.id="why";
   why.setAttribute("aria-label","Why does the square cover the sum?");
   root.querySelector("#square .cue")!.append(" ",why);
+  actionLabels(root,first,()=>{nav.pause();nav.drag.cancel();if(live())change();});
   const toc=first.querySelector(".topics")!;
   for(const section of article.querySelectorAll<HTMLElement>("[data-topic]")){
     const li=document.createElement("li"),a=document.createElement("a");

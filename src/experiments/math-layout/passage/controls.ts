@@ -76,7 +76,7 @@ export function controls(reader:Reader){
     const at=current();
     writePosition(url,g(),at,passages[at.move]!.id);
     for(const field of menu.querySelectorAll<HTMLSelectElement>("select"))url.searchParams.set(field.id,field.value);
-    if(stage.value!=="line")url.searchParams.delete("marker");
+    if(stage.value!=="line")for(const key of ["marker","steps"])url.searchParams.delete(key);
     tuner.write(url);
     permalink.href=url.href;
   }
@@ -156,10 +156,15 @@ export function controls(reader:Reader){
       if(!k.startsWith("Arrow")&&!k.startsWith("Page"))return;
       if(fine){show(atTime(g(),timeOf(g(),at)+(forward?30:-30)));return;}
       const y=heightOf(g(),at);
+      // Keep exact corridor endpoints when seeking. Round-tripping through
+      // page pixels can leave a vanishingly small copy on the wrong side.
       const lines=k==="ArrowLeft"||k==="ArrowRight"?
-        g().spans.flatMap(s=>s.fixed?.radius?[s.fixed.top-s.fixed.radius,s.fixed.bottom+s.fixed.radius]:[s.start+s.lead,s.start+s.clear]):g().centers;
-      const next=forward?lines.find(c=>c>y+.51):[...lines].reverse().find(c=>c<y-.51);
-      if(next!==undefined)show(atHeight(g(),next));
+        g().spans.flatMap((s,move)=>s.fixed?.radius?
+          [{move,travel:s.begin},{move,travel:s.finish}]:
+          [s.start+s.lead,s.start+s.clear].map(c=>atHeight(g(),c))):
+        g().centers.map((_,i)=>dock(i,g()));
+      const next=forward?lines.find(c=>heightOf(g(),c)>y+.51):lines.reverse().find(c=>heightOf(g(),c)<y-.51);
+      if(next)show(next);
       return;
     }
     if(k==="Home"||k==="End")show(dock(k==="Home"?0:2));

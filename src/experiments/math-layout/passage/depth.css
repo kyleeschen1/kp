@@ -10,7 +10,7 @@
 @media screen {
   #reading:has(#argument[data-live][data-plane="line"]) {
     --line-size:calc(var(--t-size) * 1px);
-    max-width:calc(var(--t-width) * 28px + 2.5rem);
+    max-width:calc(var(--t-width) * 20px + 2.5rem);
   }
   #reading:has(#argument[data-plane="line"][data-face="display"]) {--prose-face:"LM Display"}
   #reading:has(#argument[data-plane="line"][data-face="bright"]) {--prose-face:"CMU Bright"}
@@ -27,13 +27,18 @@
   }
   #reading #argument[data-live][data-plane="line"][data-paper] {
     font-size:var(--line-size);
-    --expression:min(calc(var(--t-formula) * 1px),calc(84cqi / var(--box-width)));
+    --inset:calc(var(--line-size) * var(--t-inset));
+    --start-ink:calc(var(--inset) + max(8px,var(--line-size) * var(--t-indent)));
+    --expression:min(calc(var(--t-formula) * 1px),calc((98cqi - var(--start-ink)) / var(--box-width)));
     --voice:color-mix(in srgb,var(--t-voice) calc(1% * var(--t-voiceLight)),var(--paper));
     --ice:color-mix(in srgb,var(--t-math) 68%,white);
   }
   #reading #argument[data-live][data-plane="line"] .cue {
     --halo:color-mix(in srgb,var(--paper) calc(var(--t-cover) * 1%),transparent);
     text-shadow:0 1px 1px var(--halo),0 -1px 1px var(--halo),1px 0 1px var(--halo),-1px 0 1px var(--halo);
+  }
+  #reading #argument[data-live][data-plane="line"] [data-derivation-handle] span {
+    transform:scaleX(.55);
   }
   /* Knock out the full rail width beneath every instruction. The rest
      of the paragraph remains transparent except for the line feathers. */
@@ -50,6 +55,7 @@
      A retained path lives either below the prose or on one raised surface. */
   #reading #argument[data-live][data-plane="line"] .underlay {
     top:var(--position); transform:none; opacity:1; z-index:auto;
+    --gutter:var(--start-ink);
     --flat-ink:color-mix(in srgb,var(--math) calc(var(--t-base) * 1%),var(--paper));
     color:var(--flat-ink);
   }
@@ -82,5 +88,5 @@
   body:has(#argument[data-live][data-plane="line"][data-playing="true"]) #studio:not(:hover,:focus-within) {opacity:.55}
 }
 @media screen and (max-width:520px) {
-  #reading:has(#argument[data-live][data-plane="line"]) {--line-size:calc(var(--t-size) * 6px / 7)}
+  #reading:has(#argument[data-live][data-plane="line"]) {--line-size:max(min(20px,var(--t-size) * 1px),calc(var(--t-size) * 6px / 7))}
 }
