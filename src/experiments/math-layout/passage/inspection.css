@@ -3,6 +3,8 @@
   #reading #example .statement[tabindex] svg,
   #argument[data-live] .underlay[data-present] svg,
   #reading .inspect figure svg { cursor:help; pointer-events:bounding-box }
+  /* Touch targeting can promote an invisible, focusable wrapper to a tap. */
+  #reading #example .statement[data-covered],
   #reading #example .statement[data-covered] svg { pointer-events:none }
   /* Gaps in the working copy still belong to the text underneath it. */
   #argument[data-live]:is([data-stage="lift"],[data-stage="feather"]) .underlay[data-present] svg { pointer-events:none }

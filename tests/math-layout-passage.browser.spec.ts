@@ -941,7 +941,7 @@ test("enclosing layout studio uses the math family and stable line weights down 
   await cdp.send("CSS.enable");
   for(const [width,theme] of [[390,"Midnight"],[1280,"Paper"]] as const){
     await page.setViewportSize({width,height:844});
-    await page.goto(url+"?stage=rails&theme="+theme+"#check");
+    await page.goto(url+"?stage=rails&scroll=long&theme="+theme+"#check");
     const plots=page.locator("#check .pair-graphs");
     await expect(page.locator("#argument")).toHaveAttribute("data-live","");
     await page.evaluate(()=>document.fonts.ready);
@@ -1081,7 +1081,7 @@ test("enclosing layout studio keeps the same occurrence and reading size across 
 test("enclosing layout studio opens directly on the foreground sentence",async({page},info)=>{
   for(const width of [390,1280]){
     await page.setViewportSize({width,height:844});
-    await page.goto(url+"?stage=rails&at=0&hold=read.0.77#square");
+    await page.goto(url+"?stage=rails&scroll=long&at=0&hold=read.0.77#square");
     // Native fragment scroll and the restored hold can both show the
     // same settled equation. Wait for the reader's post-load seek.
     await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);});
@@ -1115,6 +1115,7 @@ test("enclosing layout studio leaves gestures and the selected instant intact on
     await page.evaluate(()=>document.fonts.ready);
     const cue=root.locator("#replace .cue");
     const top=(await cue.boundingBox())!.y;
+    await expect(root.locator("#twice .statement[data-covered]")).toHaveCSS("pointer-events","none");
     for(const visible of [true,false]){
       await page.touchscreen.tap(340,Math.round(top+90));
       await expect(tools).toBeVisible({visible});
@@ -1178,7 +1179,13 @@ test("enclosing layout studio keeps the working surface while prose and rails pa
     await slider.press("ArrowDown");
     await expect(root).toHaveAttribute("data-at","0.5");
     await page.screenshot({path:info.outputPath("rest-"+width+".png")});
-    await page.evaluate(()=>scrollBy(0,130));
+    await root.evaluate(el=>{
+      const center=(selector:string)=>{
+        const box=el.querySelector(selector)!.getBoundingClientRect();
+        return box.top+box.height/2;
+      };
+      scrollBy(0,center("#square .cue")-center(".underlay svg"));
+    });
     await expect.poll(async()=>Number(await root.getAttribute("data-move-index"))).toBe(1);
     await expect(root).toHaveAttribute("data-at","0.5");
     await page.screenshot({path:info.outputPath("cross-"+width+".png")});

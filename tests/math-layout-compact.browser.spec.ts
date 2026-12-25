@@ -1,6 +1,7 @@
 import {test,expect,type Page} from "@playwright/test";
 
-const article="/experiments/math-layout/passage.html?stage=rails&scroll=";
+const reader="/experiments/math-layout/passage.html?stage=rails";
+const article=reader+"&scroll=";
 const modes=["native","hybrid","resistance"] as const;
 async function settle(page:Page){
   await page.evaluate(async()=>{
@@ -10,6 +11,66 @@ async function settle(page:Page){
 }
 const value=(page:Page)=>page.locator("#argument").evaluate(el=>Number(el.getAttribute("data-at"))*2);
 const move=(page:Page,delta:number)=>page.evaluate(dy=>scrollBy(0,dy),delta);
+
+test("hybrid layout studio keeps the bookmarked move while tuning and restores explicit long rails",async({page},info)=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(reader+"&at=.625#square");
+  const root=page.locator("#argument"),menu=page.locator("#options summary");
+  await expect(root).toHaveAttribute("data-scroll","hybrid");
+  await expect(root).toHaveAttribute("data-at","0.8125");
+  await page.keyboard.press("h");
+  await menu.click();
+  await expect(page.locator("#inertia")).toHaveValue("55");
+  await expect(page.locator("#response")).toHaveValue("adaptive");
+  await expect(page.locator("#timing")).toHaveValue("moves");
+  await page.locator("#hybrid-settings").scrollIntoViewIfNeeded();
+  await page.screenshot({path:info.outputPath("hybrid-settings.png")});
+  const cue=root.locator("#square .cue");
+  const y=(await cue.boundingBox())!.y;
+  for(const [id,option] of [["inertia","85"],["response","fixed"],["timing","uniform"]] as const){
+    await page.locator("#"+id).selectOption(option);
+    await settle(page);
+    await expect(root).toHaveAttribute("data-at","0.8125");
+  }
+  expect(Math.abs((await cue.boundingBox())!.y-y)).toBeGreaterThan(1);
+  const link=async()=>new URL((await page.locator("#permalink").getAttribute("href"))!);
+  const saved=await link();
+  await page.locator("#scroll-mode").selectOption("long");
+  await settle(page);
+  await expect(page.locator("#hybrid-settings")).toBeHidden();
+  const long=await link();
+  expect(long.searchParams.get("scroll")).toBe("long");
+  for(const key of ["response","timing","inertia"])expect(long.searchParams.has(key)).toBe(false);
+  await page.goto("about:blank");
+  await page.goto(long.href);
+  await settle(page);
+  await expect(root).not.toHaveAttribute("data-scroll",/.+/);
+  await expect(root).toHaveAttribute("data-at","0.8125");
+  await page.goto(saved.href);
+  await settle(page);
+  await expect(root).toHaveAttribute("data-at","0.8125");
+  await expect(page.locator("#inertia")).toHaveValue("85");
+  await expect(page.locator("#response")).toHaveValue("fixed");
+  await expect(page.locator("#timing")).toHaveValue("uniform");
+});
+
+test("hybrid layout studio applies no inertia to direct drag even at 120 ms",async({page})=>{
+  await page.goto(reader+"&inertia=120&response=fixed&at=.5#replace");
+  await settle(page);
+  const rail=page.locator('#argument [data-passage="replace"]');
+  const box=(await rail.boundingBox())!,x=box.x+box.width/2,y=box.y+box.height/2;
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(x,y+10);
+  const forward=await value(page);
+  expect(forward).toBeGreaterThan(.5);
+  await page.mouse.move(x,y+5);
+  const reverse=await value(page);
+  expect(reverse).toBeLessThan(forward);
+  await page.mouse.up();
+  await settle(page);
+  expect(await value(page)).toBe(reverse);
+});
 
 test("compact layout studio stops triggered motion during inspection and resumes from the visible pose",async({page})=>{
   await page.setViewportSize({width:390,height:844});
@@ -42,7 +103,7 @@ test("compact layout studio stops triggered motion during inspection and resumes
 
 test("compact layout studio changes clocks at the same instant and reopens a resisted link",async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto(article+"native&at=.625#square");
+  await page.goto(article+"native&timing=uniform&at=.625#square");
   const root=page.locator("#argument");
   await expect(root).toHaveAttribute("data-at","0.8125");
   await page.keyboard.press("h");

@@ -1,5 +1,6 @@
 import {span} from "./corridor.ts";
 import {compactMode,resistance} from "./compact-scroll.ts";
+import {scrollWindows} from "./working.ts";
 
 import {quietClock} from "./quiet-clock.ts";
 import type {Values} from "./tuning.ts";
@@ -43,7 +44,8 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
       // The prose owns the rail below it. The retained stage and the
       // document clock keep running even where neither rail is painted.
       const tail=mode?Math.min(rects[i+1]!.height/2,radius+em):target-end;
-      const fixed={enclosed:true,top:starts[i]!,bottom:end,
+      const scrollWindow=mode==="hybrid"&&root.dataset["timing"]==="moves"?scrollWindows[i]:undefined;
+      const fixed={enclosed:true,top:starts[i]!,bottom:end,...(scrollWindow?{scrollWindow}:{}),
         railStart:ends[i-1]??top,railEnd:starts[i+1]??target+tail};
       return span(source,target,end,rects[i]!.height/2,band,height,em,0,"lit",radius,{source,target},fixed);
     }

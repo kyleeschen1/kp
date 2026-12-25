@@ -1,6 +1,6 @@
 import {orders} from "../course/composition.ts";
 import type {Position} from "./position.ts";
-import {smooth,stageAt,type Span} from "./corridor.ts";
+import {movingAt,smooth,stageAt,type Span} from "./corridor.ts";
 import type {Values} from "./tuning.ts";
 
 // Positions are distances along the same paper used by dragging and
@@ -40,13 +40,18 @@ export function quietClock(spans:readonly Span[],tune:Pick<Values,"restMs"|"prep
     const t=Math.max(0,Math.min(ms,duration));
     const piece=pieces.find(p=>t<p.start+p.ms)??pieces.at(-1)!;
     const {move,a,b,start}=piece;
-    const travel=t===duration?1:a+(b-a)*piece.ease((t-start)/piece.ms);
+    // Extra scroll room changes the paper coordinate only. Play, rewind
+    // and time-based fine steps must retain the original proof clock.
+    const fraction=piece.ease((t-start)/piece.ms);
+    const travel=t===duration?1:piece.operation&&spans[move]!.fixed?.scrollWindow?
+      movingAt(spans[move]!,fraction):a+(b-a)*fraction;
     return {move,travel,progress:stageAt(spans[move]!,travel).progress};
   },timeOf({move,travel}:Position){
     const piece=pieces.find(p=>p.move===move&&travel<=p.b)!;
     if(travel===piece.a)return piece.start;
     if(travel===piece.b)return piece.start+piece.ms;
-    const target=(travel-piece.a)/(piece.b-piece.a);
+    const target=piece.operation&&spans[move]!.fixed?.scrollWindow?
+      stageAt(spans[move]!,travel).progress:(travel-piece.a)/(piece.b-piece.a);
     let lo=0,hi=1;
     for(let n=0;n<40;n++){
       const p=(lo+hi)/2;

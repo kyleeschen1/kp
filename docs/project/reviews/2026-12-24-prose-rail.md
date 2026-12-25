@@ -645,3 +645,45 @@ At the default size, Chromium measured a 136 px middle rail and a 98 px
 terminal rail ending about 30 px below the final equation's center.
 The next heading clears it by 39 px. These are observations at 390 and
 1,280 px widths, not fixed layout targets.
+
+## Hybrid refinement
+
+Hybrid felt best in the compact comparison. Make it the working default
+on the enclosing `passage.html?stage=rails` article. Keep the prior fixed
+55 ms response and uniform travel available for comparison. Let readers
+try 35, 55, 85 or 120 ms, adapt to scroll speed, and spend different parts
+of each move on the split and the two replacements. Test reversal under
+lag and direct, unsmoothed dragging. Preserve native page movement, fast
+skips, exact links, explicit long rails, other treatments, static reading,
+and the authored timing and KP Equation paths in `orders.fg.proof`.
+
+One reversible local trial and one commit including focused type, motion,
+browser and graph checks. Reserve the end of the pass for verification.
+Stop for a reader comparison after this one example. No catalogue roll-out,
+new renderer, or further curriculum work. Does a slow hand feel connected
+to the ink while a coarse wheel tick remains readable?
+
+### Comparison
+
+Open [Hybrid at the split](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&at=.42#replace)
+and [fixed 55 ms at the same split](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&response=fixed&timing=uniform&inertia=55&at=.42#replace).
+Scroll a few pixels, reverse, then drag the rail directly. Repeat at
+[the two replacements](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&at=.565#square).
+Press H and scroll down in Reading to change one setting at a time.
+Use `scroll=long` to revisit the extended layout. Bare `passage.html`
+retains the earlier behind-text example.
+
+The default 55 ms is a base time constant. Fine to coarse input scales
+it from 45% to 130%. A reversal shortens the response to at most 22 ms.
+If the scroll target is still ahead, the ink stops advancing while the
+hand catches up. After 50 ms without further input it can close the gap.
+By move assigns 18% of existing travel to the highlighted event and
+distributes the other 82% uniformly. These are trial values. Direct
+drag bypasses the time filter and play retains the proof's authored clock.
+
+In a Chromium run at 390 px, 24 one-pixel scrolls followed by 24 back
+produced 47 distinct proof positions. The median frame interval was
+16.7 ms and the 95th percentile was 17.4 ms. Physical trackpad and phone
+momentum still need human judgment. The touch check caught a covered
+equation accepting a tap beside the live ink. Both the covered wrapper
+and SVG now leave that gesture to the page.

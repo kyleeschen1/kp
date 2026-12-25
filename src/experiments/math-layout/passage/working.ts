@@ -1,4 +1,5 @@
-import {sampleKpLessonCanonicalDistributionMotion as fan} from "../../../animation/distribution-motion-profile.ts";
+import {kpLessonCanonicalDistributionMotionProfile as distribution,
+  sampleKpLessonCanonicalDistributionMotion as fan} from "../../../animation/distribution-motion-profile.ts";
 import {orders} from "../course/composition.ts";
 import {pieceTracks} from "../course/piece-tracks.ts";
 import {extent} from "../face/box.ts";
@@ -20,6 +21,13 @@ export function workingEntries(plan:Plan,poses:ReturnType<Plan["sample"]>){
 
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
 const between=(p:number,a:number,b:number)=>smooth((p-a)/(b-a));
+// Windows in this proof's own progress, independent of display size and
+// input speed. Keep them tied to the events the reader is inspecting.
+const receiveBoth={from:.565,to:.805};
+export const scrollWindows=[
+  {from:distribution.follower.start,to:distribution.settlement.nativeReady},
+  receiveBoth
+] as const;
 function place(m:Pose,x:number,y:number,k=1):Pose{
   return {...m,x,y,sx:m.sx*k,sy:m.sy*k,opacity:k?1:0};
 }
@@ -101,7 +109,7 @@ export function workingPlan(){
 
   function prepareSums(p:number){
     const peel=1-between(p,0,.19),open=between(p,.145,.64),slide=between(p,.185,.665);
-    const receive=between(p,.565,.805);
+    const receive=between(p,receiveBoth.from,receiveBoth.to);
     const marks=[join];
     for(const [i,{before,after}] of uses.entries()){
       const [head,first,x,last]=before;

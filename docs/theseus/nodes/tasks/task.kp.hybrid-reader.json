@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.hybrid-reader",
+  "kind": "task",
+  "title": "Refine Hybrid scrolling on One input, two places",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "The single local refinement is ready for visual review. No rollout.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.compact-scroll"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'hybrid layout studio|compact layout studio|enclosing layout studio|reader performance'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "hybrid",
+      "checkedAt": "2026-12-25T10:28:53.555Z",
+      "notes": "Passed scoped TypeScript checks."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "hybrid",
+      "checkedAt": "2026-12-25T10:28:54.487Z",
+      "notes": "265 passed including fixed and adaptive response, reversal, move inverses and clock equivalence."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'hybrid layout studio|compact layout studio|enclosing layout studio|reader performance'",
+      "status": "passed",
+      "scope": "hybrid",
+      "checkedAt": "2026-12-25T10:28:55.072Z",
+      "notes": "19 passed including direct drag, tuning, bookmarks, touch ownership, theme, graph and speed checks. Chromium observed 47 distinct poses over 48 fine scroll frames."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-passage.browser.spec.ts tests/math-layout-editions.browser.spec.ts",
+      "status": "passed",
+      "scope": "hybrid",
+      "checkedAt": "2026-12-25T10:28:55.641Z",
+      "notes": "Rebuilt preview passed 32 browser checks after fixing covered touch targets."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "hybrid",
+      "checkedAt": "2026-12-25T10:28:56.210Z",
+      "notes": "Valid project graph at verification."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Default compact Hybrid compared with the fixed 55 ms reference. Preserved direct drag, semantic links and playback."
+  },
+  "expectedLearning": [
+    "Can fine scrolling and deliberate reversal coexist with smooth coarse inputs?"
+  ],
+  "allowedWork": [
+    "One article, local Hybrid controls and timing, checks and review evidence"
+  ],
+  "disallowedWork": [
+    "No broader rollout, global navigation changes, proof changes or later loops"
+  ],
+  "criteria": [
+    {
+      "id": "responsive",
+      "weight": "high"
+    },
+    {
+      "id": "reversible",
+      "weight": "high"
+    }
+  ]
+}

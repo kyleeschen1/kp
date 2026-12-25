@@ -74,7 +74,8 @@ function measure(){
   const unchanged=next.mode&&geometry?.mode===next.mode&&geometry.band===next.band&&
     next.spans.every((s,i)=>{
       const prev=geometry.spans[i]!;
-      return s.start===prev.start&&s.end===prev.end&&s.begin===prev.begin&&s.finish===prev.finish;
+      return s.start===prev.start&&s.end===prev.end&&s.begin===prev.begin&&s.finish===prev.finish&&
+        s.fixed?.scrollWindow===prev.fixed?.scrollWindow;
     });
   if(!unchanged)motion.reset();
   if(next.surface)document.body.style.setProperty("--scroll-extra",next.surface.extra+"px");
@@ -173,7 +174,7 @@ const coordinator=new KpTutorialPageScrollCoordinator(window,measure,projection=
     const {mode,spans,band}=geometry;
     if(mode==="native"||mode==="hybrid"){
       const sample=motion.sample(mode,spans,at,projection.scrollY+band,performance.now(),
-        move=>proof.moves[move]!.ms/nav.tuner.values().speed);
+        move=>proof.moves[move]!.ms/nav.tuner.values().speed,nav.response());
       paint(at,sample.pose);
       if(sample.pending)coordinator.scheduleProjection();
     }else paint(at);

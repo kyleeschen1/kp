@@ -10,7 +10,8 @@ export const readingBeats={lead:.245,settle:.15};
 // belong to the proof. Rewrapping a sentence must never play part of it.
 export function span(start:number,end:number,cueEnd:number,halfHeight:number,band:number,height:number,em:number,lead=0,
   crossing:Crossing="under",below=Math.min(height*.235,lead*.86),
-  stops={source:start,target:end},fixed?:{top:number;bottom:number;railStart:number;railEnd:number;radius?:number;enclosed?:boolean;steps?:"actions"|"continuous"}){
+  stops={source:start,target:end},fixed?:{top:number;bottom:number;railStart:number;railEnd:number;radius?:number;enclosed?:boolean;steps?:"actions"|"continuous";
+    scrollWindow?:{readonly from:number;readonly to:number}}){
   const length=end-start,room=end-cueEnd;
   if(![start,end,cueEnd,halfHeight,band,height,em,lead].every(Number.isFinite)||
     !(lead>=0&&cueEnd>start+lead&&room>0&&halfHeight>0&&height>0&&em>0))
@@ -64,11 +65,18 @@ export function span(start:number,end:number,cueEnd:number,halfHeight:number,ban
   // A short approach can feed a long operation. Bound its end slope
   // so the cubic reading holds stay monotone, including on reverse.
   const edgeRate=quiet?1:prose ? .55 : feather?Math.min(.5,2*Math.min(begin,1-finish)/(finish-begin)):1-.7*compact;
-  const steps=quiet?1:prose||feather||compact?40:1;
+  const range=fixed?.scrollWindow;
+  if(range&&!(fixed.enclosed&&0<=range.from&&range.from<range.to&&range.to<=1))
+    throw new LayoutGap("passage","Use an increasing inspection interval inside the enclosing move.");
+  const steps=range?64:quiet?1:prose||feather||compact?40:1;
   const middle=Array.from({length:steps-1},(_,i)=>{
     const progress=(i+1)/steps;
     const pass=prose?smooth((progress-.06)/.46):feather?smooth((progress-.36)/.54):smooth((progress-.125)/.475);
-    const part=edgeRate*progress+(1-edgeRate)*pass;
+    // Allocate 18% of the same paper to the event. The linear remainder
+    // keeps a unique inverse even outside the chosen window.
+    const part=range?
+      .82*progress+.18*smooth((progress-range.from)/(range.to-range.from)):
+      edgeRate*progress+(1-edgeRate)*pass;
     return {progress,travel:begin+(finish-begin)*part};
   });
   const anchor=band-halfHeight+(stops.source-start);

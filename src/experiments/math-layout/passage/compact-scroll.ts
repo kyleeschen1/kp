@@ -5,6 +5,20 @@ export function compactMode(value:string|undefined){
   return value==="native"||value==="hybrid"||value==="resistance"?value:undefined;
 }
 
+export const inertiaChoices=[35,55,85,120] as const;
+export type HybridResponse={inertia:typeof inertiaChoices[number];adaptive:boolean};
+export function hybridResponse(inertia:string,response:string):HybridResponse{
+  return {inertia:inertiaChoices.find(ms=>String(ms)===inertia)??55,adaptive:response!=="fixed"};
+}
+
+// Only actual scroll samples establish velocity. The settling frames
+// must keep the same time constant after the last wheel tick.
+function responseTime(config:HybridResponse,delta:number,ms:number,em:number){
+  if(!config.adaptive)return config.inertia;
+  const speed=Math.abs(delta)*1000/(em*(ms>0&&ms<80?ms:1000/60));
+  return config.inertia*(.45+.85*smooth((speed-2)/26));
+}
+
 // The browser still owns inertia, the scrollbar and overscroll. Only the
 // two ink changes consume extra scroll pixels. The slope returns to 1 at
 // either end so the surrounding prose has its usual speed.
@@ -47,20 +61,27 @@ export function resistance(spans:readonly Span[],band:number){
 // Explicit seeks, entry from a link and skips never replay an earlier move.
 export function scrollMotion(){
   let previous:{y:number;time:number;value:number;goal:number}|undefined;
+  let inputTime=0,tau=55,direction=0;
+  let blockedUntil=0;
+  function seed(y:number,time:number,value:number){
+    previous={y,time,value,goal:value};
+    direction=0;
+    blockedUntil=0;
+    inputTime=time;
+  }
   return {
     reset(){previous=undefined;},
-    pause(){if(previous)previous.goal=previous.value;},
+    pause(){if(previous)seed(previous.y,previous.time,previous.value);},
     seed(y:number,time:number,at:Position){
-      const value=at.move+(at.progress??0);
-      previous={y,time,value,goal:value};
+      seed(y,time,at.move+(at.progress??0));
     },
     sample(mode:"native"|"hybrid",spans:readonly Span[],at:Position,y:number,now:number,
-      duration:(move:number)=>number){
+      duration:(move:number)=>number,response:HybridResponse={inertia:55,adaptive:false}){
       const s=spans[at.move]!;
       const exact=at.move+(at.progress??stageAt(s,at.travel).progress);
       const last=previous;
       const snap=()=>{
-        previous={y,time:now,value:exact,goal:exact};
+        seed(y,now,exact);
         return {pose:undefined,pending:false};
       };
       if(!last||Math.abs(y-last.y)>s.em*6)return snap();
@@ -83,13 +104,26 @@ export function scrollMotion(){
         if(last.value<i||last.value>i+1)return snap();
       }else if(Math.abs(goal-last.value)>1)return snap();
       const difference=goal-last.value;
+      if(mode==="hybrid"&&delta!==0){
+        const sign=Math.sign(delta);
+        const reversed=direction!==0&&direction!==sign;
+        tau=responseTime(response,delta,now-inputTime,s.em);
+        if(reversed&&response.adaptive)tau=Math.min(tau,22);
+        direction=sign;
+        inputTime=now;
+        // A reversal can start while the pointer is still ahead of the
+        // ink. Cancel forward momentum until it catches up. If the hand
+        // stops there, converge to the precise stationary scroll target.
+        blockedUntil=response.adaptive&&sign*difference<0?now+50:0;
+      }
       if(!difference)return result(goal,false);
+      if(now<blockedUntil)return result(last.value,true);
       const move=Math.min(spans.length-1,Math.floor(Math.min(goal,last.value)));
-      const dt=Math.max(0,now-last.time);
+      const dt=Math.max(0,now-Math.max(last.time,blockedUntil));
       // An idle interval before the first wheel event is not playback.
-      const elapsed=last.value===last.goal?0:dt;
+      const elapsed=last.value!==last.goal?dt:mode==="hybrid"&&response.adaptive?Math.min(dt,1000/60):0;
       const step=mode==="native"?elapsed/duration(move):
-        Math.abs(difference)*(1-Math.exp(-elapsed/55));
+        Math.abs(difference)*(1-Math.exp(-elapsed/tau));
       if(step>=Math.abs(difference)-.0005)return result(goal,false);
       return result(last.value+Math.sign(difference)*step,true);
 

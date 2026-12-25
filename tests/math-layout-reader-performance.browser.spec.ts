@@ -55,9 +55,36 @@ test("reader performance layout studio bounds the page adapter through distant j
   }
 });
 
-test("reader performance layout studio samples native travel and playback",async({page})=>{
+test("reader performance layout studio samples fine Hybrid input through a turn and a stop",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto("/experiments/math-layout/passage.html?stage=rails&at=.5#replace");
+  const root=page.locator("#argument");
+  await expect(root).toHaveAttribute("data-at","0.25");
+  const result=await root.evaluate(async el=>{
+    const frame=()=>new Promise<number>(resolve=>requestAnimationFrame(resolve));
+    await document.fonts.ready;
+    await frame();await frame();
+    const start=scrollY,positions:number[]=[],times:number[]=[];
+    for(let i=1;i<=48;i++){
+      scrollTo(0,start+Math.min(i,48-i));
+      times.push(await frame());
+      positions.push(Number(el.getAttribute("data-at"))*2);
+    }
+    const gaps=times.slice(1).map((t,i)=>t-times[i]!).sort((a,b)=>a-b);
+    const steps=positions.slice(1).map((p,i)=>Math.abs(p-positions[i]!));
+    return {unique:new Set(positions).size,peak:Math.max(...positions),step:Math.max(...steps),
+      median:gaps[23],p95:gaps[44],first:positions[0],last:positions.at(-1)!};
+  });
+  console.log("Hybrid",result);
+  expect(result.unique).toBeGreaterThan(15);
+  expect(result.peak).toBeGreaterThan(.6);
+  expect(result.last).toBeLessThan(result.peak);
+  await expect.poll(()=>root.evaluate(el=>Number(el.getAttribute("data-at"))*2)).toBeCloseTo(.5,1);
+});
+
+test("reader performance layout studio samples long-rail native travel and playback",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/experiments/math-layout/passage.html?stage=rails&scroll=long&at=.5#replace");
   const argument=page.locator("#argument");
   await expect(argument).toHaveAttribute("data-at","0.25");
   await page.evaluate(()=>document.fonts.ready);

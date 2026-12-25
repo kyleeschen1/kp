@@ -4,7 +4,7 @@ import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {studio} from "./studio.ts";
 import {grip} from "./drag.ts";
-import {compactMode} from "./compact-scroll.ts";
+import {compactMode,hybridResponse,inertiaChoices} from "./compact-scroll.ts";
 
 const distances=["Short","Regular","Generous"];
 const settings=`<button type="button" id="reverse">Reverse</button>
@@ -15,6 +15,11 @@ const settings=`<button type="button" id="reverse">Reverse</button>
     <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option><option value="quiet">Quiet rail</option><option value="lit">Illuminated</option><option value="anticipate">Stage · read ahead</option><option value="front">Stage in front</option><option value="back">Prose in front</option><option value="rails">Enclosing rails</option><option value="line">Fixed line lab</option></select></label>
     <label id="rail-setting">Rails <select id="rail"><option value="shown">Visible</option><option value="none">Hidden</option></select></label>
     <label id="scroll-setting">Scrolling <select id="scroll-mode"><option value="long">Long rails</option><option value="native">Compact · Native</option><option value="hybrid">Compact · Hybrid</option><option value="resistance">Compact · Resistance</option></select></label>
+    <div id="hybrid-settings" hidden>
+      <label>Inertia <select id="inertia">${inertiaChoices.map(ms=>`<option value="${ms}">${ms} ms</option>`).join("")}</select></label>
+      <label>Response <select id="response"><option value="adaptive">By scroll speed</option><option value="fixed">Fixed</option></select></label>
+      <label>Timing <select id="timing"><option value="moves">By move</option><option value="uniform">Uniform</option></select></label>
+    </div>
     <label id="marker-setting">Line style <select id="marker"><option value="plain">Plain</option><option value="fill">Progress</option><option value="point">Triangle</option></select></label>
     <label>Play speed <select id="rate">${[.5,1,1.5,2].map(r=>`<option value="${r}">${r}×</option>`).join("")}</select></label>
     ${["Use the input twice","Replace both calls"].map((name,i)=>`<label>${name}
@@ -48,15 +53,33 @@ export function controls(reader:Reader){
   select(stage,"under");
   const params=new URL(location.href).searchParams;
   const scrolling=nav.querySelector<HTMLSelectElement>("#scroll-mode")!;
-  scrolling.value=compactMode(params.get("scroll")??undefined)??"long";
-  scrolling.onchange=()=>{
+  scrolling.value=compactMode(params.get("scroll")??undefined)??(params.get("scroll")==="long"?"long":"hybrid");
+  const hybrid=nav.querySelector<HTMLElement>("#hybrid-settings")!;
+  const inertia=hybrid.querySelector<HTMLSelectElement>("#inertia")!;
+  const response=hybrid.querySelector<HTMLSelectElement>("#response")!;
+  const timing=hybrid.querySelector<HTMLSelectElement>("#timing")!;
+  select(inertia,"55");
+  select(response,"adaptive");
+  select(timing,"moves");
+  let tuning=hybridResponse(inertia.value,response.value);
+  function writeScroll(params:URLSearchParams){
+    params.delete("scroll-mode");
+    if(stage.value==="rails")params.set("scroll",scrolling.value);
+    else params.delete("scroll");
+    for(const field of [inertia,response,timing]){
+      if(hybrid.hidden)params.delete(field.id);
+      else params.set(field.id,field.value);
+    }
+  }
+  for(const field of [scrolling,inertia,response,timing])field.onchange=()=>{
     pause();
+    tuning=hybridResponse(inertia.value,response.value);
     setStage();
     const url=new URL(location.href);
-    if(scrolling.value==="long")url.searchParams.delete("scroll");
-    else url.searchParams.set("scroll",scrolling.value);
+    writeScroll(url.searchParams);
     history.replaceState(history.state,"",url);
-    reader.invalidate();
+    if(field===scrolling||field===timing)reader.invalidate();
+    link();
   };
   if(stage.value==="line"&&!params.has("steps")&&!params.has("depth"))stage.value="rails";
   const lines=nav.querySelector<HTMLSelectElement>("#rail")!;
@@ -74,6 +97,9 @@ export function controls(reader:Reader){
     menu.querySelector<HTMLElement>("#rail-setting")!.hidden=stage.value!=="rails";
     menu.querySelector<HTMLElement>("#scroll-setting")!.hidden=stage.value!=="rails";
     const mode=stage.value==="rails"&&compactMode(scrolling.value);
+    hybrid.hidden=mode!=="hybrid";
+    if(mode==="hybrid")root.dataset["timing"]=timing.value;
+    else delete root.dataset["timing"];
     if(mode)root.dataset["scroll"]=mode;
     else delete root.dataset["scroll"];
     root.toggleAttribute("data-enclosed",stage.value==="rails");
@@ -102,9 +128,7 @@ export function controls(reader:Reader){
     const at=current();
     writePosition(url,g(),at,passages[at.move]!.id);
     for(const field of menu.querySelectorAll<HTMLSelectElement>("select"))url.searchParams.set(field.id,field.value);
-    url.searchParams.delete("scroll-mode");
-    if(root.dataset["scroll"])url.searchParams.set("scroll",root.dataset["scroll"]);
-    else url.searchParams.delete("scroll");
+    writeScroll(url.searchParams);
     if(stage.value!=="line")for(const key of ["marker","steps"])url.searchParams.delete(key);
     if(stage.value!=="rails")url.searchParams.delete("rail");
     tuner.write(url);
@@ -228,7 +252,7 @@ export function controls(reader:Reader){
   document.addEventListener("visibilitychange",()=>{if(document.hidden){pause();drag.cancel();}});
   window.addEventListener("wheel",pausePlayback,{passive:true});
   window.addEventListener("touchstart",pausePlayback,{passive:true});
-  return {pause,pausePlayback,menu,drag,link,open,tuner,refresh(line:number){
+  return {pause,pausePlayback,menu,drag,link,open,tuner,response:()=>tuning,refresh(line:number){
     const {handle}=drag;
     const at=current(),f=timeOf(g(),at)/durationOf(g());
     handle.style.top=(line-g().top)+"px";

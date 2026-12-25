@@ -1,0 +1,48 @@
+{
+  "id": "run-contract.kp.hybrid-reader",
+  "kind": "run-contract",
+  "title": "Hybrid reader refinement",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.hybrid-reader.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md",
+      "summary": "Hybrid chosen in the previous comparison and local refinement approved"
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'hybrid layout studio|compact layout studio|enclosing layout studio|reader performance'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "One article, local Hybrid controls and timing, checks and review evidence"
+  ],
+  "disallowedWork": [
+    "No broader rollout, global navigation changes, proof changes or later loops"
+  ],
+  "goal": "Preferred compact mode, adjustable response, exact takeover and per-move timing",
+  "target": "task.kp.hybrid-reader",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One verified comparison",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "One comparison ready for review, genuine blocker, user pause or session limit"
+  ],
+  "slices": [
+    {
+      "id": "hybrid",
+      "title": "Refine Hybrid on the composition article",
+      "summary": "Enclosing reader ready for the comparison of adaptive control and move timing with fixed uniform travel.",
+      "status": "complete"
+    }
+  ]
+}
