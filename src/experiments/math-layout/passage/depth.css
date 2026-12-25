@@ -8,17 +8,18 @@
 #studio[data-line] .depth-choices select {margin-top:.18rem}
 #studio[data-line] #typeface {width:100%}
 @media screen {
-  #reading:has(#argument[data-live][data-plane="line"]) {
+  #reading:has(#argument[data-live][data-plane="line"]:where(:not([data-enclosed]))) {
     --line-size:calc(var(--t-size) * 1px);
     max-width:calc(var(--t-width) * 20px + 2.5rem);
   }
+  #reading:has(#argument[data-plane="line"][data-face]) {--prose-face:"LM Roman";--prose-weight:400}
   #reading:has(#argument[data-plane="line"][data-face="display"]) {--prose-face:"LM Display"}
   #reading:has(#argument[data-plane="line"][data-face="bright"]) {--prose-face:"CMU Bright"}
   #reading:has(#argument[data-plane="line"][data-face="source"]) {--prose-face:"Source Serif 4";--prose-weight:300}
   #reading:has(#argument[data-plane="line"][data-face="stix"]) {--prose-face:"STIX Two"}
   #reading:has(#argument[data-plane="line"][data-face="geometric"]) {--prose-face:"Montserrat Light"}
   #reading:has(#argument[data-plane="line"][data-face="sans"]) {--prose-face:var(--body)}
-  #reading:has(#argument[data-live][data-plane="line"]) #example :is(.intro,#question,.check-intro p),
+  #reading:has(#argument[data-live][data-plane="line"]:where(:not([data-enclosed]))) #example :is(.intro,#question,.check-intro p),
   #reading #argument[data-live][data-plane="line"][data-paper] .cue {
     font:var(--prose-weight,400) var(--line-size)/var(--t-leading) var(--prose-face,"LM Roman"),var(--serif);
     letter-spacing:calc(var(--t-tracking) * 1em);
@@ -88,5 +89,5 @@
   body:has(#argument[data-live][data-plane="line"][data-playing="true"]) #studio:not(:hover,:focus-within) {opacity:.55}
 }
 @media screen and (max-width:520px) {
-  #reading:has(#argument[data-live][data-plane="line"]) {--line-size:max(min(20px,var(--t-size) * 1px),calc(var(--t-size) * 6px / 7))}
+  #reading:has(#argument[data-live][data-plane="line"]:where(:not([data-enclosed]))) {--line-size:max(min(20px,var(--t-size) * 1px),calc(var(--t-size) * 6px / 7))}
 }

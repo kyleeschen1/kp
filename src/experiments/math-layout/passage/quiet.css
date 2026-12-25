@@ -12,14 +12,14 @@
   #studio .variants select { font-size:.85rem }
   #studio[data-quiet] :is(.lock,.knob:has(:is(#t-below,#t-grade,#t-slide,#t-sweep,#t-clear,#t-dim,#t-ends))),
   #studio[data-roman] .knob:has(#t-weight),#studio:not([data-quiet]) .knob:has(#t-restMs) { display:none }
-  #reading #argument[data-live][data-roman]:is([data-stage="quiet"],[data-stage="lit"],[data-stage="prose"]) .cue,
+  #reading #argument[data-live][data-roman]:is([data-stage="quiet"],[data-stage="lit"],[data-stage="prose"]):where(:not([data-plane="line"])) .cue,
   #reading #argument[data-live][data-roman]:is([data-stage="quiet"],[data-stage="lit"],[data-stage="prose"]) .cue i {
     font-family:"LM Roman",var(--serif); font-weight:400; font-synthesis:none;
   }
-  #reading:has(#argument[data-live][data-roman]:is([data-stage="quiet"],[data-stage="lit"])) #example :is(.intro,#question,.check-intro p,h1,.check-intro h2) {
+  #reading:has(#argument[data-live][data-roman]:is([data-stage="quiet"],[data-stage="lit"]):where(:not([data-enclosed]))) #example :is(.intro,#question,.check-intro p,h1,.check-intro h2) {
     font-family:"LM Roman",var(--serif); font-weight:400; font-synthesis:none;
   }
-  #reading:has(#argument[data-live]:is([data-stage="quiet"],[data-stage="lit"])) #example :is(.intro,#question,.check-intro p) {
+  #reading:has(#argument[data-live]:is([data-stage="quiet"],[data-stage="lit"]):where(:not([data-plane="line"]))) #example :is(.intro,#question,.check-intro p) {
     line-height:var(--t-leading); font-size:calc(var(--t-size) * 1px);
   }
   #reading:has(#argument[data-live]:is([data-stage="quiet"],[data-stage="lit"])) #example :is(#definitions,.intro i,#question i,.check-intro i,.numerical) {

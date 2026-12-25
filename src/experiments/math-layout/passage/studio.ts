@@ -1,4 +1,4 @@
-import {isManuscript,manuscripts,manuscriptColors,faces,treatments as depthModes,colors,groups,palettes,palette,ranges,settings,encode,type Paper,type Values} from "./tuning.ts";
+import {isManuscript,manuscripts,manuscriptColors,readingFormula,faces,treatments as depthModes,colors,groups,palettes,palette,ranges,settings,encode,type Paper,type Values} from "./tuning.ts";
 import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {movingAt} from "./corridor.ts";
@@ -9,7 +9,6 @@ import "./studio.css";
 import "./quiet.css";
 import "./illumination.css";
 import "./stationary.css";
-import "@fontsource/source-serif-4/latin-300.css";
 import "./depth.css";
 import "./enclosed.css";
 
@@ -133,20 +132,31 @@ export function studio(reader:Reader){
   };
   const tone=host.querySelector<HTMLSelectElement>("#math-tone")!;
   const inks=["#eacb99","#f2b795","#e7afba","#c5b4ec","#e3d6b6","#a6ceff","#91aeff","#a9b8ff","#85c8f4","#c0adf5","#a2bcd9","#f1a99c","#d8a7e6","#b4c8e5","#aaa0ff","#e5a9be"];
-  tone.onchange=()=>update({math:inks[tone.selectedIndex]});
+  const inherited=new Option("Text color");
+  tone.prepend(inherited);
+  tone.onchange=()=>update({math:tone.selectedIndex===0?manuscripts[values.theme].ink:inks[tone.selectedIndex-1]});
   theme.onchange=()=>{if(isManuscript(theme.value))update(manuscriptColors(theme.value));};
   tracking.onchange=()=>update({});
+  // Untuned modes retain the last studio preset for the return trip.
+  // Only the mounted stage can claim the document's palette.
+  function syncManuscript(){
+    const page=document.documentElement;
+    if(root.hasAttribute("data-enclosed"))page.dataset["manuscript"]=values.theme;
+    else delete page.dataset["manuscript"];
+  }
   const update=(change:object,refresh=true)=>{
-    values=settings(JSON.stringify({...values,...change}),quiet,paper);
+    const next={...values,...change};
+    if(paper==="rails"&&"size" in change&&!("formula" in change)&&values.formula===readingFormula(values.size))
+      next.formula=readingFormula(next.size);
+    values=settings(JSON.stringify(next),quiet,paper);
     const line=paper==="line"||paper==="rails";
     host.toggleAttribute("data-enclosed",paper==="rails");
     root.toggleAttribute("data-track",paper==="rails"&&tracking.value==="webgl");
     theme.value=values.theme;
-    const schemeInk=manuscripts[values.theme];
-    for(const key of ["paper","idle","accent","active"] as const)
-      document.documentElement.style.setProperty("--page-"+key,schemeInk[key]);
-    document.documentElement.style.setProperty("--page-math",values.math);
-    root.toggleAttribute("data-custom-math",schemeInk.math!==values.math);
+    syncManuscript();
+    inherited.hidden=paper!=="rails";
+    const followsText=paper==="rails"&&manuscripts[values.theme].ink===values.math;
+    root.toggleAttribute("data-custom-math",!followsText);
     typeface.selectedIndex=faces.indexOf(values.face);
     for(const option of typeface.options)option.hidden=!line&&option.index>1;
     depth.value=values.treatment;
@@ -163,10 +173,10 @@ export function studio(reader:Reader){
     host.toggleAttribute("data-line",line);
     host.querySelector('label[for="t-land"]')!.textContent=line?"Study result":"Landing";
     host.querySelector('label[for="t-indent"]')!.textContent=line?"Gap after rail":"Stage indent";
-    tone.selectedIndex=inks.includes(values.math)?inks.indexOf(values.math):inks.length;
+    tone.selectedIndex=followsText?0:inks.includes(values.math)?inks.indexOf(values.math)+1:inks.length+1;
     const labels=line?["Read","Start","Halfway","Result"]:paper==="desk"?["Read","Crossing","Transform","Result"]:["Departure","Crossing","Transform","Landing"];
     host.querySelectorAll("[data-freeze]").forEach((b,i)=>b.textContent=labels[i]!);
-    if(paper)root.dataset["paper"]=paper==="light"?"light":"dark";
+    if(paper)root.dataset["paper"]=paper==="light"||paper==="rails"&&values.theme==="Paper"?"light":"dark";
     else delete root.dataset["paper"];
     const effect=treatments.findIndex(t=>Object.entries(t).every(([k,n])=>Reflect.get(values,k)===n));
     separation.selectedIndex=effect<0?4:effect;
@@ -179,7 +189,10 @@ export function studio(reader:Reader){
       const key=input.name,value=Reflect.get(values,key);
       if(input.type==="checkbox"){input.checked=values.linked;continue;}
       input.value=String(value);
-      if(input.type==="color"){doc.style.setProperty("--t-"+key,value);continue;}
+      if(input.type==="color"){
+        doc.style.setProperty("--t-"+key,key==="math"&&followsText?"var(--ink)":value);
+        continue;
+      }
       input.disabled=key==="below"&&values.linked;
       const unit=Reflect.get(ranges,key)[5];
       const formatted=value+unit;
@@ -210,7 +223,7 @@ export function studio(reader:Reader){
   function switchMode(){
     const nextPaper=selectedPaper();
     const next=!!nextPaper||root.dataset["stage"]==="quiet";
-    if(!available()||next===quiet&&paper===nextPaper)return;
+    if(!available()||next===quiet&&paper===nextPaper){syncManuscript();return;}
     previous.set(preset(),values);
     paper=nextPaper;
     quiet=next;
@@ -267,7 +280,8 @@ export function studio(reader:Reader){
   };
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-reset]"))b.onclick=()=>{
     const key=b.dataset["reset"]!;
-    update({[key==="below"&&values.linked?"above":key]:Reflect.get(defaults,key)});
+    const value=paper==="rails"&&key==="formula"?readingFormula(values.size):Reflect.get(defaults,key);
+    update({[key==="below"&&values.linked?"above":key]:value});
   };
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-group]"))b.onclick=()=>{
     const group=b.dataset["group"]!;

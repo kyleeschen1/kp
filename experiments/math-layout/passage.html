@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="icon" href="data:,">
     <title>One input, two places · Kinetic Press</title>
+    <style media="screen">/* kp:manuscripts */</style>
+    <script>
+      (() => {
+        const p = new URLSearchParams(location.search), stage = p.get("stage");
+        if (stage !== "rails" && !(stage === "line" && !p.has("steps") && !p.has("depth"))) return;
+        if (matchMedia("(forced-colors: active), (prefers-reduced-transparency: reduce), (prefers-contrast: more)").matches) return;
+        let theme = p.get("theme");
+        if (p.has("layout")) {
+          try { theme = JSON.parse(p.get("layout"))?.theme; }
+          catch { theme = null; }
+        }
+        document.documentElement.dataset.manuscript = typeof theme === "string" ? theme : "Midnight";
+      })();
+    </script>
     <link rel="stylesheet" href="/src/experiments/math-layout/passage/paper.css">
   </head>
   <body>

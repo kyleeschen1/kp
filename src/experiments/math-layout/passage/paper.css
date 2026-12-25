@@ -1,4 +1,5 @@
 @import "../reading.css";
+@import "@fontsource/source-serif-4/latin-300.css";
 @import "../../../reader/presentation/reasoning-document-layout.css";
 @import "./foreground.css";
 @import "./navigation.css";
@@ -40,6 +41,48 @@ body { margin: 0 }
 #reading [data-state] { font-size: 1.12em; margin: 1.22em 0; break-inside: avoid }
 #reading [data-state], #reading section { scroll-margin-block-start: 1.5em }
 #reading .cue { break-after: avoid }
+@media screen {
+  :root[data-manuscript] {
+    --surface:var(--paper); --focus:var(--accent); --axis:var(--muted);
+    --relation:var(--ink); --glow:var(--ink); --fog:var(--paper);
+    --warm:color-mix(in srgb,var(--accent) 14%,var(--paper));
+    --tint:color-mix(in srgb,var(--ink) 8%,var(--paper));
+  }
+  /* The text measure follows the reader's size. Outer controls stay
+     compact so the whole toolbar fits above a phone-width derivation. */
+  :root[data-manuscript] #reading {
+    --line-size:calc(var(--t-size) * 1px);
+    --reading:var(--line-size);
+    --label:clamp(.875rem,calc(var(--line-size) * .74),1rem);
+    --margin:min(1em,4vw);
+    max-width:calc(var(--t-width) * 1em + 2 * var(--margin));
+    padding-inline:var(--margin);
+    font:var(--prose-weight,300) var(--line-size)/var(--t-leading) var(--prose-face,"Source Serif 4"),var(--serif);
+    letter-spacing:calc(var(--t-tracking) * 1em);
+    word-spacing:calc(var(--t-words) * 1em);
+    font-variant-numeric:lining-nums;
+    & h1 {font-size:1.7em; line-height:1.25; margin-block:.28em .6em; letter-spacing:-.018em}
+    & h2 {font-size:1.25em; margin-block:1.6em .55em; letter-spacing:0}
+    & :is(h1,h2) {font-weight:inherit; text-wrap:balance}
+    & :is(.intro,#question,.check-intro p) i {font-family:"LM Roman",var(--serif)}
+    & :is(nav,.subject,footer,button,select,summary,label) {
+      font-weight:400; letter-spacing:normal; word-spacing:normal;
+    }
+    & nav {margin-bottom:2em; padding-block:.7em; gap:clamp(.4em,2.5vw,1.35em)}
+    & nav > a:first-child {font-weight:500; letter-spacing:0}
+    & :is(.subject,.subject a,nav) {color:var(--muted)}
+    & nav :is(button,summary,a:hover) {color:var(--ink)}
+    & #definitions .statement {font-size:calc(var(--t-formula) * 1px)}
+    & #fold {color:var(--muted); text-underline-offset:.22em; white-space:nowrap}
+    & :is(#fold,nav button,nav summary):hover {color:var(--accent)}
+    & #comparisons {font-size:var(--label)}
+    & #comparisons h3 {font-size:1.2em}
+  }
+  @media (max-width:28rem) {
+    :root[data-manuscript] #reading nav > a:first-child {font-size:0}
+    :root[data-manuscript] #reading nav > a:first-child::after {content:"KP"; font-size:var(--label)}
+  }
+}
 @media print {
   :root { color-scheme: light; --ink: black; --paper: white; --accent: black }
   #reading { padding: 0; font-size: 12pt }

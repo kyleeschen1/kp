@@ -3,18 +3,20 @@
 #studio #tracking-status:empty {display:none}
 #studio[data-enclosed] .rail-options {display:grid;gap:.5rem;margin-bottom:.6rem}
 @media screen {
-  :root:has(#argument[data-enclosed][data-live][data-paper]) {
-    --paper:var(--page-paper); --surface:var(--paper); --accent:var(--page-accent);
-    --relation:var(--page-math); --focus:var(--page-math);
+  #studio[data-enclosed] :is(button,select,#desk,#tune) {
+    border-radius:0; box-shadow:none;
   }
+  #studio[data-enclosed] #tune {
+    font-weight:400; color:var(--muted); padding:.55em .8em;
+  }
+  #studio[data-enclosed] #tune:hover {color:var(--ink)}
   #reading #argument[data-enclosed][data-live][data-plane="line"] {
-    --idle-rail:var(--page-idle);
+    --idle-rail:var(--rule);
     --live-rail:color-mix(in srgb,var(--t-thread) calc(1% * var(--t-railInk)),var(--idle-rail));
-    --active-math:var(--page-active);
+    --active-math:var(--t-voice);
     & .energy-derivation-rail {display:block;z-index:1}
     & .energy-derivation-rail > i {
       box-shadow:none;
-      background:color-mix(in srgb,var(--live-rail) var(--rail-ink,0%),var(--idle-rail));
       transform:scaleX(.6);
     }
     & .energy-derivation-rail > i::after {inset:0 -25px}
@@ -36,7 +38,7 @@
     &[data-rails="none"] .energy-derivation-rail {display:none}
     &[data-custom-math] {
       --live-rail:color-mix(in srgb,var(--math) calc(.72% * var(--t-railInk)),var(--paper));
-      --active-math:color-mix(in srgb,var(--math) 72%,white);
+      --active-math:color-mix(in srgb,var(--math) 72%,var(--t-voice));
     }
   }
 }

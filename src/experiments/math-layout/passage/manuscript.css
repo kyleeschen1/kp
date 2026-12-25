@@ -1,5 +1,5 @@
 @media screen {
-  #reading:has(#argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"])) {
+  #reading:has(#argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"]):where(:not([data-plane="line"]))) {
     max-width:calc(var(--t-width) * var(--t-size) * 1px + 2.5rem);
   }
   #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"]) {

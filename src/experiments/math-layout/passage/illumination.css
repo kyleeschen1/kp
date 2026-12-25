@@ -4,7 +4,7 @@
 #studio[data-lit] .lighting-options { display:grid; gap:.65rem; margin-bottom:.8rem }
 #studio[data-lit] .lighting-options select { margin-top:.2rem }
 @media screen {
-  :root:has(#argument[data-live][data-stage="lit"][data-paper="dark"]) {
+  :root:has(#argument[data-live][data-stage="lit"][data-paper="dark"]:where(:not([data-enclosed]))) {
     color-scheme:dark;
     --paper:#13161d; --ink:#e3e7ef; --surface:var(--paper); --rule:#363c48;
     --muted:#a2adbf; --relation:#acccfa; --accent:#ffd597; --focus:#abcfff;
@@ -12,7 +12,7 @@
     --light:#fff; --idle-rail:#4a5468; --live-rail:white; --glow:#dceaff;
     --fog:var(--paper);
   }
-  :root:has(#argument[data-live][data-stage="lit"][data-paper="light"]) {
+  :root:has(#argument[data-live][data-stage="lit"][data-paper="light"]:where(:not([data-enclosed]))) {
     color-scheme:light;
     --paper:#efeee9; --ink:#1c2028; --surface:var(--paper); --rule:#d2d1ca;
     --muted:#5d616a; --relation:#274979; --accent:#8a3418; --focus:#23528f;
@@ -30,14 +30,7 @@
   #reading:has(#argument[data-live][data-stage="lit"]) #example :is(#definitions,.intro i,#question i,.check-intro i,.numerical) {
     color:var(--t-math);
   }
-  #reading #argument[data-live][data-stage="lit"][data-paper] {
-    --voice:var(--t-voice);
-    --quiet:color-mix(in srgb,var(--t-quiet) calc(var(--t-inactive) * 1%),var(--paper));
-    --rest:color-mix(in srgb,var(--t-rest) calc(var(--t-historyInk) * 1%),var(--paper));
-    --math:var(--t-math);
-    --thread:var(--t-thread);
-    margin-top:0;
-  }
+  #reading #argument[data-live][data-stage="lit"][data-paper] { margin-top:0 }
   #reading:has(#argument[data-live][data-stage="lit"]) #question,
   #reading #argument[data-live][data-stage="lit"] .cue {
     --aura:color-mix(in srgb,var(--glow) calc(var(--reading-ink,0%) * var(--light-power)),transparent);

@@ -5,6 +5,7 @@ import { slotPlan } from "./src/experiments/math-layout/slot-motion.ts";
 import { compileBook } from "./src/experiments/math-layout/course/compile-book.ts";
 import { prepareFormula } from "./src/experiments/math-layout/prepared-formula.ts";
 import { compositionPage } from "./src/experiments/math-layout/passage/page.ts";
+import { manuscripts, settings } from "./src/experiments/math-layout/passage/tuning.ts";
 import { signedExample } from "./src/experiments/math-layout/passage/source.ts";
 import { compileExchanges } from "./src/experiments/math-layout/studies/build-exchanges.ts";
 import { kpViteDevelopmentServer, kpViteProductionBuild, kpViteProjectRoot,
@@ -12,6 +13,16 @@ import { kpViteDevelopmentServer, kpViteProductionBuild, kpViteProjectRoot,
 
 const root = kpViteProjectRoot(import.meta.url);
 const pathname = "/experiments/math-layout/";
+// Paint the selected paper before the module graph or fonts are available.
+// Only build-owned values enter the CSS. An unknown URL choice gets Midnight.
+const reading=settings(null,true,"rails");
+const initialType=(["size","width","leading","tracking","words","formula"] as const)
+  .map(key=>`--t-${key}:${reading[key]}`).join(";");
+const manuscriptStyles=`:root[data-manuscript]{${initialType}}`+Object.entries(manuscripts).map(([name,m])=>{
+  const selector=name==="Midnight"?"[data-manuscript]":`[data-manuscript="${name}"]`;
+  return `:root${selector}{color-scheme:${name==="Paper"?"light":"dark"};
+    --paper:${m.paper};--ink:${m.ink};--muted:${m.quiet};--rule:${m.idle};--accent:${m.accent}}`;
+}).join("\n");
 // The combined component is a classic script, not an HMR module. Leave
 // the ?url import to Vite and deliver the script itself byte for byte.
 function localMathJax():Plugin {
@@ -60,7 +71,8 @@ export default defineConfig({
       const signed=html.includes("<!-- kp:signed-composition -->");
       const entry=signed?readFileSync(resolve(root,"."+pathname+"passage.html"),"utf8"):html;
       return entry.includes("<!-- kp:composition -->") ?
-        entry.replace("<!-- kp:composition -->",()=>compositionPage(signed?signedExample:undefined)) : html;
+        entry.replace("/* kp:manuscripts */",()=>manuscriptStyles)
+          .replace("<!-- kp:composition -->",()=>compositionPage(signed?signedExample:undefined)) : html;
     }}
   }],
   server: kpViteDevelopmentServer({ port: 8217 }),

@@ -5,7 +5,7 @@ import {onNewPaper,suspendPose} from "../src/experiments/math-layout/passage/pos
 import {elevationAt} from "../src/experiments/math-layout/passage/lift.ts";
 import {readingAt} from "../src/experiments/math-layout/passage/flow.ts";
 import {quietClock} from "../src/experiments/math-layout/passage/quiet-clock.ts";
-import {settings,encode} from "../src/experiments/math-layout/passage/tuning.ts";
+import {settings,encode,manuscripts} from "../src/experiments/math-layout/passage/tuning.ts";
 import {manuscript} from "../src/experiments/math-layout/passage/manuscript.ts";
 import {duration,durationOf,timeOf,atTime,heightOf,atHeight,resume,writePosition,fromLink} from "../src/experiments/math-layout/passage/travel.ts";
 
@@ -401,6 +401,23 @@ test("action reading holds give the operation a clear baseline and keep the sett
         assert.ok(Math.abs(stageAt(next,onNewPaper(s,next,travel)).progress-at.progress)<1e-9);
     }
   }
+});
+
+test("enclosing manuscript links preserve type, size overrides and ink",()=>{
+  for(const theme of ["Midnight","Paper","Graphite"] as const){
+    for(const size of [15,20,24,28,32,34]){
+      const preset=settings(JSON.stringify({theme,size}),true,"rails");
+      assert.equal(preset.math,manuscripts[theme].ink);
+      assert.equal(preset.formula,Math.max(20,Math.min(38,Math.round(size*1.35*2)/2)));
+      for(const change of [{},{math:"#a9b8ff",face:"roman",formula:27},{formula:25.5,leading:1.6,tracking:.01}]){
+        const values=settings(JSON.stringify({theme,size,...change}),true,"rails");
+        assert.deepEqual(settings(encode(values,true,"rails"),true,"rails"),values);
+      }
+    }
+  }
+  assert.equal(settings('{"theme":"unknown"}',true,"rails").theme,"Midnight");
+  assert.equal(settings('{"theme":"Violet"}',true,"rails").math,"#c0adf5");
+  assert.equal(settings(null,true,"line").leading,1.6);
 });
 
 test("enclosing rails share a settled equation while the next sentence passes",()=>{

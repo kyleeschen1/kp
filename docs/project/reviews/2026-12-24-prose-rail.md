@@ -231,11 +231,11 @@ stage identity, context restoration and release.
 
 ## Reader appearance and headless libraries
 
-December 25, 2026 · **Proposed · awaiting go**
+December 25, 2026 · **First appearance loop approved · [review the candidate](#appearance-review)**
 
 From the author's discussion after the enclosing rail trial, ending with
 the request to reuse this work in a desktop LLM environment. The first
-loop below is the recommendation up for approval. The other projects are
+loop below was approved by “go on proposed loop”. The other projects are
 independent possibilities. This changes no approved run, product priority,
 workbench queue or promotion decision. The available conversation preserves
 the author's turns more completely than earlier replies. Specific trial
@@ -439,3 +439,45 @@ for integrals, optical scripts, containment, spacing in flight and adversarial
 KaTeX/MathJax comparisons. Return to [sharing and rewind](2026-12-24-sharing-and-rewind.md)
 and [interaction ideas](2026-12-24-math-rendering-and-spacing.md#what-a-hand-can-discover)
 before choosing per-glyph reuse, transforms in depth or jitter for focus.
+
+## Appearance review
+
+December 25, 2026 · One input, two places · visual judgment pending
+
+Start at the [opening](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails)
+to see the title and rules. Try **Play** and **Reverse**, then **H** to
+hide or restore controls. At the split compare the same instant on
+[Midnight](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&at=.64#replace),
+[Graphite](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&theme=Graphite&at=.64#replace)
+and [Paper](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&theme=Paper&at=.64#replace).
+Use **Layout → Manuscript** to compare them in place. Try
+[Latin Modern with the earlier spacing and periwinkle](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&layout=%7B%22face%22%3A%22roman%22%2C%22leading%22%3A1.6%2C%22tracking%22%3A0.01%2C%22math%22%3A%22%23a9b8ff%22%7D)
+to judge the typography separately from the original layout.
+
+At 1280 px, the opening rules sit together and the short second instruction
+fits on one line. At 390 px the second wraps. With **Large · 32** the
+first also wraps. Both phone readings keep the stage at the left inset.
+Can you follow the input into both positions without a separate color
+for math? Compare the thin strokes on light paper with Midnight. Check
+whether the quiet instruction still gives enough context during reversal.
+
+| Concern | Previous owner | Trial owner |
+| --- | --- | --- |
+| Canvas | Shared paper followed by a live palette override | The build writes the presets from `tuning.ts` in the head. The URL chooses a preset before the first stylesheet paints. The studio updates that same choice and releases it on exit. |
+| Type and measure | Several trial styles, a fixed 20 px column unit and a separate phone multiplier | `paper.css` uses the preset's reading unit, 23 em measure, 1.75 leading and .025 em tracking. Source Serif 4 Light is the trial default. `depth.css` keeps the other face choices and stage fit. |
+| Math | Independent default hue and size | Ordinary ink follows prose. During the operation the existing emphasis signal can strengthen it. Formula size follows the reading size at 1.35× within the existing 20–38 px control range, with a further fit limit on the stage. Explicit sizes and inks can still be saved. |
+| Rail and controls | Overlapping stationary, depth and enclosing styles | `enclosed.css` owns the trial's rail treatment and control chrome. The proof, spacing clock, optical cuts, playhead and SVG ownership are unchanged. |
+
+Holding the entry script and fonts in Chromium reproduced the pale
+`#fcfbf8` canvas before Midnight and Graphite. The new test compares
+the pre-enhancement canvas and reading width with the settled document.
+The default width now matches and all three palettes start on their
+intended paper. Slow fonts can still swap, the static list still becomes
+an animated reader, and a browser's blank window before HTML arrives
+is outside this check. Phone evidence is viewport emulation.
+
+Reproduce with `npm run visual:math-layout:shared -- --grep 'enclosing layout studio'`
+against the shared server. It captures opening, cold and ready states,
+font comparison, split, enlarged text, crossing and landing. Color and
+spacing preferences remain local to this lab. The shared renderer and
+the proposed ecosystem libraries have no new dependency on the trial.

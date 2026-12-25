@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.reader-appearance",
+  "kind": "task",
+  "title": "Make the enclosing composition readable from first paint through reversal",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Restore approved task after replacement of incomplete contract metadata",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.prose-rail"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'enclosing layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "article",
+      "checkedAt": "2026-12-25T09:22:05.993Z",
+      "notes": "TypeScript passed for the scoped lab and reader checks."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "article",
+      "checkedAt": "2026-12-25T09:22:06.938Z",
+      "notes": "259 tests passed including preset and custom absolute size round trips."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'enclosing layout studio'",
+      "status": "passed",
+      "scope": "article",
+      "checkedAt": "2026-12-25T09:22:07.516Z",
+      "notes": "Five checks passed. Before repair the delayed-script test saw #fcfbf8 before Midnight and Graphite. All three first canvas colors and default widths now match. A mode exit leak was reproduced and fixed, including return and forced colors."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-passage.browser.spec.ts",
+      "status": "passed",
+      "scope": "article",
+      "checkedAt": "2026-12-25T09:22:08.106Z",
+      "notes": "Production build passed with a chunk-size warning. All 25 article tests passed in Chromium, including print, script-free paper and prior modes."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "article",
+      "checkedAt": "2026-12-25T09:22:08.659Z",
+      "notes": "Workspace valid."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Review Source Serif 4 Light with inherited mathematical ink, preset colors and the narrow reading experience. No promotion."
+  },
+  "expectedLearning": [
+    "Can inherited math ink and one type scale support a legible substitution across themes?"
+  ],
+  "allowedWork": [
+    "One article, cold-load diagnosis, presentation, presets, scoped checks and review evidence"
+  ],
+  "disallowedWork": [
+    "No motion or model change, other lessons, promotion or Eco work"
+  ],
+  "criteria": [
+    {
+      "id": "readable-cold-start",
+      "weight": "high"
+    },
+    {
+      "id": "preserve-meaning-and-motion",
+      "weight": "high"
+    }
+  ]
+}

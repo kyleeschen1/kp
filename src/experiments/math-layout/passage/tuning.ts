@@ -91,18 +91,22 @@ export const palettes={
   "Slate":["#405f78","#5e6c79","#171717","#505159","#1b598a"]
 } as const;
 export const manuscripts={
-  Midnight:{paper:"#101522",voice:"#ffffff",quiet:"#8996ad",math:"#a9b8ff",rest:"#7585bf",thread:"#8392ac",idle:"#343d51",accent:"#ffd398",active:"#c4ceff"},
-  Observatory:{paper:"#10171f",voice:"#f8faff",quiet:"#8798a9",math:"#85c8f4",rest:"#689abc",thread:"#7894a9",idle:"#344352",accent:"#ffc89d",active:"#abe0ff"},
-  Violet:{paper:"#141421",voice:"#ffffff",quiet:"#9693ac",math:"#c0adf5",rest:"#9788c6",thread:"#918aa9",idle:"#39374e",accent:"#f6c68e",active:"#d8ccff"},
-  Graphite:{paper:"#17191e",voice:"#fafafa",quiet:"#92959e",math:"#b4c8e5",rest:"#8699b6",thread:"#858a96",idle:"#373a42",accent:"#efc49d",active:"#d7e7ff"}
+  Midnight:{paper:"#101522",ink:"#e4e8f1",voice:"#ffffff",quiet:"#8996ad",thread:"#bac7dd",idle:"#343d51",accent:"#f2c995"},
+  Graphite:{paper:"#17191e",ink:"#e6e5e3",voice:"#ffffff",quiet:"#92959e",thread:"#c7c7cb",idle:"#373a42",accent:"#ebc7a5"},
+  Paper:{paper:"#faf8f3",ink:"#302e2a",voice:"#100f0d",quiet:"#716c65",thread:"#49443e",idle:"#d8d3c9",accent:"#884326"},
+  Observatory:{paper:"#10171f",ink:"#e3e7ef",voice:"#f8faff",quiet:"#8798a9",thread:"#7894a9",idle:"#344352",accent:"#ffc89d"},
+  Violet:{paper:"#141421",ink:"#e3e7ef",voice:"#ffffff",quiet:"#9693ac",thread:"#918aa9",idle:"#39374e",accent:"#f6c68e"}
 } as const;
 export type Manuscript=keyof typeof manuscripts;
 export function isManuscript(value:unknown):value is Manuscript{
   return typeof value==="string"&&Object.hasOwn(manuscripts,value);
 }
 export function manuscriptColors(theme:Manuscript){
-  const {voice,quiet,math,rest,thread}=manuscripts[theme];
-  return {theme,voice,quiet,math,rest,thread};
+  const {voice,quiet,ink,thread}=manuscripts[theme];
+  // Preserve the two experimental color comparisons on existing links.
+  if(theme==="Observatory")return {theme,voice,quiet,math:"#85c8f4",rest:"#689abc",thread};
+  if(theme==="Violet")return {theme,voice,quiet,math:"#c0adf5",rest:"#9788c6",thread};
+  return {theme,voice,quiet,math:ink,rest:quiet,thread};
 }
 export type Values={theme:Manuscript}&Record<keyof typeof ranges,number>&Record<keyof typeof colors,string>&{linked:boolean;roman:boolean;triangle:boolean;face:typeof faces[number];treatment:Treatment};
 export function palette(values:readonly string[]){
@@ -121,12 +125,12 @@ export function settings(raw:string|null,quiet=false,paper?:Paper):Values{
   if(paper)Object.assign(style,{inset:1.05,inner:1.5,outer:.4,focus:.72,ends:.16});
   if(paper==="desk")Object.assign(style,{width:24,size:20,scale:1.4,height:5.8,above:1.75,below:1.75,
     inset:.9,prepare:1550,focus:1.15,illumination:0,railGlow:0,land:100,restMs:650});
-  if(paper==="line"||paper==="rails")Object.assign(style,{width:23,size:20,leading:1.6,tracking:.01,words:.025,height:7.8,above:1.5,below:1.5,align:0,
-    inset:.8,indent:1,formula:27,base:100,prepare:1600,land:1000,focus:1.05,cover:66,
-    shadow:56,spread:.8,illumination:0,railGlow:0,railInk:62});
+  if(paper==="line"||paper==="rails")Object.assign(style,{width:23,size:20,words:.025,align:0,
+    inset:.8,indent:1,base:100,focus:1.05,cover:66,shadow:56,spread:.8,illumination:0,railGlow:0});
+  if(paper==="line")Object.assign(style,{leading:1.6,tracking:.01,height:7.8,above:1.5,below:1.5,formula:27,prepare:1600,land:1000,railInk:62});
   const name=get("theme"),theme=isManuscript(name)?name:"Midnight";
-  if(paper==="rails")Object.assign(style,{height:9,above:2,below:2,ends:.45,land:420,prepare:1650,railInk:100});
-  const face=faces.find(v=>v===get("face"))??(choice("roman")?"roman":"sans");
+  if(paper==="rails")Object.assign(style,{leading:1.75,tracking:.025,height:9,above:2,below:2,ends:.45,land:420,prepare:1650,railInk:100});
+  const face=faces.find(v=>v===get("face"))??(paper==="rails"&&get("roman")===undefined?"source":choice("roman")?"roman":"sans");
   const treatment=paper==="rails"?"behind":treatments.find(v=>v===get("treatment"))??(paper==="line"?"behind":"selective");
   const result:Record<string,unknown>={theme,linked,roman:face!=="sans",triangle:choice("triangle"),face,treatment};
   for(const [key,[,base,min,max,step]] of Object.entries(ranges)){
@@ -134,6 +138,7 @@ export function settings(raw:string|null,quiet=false,paper?:Paper):Values{
     result[key]=typeof n==="number"&&Number.isFinite(n)?
       Number((min+step*Math.round((Math.min(max,Math.max(min,n))-min)/step)).toFixed(4)):style[key]??base;
   }
+  if(paper==="rails"&&typeof get("formula")!=="number")result["formula"]=readingFormula(Number(result["size"]));
   const inks=paper==="rails"?manuscriptColors(theme):palette(
     paper==="desk"?["#ffffff","#85848b","#e9c58c","#ab9377","#fff0cb"]:
     paper==="line"?palettes.Parchment:paper==="dark"?palettes["Dark manuscript"]:
@@ -150,8 +155,13 @@ function complete(v:Record<string,unknown>):v is Values{
   return isManuscript(v["theme"])&&faces.some(f=>v["face"]===f)&&treatments.some(t=>v["treatment"]===t)&&typeof v["roman"]==="boolean"&&typeof v["triangle"]==="boolean"&&typeof v["linked"]==="boolean"&&Object.keys(ranges).every(k=>Number.isFinite(v[k]))&&
     Object.keys(colors).every(k=>typeof v[k]==="string");
 }
+export function readingFormula(size:number){
+  const [,,low,high,step]=ranges.formula;
+  return Math.min(high,Math.max(low,Math.round(size*1.35/step)*step));
+}
 export function encode(values:Values,quiet=false,paper?:Paper){
   const defaults=settings(paper==="rails"?JSON.stringify({theme:values.theme}):null,quiet,paper);
+  if(paper==="rails")defaults.formula=readingFormula(values.size);
   return JSON.stringify(Object.fromEntries(Object.entries(values).filter(([key,value])=>
     key==="theme"&&values.theme!=="Midnight"||value!==Reflect.get(defaults,key)||key==="below"&&!values.linked)));
 }

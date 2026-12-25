@@ -1,5 +1,6 @@
 import {test,expect,type Page} from "@playwright/test";
 import { capture } from "./math-layout-study.ts";
+import {writeFile} from "node:fs/promises";
 
 const url="/experiments/math-layout/passage.html";
 test("the composition article is a complete static edition without script",async({browser},info)=>{
@@ -895,6 +896,127 @@ test("action layout studio keeps the proof behind expandable steps and preserves
     await page.goto("about:blank");
   }
   expect(errors).toEqual([]);
+});
+
+test("enclosing layout studio keeps its canvas color before scripts and fonts arrive",async({page},info)=>{
+  await page.emulateMedia({colorScheme:"light"});
+  await page.setViewportSize({width:1280,height:850});
+  for(const [theme,expected] of [["Midnight","rgb(16, 21, 34)"],["Graphite","rgb(23, 25, 30)"],["Paper","rgb(250, 248, 243)"]] as const){
+    let release!:()=>void;
+    const pending=new Promise<void>(resolve=>{release=resolve;});
+    await page.route("**/*",async route=>{
+      const req=route.request();
+      if(req.url().includes("/passage/entry.ts")||req.resourceType()==="font")await pending;
+      await route.continue();
+    });
+    const params=theme==="Midnight"?"":theme==="Paper"?"&theme=Paper":"&layout="+encodeURIComponent(JSON.stringify({theme}));
+    const canvas=()=>page.locator("html").evaluate(el=>getComputedStyle(el).backgroundColor);
+    let cold:string,measure:number;
+    try{
+      await page.goto(url+"?stage=rails"+params+"#composition",{waitUntil:"commit"});
+      await expect(page.locator("#reading h1")).toBeVisible();
+      await expect(page.locator("#studio")).toHaveCount(0);
+      cold=await canvas();
+      measure=(await page.locator("#reading").boundingBox())!.width;
+      // Playwright's screenshot waits for the fonts that we intentionally hold.
+      const cdp=await page.context().newCDPSession(page);
+      const frame=await cdp.send("Page.captureScreenshot");
+      await writeFile(info.outputPath(theme+"-cold.png"),frame.data,"base64");
+      await cdp.detach();
+    }finally{release();}
+    await expect(page.locator("#argument")).toHaveAttribute("data-live","");
+    await page.evaluate(()=>document.fonts.ready);
+    await page.unrouteAll({behavior:"wait"});
+    await page.screenshot({path:info.outputPath(theme+"-ready.png")});
+    expect(cold).toBe(expected);
+    expect(await canvas()).toBe(expected);
+    expect((await page.locator("#reading").boundingBox())!.width).toBeCloseTo(measure);
+  }
+});
+
+test("enclosing layout studio keeps the same occurrence and reading size across themes",async({page},info)=>{
+  const root=page.locator("#argument"),cue=root.locator("#replace .cue"),stage=root.locator(".underlay");
+  const noOverflow=async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  for(const width of [390,1280]){
+    await page.setViewportSize({width,height:844});
+    await page.goto(url+"?stage=rails");
+    await expect(root).toHaveAttribute("data-live","");
+    await page.evaluate(()=>document.fonts.ready);
+    await page.screenshot({path:info.outputPath("opening-"+width+".png")});
+    await expect(cue).toHaveCSS("line-height","35px");
+    await expect(cue).toHaveCSS("letter-spacing","0.5px");
+    await expect(cue).toHaveCSS("font-weight","300");
+    await expect(page.locator("#definitions")).toHaveCSS("color",await page.locator(".intro").evaluate(el=>getComputedStyle(el).color));
+    await noOverflow();
+    await page.locator("#tune").click();
+    await page.locator("#typeface").selectOption({label:"Latin Modern"});
+    await page.locator("#math-tone").selectOption({label:"Periwinkle"});
+    await page.locator("#close-desk").click();
+    await expect(cue).toHaveCSS("font-family",/LM Roman/);
+    await expect(page.locator("#definitions")).toHaveCSS("color","rgb(169, 184, 255)");
+    await page.screenshot({path:info.outputPath("roman-"+width+".png")});
+    await page.goto(url+"?stage=rails&at=.64#replace");
+    await expect(root).toHaveAttribute("data-at","0.32");
+    const original=await stage.locator("svg").elementHandle();
+    const pos=await cue.boundingBox();
+    for(const name of ["Midnight","Paper","Graphite"]){
+      await page.locator("#tune").click();
+      await page.locator("#manuscript").selectOption(name);
+      await expect(page.locator("#math-tone")).toHaveValue("Text color");
+      await page.locator("#close-desk").click();
+      await expect(root).toHaveAttribute("data-at","0.32");
+      await expect.poll(async()=>Math.abs((await cue.boundingBox())!.y-pos!.y)).toBeLessThan(1.1);
+      expect(await original!.evaluate(el=>el===document.querySelector(".underlay svg"))).toBe(true);
+      await page.screenshot({path:info.outputPath(name+"-split-"+width+".png")});
+    }
+    await page.locator("#inspect").click();
+    await expect(page.locator("dialog[open] .inspect")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(root).toHaveAttribute("data-at","0.32");
+    await page.locator("#tune").click();
+    await page.locator("#reading-size").selectOption({label:"Large · 32"});
+    await page.locator("#close-desk").click();
+    await expect(cue).toHaveCSS("font-size","32px");
+    await expect(root).toHaveAttribute("data-at","0.32");
+    await noOverflow();
+    await page.screenshot({path:info.outputPath("large-"+width+".png")});
+    await page.locator("#options summary").click();
+    const saved=await page.locator("#permalink").getAttribute("href");
+    await page.goto(saved!);
+    await expect(root).toHaveAttribute("data-at","0.32");
+    await expect(page.locator("html")).toHaveAttribute("data-manuscript","Graphite");
+    await expect(cue).toHaveCSS("font-size","32px");
+    await page.locator("#fold").click();
+    await expect(cue).toBeHidden();
+    await page.locator("#fold").click();
+    await expect(cue).toBeVisible();
+    await page.keyboard.press("h");
+    await expect(page.locator("#tune")).toBeHidden();
+    await page.keyboard.press("h");
+    await expect(page.locator("#tune")).toBeVisible();
+  }
+});
+
+test("enclosing layout studio respects static reading, print and leaving the experiment",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce",colorScheme:"light"});
+  await page.goto(url+"?stage=rails&theme=Midnight");
+  await expect(page.locator("#motion")).toHaveValue("paper");
+  await expect(page.locator(".underlay")).toBeHidden();
+  await expect(page.locator("html")).toHaveCSS("background-color","rgb(16, 21, 34)");
+  await page.emulateMedia({media:"print"});
+  await expect(page.locator("html")).toHaveCSS("background-color","rgb(255, 255, 255)");
+  await expect(page.locator("#reading nav")).toBeHidden();
+  for(const row of await page.locator("[data-state]").all())await expect(row).toBeVisible();
+  await page.emulateMedia({media:"screen",reducedMotion:"no-preference",colorScheme:"light"});
+  await page.locator("#options summary").click();
+  await page.locator("#motion").selectOption("live");
+  await page.locator("#stage").selectOption("under");
+  await expect(page.locator("html")).not.toHaveAttribute("data-manuscript");
+  await expect(page.locator("html")).toHaveCSS("background-color","rgb(252, 251, 248)");
+  await page.locator("#stage").selectOption("rails");
+  await expect(page.locator("html")).toHaveAttribute("data-manuscript","Midnight");
+  await page.emulateMedia({forcedColors:"active"});
+  await expect(page.locator("html")).not.toHaveAttribute("data-manuscript");
 });
 
 test("enclosing layout studio keeps the working surface while prose and rails pass",async({page},info)=>{

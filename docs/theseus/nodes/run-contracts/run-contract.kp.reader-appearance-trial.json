@@ -1,0 +1,48 @@
+{
+  "id": "run-contract.kp.reader-appearance-trial",
+  "kind": "run-contract",
+  "title": "Reader appearance trial",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.reader-appearance.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md",
+      "summary": "First loop for appearance approved by go on proposed loop"
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'enclosing layout studio'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "One article, cold-load diagnosis, presentation, presets, scoped checks and review evidence"
+  ],
+  "disallowedWork": [
+    "No motion or model change, other lessons, promotion or Eco work"
+  ],
+  "goal": "Review one composition on phone and desktop across three appearances and cold load",
+  "target": "task.kp.reader-appearance",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One verified, reversible article and checks before review",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "One article ready for human judgment, user pause, genuine blocker or session limit"
+  ],
+  "slices": [
+    {
+      "id": "article",
+      "title": "Consolidate type, spacing, inherited ink and early theme resolution",
+      "summary": "HUMAN_CHECKPOINT. One enclosing article ready for visual review across three appearances.",
+      "status": "complete"
+    }
+  ]
+}
