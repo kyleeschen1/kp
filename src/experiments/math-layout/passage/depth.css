@@ -1,0 +1,86 @@
+@font-face { font-family:"LM Display";src:url("../../../assets/fonts/passage/lmroman17-regular.otf") format("opentype");font-display:swap }
+@font-face { font-family:"CMU Bright";src:url("../../../assets/fonts/passage/cmunbmr.otf") format("opentype");font-display:swap }
+@font-face { font-family:"STIX Two";src:url("../../../assets/fonts/passage/STIXTwoText-Regular.otf") format("opentype");font-display:swap }
+@font-face { font-family:"Montserrat Light";src:url("../../../assets/fonts/passage/Montserrat-Light.otf") format("opentype");font-display:swap }
+
+#studio:not([data-line]) :is(.depth-choices,details:has(#t-words)),#studio[data-line] .knob:has(:is(#t-scale,#t-handoff)) {display:none}
+#studio[data-line] .depth-choices {display:grid; gap:.6rem; margin-bottom:.6rem}
+#studio[data-line] .depth-choices select {margin-top:.18rem}
+#studio[data-line] #typeface {width:100%}
+@media screen {
+  #reading:has(#argument[data-live][data-plane="line"]) {
+    --line-size:calc(var(--t-size) * 1px);
+    max-width:calc(var(--t-width) * 28px + 2.5rem);
+  }
+  #reading:has(#argument[data-plane="line"][data-face="display"]) {--prose-face:"LM Display"}
+  #reading:has(#argument[data-plane="line"][data-face="bright"]) {--prose-face:"CMU Bright"}
+  #reading:has(#argument[data-plane="line"][data-face="source"]) {--prose-face:"Source Serif 4";--prose-weight:300}
+  #reading:has(#argument[data-plane="line"][data-face="stix"]) {--prose-face:"STIX Two"}
+  #reading:has(#argument[data-plane="line"][data-face="geometric"]) {--prose-face:"Montserrat Light"}
+  #reading:has(#argument[data-plane="line"][data-face="sans"]) {--prose-face:var(--body)}
+  #reading:has(#argument[data-live][data-plane="line"]) #example :is(.intro,#question,.check-intro p),
+  #reading #argument[data-live][data-plane="line"][data-paper] .cue {
+    font:var(--prose-weight,400) var(--line-size)/var(--t-leading) var(--prose-face,"LM Roman"),var(--serif);
+    letter-spacing:calc(var(--t-tracking) * 1em);
+    word-spacing:calc(var(--t-words) * 1em);
+    font-synthesis:none;
+  }
+  #reading #argument[data-live][data-plane="line"][data-paper] {
+    font-size:var(--line-size);
+    --expression:min(calc(var(--t-formula) * 1px),calc(84cqi / var(--box-width)));
+    --voice:color-mix(in srgb,var(--t-voice) calc(1% * var(--t-voiceLight)),var(--paper));
+    --ice:color-mix(in srgb,var(--t-math) 68%,white);
+  }
+  #reading #argument[data-live][data-plane="line"] .cue {
+    --halo:color-mix(in srgb,var(--paper) calc(var(--t-cover) * 1%),transparent);
+    text-shadow:0 1px 1px var(--halo),0 -1px 1px var(--halo),1px 0 1px var(--halo),-1px 0 1px var(--halo);
+  }
+  /* Knock out the full rail width beneath every instruction. The rest
+     of the paragraph remains transparent except for the line feathers. */
+  #argument[data-live][data-plane="line"] .cue::after {
+    content:""; position:absolute; z-index:-1; pointer-events:none;
+    inset:0 auto 0 calc(var(--inset) - .55em); width:1.1em; background:var(--paper);
+  }
+  #argument[data-live][data-plane="line"] .veil-line::before {
+    --falloff:7px;
+    background:color-mix(in srgb,var(--paper) calc(1% * var(--t-cover)),transparent);
+    backdrop-filter:none;
+  }
+  /* The host must not flatten its children into a single stacking context.
+     A retained path lives either below the prose or on one raised surface. */
+  #reading #argument[data-live][data-plane="line"] .underlay {
+    top:var(--position); transform:none; opacity:1; z-index:auto;
+    --flat-ink:color-mix(in srgb,var(--math) calc(var(--t-base) * 1%),var(--paper));
+    color:var(--flat-ink);
+  }
+  #reading #argument[data-live][data-plane="line"] .underlay::before {display:none}
+  #reading #argument[data-live][data-plane="line"] .underlay > svg {filter:none;z-index:1}
+  #reading #argument[data-live][data-plane="line"][data-paper] .underlay path[color] {color:inherit}
+  #reading #argument[data-live][data-plane="line"] .flight {
+    position:absolute; top:0; left:0; width:0; height:0; z-index:4;
+    transform-origin:var(--pivot-x) var(--pivot-y);
+    transform:perspective(800px) translateZ(calc(var(--flight) * var(--t-lift) * 1px));
+    --raised:color-mix(in srgb,var(--ice) calc(var(--t-light) * 1%),var(--paper));
+    color:color-mix(in srgb,var(--raised) calc(var(--flight) * 100%),var(--flat-ink));
+  }
+  #reading #argument[data-live][data-plane="line"] .underlay[data-raised]::after {
+    position:absolute; content:""; pointer-events:none; width:calc((var(--box-width) + 6) * 1em); height:8em;
+    left:0; top:calc(var(--height-fraction) * 4px); z-index:3;
+    transform:translate(-50%,-50%);mask-image:var(--cast-mask);background:var(--paper);
+    opacity:calc(var(--t-shadow) * .01 * var(--height-fraction));
+    backdrop-filter:blur(calc(var(--t-spread) * 1px));
+  }
+  /* At constant depth the equivalent projection lets the browser draw
+     crisp SVG curves instead of stretching the composited pixels. */
+  #reading #argument[data-live][data-plane="line"] .flight[data-level] {
+    transform:scale(calc(800 / (800 - var(--flight) * var(--t-lift))));
+  }
+  #reading #argument[data-live][data-plane="line"] .flight path {
+    stroke-width:calc((var(--t-stroke) + var(--flight) * .45) * 1px);
+  }
+  #reading:has(#argument[data-live][data-plane="line"][data-playing="true"]) nav:not(:hover,:focus-within,:has(details[open])),
+  body:has(#argument[data-live][data-plane="line"][data-playing="true"]) #studio:not(:hover,:focus-within) {opacity:.55}
+}
+@media screen and (max-width:520px) {
+  #reading:has(#argument[data-live][data-plane="line"]) {--line-size:calc(var(--t-size) * 6px / 7)}
+}

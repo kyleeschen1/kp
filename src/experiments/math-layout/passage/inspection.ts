@@ -33,6 +33,12 @@ function drawing(host:HTMLElement,scene:Scene){
 function pick(scene:Scene,v:SVGSVGElement,e:MouseEvent){
   // The event needs only the outer frame. The prepared math owns every
   // hit box, including negative bearings and partially traveling glyphs.
+  // CSS perspective changes the projected size. Raised surfaces stay
+  // parallel to the page, so their visible viewport gives the exact inverse.
+  if(v.parentElement?.classList.contains("flight")){
+    const r=v.getBoundingClientRect(),b=v.viewBox.baseVal;
+    return pickHere(scene,b.x+(e.clientX-r.left)*b.width/r.width,b.y+(e.clientY-r.top)*b.height/r.height);
+  }
   const matrix=v.getScreenCTM();
   if(!matrix)return {kind:"miss"} as const;
   const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
@@ -189,7 +195,10 @@ export function inspection(root:HTMLElement,plan:ReturnType<typeof workingPlan>,
       trigger.setAttribute("aria-describedby",hint.id);
       hint.textContent="Selected "+choice.name+". Reopen to inspect this occurrence.";
       const b=extent(scene.entries.filter((_,k)=>choice.targets.includes(scene.letters[k]!.key)).map(e=>e.mark));
-      mark=svg(v,"rect",{"data-return":choice.key,x:b.left-.065,y:b.top-.075,
+      const target=scene.letters.find(l=>choice.targets.includes(l.key));
+      const view=host===stage&&target?Array.from(host.querySelectorAll<SVGPathElement>('path[visibility="visible"]'))
+        .find(path=>path.dataset["part"]===target.part)?.ownerSVGElement:v;
+      mark=svg(view??v,"rect",{"data-return":choice.key,x:b.left-.065,y:b.top-.075,
         width:b.right-b.left+.13,height:b.bottom-b.top+.15,rx:.075,fill:"none",
         stroke:"var(--relation)","stroke-width":.035,"pointer-events":"none"});
     };
@@ -202,14 +211,16 @@ export function inspection(root:HTMLElement,plan:ReturnType<typeof workingPlan>,
         e.preventDefault();read();
       };
     }
-    v.onpointerdown=e=>{if(e.button===0&&active())pause();};
-    v.onclick=e=>{if(active())read(e);};
+    const events=host===stage?host:v;
+    events.onpointerdown=e=>{if(e.button===0&&active())pause();};
+    events.onclick=e=>{if(active())read(e);};
     function read(e?:MouseEvent){
       pause();
       const scene=model.read(surface());
       const resume=saved&&saved.surface.sheet===scene.surface.sheet&&
         scene.choices.find(c=>c.key===saved!.key&&c.source===saved!.source);
-      const hit=e?pick(scene,v,e):resume?{kind:"hit" as const,choice:resume}:{kind:"miss" as const};
+      const target=e?.target instanceof Element?e.target.closest("svg"):undefined;
+      const hit=e?pick(scene,target??v,e):resume?{kind:"hit" as const,choice:resume}:{kind:"miss" as const};
       inspector(stack,model,scene,hit,trigger,remember,input);
     }
     return {host,v,read,active};

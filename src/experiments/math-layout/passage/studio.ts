@@ -1,4 +1,4 @@
-import {colors,groups,palettes,palette,ranges,settings,encode,type Paper,type Values} from "./tuning.ts";
+import {faces,treatments as depthModes,colors,groups,palettes,palette,ranges,settings,encode,type Paper,type Values} from "./tuning.ts";
 import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {movingAt} from "./corridor.ts";
@@ -9,6 +9,8 @@ import "./studio.css";
 import "./quiet.css";
 import "./illumination.css";
 import "./stationary.css";
+import "@fontsource/source-serif-4/latin-300.css";
+import "./depth.css";
 
 type Reader={
   root:HTMLElement;rate:HTMLSelectElement;passages:HTMLElement[];
@@ -25,6 +27,13 @@ function panel(){
     <header><b>Layout</b><button id="guides" aria-pressed="false">Guides</button><button id="hide">Hide</button><button id="close-desk" aria-label="Close layout">×</button></header>
     <div class="freezes">${["Departure","Crossing","Transform","Landing"].map((n,i)=>`<button data-freeze="${i}">${n}</button>`).join("")}</div>
     <div class="scroll">
+    <div class="depth-choices">
+      <label>Depth<select id="depth">
+        <option value="selective">Selective lift</option><option value="whole">Whole lift</option>
+        <option value="above">Always above</option><option value="behind">Always behind</option>
+      </select></label>
+      <label>Reading size<select id="reading-size"><option>Compact · 20</option><option>Balanced · 24</option><option>Reading · 28</option><option>Large · 32</option><option disabled>Custom</option></select></label>
+    </div>
     <div class="depth-options">
       <label>Math ink<select id="math-tone"><option>Parchment gold</option><option>Apricot</option><option>Rose</option><option>Lavender</option><option>Ivory</option><option>Ice blue</option><option disabled>Custom</option></select></label>
     </div>
@@ -34,7 +43,7 @@ function panel(){
     </div>
     <details open><summary>Palette</summary>
     <div class="variants">
-      <label>Prose<select id="typeface"><option>Latin Modern</option><option>Sans</option></select></label>
+      <label>Prose<select id="typeface"><option>Latin Modern</option><option>Sans</option><option>Latin Modern 17</option><option>CMU Bright</option><option>Source Serif 4 Light</option><option>STIX Two Text</option><option>Montserrat Light</option></select></label>
       <label>Pointer<select id="pointer"><option>Triangle</option><option>Grip</option></select></label>
     </div>
     <select id="palette" aria-label="Palette">${options(Object.keys(palettes))}<option disabled>Custom</option></select>
@@ -84,16 +93,22 @@ export function studio(reader:Reader){
     {lineCover:0,broadCover:0,defocus:0,strength:100}
   ];
   const typeface=host.querySelector<HTMLSelectElement>("#typeface")!;
+  const depth=host.querySelector<HTMLSelectElement>("#depth")!;
+  const readingSize=host.querySelector<HTMLSelectElement>("#reading-size")!;
   const pointer=host.querySelector<HTMLSelectElement>("#pointer")!;
   let paper=selectedPaper();
   let quiet=!!paper||root.dataset["stage"]==="quiet";
   let values=settings(available()?entry.get("layout"):null,quiet,paper);
+  const mode=depthModes.find(value=>value===entry.get("depth"));
+  if(mode&&paper==="line")values.treatment=mode;
   let defaults=settings(null,quiet,paper);
   const previous=new Map<string,Values>();
   const preset=()=>paper??(quiet?"quiet":"prose");
   if(entry.has("rate")&&Array.from(rate.options).some(o=>o.value===entry.get("rate")))values.speed=Number(rate.value);
   const write=(url:URL)=>{
     const data=encode(values,quiet,paper);
+    if(paper==="line")url.searchParams.set("depth",values.treatment);
+    else url.searchParams.delete("depth");
     if(illuminated()&&paper&&(paper==="light"||paper==="dark"))url.searchParams.set("paper",paper);
     else url.searchParams.delete("paper");
     if(available()&&data!=="{}")url.searchParams.set("layout",data);
@@ -104,7 +119,13 @@ export function studio(reader:Reader){
   tone.onchange=()=>update({math:inks[tone.selectedIndex]});
   const update=(change:object,refresh=true)=>{
     values=settings(JSON.stringify({...values,...change}),quiet,paper);
-    typeface.selectedIndex=values.roman?0:1;
+    typeface.selectedIndex=faces.indexOf(values.face);
+    for(const option of typeface.options)option.hidden=paper!=="line"&&option.index>1;
+    depth.value=values.treatment;
+    root.dataset["depth"]=values.treatment;
+    root.dataset["face"]=values.face;
+    readingSize.selectedIndex=[20,24,28,32].indexOf(values.size);
+    if(readingSize.selectedIndex<0)readingSize.selectedIndex=4;
     pointer.selectedIndex=values.triangle?0:1;
     root.toggleAttribute("data-roman",values.roman);
     root.toggleAttribute("data-triangle",paper!=="line"&&values.triangle);
@@ -153,7 +174,9 @@ export function studio(reader:Reader){
     }
   };
   update({},false);
-  typeface.onchange=()=>update({roman:typeface.selectedIndex===0});
+  typeface.onchange=()=>update({face:faces[typeface.selectedIndex]});
+  depth.onchange=()=>update({treatment:depth.value});
+  readingSize.onchange=()=>update({size:[20,24,28,32][readingSize.selectedIndex]});
   pointer.onchange=()=>update({triangle:pointer.selectedIndex===0});
   function switchMode(){
     const nextPaper=selectedPaper();

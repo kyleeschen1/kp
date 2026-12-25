@@ -7,6 +7,19 @@ B. Jackowski and J. M. Nowacki on behalf of TeX Users Groups.
 See [GUST Font License](GUST-FONT-LICENSE.txt) and the
 [complete distribution](https://ctan.org/pkg/lm).
 
+## Passage comparisons
+
+The fixed-line passage includes the unmodified Latin Modern display cut
+`passage/lmroman17-regular.otf` under the GUST license above. The other
+unmodified TeX Live fonts in this directory have individual SIL Open Font
+License notices.
+
+- CMU Bright (`cmunbmr.otf`) — [Computer Modern Unicode](passage/cm-unicode-OFL.txt)
+- Montserrat Light (`Montserrat-Light.otf`) — [Montserrat](passage/montserrat-OFL.txt)
+- STIX Two Text (`STIXTwoText-Regular.otf`) — [STIX Fonts](passage/stix2-otf-OFL.txt)
+
+Source Serif 4 Light comes from the existing `@fontsource/source-serif-4` package.
+
 # Kinetic Press New Computer Modern Mono web subsets
 
 The opt-in math layout lab measures Regular in a prepared fraction. Its

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {span,stageAt,type Crossing} from "../src/experiments/math-layout/passage/corridor.ts";
 import {onNewPaper,suspendPose} from "../src/experiments/math-layout/passage/position.ts";
+import {elevationAt} from "../src/experiments/math-layout/passage/lift.ts";
 import {readingAt} from "../src/experiments/math-layout/passage/flow.ts";
 import {quietClock} from "../src/experiments/math-layout/passage/quiet-clock.ts";
 import {settings,encode} from "../src/experiments/math-layout/passage/tuning.ts";
@@ -307,6 +308,28 @@ test("read ahead lights the next instruction before the pointer passes under its
   }
 });
 
+test("each crossing lifts and returns the same inputs on a reversible clock",()=>{
+  const tune=settings(null,true,"line");
+  assert.equal(tune.treatment,"selective");
+  for(const p of [0,.5,1]){
+    assert.deepEqual(elevationAt("selective",p),{front:false,lift:0});
+    assert.deepEqual(elevationAt("whole",p),{front:false,lift:0});
+  }
+  for(const start of [0,.5]){
+    const amount=(t:number)=>elevationAt("selective",start+t);
+    assert.deepEqual(amount(.25),{front:true,lift:1});
+    for(let i=0;i<=50;i++){
+      const t=i/200;
+      assert.ok(Math.abs(amount(t).lift-amount(.5-t).lift)<1e-10);
+      if(i)assert.ok(amount(t).lift>=amount((i-1)/200).lift);
+      assert.deepEqual(elevationAt("behind",start+t),{front:false,lift:0});
+      assert.deepEqual(elevationAt("above",start+t),{front:true,lift:0});
+    }
+  }
+  const custom=settings('{"face":"bright","treatment":"whole","size":24}',true,"line");
+  assert.deepEqual(settings(encode(custom,true,"line"),true,"line"),custom);
+});
+
 test("fixed line progress spans only contact through clearance, even with wrapped words",()=>{
   const tune=settings(null,true,"line");
   const build=(wrap:number,radius:number)=>{
@@ -332,6 +355,9 @@ test("fixed line progress spans only contact through clearance, even with wrappe
       const ms=(travel:number)=>timeOf(page,{move:i,travel});
       assert.equal(ms(s.finish)-ms(s.begin),i?1350:2400);
       assert.equal(ms(1)-ms(s.finish),tune.land);
+      const attention=(travel:number)=>readingAt(page.spans,i,travel,undefined,tune.focus,tune.anticipation).passages[i]!.text;
+      assert.equal(attention(s.begin-.1*s.em/s.length),1);
+      assert.ok(attention(s.finish)<attention(s.begin));
     }
     assert.deepEqual(readingAt(page.spans,0,1),readingAt(page.spans,1,0));
   }

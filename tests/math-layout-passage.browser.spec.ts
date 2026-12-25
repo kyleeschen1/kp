@@ -718,6 +718,7 @@ test("fixed line layout studio clocks just the overlap and holds the result in w
     await expect(page.locator("vite-error-overlay")).toHaveCount(0);
     await expect(root.locator(".energy-derivation-rail")).toBeHidden();
     await expect(line.locator("span")).toHaveCSS("width","1px");
+    await expect(root.locator("#replace .cue")).toHaveCSS("font-size",width===375?"24px":"28px");
     const sample=()=>root.evaluate(el=>{
       const box=(s:string)=>el.querySelector(s)!.getBoundingClientRect();
       const bar=box('[role="slider"] span'),cue=box("#replace .cue"),next=box("#square .cue");
@@ -789,4 +790,48 @@ test("fixed line layout studio clocks just the overlap and holds the result in w
     await page.goto("about:blank");
   }
   expect(errors).toEqual([]);
+});
+
+test("depth layout studio raises only the two bound inputs and keeps their addresses",async({page},info)=>{
+  await page.setViewportSize({width:1100,height:880});
+  await page.goto(url+"?stage=line&at=.64#replace");
+  const root=page.locator("#argument"),work=root.locator(".underlay");
+  await expect(root).toHaveAttribute("data-at","0.32");
+  await expect(root.locator("#replace .cue")).toHaveCSS("font-size","28px");
+  const raised=work.locator(".flight");
+  await expect(raised).toHaveCount(2);
+  const addresses=()=>work.locator('path[data-address]').evaluateAll(nodes=>nodes.map(m=>m.getAttribute("data-address")).sort());
+  const original=await addresses();
+  expect(new Set(original).size).toBe(original.length);
+  for(const which of [1,0]){
+    const x=raised.locator('path[data-part="call.'+which+'"][data-symbol="x"]');
+    await x.click();
+    await expect(page.locator('dialog .role')).toContainText(which?"after the plus":"under the square");
+    await page.keyboard.press("Escape");
+    await expect(root).toHaveAttribute("data-at","0.32");
+    await page.keyboard.press("Escape");
+  }
+  await page.goto(url+"?stage=line&at=.5#square");
+  await expect(root).toHaveAttribute("data-at","0.75");
+  await page.locator("#tune").click();
+  const depth=page.locator("#depth");
+  for(const mode of ["selective","whole","above","behind","selective"]){
+    await depth.selectOption(mode);
+    await expect(root).toHaveAttribute("data-depth",mode);
+    await expect(raised).toHaveCount(mode==="selective"?2:mode==="behind"?0:1);
+    expect(await addresses()).toEqual(original);
+    const join=work.locator('path[data-part="join"][visibility="visible"]');
+    expect(await join.evaluate(m=>!!m.closest(".flight"))).toBe(mode==="above"||mode==="whole");
+    await expect(root).toHaveAttribute("data-at","0.75");
+    await page.screenshot({path:info.outputPath("depth-"+mode+".png")});
+  }
+  for(const [label,family] of [["Latin Modern 17","LM Display"],["CMU Bright","CMU Bright"],["STIX Two Text","STIX Two"],["Source Serif 4 Light","Source Serif 4"],["Montserrat Light","Montserrat Light"]] as const){
+    await page.locator("#typeface").selectOption({label});
+    await expect(root.locator("#replace .cue")).toHaveCSS("font-family",new RegExp(family));
+    expect(await page.evaluate(async name=>(await document.fonts.load('28px "'+name+'"')).length,family)).toBeGreaterThan(0);
+  }
+  await page.locator("#close-desk").click();
+  await root.getByRole("slider").press("End");
+  await expect(raised).toHaveCount(0);
+  expect(await addresses()).toEqual(original);
 });

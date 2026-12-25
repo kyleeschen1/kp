@@ -50,7 +50,7 @@
     backdrop-filter:blur(calc(var(--t-spread) * 1px));
     opacity:calc(var(--t-shadow) * .01 * (.8 + .2 * var(--passing,0)));
   }
-  #reading #argument[data-live][data-plane]:not([data-plane="back"]) .underlay svg {
+  #reading #argument[data-live][data-plane]:not([data-plane="back"],[data-plane="line"]) .underlay svg {
     filter:drop-shadow(0 2px 2px color-mix(in srgb,var(--paper) calc(1% * var(--t-shadow)),transparent));
   }
   #reading #argument[data-live][data-plane] .cue:has(:focus-visible) {z-index:5}
@@ -87,7 +87,7 @@
   #reading #argument[data-live][data-plane="line"][data-marker="point"] [data-derivation-handle]::after {
     content:""; position:absolute; right:50%;
     font-size:var(--expression);
-    top:calc(50% + var(--baseline-offset));
+    top:50%;
     transform:translateY(-50%); width:.38em; height:.45em;
     clip-path:polygon(0 0,100% 50%,0 100%); background:var(--line-color);
   }

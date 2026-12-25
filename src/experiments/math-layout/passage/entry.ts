@@ -41,7 +41,7 @@ let geometry:Geometry;
 const paper=pagePosition();
 const stageHeight=Math.max(...plan.states.map(({box})=>box.rise+box.depth));
 root.style.setProperty("--box-height",String(stageHeight));
-root.style.setProperty("--envelope",String(plan.rise+plan.depth+plan.excursion));
+root.style.setProperty("--envelope",String(plan.rise+plan.depth+2*plan.excursion));
 root.style.setProperty("--excursion",String(plan.excursion));
 root.style.setProperty("--box-width",String(plan.width));
 let last:Position|undefined;
@@ -58,28 +58,24 @@ function measure(){
   geometry=next;
   const {centers,top,spans}=geometry;
   const radius=spans[0]!.fixed?.radius;
-  if(radius){
-    root.style.setProperty("--line-height",2*radius+"px");
-    // Bias spare room toward the raised branch. Keep the baseline fixed
-    // and closer to the line center even when only one row is visible.
-    root.style.setProperty("--baseline-offset","max(0px, calc(.5em * var(--excursion) - .75px * var(--t-padding) * var(--t-size)))");
-  }
+  if(radius)root.style.setProperty("--line-height",2*radius+"px");
   const first=spans[0]!.fixed?.railStart??spans[0]!.start;
   rail.style.top=(first-top)+"px";
   rail.style.height=((spans.at(-1)!.fixed?.railEnd??spans.at(-1)!.end)-first)+"px";
   foreground.measure(spans,tune.ends);
-  veils(spans[0]!.crossing==="lit"&&(!spans[0]!.fixed||root.dataset["plane"]==="back"));
+  veils(spans[0]!.crossing==="lit"&&(!spans[0]!.fixed||root.dataset["plane"]==="back"||!!radius));
   stops.forEach((stop,i)=>stop.style.top=(centers[i]!-first)+"px");
   return spans.map(({corridor},i)=>({id:String(i),passageId:passages[i]!.id,blockId:records[i]!.id,
     corridor,anchor:records[i]!}));
 }
 
 const offsets=plan.states.map(({box})=>(box.rise-box.depth-plan.rise+plan.depth)/2);
+let paintedDepth:string|undefined;
 function paint({move,travel,progress:preserved}:Position){
   const {spans,top,centers}=geometry,s=spans[move]!;
   const {progress:projected,phase,visibility:original,y}=stageAt(s,travel);
   const tune=nav.tuner.values();
-  const flow=s.continuous?readingAt(spans,move,travel,projected,tune.focus):undefined;
+  const flow=s.continuous?readingAt(spans,move,travel,projected,tune.focus,tune.anticipation):undefined;
   const line=flow?paper.align(geometry,y):y;
   const page=flow?.prose&&!s.fixed?manuscript(s,move,travel,line,tune):undefined;
   const visibility=s.fixed?1:page?page.copy:flow?Number(flow.working):original;
@@ -88,10 +84,11 @@ function paint({move,travel,progress:preserved}:Position){
   const progress=preserved!==undefined&&Math.abs(preserved-projected)<1e-10?preserved:projected;
   last={move,travel,progress};
   const position=(move+progress)/spans.length;
-  if(root.dataset["at"]!==String(position)||underlay.hasAttribute("data-continuous")!==Boolean(flow))
+  const depth=s.fixed?.radius?tune.treatment:undefined;
+  if(paintedDepth!==depth||root.dataset["at"]!==String(position)||underlay.hasAttribute("data-continuous")!==Boolean(flow))
     inspectionState?.releaseWork();
   const offset=s.fixed?0:(page?plan.balance(position):0)+offsets[move]!+(offsets[move+1]!-offsets[move]!)*smooth(progress);
-  underlay.style.setProperty("--position",`calc(${(page?.y??line)-top}px + ${s.fixed?.radius?"var(--baseline-offset)":offset+"em"})`);
+  underlay.style.setProperty("--position",`calc(${(page?.y??line)-top}px + ${offset}em)`);
   underlay.style.setProperty("--visibility",String(visibility));
   underlay.toggleAttribute("data-present",visibility>0);
   const distance=Math.min(y-s.start,s.end-y)/s.em;
@@ -110,7 +107,8 @@ function paint({move,travel,progress:preserved}:Position){
   root.dataset["at"]=String(position);
   root.dataset["moveIndex"]=String(move);
   root.dataset["travel"]=String(travel);
-  ink(position,s.crossing,distance,flow?.crossing??0,!!s.fixed);
+  ink(position,s.crossing,distance,flow?.crossing??0,!!s.fixed,depth);
+  paintedDepth=depth;
   // Give the live equation a clear line when two records approach closely.
   const clearance=1.5+s.compact;
   records.forEach((el,i)=>{

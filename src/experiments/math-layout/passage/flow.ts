@@ -4,16 +4,17 @@ const during=(p:number,start:number,end:number)=>smooth((p-start)/(end-start));
 
 // The new passage receives attention from the preceding one. It stays
 // current across the printed stop until the next sentence actually enters.
-export function readingAt(spans:readonly Span[],move:number,travel:number,progress=stageAt(spans[move]!,travel).progress,focus=1){
+export function readingAt(spans:readonly Span[],move:number,travel:number,progress=stageAt(spans[move]!,travel).progress,focus=1,anticipation=0){
   const s=spans[move]!;
   if(s.fixed?.radius){
     const edge=Math.max(1,focus*s.em)/s.length;
-    const enter=during(travel,Math.max(0,s.begin-2*edge),s.begin);
+    const ready=Math.max(s.begin*.35,s.begin-anticipation*s.em/s.length);
+    const enter=during(travel,Math.max(0,ready-edge),ready);
     const exit=during(travel,s.finish,Math.min(1,s.finish+edge));
     const crossing=enter-exit;
     // The approaching words get priority. As the result emerges, return
     // attention to the equation while the line remains lit through clearance.
-    const ink=crossing*(1-.54*during(progress,.54,1));
+    const ink=crossing*(1-.35*during(progress,.18,.48)-.22*during(progress,.68,1));
     const passages=spans.map((_,i)=>({text:i===move?ink:0,rail:i===move?crossing:0}));
     return {passages,notice:crossing*(1-during(progress,.35,.82)),crossing,beside:0,working:true,prose:true};
   }

@@ -11,11 +11,11 @@ const geometry={
   band:["Reading line",50,30,70,1,"%"]
 } as const;
 const type={
-  size:["Prose size",20,15,26,.5,"px"],
+  size:["Prose size",20,15,34,.5,"px"],
   weight:["Prose weight",300,200,500,25,""],
   grade:["Focus stroke",.24,0,.65,.01,"px"],
   leading:["Line height",1.35,1.05,1.8,.05,""],
-  tracking:["Letter spacing",.012,-.03,.08,.002,"em"],
+  tracking:["Letter spacing",.012,-.03,.08,.001,"em"],
   scale:["Equation size",1.35,.9,2,.05,"×"],
   stroke:["Equation stroke",0,0,.9,.05,"px"]
 } as const;
@@ -42,6 +42,19 @@ const timing={
   speed:["Play speed",1,.25,3,.05,"×"],
   gain:["Drag sensitivity",1,.25,4,.05,"×"]
 } as const;
+export const treatments=["selective","whole","above","behind"] as const;
+export type Treatment=typeof treatments[number];
+export const faces=["roman","sans","display","bright","source","stix","geometric"] as const;
+const presence={
+  words:["Word spacing",.055,0,.22,.005,"em"],
+  formula:["Math size",29,20,38,.5,"px"],
+  lift:["Lift",80,0,105,1,"px"],
+  light:["Raised math",100,55,100,1,"%"],
+  base:["Resting math",86,55,100,1,"%"],
+  voiceLight:["Focused prose",100,70,100,1,"%"],
+  anticipation:["Read ahead",.85,0,1.6,.05,"em"],
+  cover:["Prose feather",48,0,100,1,"%"]
+} as const;
 const depth={
   padding:["Stage padding",.48,0,2,.02,"em"],
   align:["Center alignment",0,0,100,1,"%"],
@@ -60,8 +73,8 @@ const lighting={
   broadCover:["Passage cover",15,0,100,1,"%"],
   defocus:["Stage blur",1,0,6,.1,"px"]
 } as const;
-export const groups=[["Spacing",geometry],["Type",type],["Focus & feather",focus],["Motion",timing],["Lighting",lighting],["Stationary stage",depth]] as const;
-export const ranges={...geometry,...type,...focus,...timing,...lighting,...depth};
+export const groups=[["Spacing",geometry],["Type",type],["Focus & feather",focus],["Motion",timing],["Lighting",lighting],["Stationary stage",depth],["Type & depth",presence]] as const;
+export const ranges={...geometry,...type,...focus,...timing,...lighting,...depth,...presence};
 export const colors={voice:"Active prose",quiet:"Quiet prose",math:"Math ink",rest:"Settled equations",thread:"Rail & input"};
 export const palettes={
   "Dark manuscript":["#ffffff","#747f94","#a6ceff","#8299bb","#ffe1a3"],
@@ -76,7 +89,7 @@ export const palettes={
   "Burgundy":["#802d40","#775c65","#30343a","#585860","#a12d47"],
   "Slate":["#405f78","#5e6c79","#171717","#505159","#1b598a"]
 } as const;
-export type Values=Record<keyof typeof ranges,number>&Record<keyof typeof colors,string>&{linked:boolean;roman:boolean;triangle:boolean};
+export type Values=Record<keyof typeof ranges,number>&Record<keyof typeof colors,string>&{linked:boolean;roman:boolean;triangle:boolean;face:typeof faces[number];treatment:Treatment};
 export function palette(values:readonly string[]){
   return Object.fromEntries(Object.keys(colors).map((key,i)=>[key,values[i]!]));
 }
@@ -93,9 +106,11 @@ export function settings(raw:string|null,quiet=false,paper?:Paper):Values{
   if(paper)Object.assign(style,{inset:1.05,inner:1.5,outer:.4,focus:.72,ends:.16});
   if(paper==="desk")Object.assign(style,{width:24,size:20,scale:1.4,height:5.8,above:1.75,below:1.75,
     inset:.9,prepare:1550,focus:1.15,illumination:0,railGlow:0,land:100,restMs:650});
-  if(paper==="line")Object.assign(style,{width:24,size:20,scale:1.35,height:4.3,above:2.2,below:2.2,
-    inset:.9,prepare:1200,land:800,focus:1.45,shadow:97,illumination:0,railGlow:0,railInk:89});
-  const result:Record<string,unknown>={linked,roman:choice("roman"),triangle:choice("triangle")};
+  if(paper==="line")Object.assign(style,{width:17,size:28,leading:1.45,tracking:.015,height:6.2,above:2,below:2,align:100,
+    inset:.7,prepare:1400,land:800,focus:1.05,shadow:56,spread:.8,illumination:0,railGlow:0,railInk:89});
+  const face=faces.find(v=>v===get("face"))??(choice("roman")?"roman":"sans");
+  const treatment=treatments.find(v=>v===get("treatment"))??"selective";
+  const result:Record<string,unknown>={linked,roman:face!=="sans",triangle:choice("triangle"),face,treatment};
   for(const [key,[,base,min,max,step]] of Object.entries(ranges)){
     const n=get(linked&&key==="below"?"above":key);
     result[key]=typeof n==="number"&&Number.isFinite(n)?
@@ -109,7 +124,7 @@ export function settings(raw:string|null,quiet=false,paper?:Paper):Values{
   return result;
 }
 function complete(v:Record<string,unknown>):v is Values{
-  return typeof v["roman"]==="boolean"&&typeof v["triangle"]==="boolean"&&typeof v["linked"]==="boolean"&&Object.keys(ranges).every(k=>Number.isFinite(v[k]))&&
+  return faces.some(f=>v["face"]===f)&&treatments.some(t=>v["treatment"]===t)&&typeof v["roman"]==="boolean"&&typeof v["triangle"]==="boolean"&&typeof v["linked"]==="boolean"&&Object.keys(ranges).every(k=>Number.isFinite(v[k]))&&
     Object.keys(colors).every(k=>typeof v[k]==="string");
 }
 export function encode(values:Values,quiet=false,paper?:Paper){
