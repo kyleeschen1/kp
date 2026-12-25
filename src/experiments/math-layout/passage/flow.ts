@@ -6,6 +6,19 @@ const during=(p:number,start:number,end:number)=>smooth((p-start)/(end-start));
 // current across the printed stop until the next sentence actually enters.
 export function readingAt(spans:readonly Span[],move:number,travel:number,progress=stageAt(spans[move]!,travel).progress,focus=1,anticipation=0){
   const s=spans[move]!;
+  if(s.fixed?.enclosed){
+    const {top,bottom}=s.fixed,y=s.start+travel*s.length;
+    const read=Math.min(anticipation*s.em,(top-s.start)*.4);
+    const edge=Math.max(1,Math.min(focus*s.em,(top-s.start)*.5));
+    const incoming=during(y,top-read-edge,top-read);
+    const crossing=incoming*(1-during(y,bottom,s.begin*s.length+s.start));
+    const notice=during(progress,0,.24)*(1-during(progress,.7,1));
+    const passages=spans.map((_,i)=>{
+      const amount=i===move?incoming:i===move-1?1-incoming:0;
+      return {rail:amount,text:amount};
+    });
+    return {passages,notice,crossing,beside:0,working:true,prose:true};
+  }
   if(s.fixed?.radius){
     const edge=Math.max(1,focus*s.em)/s.length;
     if(s.fixed.steps){

@@ -841,7 +841,7 @@ test("action layout studio keeps the proof behind expandable steps and preserves
   page.on("pageerror",error=>errors.push(error.message));
   for(const width of [1080,375]){
     await page.setViewportSize({width,height:815});
-    await page.goto(url+"?stage=line&at=0&hold=read.0.55#replace");
+    await page.goto(url+"?stage=line&steps=actions&at=0&hold=read.0.55#replace");
     const root=page.locator("#argument"),stage=root.locator(".underlay"),line=root.getByRole("slider");
     await expect(root).toHaveAttribute("data-depth","behind");
     await page.evaluate(()=>document.fonts.ready);
@@ -866,7 +866,7 @@ test("action layout studio keeps the proof behind expandable steps and preserves
     await expect(root).toHaveAttribute("data-at","0.5");
     expect(Math.abs(await edge()-start)).toBeLessThan(1);
     await page.screenshot({path:info.outputPath("actions-result-"+width+".png")});
-    await page.goto(url+"?stage=line&at=.6#square");
+    await page.goto(url+"?stage=line&steps=actions&at=.6#square");
     await expect(root).toHaveAttribute("data-at","0.8");
     await expect(stage.locator(".flight")).toHaveCount(0);
     await page.screenshot({path:info.outputPath("actions-transform-"+width+".png")});
@@ -895,4 +895,96 @@ test("action layout studio keeps the proof behind expandable steps and preserves
     await page.goto("about:blank");
   }
   expect(errors).toEqual([]);
+});
+
+test("enclosing layout studio keeps the working surface while prose and rails pass",async({page},info)=>{
+  const errors:string[]=[];
+  page.on("pageerror",error=>errors.push(error.message));
+  for(const width of [1080,375]){
+    await page.setViewportSize({width,height:815});
+    await page.goto(url+"?stage=rails&at=.6#replace");
+    const root=page.locator("#argument"),stage=root.locator(".underlay"),slider=root.getByRole("slider");
+    await expect(root).toHaveAttribute("data-at","0.3");
+    await page.evaluate(()=>document.fonts.ready);
+    await page.screenshot({path:info.outputPath("enclosed-"+width+".png")});
+    await expect(root.locator(".action:visible,.flight")).toHaveCount(0);
+    await expect(root.locator(".cue").first()).toHaveText("Use the same input twice.",{useInnerText:true});
+    await expect(stage).toHaveCSS("z-index","0");
+    await expect(stage.locator("canvas")).toHaveCount(0);
+    const rail=root.locator('[data-passage="replace"]');
+    const bar=(await rail.boundingBox())!,above=(await root.locator("#replace .cue").boundingBox())!,below=(await root.locator("#square .cue").boundingBox())!;
+    expect(bar.y-above.y-above.height).toBeCloseTo(9,0);
+    expect(below.y-bar.y-bar.height).toBeCloseTo(9,0);
+    const owner=await stage.locator("svg").elementHandle();
+    const baseline=(await stage.locator("svg").boundingBox())!.y;
+    const x=bar.x+bar.width/2,y=bar.y+bar.height/2;
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x,y+16,{steps:3});
+    await page.mouse.up();
+    expect(Number(await root.getAttribute("data-at"))).toBeGreaterThan(.3);
+    await slider.press("ArrowDown");
+    await expect(root).toHaveAttribute("data-at","0.5");
+    await page.screenshot({path:info.outputPath("rest-"+width+".png")});
+    await page.evaluate(()=>scrollBy(0,130));
+    await expect.poll(async()=>Number(await root.getAttribute("data-move-index"))).toBe(1);
+    await expect(root).toHaveAttribute("data-at","0.5");
+    await page.screenshot({path:info.outputPath("cross-"+width+".png")});
+    expect(Math.abs((await stage.locator("svg").boundingBox())!.y-baseline)).toBeLessThan(1.1);
+    await page.locator("#options summary").click();
+    await page.locator("#rail").selectOption("none");
+    await page.locator("#options summary").click();
+    await expect(rail).toBeHidden();
+    await slider.press("End");
+    await expect(root).toHaveAttribute("data-at","1");
+    expect(await owner!.evaluate(el=>el.isConnected)).toBe(true);
+    await page.screenshot({path:info.outputPath("without-"+width+".png")});
+    await page.locator("#tune").click();
+    await expect(page.locator("#depth")).toBeHidden();
+    for(const [theme,color] of [["Observatory","16, 23, 31"],["Violet","20, 20, 33"],["Graphite","23, 25, 30"],["Midnight","16, 21, 34"]] as const){
+      await page.locator("#manuscript").selectOption(theme);
+      await expect(page.locator("html")).toHaveCSS("background-color","rgb("+color+")");
+      await expect(root).toHaveAttribute("data-at","1");
+    }
+    await page.goto("about:blank");
+  }
+  expect(errors).toEqual([]);
+});
+
+test("enclosing layout studio shares a single WebGL view through both operations",async({page},info)=>{
+  await page.goto(url+"?stage=rails&tracking=webgl&at=.64#replace");
+  const root=page.locator("#argument"),slider=root.getByRole("slider"),canvas=root.locator("canvas");
+  await expect(root).toHaveAttribute("data-at","0.32");
+  await expect(canvas).toHaveCount(1);
+  const first=await canvas.elementHandle();
+  await page.screenshot({path:info.outputPath("tracking.png")});
+  await slider.press("End");
+  await expect(root).toHaveAttribute("data-at","1");
+  await page.screenshot({path:info.outputPath("tracking-result.png")});
+  await page.locator("#options summary").click();
+  await page.locator("#rail").selectOption("none");
+  await page.locator("#options summary").click();
+  await expect(root.locator(".energy-derivation-rail")).toBeHidden();
+  await slider.press("Home");
+  await expect(root).toHaveAttribute("data-at","0");
+  expect(await first!.evaluate(el=>el===document.querySelector(".underlay canvas"))).toBe(true);
+  const active=()=>page.evaluate(async path=>(await import(path)).inspectKpWebglContextLeasePool(document).active,
+    "/src/rendering/webgl-context-lease-pool.ts");
+  expect(await active()).toBe(1);
+  await canvas.evaluate((el:HTMLCanvasElement)=>{
+    const loss=el.getContext("webgl2")!.getExtension("WEBGL_lose_context")!;
+    el.addEventListener("webglcontextlost",()=>setTimeout(()=>loss.restoreContext(),80),{once:true});
+    loss.loseContext();
+  });
+  await expect.poll(()=>active()).toBe(1);
+  await expect(canvas).toBeVisible();
+  await page.locator("#tune").click();
+  await page.locator("#tracking").selectOption("off");
+  await expect(canvas).toHaveCount(0);
+  expect(await active()).toBe(0);
+  await page.locator("#tracking").selectOption("webgl");
+  await expect(canvas).toHaveCount(1);
+  expect(await active()).toBe(1);
+  await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent("pagehide")));
+  expect(await active()).toBe(0);
 });

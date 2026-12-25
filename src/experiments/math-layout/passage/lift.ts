@@ -135,5 +135,6 @@ export function workingInk(host:HTMLElement,plan:Plan,attention:readonly string[
       }
       host.style.setProperty("--elevation",String(feather?overlap:smooth((distance-.3)/3.2)));
     }
+    return previous.frame;
   };
 }

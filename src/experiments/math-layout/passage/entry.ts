@@ -3,6 +3,7 @@ import {projectEquationRail} from "../../../reader/runtime/equation-rail-present
 import {orders} from "../course/composition.ts";
 import {workingPlan} from "./working.ts";
 import {pagePosition,suspendPose,type Position} from "./position.ts";
+import {inputTracking} from "./input-tracking.ts";
 import {workingInk} from "./lift.ts";
 import {readingAt,readingRail} from "./flow.ts";
 import {stageAt,smooth} from "./corridor.ts";
@@ -28,6 +29,7 @@ const underlay=document.createElement("div");
 underlay.className="underlay";
 underlay.setAttribute("aria-hidden","true");
 const ink=workingInk(underlay,plan,proof.attention);
+const tracking=inputTracking(underlay,plan);
 const rail=document.createElement("div");
 rail.className="energy-derivation-rail";
 rail.setAttribute("aria-hidden","true");
@@ -63,7 +65,7 @@ function measure(){
   rail.style.top=(first-top)+"px";
   rail.style.height=((spans.at(-1)!.fixed?.railEnd??spans.at(-1)!.end)-first)+"px";
   foreground.measure(spans,tune.ends);
-  veils(spans[0]!.crossing==="lit"&&(!spans[0]!.fixed||root.dataset["plane"]==="back"||!!radius));
+  veils(spans[0]!.crossing==="lit"&&(!spans[0]!.fixed||root.dataset["plane"]==="back"||!!radius||!!spans[0]!.fixed?.enclosed));
   stops.forEach((stop,i)=>stop.style.top=(centers[i]!-first)+"px");
   return spans.map(({corridor},i)=>({id:String(i),passageId:passages[i]!.id,blockId:records[i]!.id,
     corridor,anchor:records[i]!}));
@@ -84,7 +86,7 @@ function paint({move,travel,progress:preserved}:Position){
   const progress=preserved!==undefined&&Math.abs(preserved-projected)<1e-10?preserved:projected;
   last={move,travel,progress};
   const position=(move+progress)/spans.length;
-  const depth=s.fixed?.radius?tune.treatment:undefined;
+  const depth=s.fixed?.enclosed?"behind":s.fixed?.radius?tune.treatment:undefined;
   if(paintedDepth!==depth||root.dataset["at"]!==String(position)||underlay.hasAttribute("data-continuous")!==Boolean(flow))
     inspectionState?.releaseWork();
   const offset=s.fixed?0:(page?plan.balance(position):0)+offsets[move]!+(offsets[move+1]!-offsets[move]!)*smooth(progress);
@@ -107,7 +109,8 @@ function paint({move,travel,progress:preserved}:Position){
   root.dataset["at"]=String(position);
   root.dataset["moveIndex"]=String(move);
   root.dataset["travel"]=String(travel);
-  ink(position,s.crossing,distance,flow?.crossing??0,!!s.fixed,depth);
+  const frame=ink(position,s.crossing,distance,flow?.crossing??0,!!s.fixed,depth);
+  tracking(frame,tune.math,!!s.fixed?.enclosed&&root.hasAttribute("data-track"));
   paintedDepth=depth;
   // Give the live equation a clear line when two records approach closely.
   const clearance=1.5+s.compact;

@@ -1,0 +1,42 @@
+#studio:not([data-enclosed]) .rail-options,
+#studio[data-enclosed] :is(label:has(#depth),.knob:has(:is(#t-light,#t-lift,#t-shadow,#t-spread))),
+#studio #tracking-status:empty {display:none}
+#studio[data-enclosed] .rail-options {display:grid;gap:.5rem;margin-bottom:.6rem}
+@media screen {
+  :root:has(#argument[data-enclosed][data-live][data-paper]) {
+    --paper:var(--page-paper); --surface:var(--paper); --accent:var(--page-accent);
+    --relation:var(--page-math); --focus:var(--page-math);
+  }
+  #reading #argument[data-enclosed][data-live][data-plane="line"] {
+    --idle-rail:var(--page-idle);
+    --live-rail:color-mix(in srgb,var(--t-thread) calc(1% * var(--t-railInk)),var(--idle-rail));
+    --active-math:var(--page-active);
+    & .energy-derivation-rail {display:block;z-index:1}
+    & .energy-derivation-rail > i {
+      box-shadow:none;
+      background:color-mix(in srgb,var(--live-rail) var(--rail-ink,0%),var(--idle-rail));
+      transform:scaleX(.6);
+    }
+    & .energy-derivation-rail > i::after {inset:0 -25px}
+    & [data-derivation-handle] {pointer-events:none;height:2em}
+    &:has([data-derivation-handle]:focus-visible) .energy-derivation-rail > i {outline:none}
+    &[data-rails="shown"] [data-derivation-handle]:focus-visible {
+      outline:none; border-left:2px solid var(--focus); width:2px;height:1em;
+    }
+    & [data-derivation-handle] span, & [data-derivation-handle]::after, & .cue::after {display:none}
+    & .underlay {
+      z-index:0;
+      color:color-mix(in srgb,var(--active-math) var(--emphasis,0%),var(--flat-ink));
+    }
+    & .underlay canvas {
+      position:absolute;pointer-events:none;
+      left:0;top:0;transform:translate(-50%,-50%);
+      width:calc(var(--box-width) * 1em);height:calc(var(--envelope) * 1em);
+    }
+    &[data-rails="none"] .energy-derivation-rail {display:none}
+    &[data-custom-math] {
+      --live-rail:color-mix(in srgb,var(--math) calc(.72% * var(--t-railInk)),var(--paper));
+      --active-math:color-mix(in srgb,var(--math) 72%,white);
+    }
+  }
+}

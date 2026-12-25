@@ -1,10 +1,10 @@
 #reading .action, #reading #step-setting { display:none }
 @media screen {
-  #reading #argument[data-plane="line"][data-live][data-depth="behind"]:not([data-steps="contact"]) .underlay path[color] {
+  #reading #argument[data-plane="line"][data-live]:not([data-enclosed])[data-depth="behind"]:not([data-steps="contact"]) .underlay path[color] {
     color:color-mix(in srgb,white calc(var(--emphasis) * .3),var(--flat-ink));
   }
-  #reading:has(#argument[data-plane="line"][data-live]) #step-setting { display:flex }
-  #reading #argument[data-plane="line"][data-live]:not([data-steps="contact"],[data-steps="continuous"]) {
+  #reading:has(#argument[data-plane="line"][data-live]:not([data-enclosed])) #step-setting { display:flex }
+  #reading #argument[data-plane="line"][data-live]:not([data-enclosed]):not([data-steps="contact"],[data-steps="continuous"]) {
     /* Place a short action roughly a quarter of the way through the interval.
        The remaining paper gives the transformation and result their own space. */
     & .travel { height:calc((var(--record-height) + 3em * var(--t-above)) * var(--space)) }
@@ -33,7 +33,7 @@
     /* Only the explanation cuts the rail. A bare action joins it. */
     & .cue::after { top:max(1.575em,calc(.875em * var(--t-leading))) }
   }
-  #reading #argument[data-plane="line"][data-live][data-steps="continuous"] {
+  #reading #argument[data-plane="line"][data-live]:not([data-enclosed])[data-steps="continuous"] {
     & .cue { height:1px; visibility:hidden; overflow:hidden }
     & .travel { height:calc(var(--space) * var(--t-above) * 1em) }
   }

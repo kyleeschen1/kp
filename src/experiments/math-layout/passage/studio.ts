@@ -1,4 +1,4 @@
-import {faces,treatments as depthModes,colors,groups,palettes,palette,ranges,settings,encode,type Paper,type Values} from "./tuning.ts";
+import {isManuscript,manuscripts,manuscriptColors,faces,treatments as depthModes,colors,groups,palettes,palette,ranges,settings,encode,type Paper,type Values} from "./tuning.ts";
 import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {movingAt} from "./corridor.ts";
@@ -11,6 +11,7 @@ import "./illumination.css";
 import "./stationary.css";
 import "@fontsource/source-serif-4/latin-300.css";
 import "./depth.css";
+import "./enclosed.css";
 
 type Reader={
   root:HTMLElement;rate:HTMLSelectElement;passages:HTMLElement[];
@@ -27,6 +28,11 @@ function panel(){
     <header><b>Layout</b><button id="guides" aria-pressed="false">Guides</button><button id="hide">Hide</button><button id="close-desk" aria-label="Close layout">×</button></header>
     <div class="freezes">${["Departure","Crossing","Transform","Landing"].map((n,i)=>`<button data-freeze="${i}">${n}</button>`).join("")}</div>
     <div class="scroll">
+    <div class="rail-options">
+      <label>Manuscript<select id="manuscript">${options(Object.keys(manuscripts))}</select></label>
+      <label>Track inputs<select id="tracking"><option value="off">Off</option><option value="webgl">WebGL</option></select></label>
+      <output id="tracking-status" aria-live="polite"></output>
+    </div>
     <div class="depth-choices">
       <label>Depth<select id="depth">
         <option value="selective">Selective lift</option><option value="whole">Whole lift</option>
@@ -35,7 +41,7 @@ function panel(){
       <label>Reading size<select id="reading-size"><option>Standard · 20</option><option>Balanced · 24</option><option>Reading · 28</option><option>Large · 32</option><option disabled>Custom</option></select></label>
     </div>
     <div class="depth-options">
-      <label>Math ink<select id="math-tone"><option>Parchment</option><option>Soft apricot</option><option>Pale rose</option><option>Dusty lavender</option><option>Ivory</option><option>Ice blue</option><option>Cornflower</option><option disabled>Custom</option></select></label>
+      <label>Math ink<select id="math-tone"><option>Parchment</option><option>Soft apricot</option><option>Pale rose</option><option>Dusty lavender</option><option>Ivory</option><option>Ice blue</option><option>Cornflower</option><option>Periwinkle</option><option>Glacier</option><option>Wisteria</option><option>Powder blue</option><option>Pale coral</option><option>Orchid</option><option>Silver blue</option><option>Electric lavender</option><option>Dusty rose</option><option disabled>Custom</option></select></label>
     </div>
     <div class="lighting-options">
       <label>Background<select id="paper"><option value="dark">Dark manuscript</option><option value="light">Luminous paper</option></select></label>
@@ -82,6 +88,7 @@ export function studio(reader:Reader){
   const separation=host.querySelector<HTMLSelectElement>("#separation")!;
   paperChoice.value=entry.get("paper")==="light"?"light":"dark";
   const selectedPaper=():Paper|undefined=>{
+    if(root.hasAttribute("data-enclosed"))return "rails";
     if(root.dataset["plane"]==="line")return "line";
     if(root.hasAttribute("data-plane"))return "desk";
     return illuminated()?paperChoice.value==="light"?"light":"dark":undefined;
@@ -101,12 +108,22 @@ export function studio(reader:Reader){
   let values=settings(available()?entry.get("layout"):null,quiet,paper);
   const mode=depthModes.find(value=>value===entry.get("depth"));
   if(mode&&paper==="line")values.treatment=mode;
+  const theme=host.querySelector<HTMLSelectElement>("#manuscript")!;
+  const tracking=host.querySelector<HTMLSelectElement>("#tracking")!;
+  tracking.value=entry.get("tracking")==="webgl"?"webgl":"off";
+  if(paper==="rails"&&!entry.has("layout")){
+    const name=entry.get("theme");
+    if(isManuscript(name))values={...values,...manuscriptColors(name)};
+  }
   let defaults=settings(null,quiet,paper);
   const previous=new Map<string,Values>();
   const preset=()=>paper??(quiet?"quiet":"prose");
   if(entry.has("rate")&&Array.from(rate.options).some(o=>o.value===entry.get("rate")))values.speed=Number(rate.value);
   const write=(url:URL)=>{
     const data=encode(values,quiet,paper);
+    url.searchParams.delete("theme");
+    if(paper==="rails"&&tracking.value==="webgl")url.searchParams.set("tracking","webgl");
+    else url.searchParams.delete("tracking");
     if(paper==="line")url.searchParams.set("depth",values.treatment);
     else url.searchParams.delete("depth");
     if(illuminated()&&paper&&(paper==="light"||paper==="dark"))url.searchParams.set("paper",paper);
@@ -115,12 +132,23 @@ export function studio(reader:Reader){
     else url.searchParams.delete("layout");
   };
   const tone=host.querySelector<HTMLSelectElement>("#math-tone")!;
-  const inks=["#eacb99","#f2b795","#e7afba","#c5b4ec","#e3d6b6","#a6ceff","#91aeff"];
+  const inks=["#eacb99","#f2b795","#e7afba","#c5b4ec","#e3d6b6","#a6ceff","#91aeff","#a9b8ff","#85c8f4","#c0adf5","#a2bcd9","#f1a99c","#d8a7e6","#b4c8e5","#aaa0ff","#e5a9be"];
   tone.onchange=()=>update({math:inks[tone.selectedIndex]});
+  theme.onchange=()=>{if(isManuscript(theme.value))update(manuscriptColors(theme.value));};
+  tracking.onchange=()=>update({});
   const update=(change:object,refresh=true)=>{
     values=settings(JSON.stringify({...values,...change}),quiet,paper);
+    const line=paper==="line"||paper==="rails";
+    host.toggleAttribute("data-enclosed",paper==="rails");
+    root.toggleAttribute("data-track",paper==="rails"&&tracking.value==="webgl");
+    theme.value=values.theme;
+    const schemeInk=manuscripts[values.theme];
+    for(const key of ["paper","idle","accent","active"] as const)
+      document.documentElement.style.setProperty("--page-"+key,schemeInk[key]);
+    document.documentElement.style.setProperty("--page-math",values.math);
+    root.toggleAttribute("data-custom-math",schemeInk.math!==values.math);
     typeface.selectedIndex=faces.indexOf(values.face);
-    for(const option of typeface.options)option.hidden=paper!=="line"&&option.index>1;
+    for(const option of typeface.options)option.hidden=!line&&option.index>1;
     depth.value=values.treatment;
     root.dataset["depth"]=values.treatment;
     root.dataset["face"]=values.face;
@@ -128,15 +156,15 @@ export function studio(reader:Reader){
     if(readingSize.selectedIndex<0)readingSize.selectedIndex=4;
     pointer.selectedIndex=values.triangle?0:1;
     root.toggleAttribute("data-roman",values.roman);
-    root.toggleAttribute("data-triangle",paper!=="line"&&values.triangle);
+    root.toggleAttribute("data-triangle",!line&&values.triangle);
     host.toggleAttribute("data-quiet",quiet);
     host.toggleAttribute("data-lit",!!paper);
-    host.toggleAttribute("data-fixed",paper==="desk"||paper==="line");
-    host.toggleAttribute("data-line",paper==="line");
-    host.querySelector('label[for="t-land"]')!.textContent=paper==="line"?"Study result":"Landing";
-    host.querySelector('label[for="t-indent"]')!.textContent=paper==="line"?"Gap after rail":"Stage indent";
+    host.toggleAttribute("data-fixed",paper==="desk"||line);
+    host.toggleAttribute("data-line",line);
+    host.querySelector('label[for="t-land"]')!.textContent=line?"Study result":"Landing";
+    host.querySelector('label[for="t-indent"]')!.textContent=line?"Gap after rail":"Stage indent";
     tone.selectedIndex=inks.includes(values.math)?inks.indexOf(values.math):inks.length;
-    const labels=paper==="line"?["Read","Start","Halfway","Result"]:paper==="desk"?["Read","Crossing","Transform","Result"]:["Departure","Crossing","Transform","Landing"];
+    const labels=line?["Read","Start","Halfway","Result"]:paper==="desk"?["Read","Crossing","Transform","Result"]:["Departure","Crossing","Transform","Landing"];
     host.querySelectorAll("[data-freeze]").forEach((b,i)=>b.textContent=labels[i]!);
     if(paper)root.dataset["paper"]=paper==="light"?"light":"dark";
     else delete root.dataset["paper"];
@@ -231,7 +259,7 @@ export function studio(reader:Reader){
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-freeze]"))b.onclick=()=>{
     pause();
     const {move}=reader.current(),s=reader.geometry().spans[move]!;
-    const stops=s.fixed?.radius?[s.fixed.steps==="actions"? .15 : s.enter,s.begin,(s.begin+s.finish)/2,s.finish]:s.fixed?
+    const stops=s.fixed?.enclosed?[(s.fixed.top-s.start)/s.length,s.begin,movingAt(s,.5),s.finish]:s.fixed?.radius?[s.fixed.steps==="actions"? .15 : s.enter,s.begin,(s.begin+s.finish)/2,s.finish]:s.fixed?
       [s.enter,((s.fixed.top+s.fixed.bottom)/2-s.start)/s.length,movingAt(s,.56),1]:
       [quiet?s.enter+(s.begin-s.enter)*.2:Math.min(.55*Math.max(1,values.departure*s.em),.55*s.lead)/s.length,
         (s.enter+s.begin)/2,movingAt(s,.56),paper?movingAt(s,.94):(s.finish+s.midpoint)/2];
@@ -243,6 +271,7 @@ export function studio(reader:Reader){
   };
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-group]"))b.onclick=()=>{
     const group=b.dataset["group"]!;
+    if(group==="palette"&&paper==="rails"){update(manuscriptColors(values.theme));return;}
     const keys=group==="palette"?Object.keys(colors):Object.keys(groups[Number(group)]![1]);
     if(group==="0")keys.push("linked");
     update(Object.fromEntries(keys.map(key=>[key,Reflect.get(defaults,key)])));

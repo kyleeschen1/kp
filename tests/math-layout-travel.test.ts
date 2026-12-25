@@ -402,3 +402,25 @@ test("action reading holds give the operation a clear baseline and keep the sett
     }
   }
 });
+
+test("enclosing rails share a settled equation while the next sentence passes",()=>{
+  const spans=[0,1].map(i=>{
+    const source=i*300,target=source+300;
+    return span(source,target,source+170,90,400,800,20,0,"lit",24,{source,target},
+      {railStart:source-130,railEnd:target+130,top:source+130,bottom:source+170,enclosed:true});
+  });
+  const first=spans[0]!,next=spans[1]!;
+  assert.deepEqual(readingAt(spans,0,1),readingAt(spans,1,0));
+  assert.equal(readingAt(spans,0,1).passages[0]!.rail,1);
+  assert.equal(readingAt(spans,1,.5).passages[1]!.text,1);
+  assert.equal(stageAt(next,.5).progress,0);
+  assert.equal(stageAt(next,194/300).progress,0);
+  assert.ok(first.finish<1);
+  assert.equal(stageAt(first,first.finish).progress,1);
+  const values=settings('{"theme":"Violet","math":"#a9b8ff","treatment":"above"}',true,"rails");
+  assert.equal(values.treatment,"behind");
+  assert.deepEqual(settings(encode(values,true,"rails"),true,"rails"),values);
+  const clock=quietClock(spans,values);
+  for(let t=0;t<clock.duration;t+=23)
+    assert.ok(Math.abs(clock.timeOf(clock.atTime(t))-t)<1e-8);
+});

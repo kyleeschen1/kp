@@ -11,7 +11,8 @@ const settings=`<button type="button" id="reverse">Reverse</button>
 <details id="options"><summary>Reading</summary>
 <div class="choices">
   <div id="playback">
-    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option><option value="quiet">Quiet rail</option><option value="lit">Illuminated</option><option value="anticipate">Stage · read ahead</option><option value="front">Stage in front</option><option value="back">Prose in front</option><option value="line">Fixed line</option></select></label>
+    <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option><option value="quiet">Quiet rail</option><option value="lit">Illuminated</option><option value="anticipate">Stage · read ahead</option><option value="front">Stage in front</option><option value="back">Prose in front</option><option value="rails">Enclosing rails</option><option value="line">Fixed line lab</option></select></label>
+    <label id="rail-setting">Rails <select id="rail"><option value="shown">Visible</option><option value="none">Hidden</option></select></label>
     <label id="marker-setting">Line style <select id="marker"><option value="plain">Plain</option><option value="fill">Progress</option><option value="point">Triangle</option></select></label>
     <label>Play speed <select id="rate">${[.5,1,1.5,2].map(r=>`<option value="${r}">${r}×</option>`).join("")}</select></label>
     ${["Use the input twice","Replace both calls"].map((name,i)=>`<label>${name}
@@ -43,6 +44,11 @@ export function controls(reader:Reader){
   select(rate,"1");
   const stage=nav.querySelector<HTMLSelectElement>("#stage")!;
   select(stage,"under");
+  const params=new URL(location.href).searchParams;
+  if(stage.value==="line"&&!params.has("steps")&&!params.has("depth"))stage.value="rails";
+  const lines=nav.querySelector<HTMLSelectElement>("#rail")!;
+  select(lines,"shown");
+  lines.onchange=()=>{root.dataset["rails"]=lines.value;link();};
   const marker=nav.querySelector<HTMLSelectElement>("#marker")!;
   select(marker,"plain");
   marker.onchange=()=>{root.dataset["marker"]=marker.value;link();};
@@ -52,9 +58,12 @@ export function controls(reader:Reader){
     stage.disabled=solid.matches;
     stage.value=solid.matches?"under":requested;
     menu.querySelector<HTMLElement>("#marker-setting")!.hidden=stage.value!=="line";
+    menu.querySelector<HTMLElement>("#rail-setting")!.hidden=stage.value!=="rails";
+    root.toggleAttribute("data-enclosed",stage.value==="rails");
+    root.dataset["rails"]=lines.value;
     root.dataset["marker"]=marker.value;
-    const fixed=["anticipate","front","back","line"].includes(stage.value);
-    if(fixed)root.dataset["plane"]=stage.value;
+    const fixed=["anticipate","front","back","line","rails"].includes(stage.value);
+    if(fixed)root.dataset["plane"]=stage.value==="rails"?"line":stage.value;
     else delete root.dataset["plane"];
     root.dataset["stage"]=fixed?"lit":stage.value;
     menu.querySelector<HTMLElement>("#rail-keys")!.hidden=!fixed&&stage.value!=="quiet"&&stage.value!=="lit";
@@ -77,6 +86,7 @@ export function controls(reader:Reader){
     writePosition(url,g(),at,passages[at.move]!.id);
     for(const field of menu.querySelectorAll<HTMLSelectElement>("select"))url.searchParams.set(field.id,field.value);
     if(stage.value!=="line")for(const key of ["marker","steps"])url.searchParams.delete(key);
+    if(stage.value!=="rails")url.searchParams.delete("rail");
     tuner.write(url);
     permalink.href=url.href;
   }
@@ -159,7 +169,7 @@ export function controls(reader:Reader){
       // Keep exact corridor endpoints when seeking. Round-tripping through
       // page pixels can leave a vanishingly small copy on the wrong side.
       const lines=k==="ArrowLeft"||k==="ArrowRight"?
-        g().spans.flatMap((s,move)=>s.fixed?.radius?
+        g().spans.flatMap((s,move)=>s.fixed?.radius||s.fixed?.enclosed?
           [{move,travel:s.begin},{move,travel:s.finish}]:
           [s.start+s.lead,s.start+s.clear].map(c=>atHeight(g(),c))):
         g().centers.map((_,i)=>dock(i,g()));

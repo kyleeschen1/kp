@@ -179,9 +179,9 @@ comes after the plus. `npm run visual:math-layout:shared -- --grep 'depth layout
 checks both selections, the four treatments, the alternative typefaces,
 phone wrapping and playback in this example.
 
-## Current fixed line · Action labels
+## Earlier fixed line · Action labels
 
-[Read the first action](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=line&at=0&hold=read.0.55#replace).
+[Read the first action](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=line&steps=actions&at=0&hold=read.0.55#replace).
 Select **Use twice** or **Substitute** to expand the corresponding
 instruction, then press Play or drag the line. Check that the text clears
 the working baseline before the input moves and that the result stays
@@ -201,3 +201,30 @@ Continuous mode uses the full distance for the two moves without added holds.
 **Original crossing** restores the previous contact timing. **Layout** still
 offers the depth, ink and typography comparisons. Check the reader with
 `npm run visual:math-layout:shared -- --grep 'action layout studio'`.
+
+## Current treatment · Enclosing rails
+
+Open [One input, two places](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails#composition)
+and press **Play**. Each sentence owns the thin line below it. The next
+sentence ends that line and passes over the still equation. Look for a
+handoff in the brightness of the words and lines, a local feather under
+each line of prose and a clear view of the split after the words pass.
+The math brightens during motion and settles near the middle of the rail.
+Drag either line back through the change or use the arrow keys.
+
+**Layout → Manuscript** compares Midnight, Observatory, Violet and
+Graphite. **Math ink** changes the mathematics independently. The new
+reading treatment always puts the stage behind the text. Fixed line lab
+retains the earlier depth and action comparisons separately.
+
+At [the split](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&tracking=webgl&at=.64#replace)
+set **Reading → Rails** to Hidden and play through the second substitution.
+**Layout → Track inputs** uses one WebGL 2 canvas to underline the two
+bound inputs. It shares KP Equation's frame and coordinate system. The
+same canvas stays mounted across the gap, both operations and reversal.
+Turning tracking off releases the context. The default SVG view needs no
+WebGL. This experiment is confined to the composition article.
+
+`npm run visual:math-layout:shared -- --grep 'enclosing layout studio'`
+checks rail placement, dragging, phone wrapping, palette changes, shared
+stage identity, context restoration and release.

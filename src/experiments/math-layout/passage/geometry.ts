@@ -36,6 +36,13 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
   const triggers=starts.map(y=>y-advance);
   const spans=ends.map((end,i)=>{
     const source=centers[i]!,target=centers[i+1]!;
+    if(root.hasAttribute("data-enclosed")){
+      // The prose owns the rail below it. The retained stage and the
+      // document clock keep running even where neither rail is painted.
+      const fixed={enclosed:true,top:starts[i]!,bottom:end,
+        railStart:ends[i-1]??top,railEnd:starts[i+1]??target+(target-end)};
+      return span(source,target,end,rects[i]!.height/2,band,height,em,0,"lit",radius,{source,target},fixed);
+    }
     if(plane==="line"){
       // The three invisible record boxes have the same reserved height,
       // including the split's excursion. Their centers bracket each move.

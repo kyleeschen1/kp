@@ -34,7 +34,7 @@ export function grip(root:HTMLElement,rail:HTMLElement,g:()=>Geometry,current:()
     if(!event.isPrimary||event.button!==0||drag)return;
     event.preventDefault();
     const origin=window.scrollY+event.clientY;
-    drag={pointer:event.pointerId,client:event.clientY,origin,gain:gain(),start:event.currentTarget===rail?origin:heightOf(g(),current())};
+    drag={pointer:event.pointerId,client:event.clientY,origin,gain:gain(),start:event.currentTarget===rail&&!g().spans[0]?.fixed?.enclosed?origin:heightOf(g(),current())};
     root.dataset["derivationDragging"]="true";
     handle.focus({preventScroll:true});
     handle.setPointerCapture(drag.pointer);
