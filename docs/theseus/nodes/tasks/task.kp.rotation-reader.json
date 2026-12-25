@@ -2,8 +2,9 @@
   "id": "task.kp.rotation-reader",
   "kind": "task",
   "title": "Teach one rotation through one persistent point",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
+  "summary": "One linked rotation reader and the composition toolbar correction are ready for review.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -45,11 +46,46 @@
       "scope": "tools",
       "checkedAt": "2026-12-25T10:36:50.630Z",
       "notes": "11 passed. Idle alone did not reproduce. A prose click exposed the header before the fix. Verified quiet prose clicks and explicit touch toggle."
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "turn",
+      "checkedAt": "2026-12-25T10:47:09.519Z",
+      "notes": "Scoped TypeScript passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "turn",
+      "checkedAt": "2026-12-25T10:47:11.227Z",
+      "notes": "267 passed. Matrix products, signed complex multiplication, quarter-turn endpoints, seek and the count of static math readings agree."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'rotation layout studio|enclosing layout studio|hybrid layout studio'",
+      "status": "passed",
+      "scope": "turn",
+      "checkedAt": "2026-12-25T10:47:12.290Z",
+      "notes": "13 passed. One circle, glyph retention, numeric and symbolic forms, linked angles, reverse scrolling, reflow, touch, reading and reduced motion."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "turn",
+      "checkedAt": "2026-12-25T10:47:13.406Z",
+      "notes": "Valid graph including the rotation reader."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-passage.browser.spec.ts tests/math-layout-editions.browser.spec.ts tests/math-layout-rotation.browser.spec.ts",
+      "status": "passed",
+      "scope": "turn",
+      "checkedAt": "2026-12-25T10:47:46.342Z",
+      "notes": "36 passed on the full rerun. The first preview found a fourth placeholder MathML reading. Emit SVG alone for templates and keep the live numeric name synchronized."
     }
   ],
   "progress": {
-    "state": "partial",
-    "summary": "Composition header remains quiet in idle and click tests. Rotation still pending."
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Compare first column, rotation, symbolic and numerical results on the quarter-turn reader."
   },
   "expectedLearning": [
     "Can prose and a shared mathematical state explain the quarter turn together?"

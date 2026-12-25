@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-manuscript="Midnight">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>A quarter turn · Kinetic Press</title>
+    <link rel="icon" href="data:,">
+    <link rel="preload" as="font" type="font/otf" href="/src/assets/fonts/lmroman10-regular.otf" crossorigin>
+    <style media="screen">/* kp:manuscripts */</style>
+    <script>
+      const theme=new URLSearchParams(location.search).get("theme");
+      if(theme)document.documentElement.dataset.manuscript=theme;
+    </script>
+    <link rel="stylesheet" href="/src/experiments/math-layout/rotation/rotation.css">
+  </head>
+  <body>
+    <main id="reading"><!-- kp:rotation --></main>
+    <script type="module" src="/src/experiments/math-layout/rotation/entry.ts"></script>
+  </body>
+</html>

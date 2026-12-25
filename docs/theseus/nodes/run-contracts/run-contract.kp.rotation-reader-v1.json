@@ -2,7 +2,8 @@
   "id": "run-contract.kp.rotation-reader-v1",
   "kind": "run-contract",
   "title": "Loop 3 • Rotation reader",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -46,7 +47,8 @@
     {
       "id": "turn",
       "title": "Show one rotation in several forms",
-      "status": "planned"
+      "summary": "Quarter turn ready for judgment of passage timing and cross-view correspondence.",
+      "status": "complete"
     }
   ]
 }

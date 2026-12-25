@@ -711,3 +711,31 @@ and backup. Estimate tens of minutes with a one-hour ceiling. Allow local
 repairs to those paths. Stop at a working comparison for human judgment of
 attention and pacing, an external blocker or a pause. No shared framework,
 catalogue changes, full trig chapter or library extraction.
+
+### Review the rotation
+
+Read [A quarter turn](http://127.0.0.1:8217/experiments/math-layout/rotation.html)
+from the top. Notice when the first column takes focus. The point should
+stay still through that explanation. Only the turn gets extra scroll
+distance. Its sentence stays in view while the two coordinates change.
+Scroll back from the conclusion and watch the same circle retrace the arc.
+
+At [45° in numbers](http://127.0.0.1:8217/experiments/math-layout/rotation.html?angle=45&form=numbers#turn),
+switch to Symbols. Judge whether the two equal coordinates are easy to
+find in both views. Drag the angle or use the arrow keys, then open Link
+to return to that angle and form. The five rows below the explanation
+provide alternate entries. Compare [the quarter turn on Paper](http://127.0.0.1:8217/experiments/math-layout/rotation.html?theme=Paper&angle=90#turn).
+
+The local lesson compiles a KP typed matrix product once, reads its rows
+for notation and checks multiplication by the corresponding complex number.
+It uses one SVG circle and fixed KP Equation digit positions. The graph,
+values, and angle links share the same rotation. Native scroll runs Hybrid
+through the moving interval. The slider takes direct control. Reduced motion
+and short windows leave angle changes to explicit interaction. With scripts
+disabled the built lesson retains its explanation, equations and table.
+
+On [the composition article](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails),
+idle time alone did not reproduce the toolbar report. A normal click on
+the introduction did. H, explicit controls and a touch on empty stage
+paper retain access. Check whether the header reappears with no input on
+the original device.

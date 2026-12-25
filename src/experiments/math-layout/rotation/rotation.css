@@ -1,0 +1,97 @@
+@font-face {
+  font-family:"LM Roman";font-display:swap;
+  src:url("../../../assets/fonts/lmroman10-regular.otf") format("opentype");
+}
+* {box-sizing:border-box}
+[hidden] {display:none !important}
+:root {
+  background:var(--paper);color:var(--ink);
+  font:calc(var(--t-size,20) * 1px)/1.65 "LM Roman",serif;
+  letter-spacing:.025em;
+}
+body {margin:0}
+main {width:min(100% - 1.7em,28em);margin:auto;padding:2.2em 0 4em}
+h1,h2,p,figure {margin:0;font-weight:400}
+h1,h2 {font-size:1.25em;line-height:1.3;letter-spacing:normal}
+h1 {margin-bottom:.5em}
+h2 {margin:1.6em 0 .5em}
+button {background:none;border:none;cursor:pointer;font:inherit;padding:0;text-decoration:underline}
+a,button {color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:is(a,button):is(:hover,:focus-visible) {color:var(--accent)}
+:focus-visible {outline:1px solid var(--accent);outline-offset:.2em}
+.native-reading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.formula {font-size:1.15em;line-height:1;text-align:center;margin:.95em 0}
+.formula svg {max-width:100%;height:auto;overflow:visible;vertical-align:middle}
+#stage {padding:.75em 0 .5em;background:var(--paper);z-index:1}
+#stage .formula {margin:.65em 0;display:grid;align-items:center;min-height:3em}
+#stage .formula > span {min-width:0}
+.views {display:grid;grid-template-columns:minmax(0,1fr) 8.4em;gap:1em;align-items:center;max-width:22em;margin:auto}
+.plot {position:relative}
+.plot svg {width:100%;display:block;fill:none;stroke:currentColor}
+.plot :is(circle,path) {vector-effect:non-scaling-stroke}
+.plot .north,.plot .east {position:absolute;line-height:1;color:var(--muted)}
+.north {top:-.22em;left:56%}
+.east {right:0;bottom:53%}
+.axis {stroke:var(--muted);stroke-width:.65}
+.rim {stroke-width:.95}
+#point {fill:var(--accent);stroke:var(--accent)}
+#radius,#arc {stroke:var(--accent);stroke-width:1.45}
+#guides {stroke:var(--muted);stroke-dasharray:3 4}
+#stage[data-focus="column"] :is([data-value="cosine"],[data-value="sine"]),
+#stage[data-focus="projections"] :is([data-value="abscissa"],[data-value="ordinate"]) {fill:var(--accent)}
+#stage[data-focus="projections"] :is(#x,#y),
+#stage[data-focus="product"] :is(#z,.north) {color:var(--accent)}
+#stage[data-focus="product"] #z {text-decoration:underline;text-underline-offset:.22em}
+table {border-collapse:collapse;width:100%;letter-spacing:normal;line-height:1.45}
+th {font-weight:400;text-align:left;color:var(--muted)}
+td,th {padding:.15em 0}
+td {text-align:right}
+#stage table {table-layout:fixed}
+#stage th {width:1em}
+#stage tr:last-child {border-top:1px solid var(--rule)}
+.control {display:flex;align-items:center;gap:1em;color:var(--muted);margin:.4em auto 0;max-width:22em}
+.control a {white-space:nowrap}
+input {margin:0;min-width:0;flex:1;font:inherit;accent-color:var(--accent);height:2.1em;cursor:ew-resize}
+@media (forced-colors:none) {
+  input {appearance:none;background:linear-gradient(var(--muted),var(--muted)) center / 100% 1px no-repeat}
+  input::-webkit-slider-thumb {appearance:none;background:var(--accent);width:.65em;height:.65em;border-radius:100%}
+  input::-moz-range-thumb {border:none;background:var(--accent);width:.65em;height:.65em;border-radius:100%}
+}
+#cues section {position:relative;padding:.7em 0 .7em 1em}
+#cues p {scroll-margin-top:var(--clearance)}
+#angles table {margin-top:1em}
+#angles :is(th,td) {padding:.32em 0}
+#angles thead {border-bottom:1px solid var(--rule)}
+#angles thead th:not(:first-child) {text-align:right}
+#angles tbody a {display:block;color:var(--accent)}
+#angles tbody tr + tr {border-top:1px solid var(--rule)}
+#angles tr[aria-current] {color:var(--accent)}
+@media screen {
+  :root[data-manuscript="Paper"] { -webkit-text-stroke:.45px }
+  :root[data-manuscript="Paper"] .formula path {stroke:currentColor;stroke-width:.4px;vector-effect:non-scaling-stroke}
+  [data-live] #stage {position:sticky;top:0}
+  [data-live] #stage::after {content:"";position:absolute;inset:100% 0 auto;height:.96em;
+    background:linear-gradient(var(--paper),transparent);pointer-events:none}
+  [data-live] #cues section {color:var(--muted)}
+  [data-live] #cues section[data-active], [data-live] #stage[data-focus="question"] + #cues #start {color:var(--ink)}
+  [data-live] #cues section::before {content:"";position:absolute;left:.24em;top:1.14em;bottom:.2em;width:1px;background:var(--rule)}
+  [data-live] #cues section[data-active]::before {background:var(--accent)}
+  [data-live] #cues [data-kind="transform"]::after {content:"";display:block;height:clamp(7em,23svh,12em)}
+  [data-live] #turn p {position:sticky;top:var(--clearance)}
+  [data-live] #cues [data-kind="transform"]::before {
+    background:linear-gradient(to bottom,var(--accent) var(--progress),var(--rule) var(--progress));
+  }
+  [data-live] #cues section {scroll-margin-top:var(--clearance)}
+}
+@media (max-width:24em) {
+  .views {gap:.35em;grid-template-columns:minmax(0,1fr) 7.55em}
+  #stage .formula {font-size:1em}
+}
+@media (forced-colors:active) {
+  :root[data-manuscript] {--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:LinkText;--rule:CanvasText}
+}
+@media print {
+  .control {display:none}
+  main {padding:0}
+  figure,section {break-inside:avoid}
+}
