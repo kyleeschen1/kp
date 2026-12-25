@@ -4,6 +4,7 @@ import type {Geometry} from "./geometry.ts";
 import type {Position} from "./position.ts";
 import {studio} from "./studio.ts";
 import {grip} from "./drag.ts";
+import {compactMode} from "./compact-scroll.ts";
 
 const distances=["Short","Regular","Generous"];
 const settings=`<button type="button" id="reverse">Reverse</button>
@@ -13,6 +14,7 @@ const settings=`<button type="button" id="reverse">Reverse</button>
   <div id="playback">
     <label>Equation <select id="stage"><option value="under">Behind text</option><option value="lift">Over text</option><option value="flow">Continuous</option><option value="feather">Feathered</option><option value="prose">Prose first</option><option value="quiet">Quiet rail</option><option value="lit">Illuminated</option><option value="anticipate">Stage · read ahead</option><option value="front">Stage in front</option><option value="back">Prose in front</option><option value="rails">Enclosing rails</option><option value="line">Fixed line lab</option></select></label>
     <label id="rail-setting">Rails <select id="rail"><option value="shown">Visible</option><option value="none">Hidden</option></select></label>
+    <label id="scroll-setting">Scrolling <select id="scroll-mode"><option value="long">Long rails</option><option value="native">Compact · Native</option><option value="hybrid">Compact · Hybrid</option><option value="resistance">Compact · Resistance</option></select></label>
     <label id="marker-setting">Line style <select id="marker"><option value="plain">Plain</option><option value="fill">Progress</option><option value="point">Triangle</option></select></label>
     <label>Play speed <select id="rate">${[.5,1,1.5,2].map(r=>`<option value="${r}">${r}×</option>`).join("")}</select></label>
     ${["Use the input twice","Replace both calls"].map((name,i)=>`<label>${name}
@@ -25,7 +27,7 @@ const settings=`<button type="button" id="reverse">Reverse</button>
 </div></details>`;
 
 type Reader={root:HTMLElement;rail:HTMLElement;records:HTMLElement[];passages:HTMLElement[];
-  geometry:()=>Geometry;current:()=>Position;show:(at:Position,manual?:boolean)=>void;invalidate:()=>void};
+  geometry:()=>Geometry;current:()=>Position;show:(at:Position,manual?:boolean)=>void;invalidate:()=>void;stopMotion:()=>void};
 
 export function controls(reader:Reader){
   const {root,rail,passages,records,geometry:g,current,show}=reader;
@@ -45,6 +47,17 @@ export function controls(reader:Reader){
   const stage=nav.querySelector<HTMLSelectElement>("#stage")!;
   select(stage,"under");
   const params=new URL(location.href).searchParams;
+  const scrolling=nav.querySelector<HTMLSelectElement>("#scroll-mode")!;
+  scrolling.value=compactMode(params.get("scroll")??undefined)??"long";
+  scrolling.onchange=()=>{
+    pause();
+    setStage();
+    const url=new URL(location.href);
+    if(scrolling.value==="long")url.searchParams.delete("scroll");
+    else url.searchParams.set("scroll",scrolling.value);
+    history.replaceState(history.state,"",url);
+    reader.invalidate();
+  };
   if(stage.value==="line"&&!params.has("steps")&&!params.has("depth"))stage.value="rails";
   const lines=nav.querySelector<HTMLSelectElement>("#rail")!;
   select(lines,"shown");
@@ -59,6 +72,10 @@ export function controls(reader:Reader){
     stage.value=solid.matches?"under":requested;
     menu.querySelector<HTMLElement>("#marker-setting")!.hidden=stage.value!=="line";
     menu.querySelector<HTMLElement>("#rail-setting")!.hidden=stage.value!=="rails";
+    menu.querySelector<HTMLElement>("#scroll-setting")!.hidden=stage.value!=="rails";
+    const mode=stage.value==="rails"&&compactMode(scrolling.value);
+    if(mode)root.dataset["scroll"]=mode;
+    else delete root.dataset["scroll"];
     root.toggleAttribute("data-enclosed",stage.value==="rails");
     root.dataset["rails"]=lines.value;
     root.dataset["marker"]=marker.value;
@@ -85,6 +102,9 @@ export function controls(reader:Reader){
     const at=current();
     writePosition(url,g(),at,passages[at.move]!.id);
     for(const field of menu.querySelectorAll<HTMLSelectElement>("select"))url.searchParams.set(field.id,field.value);
+    url.searchParams.delete("scroll-mode");
+    if(root.dataset["scroll"])url.searchParams.set("scroll",root.dataset["scroll"]);
+    else url.searchParams.delete("scroll");
     if(stage.value!=="line")for(const key of ["marker","steps"])url.searchParams.delete(key);
     if(stage.value!=="rails")url.searchParams.delete("rail");
     tuner.write(url);
@@ -137,13 +157,18 @@ export function controls(reader:Reader){
     project();
   }
   bind();
-  function pause(){
+  function pausePlayback(){
     if(clock.getStatus()!=="playing")return;
     clock.pause();
     project();
   }
+  function pause(){
+    reader.stopMotion();
+    pausePlayback();
+  }
   function run(requested:typeof direction){
     if(!root.hasAttribute("data-live"))return;
+    reader.stopMotion();
     if(clock.getStatus()==="playing"&&direction===requested){pause();return;}
     total=durationOf(g());
     clock.dispose();
@@ -192,7 +217,8 @@ export function controls(reader:Reader){
       show(dock(k==="PageUp"?Math.max(0,Math.ceil(i)-1):Math.min(2,Math.floor(i)+1)));
     if(k.startsWith("Arrow"))show(atTime(g(),timeOf(g(),at)+(["ArrowDown","ArrowRight"].includes(k)?75:-75)));
   }
-  const drag=grip(root,rail,g,current,at=>{pause();show(at,!g().spans[0]?.fixed);},key,()=>(root.dataset["stage"]==="prose"||g().quiet)?tuner.values().gain:1);
+  const drag=grip(root,rail,g,current,at=>{pause();show(at,!g().spans[0]?.fixed);},key,
+    ()=>g().mode?tuner.values().gain*.4:(root.dataset["stage"]==="prose"||g().quiet)?tuner.values().gain:1);
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"){
       pause();drag.cancel();
@@ -200,9 +226,9 @@ export function controls(reader:Reader){
     }
   });
   document.addEventListener("visibilitychange",()=>{if(document.hidden){pause();drag.cancel();}});
-  window.addEventListener("wheel",pause,{passive:true});
-  window.addEventListener("touchstart",pause,{passive:true});
-  return {pause,menu,drag,link,open,tuner,refresh(line:number){
+  window.addEventListener("wheel",pausePlayback,{passive:true});
+  window.addEventListener("touchstart",pausePlayback,{passive:true});
+  return {pause,pausePlayback,menu,drag,link,open,tuner,refresh(line:number){
     const {handle}=drag;
     const at=current(),f=timeOf(g(),at)/durationOf(g());
     handle.style.top=(line-g().top)+"px";

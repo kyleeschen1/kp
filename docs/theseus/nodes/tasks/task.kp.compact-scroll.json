@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.compact-scroll",
+  "kind": "task",
+  "title": "Compare compact scrolling for One input, two places",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Three opt-in treatments on the same compact article ready for human comparison.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.reader-simplicity"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'compact layout studio|enclosing layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "compare",
+      "checkedAt": "2026-12-25T10:16:17.216Z",
+      "notes": "Typed reader and comparison checks passed"
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "compare",
+      "checkedAt": "2026-12-25T10:16:18.241Z",
+      "notes": "262 passed including the invertible scroll map, interruption and motion tests"
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'compact layout studio|enclosing layout studio'",
+      "status": "passed",
+      "scope": "compare",
+      "checkedAt": "2026-12-25T10:16:19.118Z",
+      "notes": "14 passed including real browser wheel input, pause, resize, links, mode changes and Paper geometry"
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "compare",
+      "checkedAt": "2026-12-25T10:16:19.967Z",
+      "notes": "Valid project graph"
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-passage.browser.spec.ts tests/math-layout-editions.browser.spec.ts",
+      "status": "passed",
+      "scope": "compare",
+      "checkedAt": "2026-12-25T10:17:00.661Z",
+      "notes": "Rebuilt preview and all 32 article, static, print and earlier reader checks passed"
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Compare the three compact clocks and Paper weight before adopting any default."
+  },
+  "expectedLearning": [
+    "Which compact scroll behavior keeps algebra legible while skimming?"
+  ],
+  "allowedWork": [
+    "One compact composition comparison, scoped tests and evidence"
+  ],
+  "disallowedWork": [
+    "No catalogue adoption, other articles, global event capture or Loop 3"
+  ],
+  "criteria": [
+    {
+      "id": "reversible",
+      "weight": "high"
+    },
+    {
+      "id": "compact",
+      "weight": "high"
+    }
+  ]
+}

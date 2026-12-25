@@ -7,6 +7,7 @@ import {inputTracking} from "./input-tracking.ts";
 import {workingInk} from "./lift.ts";
 import {readingAt,readingRail} from "./flow.ts";
 import {stageAt,smooth} from "./corridor.ts";
+import {scrollMotion} from "./compact-scroll.ts";
 import {pageGeometry,type Geometry} from "./geometry.ts";
 import {controls} from "./controls.ts";
 import {outline} from "./outline.ts";
@@ -41,6 +42,17 @@ root.classList.add("energy-derivation");
 root.dataset["railRefinement"]="true";
 let geometry:Geometry;
 const paper=pagePosition();
+const motion=scrollMotion();
+const article=document.querySelector<HTMLElement>("#example")!;
+let shift=0;
+function placePage(pixel:number){
+  const next=geometry.surface?pixel-geometry.surface.logical(pixel):0;
+  if(next===shift)return;
+  shift=next;
+  article.style.setProperty("--scroll-shift",shift+"px");
+  if(shift)article.style.translate="0 var(--scroll-shift)";
+  else article.style.removeProperty("translate");
+}
 const stageHeight=Math.max(...plan.states.map(({box})=>box.rise+box.depth));
 root.style.setProperty("--box-height",String(stageHeight));
 root.style.setProperty("--envelope",String(plan.rise+plan.depth+2*plan.excursion));
@@ -55,10 +67,22 @@ function measure(){
   // disconnects the coordinator. Static paper has no scroll intervals.
   if(print.matches||!root.hasAttribute("data-live"))return [];
   const tune=nav.tuner.values();
-  const next=pageGeometry(root,records,passages,underlay,stageHeight,tune);
+  const next=pageGeometry(root,records,passages,underlay,stageHeight,tune,shift);
+  // Showing tools below the proof can resize the article while the timed
+  // ink and the paper are at different positions. Only rebase on a change
+  // to the measured proof itself.
+  const unchanged=next.mode&&geometry?.mode===next.mode&&geometry.band===next.band&&
+    next.spans.every((s,i)=>{
+      const prev=geometry.spans[i]!;
+      return s.start===prev.start&&s.end===prev.end&&s.begin===prev.begin&&s.finish===prev.finish;
+    });
+  if(!unchanged)motion.reset();
+  if(next.surface)document.body.style.setProperty("--scroll-extra",next.surface.extra+"px");
+  else document.body.style.removeProperty("--scroll-extra");
   // A second invalidation may arrive before the coordinator paints.
-  if(!suspended&&last)last=paper.reflow(geometry,next,last);
+  if(!unchanged&&!suspended&&last)last=paper.reflow(geometry,next,last);
   geometry=next;
+  placePage(window.scrollY);
   requested=undefined;
   const {centers,top,spans}=geometry;
   const radius=spans[0]!.fixed?.radius;
@@ -75,19 +99,21 @@ function measure(){
 
 const offsets=plan.states.map(({box})=>(box.rise-box.depth-plan.rise+plan.depth)/2);
 let paintedDepth:string|undefined;
-function paint({move,travel,progress:preserved}:Position){
+function paint({move,travel,progress:preserved}:Position,pose?:Position){
   const {spans,top,centers}=geometry,s=spans[move]!;
   const {progress:projected,phase,visibility:original,y}=stageAt(s,travel);
   const tune=nav.tuner.values();
-  const flow=s.continuous?readingAt(spans,move,travel,projected,tune.focus,tune.anticipation):undefined;
+  const flow=s.continuous?readingAt(spans,move,travel,pose?.progress??projected,tune.focus,tune.anticipation):undefined;
   const line=flow?paper.align(geometry,y):y;
   const page=flow?.prose&&!s.fixed?manuscript(s,move,travel,line,tune):undefined;
   const visibility=s.fixed?1:page?page.copy:flow?Number(flow.working):original;
   // Carry the exact semantic instant over inverse projection. Round trips
   // through two different distances can drift by a floating point unit.
   const progress=preserved!==undefined&&Math.abs(preserved-projected)<1e-10?preserved:projected;
-  last={move,travel,progress};
-  const position=(move+progress)/spans.length;
+  // A timed substitution may still be running when the page comes to
+  // rest. Bookmarks, inspection and manual takeover use the visible pose.
+  last=pose??{move,travel,progress};
+  const position=(last.move+(last.progress??progress))/spans.length;
   const depth=s.fixed?.enclosed?"behind":s.fixed?.radius?tune.treatment:undefined;
   if(paintedDepth!==depth||root.dataset["at"]!==String(position)||underlay.hasAttribute("data-continuous")!==Boolean(flow))
     inspectionState?.releaseWork();
@@ -137,24 +163,38 @@ function paint({move,travel,progress:preserved}:Position){
 const coordinator=new KpTutorialPageScrollCoordinator(window,measure,projection=>{
   const active=projection.blocks.find(b=>b.ownsScroll);
   if(active&&!suspended&&!nav.drag.active()){
-    if(projection.scrollChanged&&!paper.owns())nav.pause();
+    if(projection.scrollChanged&&!paper.owns())nav.pausePlayback();
     const at=paper.read(geometry,{move:Number(active.id),travel:active.travel});
+    placePage(projection.scrollY);
     // Programmatic scrolling echoes the exact pose already drawn by show.
     // A new native pixel or a reflow takes ownership immediately.
     if(at===requested)return;
     requested=undefined;
-    paint(at);
+    const {mode,spans,band}=geometry;
+    if(mode==="native"||mode==="hybrid"){
+      const sample=motion.sample(mode,spans,at,projection.scrollY+band,performance.now(),
+        move=>proof.moves[move]!.ms/nav.tuner.values().speed);
+      paint(at,sample.pose);
+      if(sample.pending)coordinator.scheduleProjection();
+    }else paint(at);
   }
 });
 // Invalidate the page registrations (whose ratios use viewport height)
 // before the inner scroll observer can sample them in the new viewport.
 const invalidate=()=>coordinator.invalidateGeometry();
 function show(at:Position,manual=false){
+  motion.reset();
   paper.put(geometry,at,manual);
+  placePage(window.scrollY);
   requested=at;
   paint(at);
+  if(geometry.mode==="native"||geometry.mode==="hybrid")
+    motion.seed(window.scrollY+geometry.band,performance.now(),last!);
 }
-const nav=controls({root,rail,records,passages,geometry:()=>geometry,current:()=>last??{move:0,travel:0},show,invalidate});
+function stopMotion(){
+  motion.pause();
+}
+const nav=controls({root,rail,records,passages,geometry:()=>geometry,current:()=>last??{move:0,travel:0},show,invalidate,stopMotion});
 const resize=new ResizeObserver(invalidate);
 let argument:TestInput=initialInput;
 const reading=outline(root,nav,edition,suspend,()=>argument);
@@ -190,6 +230,10 @@ function edition(){
   const live=reading.live()&&!print.matches;
   root.toggleAttribute("data-live",live);
   if(!live){
+    shift=0;
+    article.style.removeProperty("--scroll-shift");
+    article.style.removeProperty("translate");
+    document.body.style.removeProperty("--scroll-extra");
     trials.pause();
     for(const host of statements){host.removeAttribute("data-covered");host.tabIndex=0;}
     nav.pause();

@@ -1,0 +1,48 @@
+{
+  "id": "run-contract.kp.compact-scroll",
+  "kind": "run-contract",
+  "title": "Compact scrolling comparison",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.compact-scroll.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md",
+      "summary": "Compact scrolling trial approved after rail review"
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'compact layout studio|enclosing layout studio'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "One compact composition comparison, scoped tests and evidence"
+  ],
+  "disallowedWork": [
+    "No catalogue adoption, other articles, global event capture or Loop 3"
+  ],
+  "goal": "One compact article, three ways of advancing the same proof",
+  "target": "task.kp.compact-scroll",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One verified trial",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Comparison ready for review, user pause, genuine blocker or session limit"
+  ],
+  "slices": [
+    {
+      "id": "compare",
+      "title": "Compare native hybrid and resistance scrolling",
+      "summary": "Completed compact reader comparison and preservation checks at the canonical article.",
+      "status": "complete"
+    }
+  ]
+}

@@ -4,6 +4,30 @@
 #studio[data-enclosed] .rail-options {display:grid;gap:.5rem;margin-bottom:.6rem}
 #show-tools, #try-tools {display:none}
 @media screen {
+  /* Reserve the extra native travel outside the typeset sheet. Translate
+     the sheet as one unit, leaving the toolbar and dialogs independent. */
+  body:has(#argument[data-live][data-scroll="resistance"])::after {
+    content:""; display:block; height:var(--scroll-extra,0px);
+  }
+  #example:has(#argument[data-scroll="resistance"][data-live]) {
+    --remaining:calc(var(--scroll-extra,0px) - var(--scroll-shift,0px));
+    & #argument ~ [id] {scroll-margin-top:calc(5rem - var(--remaining))}
+    & #conditions :is(#accept-inner,#accept-x) {scroll-margin-top:calc(9rem - var(--remaining))}
+  }
+  :root[data-manuscript="Paper"]:has(#argument[data-scroll]) {
+    --ink-grade:.55px;
+    --math-grade:.45px;
+    --plot-grade:.26px;
+    --muted:#5e5953;
+    & #argument[data-scroll] {--t-quiet:#5e5953}
+  }
+  #reading #argument[data-enclosed][data-live][data-plane="line"][data-scroll] {
+    --record-height:max(calc(var(--t-height) * .45em),calc(var(--envelope) * var(--expression) + .4em));
+    margin-top:.25em; padding-block:.25em 0;
+    & [data-move] {padding-top:calc(var(--t-below) * .45em)}
+    & [data-move] .travel {height:calc(var(--t-above) * var(--space) * .45em)}
+  }
+  :root[data-manuscript] #reading #argument[data-live][data-scroll] + #check h2 {margin-top:var(--unit)}
   /* Keep the navigation's footprint and the rail's keyboard target.
      Calling up tools must leave a moving equation in the same place. */
   :root[data-manuscript] #reading:has(#argument[data-enclosed][data-live]) .subject {display:none}

@@ -111,8 +111,8 @@ body { margin: 0 }
     }
     & :is(.pair-graphs figcaption,.trial-sheet .caption,.instruction,.inspect .notice) {font-size:var(--reading)}
     & .pair-graphs {
-      --curve-width:calc(1px + var(--ink-grade,0px));
-      --axis-width:calc(.6px + var(--ink-grade,0px));
+      --curve-width:calc(1px + var(--plot-grade,var(--ink-grade,0px)));
+      --axis-width:calc(.6px + var(--plot-grade,var(--ink-grade,0px)));
       /* The animated guide's normalized dash length must stay in path space. */
       & :is(path,circle) {stroke-width:var(--curve-width)}
       & :is(path:not(.follow),circle) {vector-effect:non-scaling-stroke}
@@ -121,7 +121,7 @@ body { margin: 0 }
     }
     & :is(svg[fill="currentColor"],.evaluating svg,.closer svg:not([role="img"])) path {
       vector-effect:non-scaling-stroke;
-      stroke:currentColor; stroke-width:var(--ink-grade,0px); stroke-linejoin:round;
+      stroke:currentColor; stroke-width:var(--math-grade,var(--ink-grade,0px)); stroke-linejoin:round;
     }
     & #fold {color:var(--muted); text-underline-offset:.22em; white-space:nowrap}
     & :is(#fold,nav button,nav summary):hover {color:var(--accent)}

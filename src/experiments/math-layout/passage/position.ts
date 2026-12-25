@@ -1,20 +1,22 @@
 import {resolveKpTutorialCorridorTravelForProgress} from "../../../tutorial/kp-tutorial-motion.ts";
 import {holds,stageAt,type Span} from "./corridor.ts";
 import type {Geometry} from "./geometry.ts";
-import {heightOf,resume} from "./travel.ts";
+import {atHeight,heightOf,resume} from "./travel.ts";
 
 export type Position={move:number;travel:number;progress?:number};
+const physical=(g:Geometry,y:number)=>g.surface?.physical(y)??y;
+const logical=(g:Geometry,y:number)=>g.surface?.logical(y)??y;
 
 // A hand-held pose may be well away from the usual reading line. Save
 // that offset independently of mathematical time and of the child's scroll.
 export function suspendPose(g:Geometry,at:Position,scroll:number,viewport:number){
-  const offset=(heightOf(g,at)-scroll-g.band)/viewport;
+  const offset=(heightOf(g,at)-logical(g,scroll)-g.band)/viewport;
   const span=g.spans[at.move]!;
   return (next:Geometry,height:number)=>{
     const fresh=next.spans[at.move]!;
     const travel=span===fresh?at.travel:onNewPaper(span,fresh,at.travel);
     const position={...at,travel};
-    return {position,scroll:heightOf(next,position)-next.band-offset*height};
+    return {position,scroll:physical(next,heightOf(next,position)-next.band-offset*height)};
   };
 }
 
@@ -47,19 +49,22 @@ export function pagePosition(){
   const owns=()=>fixed?.pixel===window.scrollY;
   function put(g:Geometry,at:Position,manual=false){
     const y=heightOf(g,at);
-    if(!manual)window.scrollTo({top:y-g.band,behavior:"instant"});
+    if(!manual)window.scrollTo({top:physical(g,y-g.band),behavior:"instant"});
     pixel=window.scrollY;
-    fixed={pixel,at,offset:manual?y-pixel-g.band:0};
+    fixed={pixel,at,offset:manual?y-logical(g,pixel)-g.band:0};
   }
   // A record can be an explicit stop or just the nearest endpoint while
   // reading the introduction or exercises. Only anchor the former.
   function reflow(g:Geometry,next:Geometry,at:Position){
     const {move,travel}=at;
     const pinned=owns()?fixed:undefined;
-    if(!pinned&&(travel===0||travel===1)&&Math.abs(heightOf(g,at)-g.band-window.scrollY)>.51)return at;
+    if(!pinned&&(travel===0||travel===1)&&Math.abs(heightOf(g,at)-g.band-logical(g,window.scrollY))>.51){
+      if(g.surface||next.surface)window.scrollTo({top:physical(next,logical(g,window.scrollY)),behavior:"instant"});
+      return at;
+    }
     const fresh={...at,travel:onNewPaper(g.spans[move]!,next.spans[move]!,travel)};
     if(pinned?.offset){
-      window.scrollTo({top:heightOf(next,fresh)-next.band-pinned.offset,behavior:"instant"});
+      window.scrollTo({top:physical(next,heightOf(next,fresh)-next.band-pinned.offset),behavior:"instant"});
       put(next,fresh,true);
     }else put(next,fresh);
     return fresh;
@@ -67,18 +72,19 @@ export function pagePosition(){
   // The proof can seek a fractional position, while the page actually
   // moves by whole pixels. Absorb only that rounding, never a hand drag.
   function align(g:Geometry,y:number){
-    const line=pixel+g.band;
+    const line=logical(g,pixel)+g.band;
     return Math.abs(y-line)<=.51?line:y;
   }
   return {put,owns,reflow,align,clear:()=>{fixed=undefined;},read(g:Geometry,raw:Position){
     pixel=window.scrollY;
     if(fixed&&fixed.pixel===pixel)return fixed.at;
     if(fixed?.offset){
-      const delta=pixel-fixed.pixel;
+      const delta=logical(g,pixel)-logical(g,fixed.pixel);
       if(Math.abs(delta)<Math.max(2*Math.abs(fixed.offset),g.spans[fixed.at.move]!.length))
         return resume(g,fixed.at,delta,fixed.offset);
     }
     fixed=undefined;
+    if(g.surface)raw=atHeight(g,g.surface.logical(pixel)+g.band);
     const s=g.spans[raw.move]!;
     const edge=.51/s.length;
     // Native anchor jumps round to CSS pixels. Quiet rail stops can be

@@ -592,3 +592,56 @@ does not establish a speed advantage for either treatment.
 
 This is a candidate for human review. After approval, check a second
 article with a different illustration before adopting shared defaults.
+
+## Compact scrolling comparison
+
+The longer transformation rails cost too much space. On the same
+`passage.html?stage=rails` article compare three ways to read the two
+substitutions on compact paper. Native scrolling triggers timed playback,
+hybrid scrolling eases toward the exact requested fraction, and resistance
+spends more native scroll distance on each change. Use the same short
+terminal rule, stronger Paper lettering and unchanged graph lines.
+
+Keep the KP Equation SVG, `orders.fg.proof` and its operation times,
+the static edition and existing reader URLs. One local, reversible trial
+with one checked commit. No catalogue changes, scroll event cancellation,
+new renderer or Loop 3. Check slow travel, reversal, rapid skipping, grip,
+links, controls, narrow screens and reduced motion. Use the scoped type,
+unit and browser checks and validate the project graph. Reserve the end of
+this pass for verification. Stop at one visual comparison, before choosing
+or promoting a default. Can a reader skim freely yet follow a substitution?
+
+### Review the three clocks
+
+Start with [Hybrid](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&scroll=hybrid).
+Scroll slowly past “Use the same input twice.” Stop partway and reverse.
+The ink eases to the scroll fraction with a 55 ms time constant. Grab the
+line for a direct seek. Then try a fast skip to the worked example.
+
+Open [Native](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&scroll=native).
+After the sentence clears, a small forward scroll starts the authored
+move. Stop scrolling and watch it finish. The two moves take 2.4 and
+1.35 seconds at normal speed. Reverse within the change or press Escape
+to pause. Leaving the interval can cut playback short.
+
+Try [Resistance](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&scroll=resistance).
+The page translates over extra native scroll space during the operations.
+At the midpoint an 8 px scroll moved the paper about 2 px in Chromium,
+versus 8 px for the other two. Ordinary reading returns to full speed.
+The browser owns the wheel and touch events. Check trackpad feel and
+whether a fast fling still lands naturally on your device. Browser find
+and physical mobile momentum remain unverified.
+
+Press **H** or tap the blank space beside the working expression, then
+choose **Reading → Scrolling** to change modes. **Long rails** restores
+the prior treatment. The comparison is opt-in. A copied moment includes
+the mode and the displayed proof position. All three use the original
+renderer, with one page coordinator scheduling any extra settling frames.
+
+Compare [Paper](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&scroll=hybrid&theme=Paper)
+with the original light treatment. Prose and graph labels add 0.55 px
+of ink, math adds 0.45 px, and graph strokes retain their 0.26 px grade.
+At the default size, Chromium measured a 136 px middle rail and a 98 px
+terminal rail ending about 30 px below the final equation's center.
+The next heading clears it by 39 px. These are observations at 390 and
+1,280 px widths, not fixed layout targets.

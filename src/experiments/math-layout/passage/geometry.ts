@@ -1,17 +1,20 @@
 import {span} from "./corridor.ts";
+import {compactMode,resistance} from "./compact-scroll.ts";
 
 import {quietClock} from "./quiet-clock.ts";
 import type {Values} from "./tuning.ts";
 
-export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTMLElement[],stageHost:HTMLElement,stageHeight:number,tune:Values){
+export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTMLElement[],stageHost:HTMLElement,stageHeight:number,tune:Values,shift=0){
   const height=window.innerHeight;
-  const top=window.scrollY+root.getBoundingClientRect().top;
+  const scroll=window.scrollY-shift;
+  const mode=compactMode(root.dataset["scroll"]);
+  const top=scroll+root.getBoundingClientRect().top;
   const em=parseFloat(getComputedStyle(root).fontSize);
   const rects=records.map(e=>e.getBoundingClientRect());
-  const centers=rects.map(rect=>rect.top+window.scrollY+rect.height/2);
+  const centers=rects.map(rect=>rect.top+scroll+rect.height/2);
   // Sticky paragraphs change position during travel. Measure their natural
   // end at the head of the space that follows, never their current inset.
-  const ends=passages.map(e=>e.querySelector(".travel")!.getBoundingClientRect().top+window.scrollY);
+  const ends=passages.map(e=>e.querySelector(".travel")!.getBoundingClientRect().top+scroll);
   const cues=passages.map(e=>e.querySelector(".cue")!.getBoundingClientRect().height);
   const largest=Math.max(...cues);
   const stage=root.dataset["stage"];
@@ -39,8 +42,9 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
     if(root.hasAttribute("data-enclosed")){
       // The prose owns the rail below it. The retained stage and the
       // document clock keep running even where neither rail is painted.
+      const tail=mode?Math.min(rects[i+1]!.height/2,radius+em):target-end;
       const fixed={enclosed:true,top:starts[i]!,bottom:end,
-        railStart:ends[i-1]??top,railEnd:starts[i+1]??target+(target-end)};
+        railStart:ends[i-1]??top,railEnd:starts[i+1]??target+tail};
       return span(source,target,end,rects[i]!.height/2,band,height,em,0,"lit",radius,{source,target},fixed);
     }
     if(plane==="line"){
@@ -63,7 +67,9 @@ export function pageGeometry(root:HTMLElement,records:HTMLElement[],passages:HTM
     return span(start,finish,end,rects[i]!.height/2,band,height,em,
       lit&&i>0?0:leads[i]!+(source-start),crossing,below,{source,target});
   });
-  return {spans,top,band,centers:lit?[centers[0]!,...spans.map(s=>s.end)]:centers,...(quiet?{quiet:quietClock(spans,tune)}:{}),...(tuned?{timing:{lead:tune.prepare,land:tune.land}}:{})};
+  return {spans,top,band,centers:lit?[centers[0]!,...spans.map(s=>s.end)]:centers,
+    ...(mode?{mode}:{}),...(mode==="resistance"?{surface:resistance(spans,band)}:{}),
+    ...(quiet?{quiet:quietClock(spans,tune)}:{}),...(tuned?{timing:{lead:tune.prepare,land:tune.land}}:{})};
 }
 
 export type Geometry=ReturnType<typeof pageGeometry>;
