@@ -408,7 +408,7 @@ test("enclosing manuscript links preserve type, size overrides and ink",()=>{
     for(const size of [15,20,24,28,32,34]){
       const preset=settings(JSON.stringify({theme,size}),true,"rails");
       assert.equal(preset.math,manuscripts[theme].ink);
-      assert.equal(preset.formula,Math.max(20,Math.min(38,Math.round(size*1.35*2)/2)));
+      assert.equal(preset.formula,Math.max(20,Math.min(38,Math.round(size*1.15*2)/2)));
       for(const change of [{},{math:"#a9b8ff",face:"roman",formula:27},{formula:25.5,leading:1.6,tracking:.01}]){
         const values=settings(JSON.stringify({theme,size,...change}),true,"rails");
         assert.deepEqual(settings(encode(values,true,"rails"),true,"rails"),values);

@@ -158,6 +158,8 @@ const nav=controls({root,rail,records,passages,geometry:()=>geometry,current:()=
 const resize=new ResizeObserver(invalidate);
 let argument:TestInput=initialInput;
 const reading=outline(root,nav,edition,suspend,()=>argument);
+if(reading.live()&&root.hasAttribute("data-enclosed")&&!new URL(location.href).searchParams.has("edition")&&location.hash!=="#comparisons")
+  document.body.setAttribute("data-clean","");
 const inspectionState=inspection(root,plan,reading.stack,nav.pause,()=>argument);
 const trials=editions(reading.stack,s=>{
   nav.pause();

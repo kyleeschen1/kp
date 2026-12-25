@@ -2,7 +2,24 @@
 #studio[data-enclosed] :is(label:has(#depth),.knob:has(:is(#t-light,#t-lift,#t-shadow,#t-spread))),
 #studio #tracking-status:empty {display:none}
 #studio[data-enclosed] .rail-options {display:grid;gap:.5rem;margin-bottom:.6rem}
+#show-tools, #try-tools {display:none}
 @media screen {
+  /* Keep the navigation's footprint and the rail's keyboard target.
+     Calling up tools must leave a moving equation in the same place. */
+  :root[data-manuscript] #reading:has(#argument[data-enclosed][data-live]) .subject {display:none}
+  :root[data-manuscript] body[data-clean] #reading:has(#argument[data-enclosed][data-live]) {
+    & [data-derivation-handle] {visibility:visible}
+    & #fold {visibility:hidden}
+    & #check :is(.trial-controls:not(:has([role=status]:not(:empty))),.edit,.runner,.trace,.instruction,.references),
+    & #comparisons:not([open]) {display:none}
+    & :is(#show-tools,#try-tools) {
+      display:block; font:inherit; color:var(--muted); background:var(--paper);
+      border:0; padding:0; text-decoration:underline; cursor:pointer;
+    }
+    & #try-tools {margin-top:var(--unit)}
+    & #show-tools {position:fixed; top:var(--unit); z-index:8}
+    & #show-tools:not(:focus) {clip-path:inset(50%); pointer-events:none}
+  }
   :root[data-manuscript] #studio {
     & :is(button,select,input,output,option,summary,label,.swatches) {
       font:inherit; letter-spacing:normal;
@@ -11,6 +28,10 @@
     & #desk .freezes button {padding-inline:.1em}
     & #desk .variants {flex-wrap:wrap}
     & .swatches {display:grid; grid-template-columns:repeat(3,1fr); row-gap:.5em}
+    & #desk {width:min(20em,calc(100vw - 2rem)); font-size:inherit}
+    & #desk :is(b,header,.variants label,.variants select,.knob,details,summary,footer,p) {font-size:inherit}
+    & #desk :is(header,.freezes,footer div) {flex-wrap:wrap}
+    & #desk :is(input,select,label) {min-width:0;max-width:100%}
   }
   #studio[data-enclosed] :is(button,select,#desk,#tune) {
     border-radius:0; box-shadow:none;
@@ -23,6 +44,8 @@
     --idle-rail:var(--rule);
     --live-rail:color-mix(in srgb,var(--t-thread) calc(1% * var(--t-railInk)),var(--idle-rail));
     --active-math:var(--t-voice);
+    & .cue, & .cue .spoken {text-shadow:none}
+    & .veil-line::before {--falloff:var(--unit)}
     /* Give each actual transformation enough native scroll pixels.
        The instruction and the standing equation keep their own sizes. */
     & [data-move] .travel {height:calc((9 + var(--t-above)) * var(--space) * 1em)}

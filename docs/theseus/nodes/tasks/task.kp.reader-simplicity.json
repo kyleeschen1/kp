@@ -2,8 +2,9 @@
   "id": "task.kp.reader-simplicity",
   "kind": "task",
   "title": "Measure and simplify One input, two places",
-  "status": "ready",
+  "status": "resolved",
   "domain": "kp",
+  "summary": "Scope complete at one article. No broader promotion or further loop authorized.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -67,11 +68,53 @@
       "scope": "scroll",
       "checkedAt": "2026-12-25T09:48:55.530Z",
       "notes": "Valid project graph"
+    },
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-25T09:57:11.492Z",
+      "notes": "Passed with article, tests and shared configuration"
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-25T09:57:16.234Z",
+      "notes": "259 passed including formula default and explicit overrides"
+    },
+    {
+      "command": "npm run test:tutorial-motion-page-scale",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-25T09:57:18.141Z",
+      "notes": "59 passed"
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'reader performance|enclosing layout studio'",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-25T09:57:19.175Z",
+      "notes": "10 passed including held link and re-entry, touch, scale, print, frame and paint traces"
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-25T09:58:07.511Z",
+      "notes": "Valid graph"
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-passage.browser.spec.ts tests/math-layout-editions.browser.spec.ts",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-25T09:58:08.299Z",
+      "notes": "Fresh build and all 32 Chromium checks passed including earlier reading modes, print and editions"
     }
   ],
   "progress": {
-    "state": "partial",
-    "summary": "Bounded ID lookup, native travel resolution and one position write per playback sample. Reading treatment next."
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. One quiet enclosing reader and scroll evidence ready. Judge relative sizing, crossing and vertical travel before reuse."
   },
   "expectedLearning": [
     "Can the same derivation read like ordinary prose and remain responsive at scale?"

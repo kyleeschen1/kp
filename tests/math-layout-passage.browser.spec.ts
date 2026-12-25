@@ -947,6 +947,8 @@ test("enclosing layout studio uses the math family and stable line weights down 
     await page.evaluate(()=>document.fonts.ready);
     await plots.evaluate(el=>el.scrollIntoView({block:"center"}));
     await page.screenshot({path:info.outputPath(theme+"-plots.png")});
+    await page.locator("#try-tools").click();
+    await expect(page.locator("#argument-value")).toBeFocused();
     const {root}=await cdp.send("DOM.getDocument");
     for(const selector of ["#play","#title","#tune","#check h2","#check figcaption","#check .tick","#check .caption","#check .listing .keyword"]){
       const {nodeId}=await cdp.send("DOM.querySelector",{nodeId:root.nodeId,selector});
@@ -1001,6 +1003,16 @@ test("enclosing layout studio keeps the same occurrence and reading size across 
     await expect(root).toHaveAttribute("data-live","");
     await page.evaluate(()=>document.fonts.ready);
     await page.screenshot({path:info.outputPath("opening-"+width+".png")});
+    await expect(page.locator("#reading nav")).toBeHidden();
+    await expect(page.locator("#tune")).toBeHidden();
+    await expect(page.locator("#check .trace")).toBeHidden();
+    await expect(page.locator(".intro")).toHaveCSS("font-size","20px");
+    await expect(page.locator("#title")).toHaveCSS("font-size","25px");
+    await expect(stage).toHaveCSS("font-size","23px");
+    await page.keyboard.press("Tab");
+    await expect(page.locator("#show-tools")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#play")).toBeFocused();
     await expect(cue).toHaveCSS("line-height","35px");
     await expect(cue).toHaveCSS("letter-spacing","0.5px");
     await expect(cue).toHaveCSS("font-family",/LM Roman/);
@@ -1017,6 +1029,8 @@ test("enclosing layout studio keeps the same occurrence and reading size across 
     await expect(root).toHaveAttribute("data-at","0.32");
     const original=await stage.locator("svg").elementHandle();
     const pos=await cue.boundingBox();
+    await page.keyboard.press("h");
+    await expect(page.locator("#tune")).toBeVisible();
     for(const name of ["Midnight","Paper","Graphite"]){
       await page.locator("#tune").click();
       await page.locator("#manuscript").selectOption(name);
@@ -1039,20 +1053,78 @@ test("enclosing layout studio keeps the same occurrence and reading size across 
     await noOverflow();
     await page.screenshot({path:info.outputPath("large-"+width+".png")});
     await page.locator("#options summary").click();
+    await noOverflow();
+    const choices=page.locator("#options .choices");
+    expect((await choices.boundingBox())!.width).toBeGreaterThan(280);
     const saved=await page.locator("#permalink").getAttribute("href");
     await page.goto(saved!);
     await expect(root).toHaveAttribute("data-at","0.32");
     await expect(page.locator("html")).toHaveAttribute("data-manuscript","Graphite");
     await expect(cue).toHaveCSS("font-size","32px");
+    await page.keyboard.press("h");
     await page.locator("#fold").click();
     await expect(cue).toBeHidden();
     await page.locator("#fold").click();
     await expect(cue).toBeVisible();
+    await page.locator("#conditions table").evaluate(el=>el.scrollIntoView({block:"center"}));
+    expect(await page.locator("#conditions :is(th,td)").evaluateAll(cells=>cells.every(c=>c.scrollWidth<=c.clientWidth+1))).toBe(true);
+    await page.locator("#conditions .comparison-table").evaluate(el=>el.scrollLeft=el.scrollWidth);
+    await noOverflow();
+    await page.screenshot({path:info.outputPath("table-"+width+".png")});
     await page.keyboard.press("h");
     await expect(page.locator("#tune")).toBeHidden();
     await page.keyboard.press("h");
     await expect(page.locator("#tune")).toBeVisible();
   }
+});
+
+test("enclosing layout studio opens directly on the foreground sentence",async({page},info)=>{
+  for(const width of [390,1280]){
+    await page.setViewportSize({width,height:844});
+    await page.goto(url+"?stage=rails&at=0&hold=read.0.77#square");
+    // Native fragment scroll and the restored hold can both show the
+    // same settled equation. Wait for the reader's post-load seek.
+    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);});
+    const root=page.locator("#argument"),cue=root.locator("#square .cue");
+    await expect(root).toHaveAttribute("data-at","0.5");
+    await expect(root).toHaveAttribute("data-move-index","1");
+    await page.evaluate(()=>document.fonts.ready);
+    const line=cue.locator(".veil-line").first();
+    await expect(line).toBeVisible();
+    expect(await line.evaluate(el=>getComputedStyle(el,"::before").backdropFilter)).toBe("none");
+    const prose=(await cue.boundingBox())!,stage=(await root.locator(".underlay svg").boundingBox())!;
+    expect(stage.y+stage.height/2).toBeGreaterThan(prose.y);
+    expect(stage.y+stage.height/2).toBeLessThan(prose.y+prose.height);
+    await page.screenshot({path:info.outputPath("overlap-"+width+".png")});
+    await root.getByRole("slider").press("End");
+    await expect(root).toHaveAttribute("data-at","1");
+    await page.locator('#conditions a[href="#square"]').click();
+    await expect(root).toHaveAttribute("data-at","0.5");
+    await page.evaluate(async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+    expect((await cue.boundingBox())!.y).toBeCloseTo(prose.y,0);
+    await page.goto("about:blank");
+  }
+});
+
+test("enclosing layout studio leaves gestures and the selected instant intact on touch",async({browser})=>{
+  const page=await browser.newPage({hasTouch:true,viewport:{width:375,height:815}});
+  try{
+    await page.goto(url+"?stage=rails&at=.6#replace");
+    const root=page.locator("#argument"),tools=page.locator("#reading nav");
+    await expect(root).toHaveAttribute("data-at","0.3");
+    await page.evaluate(()=>document.fonts.ready);
+    const cue=root.locator("#replace .cue");
+    const top=(await cue.boundingBox())!.y;
+    for(const visible of [true,false]){
+      await page.touchscreen.tap(340,Math.round(top+90));
+      await expect(tools).toBeVisible({visible});
+      await expect(root).toHaveAttribute("data-at","0.3");
+      expect((await cue.boundingBox())!.y).toBeCloseTo(top,0);
+    }
+    await cue.tap({position:{x:8,y:15}});
+    await expect(root).toHaveAttribute("data-at","0");
+    await expect(tools).toBeHidden();
+  }finally{await page.close();}
 });
 
 test("enclosing layout studio respects static reading, print and leaving the experiment",async({page})=>{
@@ -1111,6 +1183,7 @@ test("enclosing layout studio keeps the working surface while prose and rails pa
     await expect(root).toHaveAttribute("data-at","0.5");
     await page.screenshot({path:info.outputPath("cross-"+width+".png")});
     expect(Math.abs((await stage.locator("svg").boundingBox())!.y-baseline)).toBeLessThan(1.1);
+    await page.keyboard.press("h");
     await page.locator("#options summary").click();
     await page.locator("#rail").selectOption("none");
     await page.locator("#options summary").click();
@@ -1141,6 +1214,7 @@ test("enclosing layout studio shares a single WebGL view through both operations
   await slider.press("End");
   await expect(root).toHaveAttribute("data-at","1");
   await page.screenshot({path:info.outputPath("tracking-result.png")});
+  await page.keyboard.press("h");
   await page.locator("#options summary").click();
   await page.locator("#rail").selectOption("none");
   await page.locator("#options summary").click();

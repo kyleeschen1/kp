@@ -559,3 +559,36 @@ on every frame even with cached geometry. Average ID reads went from
 blocks and retains up to three nearby IDs. Initial geometry and full
 invalidation still scale with the number of anchors. This is evidence
 about the coordinator, not a thousand live illustrations.
+
+### Reading review
+
+Open [the article](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails)
+and read down through the substitution, then scroll back. Try
+[the second instruction over the equation](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&at=0&hold=read.0.77#square)
+and [the plots on Paper](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&theme=Paper#check).
+Judge whether the line reads immediately, whether the equation feels
+stationary behind it, and whether the longer transformation earns its space.
+
+Press **H** or tap the blank space beside the moving equation to toggle
+the tools. Tab to **Show reading tools** at the beginning, or use
+**Explore this example** to change the graph input. Selecting a sentence
+still returns to its start. A repeated in-page link to the current proof
+fragment restores the requested moment even when the hash stays unchanged.
+Opening a fresh URL and following an in-page link are covered separately.
+
+The defaults are 20 px for text and labels, 23 px for display math and
+25 px for headings. The spacing unit is half the reading size. Display
+size still respects the studio's range, explicit overrides and available
+width. At large reading sizes the comparison table can pan within the column.
+Only live enclosing rails open with tools hidden. The older studies keep
+their own controls.
+
+In the final 390 px Chromium sample the largest one-pixel step was 0.76%
+of a move. Crossing with and without line masks gave the same median
+frame interval (16.7 ms) and 95th percentile (17.6 ms). The sum of
+main-thread Paint events was 5.6 and 6.0 ms respectively over the sample.
+This small difference is within run-to-run variation. The measurement
+does not establish a speed advantage for either treatment.
+
+This is a candidate for human review. After approval, check a second
+article with a different illustration before adopting shared defaults.

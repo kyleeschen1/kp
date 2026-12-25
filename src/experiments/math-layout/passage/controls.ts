@@ -99,7 +99,16 @@ export function controls(reader:Reader){
     const s=g().spans[i];
     const at=i<0?dock(j,g()):fromLink(url,i,s!)??{move:i,travel:g().quiet?s!.enter:s!.begin};
     show(at);
+    return true;
   }
+  // A repeated fragment can scroll natively without a hashchange. Only
+  // take that click when we can restore the requested live proof position.
+  document.addEventListener("click",event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+    const link=event.target instanceof Element?event.target.closest("a"):null;
+    if(link instanceof HTMLAnchorElement&&link.href===location.href&&link.hash&&
+        !link.target&&!link.hasAttribute("download")&&open(new URL(link.href)))event.preventDefault();
+  });
   window.addEventListener("hashchange",()=>open(new URL(location.href)));
   window.addEventListener("load",()=>requestAnimationFrame(()=>open(new URL(location.href))),{once:true});
   // The native toggle event is queued. Populate the link in the initiating

@@ -151,6 +151,8 @@ export function studio(reader:Reader){
     values=settings(JSON.stringify(next),quiet,paper);
     const line=paper==="line"||paper==="rails";
     host.toggleAttribute("data-enclosed",paper==="rails");
+    if(paper==="rails")host.style.setProperty("--control-size",values.size+"px");
+    else host.style.removeProperty("--control-size");
     root.toggleAttribute("data-track",paper==="rails"&&tracking.value==="webgl");
     theme.value=values.theme;
     syncManuscript();
@@ -258,16 +260,42 @@ export function studio(reader:Reader){
     const on=root.toggleAttribute("data-guides");
     button("guides").setAttribute("aria-pressed",String(on));
   };
-  const hide=()=>document.body.toggleAttribute("data-clean");
+  // The enclosing article opens as a reading surface. Keep both the
+  // keyboard entry point and the inline example independent of tapping.
+  const reveal=()=>document.body.removeAttribute("data-clean");
+  const tools=document.createElement("button");
+  tools.id="show-tools";
+  tools.textContent="Show reading tools";
+  tools.setAttribute("aria-keyshortcuts","H");
+  doc.prepend(tools);
+  tools.onclick=()=>{reveal();doc.querySelector<HTMLButtonElement>("#play")!.focus({preventScroll:true});};
+  const explore=document.createElement("button");
+  explore.id="try-tools";
+  explore.textContent="Explore this example";
+  doc.querySelector(".trial-controls")!.before(explore);
+  explore.onclick=()=>{reveal();doc.querySelector<HTMLSelectElement>("#argument-value")!.focus({preventScroll:true});};
+  const hide=()=>{
+    if(document.body.toggleAttribute("data-clean")&&paper==="rails"){
+      open(false);
+      doc.querySelector<HTMLDetailsElement>("#options")!.open=false;
+    }
+  };
   button("hide").onclick=hide;
   document.addEventListener("keydown",event=>{
-    if(event.key==="Escape"){open(false);document.body.removeAttribute("data-clean");}
+    if(event.key==="Escape"){open(false);if(paper!=="rails")reveal();}
     if(available()&&root.hasAttribute("data-live")&&event.key.toLowerCase()==="h"&&!event.metaKey&&!event.ctrlKey&&!event.altKey&&
-      !(event.target instanceof HTMLInputElement&&event.target.type==="text"))hide();
+      !event.repeat&&!(event.target instanceof Element&&event.target.closest("textarea,input,select,[contenteditable],dialog")))hide();
   });
   document.addEventListener("click",event=>{
-    if(document.body.hasAttribute("data-clean")&&event.target instanceof Element&&
-      !event.target.closest("button,a,input,select,svg,summary"))document.body.removeAttribute("data-clean");
+    const target=event.target;
+    if(!(target instanceof Element)||target.closest("button,a,input,select,svg,summary"))return;
+    if(paper==="rails"){
+      // A drag, a reread and a text selection each own their gesture.
+      if(!root.hasAttribute("data-live")||!window.getSelection()?.isCollapsed||
+          target.closest("nav,#studio,dialog,details,textarea,label,.cue,.energy-derivation-rail,[data-derivation-handle]"))return;
+      if(target.matches("body,#reading,#example,#argument,.travel,[data-state],[data-move]"))hide();
+      else reveal();
+    }else reveal();
   });
   for(const b of host.querySelectorAll<HTMLButtonElement>("[data-freeze]"))b.onclick=()=>{
     pause();

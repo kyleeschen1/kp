@@ -2,7 +2,8 @@
   "id": "run-contract.kp.reader-simplicity",
   "kind": "run-contract",
   "title": "Simplicity and performance",
-  "status": "ready",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
   "sourceRefs": [
     {
       "kind": "file",
@@ -47,7 +48,8 @@
     {
       "id": "reading",
       "title": "Quiet reader and occlusion",
-      "status": "planned"
+      "summary": "One enclosing reader ready for visual judgment. Three default sizes, reversible on-demand tools and measured local occlusion.",
+      "status": "complete"
     }
   ]
 }

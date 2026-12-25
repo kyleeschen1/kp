@@ -43,14 +43,14 @@ export function definition(x:TestInput){
       <span id="accept-inner" tabindex="-1"><i>f</i> must accept the value that <i>g</i> returns.</span>
       Here both functions accept every real number.</p>
     <p>Change just one condition. In the last column, suppose <i>f</i> accepts only nonnegative inputs.</p>
-    <table>
+    <div class="comparison-table"><table>
       <caption>Two inputs under the original and restricted rules</caption>
       <thead><tr><th scope="col"><i>x</i></th><th scope="col"><i>g</i>(<i>x</i>)</th>
         <th scope="col">Original <i>f</i>(<i>g</i>(<i>x</i>))</th><th scope="col">Restricted <i>f</i>(<i>g</i>(<i>x</i>))</th></tr></thead>
       <tbody>${rows.map(r=>`<tr data-input="${r.x}"><th scope="row">${number(r.x)}</th>
         <td>${number(r.inner)}</td><td>${number(r.result)}</td>
         <td data-domain="${r.restricted.kind}">${r.restricted.kind==="outside"?"Undefined":number(r.restricted.value)}</td></tr>`).join("")}</tbody>
-    </table>
+    </table></div>
     <p id="condition-check">At ${number(allowed.x)}, the value ${number(allowed.inner)} can still go into <i>f</i>.
       At ${number(blocked.x)}, <i>g</i> returns ${number(blocked.inner)}. That is where the restricted chain stops.</p>
     <div class="construct"></div>

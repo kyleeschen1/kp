@@ -129,7 +129,7 @@ export function settings(raw:string|null,quiet=false,paper?:Paper):Values{
     inset:.8,indent:1,base:100,focus:1.05,cover:66,shadow:56,spread:.8,illumination:0,railGlow:0});
   if(paper==="line")Object.assign(style,{leading:1.6,tracking:.01,height:7.8,above:1.5,below:1.5,formula:27,prepare:1600,land:1000,railInk:62});
   const name=get("theme"),theme=isManuscript(name)?name:"Midnight";
-  if(paper==="rails")Object.assign(style,{leading:1.75,tracking:.025,height:9,above:2,below:2,ends:.45,land:420,prepare:1650,railInk:100});
+  if(paper==="rails")Object.assign(style,{leading:1.75,tracking:.025,height:9,above:2,below:2,ends:.45,land:420,prepare:1650,railInk:100,cover:86});
   const face=faces.find(v=>v===get("face"))??(choice("roman")?"roman":"sans");
   const treatment=paper==="rails"?"behind":treatments.find(v=>v===get("treatment"))??(paper==="line"?"behind":"selective");
   const result:Record<string,unknown>={theme,linked,roman:face!=="sans",triangle:choice("triangle"),face,treatment};
@@ -157,7 +157,7 @@ function complete(v:Record<string,unknown>):v is Values{
 }
 export function readingFormula(size:number){
   const [,,low,high,step]=ranges.formula;
-  return Math.min(high,Math.max(low,Math.round(size*1.35/step)*step));
+  return Math.min(high,Math.max(low,Math.round(size*1.15/step)*step));
 }
 export function encode(values:Values,quiet=false,paper?:Paper){
   const defaults=settings(paper==="rails"?JSON.stringify({theme:values.theme}):null,quiet,paper);

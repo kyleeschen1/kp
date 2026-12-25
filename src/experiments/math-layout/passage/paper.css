@@ -56,7 +56,7 @@ body { margin: 0 }
   :root[data-manuscript] {
     --body:var(--prose-face,"LM Roman"),serif;
     --serif:var(--body);
-    --control-size:clamp(1rem,calc(var(--t-size) * .85px),1.125rem);
+    --control-size:calc(var(--t-size) * 1px);
     /* Grade adds ink without changing advances, line wraps or the scroll clock. */
     -webkit-text-stroke-width:var(--ink-grade,0px);
     font-synthesis:none;
@@ -65,12 +65,12 @@ body { margin: 0 }
     --warm:color-mix(in srgb,var(--accent) 14%,var(--paper));
     --tint:color-mix(in srgb,var(--ink) 8%,var(--paper));
   }
-  /* The text measure follows the reader's size. Outer controls stay
-     compact so the whole toolbar fits above a phone-width derivation. */
+  /* Resolve spacing once at the reading size, including inside headings. */
   :root[data-manuscript] #reading {
     --line-size:calc(var(--t-size) * 1px);
+    --unit:calc(var(--line-size) / 2);
     --reading:var(--line-size);
-    --label:clamp(1rem,calc(var(--line-size) * .85),1.125rem);
+    --label:var(--reading);
     --formula-size:calc(var(--t-formula) * 1px);
     --margin:min(1em,4vw);
     max-width:calc(var(--t-width) * 1em + 2 * var(--margin));
@@ -79,14 +79,29 @@ body { margin: 0 }
     letter-spacing:calc(var(--t-tracking) * 1em);
     word-spacing:calc(var(--t-words) * 1em);
     font-variant-numeric:lining-nums;
-    & h1 {font-size:1.7em; line-height:1.25; margin-block:.28em .6em; letter-spacing:-.018em}
-    & h2 {font-size:1.25em; margin-block:1.6em .55em; letter-spacing:0}
-    & :is(h1,h2) {font-weight:inherit; text-wrap:balance}
+    & :is(h1,h2) {
+      font-size:1.25em; line-height:1.3; font-weight:inherit; text-wrap:balance;
+      margin-block:calc(4 * var(--unit)) calc(2 * var(--unit)); letter-spacing:0;
+    }
+    & h1 {margin-top:var(--unit)}
+    & #definitions {margin-block:calc(2 * var(--unit)); gap:var(--unit) calc(3 * var(--unit))}
+    & p + p {margin-top:calc(2 * var(--unit))}
+    & :is(.pair-graphs,.values) {gap:calc(2 * var(--unit))}
+    & :is(strong,b,th,.listing .keyword) {font-weight:inherit}
     & :is(button,input,select,textarea,option) {font-family:inherit}
     & :is(nav,.subject,footer,button,select,summary,label) {
       font-weight:400; letter-spacing:normal; word-spacing:normal;
     }
-    & nav {margin-bottom:2em; padding-block:.7em; gap:clamp(.4em,2.5vw,1.35em)}
+    & nav {margin-bottom:var(--unit); padding-block:var(--unit); gap:var(--unit); flex-wrap:wrap}
+    & nav :is(button,#reverse) {min-inline-size:auto}
+    & .choices label {flex-wrap:wrap}
+    & .choices select {max-width:100%}
+    & .choices {overflow-wrap:anywhere}
+    /* At very large reading sizes keep each label and argument intact.
+       Only the comparison can pan, never the surrounding page. */
+    & .comparison-table {overflow-x:auto; margin-block:calc(2 * var(--unit))}
+    & #conditions table {min-width:17em; margin-block:0}
+    & #conditions [data-domain] {overflow-wrap:normal}
     & nav > a:first-child {font-weight:inherit; letter-spacing:0}
     & :is(.subject,.subject a,nav) {color:var(--muted)}
     & nav :is(button,summary,a:hover) {color:var(--ink)}
@@ -111,7 +126,7 @@ body { margin: 0 }
     & #fold {color:var(--muted); text-underline-offset:.22em; white-space:nowrap}
     & :is(#fold,nav button,nav summary):hover {color:var(--accent)}
     & #comparisons {font-size:var(--label)}
-    & #comparisons h3 {font-size:1.2em}
+    & #comparisons h3 {font-size:1.25em}
   }
   @media (max-width:28rem) {
     :root[data-manuscript] #reading nav > a:first-child {font-size:0}
