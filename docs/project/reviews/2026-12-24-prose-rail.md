@@ -228,3 +228,214 @@ WebGL. This experiment is confined to the composition article.
 `npm run visual:math-layout:shared -- --grep 'enclosing layout studio'`
 checks rail placement, dragging, phone wrapping, palette changes, shared
 stage identity, context restoration and release.
+
+## Reader appearance and headless libraries
+
+December 25, 2026 · **Proposed · awaiting go**
+
+From the author's discussion after the enclosing rail trial, ending with
+the request to reuse this work in a desktop LLM environment. The first
+loop below is the recommendation up for approval. The other projects are
+independent possibilities. This changes no approved run, product priority,
+workbench queue or promotion decision. The available conversation preserves
+the author's turns more completely than earlier replies. Specific trial
+values, project boundaries and the tests below are recommendations.
+
+The author's latest preference is for ordinary ink to do most of the
+work. Let the mathematics inherit it. Distinguish the important relationship
+when there is something to say. Make the type fine and generously spaced,
+the headings restrained and the stage persistent even with no visible rail.
+The [earlier trials](#second-treatment--adjustable-spacing-and-ink) explain
+why stronger math colors, a dramatic entrance, a pointer, a lifted equation,
+more text between steps, moving the feather onto the stage and leaving a
+copy at each stop were all worth testing. Keep those comparisons available.
+The current preference favors short sentences, a thin line with no halo,
+a local soft veil under the text and a single, steady working surface behind it.
+Reserve long passages of scrolling for changes that need time.
+
+### First loop for appearance
+
+**Question for review.** Can I read the prose, follow the same input into
+both places, and return to reading without feeling that I switched applications?
+Use [One input, two places](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails#composition)
+only, in the math layout lab's `passage.html` enclosing reader. The
+[composition proof](../../../src/experiments/math-layout/course/composition.ts)
+in `orders.fg.proof` supplies meaning. The retained KP Equation SVG supplies
+the working drawing. Compare the restraint of Isolate x and the FTC graph
+as visual references. Neither is a migration target.
+
+1. **Trace one page from first paint to settled reading.** Record the
+   baseline at desktop and phone widths, cold load and refresh. Follow the
+   static [paper imports](../../../src/experiments/math-layout/passage/paper.css),
+   [studio imports](../../../src/experiments/math-layout/passage/studio.ts),
+   [preset values](../../../src/experiments/math-layout/passage/tuning.ts)
+   and [final overrides](../../../src/experiments/math-layout/passage/enclosed.css).
+   Record who sets each color, font, size, gap and stage dimension. Check
+   computed results against the math metrics and written intentions.
+   The active palette depends on live attributes. This is a plausible
+   cause of the reported white flash. Capture the first frames with delayed
+   scripts and fonts before attributing it to CSS, JS or the host window.
+2. **Remove competing defaults in this path.** Give each setting a single
+   owner. Separate page defaults, semantic colors, type and spacing, component
+   rules, temporary interaction state and explicit reader overrides. Keep
+   the studio as an editor of those values. Isolate old experiment selectors
+   and remove superseded declarations once their callers are accounted for.
+   Show a before/after ownership list. An extra override sheet alone fails.
+3. **Set a typographic scale.** Use one adjustable reading size. The rails
+   preset currently starts at 20 px for prose, 27 px for equations, 1.6
+   leading and .01 em tracking. Try 1.75 and .025 em, a light Roman cut
+   close to the math, a small heading scale and quiet controls. Compare a
+   genuine light font with Latin Modern at reading size. Check actual font
+   availability and stroke clarity. Derive measures, gaps, inset, formula
+   size and controls from the base. Keep explicit optical sizes, rule widths,
+   minimum hit areas and script metrics where needed. Preserve existing
+   links and saved custom sizes. Reflow at large text and narrow widths.
+4. **Try three appearances.** Paper for light, Graphite for neutral dark,
+   Midnight for the familiar blue. Keep older palette links and custom ink.
+   Use existing semantic roles. Test the same default foreground on prose
+   and math, clear active/context contrast, legible muted text, visible
+   keyboard focus and no emphasis-induced reflow. Establish the intended
+   canvas and color scheme before enhanced content appears. Compare first
+   paint with settled theme, explicit choices and static/print output.
+   Document any flash outside page control. No new theme runtime is needed
+   to judge this.
+5. **Return one comparison for review.** Check `npm run typecheck:math-layout`,
+   `npm run test:math-layout` and
+   `npm run visual:math-layout:shared -- --grep 'enclosing layout studio'`,
+   extending that scoped check for regressions. Compare the same opening,
+   crossing, [split](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&at=.64#replace)
+   and landing around 390 and 1280 CSS px. Reverse, enlarge text, hide
+   controls and rails, inspect a symbol, reopen a link, unfold and return.
+   Check reduced motion, print, selection and the optional tracking canvas.
+   Report the cold-load evidence separately from screenshots of the final
+   frame. A phone viewport cannot prove physical device performance.
+
+Stop here for judgment of reading comfort, hierarchy, contrast and the
+handoff. Preserve timing, gesture behavior, proof and glyph metrics,
+positions in the argument, layer order and stage identity. No engine repair,
+new rail vocabulary, graph restyle or global CSS sweep. The rollback unit
+is this article's enclosed presentation, its defaults and accompanying
+checks. After acceptance, try a second, structurally different page with a
+graph and a table before standardizing anything across readers.
+
+### What can travel to the desktop
+
+The [host decision](../decisions/2026-10-30-editor-workbench-host.md)
+points to the editor-owned ClojureScript Workbench. Treat it as a candidate
+consumer until the actual desktop target is confirmed. In that checkout
+`src/spindle/faces.cljs` already resolves serializable parents left to right,
+then local attributes, and rejects missing parents and cycles.
+`src/spindle/workbench/model.cljs` already retains a source revision, block,
+range and snapshot. KP has [typed themes](../../../src/animation/semantic-visual-theme.ts),
+a [DOM adapter](../../../src/rendering/semantic-visual-dom-theme.ts),
+[URL state codecs](../../../src/reader/runtime/url-state-codec.ts) and
+[article revisions](../../../src/experiments/math-layout/passage/source.ts).
+These are starting points. Cross-host compatibility is untested.
+
+Prefer small versioned data contracts and shared examples first. Use an
+ordinary headless module for shared executable logic where both programs
+benefit. A desktop host can keep a native implementation if a few common
+fixtures cover the whole agreement. Extract a package once two consumers
+exercise the same behavior and an independent build or release helps.
+Run it without a DOM, validate malformed inputs and older versions, and
+ensure the desktop import pulls in no site, renderer or model client.
+Keep the [publication promotion criteria](../threads/portable-publication-platform.md#promotion-gate)
+separate. The cost of a published library is ongoing compatibility work.
+
+| Return when | Manageable project and finish line | Ownership and exclusions |
+| --- | --- | --- |
+| The desktop needs to cite an explanation | **Exact references.** Capture the second occurrence of an input at the split. Reopen it from a desktop excerpt after a resize, fold or theme change. Keep a source revision, semantic object, occurrence and step/progress separate from a view's optional display choices. Distinguish a missing or newer source from an exact hit. | Share a reference format, validation and resolution results. Let the host keep the excerpt, history, router, permissions and private conversation. A link can open KP in its own renderer. |
+| Two surfaces need matching presentation after the appearance review | **Faces.** Resolve a shared example for body, annotation, selection and active input, including parent order, overrides, missing roles and cycles. Show where each value came from. Change the theme while paused without moving the playhead. | Share the small common vocabulary and tests. Map editor roles and KP identities separately. CSS, SVG, Canvas and WebGL consume appropriate values. Avoid a second global state store. |
+| A desktop answer needs an interactive formula inline | **Math as a library.** Use the same directly authored object and bounded semantic LaTeX import. Compare role IDs, source spans, diagnostics, layout boxes and hit maps at two scales using supplied font metrics. | Separate meaning, evaluation, layout and optional rendering. Desktop can request a static or interactive view. Keep unsupported input explicit. A preview alone needs no math package. |
+| A second host needs playback or comparison | **Time and correspondence.** Given a semantic moment, derive a deterministic frame for a move, seek, reversal or two simultaneous views at different scales. Require the same endpoint after interrupted playback. | Share correspondence, sampling and invalidation rules. Each host owns its clock, measurements, gestures, scroll, surface lifetimes and graphics resources. |
+| A reused definition changes in several sheets or answers | **Dependency resolution.** Resolve a transclusion with version, provenance, backlinks and a dependency manifest. Change a definition, find exactly the affected readers and explain stale, missing and cyclic references. | Share resolution rules. Keep content access, transport, storage and publication policy local. Desktop may resolve entirely offline. |
+
+My first portability trial would be exact references. It makes a desktop
+conversation useful with the existing reader immediately and exposes which
+identity really has to survive. If the only current need is coordinated
+colors, the faces comparison can go first. Neither requires moving session
+management, commands, model transport or the editor into KP.
+
+### Other projects and occasions to return
+
+* **When a second lesson needs a different amount of room**, distinguish
+  showing new information, introducing a persistent object, explaining or
+  focusing an unchanged part, inspecting, varying one parameter, zooming,
+  deriving, changing representation, connecting objects and comparing a
+  difference. Try a compact static block, a brief cue and an actual timed
+  change on the same page. Keep identity, presence, attention, traces and
+  duration independent. Does the text enclose each change without forcing
+  a long rail for a definition? Reconsider subnodes only for a complex
+  action that cannot be made succinct. Keep a readable list edition.
+* **When investigating chunky motion or scaling to a chapter**, record
+  autoplay, drag and fast scroll separately. Check input spacing, distance
+  per frame, scheduling, full-page work, paint cost and optical shimmer.
+  Inspect the [scroll coordinator](../../../src/tutorial/kp-tutorial-page-scroll-coordinator.ts)
+  before changing observer thresholds or adding smoothing. Compare cached
+  geometry on ordinary seeks with measurements on reflow and picking.
+  Stress tens, hundreds and thousands of blocks, direct entry into a
+  folded step, reversal and jumps across dormant sections. Can one retained
+  SVG and optional WebGL surface change annotations without replay, stale
+  paint or a scan of every block? See the [measured limits](2026-12-24-reading-review.md#what-the-measurements-support).
+  Suspend expensive views first. Consider CodeMirror-like virtualization
+  if justified by measurements and only with find, selection, accessible
+  reading order, print and deep links intact.
+* **When designing the next graph**, try *Intuitions in Trigonometry*.
+  Start with one radius, an unwrapped angle and its point on the unit
+  circle. Bend a radius into a unit arc, count radians and distinguish
+  turns ending at the same point. Use FTC-like fine axes, sparse guides,
+  upright readable labels, no default green. Show signed projections,
+  six functions and singularities, symmetry, identities and angle addition.
+  Then consider the squeeze limit, tangent velocity, derivatives, waves,
+  harmonic motion and Fourier connections. Begin review at one quarter
+  turn, with the same point read as coordinates and a complex number.
+  Does multiplying by i agree with the rotation matrix? Later compare
+  multiplication, powers, roots and Euler's formula. Keep angle winding
+  and exact special values when a decimal view would lose them.
+* **When the rotation needs to drive the drawing**, use the existing
+  [typed math](../../../src/math/typed-semantic-math.ts) to apply the
+  displayed matrix to a vector, then a parametrized curve. Compare rotating
+  through an angle with interpolating matrix entries, which can collapse a
+  figure. Check dimensions, domains, assumptions, exact versus approximate
+  answers and unsupported operations. Keep computation, motion and appearance
+  distinct. Test a common dependency graph with cached results and explicit
+  inputs. Changing ink should repaint, changing metrics should relayout,
+  changing the angle should recompute dependents. Can the same protocol
+  support translation, rotation, scaling, color and asynchronous invalidation
+  without making a face responsible for mathematical truth?
+* **When comparing two or more representations**, build a small
+  [reference table](2026-12-23-reference-tables.md) with angle, point,
+  complex number, matrix and invariant. Link one row to the stage. Sort,
+  vary one assumption, animate one cell, generate a cloze, show the
+  counterpart that nearly fits and explain the difference. Test narrow
+  screens by preserving what must be compared simultaneously. A selected
+  row with pinned context can replace a wide table for lookup. If a proof
+  needs both sides together, provide a wider view, pan or a dedicated
+  comparison. Keep a complete phone reading path and let desktop add linked
+  reference and working panes. Reading size, density, explanation depth
+  and motion should be independently adjustable.
+* **When deciding how to publish linked sheets**, try one edited object
+  included in two lessons, a pinned assessment and an offline copy. Compare
+  dependency-aware rebuilding with cached server rendering. Resolve a
+  consistent revision set for each reading session. Decide which views
+  follow reviewed updates, which pin snapshots and how to show differences.
+  Retain server-delivered readable HTML, stable anchors and reserved space
+  before enhancement, with static export, search, print and offline use.
+  Serving every request dynamically cannot by itself guarantee freshness.
+* **When a concrete non-math caller appears**, test chess variations and
+  rule legality versus strategy, games with actions, hidden information,
+  simulation or payoffs, music with overlapping events, scores and several
+  clocks, or screenplays with scene order, character knowledge and competing
+  interpretations. Can reference, comparison, evidence, uncertainty and
+  time transfer while each domain keeps its own rules? Defer a general
+  object framework until the overlaps are demonstrated.
+
+Keep the earlier [object and authoring record](2026-12-23-math-layout-lab.md#from-math-layout-to-connected-explanations)
+for overlapping syntax and role annotations, genealogy, pattern matching,
+block transformations, teacher curation, competence-aware generated
+tutorials, subject switches and the market comparison. Return to
+[math typography and parent changes](2026-12-24-math-rendering-and-spacing.md#how-good-is-the-type)
+for integrals, optical scripts, containment, spacing in flight and adversarial
+KaTeX/MathJax comparisons. Return to [sharing and rewind](2026-12-24-sharing-and-rewind.md)
+and [interaction ideas](2026-12-24-math-rendering-and-spacing.md#what-a-hand-can-discover)
+before choosing per-glyph reuse, transforms in depth or jitter for focus.
