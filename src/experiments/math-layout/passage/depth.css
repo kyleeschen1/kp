@@ -12,13 +12,13 @@
     --line-size:calc(var(--t-size) * 1px);
     max-width:calc(var(--t-width) * 20px + 2.5rem);
   }
-  #reading:has(#argument[data-plane="line"][data-face]) {--prose-face:"LM Roman";--prose-weight:400}
-  #reading:has(#argument[data-plane="line"][data-face="display"]) {--prose-face:"LM Display"}
-  #reading:has(#argument[data-plane="line"][data-face="bright"]) {--prose-face:"CMU Bright"}
-  #reading:has(#argument[data-plane="line"][data-face="source"]) {--prose-face:"Source Serif 4";--prose-weight:300}
-  #reading:has(#argument[data-plane="line"][data-face="stix"]) {--prose-face:"STIX Two"}
-  #reading:has(#argument[data-plane="line"][data-face="geometric"]) {--prose-face:"Montserrat Light"}
-  #reading:has(#argument[data-plane="line"][data-face="sans"]) {--prose-face:var(--body)}
+  :root:has(#argument[data-plane="line"][data-face]) {--prose-face:"LM Roman";--prose-weight:400}
+  :root:has(#argument[data-plane="line"][data-face="display"]) {--prose-face:"LM Display"}
+  :root:has(#argument[data-plane="line"][data-face="bright"]) {--prose-face:"CMU Bright"}
+  :root:has(#argument[data-plane="line"][data-face="source"]) {--prose-face:"Source Serif 4";--prose-weight:300}
+  :root:has(#argument[data-plane="line"][data-face="stix"]) {--prose-face:"STIX Two"}
+  :root:has(#argument[data-plane="line"][data-face="geometric"]) {--prose-face:"Montserrat Light"}
+  :root:has(#argument[data-plane="line"][data-face="sans"]) {--prose-face:system-ui}
   #reading:has(#argument[data-live][data-plane="line"]:where(:not([data-enclosed]))) #example :is(.intro,#question,.check-intro p),
   #reading #argument[data-live][data-plane="line"][data-paper] .cue {
     font:var(--prose-weight,400) var(--line-size)/var(--t-leading) var(--prose-face,"LM Roman"),var(--serif);

@@ -2,7 +2,7 @@
 @media screen {
   body:has(#argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"])):not([data-clean]) #studio {
     display:block; position:fixed; bottom:1rem; right:1rem; z-index:7;
-    font: 400 .875rem/1.35 var(--body); color:var(--ink); accent-color:var(--relation);
+    font: 400 var(--control-size,.875rem)/1.35 var(--body); color:var(--ink); accent-color:var(--relation);
   }
   body[data-clean]:has(#argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"])) #reading nav { visibility:hidden }
   body[data-clean] #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"]) [data-derivation-handle] { visibility:hidden }

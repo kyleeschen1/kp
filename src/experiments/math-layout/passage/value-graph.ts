@@ -32,21 +32,26 @@ export function plot(rule:Rule,x:TestInput){
 export function valueGraph(rule:Rule,x:TestInput){
   const {g,input,output,point,curve,pin,base,height}=plot(rule,x);
   const origin=point(0,0);
+  // Only the anchors scale with the plot. Keep numbers in the document's
+  // text layer so narrowing a column never scales the letters themselves.
+  const width=292,tall=190;
+  const labels:string[]=[];
   const ticks=(values:number[],horizontal:boolean)=>values.map(v=>{
     const xy=horizontal?point(v,0):point(0,v);
-    return horizontal?
-      `<path d="M${xy.x} ${xy.y-3}v6"/><text x="${xy.x}" y="181" text-anchor="middle">${number(v)}</text>`:
-      `<path d="M${xy.x-3} ${xy.y}h6"/><text x="22" y="${xy.y+4}" text-anchor="end">${number(v)}</text>`;
+    const left=shorten(100*(horizontal?xy.x:22)/width);
+    const top=shorten(100*(horizontal?176:xy.y)/tall);
+    labels.push(`<span class="tick ${horizontal?"x":"y"}" style="left:${left}%;top:${top}%">${number(v)}</span>`);
+    return horizontal?`<path d="M${xy.x} ${xy.y-3}v6"/>`:`<path d="M${xy.x-3} ${xy.y}h6"/>`;
   }).join("");
   const guide=`M${base.x} ${base.y}V${pin.y}H${height.x}`;
   return `<figure data-rule="${rule}">
     <figcaption>${rule}(${number(input)}) = ${number(output)}</figcaption>
-    <svg viewBox="0 0 292 190" role="img" aria-label="${g.label}. Input ${number(input)}, output ${number(output)}.">
+    <div class="plot"><svg viewBox="0 0 ${width} ${tall}" role="img" aria-label="${g.label}. Input ${number(input)}, output ${number(output)}.">
       <g class="axes"><path d="M27 ${origin.y}h252M${origin.x} 12v146"/>
         ${ticks([-4,-2,0,2,4,6],true)}${ticks(rule==="g"?[-4,-2,2,4,6]:[10,20,30,40],false)}</g>
       <path class="curve" d="${curve}"/>
       <path class="guide" d="${guide}"/>
       <path class="follow" d="${guide}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
       <circle cx="${pin.x}" cy="${pin.y}" r="4.25" data-input="${input}" data-output="${output}"/>
-    </svg></figure>`;
+    </svg><div aria-hidden="true">${labels.join("")}</div></div></figure>`;
 }

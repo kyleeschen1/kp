@@ -130,7 +130,7 @@ export function settings(raw:string|null,quiet=false,paper?:Paper):Values{
   if(paper==="line")Object.assign(style,{leading:1.6,tracking:.01,height:7.8,above:1.5,below:1.5,formula:27,prepare:1600,land:1000,railInk:62});
   const name=get("theme"),theme=isManuscript(name)?name:"Midnight";
   if(paper==="rails")Object.assign(style,{leading:1.75,tracking:.025,height:9,above:2,below:2,ends:.45,land:420,prepare:1650,railInk:100});
-  const face=faces.find(v=>v===get("face"))??(paper==="rails"&&get("roman")===undefined?"source":choice("roman")?"roman":"sans");
+  const face=faces.find(v=>v===get("face"))??(choice("roman")?"roman":"sans");
   const treatment=paper==="rails"?"behind":treatments.find(v=>v===get("treatment"))??(paper==="line"?"behind":"selective");
   const result:Record<string,unknown>={theme,linked,roman:face!=="sans",triangle:choice("triangle"),face,treatment};
   for(const [key,[,base,min,max,step]] of Object.entries(ranges)){

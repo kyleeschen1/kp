@@ -454,9 +454,9 @@ Use **Layout → Manuscript** to compare them in place. Try
 [Latin Modern with the earlier spacing and periwinkle](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&layout=%7B%22face%22%3A%22roman%22%2C%22leading%22%3A1.6%2C%22tracking%22%3A0.01%2C%22math%22%3A%22%23a9b8ff%22%7D)
 to judge the typography separately from the original layout.
 
-At 1280 px, the opening rules sit together and the short second instruction
-fits on one line. At 390 px the second wraps. With **Large · 32** the
-first also wraps. Both phone readings keep the stage at the left inset.
+At 1280 px and 390 px, compare the opening rules and the second
+instruction. Try **Large · 32** and watch the wrap. Keep the stage at
+the same semantic instant while switching themes.
 Can you follow the input into both positions without a separate color
 for math? Compare the thin strokes on light paper with Midnight. Check
 whether the quiet instruction still gives enough context during reversal.
@@ -464,7 +464,7 @@ whether the quiet instruction still gives enough context during reversal.
 | Concern | Previous owner | Trial owner |
 | --- | --- | --- |
 | Canvas | Shared paper followed by a live palette override | The build writes the presets from `tuning.ts` in the head. The URL chooses a preset before the first stylesheet paints. The studio updates that same choice and releases it on exit. |
-| Type and measure | Several trial styles, a fixed 20 px column unit and a separate phone multiplier | `paper.css` uses the preset's reading unit, 23 em measure, 1.75 leading and .025 em tracking. Source Serif 4 Light is the trial default. `depth.css` keeps the other face choices and stage fit. |
+| Type and measure | Several trial styles, a fixed 20 px column unit and a separate phone multiplier | `paper.css` uses the preset's reading unit, 23 em measure, 1.75 leading and .025 em tracking. Latin Modern Roman is now the trial default. `depth.css` keeps the other face choices and stage fit. |
 | Math | Independent default hue and size | Ordinary ink follows prose. During the operation the existing emphasis signal can strengthen it. Formula size follows the reading size at 1.35× within the existing 20–38 px control range, with a further fit limit on the stage. Explicit sizes and inks can still be saved. |
 | Rail and controls | Overlapping stationary, depth and enclosing styles | `enclosed.css` owns the trial's rail treatment and control chrome. The proof, spacing clock, optical cuts, playhead and SVG ownership are unchanged. |
 
@@ -481,3 +481,27 @@ against the shared server. It captures opening, cold and ready states,
 font comparison, split, enlarged text, crossing and landing. Color and
 spacing preferences remain local to this lab. The shared renderer and
 the proposed ecosystem libraries have no new dependency on the trial.
+
+### Typography and graph correction
+
+The first candidate used Source Serif 4 Light for prose. The author
+still saw several typefaces and inconsistent sizes, thick graphs
+and overly fine strokes on white. Chromium confirmed a system font on
+the toolbar. KP Equation uses outlines derived from Latin Modern Math.
+The matching Latin Modern Roman text cuts now load with the initial
+article, with Source Serif kept as an explicit comparison.
+
+Compare the two graphs on [Paper](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails&theme=Paper#check)
+and [Midnight](http://127.0.0.1:8217/experiments/math-layout/passage.html?stage=rails#check).
+Change the input, follow the two points, and compare the tick labels
+with the controls. Each tick is positioned from the same projected
+point as the SVG mark, in the document's own type. Axes and curves
+use non-scaling strokes. The moving guide keeps its normalized dash
+in path coordinates so it starts empty.
+
+Paper adds `--ink-grade: .26px` in `paper.css` to the text, mathematical
+outlines and plot strokes. The dark presets add zero by default. This is
+a paint adjustment and can be changed without moving a line break.
+The scoped browser check reads the fonts Chromium actually used and
+varies the grade while checking layout. Rail behavior, timing and
+scroll distance remain separate review questions.

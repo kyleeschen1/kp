@@ -7,6 +7,16 @@
 @import "./definition.css";
 @import "./editions.css";
 
+/* The first reading, graph labels and live controls use the same cuts. */
+@font-face {
+  font-family:"LM Roman"; font-display:swap;
+  src:url("../../../assets/fonts/lmroman10-regular.otf") format("opentype");
+}
+@font-face {
+  font-family:"LM Roman"; font-style:italic; font-display:swap;
+  src:url("../../../assets/fonts/lmroman10-italic.otf") format("opentype");
+}
+
 * { box-sizing: border-box }
 body { margin: 0 }
 [hidden] { display: none !important }
@@ -42,7 +52,14 @@ body { margin: 0 }
 #reading [data-state], #reading section { scroll-margin-block-start: 1.5em }
 #reading .cue { break-after: avoid }
 @media screen {
+  :root[data-manuscript="Paper"] { --ink-grade:.26px }
   :root[data-manuscript] {
+    --body:var(--prose-face,"LM Roman"),serif;
+    --serif:var(--body);
+    --control-size:clamp(1rem,calc(var(--t-size) * .85px),1.125rem);
+    /* Grade adds ink without changing advances, line wraps or the scroll clock. */
+    -webkit-text-stroke-width:var(--ink-grade,0px);
+    font-synthesis:none;
     --surface:var(--paper); --focus:var(--accent); --axis:var(--muted);
     --relation:var(--ink); --glow:var(--ink); --fog:var(--paper);
     --warm:color-mix(in srgb,var(--accent) 14%,var(--paper));
@@ -53,26 +70,44 @@ body { margin: 0 }
   :root[data-manuscript] #reading {
     --line-size:calc(var(--t-size) * 1px);
     --reading:var(--line-size);
-    --label:clamp(.875rem,calc(var(--line-size) * .74),1rem);
+    --label:clamp(1rem,calc(var(--line-size) * .85),1.125rem);
+    --formula-size:calc(var(--t-formula) * 1px);
     --margin:min(1em,4vw);
     max-width:calc(var(--t-width) * 1em + 2 * var(--margin));
     padding-inline:var(--margin);
-    font:var(--prose-weight,300) var(--line-size)/var(--t-leading) var(--prose-face,"Source Serif 4"),var(--serif);
+    font:var(--prose-weight,400) var(--line-size)/var(--t-leading) var(--body);
     letter-spacing:calc(var(--t-tracking) * 1em);
     word-spacing:calc(var(--t-words) * 1em);
     font-variant-numeric:lining-nums;
     & h1 {font-size:1.7em; line-height:1.25; margin-block:.28em .6em; letter-spacing:-.018em}
     & h2 {font-size:1.25em; margin-block:1.6em .55em; letter-spacing:0}
     & :is(h1,h2) {font-weight:inherit; text-wrap:balance}
-    & :is(.intro,#question,.check-intro p) i {font-family:"LM Roman",var(--serif)}
+    & :is(button,input,select,textarea,option) {font-family:inherit}
     & :is(nav,.subject,footer,button,select,summary,label) {
       font-weight:400; letter-spacing:normal; word-spacing:normal;
     }
     & nav {margin-bottom:2em; padding-block:.7em; gap:clamp(.4em,2.5vw,1.35em)}
-    & nav > a:first-child {font-weight:500; letter-spacing:0}
+    & nav > a:first-child {font-weight:inherit; letter-spacing:0}
     & :is(.subject,.subject a,nav) {color:var(--muted)}
     & nav :is(button,summary,a:hover) {color:var(--ink)}
-    & #definitions .statement {font-size:calc(var(--t-formula) * 1px)}
+    & :is(#definitions .statement,.numerical,.evaluating svg) {font-size:var(--formula-size)}
+    & :is(.listing,.edit textarea,.reading-editions h3) {
+      font-family:var(--body); font-size:var(--label);
+    }
+    & :is(.pair-graphs figcaption,.trial-sheet .caption,.instruction,.inspect .notice) {font-size:var(--reading)}
+    & .pair-graphs {
+      --curve-width:calc(1px + var(--ink-grade,0px));
+      --axis-width:calc(.6px + var(--ink-grade,0px));
+      /* The animated guide's normalized dash length must stay in path space. */
+      & :is(path,circle) {stroke-width:var(--curve-width)}
+      & :is(path:not(.follow),circle) {vector-effect:non-scaling-stroke}
+      & :is(.axes path,.guide) {stroke-width:var(--axis-width)}
+      & circle {r:3.4px}
+    }
+    & :is(svg[fill="currentColor"],.evaluating svg,.closer svg:not([role="img"])) path {
+      vector-effect:non-scaling-stroke;
+      stroke:currentColor; stroke-width:var(--ink-grade,0px); stroke-linejoin:round;
+    }
     & #fold {color:var(--muted); text-underline-offset:.22em; white-space:nowrap}
     & :is(#fold,nav button,nav summary):hover {color:var(--accent)}
     & #comparisons {font-size:var(--label)}

@@ -934,6 +934,64 @@ test("enclosing layout studio keeps its canvas color before scripts and fonts ar
   }
 });
 
+test("enclosing layout studio uses the math family and stable line weights down to the graph ticks",async({page},info)=>{
+  // Computed font-family can name a font the browser never actually used.
+  const cdp=await page.context().newCDPSession(page);
+  await cdp.send("DOM.enable");
+  await cdp.send("CSS.enable");
+  for(const [width,theme] of [[390,"Midnight"],[1280,"Paper"]] as const){
+    await page.setViewportSize({width,height:844});
+    await page.goto(url+"?stage=rails&theme="+theme+"#check");
+    const plots=page.locator("#check .pair-graphs");
+    await expect(page.locator("#argument")).toHaveAttribute("data-live","");
+    await page.evaluate(()=>document.fonts.ready);
+    await plots.evaluate(el=>el.scrollIntoView({block:"center"}));
+    await page.screenshot({path:info.outputPath(theme+"-plots.png")});
+    const {root}=await cdp.send("DOM.getDocument");
+    for(const selector of ["#play","#title","#tune","#check h2","#check figcaption","#check .tick","#check .caption","#check .listing .keyword"]){
+      const {nodeId}=await cdp.send("DOM.querySelector",{nodeId:root.nodeId,selector});
+      expect(nodeId,selector).toBeTruthy();
+      const {fonts}=await cdp.send("CSS.getPlatformFontsForNode",{nodeId});
+      expect.soft(fonts.map(f=>f.familyName),selector).toEqual([expect.stringMatching(/Latin Modern|LM Roman/i)]);
+    }
+    const size=await page.locator("#play").evaluate(el=>getComputedStyle(el).fontSize);
+    for(const selector of ["#tune","#check .tick","#check .listing","#argument-value"]){
+      await expect(page.locator(selector).first()).toHaveCSS("font-size",size);
+    }
+    const curve=plots.locator(".curve").first();
+    await expect(curve).toHaveCSS("vector-effect","non-scaling-stroke");
+    await expect(plots.locator(".follow").first()).toHaveCSS("vector-effect","none");
+    const metrics=()=>page.evaluate(()=>{
+      const style=(selector:string)=>getComputedStyle(document.querySelector(selector)!);
+      return {
+        type:parseFloat(style(".intro").getPropertyValue("-webkit-text-stroke-width")),
+        cue:parseFloat(style(".cue .spoken").getPropertyValue("-webkit-text-stroke-width")),
+        math:parseFloat(style("#definitions path").strokeWidth),
+        stage:parseFloat(style(".underlay path").strokeWidth),
+        curve:parseFloat(style(".pair-graphs .curve").strokeWidth),
+        axis:parseFloat(style(".pair-graphs .axes path").strokeWidth),
+      };
+    });
+    const before=await metrics();
+    if(theme==="Paper")expect(before.type).toBeGreaterThan(0);
+    else expect(before.type).toBe(0);
+    expect(before.curve).toBeLessThan(1.5);
+    expect(before.axis).toBeLessThan(before.curve);
+    const box=await plots.boundingBox();
+    await page.evaluate(()=>document.documentElement.style.setProperty("--ink-grade",".4px"));
+    const after=await metrics();
+    expect(after.type).toBeCloseTo(.4);
+    for(const key of ["cue","math","stage","curve","axis"] as const)
+      expect(after[key]-before[key],key).toBeCloseTo(after.type-before.type);
+    expect(await plots.boundingBox()).toEqual(box);
+    await page.evaluate(()=>document.documentElement.style.removeProperty("--ink-grade"));
+    await page.locator("#tune").click();
+    await page.screenshot({path:info.outputPath(theme+"-controls.png")});
+    expect(await page.locator("#desk").evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+  }
+  await cdp.detach();
+});
+
 test("enclosing layout studio keeps the same occurrence and reading size across themes",async({page},info)=>{
   const root=page.locator("#argument"),cue=root.locator("#replace .cue"),stage=root.locator(".underlay");
   const noOverflow=async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
@@ -945,16 +1003,16 @@ test("enclosing layout studio keeps the same occurrence and reading size across 
     await page.screenshot({path:info.outputPath("opening-"+width+".png")});
     await expect(cue).toHaveCSS("line-height","35px");
     await expect(cue).toHaveCSS("letter-spacing","0.5px");
-    await expect(cue).toHaveCSS("font-weight","300");
+    await expect(cue).toHaveCSS("font-family",/LM Roman/);
     await expect(page.locator("#definitions")).toHaveCSS("color",await page.locator(".intro").evaluate(el=>getComputedStyle(el).color));
     await noOverflow();
     await page.locator("#tune").click();
-    await page.locator("#typeface").selectOption({label:"Latin Modern"});
+    await page.locator("#typeface").selectOption({label:"Source Serif 4 Light"});
     await page.locator("#math-tone").selectOption({label:"Periwinkle"});
     await page.locator("#close-desk").click();
-    await expect(cue).toHaveCSS("font-family",/LM Roman/);
+    await expect(cue).toHaveCSS("font-family",/Source Serif 4/);
     await expect(page.locator("#definitions")).toHaveCSS("color","rgb(169, 184, 255)");
-    await page.screenshot({path:info.outputPath("roman-"+width+".png")});
+    await page.screenshot({path:info.outputPath("source-"+width+".png")});
     await page.goto(url+"?stage=rails&at=.64#replace");
     await expect(root).toHaveAttribute("data-at","0.32");
     const original=await stage.locator("svg").elementHandle();

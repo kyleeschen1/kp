@@ -49,7 +49,7 @@
     color:color-mix(in srgb,var(--arriving) calc(100% * var(--local)),var(--quiet));
     position:relative;
     left:calc((1 - var(--arrival,0)) * var(--t-slide) * 1px);
-    -webkit-text-stroke:calc(var(--local) * var(--t-grade) * 1px) currentColor;
+    -webkit-text-stroke:calc(var(--local) * var(--t-grade) * 1px + var(--ink-grade,0px)) currentColor;
   }
   #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"]) :is(.condition-link,#why) .spoken {
     --voice:color-mix(in srgb,var(--thread) calc(var(--t-handoff) * 1%),var(--t-voice));
@@ -67,7 +67,7 @@
     opacity:calc(var(--visibility,0) * (1 - var(--t-dim) * .01 * var(--passing,0)));
   }
   #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"]) path {
-    stroke:currentColor; stroke-width:calc(var(--t-stroke) * 1px);
+    stroke:currentColor; stroke-width:calc(var(--t-stroke) * 1px + var(--ink-grade,0px));
     stroke-linejoin:round; vector-effect:non-scaling-stroke;
   }
   #reading #argument[data-live]:is([data-stage="prose"],[data-stage="quiet"],[data-stage="lit"]) .underlay path[color] {
