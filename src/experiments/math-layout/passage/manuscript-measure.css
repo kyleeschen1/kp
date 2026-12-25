@@ -1,0 +1,13 @@
+/* Inline this with the palette so the first frame has the final column width. */
+:root[data-manuscript] body {margin:0}
+:root[data-manuscript] #reading {
+  --line-size:calc(var(--t-size) * 1px);
+  --margin:min(1em,4vw);
+  box-sizing:border-box;
+  max-width:calc(var(--t-width) * 1em + 2 * var(--margin));
+  margin-inline:auto;
+  padding-inline:var(--margin);
+  font:var(--prose-weight,400) var(--line-size)/var(--t-leading) var(--body,serif);
+  letter-spacing:calc(var(--t-tracking) * 1em);
+  word-spacing:calc(var(--t-words) * 1em);
+}

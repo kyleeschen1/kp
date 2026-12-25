@@ -7,6 +7,7 @@ import { prepareFormula } from "./src/experiments/math-layout/prepared-formula.t
 import { compositionPage } from "./src/experiments/math-layout/passage/page.ts";
 import { manuscripts, settings } from "./src/experiments/math-layout/passage/tuning.ts";
 import { rotationPage } from "./src/experiments/math-layout/rotation/page.ts";
+import { captionPage } from "./src/experiments/math-layout/captions/page.ts";
 import { signedExample } from "./src/experiments/math-layout/passage/source.ts";
 import { compileExchanges } from "./src/experiments/math-layout/studies/build-exchanges.ts";
 import { kpViteDevelopmentServer, kpViteProductionBuild, kpViteProjectRoot,
@@ -19,11 +20,13 @@ const pathname = "/experiments/math-layout/";
 const reading=settings(null,true,"rails");
 const initialType=(["size","width","leading","tracking","words","formula"] as const)
   .map(key=>`--t-${key}:${reading[key]}`).join(";");
-const manuscriptStyles=`:root[data-manuscript]{${initialType}}`+Object.entries(manuscripts).map(([name,m])=>{
+const manuscriptStyles=`:root[data-manuscript]{${initialType};background-color:var(--paper);color:var(--ink)}`+Object.entries(manuscripts).map(([name,m])=>{
   const selector=name==="Midnight"?"[data-manuscript]":`[data-manuscript="${name}"]`;
   return `:root${selector}{color-scheme:${name==="Paper"?"light":"dark"};
     --paper:${m.paper};--ink:${m.ink};--muted:${m.quiet};--rule:${m.idle};--accent:${m.accent}}`;
 }).join("\n");
+const articleStyles=manuscriptStyles+readFileSync(
+  resolve(root,"src/experiments/math-layout/passage/manuscript-measure.css"),"utf8");
 // The combined component is a classic script, not an HMR module. Leave
 // the ?url import to Vite and deliver the script itself byte for byte.
 function localMathJax():Plugin {
@@ -67,6 +70,9 @@ export default defineConfig({
   plugins: [kpViteScopedRootRedirectPlugin({ name: "math-layout", pathname }),preparedExample(),localMathJax(),{
     name:"kp-composition-article",
     transformIndexHtml: { order:"pre",handler(html){
+      if(html.includes("<!-- kp:captions -->"))return html
+        .replace("/* kp:manuscripts */",()=>articleStyles)
+        .replace("<!-- kp:captions -->",captionPage);
       if(html.includes("<!-- kp:rotation -->"))return html
         .replace("/* kp:manuscripts */",()=>manuscriptStyles)
         .replace("<!-- kp:rotation -->",rotationPage);
@@ -75,7 +81,7 @@ export default defineConfig({
       const signed=html.includes("<!-- kp:signed-composition -->");
       const entry=signed?readFileSync(resolve(root,"."+pathname+"passage.html"),"utf8"):html;
       return entry.includes("<!-- kp:composition -->") ?
-        entry.replace("/* kp:manuscripts */",()=>manuscriptStyles)
+        entry.replace("/* kp:manuscripts */",()=>articleStyles)
           .replace("<!-- kp:composition -->",()=>compositionPage(signed?signedExample:undefined)) : html;
     }}
   }],
@@ -88,6 +94,7 @@ export default defineConfig({
       course: resolve(root, "." + pathname + "course.html"),
       passage: resolve(root, "." + pathname + "passage.html"),
       rotation: resolve(root, "." + pathname + "rotation.html"),
+      captions: resolve(root, "." + pathname + "captions.html"),
       signed: resolve(root, "." + pathname + "signed.html"),
       compiled: resolve(root, "." + pathname + "compiled.html"),
       prepared: resolve(root, "." + pathname + "prepared.html")

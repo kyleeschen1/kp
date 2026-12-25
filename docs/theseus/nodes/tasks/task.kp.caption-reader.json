@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.caption-reader",
+  "kind": "task",
+  "title": "Dock captions beneath the live rotation",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "One article checked on both servers. Motion and legibility await human judgment before any reuse.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.rotation-reader"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'caption layout studio|rotation layout studio|enclosing layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "captions",
+      "checkedAt": "2026-12-25T21:37:58.942Z",
+      "notes": "Scoped typecheck passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "captions",
+      "checkedAt": "2026-12-25T21:38:02.630Z",
+      "notes": "269 tests passed, including monotone scrolling, reverse, timing and distinct caption addresses."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'caption layout studio|rotation layout studio|enclosing layout studio'",
+      "status": "passed",
+      "scope": "captions",
+      "checkedAt": "2026-12-25T21:38:04.225Z",
+      "notes": "15 passed in Chromium. Reran after correcting initial canvas color and column width before external CSS. Reviewed the phone and desktop layouts, verified the title fits and only one caption leads."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-passage.browser.spec.ts tests/math-layout-editions.browser.spec.ts tests/math-layout-rotation.browser.spec.ts tests/math-layout-captions.browser.spec.ts",
+      "status": "passed",
+      "scope": "captions",
+      "checkedAt": "2026-12-25T21:38:59.639Z",
+      "notes": "41 passed in the final rebuilt Chromium run, including static preview, reverse, fold, direct manipulation, theme, reflow and the reference lesson."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "captions",
+      "checkedAt": "2026-12-25T21:39:01.356Z",
+      "notes": "Valid graph."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. The captioned article is ready for review of attention and slider handoff."
+  },
+  "expectedLearning": [
+    "Can the handoff keep attention in one place without gaps?"
+  ],
+  "allowedWork": [
+    "Caption reader and manuscript styles with scoped verification"
+  ],
+  "disallowedWork": [
+    "No global rollout, chapter or shared library"
+  ],
+  "criteria": [
+    {
+      "id": "stable",
+      "weight": "high"
+    },
+    {
+      "id": "rotation",
+      "weight": "high"
+    }
+  ]
+}

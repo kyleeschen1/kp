@@ -14,13 +14,6 @@
     & #argument ~ [id] {scroll-margin-top:calc(5rem - var(--remaining))}
     & #conditions :is(#accept-inner,#accept-x) {scroll-margin-top:calc(9rem - var(--remaining))}
   }
-  :root[data-manuscript="Paper"]:has(#argument[data-scroll]) {
-    --ink-grade:.55px;
-    --math-grade:.45px;
-    --plot-grade:.26px;
-    --muted:#5e5953;
-    & #argument[data-scroll] {--t-quiet:#5e5953}
-  }
   #reading #argument[data-enclosed][data-live][data-plane="line"][data-scroll] {
     --record-height:max(calc(var(--t-height) * .45em),calc(var(--envelope) * var(--expression) + .4em));
     margin-top:.25em; padding-block:.25em 0;

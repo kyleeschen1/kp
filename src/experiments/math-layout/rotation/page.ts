@@ -15,42 +15,50 @@ function passage(id:keyof typeof prompts){
   return `<section id="${id}" data-kind="${p.kind}"><p>${prompts[id]}</p></section>`;
 }
 
-export function rotationPage(){
+export function circleView(prefix=""){
   const initial=coordinates(turn(0));
-  // Only substitute outlines when every digit keeps its KP advance.
-  const digits="0123456789";
-  if(new Set([...digits].map(d=>lookup(d,"angle").width)).size!==1)
-    throw new LayoutGap("angle","The live matrix needs tabular figures.");
-  return `<h1>A quarter turn</h1>
-  ${passage("question")}
-  <div id="lesson">
-    <figure id="stage" data-focus="point">
-      <div class="views">
+  return `<div class="views">
         <div class="plot">
-          <svg id="circle" role="img" aria-label="Unit circle with the point at (1, 0)" viewBox="-120 -120 240 240">
+          <svg id="${prefix}circle" role="img" aria-label="Unit circle with the point at (1, 0)" viewBox="-120 -120 240 240">
             <path class="axis" d="M-115 0H115 M0 -115V115"/>
             <circle r="94" class="rim"/>
-            <path id="guides" d="M94 0V0H0"/>
-            <path id="arc" d="M94 0"/>
-            <path id="radius" d="M0 0L94 0"/>
-            <circle id="point" r="4.5" cx="94" cy="0"/>
+            <path id="${prefix}guides" d="M94 0V0H0"/>
+            <path id="${prefix}arc" d="M94 0"/>
+            <path id="${prefix}radius" d="M0 0L94 0"/>
+            <circle id="${prefix}point" r="4.5" cx="94" cy="0"/>
           </svg>
           <i class="north">i</i><span class="east">1</span>
         </div>
         <table aria-label="The same point in two forms">
           <tbody>
-            <tr><th scope="row"><label for="angle">θ</label></th><td id="degrees">${initial.degrees}</td></tr>
-            <tr><th scope="row"><i>x</i></th><td id="x">${initial.x}</td></tr>
-            <tr><th scope="row"><i>y</i></th><td id="y">${initial.y}</td></tr>
-            <tr><th scope="row"><i>z</i></th><td id="z">${initial.z}</td></tr>
+            <tr><th scope="row"><label for="${prefix}angle">θ</label></th><td id="${prefix}degrees">${initial.degrees}</td></tr>
+            <tr><th scope="row"><i>x</i></th><td id="${prefix}x">${initial.x}</td></tr>
+            <tr><th scope="row"><i>y</i></th><td id="${prefix}y">${initial.y}</td></tr>
+            <tr><th scope="row"><i>z</i></th><td id="${prefix}z">${initial.z}</td></tr>
           </tbody>
         </table>
-      </div>
-      <figcaption class="formula">
-        <span id="symbols">${written(action("symbols"),true)}</span>
-        <span id="numbers" role="img" hidden>${equationSvg(action("numbers"),true)}</span>
+      </div>`;
+}
+
+export function matrixView(prefix=""){
+  // Only substitute outlines when every digit keeps its KP advance.
+  const digits="0123456789";
+  if(new Set([...digits].map(d=>lookup(d,"angle").width)).size!==1)
+    throw new LayoutGap("angle","The live matrix needs tabular figures.");
+  return `<figcaption class="formula">
+        <span id="${prefix}symbols">${written(action("symbols"),true)}</span>
+        <span id="${prefix}numbers" role="img" hidden>${equationSvg(action("numbers"),true)}</span>
       </figcaption>
-      <template id="digits">${equationSvg(digits)}</template>
+      <template id="${prefix}digits">${equationSvg(digits)}</template>`;
+}
+
+export function rotationPage(){
+  return `<h1>A quarter turn</h1>
+  ${passage("question")}
+  <div id="lesson">
+    <figure id="stage" data-focus="point">
+      ${circleView()}
+      ${matrixView()}
       <div class="control" hidden>
         <button type="button" id="form" aria-controls="symbols numbers">Numbers</button>
         <input id="angle" type="range" aria-label="Angle in degrees" min="0" max="90" step="0.1" value="0">

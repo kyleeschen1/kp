@@ -1,0 +1,48 @@
+{
+  "id": "run-contract.kp.caption-reader",
+  "kind": "run-contract",
+  "title": "Loop 3.5 • Captioned reader",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.caption-reader.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md",
+      "summary": "Approved Loop 3.5 on the rotation exemplar"
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'caption layout studio|rotation layout studio|enclosing layout studio'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Caption reader and manuscript styles with scoped verification"
+  ],
+  "disallowedWork": [
+    "No global rollout, chapter or shared library"
+  ],
+  "goal": "Captioned rotation with two independent blocks",
+  "target": "task.kp.caption-reader",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One reversible trial with evidence",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Caption comparison ready, blocker, pause or session ceiling"
+  ],
+  "slices": [
+    {
+      "id": "captions",
+      "title": "Dock explanations with the rotation",
+      "summary": "Two embedded blocks, shared reading styles and cold-load protection. HUMAN_CHECKPOINT for the caption handoff.",
+      "status": "complete"
+    }
+  ]
+}

@@ -739,3 +739,48 @@ idle time alone did not reproduce the toolbar report. A normal click on
 the introduction did. H, explicit controls and a touch on empty stage
 paper retain access. Check whether the header reappears with no input on
 the original device.
+
+## Loop 3.5 · A captioned reader
+
+Approved after the embedding discussion. Readers should be able to
+follow one change without searching the stage for its explanation.
+Keep the existing rotation page as the reference. In a separate
+`captions.html` on the same host, embed two independently collapsible
+views of that rotation between ordinary paragraphs. Retain KP Equation,
+the SVG plot, and the typed rotation model. Give the heading, caption
+and mathematical operation a common resting position. Try the yellow
+arrow as a slider thumb, let prose travel freely outside the operation
+and give commentary a gentler catch. Keep at most two subjects in focus.
+Use the manuscript typography and ink grades across the views.
+
+One reversible article trial including shared styles, focused type and
+model checks, and Chromium checks of narrow and wide reading, independent
+links, reverse, direct control, collapse, and static access. Budget one
+interactive pass of up to an hour including checks and backup. Stop for
+judgment of attention, spacing and motion once this example works, or
+at a blocker or pause. Keep the existing reader behavior, external faces
+work, general embed protocols and the larger chapter outside this trial.
+Promotion needs visual acceptance and a different caller.
+
+### Review the captions
+
+Open [the captioned article](http://127.0.0.1:8217/experiments/math-layout/captions.html)
+and scroll past “Read the point.” The text should slow gently. At “Turn
+toward i” the arrow moves onto the slider. The caption and graph stay
+together while you turn or rewind. Judge whether the reader can keep
+looking in one place as control passes back to the prose. Compare
+[the original lesson](http://127.0.0.1:8217/experiments/math-layout/rotation.html).
+
+Start at [45° in the numeric matrix](http://127.0.0.1:8217/experiments/math-layout/captions.html?angle=45&form=numbers#matrix-follow).
+Drag, switch to symbols, collapse and reopen. The angle should survive.
+The chain link addresses the selected moment. Only one block at a time
+leads the explanation. Short windows and reduced motion leave the angle
+to the reader. The printed and script-free editions retain the text.
+
+The shared-server cold-load check exposed a race with external CSS.
+Before it arrived, the canvas could be transparent and the column could
+span 1,264 px instead of 500 px at a 1,280 px viewport. The initial HTML
+now supplies the manuscript colors and column measure. The caption check
+also blocks external styles and fonts to exercise that boundary directly.
+Phone layouts were checked in Chromium emulation. Physical touch and
+the feel of the handoff remain for review.

@@ -1,6 +1,7 @@
 import {hybridResponse,scrollMotion} from "../passage/compact-scroll.ts";
 import {movingAt,span,stageAt} from "../passage/corridor.ts";
-import {coordinates,scene,turn} from "./model.ts";
+import {coordinates,scene} from "./model.ts";
+import {circleInk,numberInk} from "./ink.ts";
 import {LayoutGap} from "../layout-values.ts";
 
 const doc=document.querySelector("main")!;
@@ -10,33 +11,8 @@ const moment=document.querySelector<HTMLAnchorElement>("#moment")!;
 const form=document.querySelector<HTMLButtonElement>("#form")!;
 const symbols=document.querySelector<HTMLElement>("#symbols")!;
 const numbers=document.querySelector<HTMLElement>("#numbers")!;
-const digits=Array.from(document.querySelector<HTMLTemplateElement>("#digits")!.content.querySelectorAll("path"),p=>p.getAttribute("d")!);
-const slots=[...turn(0).entries.map(v=>v.id),"abscissa","ordinate"].map(id=>{
-  const marks=Array.from(numbers.querySelectorAll(`[data-value="${id}"]`));
-  const sign=marks.length===6?marks.shift():undefined;
-  if(marks.length!==5||digits.length!==10)throw new LayoutGap(id,"Expected four digits and a decimal point.");
-  return {marks,sign,last:""};
-});
-// The equation is typeset once. No DOM geometry or TeX parsing occurs
-// as the angle changes, including when the sign rounds to zero.
-function displayNumbers({entries,point}:ReturnType<typeof turn>){
-  const values=[...entries.map(v=>v.value),point.x,point.y];
-  slots.forEach((slot,i)=>{
-    const {marks,sign,last}=slot;
-    const value=values[i]!;
-    const text=Math.abs(value).toFixed(3);
-    if(sign)sign.setAttribute("visibility",value<0&&text!=="0.000"?"visible":"hidden");
-    marks.forEach((mark,j)=>{
-      if(j!==1&&last[j]!==text[j])mark.setAttribute("d",digits[Number(text[j])]!);
-    });
-    slot.last=text;
-  });
-  const [a,b,c,d,x,y]=values.map(v=>Number(v.toFixed(3)));
-  numbers.setAttribute("aria-label",`Rounded matrix with rows ${a}, ${b} and ${c}, ${d} times (1, 0) gives (${x}, ${y}).`);
-}
-const circle=document.querySelector<SVGSVGElement>("#circle")!;
-const point=circle.querySelector("#point")!,radius=circle.querySelector("#radius")!;
-const guides=circle.querySelector("#guides")!,arc=circle.querySelector("#arc")!;
+const displayNumbers=numberInk(numbers,document.querySelector<HTMLTemplateElement>("#digits")!);
+const displayCircle=circleInk(document.querySelector<SVGSVGElement>("#circle")!);
 const rows=Array.from(doc.querySelectorAll<HTMLAnchorElement>("#angles a"),link=>({
   link,row:link.closest("tr")!,degrees:Number(new URL(link.href).searchParams.get("angle"))
 }));
@@ -74,13 +50,7 @@ function paint(id:Id,fraction:number){
   progress=state.degrees/90;
   const text=coordinates(state);
   if(!numbers.hidden)displayNumbers(state);
-  const x=94*state.point.x,y=-94*state.point.y;
-  point.setAttribute("cx",String(x));
-  point.setAttribute("cy",String(y));
-  radius.setAttribute("d",`M0 0L${x} ${y}`);
-  guides.setAttribute("d",`M${x} 0V${y}H0`);
-  arc.setAttribute("d",`M94 0A94 94 0 0 0 ${x} ${y}`);
-  circle.setAttribute("aria-label",`Unit circle at ${text.degrees}, point (${text.x}, ${text.y})`);
+  displayCircle(state,text);
   for(const {key,node} of values)if(node.textContent!==text[key])node.textContent=text[key];
   stage.dataset["focus"]=passage.focus;
   doc.style.setProperty("--progress",progress*100+"%");
