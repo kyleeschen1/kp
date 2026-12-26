@@ -1,0 +1,39 @@
+body {margin:0;display:grid;min-height:100svh;place-items:center}
+main {width:min(100%,709px);min-width:0;aspect-ratio:709/350}
+.graph {display:block;width:100%;height:100%;overflow:hidden}
+.lines path {fill:none;vector-effect:non-scaling-stroke}
+.grid {stroke:var(--grid);stroke-width:.8px}
+.axes {stroke:var(--axis);stroke-width:1.35px}
+.curve {stroke:var(--ink);stroke-width:1.5px}
+.guide {stroke:var(--guide);stroke-width:1.35px;stroke-dasharray:4.9px 4.9px}
+circle {fill:var(--focus)}
+.measure {
+  fill:var(--measure);font:420 13.5px system-ui,sans-serif;
+  text-anchor:middle;font-variant-numeric:tabular-nums
+}
+.notation {font-size:22px}
+.notation svg {overflow:visible}
+.notation path {stroke:currentColor;stroke-width:.75px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.function {font-size:20.5px}
+.function path {stroke-width:.92px}
+.point {font-size:17.5px;color:var(--focus)}
+.point path {stroke-width:.78px}
+
+/* Keep equal units and the same anchor for the point on a narrow page.
+   Only the outer columns leave the frame. */
+@media (max-width:559px) {
+  main {aspect-ratio:468/350}
+  .horizontal {transform:translate(555px,197px)}
+  .point {font-size:19px}
+  .measure {font-size:16px}
+}
+@media (min-width:560px) and (max-width:640px) {
+  .measure {font-size:15px}
+}
+@media (forced-colors:active) {
+  .lines path {stroke:CanvasText}
+  .lines .grid {stroke:GrayText;opacity:.36}
+  .lines .guide {stroke:Highlight}
+  circle {fill:Highlight}
+  .measure {fill:CanvasText}
+}

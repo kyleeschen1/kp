@@ -1047,3 +1047,31 @@ rewrites. Chromium still counted 40 layouts (5.64 ms total), 3.76 ms of
 script and a 17.5 ms 95th percentile frame interval. This is a local
 sample. Resizing and starting a drag still require geometry. No GPU or
 physical phone performance claim follows from the sample.
+
+## Loop 4.3 · Graphite parabola
+
+Use the supplied 1418 × 700 screenshot as the reference for one quiet
+Cartesian graph at `parabola.html` on the shared math-layout host. Check
+that the reader sees parchment ink over neutral measure lines, a brass
+point at (2, 2), and steel guides. Use the Graph2D projection, the exact
+quadratic x²/2 and KP Equation in a static SVG. Compare at the original
+size and narrow Chromium widths. Scope is a reversible page, local palette,
+registration, scoped type and build checks, tests and evidence. Preserve
+the existing readers and defaults. Reserve verification and closeout
+within an interactive hour. Stop for visual feedback, pause or blocker.
+Review the calibration before adapting the basis lesson or sharing styles.
+
+### Review the parabola
+
+Open [the calibration](http://127.0.0.1:8217/experiments/math-layout/parabola.html)
+at 100% zoom. Compare the axis weight where the curve touches the origin
+and the contrast between the guides and grid. The reference is 709 × 350
+CSS pixels at 2×. On narrow screens the outer columns fall away. The
+mathematical lettering uses KP Equation and the tick numerals use the
+system sans. Letter shapes will differ from the screenshot.
+
+The Chromium capture at reference size sampled the field #242526,
+grid #363839, axis #858684, curve #D5D2C8, guides #71899E and point
+#BCA47A. These are local calibration values. The production page ships
+the SVG without a client module. Recheck against the shared host with
+`npm run visual:math-layout:shared -- --grep 'parabola layout studio'`.
