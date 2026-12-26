@@ -9,6 +9,7 @@ import { manuscripts, settings } from "./src/experiments/math-layout/passage/tun
 import { rotationPage } from "./src/experiments/math-layout/rotation/page.ts";
 import { captionPage } from "./src/experiments/math-layout/captions/page.ts";
 import { treatmentCss } from "./src/experiments/math-layout/cartesian/optics.ts";
+import { focusPage } from "./src/experiments/math-layout/focus/page.ts";
 import { parabolaPage } from "./src/experiments/math-layout/parabola/page.ts";
 import { basisPage } from "./src/experiments/math-layout/basis/page.ts";
 import { stageColors } from "./src/experiments/math-layout/basis/palette.ts";
@@ -80,6 +81,14 @@ export default defineConfig({
     transformIndexHtml: { order:"pre",async handler(html,context){
       // Development must invalidate the SVG markup with its client bindings.
       // The copy bundled with this config can outlive an edit to the figure.
+      if(html.includes("<!-- kp:focus -->")){
+        const render:typeof focusPage=context.server
+          ?(await context.server.ssrLoadModule("/src/experiments/math-layout/focus/page.ts"))["focusPage"]
+          :focusPage;
+        const {colors,article}=render();
+        return html.replace("/* kp:pigments */",()=>colors+";")
+          .replace("<!-- kp:focus -->",()=>article);
+      }
       if(html.includes("<!-- kp:parabola -->")){
         const render:typeof parabolaPage=context.server
           ?(await context.server.ssrLoadModule("/src/experiments/math-layout/parabola/page.ts"))["parabolaPage"]
@@ -131,6 +140,7 @@ export default defineConfig({
       passage: resolve(root, "." + pathname + "passage.html"),
       rotation: resolve(root, "." + pathname + "rotation.html"),
       captions: resolve(root, "." + pathname + "captions.html"),
+      focus: resolve(root, "." + pathname + "focus.html"),
       parabola: resolve(root, "." + pathname + "parabola.html"),
       basis: resolve(root, "." + pathname + "basis.html"),
       trig: resolve(root, "." + pathname + "trig.html"),

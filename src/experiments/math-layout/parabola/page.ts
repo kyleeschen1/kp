@@ -1,18 +1,13 @@
-import {compileExpression,constant,divide,power,variable} from "../../../math/expression.ts";
+import {compileExpression} from "../../../math/expression.ts";
 import {projectGraphPoint} from "../../../rendering/graph-2d-scene.ts";
 import type {Graph2DObject} from "../../../semantic/graph.ts";
-import {pigments} from "../basis/palette.ts";
+import {palette,quadratic} from "./source.ts";
 import {row} from "../course/catalog.ts";
 import {equationSvg} from "../passage/written.ts";
 
-// Only the neutral construction inks differ from the basis palette.
-const palette={
-  paper:pigments.graphite, grid:"#363839", axis:"#858684", measure:"#999A97",
-  ink:pigments.parchment, guide:pigments.steel, focus:pigments.brass
-};
 const colors=Object.entries(palette).map(([name,hex])=>"--"+name+":"+hex).join(";");
 
-const evaluate=compileExpression(divide(power(variable("x"),2),constant(2)));
+const evaluate=compileExpression(quadratic);
 const f=(x:number)=>evaluate({x});
 const n=(v:number)=>Number(v.toFixed(3));
 const input=2;

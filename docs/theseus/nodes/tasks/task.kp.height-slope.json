@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.height-slope",
+  "kind": "task",
+  "title": "Inspect height and slope across representations",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Checked one local exemplar. Visual judgment before wider reuse.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.graphite-parabola"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'height slope layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T15:20:20.861Z",
+      "notes": "Passed scoped typecheck."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T15:20:21.757Z",
+      "notes": "286 tests passed including all 51 inputs, geometry, correspondence and accessible fraction."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'height slope layout studio'",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T15:20:22.292Z",
+      "notes": "Three Chromium checks passed after moving the curve and zero labels clear and placing tuning controls below the reading. Includes interrupted previews, input and focus continuity, reduced motion, 320 and 390 widths."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-parabola.browser.spec.ts tests/math-layout-focus.browser.spec.ts",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T15:20:22.826Z",
+      "notes": "Production build and six Chromium checks passed including static readings without JavaScript and original graphite calibration."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T15:20:23.389Z",
+      "notes": "Valid task graph."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Compare height and slope through four views."
+  },
+  "expectedLearning": [
+    "Can the reader switch focus while keeping the same mathematical input?"
+  ],
+  "allowedWork": [
+    "Height and slope page, scoped host and checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "criteria": [
+    {
+      "id": "geometry",
+      "weight": "high"
+    },
+    {
+      "id": "legibility",
+      "weight": "high"
+    }
+  ]
+}

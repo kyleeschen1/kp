@@ -1075,3 +1075,47 @@ grid #363839, axis #858684, curve #D5D2C8, guides #71899E and point
 #BCA47A. These are local calibration values. The production page ships
 the SVG without a client module. Recheck against the shared host with
 `npm run visual:math-layout:shared -- --grep 'parabola layout studio'`.
+
+## Loop 4.4 · Height and slope
+
+The user accepted the graphite parabola. Try a single successor at
+`focus.html` on the shared math-layout server. A learner should be able
+to separate the equal readings at 2 by moving to 3, inspect an equation,
+a table and a derivative, and return to the same input. Use KP Equation,
+Graph2D, the compiled quadratic and its symbolic derivative. Try larger
+labels, full-width axes, positive arrows, warm identity colors and local
+emphasis. Compare a CSS 3D overlay with adjacent views. Keep depth, glow,
+shadow and ink occlusion independently adjustable outside normal reading.
+
+Preserve the calibration and existing readers. One reversible experiment
+includes local page, host wiring, checks and review notes. Check numeric
+truth, direct input, interrupted focus and return, responsive layout and
+reduced motion in Chromium, scoped types, production build and records.
+Reserve closeout within an interactive hour. Stop for visual review, pause
+or blocker. Broader use needs acceptance and a separate second caller.
+
+### Review height and slope
+
+Open [the graph](http://127.0.0.1:8217/experiments/math-layout/focus.html)
+and choose Derivative. At 2 the ring surrounds the gold point. Select
+the example at 3 to separate the height of 4.5 from the slope of 3.
+Drag horizontally or use the slider. Try a negative input as well.
+Select Height or Slope to follow one quantity across representations.
+Hold a view to inspect it temporarily, or hold Space on its button.
+A tap or Enter keeps the view. Escape releases inspection.
+
+Compare [the superimposed equation](http://127.0.0.1:8217/experiments/math-layout/focus.html?x=3&tune#equation)
+with [the adjacent table](http://127.0.0.1:8217/experiments/math-layout/focus.html?x=3&beside=1#table).
+The Compare button places the graph alongside another representation,
+stacking them on small screens. The derivative overlay shares the
+graph's exact axes. Only the equation and table send the graph back.
+In the first link, open Drawing settings below the reading. Judge
+whether perspective adds useful separation once glow, shadow, ink
+occlusion and dimming can each be turned off. Reduced motion suppresses
+perspective and transitions.
+
+This is a local Graphite trial. The static page presents the graph,
+rules and table at 2. Interaction and address restoration require
+JavaScript. The browser checks cover Chromium at desktop and phone
+widths. Recheck the shared host with
+`npm run visual:math-layout:shared -- --grep 'height slope layout studio'`.

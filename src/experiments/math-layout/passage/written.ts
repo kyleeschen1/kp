@@ -29,6 +29,12 @@ function render(box:ReturnType<typeof typeset>,values:boolean,inline:boolean){
   const align=inline?` style="vertical-align:${-box.depth}em"`:"";
   const h=box.rise+box.depth;
   const paths=box.marks.map(m=>{
+    // A fraction rule is complete ink in its own right. Joined radical
+    // roofs and delimiter assemblies still need the connector renderer.
+    if(m.kind==="rule"&&m.symbol==="fraction bar"&&!m.assembly){
+      const height=m.height*m.size;
+      return `<rect x="${m.x}" y="${m.y-height/2}" width="${m.width*m.size}" height="${height}"/>`;
+    }
     if(m.kind!=="glyph"||m.assembly)throw new LayoutGap(m.id,"The composition needs a simple, complete outline.");
     const s=m.size/face.units;
     const id=m.roles[0];

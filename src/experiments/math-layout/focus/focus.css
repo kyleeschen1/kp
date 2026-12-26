@@ -1,0 +1,152 @@
+@import "../passage/manuscript-base.css";
+
+body {font:20px/1.65 "LM Roman",serif;letter-spacing:.026em;font-variant-numeric:lining-nums}
+main {width:min(48em,92vw);margin:auto;padding-block:clamp(1.1em,5svh,3.5em) 2em}
+button {font:inherit;letter-spacing:inherit;padding:0;color:inherit;border:0;background:none}
+[data-ready] button,summary {cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible {outline:1px solid var(--focus);outline-offset:4px}
+header,nav,.readings,#beside,.notation button {display:flex;align-items:center}
+header {justify-content:space-between}
+h1 {margin:0;font-size:1.57em;line-height:1.3;font-weight:400;letter-spacing:.012em}
+#beside {gap:.48em;font-size:.9em;color:var(--measure)}
+#beside svg {width:1.08em;fill:none;stroke:currentColor;stroke-width:1.45}
+nav {gap:1.8em;color:var(--measure);margin:1.1em auto 1.3em;border-bottom:1px solid var(--grid)}
+nav button {position:relative;padding:.14em 0 .45em;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+nav button::after {content:"";position:absolute;height:1px;bottom:-1px;inset-inline:0;background:currentColor;opacity:0}
+nav button[aria-pressed=true]::after {opacity:1}
+nav button[aria-pressed=true],#beside[aria-pressed=true],nav button:hover,#beside:hover {color:var(--input)}
+main {--shine:drop-shadow(0 0 3px color-mix(in srgb,currentColor 46%,transparent))}
+.stage {
+  --duration:340ms;--ease:cubic-bezier(.24,.68,.24,1);--tilt:11deg;
+  --recede:perspective(1050px) translateZ(-84px) rotateY(var(--tilt)) rotateX(3deg);
+  --back:.26;--shade:drop-shadow(1px 6px 4px rgb(0 0 0 / .75));
+  --erase:drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 4px var(--paper)) drop-shadow(0 0 7px var(--paper));
+  position:relative;
+}
+.stage[data-no-depth] {--recede:none}
+main:has(.stage[data-no-glow]) {--shine:opacity(1)}
+.stage[data-no-occlude] {--erase:opacity(1)}
+.stage[data-no-shadow] {--shade:opacity(1)}
+.stage[data-no-dim] {--back:1}
+[data-ready] .stage {isolation:isolate;height:clamp(345px,53svh,540px)}
+[data-ready] .plane {
+  position:absolute;inset:0;transition:transform var(--duration) var(--ease),opacity var(--duration) ease;
+}
+.plane>svg {display:block;width:100%;height:100%;overflow:hidden}
+.main-graph {z-index:1}
+.main-graph>svg,.rate-graph>svg {user-select:none;touch-action:pan-y;cursor:crosshair}
+.handle {cursor:grab;touch-action:none;fill:transparent}
+.main-graph[data-drag] .handle {cursor:grabbing}
+[data-retreat] .main-graph {transform:var(--recede);opacity:var(--back);pointer-events:none}
+[data-ready] .stage:not([data-split]) .rate-graph {pointer-events:none}
+[data-ready] .rate-graph {opacity:0;z-index:2}
+[data-ready] .stage:not([data-split]) .rate-graph .reference {display:none}
+[data-main=derivative] .rate-graph {opacity:1}
+[data-ready] .notation {z-index:3;opacity:0;transform:var(--recede);pointer-events:none}
+.notation {display:grid;place-items:center;padding-block:.4em}
+[data-main=equation] #equation,[data-main=table] #table {opacity:1;transform:none;pointer-events:auto}
+[data-ready] .notation .ink {filter:var(--shade) var(--erase)}
+[data-ready] .stage[data-split] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);column-gap:1.4em}
+[data-ready] [data-split] .plane {grid-area:1/2;position:relative;min-width:0;min-height:0}
+[data-ready] [data-split] .main-graph {grid-area:1/1}
+[data-split] .notation .ink {filter:none}
+[data-split] .rate-graph:not([inert]) {pointer-events:auto}
+[data-ready] .plane[inert] {pointer-events:none}
+svg[fill="currentColor"] {overflow:visible}
+svg[fill="currentColor"] path {stroke:currentColor;stroke-linejoin:round;stroke-width:.37px;vector-effect:non-scaling-stroke}
+.plane .math path {stroke-width:.76px}
+.grid,.axes,.guide,.curve,.tangent path {fill:none;vector-effect:non-scaling-stroke}
+.grid {stroke:var(--grid);stroke-width:.8}
+.axes {stroke:var(--axis);stroke-width:1.35}
+.arrows {fill:var(--axis)}
+.ticks {font-family:system-ui,sans-serif;font-weight:420;fill:var(--measure);text-anchor:middle;letter-spacing:0}
+.math {color:var(--ink);font-size:var(--letter,25px)}
+[data-main=derivative] .zero {transform:translateX(36px)}
+.ticks {paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.curve {stroke:currentColor;stroke-width:1.55}
+.guide {stroke:var(--guide);stroke-width:1.35;stroke-dasharray:5 5}
+.marker {fill:var(--focus)}
+.pair {font-size:21px;fill:var(--input);letter-spacing:0;paint-order:stroke;stroke-width:4;stroke:var(--paper)}
+.rate-graph [data-entity],.rate-graph .name,.tangent {color:var(--slope)}
+.rate-graph .marker {fill:none;stroke:currentColor;stroke-width:2}
+.tangent {opacity:0;transition:opacity .22s}
+.tangent path {stroke:currentColor;stroke-width:2.7;stroke-linecap:round}
+[data-main=derivative] .tangent,[data-inspecting=slope] .tangent {opacity:1}
+[data-main=derivative] .pair {opacity:0}
+[data-main=derivative] .main-graph .curve,[data-inspecting=height] .main-graph .curve {color:var(--height)}
+[data-main=derivative] .main-graph .name {color:var(--height)}
+[data-main=derivative]:not([data-split]) .rate-graph .guide {opacity:.48}
+
+[data-lit] :is(.curve,.marker,.name),[data-lit].tangent,[data-lit]:is(td,button) {filter:var(--shine)}
+[data-lit] .curve {stroke-width:2.3}
+[data-lit] .marker {stroke-width:3}
+[data-inspecting=height] .rate-graph [data-entity],[data-inspecting=slope] .main-graph [data-entity="plot.height"] {opacity:.57}
+[data-inspecting=height] .rate-graph [data-entity],[data-inspecting=slope] .main-graph [data-entity="plot.height"],.curve,.name {transition:opacity .2s,color .2s}
+[data-no-dim][data-inspecting] [data-entity]:not(.tangent) {opacity:1}
+#equation .ink {display:grid;gap:1.4em;min-width:min(14em,95%)}
+#equation button {justify-content:space-between;gap:1.1em;min-height:3em;font-size:1.52em}
+#equation button>span:first-child {font-size:.66em;letter-spacing:.04em;color:var(--ink)}
+[data-inspect=height],table [data-entity="rows.height"] {color:var(--height)}
+[data-inspect=slope],table [data-entity="rows.slope"] {color:var(--slope)}
+table {border-collapse:collapse;width:min(16em,96%);text-align:center;font-size:1.1em;line-height:1.7}
+th {font-weight:400}
+td,th {width:33%;padding:0}
+thead {border-bottom:1px solid var(--axis)}
+thead th {padding-bottom:.35em}
+thead button {margin:auto}
+tbody tr[data-x] {cursor:pointer}
+tbody button {width:100%;justify-content:center}
+tbody tr:is(:hover,[aria-current]) th {color:var(--input)}
+tbody tr[aria-current] th {position:relative}
+tbody tr[aria-current] th::before {content:"";position:absolute;left:0;top:42%;border:.2em solid transparent;border-left:.3em solid var(--input)}
+.readings {display:grid;grid-template-columns:4.5em 1fr auto auto;gap:1.4em;margin-block:1.35em 0}
+.readings label {color:var(--input);white-space:nowrap}
+.readings button {color:var(--ink);display:flex;align-items:baseline;gap:.55em}
+.readings button span {text-align:left;min-width:2.85em;color:var(--height)}
+.readings button:last-child span {min-width:2em;color:var(--slope)}
+input {accent-color:var(--focus)}
+#input {margin:0;width:100%;min-width:0;height:1.8em;background:transparent;appearance:none;cursor:ew-resize}
+#input::-webkit-slider-runnable-track {background:var(--axis);height:1px}
+#input::-webkit-slider-thumb {appearance:none;margin-top:-6px;border-radius:50%;width:13px;height:13px;background:var(--input)}
+#input::-moz-range-track {height:1px;background:var(--axis)}
+#input::-moz-range-thumb {background:var(--input);border:0}
+.lesson {margin:1.6em 0 .25em;text-wrap:pretty}
+#example {color:var(--input);line-height:1.25;border-bottom:1px solid currentColor}
+.readings [data-lit] {color:var(--input)}
+.hint {color:var(--measure);font-size:.91em;margin:0}
+details {margin-top:1em;border-top:1px solid var(--grid);padding-top:.65em;font-size:.9em}
+details label {display:inline-flex;align-items:center;gap:.45em;margin:.4em 1.2em .4em 0}
+summary {color:var(--measure)}
+/* Deep links select a representation. Keep its switcher in view. */
+.plane {scroll-margin-block-start:16em}
+html:not([data-ready]) .readings {display:flex;flex-wrap:wrap}
+html:not([data-ready]) .interactive,html:not([data-ready]) #beside,html:not([data-ready]) .rate-graph {display:none}
+@media(max-width:740px) {
+  body {font-size:18px}
+  .readings {grid-template-columns:4.4em 1fr;gap:.65em 1em}
+  .readings button {grid-area:2/1/3/3;justify-self:start}
+  [data-ready] [data-split] .plane {scroll-margin-block-start:38em}
+  .readings button:last-child {justify-self:end}
+  [data-ready] .stage[data-split] {height:auto;grid-template-columns:1fr;grid-template-rows:repeat(2,clamp(308px,39svh,365px));gap:.75em}
+  [data-ready] [data-split] .plane {grid-area:2/1}
+  [data-ready] [data-split] .main-graph {grid-area:1/1}
+}
+@media(max-width:530px){
+  h1 {font-size:1.3em}
+  nav {gap:0;justify-content:space-between;margin:1em 0}
+  #beside {font-size:.83em;gap:.28em}
+  [data-ready] .stage:not([data-split]) {height:clamp(306px,90vw,415px)}
+  .pair {font-size:18px}
+  .lesson {margin-top:1em}
+  #equation button {font-size:1.34em}
+}
+@media(max-width:359px){nav {font-size:.91em} #beside svg {display:none}}
+@media(prefers-reduced-motion:reduce){
+  .stage {--recede:none;--duration:0ms}
+  .stage * {transition:none!important}
+}
+@media(forced-colors:active) {
+  .grid {stroke:GrayText}.axes,.curve,.guide,.tangent path {stroke:CanvasText}
+  .arrows,.ticks,.pair,.marker {fill:CanvasText}
+  .notation .ink,[data-lit] {filter:none!important}
+}
