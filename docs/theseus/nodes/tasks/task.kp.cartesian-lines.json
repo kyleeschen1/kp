@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.cartesian-lines",
+  "kind": "task",
+  "title": "Compare Cartesian detail and ink on both fields",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "One scoped comparison for visual judgment before adoption elsewhere.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.ink-surface"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'cartesian lines layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T16:20:35.840Z",
+      "notes": "Passed scoped typecheck."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T16:20:36.669Z",
+      "notes": "291 passed. Restored both original line tests after resolving a filename collision. Used 1e-9 px geometric tolerance after an exact equality check failed on binary rounding."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'cartesian lines layout studio'",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T16:20:37.200Z",
+      "notes": "Two Chromium checks passed after updating the visibility check for both grid paths. Verified label and plot stability, independent controls, reload and compact screens."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-parabola.browser.spec.ts tests/math-layout-cartesian-lines.browser.spec.ts tests/math-layout-lines.browser.spec.ts",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T16:20:37.737Z",
+      "notes": "Production build and six Chromium checks passed including static output, original derivation and parabola calibration."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T16:20:38.276Z",
+      "notes": "Valid task graph."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Compare the same curve at three levels of detail."
+  },
+  "expectedLearning": [
+    "How little ink makes this graph readable?"
+  ],
+  "allowedWork": [
+    "Cartesian study, scoped host and checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "criteria": [
+    {
+      "id": "geometry",
+      "weight": "high"
+    },
+    {
+      "id": "legibility",
+      "weight": "high"
+    }
+  ]
+}

@@ -1163,3 +1163,41 @@ Perspective tilts the drawing as a whole and is suppressed with
 reduced motion. This sheet leaves the shared theme unchanged.
 
 Recheck with `npm run visual:math-layout:shared -- --grep 'materials layout studio'`.
+
+## Loop 4.6 · Cartesian lines
+
+The approved comparison isolates how much annotation the parabola needs.
+On the shared math-layout host, `lines.html` should open with positive
+axis arrows, a fine curve and three delicate KP Equation labels. Compare
+the same Graph2D quadratic on Charcoal and Graphite. Add a selected
+reading and then a complete scale without moving the graph. Compare
+pen weights, added glyph stroke, four parchment inks and three treatments
+of the numerals while keeping geometry fixed.
+
+Keep this to one reversible study with its host, checks and review notes.
+Preserve the calibration, materials page and shared theme. Check selected
+values, unchanging coordinates, rendered stroke and visibility, narrow
+layouts and restoration. Run scoped types, unit checks, Chromium on the
+shared host, the production build and record validation. Reserve closeout
+within an interactive hour. Stop for visual judgment, pause or blocker.
+Any adoption elsewhere requires acceptance and a separate caller.
+
+### Review Cartesian lines
+
+Open [the unnumbered comparison](http://127.0.0.1:8217/experiments/math-layout/lines.html).
+Both grounds use warm ivory (#C9C5B8). At the vertex, compare the
+1.5 px axes with the 1.05 px curve. Try None and 0.15 px for the added
+stroke on the three labels, then compare Previous. Each Previous option
+restores that specific pen treatment while preserving this composition.
+
+Switch to [Quantitative](http://127.0.0.1:8217/experiments/math-layout/lines.html?detail=quantitative)
+to see the point and its two projections. Compare upright, slanted and
+small slanted numerals in [Reference](http://127.0.0.1:8217/experiments/math-layout/lines.html?detail=reference).
+The slant uses the KP Equation outlines at 11 degrees. The smaller
+variant uses 88% of the original size. The crop on narrow screens
+retains equal units and the arrowheads. Select one background on
+phones to keep the controls close to the graph.
+
+The static page shows the qualitative pair. With scripting, the URL
+retains control choices. Recheck on the shared host with
+`npm run visual:math-layout:shared -- --grep 'cartesian lines layout studio'`.

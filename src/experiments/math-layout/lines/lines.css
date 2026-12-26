@@ -1,0 +1,99 @@
+@import "../passage/manuscript-base.css";
+
+body {font:18px/1.5 "LM Roman",serif;color:#c9c5b8;letter-spacing:.012em}
+header,footer {width:min(96%,1450px);margin-inline:auto;align-items:center}
+header {display:flex;justify-content:space-between;gap:1em;padding-block:1.14em}
+h1 {font-weight:400;font-size:1.43em;letter-spacing:.008em;margin:0}
+.options,.options>div {display:flex;align-items:baseline;gap:1.35em}
+.options {font-size:.96em}
+header .caption {display:none}
+label {cursor:pointer;position:relative;color:#aba9a2}
+input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label span {display:block;padding:.28em 0;white-space:nowrap}
+input:checked+span {color:#c9c5b8;box-shadow:inset 0 -1px var(--focus)}
+input:focus-visible+span {outline:1px solid var(--focus);outline-offset:3px}
+label:hover {color:#c9c5b8}
+main {display:flex;border-block:1px solid #383939}
+figure {flex:1;min-width:0;margin:0;background:var(--ground);padding:clamp(1em,5vh,4em) 0 1.25em;container-type:inline-size}
+figcaption {text-align:center;font-size:.9em;letter-spacing:.045em;color:#a5a39c;margin-top:1.32em}
+[data-field=charcoal] [data-paper=graphite],[data-field=graphite] [data-paper=charcoal] {display:none}
+footer {display:grid;grid-template-columns:1fr 1fr;gap:.85em 1.8em;padding-block:1.35em 2em}
+footer .options {display:grid;grid-template-columns:6.4em auto;gap:1em}
+.caption {color:#c9c5b8}
+.ink i {display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.44em}
+html:not([data-ready]) :is(.options,footer),[data-detail=qualitative] .numbers {display:none}
+
+.sheet {width:min(92%,820px);margin:auto}
+.plot {display:block;width:100%;aspect-ratio:710/392;color:var(--ink);overflow:hidden}
+.plot>path:not(.arrow) {fill:none;vector-effect:non-scaling-stroke}
+.axes,.ticks {stroke:var(--axis);stroke-width:1.5px}
+.arrow {fill:var(--axis)}
+.curve {stroke:var(--ink);stroke-width:1.05px}
+.grid {stroke:var(--grid);stroke-width:.65px}
+.guide {stroke:var(--guide);stroke-width:.85px;stroke-dasharray:5 5}
+circle {fill:var(--focus)}
+[data-lines=previous] :is(.axes,.ticks,.guide) {stroke-width:1.35px}
+[data-lines=previous] .curve {stroke-width:1.5px}
+[data-lines=previous] .grid {stroke-width:.8px}
+
+/* Use the typeset outlines at their native weight. The added grade
+   changes only their edges and never the advances or label anchors. */
+.plot svg {overflow:visible}
+.plot svg path {stroke:currentColor;stroke-width:.15px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+[data-stroke=none] .plot svg path {stroke:none}
+[data-stroke=previous] .letter path {stroke-width:.75px}
+[data-stroke=previous] .function path {stroke-width:.92px}
+[data-stroke=previous] .pair path {stroke-width:.78px}
+.letter {font-size:26px}
+.number {font-size:20px;color:#b3afa6}
+.selected,.pair {color:var(--focus)}
+.pair {font-size:23px}
+.digits {transform:skewX(-11deg) scale(.88)}
+[data-numbers=slanted] .digits {transform:skewX(-11deg)}
+[data-numbers=upright] .digits {transform:none}
+[data-detail=qualitative] .measured,html:not([data-detail=reference]) .extra,html:not([data-detail=quantitative]) .joins {display:none}
+
+@container(max-width:555px){
+  /* Retain the square unit grid and crop to the middle 470 units.
+     Move the horizontal arrow and its label together to the new edge. */
+  .plot {aspect-ratio:470/392}
+  .horizontal {transform:translateX(120px) scaleX(calc(462 / 702))}
+  .right {transform:translateX(-120px)}
+  .letter.x {transform:translate(558px,220px)}
+  .letter {font-size:28px}
+  .number {font-size:23px}
+  .pair {font-size:24px}
+}
+@media(max-width:1150px){
+  header {flex-wrap:wrap;justify-content:space-around;gap:.5em;padding-block:.6em}
+  h1 {width:100%;text-align:center;font-size:1.3em}
+  footer {grid-template-columns:1fr;width:min(94%,36em)}
+}
+@media(max-width:805px) {
+  main {display:block}
+  figure {padding-block:1.1em .8em}
+  .sheet {max-width:580px}
+  header {position:sticky;top:0;background:var(--paper);z-index:1}
+  figcaption {margin-top:.7em;font-size:.84em}
+  .options {font-size:.94em}
+  .options>div {gap:1em}
+}
+@media(max-width:650px){
+  header {display:grid;justify-items:center;gap:.06em;font-size:17px}
+  h1 {font-size:1.15em}
+  footer {width:min(91%,24em);padding-top:1em}
+  footer .options {grid-template-columns:1fr;gap:.05em}
+  footer .options>div {flex-wrap:wrap;gap:.2em 1.25em}
+  .ink>div {display:grid;grid-template-columns:1fr 1fr}
+  .ink label {justify-self:start}
+}
+@media(max-width:360px){
+  .options {font-size:.86em}
+  .options>div {gap:.83em}
+}
+@media(forced-colors:active){
+  .axes,.curve,.ticks,.guide {stroke:CanvasText}
+  .arrow,circle {fill:CanvasText}
+  .grid {stroke:GrayText;opacity:.4}
+  input:checked+span {text-decoration:underline}
+}

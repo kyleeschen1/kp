@@ -10,6 +10,7 @@ import { rotationPage } from "./src/experiments/math-layout/rotation/page.ts";
 import { captionPage } from "./src/experiments/math-layout/captions/page.ts";
 import { treatmentCss } from "./src/experiments/math-layout/cartesian/optics.ts";
 import { focusPage } from "./src/experiments/math-layout/focus/page.ts";
+import { linesPage } from "./src/experiments/math-layout/lines/page.ts";
 import { materialsPage } from "./src/experiments/math-layout/materials/page.ts";
 import { parabolaPage } from "./src/experiments/math-layout/parabola/page.ts";
 import { basisPage } from "./src/experiments/math-layout/basis/page.ts";
@@ -82,6 +83,14 @@ export default defineConfig({
     transformIndexHtml: { order:"pre",async handler(html,context){
       // Development must invalidate the SVG markup with its client bindings.
       // The copy bundled with this config can outlive an edit to the figure.
+      if(html.includes("<!-- kp:lines -->")){
+        const render:typeof linesPage=context.server
+          ?(await context.server.ssrLoadModule("/src/experiments/math-layout/lines/page.ts"))["linesPage"]
+          :linesPage;
+        const {colors,article}=render();
+        return html.replace("/* kp:pigments */",()=>colors+";")
+          .replace("<!-- kp:lines -->",()=>article);
+      }
       if(html.includes("<!-- kp:materials -->")){
         const render:typeof materialsPage=context.server
           ?(await context.server.ssrLoadModule("/src/experiments/math-layout/materials/page.ts"))["materialsPage"]
@@ -150,6 +159,7 @@ export default defineConfig({
       rotation: resolve(root, "." + pathname + "rotation.html"),
       captions: resolve(root, "." + pathname + "captions.html"),
       focus: resolve(root, "." + pathname + "focus.html"),
+      lines: resolve(root, "." + pathname + "lines.html"),
       materials: resolve(root, "." + pathname + "materials.html"),
       parabola: resolve(root, "." + pathname + "parabola.html"),
       basis: resolve(root, "." + pathname + "basis.html"),
