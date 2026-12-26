@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {clock,lessons} from "../src/experiments/math-layout/captions/score.ts";
+import {clock,lessons,station} from "../src/experiments/math-layout/captions/score.ts";
 import {captionPage} from "../src/experiments/math-layout/captions/page.ts";
 import {LayoutGap} from "../src/experiments/math-layout/layout-values.ts";
 
@@ -32,7 +32,16 @@ test("the turn borrows scroll distance without separating captions, in either di
   assert.throws(()=>clock(0,[0,10,10,20],20,700,0),LayoutGap);
 });
 
+test("the arrow sits at half height unless the illustration needs more room",()=>{
+  assert.equal(station(844,280,20),422);
+  assert.equal(station(650,380,20),400);
+  assert.equal(station(320,280,20),undefined);
+  const map=clock(150,[0,61,142,265],20,844,0);
+  for(const i of [0,1,2,3,2,1,0])assert.equal(map.at(map.stops[i]!).matrix,i===0?0:1);
+});
+
 test("rotation blocks have distinct addresses, one operation and at most two subjects per cue",()=>{
+  assert.doesNotMatch(captionPage().replaceAll("<mi>θ</mi>",""),/θ/);
   const ids=Array.from(captionPage().matchAll(/ id="([^"]+)"/g),m=>m[1]);
   assert.equal(ids.length,new Set(ids).size);
   for(const {id,cues} of lessons){

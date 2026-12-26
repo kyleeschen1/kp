@@ -1,24 +1,25 @@
 @import "../passage/manuscript-base.css";
 
 :root {color:var(--ink);background:var(--paper);overflow-anchor:none}
+.viewport {position:absolute;top:0;left:0;width:0;height:100svh;visibility:hidden}
 body {padding-bottom:var(--extra,0px)}
 #reading {
-  margin:auto;padding-block:1.4em 4em;
+  margin:auto;padding-block:calc(1.4em + var(--lead,0px)) 4em;
   translate:0 var(--shift,0px);
   --signal:var(--accent);
 }
 #reading :is(h1,h2,p,figure) {margin:0;font-weight:inherit}
-#reading > h1 {margin-bottom:.6em}
-#reading > h2 {margin-block:1.7em .55em}
+#reading > h1 {margin-bottom:1em}
+#reading > h2 {margin-block:2.3em .9em}
 p {text-wrap:pretty}
 button,a {font:inherit;color:inherit;cursor:pointer;text-underline-offset:.23em;text-decoration-thickness:1px}
 button {padding:0;background:none;border:none}
 :is(button,a):hover {color:var(--signal)}
 :focus-visible {outline:1px solid var(--signal);outline-offset:.1em}
 .block {
-  margin:calc(3 * var(--unit)) 0;
+  margin:var(--block-gap) 0;
   --line:var(--rule);
-  --dock:calc(2.5 * var(--unit));
+  --pin:0px;
   --indent:1.17em;
   --arrow:0;
   --progress:0;
@@ -29,107 +30,108 @@ button {padding:0;background:none;border:none}
 }
 header {
   display:flex;align-items:center;gap:.25em;min-height:2.45em;padding-block:.12em;
-  border-block:1px solid var(--line);color:var(--muted);
+  border-bottom:1px solid var(--line);color:var(--muted);
 }
 :root[data-manuscript] #reading .head h2 {
   font-size:1.1em;color:var(--ink);margin:0 auto 0 0;
-  letter-spacing:normal;line-height:1.25;
+  letter-spacing:var(--heading-track);line-height:1.45;
 }
 header :is(button,a) {display:grid;place-items:center;min-width:1.65em;min-height:2.1em}
 header .link svg {width:1em;height:1em;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round}
 .form {margin-inline:.2em;min-width:4em}
 .fold {font-size:1.12em}
 [aria-expanded="false"] {color:var(--signal)}
-.illustration {position:relative;padding-bottom:var(--dock)}
+.illustration {position:relative;padding:1em 0 .8em}
 .illustration::after {content:"";pointer-events:none;position:absolute;inset:100% 0 auto;
-  height:.45em;background:linear-gradient(var(--paper),transparent)}
-.views {
-  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 7.65em;
-  max-width:20em;gap:.8em;margin:auto;
-}
-.plot {position:relative}
-.plot svg {display:block;width:100%;fill:none;stroke:currentColor}
-.plot :is(circle,path) {vector-effect:non-scaling-stroke;stroke-width:var(--curve-width)}
-.plot :is(.axis,[id$=guides]) {stroke-width:var(--axis-width);stroke:var(--muted)}
-.plot [id$=guides] {stroke-dasharray:3 4}
+  height:.65em;background:linear-gradient(var(--paper),transparent)}
+figure {position:relative}
+.plot {position:relative;width:min(9.5em,100%);margin:auto}
+.plot > svg {display:block;width:100%;fill:none;stroke:currentColor}
+.plot :is(.axis,.rim) {stroke:var(--muted)}
+.plot .axis {stroke:var(--rule)}
+.plot [id$=guides] {display:none}
 .plot [id$=point] {fill:currentColor;stroke:currentColor}
-.plot .axis {color:var(--rule)}
 .north,.east {position:absolute;line-height:1}
-.north {left:55%;top:.08em}
-.east {right:.05em;bottom:53%}
-table {border-collapse:collapse;width:100%;letter-spacing:normal;word-spacing:normal;line-height:1.5}
+.north {left:55%;top:-.18em}
+.east {right:-.02em;bottom:53%}
+.degrees {position:absolute;top:0;right:0;color:var(--muted);letter-spacing:0}
+[data-live]:not(:is([data-cue="rotate"],[data-cue="follow"])) .degrees,
+[data-cue="one"] .north {visibility:hidden}
+table {border-collapse:collapse;width:100%;letter-spacing:var(--table-track);line-height:inherit}
 th {font-weight:inherit;text-align:left}
 td {text-align:right}
-.views table {table-layout:fixed}
-.views th {width:.9em}
-.views :is(th,td) {padding:.08em 0}
-.views tr:last-child {border-top:1px solid var(--line)}
 .formula {text-align:center;font-size:var(--formula-size);line-height:1;letter-spacing:0}
 .formula svg {max-width:100%;height:auto;vertical-align:middle}
-figure .formula {margin:.18em 0 .22em;display:grid;align-items:center;min-height:3.05em}
+/* Reserve a fixed row for the matrix. Before its introduction the
+   circle rests beside the prose and rises to make room for the row. */
+figure .formula {
+  display:grid;align-items:center;height:3.2em;padding-top:.45em;
+  opacity:clamp(0,3 * var(--matrix,1) - 2,1);
+}
 figure .formula span {min-width:0}
-main > .formula {margin:1em 0}
-/* A moving point, a column, and a complex value have separate owners.
-   Keep inactive notation legible while the current pair takes precedence. */
+[data-live] figure:has(.formula) .plot {translate:0 calc((1 - var(--matrix,1)) * var(--formula-size) * 3.2)}
+[data-cue="input"] .form {visibility:hidden}
+main > .formula {margin:1.65em 0}
 [data-focus] figure {color:var(--muted)}
-[data-focus~="point"] .plot,
-[data-focus~="coordinates"] .views tr:is(:nth-child(2),:nth-child(3)),
-[data-focus~="complex"] .views tr:last-child {color:var(--ink)}
+[data-focus~="point"] .plot {color:var(--ink)}
 [data-focus~="point"] .plot :is([id$=point],[id$=radius],[id$=arc]),
 [data-focus~="column"] :is([data-value="cosine"],[data-value="sine"]),
 [data-focus~="output"] :is([data-value="abscissa"],[data-value="ordinate"]) {color:var(--signal)}
 [data-focus~="column"][data-focus~="output"] :is([data-value="cosine"],[data-value="sine"]) {color:var(--ink)}
-[data-focus~="complex"] .views tr:last-child td {text-decoration:underline;text-underline-offset:.22em}
+[data-focus~="complex"] .north {color:var(--signal)}
 .captions {position:relative;display:flow-root;padding-left:var(--indent)}
-.captions::before {content:"";position:absolute;inset:.9em auto .75em .32em;width:1px;background:var(--line)}
-#reading .captions p + p {margin-top:.64em}
+.captions::before {content:"";position:absolute;inset:.5lh auto .5lh .32em;width:1px;background:var(--line)}
+#reading .captions p + p {margin-top:var(--paragraph-gap)}
 [data-live] .captions p {color:var(--muted);cursor:pointer}
 [data-live] .captions [aria-current] {color:var(--ink)}
-.track {position:absolute;z-index:2;left:.32em;right:.4em;bottom:0;height:var(--dock)}
+/* The bar lives in the text flow, even when dormant. The marker travels
+   vertically with the stage until it meets the center of this bar. */
+.track {
+  position:relative;height:2em;
+  margin:.55em .4em .2em calc(.32em - var(--indent));
+}
 .track::before {
   content:"";position:absolute;left:0;right:0;top:50%;height:1px;
   background:linear-gradient(to right,var(--signal) calc(var(--progress) * 100%),var(--muted) 0);
-  opacity:var(--arrow);
+  opacity:calc(.34 + .66 * var(--arrow));
 }
-.track span,.track::after {
-  content:"";
-  position:absolute;pointer-events:none;width:.52em;height:.68em;
+.pointer {position:absolute;top:.5lh;left:.32em;right:.4em;translate:0 var(--pin);pointer-events:none;z-index:1}
+.pointer::before,.pointer::after,.block:not([data-live]) .track::after {
+  content:"";position:absolute;pointer-events:none;width:.52em;height:.68em;
   background:var(--signal);clip-path:polygon(0 0,100% 50%,0 100%);
-  top:calc(50% + (1 - var(--arrow)) * (var(--dock) / 2 + .86em));
   left:calc(var(--progress) * 100%);translate:-50% -50%;
 }
-/* Retire the completed pointer at the right edge. Sweeping it back
-   across the slider would look like a second, unintended rewind. */
-.track::after {display:none}
-.track[data-landed] span {top:50%;opacity:var(--arrow)}
-.track[data-landed]::after {display:block;left:0;opacity:calc(1 - var(--arrow))}
+.pointer::after,.block:not([data-live]) .pointer {display:none}
+.block:not([data-live]) .track::after {top:50%}
+/* Return at the rail without suggesting a second, unintended rewind. */
+[data-landed] .pointer::before {opacity:var(--arrow)}
+[data-landed] .pointer::after {display:block;left:0;opacity:calc(1 - var(--arrow))}
 .track input {
   position:absolute;top:50%;left:-.5em;translate:0 -50%;
   font:inherit;width:calc(100% + 1em);height:2em;opacity:0;
   margin:0;cursor:ew-resize;touch-action:pan-y;
 }
-.track[data-ready]:has(:focus-visible) {outline:1px solid var(--signal);outline-offset:.15em}
-.track:not([data-ready]) input {pointer-events:none}
-[data-focus=""] .track {color:var(--muted);--signal:var(--muted)}
-.track:focus-within span {outline:1px solid var(--signal)}
-.captions [role=button]:focus-visible {outline:1px solid var(--signal)}
-.reference {margin-block:1em}
+.track:has(:focus-visible) {outline:1px solid var(--signal);outline-offset:.15em}
+.captions [role=button]:focus-visible {outline:none;box-shadow:-.35em 0 0 -.25em var(--signal)}
+[data-focus=""] :is(.track,.pointer) {--signal:var(--muted)}
+.reference {margin-block:var(--paragraph-gap)}
 .reference :is(td,th) {text-align:right;padding:.3em .15em;border-bottom:1px solid var(--rule)}
 .reference :is(td,th):first-child {text-align:left}
 .reference a {color:var(--accent)}
 @media (max-width:24em) {
-  .views {gap:.55em;grid-template-columns:minmax(0,1fr) 7.1em}
   :root[data-manuscript] #reading .head h2 {font-size:1em}
   header {gap:0}
 }
 @media (forced-colors:active) {
+  .captions [role=button]:focus-visible {outline:2px solid Highlight}
   :root[data-captioned][data-manuscript] {--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:LinkText;--rule:CanvasText}
-  .track span,.track::after,.track::before {forced-color-adjust:none}
+  .pointer::before,.pointer::after,.track::after,.track::before {forced-color-adjust:none}
 }
 @media print {
   #reading {translate:none;--unit:.5em;--formula-size:1.15em;font-family:"LM Roman",serif}
   .head {translate:none}
-  .head :is(button,a,.track),.captions::before {display:none}
+  #reading {--paragraph-gap:1em;--block-gap:1.8em}
+  .head :is(button,a),.track,.pointer,.captions::before {display:none}
   .block {break-inside:avoid}
   body {padding:0}
 }

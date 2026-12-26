@@ -25,7 +25,8 @@ const manuscriptStyles=`:root[data-manuscript]{${initialType};background-color:v
   return `:root${selector}{color-scheme:${name==="Paper"?"light":"dark"};
     --paper:${m.paper};--ink:${m.ink};--muted:${m.quiet};--rule:${m.idle};--accent:${m.accent}}`;
 }).join("\n");
-const articleStyles=manuscriptStyles+readFileSync(
+// Read on HTML transform so the shared dev server picks up typography edits on reload.
+const articleStyles=()=>manuscriptStyles+readFileSync(
   resolve(root,"src/experiments/math-layout/passage/manuscript-measure.css"),"utf8");
 // The combined component is a classic script, not an HMR module. Leave
 // the ?url import to Vite and deliver the script itself byte for byte.
@@ -71,7 +72,7 @@ export default defineConfig({
     name:"kp-composition-article",
     transformIndexHtml: { order:"pre",handler(html){
       if(html.includes("<!-- kp:captions -->"))return html
-        .replace("/* kp:manuscripts */",()=>articleStyles)
+        .replace("/* kp:manuscripts */",articleStyles)
         .replace("<!-- kp:captions -->",captionPage);
       if(html.includes("<!-- kp:rotation -->"))return html
         .replace("/* kp:manuscripts */",()=>manuscriptStyles)
@@ -81,7 +82,7 @@ export default defineConfig({
       const signed=html.includes("<!-- kp:signed-composition -->");
       const entry=signed?readFileSync(resolve(root,"."+pathname+"passage.html"),"utf8"):html;
       return entry.includes("<!-- kp:composition -->") ?
-        entry.replace("/* kp:manuscripts */",()=>articleStyles)
+        entry.replace("/* kp:manuscripts */",articleStyles)
           .replace("<!-- kp:composition -->",()=>compositionPage(signed?signedExample:undefined)) : html;
     }}
   }],

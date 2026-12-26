@@ -27,8 +27,8 @@ a,button {color:inherit;text-underline-offset:.22em;text-decoration-thickness:1p
 #stage .formula > span {min-width:0}
 .views {display:grid;grid-template-columns:minmax(0,1fr) 8.4em;gap:1em;align-items:center;max-width:22em;margin:auto}
 .plot {position:relative}
-.plot svg {width:100%;display:block;fill:none;stroke:currentColor}
-.plot :is(circle,path) {vector-effect:non-scaling-stroke}
+.plot > svg {width:100%;display:block;fill:none;stroke:currentColor}
+.plot > svg :is(circle,path) {vector-effect:non-scaling-stroke}
 .plot .north,.plot .east {position:absolute;line-height:1;color:var(--muted)}
 .north {top:-.22em;left:56%}
 .east {right:0;bottom:53%}
@@ -68,7 +68,7 @@ input {margin:0;min-width:0;flex:1;font:inherit;accent-color:var(--accent);heigh
 #angles tr[aria-current] {color:var(--accent)}
 @media screen {
   :root[data-manuscript="Paper"] { -webkit-text-stroke:.45px }
-  :root[data-manuscript="Paper"] .formula path {stroke:currentColor;stroke-width:.4px;vector-effect:non-scaling-stroke}
+  :root[data-manuscript="Paper"] :is(.formula,.inline-math) path {stroke:currentColor;stroke-width:.4px;vector-effect:non-scaling-stroke}
   [data-live] #stage {position:sticky;top:0}
   [data-live] #stage::after {content:"";position:absolute;inset:100% 0 auto;height:.96em;
     background:linear-gradient(var(--paper),transparent);pointer-events:none}

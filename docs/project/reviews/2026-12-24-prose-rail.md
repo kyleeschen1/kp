@@ -784,3 +784,43 @@ now supplies the manuscript colors and column measure. The caption check
 also blocks external styles and fonts to exercise that boundary directly.
 Phone layouts were checked in Chromium emulation. Physical touch and
 the feel of the handoff remain for review.
+
+## Loop 3.6 · Midpoint reader
+
+The first caption trial still asked readers to choose among simultaneous
+readouts. Keep the thin vertical rail and pin the reader's arrow at half the
+usable height, moving it lower only to fit the stage. Let the faint bar
+travel with its sentence and hold the text during the turn. Give a small
+circle the stage first, then introduce each necessary representation.
+Reuse the composition article's graph weights, manuscript spacing and
+KP Equation outlines for mathematical labels including theta.
+
+One reversible revision of `captions.html` on the shared math-layout host.
+Keep the rotation model, KP Equation, SVG and Hybrid scrolling, the existing
+rotation lesson and both links. Limit changes outside the article to the
+shared graph, type and math-label treatment and preservation checks. Use
+standard type, model and Chromium checks, including reverse, seek, short
+windows and script-free reading. Allow one interactive pass up to an hour
+with time for verification and backup. Stop at a visual comparison, a real
+blocker or pause. Judge breathing room and continuity before trying another
+caller or promoting this beyond the experiment.
+
+### Review the midpoint
+
+Start [at the opening](http://127.0.0.1:8217/experiments/math-layout/captions.html).
+Follow the triangle until it stops halfway down the screen. The thin
+vertical rail stays in the text. The faint horizontal bar approaches with
+its sentence. Scroll slowly through contact and reverse partway through.
+Judge whether the handoff feels continuous and the lighter circle leaves
+the vector easy to follow.
+
+In [the matrix at 45°](http://127.0.0.1:8217/experiments/math-layout/captions.html?angle=45&form=numbers#matrix-follow),
+switch to Symbols. Compare θ in the matrix with θ in the question and
+reference headings. Each label uses KP Equation at its own baseline,
+with a separate inline MathML reading. Try [the light version](http://127.0.0.1:8217/experiments/math-layout/captions.html?theme=Paper&angle=45#circle-rotate).
+
+Both 844 px viewports place the bar at 422 px. A 600 px window puts the
+matrix bar lower to clear the header. When fewer than six reading ems
+remain for text, or with reduced motion, the slider works independently
+of scrolling. These are Chromium checks. Physical mobile scrolling and
+the optical balance between stages still need judgment.

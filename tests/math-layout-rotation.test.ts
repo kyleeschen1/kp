@@ -29,5 +29,7 @@ test("only the turn passage changes the angle, and direct entry is path independ
   assert.match(html,/data-value="cosine"/);
   assert.match(html,/data-value="ordinate"/);
   assert.match(html,/<mtable/);
-  assert.equal(html.match(/<math\b/g)?.length,3);
+  assert.equal(html.match(/<math [^>]*display="block"/g)?.length,3);
+  assert.equal(html.match(/<math [^>]*display="inline"/g)?.length,8);
+  assert.doesNotMatch(html.replaceAll("<mi>θ</mi>",""),/θ/);
 });

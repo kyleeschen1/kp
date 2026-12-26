@@ -29,7 +29,7 @@ export function numberInk(numbers:HTMLElement,template:HTMLTemplateElement){
   }
 }
 
-export function circleInk(circle:SVGSVGElement){
+export function circleInk(circle:SVGSVGElement,arcRadius=94){
   const point=circle.querySelector("[id$=point]")!,radius=circle.querySelector("[id$=radius]")!;
   const guides=circle.querySelector("[id$=guides]")!,arc=circle.querySelector("[id$=arc]")!;
   return (state:ReturnType<typeof turn>,text:ReturnType<typeof coordinates>)=>{
@@ -38,7 +38,7 @@ export function circleInk(circle:SVGSVGElement){
     point.setAttribute("cy",String(y));
     radius.setAttribute("d",`M0 0L${x} ${y}`);
     guides.setAttribute("d",`M${x} 0V${y}H0`);
-    arc.setAttribute("d",`M94 0A94 94 0 0 0 ${x} ${y}`);
+    arc.setAttribute("d",`M${arcRadius} 0A${arcRadius} ${arcRadius} 0 0 0 ${arcRadius*state.point.x} ${-arcRadius*state.point.y}`);
     circle.setAttribute("aria-label",`Unit circle at ${text.degrees}, point (${text.x}, ${text.y})`);
   };
 }

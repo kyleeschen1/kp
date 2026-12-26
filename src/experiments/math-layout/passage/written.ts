@@ -12,10 +12,21 @@ export function written(n:Notation,values=false){
     <span class="native-reading">${mathML(n)}</span>`;
 }
 
+// Inline notation uses the same glyphs as the display, with its measured
+// depth below the text baseline. Keep the semantic reading in the line.
+export function inlineMath(n:Notation){
+  const box=typeset(n);
+  return `<span class="inline-math">${render(box,false,true)}<span class="native-reading">${mathML(n,false)}</span></span>`;
+}
+
 // A live number readout supplies its own changing accessible name. Its
 // digit template must not publish placeholder zeros as a second reading.
 export function equationSvg(n:Notation,values=false){
-  const box=typeset(n);
+  return render(typeset(n),values,false);
+}
+
+function render(box:ReturnType<typeof typeset>,values:boolean,inline:boolean){
+  const align=inline?` style="vertical-align:${-box.depth}em"`:"";
   const h=box.rise+box.depth;
   const paths=box.marks.map(m=>{
     if(m.kind!=="glyph"||m.assembly)throw new LayoutGap(m.id,"The composition needs a simple, complete outline.");
@@ -24,5 +35,5 @@ export function equationSvg(n:Notation,values=false){
     const role=values&&id&&/^[a-z]+$/.test(id)?` data-value="${id}"`:"";
     return `<path${role} transform="translate(${m.x} ${m.y}) scale(${s} ${-s})" d="${outline(m.glyph.id,m.id)}"/>`;
   });
-  return `<svg aria-hidden="true" width="${box.width}em" height="${h}em" viewBox="0 ${-box.rise} ${box.width} ${h}" fill="currentColor">${paths.join("")}</svg>`;
+  return `<svg${align} aria-hidden="true" width="${box.width}em" height="${h}em" viewBox="0 ${-box.rise} ${box.width} ${h}" fill="currentColor">${paths.join("")}</svg>`;
 }

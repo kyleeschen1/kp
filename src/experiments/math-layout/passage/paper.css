@@ -66,13 +66,6 @@
       font-family:var(--body); font-size:var(--label);
     }
     & :is(.pair-graphs figcaption,.trial-sheet .caption,.instruction,.inspect .notice) {font-size:var(--reading)}
-    & .pair-graphs {
-      /* The animated guide's normalized dash length must stay in path space. */
-      & :is(path,circle) {stroke-width:var(--curve-width)}
-      & :is(path:not(.follow),circle) {vector-effect:non-scaling-stroke}
-      & :is(.axes path,.guide) {stroke-width:var(--axis-width)}
-      & circle {r:3.4px}
-    }
     & #fold {color:var(--muted); text-underline-offset:.22em; white-space:nowrap}
     & :is(#fold,nav button,nav summary):hover {color:var(--accent)}
     & #comparisons {font-size:var(--label)}

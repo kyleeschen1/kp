@@ -11,3 +11,11 @@
   letter-spacing:calc(var(--t-tracking) * 1em);
   word-spacing:calc(var(--t-words) * 1em);
 }
+:root[data-manuscript][data-captioned] {
+  --t-leading:1.85;
+  --t-tracking:.04;
+  --paragraph-gap:1.2em;
+  --block-gap:2.5em;
+  --heading-track:.025em;
+  --table-track:.035em;
+}

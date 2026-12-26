@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.midpoint-reader",
+  "kind": "task",
+  "title": "Keep the rotation and its caption at a stable reading position",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Checked one reversible example. Wider adoption awaits review.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.caption-reader"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'caption layout studio|rotation layout studio|enclosing layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "midpoint",
+      "checkedAt": "2026-12-26T06:56:46.473Z",
+      "notes": "Typecheck passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "midpoint",
+      "checkedAt": "2026-12-26T06:56:47.799Z",
+      "notes": "270 passed. Updated MathML test to count block and inline readings separately after adding KP glyph labels. Verified theta, station fit and reverse."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'caption layout studio|rotation layout studio|enclosing layout studio'",
+      "status": "passed",
+      "scope": "midpoint",
+      "checkedAt": "2026-12-26T06:56:48.566Z",
+      "notes": "16 passed. Both 844 px layouts dock at 422 px. Tall and short scenarios, drag, fold, reverse, initial CSS and original articles passed after updating stale CSS loading, scoping the plot selector and measuring the wrapped caption stop."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-passage.browser.spec.ts tests/math-layout-editions.browser.spec.ts tests/math-layout-rotation.browser.spec.ts tests/math-layout-captions.browser.spec.ts",
+      "status": "passed",
+      "scope": "midpoint",
+      "checkedAt": "2026-12-26T06:57:31.563Z",
+      "notes": "42 passed on the final Chromium run including the rebuilt static edition, linked examples and the earlier variants."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "midpoint",
+      "checkedAt": "2026-12-26T06:57:32.368Z",
+      "notes": "Valid workspace including task records."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Midpoint reader is ready for judgment of spacing, bar contact and stage simplicity."
+  },
+  "expectedLearning": [
+    "Can the smaller staged graph keep attention at the rail?"
+  ],
+  "allowedWork": [
+    "Midpoint reader, shared manuscript and math labels and scoped checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "criteria": [
+    {
+      "id": "midpoint",
+      "weight": "high"
+    },
+    {
+      "id": "legibility",
+      "weight": "high"
+    }
+  ]
+}

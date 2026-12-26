@@ -1,7 +1,7 @@
 import {LayoutGap} from "../layout-values.ts";
 import {smooth} from "../passage/corridor.ts";
 
-type Subject="point"|"coordinates"|"complex"|"column"|"output";
+type Subject="point"|"angle"|"complex"|"column"|"output";
 type Cue<K extends string>={id:string;kind:K;text:string;
   focus:readonly [Subject]|readonly [Subject,Subject]};
 type Score=readonly [Cue<"introduce">,Cue<"explain">,Cue<"transform">,Cue<"compare">];
@@ -9,18 +9,25 @@ type Score=readonly [Cue<"introduce">,Cue<"explain">,Cue<"transform">,Cue<"compa
 export const lessons=[
   {id:"circle",title:"A quarter turn",matrix:false,cues:[
     {id:"one",kind:"introduce",focus:["point"],text:"Start at 1 on the real axis."},
-    {id:"height",kind:"explain",focus:["coordinates","complex"],text:"Read the point (<i>x</i>, <i>y</i>) as <i>x</i> + <i>iy</i>. Its height gives the imaginary part."},
-    {id:"rotate",kind:"transform",focus:["point","coordinates"],text:"Turn toward <i>i</i>. Watch <i>x</i> shrink as <i>y</i> grows."},
-    {id:"arrive",kind:"compare",focus:["point","complex"],text:"At 90°, the point is (0, 1). That’s <i>i</i>."}
+    {id:"height",kind:"explain",focus:["point"],text:"The top of the circle represents <i>i</i>."},
+    {id:"rotate",kind:"transform",focus:["point","angle"],text:"Turn a quarter circle counterclockwise."},
+    {id:"arrive",kind:"compare",focus:["point","complex"],text:"At 90°, the point lands on <i>i</i>."}
   ]},
   {id:"matrix",title:"Rotation matrix",matrix:true,cues:[
-    {id:"input",kind:"introduce",focus:["point","column"],text:"Start at (1, 0) again. This time, read the turn from the matrix."},
-    {id:"select",kind:"explain",focus:["column","output"],text:"The 1 selects the first column. The 0 drops the second."},
-    {id:"follow",kind:"transform",focus:["point","output"],text:"Turn the point. Its coordinates are the two entries on the right."},
+    {id:"input",kind:"introduce",focus:["point"],text:"Start again at (1, 0)."},
+    {id:"select",kind:"explain",focus:["column","output"],text:"Multiplying by (1, 0) selects the first column."},
+    {id:"follow",kind:"transform",focus:["point","output"],text:"Turn again. Read the point’s coordinates on the right."},
     {id:"match",kind:"compare",focus:["column","output"],text:"At 90°, cosine is 0 and sine is 1. The first column gives (0, 1)."}
   ]}
 ] as const satisfies readonly {id:string;title:string;matrix:boolean;cues:Score}[];
 export type Lesson=typeof lessons[number];
+
+// The arrow is measured at the first line's center. Reserve the tallest
+// composition once so adding the matrix cannot move the reading position.
+export function station(height:number,above:number,em:number){
+  const anchor=Math.max(height/2,above+em);
+  return height-anchor>=6*em?anchor:undefined;
+}
 
 // The scroll budget lives outside the text. During the turn every extra
 // pixel advances the angle and leaves the entire sheet in the same place.
@@ -43,8 +50,9 @@ export function clock(top:number,starts:readonly number[],em:number,height:numbe
     const travel=scroll-origin-shift;
     const pin=Math.max(0,Math.min(last,travel));
     const index=travel>=last-em*.85?3:travel>=turn-em*.85?2:travel>=explain-em*.85?1:0;
+    const matrix=smooth(travel/explain);
     const reveal=smooth(1-Math.max(0,start-scroll,scroll-end)/(1.25*em));
-    return {pin,shift,index,reveal,progress:held/duration,inside:scroll>=start&&scroll<=end};
+    return {pin,shift,index,reveal,matrix,progress:held/duration,inside:scroll>=start&&scroll<=end};
   };
   return {at,origin,start,end,added,last,duration,stops:[origin,origin+explain+softness/2,start,origin+last+added],
     seek:(p:number)=>start+p*duration};

@@ -34,19 +34,34 @@ test("caption layout studio docks both turns without spacing out upcoming text",
     await shot("open");
     expect(errors).toEqual([]);
     await expect(page.locator(".block[data-live]")).toHaveCount(2);
-    await expect(page.locator(".captions p").first()).toHaveCSS("line-height","35px");
+    await expect(page.locator(".captions p").first()).toHaveCSS("line-height","37px");
+    await expect(page.locator(".captions p").first()).toHaveCSS("letter-spacing","0.8px");
+    await expect(page.locator(".illustration table")).toHaveCount(0);
+    await expect(page.locator(".reference .inline-math svg path")).toHaveCount(2);
+    await expect(page.locator("#matrix .formula")).toHaveCSS("opacity","0");
     for(const id of ["circle","matrix"]){
       const root=page.locator("#"+id);
       const angle=root.locator("input");
       const captions=root.locator(".captions p");
-      const before=await captions.nth(1).boundingBox();
+      const before=await captions.first().boundingBox();
+      const next=await captions.nth(1).boundingBox();
+      expect(next!.y-before!.y-before!.height).toBeCloseTo(24,0);
+      const dormant=await root.locator(".track").boundingBox();
       const turn=await captions.nth(2).boundingBox();
-      expect(turn!.y-before!.y-before!.height).toBeCloseTo(12.8,0);
+      expect(dormant!.y).toBeGreaterThan(next!.y+next!.height);
+      expect(dormant!.y+dormant!.height).toBeLessThanOrEqual(turn!.y);
+      const opacity=()=>root.locator(".track").evaluate(el=>Number(getComputedStyle(el,"::before").opacity));
+      expect(await opacity()).toBeGreaterThan(0);
+      expect(await opacity()).toBeLessThan(.5);
       await page.getByRole("link",{name:(id==="circle"?"A quarter turn":"Rotation matrix")+" at 45°"}).click();
       await settle(page);
       await shot(id);
       await expect(angle).toHaveValue("45");
       await expect(root.locator(".track")).toHaveAttribute("data-ready","");
+      const bar=(await root.locator(".track").boundingBox())!;
+      expect(Math.abs(bar.y+bar.height/2-422)).toBeLessThan(1);
+      expect(Math.abs((await root.locator(".pointer").boundingBox())!.y-422)).toBeLessThan(1);
+      expect(await opacity()).toBe(1);
       await expect(captions.nth(2)).toHaveAttribute("aria-current","step");
       await expect(page.locator(".captions [aria-current]")).toHaveCount(1);
       await expect(page.locator('.block[data-focus=""]')).toHaveCount(1);
@@ -64,7 +79,9 @@ test("caption layout studio docks both turns without spacing out upcoming text",
       await same();
       await angle.press("End");
       await expect(angle).toHaveValue("90");
-      await page.evaluate(()=>scrollBy(0,95));
+      // A wrapped turn takes more travel before the result reaches the arrow.
+      const result=(await captions.last().boundingBox())!;
+      await page.evaluate(dy=>scrollBy(0,dy),result.y+18.5-422);
       await settle(page);
       await shot(id+"-result");
       await expect(captions.last()).toHaveAttribute("aria-current","step");
@@ -76,6 +93,32 @@ test("caption layout studio docks both turns without spacing out upcoming text",
   expect(errors).toEqual([]);
 });
 
+test("caption layout studio keeps the arrow still from first line to bar and makes room on short screens",async({page},info)=>{
+  await page.setViewportSize({width:1140,height:1280});
+  await page.goto(url+"#circle-one");
+  await settle(page);
+  const arrow=async(id:string)=>(await page.locator("#"+id+" .pointer").boundingBox())!.y;
+  expect(Math.abs(await arrow("circle")-640)).toBeLessThan(1);
+  await page.evaluate(()=>scrollBy(0,40));
+  await settle(page);
+  expect(Math.abs(await arrow("circle")-640)).toBeLessThan(1);
+  await expect(page.locator("#circle-angle")).toHaveValue("0");
+  await page.setViewportSize({width:375,height:600});
+  await page.goto(url+"?angle=45#matrix-follow");
+  await settle(page);
+  const y=await arrow("matrix");
+  expect(y).toBeGreaterThan(300);
+  expect(y).toBeLessThanOrEqual(480);
+  expect((await page.locator("#matrix header").boundingBox())!.y).toBeGreaterThanOrEqual(19);
+  await page.screenshot({path:info.outputPath("compact.png")});
+  await expect(page.locator("#matrix-angle")).toHaveValue("45");
+  await page.locator("#matrix-angle").press("Home");
+  await page.evaluate(()=>scrollBy(0,-35));
+  await settle(page);
+  expect(Math.abs(await arrow("matrix")-y)).toBeLessThan(1);
+  expect((await page.locator("#matrix .track").boundingBox())!.y).toBeGreaterThan(y);
+});
+
 test("caption layout studio preserves a direct selection across folding, links, reverse and reflow",async({page},info)=>{
   await page.setViewportSize({width:375,height:812});
   await page.goto(url+"?angle=37.2&form=numbers#matrix-follow");
@@ -83,7 +126,7 @@ test("caption layout studio preserves a direct selection across folding, links, 
   const second=page.locator("#matrix"),slider=second.locator("input"),fold=second.locator(".fold");
   await expect(slider).toHaveValue("37.2");
   await expect(second.locator("#matrix-numbers")).toBeVisible();
-  const owner=await second.locator(".plot svg").elementHandle();
+  const owner=await second.locator(".plot > svg").elementHandle();
   const box=(await slider.boundingBox())!;
   await page.mouse.move(box.x+box.width*.4,box.y+box.height/2);
   await page.mouse.down();
@@ -120,7 +163,8 @@ test("caption layout studio preserves a direct selection across folding, links, 
   await page.locator("#matrix-select").click();
   await settle(page);
   await expect(second).toHaveAttribute("data-focus","column output");
-  expect(Math.abs((await second.locator("header").boundingBox())!.y)).toBeLessThan(1.1);
+  expect(Math.abs((await second.locator(".pointer").boundingBox())!.y-425)).toBeLessThan(1.1);
+  expect((await second.locator("header").boundingBox())!.y).toBeGreaterThan(0);
   await page.screenshot({path:info.outputPath("matrix-column.png")});
   await page.goto("about:blank");
   await page.goto(saved!);

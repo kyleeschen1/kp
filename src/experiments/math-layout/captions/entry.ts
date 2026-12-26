@@ -1,14 +1,15 @@
-import {clock,lessons,type Lesson} from "./score.ts";
+import {clock,station,lessons,type Lesson} from "./score.ts";
 import {coordinates,turn} from "../rotation/model.ts";
 import {circleInk,numberInk} from "../rotation/ink.ts";
 import {scrollMotion,hybridResponse} from "../passage/compact-scroll.ts";
 import {span} from "../passage/corridor.ts";
 
 const article=document.querySelector("main")!;
+const viewport=article.querySelector<HTMLElement>(".viewport")!;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const print=matchMedia("print");
 const response=hybridResponse("55","adaptive");
-let shift=0,frame=0;
+let shift=0,frame=0,lead=0;
 function schedule(){
   if(!frame)frame=requestAnimationFrame(project);
 }
@@ -30,8 +31,8 @@ function mount(lesson:Lesson){
   const illustration=root.querySelector<HTMLElement>(".illustration")!;
   const captions=root.querySelector<HTMLElement>(".captions")!;
   const lines=Array.from(captions.querySelectorAll("p"));
-  const draw=circleInk(root.querySelector<SVGSVGElement>(".plot svg")!);
-  const fields=(["degrees","x","y","z"] as const).map(k=>({k,node:document.getElementById(lesson.id+"-"+k)!}));
+  const draw=circleInk(root.querySelector<SVGSVGElement>(".plot > svg")!,28);
+  const degrees=root.querySelector<HTMLElement>(".degrees")!;
   const form=root.querySelector<HTMLButtonElement>(".form");
   const symbols=root.querySelector<HTMLElement>('[id$="-symbols"]');
   const numbers=root.querySelector<HTMLElement>('[id$="-numbers"]');
@@ -64,7 +65,7 @@ function mount(lesson:Lesson){
     const state=turn(p*90),text=coordinates(state);
     draw(state,text);
     if(numeric)paintNumbers?.(state);
-    for(const {k,node} of fields)if(node.textContent!==text[k])node.textContent=text[k];
+    if(degrees.textContent!==text.degrees)degrees.textContent=text.degrees;
     if(map){
       root.dataset["focus"]=active?cue.focus.join(" "):"";
       root.dataset["cue"]=cue.id;
@@ -76,7 +77,7 @@ function mount(lesson:Lesson){
     slider.value=String(state.degrees);
     slider.setAttribute("aria-valuetext",text.degrees);
     root.style.setProperty("--progress",String(p));
-    track.toggleAttribute("data-landed",p===1);
+    root.toggleAttribute("data-landed",p===1);
     link.href=address(index,p);
   }
   function setForm(show:boolean){
@@ -95,17 +96,41 @@ function mount(lesson:Lesson){
     motion.reset();
     exactPixel=undefined;
     map=undefined;
-    const top=root.getBoundingClientRect().top+scrollY-shift;
+    const rect=root.getBoundingClientRect();
+    const top=rect.top+scrollY-shift;
     origin=top+prior;
-    const frameHeight=head.offsetHeight;
-    if(!illustration.hidden&&!print.matches&&!reduce.matches&&height>frameHeight+6*em){
-      const first=captions.getBoundingClientRect().top;
-      const starts=lines.map(line=>line.getBoundingClientRect().top-first);
-      map=geometry(top,starts,em,height,prior);
+    if(!illustration.hidden&&!print.matches&&!reduce.matches){
+      const half=parseFloat(getComputedStyle(captions).lineHeight)/2;
+      const first=lines[0]!.getBoundingClientRect().top+half;
+      const above=first-rect.top;
+      const anchor=station(height,above,em);
+      if(anchor!==undefined){
+        // The horizontal bar owns the transform stop. Measure its center
+        // separately from the first line of the accompanying sentence.
+        const starts=lines.map((line,i)=>{
+          const rect=(i===2?track:line).getBoundingClientRect();
+          return rect.top+(i===2?rect.height/2:half)-first;
+        });
+        // A tall screen can already show the first arrow above its station
+        // at scroll zero. Reserve just that deficit before the introduction.
+        const extra=lesson===lessons[0]?Math.max(0,anchor-(top+above-lead)):lead;
+        if(extra!==lead){
+          article.style.setProperty("--lead",extra+"px");
+          origin+=extra-lead;
+          lead=extra;
+        }
+        map=geometry(origin-prior+above-anchor,starts,em,height,prior);
+      }
     }
     root.toggleAttribute("data-live",!!map);
     if(!map){
-      head.style.removeProperty("--pin");
+      if(lesson===lessons[0]&&lead){
+        article.style.removeProperty("--lead");
+        origin-=lead;
+        lead=0;
+      }
+      root.style.removeProperty("--pin");
+      root.style.removeProperty("--matrix");
       delete root.dataset["focus"];
       delete root.dataset["cue"];
       reveal(1);
@@ -120,7 +145,8 @@ function mount(lesson:Lesson){
       paint(current,p);
     }
     const at=map.at(y);
-    head.style.setProperty("--pin",at.pin+"px");
+    root.style.setProperty("--pin",at.pin+"px");
+    if(form)root.style.setProperty("--matrix",String(at.matrix));
     reveal(at.reveal);
     if(y===exactPixel)return at.shift;
     exactPixel=undefined;
@@ -157,10 +183,10 @@ function mount(lesson:Lesson){
   fold.onclick=()=>{
     const before=head.getBoundingClientRect().top;
     const closed=!illustration.hidden;
-    if(closed)saved={index:current,p};
+    if(closed)saved=map&&scrollY>=map.origin-1&&scrollY<=map.stops[3]!+1?{index:current,p}:undefined;
     setFold(closed);
     layout(false);
-    if(!closed&&saved&&map&&before<1)seek(saved.index,saved.p);
+    if(!closed&&saved&&map)seek(saved.index,saved.p);
     else{
       // A title can be midway down its block when collapsed. Keep it
       // under the pointer even after the scroll interval disappears.
@@ -227,7 +253,8 @@ function layout(preserve=true){
   const restore=preserve?blocks.map(b=>b.restore()).find(Boolean):undefined;
   const em=parseFloat(getComputedStyle(article).fontSize);
   let extra=0;
-  for(const block of blocks)extra+=block.measure(extra,em,innerHeight);
+  const height=viewport.offsetHeight||innerHeight;
+  for(const block of blocks)extra+=block.measure(extra,em,height);
   document.body.style.setProperty("--extra",extra+"px");
   if(restore)restore();
   else project(performance.now());
@@ -258,6 +285,7 @@ addEventListener("hashchange",route);
 reduce.addEventListener("change",()=>layout());
 print.addEventListener("change",()=>layout());
 const observer=new ResizeObserver(()=>layout());
+observer.observe(viewport);
 observer.observe(article);
 for(const block of blocks)observer.observe(block.root);
 layout();
