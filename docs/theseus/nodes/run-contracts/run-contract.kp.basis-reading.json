@@ -1,0 +1,48 @@
+{
+  "id": "run-contract.kp.basis-reading",
+  "kind": "run-contract",
+  "title": "Loop 4.2 • Changing your coordinates",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.basis-reading.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md",
+      "summary": "Approved basis article"
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'basis layout studio'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Basis article, scoped host and checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "goal": "Separate coordinate change from vector movement",
+  "target": "task.kp.basis-reading",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One checked article trial",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Human visual review or blocker or pause"
+  ],
+  "slices": [
+    {
+      "id": "reading",
+      "title": "Compare two bases on one stage",
+      "summary": "HUMAN_CHECKPOINT. Changing your coordinates on 8217.",
+      "status": "complete"
+    }
+  ]
+}

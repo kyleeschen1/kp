@@ -1009,3 +1009,41 @@ final turn uses the caption rail’s duration and native sticky positioning.
 Reduced motion shows the completed wave immediately. Without scripts,
 the opening figure, equations and five sections remain readable.
 Phone checks used Chromium viewports. Broader reuse awaits visual review.
+
+## Loop 4.2 · Changing your coordinates
+
+Try one new article at `basis.html` on the shared math-layout host. Can a
+reader distinguish moving the frame from moving a vector? Keep the vector
+fixed at (2, 1). Read its two components, turn the reference directions,
+compare both frames on one stage or side by side, and link the inverse
+formula to the matrix columns. Use the typed rotation, KP Equation, SVG,
+the caption rail timing and the trig article as the reading reference.
+Try graphite, controlled focus and depth locally. Preserve existing
+readers, themes and renderer contracts. One reversible article commit
+includes host wiring, checks and notes. Check fixed endpoints, live
+coordinates, input and rewind, layout work, narrow and wide Chromium,
+scoped types, production build and task records. Reserve closeout within
+an interactive hour. Stop for visual review, pause or blocker. Any
+promotion needs visual acceptance and a second example separately.
+
+### Review the fixed vector
+
+Open [Changing your coordinates](http://127.0.0.1:8217/experiments/math-layout/basis.html).
+Follow the two steps to the arrowhead. At [Turn the axes](http://127.0.0.1:8217/experiments/math-layout/basis.html#rotate),
+drag the positive first axis or use the slider. At 90° the new coordinates
+are (1, −2). Reverse and watch the same path back. At [Compare](http://127.0.0.1:8217/experiments/math-layout/basis.html?tune#compare),
+switch columns mid-tilt and try side by side. Does the overlap convey
+two ways to reach one point? At [Why the inverse?](http://127.0.0.1:8217/experiments/math-layout/basis.html?tune#matrix)
+select a matrix column or a coordinate. The optional Drawing settings
+control glow, attenuation and tilt independently.
+
+The tilted grid uses an orthographic projection around the vector. Only
+the deliberate split view adds a second arrow. Entry, reversal, drag,
+interruptions and reduced motion were checked in Chromium with a separate
+script-free production check. Phone sizes are emulated. The shared-host
+40-step forward and reverse sample observed zero application rectangle,
+computed-style or offset-height reads and zero path, point or viewBox
+rewrites. Chromium still counted 40 layouts (5.64 ms total), 3.76 ms of
+script and a 17.5 ms 95th percentile frame interval. This is a local
+sample. Resizing and starting a drag still require geometry. No GPU or
+physical phone performance claim follows from the sample.

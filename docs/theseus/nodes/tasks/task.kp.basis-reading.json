@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.basis-reading",
+  "kind": "task",
+  "title": "Change the frame around a fixed vector",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Checked one local exemplar. Pending visual judgment of overlap versus split.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.trig-reading"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'basis layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T14:40:25.475Z",
+      "notes": "Scoped typecheck passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T14:40:26.273Z",
+      "notes": "283 passed including inverse, hinge, deterministic poses, shared attention references."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'basis layout studio'",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T14:40:26.801Z",
+      "notes": "4 passed on 8217 after fixing anchor placement and precise manual seek, sampling travel in the native scroll event and checking actual projected stroke span for a zero-height line. Measured 40 steps with no application geometry reads or path rewrites and 5.64 ms total browser layout."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-trig.browser.spec.ts tests/math-layout-basis.browser.spec.ts",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T14:40:27.327Z",
+      "notes": "Production build and 8 checks including the sibling reader and script-free preview passed."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T14:40:27.876Z",
+      "notes": "Task graph valid."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Inspect the fixed arrow through a change of basis."
+  },
+  "expectedLearning": [
+    "Can a reader track a fixed vector through a change of basis?"
+  ],
+  "allowedWork": [
+    "Basis article, scoped host and checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "criteria": [
+    {
+      "id": "geometry",
+      "weight": "high"
+    },
+    {
+      "id": "legibility",
+      "weight": "high"
+    }
+  ]
+}
