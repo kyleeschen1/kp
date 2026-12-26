@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.ink-surface",
+  "kind": "task",
+  "title": "Compare two graphite fields with identical drawings",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Checked the isolated materials sheet. Visual judgment before choosing a default.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.height-slope"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'materials layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T15:55:32.275Z",
+      "notes": "Passed scoped typecheck."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T15:55:33.078Z",
+      "notes": "289 tests passed including partition, selection, and saddle section."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'materials layout studio'",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T15:55:33.645Z",
+      "notes": "Three Chromium checks passed including actual RGB samples and reference passage proportions. Fixed duplicated inline readings by restoring the reading scaffold and repaired the initial 320px overflow by fitting the control groups."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-parabola.browser.spec.ts tests/math-layout-materials.browser.spec.ts",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T15:55:34.194Z",
+      "notes": "Production build and six Chromium checks passed including static diagrams and original calibration."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T15:55:34.730Z",
+      "notes": "Valid task graph."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Compare the same three drawings on charcoal and graphite."
+  },
+  "expectedLearning": [
+    "Which background and focus cues keep each drawing clear?"
+  ],
+  "allowedWork": [
+    "Materials sheet, scoped host and checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "criteria": [
+    {
+      "id": "geometry",
+      "weight": "high"
+    },
+    {
+      "id": "legibility",
+      "weight": "high"
+    }
+  ]
+}

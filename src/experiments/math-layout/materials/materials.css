@@ -1,0 +1,127 @@
+@import "../parabola/graph.css" layer(calibration);
+@import "../passage/manuscript-base.css";
+
+@font-face {font-family:"STIX Two";src:url("../../../assets/fonts/passage/STIXTwoText-Regular.otf") format("opentype");font-display:swap}
+body {display:block;place-items:normal;font:18px/1.5 "LM Roman",serif;letter-spacing:.016em}
+header {width:100%;position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid #414244}
+.bar,form,form div,label,.rubric,.spatial p {display:flex;align-items:center}
+.bar,form {justify-content:space-between}
+.bar {max-width:1470px;margin:auto;padding:.9em 1.25em;gap:2em}
+h1 {margin:0;font-size:1.34em;font-weight:400;white-space:nowrap;letter-spacing:.012em}
+form {gap:2em;font-size:.97em}
+form div {gap:1.05em}
+label {position:relative;cursor:pointer;text-transform:capitalize;color:#aba9a3}
+label span {padding:.18em 0}
+label:hover {color:var(--ink)}
+label input {position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+input:checked+span {color:var(--ink)}
+input:focus-visible+span {outline:1px solid var(--ochre);outline-offset:3px}
+input[type=radio]:checked+span {box-shadow:inset 0 -1px var(--ochre)}
+.effects span::before {content:"";display:inline-block;width:.53em;height:.53em;margin-right:.36em;border:1px solid var(--axis);border-radius:50%}
+.effects :checked+span::before {background:var(--ochre);border-color:var(--ochre)}
+
+main {width:100%;min-width:0;aspect-ratio:auto}
+section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));scroll-margin-top:5em}
+.sample {background:var(--ground);container-type:inline-size;overflow:hidden}
+.leaf {max-width:746px;margin:auto}
+.rubric {justify-content:space-between;color:#aaa8a0;font-size:.87em;letter-spacing:.035em;
+  border-top:1px solid #393b3c;padding:1em 0 0;margin:0 1.3em}
+#rectangle .rubric {border:none}
+.rubric span:first-child {color:var(--ink)}
+[data-field=charcoal] [data-ground=b],[data-field=graphite] [data-ground=a] {display:none}
+:is([data-field=charcoal],[data-field=graphite]) section {grid-template-columns:1fr}
+.passage {display:grid;grid-template-columns:43.66% 56.34%;margin-block:.82em 1.05em}
+.prose {font-family:"STIX Two",serif;font-size:min(2.8cqw,20.9px);line-height:1.475;letter-spacing:0;padding:1.18em .32em 0 .36em;border-right:1px solid #343638}
+.prose p {margin:0}
+.prose p:first-child {color:#6a6966;margin-bottom:.87em}
+.prose svg,.drawing svg {overflow:visible}
+.prose path,.area path,.spatial p path {stroke:currentColor;stroke-width:.53px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.drawing {display:block;align-self:center;width:100%}
+.area {aspect-ratio:764/714}
+.area rect {fill:var(--wash);stroke:currentColor;stroke-width:2.1}
+/* The old area is a trace of the paper, two levels above it. */
+.base {--wash:color-mix(in srgb,var(--ground) 99.1%,white);color:#9d9b94}
+.base rect {stroke:#5c5c59}
+.base g:first-of-type {color:#5c5c59}
+.strip-v {color:var(--sage);--wash:var(--sage-wash)}
+.strip-u {color:var(--steel);--wash:var(--steel-wash)}
+.corner {color:var(--trial-ink,var(--clay));--wash:var(--trial-wash,var(--clay-wash))}
+.graph {--focus:var(--trial-ink,var(--ochre))}
+.inks {list-style:none;display:flex;justify-content:space-between;margin:1.12em 1.14em;padding:0;gap:.38em}
+.inks li {flex:1;min-width:0;color:var(--pigment);text-align:center;text-transform:capitalize;font-size:clamp(14px,2.55cqw,18px);letter-spacing:0}
+button {color:inherit;background:none;border:0;padding:0;font:inherit;text-transform:inherit}
+button:enabled {cursor:pointer}
+button:focus-visible {outline:1px solid var(--ochre);outline-offset:3px}
+.inks button {display:block;width:100%}
+.inks button:is(:enabled:hover,[aria-pressed=true]) .band {box-shadow:inset 0 0 0 1px currentColor}
+.inks button[aria-pressed=true] span:nth-child(2) {text-decoration:underline;text-underline-offset:.17em}
+.try {display:flex;justify-content:space-between;margin:0 1.3em 1.3em;color:#aaa8a0;gap:.8em;font-size:.88em}
+.try button {color:var(--ink);white-space:nowrap}
+.try button:disabled {color:var(--axis)}
+.band {display:block;height:1.75em;margin-bottom:.42em;background:var(--wash);border-top:2px solid}
+small {display:block;font:400 .66em/1.5 system-ui,sans-serif;letter-spacing:.025em;color:#aaa8a0}
+.graph {height:auto;aspect-ratio:709/350;margin:.8em auto 1.35em}
+.spatial {padding:1.4em 0 2em}
+.saddle {width:78%;margin:auto}
+.mesh {fill:var(--mauve-wash);stroke:var(--mauve);stroke-opacity:.54;stroke-width:.75}
+.cut {stroke:currentColor;stroke-width:2;fill:none}
+.spatial p {margin:1.2em 0 0;justify-content:center;gap:1.6em;font-size:1.2em}
+
+/* Focus the added corner, the measured point and the section.
+   Keep each construction registered when inspecting the plane in depth. */
+:is(.context,.subject,.graph :is(.lines,.measure,.notation>g,circle)) {
+  transition:opacity .22s ease,filter .22s ease;
+}
+[data-state=focus] :is(.context,.graph .lines,.graph .measure,.graph .notation>g:not(.point)) {opacity:.44}
+[data-state=recede] :is(.subject,.graph .point,.graph circle) {opacity:.44}
+[data-state=focus] .cut {stroke-width:2.65}
+[data-state=focus] .corner rect {stroke-width:3.2}
+[data-state=focus] .graph circle {stroke:var(--focus);stroke-width:3px}
+[data-glow] {--glow:drop-shadow(0 0 3px color-mix(in srgb,currentColor 58%,transparent))}
+[data-shadow] {--shade:drop-shadow(1px 5px 4px rgb(0 0 0 / .85))}
+.cut,.graph circle,.spatial p>.inline-math:last-child {color:var(--trial-ink,var(--ochre))}
+:is(.subject,.graph .point,.graph circle) {filter:var(--shade,opacity(1)) var(--glow,opacity(1))}
+:is(.drawing,.graph) {transition:transform .32s ease}
+[data-perspective] :is(.drawing,.graph) {transform:perspective(950px) translateZ(-60px) rotateY(14deg) rotateX(5deg)}
+
+@container(max-width:559px) {
+  .passage {display:flex;flex-direction:column}
+  .prose {font-size:1.04em;padding:.55em 1.1em;border-right:none}
+  .area {max-width:370px;margin-block:-1.5em -1.45em}
+  .inks {flex-wrap:wrap;justify-content:center;row-gap:.75em}
+  .inks li {flex:0 1 23%;font-size:15px}
+  .try {font-size:.79em}
+  .graph {aspect-ratio:468/350}
+  .horizontal {transform:translate(555px,197px)}
+  .point {font-size:19px}
+  .measure {font-size:16px}
+  .saddle {width:94%}
+  .rubric {font-size:.82em}
+}
+@media(max-width:1119px){
+  section {grid-template-columns:1fr}
+  .bar {flex-direction:column;gap:.36em;padding:.55em 1em}
+  form {font-size:.95em}
+  h1 {font-size:1.22em}
+  .rubric {border-top:0}
+  section {scroll-margin-top:7em}
+}
+@media(max-width:828px){
+  form {display:grid;grid-template-columns:auto auto;gap:.3em 1.25em;font-size:clamp(14px,3.5vw,17px)}
+  .effects {grid-row:2;grid-column:1/3;justify-content:center}
+  form div {gap:.8em}
+  .bar {gap:.2em;padding-inline:.35em}
+  section {scroll-margin-top:8em}
+}
+@media(max-width:375px){.bar {padding-inline:.3em} form {gap:.15em 1em} form div {gap:.48em}}
+@media(prefers-reduced-motion:reduce){
+  * {transition:none!important}
+  [data-perspective] :is(.drawing,.graph) {transform:none}
+}
+@media(forced-colors:active){
+  .area rect,.mesh {fill:Canvas;stroke:CanvasText}
+  .inks button[aria-pressed=true] {outline:1px solid Highlight}
+  .cut,.corner rect {stroke:Highlight}
+  input:checked+span {text-decoration:underline}
+  .sample * {opacity:1!important;filter:none!important}
+}

@@ -33,7 +33,8 @@ function graph(){
   return {origin,mark,curve,left,top,right:left+width,bottom:top+height,point};
 }
 
-export function parabolaPage(){
+// Each inline copy needs its own clipping window and accessible title.
+export function parabolaPage(prefix:""|"a-"|"b-"=""){
   const {origin:o,mark,curve,left,top,right,bottom,point}=graph();
   let grid="",ticks="",labels="";
   for(let i=-6;i<=6;i++){
@@ -52,11 +53,11 @@ export function parabolaPage(){
     labels+=`<text x="${o.x-18.5}" y="${y+4.8}">${i}</text>`;
   }
   const pair=row("("+input+",",{space:"thin"},String(f(input))+")");
-  const drawing=`<svg class="graph" viewBox="0 0 709 350" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="title description">
-    <title id="title">A point on a parabola</title>
-    <desc id="description">The graph of f of x equals x squared divided by two. At x = ${input}, the height is ${f(input)}. The vertex is at the origin.</desc>
-    <defs><clipPath id="window"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}"/></clipPath></defs>
-    <g class="lines" clip-path="url(#window)">
+  const drawing=`<svg class="graph" viewBox="0 0 709 350" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="${prefix}title ${prefix}description">
+    <title id="${prefix}title">A point on a parabola</title>
+    <desc id="${prefix}description">The graph of f of x equals x squared divided by two. At x = ${input}, the height is ${f(input)}. The vertex is at the origin.</desc>
+    <defs><clipPath id="${prefix}window"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}"/></clipPath></defs>
+    <g class="lines" clip-path="url(#${prefix}window)">
       <path class="grid" d="${grid}"/>
       <path class="axes" d="M${left} ${o.y}H${right}M${o.x} ${top}V${bottom}${ticks}"/>
       <path class="guide" d="M${o.x} ${mark.y}H${mark.x}M${mark.x} ${o.y}V${mark.y}"/>

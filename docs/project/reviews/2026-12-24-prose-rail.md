@@ -1119,3 +1119,47 @@ rules and table at 2. Interaction and address restoration require
 JavaScript. The browser checks cover Chromium at desktop and phone
 widths. Recheck the shared host with
 `npm run visual:math-layout:shared -- --grep 'height slope layout studio'`.
+
+## Loop 4.5 · Ink and surface
+
+The snapshot has a darker field than the approved parabola. Compare
+both on one sheet at `materials.html` on the shared math-layout host.
+Keep the same ink, geometry and reading order in each pair. Use the
+supplied rectangle and measured sRGB colors, the calibrated Graph2D
+parabola, KP Equation and a projected Graph3D saddle. Show seven pigment
+families and let the reader compare rest, focus and recession before
+adding glow, cast shadow and perspective independently.
+
+This single experiment, host wiring, checks and review notes are one
+reversible unit. Preserve existing lessons and palettes. Check the
+geometry and palette, direct links and return, visible paint in Chromium
+at desktop and phone widths, static production output, scoped types
+and task records. Reserve verification and closeout within an interactive
+hour. Stop for human visual judgment, pause or blocker. A wider change
+requires acceptance and a distinct second caller.
+
+### Review ink and surface
+
+Open [both backgrounds](http://127.0.0.1:8217/experiments/math-layout/materials.html)
+at 100% zoom. At a 1356 CSS pixel viewport, the left passage reproduces
+the supplied two-column composition at half the PNG dimensions. The
+prose uses STIX Two Text and the notation uses KP Equation. Letterforms
+and stroke edges differ slightly. The two grounds are #191A1C and
+#242526. The three added areas use fixed sRGB washes derived from the
+Display P3 capture. The old area stays just above its own ground.
+The other four washes, rose and mauve inks are provisional.
+
+Start in Rest. Check how easily the new strips separate from the
+original area. Choose Focus or Recede and follow the corner, the
+point on the parabola and the section at y = 1. Select a swatch to
+try the same ink on all three. Reset ink restores the original
+assignments. On narrow screens switch directly between Charcoal
+and Graphite to avoid scrolling through pairs.
+
+Try [the section with glow](http://127.0.0.1:8217/experiments/math-layout/materials.html?state=focus&glow=1#surface)
+and switch glow off. Judge shadow and perspective separately. The
+saddle is a fixed SVG projection using the notebook's 3D model.
+Perspective tilts the drawing as a whole and is suppressed with
+reduced motion. This sheet leaves the shared theme unchanged.
+
+Recheck with `npm run visual:math-layout:shared -- --grep 'materials layout studio'`.
