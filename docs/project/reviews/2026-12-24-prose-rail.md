@@ -867,3 +867,41 @@ move ahead of the ink. The scroll event now compensates for the page
 movement immediately. Hybrid settles the remaining travel on a shared
 clock. The regression samples the bar and angle across release and reverse.
 The physical feel of scrolling remains a human judgment.
+
+## Loop 3.8 · Cartesian studies
+
+The rotation still lacks the presence and consistency of a printed
+coordinate plane. Give the reader and author a single page on which to
+compare axes, major lines and subdivisions before revisiting choreography.
+Use the unit circle as the lead specimen, the composition notebook's
+Graph2D projection, the rotation model, SVG and KP Equation on the shared
+math-layout host at `cartesian.html`. Show the same settings across ten
+specimens, including the secant limit, a transformed grid and a jump.
+
+One reversible experiment with live controls for ink, geometry, type,
+palette and width. Preserve equal scales for geometric views, readable
+labels, static inspection, direct addresses and independent reader pages.
+Check the numeric geometry, scoped types, Chromium on phone and desktop,
+and the built sheet. Reserve time for review and backup within one
+interactive hour. Stop for visual judgment, pause or a real blocker.
+No rail edits, global standard, font production or renderer migration.
+After review, try an accepted treatment on a separate caller before reuse.
+
+### Review Cartesian studies
+
+Open [the comparison](http://127.0.0.1:8217/experiments/math-layout/cartesian.html)
+and scrub the angle. The three drawings use one pen width and the same
+coordinates. The distinction is the amount of reference ink. Look for
+the lightest grid that still helps you read a value. Compare the result
+on [a moving secant](http://127.0.0.1:8217/experiments/math-layout/cartesian.html?view=minor#secant)
+and [a changing basis on paper](http://127.0.0.1:8217/experiments/math-layout/cartesian.html?theme=Paper#transform).
+The blue lattice in the latter is the transformed object and stays in
+all three views.
+
+Use Tune to change the whole sheet and Copy link to preserve a choice.
+Widths are upper bounds within the available column. Choose a single
+treatment for a wider plot. Subdivisions closer than five CSS pixels
+are suppressed and labels thin out independently of the lines.
+The shared host and isolated Chromium checks cover narrow viewports,
+restored positions and play controls. The built default drawings remain
+readable without scripting. The ink settings are provisional.

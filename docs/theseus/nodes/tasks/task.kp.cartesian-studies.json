@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.cartesian-studies",
+  "kind": "task",
+  "title": "Compare three Cartesian treatments on ten specimens",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Gallery checked. Visual judgment before wider reuse.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.rotation-contact"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'cartesian layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "studies",
+      "checkedAt": "2026-12-26T07:37:23.147Z",
+      "notes": "Passed scoped typecheck."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "studies",
+      "checkedAt": "2026-12-26T07:37:23.939Z",
+      "notes": "273 passed including frame and tick bounds, reversible marks, tangent and jump endpoints, settings and invalid input."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'cartesian layout studio'",
+      "status": "passed",
+      "scope": "studies",
+      "checkedAt": "2026-12-26T07:37:24.462Z",
+      "notes": "2 passed after repairing the initial deep-link offset by awaiting type and responsive layout. Inspected desktop and narrow Chromium with the revised menus and heading alignment."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-cartesian.browser.spec.ts tests/math-layout-captions.browser.spec.ts",
+      "status": "passed",
+      "scope": "studies",
+      "checkedAt": "2026-12-26T07:37:24.988Z",
+      "notes": "Build and 11 checks passed including script-free gallery and existing caption reader."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "studies",
+      "checkedAt": "2026-12-26T07:37:25.512Z",
+      "notes": "Valid task graph."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Tune grid styles across ten specimens."
+  },
+  "expectedLearning": [
+    "Which treatment survives equal-axis and functional plots?"
+  ],
+  "allowedWork": [
+    "Cartesian studies, scoped host registration and checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "criteria": [
+    {
+      "id": "geometry",
+      "weight": "high"
+    },
+    {
+      "id": "legibility",
+      "weight": "high"
+    }
+  ]
+}

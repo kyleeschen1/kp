@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-manuscript="Midnight">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Cartesian studies · Kinetic Press</title>
+    <link rel="icon" href="data:,">
+    <link rel="preload" as="font" type="font/otf" href="/src/assets/fonts/lmroman10-regular.otf" crossorigin>
+    <style media="screen">/* kp:manuscripts */</style>
+    <script>
+      const params=new URLSearchParams(location.search),root=document.documentElement;
+      if(["Paper","Graphite"].includes(params.get("theme")))root.dataset.manuscript=params.get("theme");
+      for(const key of ["paper","ink"]){
+        const hex=params.get(key);
+        if(/^[a-f0-9]{6}$/i.test(hex))root.style.setProperty("--"+key,"#"+hex);
+      }
+    </script>
+    <link rel="stylesheet" href="/src/experiments/math-layout/cartesian/studies.css">
+  </head>
+  <body>
+    <div id="reading"><!-- kp:cartesian --></div>
+    <script type="module" src="/src/experiments/math-layout/cartesian/entry.ts"></script>
+  </body>
+</html>

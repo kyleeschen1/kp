@@ -8,6 +8,7 @@ import { compositionPage } from "./src/experiments/math-layout/passage/page.ts";
 import { manuscripts, settings } from "./src/experiments/math-layout/passage/tuning.ts";
 import { rotationPage } from "./src/experiments/math-layout/rotation/page.ts";
 import { captionPage } from "./src/experiments/math-layout/captions/page.ts";
+import { cartesianPage } from "./src/experiments/math-layout/cartesian/page.ts";
 import { signedExample } from "./src/experiments/math-layout/passage/source.ts";
 import { compileExchanges } from "./src/experiments/math-layout/studies/build-exchanges.ts";
 import { kpViteDevelopmentServer, kpViteProductionBuild, kpViteProjectRoot,
@@ -71,6 +72,9 @@ export default defineConfig({
   plugins: [kpViteScopedRootRedirectPlugin({ name: "math-layout", pathname }),preparedExample(),localMathJax(),{
     name:"kp-composition-article",
     transformIndexHtml: { order:"pre",handler(html){
+      if(html.includes("<!-- kp:cartesian -->"))return html
+        .replace("/* kp:manuscripts */",()=>manuscriptStyles)
+        .replace("<!-- kp:cartesian -->",cartesianPage);
       if(html.includes("<!-- kp:captions -->"))return html
         .replace("/* kp:manuscripts */",articleStyles)
         .replace("<!-- kp:captions -->",captionPage);
@@ -96,6 +100,7 @@ export default defineConfig({
       passage: resolve(root, "." + pathname + "passage.html"),
       rotation: resolve(root, "." + pathname + "rotation.html"),
       captions: resolve(root, "." + pathname + "captions.html"),
+      cartesian: resolve(root, "." + pathname + "cartesian.html"),
       signed: resolve(root, "." + pathname + "signed.html"),
       compiled: resolve(root, "." + pathname + "compiled.html"),
       prepared: resolve(root, "." + pathname + "prepared.html")
