@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The unit circle · Kinetic Press</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="font" type="font/otf" href="/src/assets/fonts/lmroman10-regular.otf" crossorigin>
+  <script>
+    const nameOfPlate=location.hash.slice(1);
+    document.documentElement.dataset.plate=["measure","wave","powers"].includes(nameOfPlate)?nameOfPlate:"shadows";
+  </script>
+  <link rel="stylesheet" href="/src/experiments/math-layout/circle/plates.css">
+</head>
+<body>
+  <div id="reading"><!-- kp:circle --></div>
+  <script type="module" src="/src/experiments/math-layout/circle/entry.ts"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.circle-illustrations",
+  "kind": "task",
+  "title": "Art direct four views of one unit circle",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Checked the isolated exemplar. Visual selection pending before any wider use.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.cartesian-ink"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'circle layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "circle",
+      "checkedAt": "2026-12-26T08:44:36.974Z",
+      "notes": "Passed scoped typecheck."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "circle",
+      "checkedAt": "2026-12-26T08:44:37.779Z",
+      "notes": "278 passed covering unit length, reflection, wrapping, both wave layouts, closure and successive steps."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'circle layout studio'",
+      "status": "passed",
+      "scope": "circle",
+      "checkedAt": "2026-12-26T08:44:38.328Z",
+      "notes": "3 passed. Repaired clipped 320 px layouts, narrow wave calibration and angle restoration on next and back navigation. Verified all four views at 1360, 390 and 320 px, pointer input, interruption, keyboard and reduced motion."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-cartesian.browser.spec.ts tests/math-layout-circle.browser.spec.ts",
+      "status": "passed",
+      "scope": "circle",
+      "checkedAt": "2026-12-26T08:44:38.879Z",
+      "notes": "Production build and 10 Chromium checks passed. All four illustrations remain visible without scripts and the Cartesian page stays intact."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "circle",
+      "checkedAt": "2026-12-26T08:44:39.404Z",
+      "notes": "Valid task graph."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Review four compositions in the separate unit circle gallery."
+  },
+  "expectedLearning": [
+    "Can distinct illustrations preserve a shared angle and a readable diagram?"
+  ],
+  "allowedWork": [
+    "Circle page, scoped host and checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "criteria": [
+    {
+      "id": "geometry",
+      "weight": "high"
+    },
+    {
+      "id": "legibility",
+      "weight": "high"
+    }
+  ]
+}

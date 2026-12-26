@@ -945,3 +945,38 @@ at e569f06a7. This trial adds a paired pen, tunes the surface, draws the
 section last and groups the SVG paths by role. The other checkout and
 the shared Three.js consumers are unchanged. Phone checks use Chromium
 viewports. Physical display weight and the preferred palette need review.
+
+## Loop 4.0 · Four views of the unit circle
+
+See whether a single mathematical object can support four memorable
+illustrations. Give the reader one full composition at a time in
+circle.html on the shared math-layout host. Explore projections, arc
+measure, waves and repeated rotations with distinct typography, ink,
+motion and interaction. Share the angle, existing rotation model,
+reader clock, local fonts, SVG and KP Equation. Preserve ordinary reading
+without scripts, direct links, keyboard access and reduced motion.
+
+One reversible gallery commit with scoped host registration. Keep other
+readers, shared renderer defaults and the Cartesian comparison unchanged.
+Verify the geometry and continuity, scoped types, production build,
+shared Chromium at phone and desktop width, and Theseus records. Reserve
+closeout within an interactive hour. Stop for visual judgment, pause or
+a genuine blocker. Review the compositions before any wider use.
+
+### Review the unit circle
+
+Open [Shadows](http://127.0.0.1:8217/experiments/math-layout/circle.html#shadows).
+Drag the point and reflect it. Which ruler reading stays the same?
+Follow the same angle into [Measure](http://127.0.0.1:8217/experiments/math-layout/circle.html#measure)
+and watch the tangent shrink as one radius winds around the rim.
+[Wave](http://127.0.0.1:8217/experiments/math-layout/circle.html#wave)
+pairs height with a trace. [Powers](http://127.0.0.1:8217/experiments/math-layout/circle.html#powers)
+uses repeated multiplication to build a five-pointed star. Try 137°
+and 144° to compare the two patterns.
+
+Judge the typography, visual hierarchy and the moment when each drawing
+explains the idea. The four subjects use a single angle, retained SVG
+paths, the rotation example extended by quarter turns, KP Equation and
+the reader timeline clock. An address preserves the angle and selected
+view. Temporary construction steps are local to playback. The designs
+are provisional. Phone checks used Chromium viewports.
