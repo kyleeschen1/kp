@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.trig-reading",
+  "kind": "task",
+  "title": "Read five ideas on a single unit circle",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Checked article trial. Visual judgment before wider reuse.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.circle-illustrations"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'trig layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T09:23:08.294Z",
+      "notes": "Passed scoped typecheck."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T09:23:09.146Z",
+      "notes": "280 passed including reversal and wave height."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'trig layout studio'",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T09:23:09.723Z",
+      "notes": "2 passed after correcting SVG pointer conversion and refreshing the Vite article module. Checked 320, 390 and 1240 CSS pixels."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-trig.browser.spec.ts tests/math-layout-captions.browser.spec.ts",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T09:23:10.311Z",
+      "notes": "11 passed with production build, adjacent caption readers and script-free reading."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "reading",
+      "checkedAt": "2026-12-26T09:23:10.890Z",
+      "notes": "Valid task graph."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Read the five ideas and inspect the single circle."
+  },
+  "expectedLearning": [
+    "Does an ordinary article carry a single circle through five ideas?"
+  ],
+  "allowedWork": [
+    "Trig article, scoped host and checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "criteria": [
+    {
+      "id": "geometry",
+      "weight": "high"
+    },
+    {
+      "id": "legibility",
+      "weight": "high"
+    }
+  ]
+}

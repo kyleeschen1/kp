@@ -980,3 +980,32 @@ paths, the rotation example extended by quarter turns, KP Equation and
 the reader timeline clock. An address preserves the angle and selected
 view. Temporary construction steps are local to playback. The designs
 are provisional. Phone checks used Chromium viewports.
+
+## Loop 4.1 · Intuitions in trigonometry
+
+Try one familiar reading column at `trig.html` on the shared math-layout
+host. Use the composition notebook as the reference for a quiet Cartesian
+drawing. Follow one point through angles, radians, coordinates, the unit
+circle identity and a sine wave. Keep the circle model, KP Equation and SVG.
+Check that the prose and diagram work together at phone and desktop widths,
+including dragging, reversing and jumping. Preserve existing readers and
+the four illustrations. One reversible article commit includes scoped
+host registration, tests and review notes. Reserve closeout within an
+interactive hour. Stop for visual review, pause or a genuine blocker.
+
+### Review the reading experience
+
+Open [Intuitions in trigonometry](http://127.0.0.1:8217/experiments/math-layout/trig.html).
+Drag the blue point to the top, or focus it and use the arrow keys.
+In [Coordinates](http://127.0.0.1:8217/experiments/math-layout/trig.html#coordinates),
+hover or tap each equation to isolate a leg. Reflect the point and check
+which coordinate changes. In [Wave](http://127.0.0.1:8217/experiments/math-layout/trig.html?theme=Graphite#wave),
+scroll forward and back. Look for the shared height at the peak and trough.
+Judge whether the diagram feels like part of the reading column and
+whether the smaller circle remains clear beside the trace.
+
+Paper is the default. Manual angles are local to the current pose. The
+final turn uses the caption rail’s duration and native sticky positioning.
+Reduced motion shows the completed wave immediately. Without scripts,
+the opening figure, equations and five sections remain readable.
+Phone checks used Chromium viewports. Broader reuse awaits visual review.

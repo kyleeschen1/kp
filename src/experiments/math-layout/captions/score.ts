@@ -25,8 +25,11 @@ export type Lesson=typeof lessons[number];
 // Tune the reading position here. Both blocks use one stable viewport.
 export const readingPosition=.56;
 
-// The arrow is measured at the first line's center. Reserve the tallest
-// composition once so adding the matrix cannot move the reading position.
+export function turnDuration(em:number,height:number){
+  return Math.max(12*em,Math.min(32*em,.55*height));
+}
+
+// Reserve the tallest composition so adding the matrix preserves the reading position.
 export function station(height:number,above:number,em:number){
   const anchor=Math.max(height*readingPosition,above+em);
   return height-anchor>=6*em?anchor:undefined;
@@ -41,7 +44,7 @@ export function clock(top:number,starts:readonly number[],em:number,height:numbe
       !(em>0&&height>0&&first<explain&&explain<turn&&turn<last&&Number.isFinite(top+prior+last+em+height)))
     throw new LayoutGap("captions","Measure four ordered captions in the open block.");
   const softness=Math.min(em*1.4,explain*.6,(turn-explain)*.6);
-  const duration=Math.max(12*em,Math.min(32*em,.55*height));
+  const duration=turnDuration(em,height);
   const origin=top+prior;
   const start=origin+turn+softness,end=start+duration;
   // Let the completed stroke sit briefly under the pointer before the

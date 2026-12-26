@@ -9,6 +9,7 @@ import { manuscripts, settings } from "./src/experiments/math-layout/passage/tun
 import { rotationPage } from "./src/experiments/math-layout/rotation/page.ts";
 import { captionPage } from "./src/experiments/math-layout/captions/page.ts";
 import { treatmentCss } from "./src/experiments/math-layout/cartesian/optics.ts";
+import { trigPage } from "./src/experiments/math-layout/trig/page.ts";
 import { circlePage } from "./src/experiments/math-layout/circle/page.ts";
 import { cartesianPage } from "./src/experiments/math-layout/cartesian/page.ts";
 import { signedExample } from "./src/experiments/math-layout/passage/source.ts";
@@ -73,7 +74,16 @@ function preparedExample():Plugin {
 export default defineConfig({
   plugins: [kpViteScopedRootRedirectPlugin({ name: "math-layout", pathname }),preparedExample(),localMathJax(),{
     name:"kp-composition-article",
-    transformIndexHtml: { order:"pre",handler(html){
+    transformIndexHtml: { order:"pre",async handler(html,context){
+      // Development must invalidate the SVG markup with its client bindings.
+      // The copy bundled with this config can outlive an edit to the figure.
+      if(html.includes("<!-- kp:trig -->")){
+        const render:typeof trigPage=context.server
+          ?(await context.server.ssrLoadModule("/src/experiments/math-layout/trig/page.ts"))["trigPage"]
+          :trigPage;
+        return html.replace("/* kp:manuscripts */",articleStyles)
+          .replace("<!-- kp:trig -->",render);
+      }
       if(html.includes("<!-- kp:circle -->"))return html.replace("<!-- kp:circle -->",circlePage);
       if(html.includes("<!-- kp:cartesian -->"))return html
         .replace("/* kp:manuscripts */",treatmentCss)
@@ -103,6 +113,7 @@ export default defineConfig({
       passage: resolve(root, "." + pathname + "passage.html"),
       rotation: resolve(root, "." + pathname + "rotation.html"),
       captions: resolve(root, "." + pathname + "captions.html"),
+      trig: resolve(root, "." + pathname + "trig.html"),
       circle: resolve(root, "." + pathname + "circle.html"),
       cartesian: resolve(root, "." + pathname + "cartesian.html"),
       signed: resolve(root, "." + pathname + "signed.html"),
