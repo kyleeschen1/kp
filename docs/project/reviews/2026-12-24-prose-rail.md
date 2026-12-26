@@ -824,3 +824,46 @@ matrix bar lower to clear the header. When fewer than six reading ems
 remain for text, or with reduced motion, the slider works independently
 of scrolling. These are Chromium checks. Physical mobile scrolling and
 the optical balance between stages still need judgment.
+
+## Loop 3.7 · Rotation and contact
+
+The previous trial still felt uneven in weight and timing. Compare the
+frozen 45° unit circle with the function composition notebook plot in
+`captions.html` on the shared math-layout host. Use the existing rotation
+model, SVG, KP Equation and the composition value graph. Try a single
+fine pen, blue vector, amber angle, lighter and wider dark typography,
+and one reading position slightly below center. Carry the Hybrid motion
+through contact and release so the caption holds through the whole turn.
+
+One reversible interactive slice. Keep the vertical rail, direct control,
+links, static access, existing notebook and rotation reference. Limit
+shared changes to extracting the required drawing and styling and checking
+preservation. Standard type, unit and Chromium checks. Allow up to an hour
+including verification and backup. Stop for judgment of the comparison
+and live handoff, pause or a blocker. Font production, catalogue promotion
+and unrelated lessons stay outside this trial.
+
+### Review the drawing and timing
+
+Open [the frozen comparison](http://127.0.0.1:8217/experiments/math-layout/captions.html#graph-study).
+The left plot comes from the composition notebook with its original
+function and input. On narrow screens the plots stack. Compare stroke
+weight at the endpoints and where the axes intersect. The rotation uses
+a single 0.8 px pen on dark paper. Its amber degree label sits under the
+fixed foot of the arc to stay clear of the radius through small angles.
+The dark reading uses softer ink and wider tracking with the existing
+Roman cut. The font outlines themselves are unchanged.
+
+Scroll into [the lesson](http://127.0.0.1:8217/experiments/math-layout/captions.html)
+and follow the bar through 90° and back. It meets the arrow at 56% of
+the stable viewport where space permits. The turn uses about 55% of the
+viewport in scroll distance, followed by one reading em of travel at 90°.
+Check whether the text feels still through the end and releases naturally.
+At [45° in symbols](http://127.0.0.1:8217/experiments/math-layout/captions.html?angle=45#matrix-follow),
+compare the blue result with the radius and the amber θ with the arc.
+
+Sampling an 82 px step across the endpoint initially saw the document
+move ahead of the ink. The scroll event now compensates for the page
+movement immediately. Hybrid settles the remaining travel on a shared
+clock. The regression samples the bar and angle across release and reverse.
+The physical feel of scrolling remains a human judgment.

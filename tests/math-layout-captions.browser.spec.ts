@@ -22,6 +22,30 @@ test("caption layout studio paints the selected paper without external CSS or fo
     expect((await page.locator("#reading").boundingBox())!.width).toBeCloseTo(measure);
   }
 });
+test("caption layout studio compares notebook ink with the exact live 45 degree pose",async({page},info)=>{
+  for(const width of [1120,390]){
+    await page.setViewportSize({width,height:844});
+    await page.goto(url+"#graph-study");
+    await settle(page);
+    await expect(page.locator("#graph-study [data-rule=f] .curve")).toBeVisible();
+    await page.screenshot({path:info.outputPath("study-"+width+".png")});
+    const frame=(selector:string)=>page.locator(selector+" .rotation-plot > svg").evaluate(el=>
+      [...el.querySelectorAll(".axis,.rim,[id$=radius],[id$=arc],[id$=point]")].map(mark=>{
+        const style=getComputedStyle(mark);
+        return {path:mark.getAttribute("d"),x:mark.getAttribute("cx"),y:mark.getAttribute("cy"),
+          color:style.stroke,width:style.strokeWidth};
+      }));
+    const frozen=await frame("#graph-study");
+    expect(frozen.map(m=>m.width)).toEqual(Array(5).fill("0.8px"));
+    expect(frozen[2]!.color).not.toBe(frozen[3]!.color);
+    await page.goto(url+"?angle=45#matrix-follow");
+    await settle(page);
+    await page.screenshot({path:info.outputPath("symbols-"+width+".png")});
+    await expect(page.locator("#matrix [data-parameter=theta]").first()).toHaveCSS("color",frozen[2]!.color);
+    expect(await frame("#matrix")).toEqual(frozen);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  }
+});
 test("caption layout studio docks both turns without spacing out upcoming text",async({page},info)=>{
   const errors:string[]=[];
   page.on("pageerror",e=>{errors.push(e.message);console.log(e.message);});
@@ -34,8 +58,9 @@ test("caption layout studio docks both turns without spacing out upcoming text",
     await shot("open");
     expect(errors).toEqual([]);
     await expect(page.locator(".block[data-live]")).toHaveCount(2);
-    await expect(page.locator(".captions p").first()).toHaveCSS("line-height","37px");
-    await expect(page.locator(".captions p").first()).toHaveCSS("letter-spacing","0.8px");
+    const readingY=844*.56,line=theme==="Paper"?37:38;
+    await expect(page.locator(".captions p").first()).toHaveCSS("line-height",line+"px");
+    await expect(page.locator(".captions p").first()).toHaveCSS("letter-spacing",theme==="Paper"?"0.8px":"1.2px");
     await expect(page.locator(".illustration table")).toHaveCount(0);
     await expect(page.locator(".reference .inline-math svg path")).toHaveCount(2);
     await expect(page.locator("#matrix .formula")).toHaveCSS("opacity","0");
@@ -59,8 +84,8 @@ test("caption layout studio docks both turns without spacing out upcoming text",
       await expect(angle).toHaveValue("45");
       await expect(root.locator(".track")).toHaveAttribute("data-ready","");
       const bar=(await root.locator(".track").boundingBox())!;
-      expect(Math.abs(bar.y+bar.height/2-422)).toBeLessThan(1);
-      expect(Math.abs((await root.locator(".pointer").boundingBox())!.y-422)).toBeLessThan(1);
+      expect(Math.abs(bar.y+bar.height/2-readingY)).toBeLessThan(1);
+      expect(Math.abs((await root.locator(".pointer").boundingBox())!.y-readingY)).toBeLessThan(1);
       expect(await opacity()).toBe(1);
       await expect(captions.nth(2)).toHaveAttribute("aria-current","step");
       await expect(page.locator(".captions [aria-current]")).toHaveCount(1);
@@ -71,17 +96,17 @@ test("caption layout studio docks both turns without spacing out upcoming text",
         const next=await positions();
         next.forEach((v,i)=>expect(Math.abs(v-start[i]!)).toBeLessThan(1));
       };
-      await page.evaluate(()=>scrollBy(0,55));
+      await page.evaluate(()=>scrollBy(0,65));
       await expect.poll(async()=>Number(await angle.inputValue())).toBeGreaterThan(55);
       await same();
-      await page.evaluate(()=>scrollBy(0,-110));
+      await page.evaluate(()=>scrollBy(0,-130));
       await expect.poll(async()=>Number(await angle.inputValue())).toBeLessThan(35);
       await same();
       await angle.press("End");
       await expect(angle).toHaveValue("90");
       // A wrapped turn takes more travel before the result reaches the arrow.
       const result=(await captions.last().boundingBox())!;
-      await page.evaluate(dy=>scrollBy(0,dy),result.y+18.5-422);
+      await page.evaluate(dy=>scrollBy(0,dy),result.y+line/2-readingY+20);
       await settle(page);
       await shot(id+"-result");
       await expect(captions.last()).toHaveAttribute("aria-current","step");
@@ -93,15 +118,47 @@ test("caption layout studio docks both turns without spacing out upcoming text",
   expect(errors).toEqual([]);
 });
 
+test("caption layout studio keeps paper, bar and vector together through a wheel step across the endpoint",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url+"?angle=81#circle-rotate");
+  await settle(page);
+  const samples=await page.locator("#circle").evaluate(async root=>{
+    const bar=root.querySelector(".track")!,point=root.querySelector("#circle-point")!;
+    const capture=()=>{
+      const rect=bar.getBoundingClientRect();
+      const progress=Number(getComputedStyle(root).getPropertyValue("--progress"));
+      const x=Number(point.getAttribute("cx")),y=Number(point.getAttribute("cy"));
+      return {progress,angle:Math.atan2(-y,x)*180/Math.PI,center:rect.top+rect.height/2};
+    };
+    const frames=[capture()];
+    for(const dy of [82,-82]){
+      window.scrollBy(0,dy);
+      for(let i=0;i<24;i++){
+        await new Promise(requestAnimationFrame);
+        frames.push(capture());
+      }
+    }
+    return frames;
+  });
+  const dock=samples[0]!.center;
+  expect(samples.some(f=>f.progress>.91&&f.progress<1)).toBe(true);
+  expect(samples.some(f=>f.progress===1&&f.center<dock-8)).toBe(true);
+  for(const frame of samples){
+    expect(frame.angle).toBeCloseTo(frame.progress*90,6);
+    if(frame.progress<1)expect(Math.abs(frame.center-dock)).toBeLessThan(1);
+  }
+  expect(samples.at(-1)!.progress).toBeCloseTo(.9,2);
+});
+
 test("caption layout studio keeps the arrow still from first line to bar and makes room on short screens",async({page},info)=>{
   await page.setViewportSize({width:1140,height:1280});
   await page.goto(url+"#circle-one");
   await settle(page);
   const arrow=async(id:string)=>(await page.locator("#"+id+" .pointer").boundingBox())!.y;
-  expect(Math.abs(await arrow("circle")-640)).toBeLessThan(1);
+  expect(Math.abs(await arrow("circle")-1280*.56)).toBeLessThan(1);
   await page.evaluate(()=>scrollBy(0,40));
   await settle(page);
-  expect(Math.abs(await arrow("circle")-640)).toBeLessThan(1);
+  expect(Math.abs(await arrow("circle")-1280*.56)).toBeLessThan(1);
   await expect(page.locator("#circle-angle")).toHaveValue("0");
   await page.setViewportSize({width:375,height:600});
   await page.goto(url+"?angle=45#matrix-follow");
@@ -163,7 +220,7 @@ test("caption layout studio preserves a direct selection across folding, links, 
   await page.locator("#matrix-select").click();
   await settle(page);
   await expect(second).toHaveAttribute("data-focus","column output");
-  expect(Math.abs((await second.locator(".pointer").boundingBox())!.y-425)).toBeLessThan(1.1);
+  expect(Math.abs((await second.locator(".pointer").boundingBox())!.y-850*.56)).toBeLessThan(1.1);
   expect((await second.locator("header").boundingBox())!.y).toBeGreaterThan(0);
   await page.screenshot({path:info.outputPath("matrix-column.png")});
   await page.goto("about:blank");
@@ -184,7 +241,7 @@ test("caption layout studio keeps both angles independent in reduced motion and 
   await expect(page.locator("#circle-angle")).toHaveValue("30");
   await expect(page.locator("#matrix-angle")).toHaveValue("90");
   await expect(page.locator("#matrix")).toHaveCSS("-webkit-text-stroke-width","0.55px");
-  await expect(page.locator("#matrix .axis")).toHaveCSS("stroke-width","0.86px");
+  await expect(page.locator("#matrix .axis")).toHaveCSS("stroke-width","1.06px");
   await expect(page.locator("#matrix .formula path").first()).toHaveCSS("stroke-width","0.45px");
   await page.screenshot({path:info.outputPath("caption-static.png"),fullPage:true});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);

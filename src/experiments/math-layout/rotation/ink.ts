@@ -29,16 +29,25 @@ export function numberInk(numbers:HTMLElement,template:HTMLTemplateElement){
   }
 }
 
+// A frozen example and the live SVG share the same projection.
+export const angleRadius=40;
+export function circleGeometry(state:ReturnType<typeof turn>,r:number){
+  const {point}=state;
+  const x=94*point.x,y=-94*point.y;
+  return {x,y,radius:`M0 0L${x} ${y}`,guides:`M${x} 0V${y}H0`,
+    arc:`M${r} 0A${r} ${r} 0 0 0 ${r*point.x} ${-r*point.y}`};
+}
+
 export function circleInk(circle:SVGSVGElement,arcRadius=94){
   const point=circle.querySelector("[id$=point]")!,radius=circle.querySelector("[id$=radius]")!;
   const guides=circle.querySelector("[id$=guides]")!,arc=circle.querySelector("[id$=arc]")!;
   return (state:ReturnType<typeof turn>,text:ReturnType<typeof coordinates>)=>{
-    const x=94*state.point.x,y=-94*state.point.y;
-    point.setAttribute("cx",String(x));
-    point.setAttribute("cy",String(y));
-    radius.setAttribute("d",`M0 0L${x} ${y}`);
-    guides.setAttribute("d",`M${x} 0V${y}H0`);
-    arc.setAttribute("d",`M${arcRadius} 0A${arcRadius} ${arcRadius} 0 0 0 ${arcRadius*state.point.x} ${-arcRadius*state.point.y}`);
+    const g=circleGeometry(state,arcRadius);
+    point.setAttribute("cx",String(g.x));
+    point.setAttribute("cy",String(g.y));
+    radius.setAttribute("d",g.radius);
+    guides.setAttribute("d",g.guides);
+    arc.setAttribute("d",g.arc);
     circle.setAttribute("aria-label",`Unit circle at ${text.degrees}, point (${text.x}, ${text.y})`);
   };
 }

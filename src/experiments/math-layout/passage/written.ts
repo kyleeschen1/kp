@@ -33,7 +33,8 @@ function render(box:ReturnType<typeof typeset>,values:boolean,inline:boolean){
     const s=m.size/face.units;
     const id=m.roles[0];
     const role=values&&id&&/^[a-z]+$/.test(id)?` data-value="${id}"`:"";
-    return `<path${role} transform="translate(${m.x} ${m.y}) scale(${s} ${-s})" d="${outline(m.glyph.id,m.id)}"/>`;
+    const parameter=values&&m.symbol==="θ"?' data-parameter="theta"':"";
+    return `<path${role}${parameter} transform="translate(${m.x} ${m.y}) scale(${s} ${-s})" d="${outline(m.glyph.id,m.id)}"/>`;
   });
   return `<svg${align} aria-hidden="true" width="${box.width}em" height="${h}em" viewBox="0 ${-box.rise} ${box.width} ${h}" fill="currentColor">${paths.join("")}</svg>`;
 }

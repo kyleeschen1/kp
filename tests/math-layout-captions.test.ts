@@ -15,7 +15,8 @@ test("the turn borrows scroll distance without separating captions, in either di
       if(inside){
         assert.ok(Math.abs(visible-map.origin-stops[2])<1e-9);
         assert.ok(Math.abs(pin-stops[2])<1e-9);
-        assert.ok(Math.abs(map.seek(progress)-y)<1e-9);
+        assert.ok(Math.abs(map.seek(progress)-Math.min(y,map.end))<1e-9);
+        assert.equal(map.at(y).reveal,1);
       }else if(y>map.start+.25||y<map.start)assert.ok(visible>prev);
       prev=visible;
     }
@@ -27,13 +28,17 @@ test("the turn borrows scroll distance without separating captions, in either di
     const explain=map.stops[1]!;
     const delta=map.at(explain+1).pin-map.at(explain).pin;
     assert.ok(delta>0&&delta<1);
-    assert.equal(map.at(map.end+100).shift,map.added);
+    assert.equal(map.at(map.release+100).shift,map.added);
+    assert.equal(map.at(map.release).progress,1);
+    assert.equal(map.at(map.start).progress,0);
+    assert.equal(map.at(map.start-20).reveal,0);
+    assert.ok(Math.abs(map.at(map.seek(.5)).progress-.5)<1e-9);
   }
   assert.throws(()=>clock(0,[0,10,10,20],20,700,0),LayoutGap);
 });
 
-test("the arrow sits at half height unless the illustration needs more room",()=>{
-  assert.equal(station(844,280,20),422);
+test("the arrow sits at 56% of the viewport unless the illustration needs more room",()=>{
+  assert.equal(station(844,280,20),844*.56);
   assert.equal(station(650,380,20),400);
   assert.equal(station(320,280,20),undefined);
   const map=clock(150,[0,61,142,265],20,844,0);

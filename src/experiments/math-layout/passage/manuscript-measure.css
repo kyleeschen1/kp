@@ -19,3 +19,11 @@
   --heading-track:.025em;
   --table-track:.035em;
 }
+:root[data-manuscript][data-captioned]:not([data-manuscript="Paper"]) {
+  --t-leading:1.9;
+  --t-tracking:.06;
+  --heading-track:.045em;
+  --ink:#cdd5e3;
+  --reading-focus:#edf1f8;
+  -webkit-font-smoothing:antialiased;
+}

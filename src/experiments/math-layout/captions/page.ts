@@ -1,7 +1,26 @@
 import {circlePlot,matrixView} from "../rotation/page.ts";
 import {complexTurn,coordinates,quarter,turn} from "../rotation/model.ts";
 import {written,inlineMath} from "../passage/written.ts";
+import {valueGraph} from "../passage/value-graph.ts";
+import {initialInput} from "../passage/definition.ts";
 import {lessons,type Lesson} from "./score.ts";
+
+function drawing(prefix:string,degrees:number){
+  return `<div class="drawing">${circlePlot(prefix,degrees)}
+    <span class="degrees" aria-hidden="true">${coordinates(turn(degrees)).degrees}</span>
+  </div>`;
+}
+
+function study(){
+  return `<section id="graph-study" aria-labelledby="study-title">
+    <h2 id="study-title">A curve and a turn</h2>
+    <div class="samples">
+      <div class="pair-graphs">${valueGraph("f",initialInput)}</div>
+      <figure><figcaption>${inlineMath("θ")} = 45°</figcaption>${drawing("study-",45)}</figure>
+    </div>
+    <p>Scroll to turn the vector.</p>
+  </section>`;
+}
 
 function slider(id:string,title:string){
   return `<div class="track" hidden>
@@ -22,8 +41,7 @@ function block({id,title,matrix,cues}:Lesson){
       </header>
       <div class="illustration" id="${id}-illustration">
         <figure>
-          ${circlePlot(id+"-")}
-          <span class="degrees" aria-hidden="true">0°</span>
+          ${drawing(id+"-",0)}
           ${matrix?matrixView(id+"-"):""}
         </figure>
       </div>
@@ -36,7 +54,7 @@ function block({id,title,matrix,cues}:Lesson){
 }
 
 export function captionPage(){
-  return `<span class="viewport" aria-hidden="true"></span><h1>Why does multiplying by <i>i</i> turn a point?</h1>
+  return `<span class="viewport" aria-hidden="true"></span>${study()}<h1>Why does multiplying by <i>i</i> turn a point?</h1>
   <p>Picture the number 1 on the unit circle.</p>
   ${block(lessons[0])}
   <p>What does a turn through an angle ${inlineMath("θ")} do to the coordinates?</p>

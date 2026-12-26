@@ -20,7 +20,12 @@ body { margin: 0 }
     --muted:#5e5953;
     & #argument[data-scroll] {--t-quiet:#5e5953}
   }
-  :root[data-manuscript="Paper"] { --ink-grade:.26px }
+  :root[data-manuscript="Paper"] { --ink-grade:.26px; --vector:#225c91 }
+  :root[data-manuscript] {--angle:var(--accent)}
+  :root[data-manuscript]:not([data-manuscript="Paper"]) {--vector:#94caff}
+  @media (forced-colors:active) {
+    :root[data-manuscript][data-captioned] {--angle:LinkText;--vector:CanvasText;--reading-focus:CanvasText}
+  }
   :root[data-manuscript] {
     --body:var(--prose-face,"LM Roman"),serif;
     --serif:var(--body);
@@ -47,6 +52,12 @@ body { margin: 0 }
     & h1 {margin-top:var(--unit)}
     --curve-width:calc(1px + var(--plot-grade,var(--ink-grade,0px)));
     --axis-width:calc(.6px + var(--plot-grade,var(--ink-grade,0px)));
+    /* The rotation is drawn with one pen. Color distinguishes the
+       angle from its vector, even where they meet on the same radius. */
+    & .rotation-plot {
+      --curve-width:calc(.8px + var(--plot-grade,0px));
+      --axis-width:var(--curve-width);
+    }
     /* Keep reference geometry at axis weight even in a small plot.
        The animated guide's normalized dash stays in path coordinates. */
     & :is(.pair-graphs,.plot > svg) {

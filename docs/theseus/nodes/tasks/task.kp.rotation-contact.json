@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.rotation-contact",
+  "kind": "task",
+  "title": "Compare notebook weight and synchronize the turn",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "One rotation study checked in Chromium. Physical feel still needs review.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.midpoint-reader"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'caption layout studio|rotation layout studio|enclosing layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "contact",
+      "checkedAt": "2026-12-26T07:15:59.493Z",
+      "notes": "Scoped typecheck passed."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "contact",
+      "checkedAt": "2026-12-26T07:16:00.970Z",
+      "notes": "270 passed including the 56 percent station, monotonic reverse travel, contact and landing."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'caption layout studio|rotation layout studio|enclosing layout studio'",
+      "status": "passed",
+      "scope": "contact",
+      "checkedAt": "2026-12-26T07:16:02.082Z",
+      "notes": "18 passed on the final run. The first run caught an 82px early paper movement across the endpoint and a separate reference reverse timeout. Sampled scroll immediately and reran both focused and shared checks, including 45 degree frozen-to-live parity."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-passage.browser.spec.ts tests/math-layout-editions.browser.spec.ts tests/math-layout-rotation.browser.spec.ts tests/math-layout-captions.browser.spec.ts",
+      "status": "passed",
+      "scope": "contact",
+      "checkedAt": "2026-12-26T07:17:19.830Z",
+      "notes": "44 passed in the final rebuilt run, including release across an 82px step in both directions, static production reading and earlier articles. Repaired the initial 43/44 failure by applying the scroll compensation before frame callbacks."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "contact",
+      "checkedAt": "2026-12-26T07:17:20.746Z",
+      "notes": "Validated task graph with evidence."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Frozen and live 45 degree comparison ready for optical and timing review."
+  },
+  "expectedLearning": [
+    "Can the smaller staged graph keep attention at the rail?"
+  ],
+  "allowedWork": [
+    "Rotation study, shared graph and manuscript styles, timing and scoped checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "criteria": [
+    {
+      "id": "contact",
+      "weight": "high"
+    },
+    {
+      "id": "legibility",
+      "weight": "high"
+    }
+  ]
+}

@@ -22,10 +22,13 @@ export const lessons=[
 ] as const satisfies readonly {id:string;title:string;matrix:boolean;cues:Score}[];
 export type Lesson=typeof lessons[number];
 
+// Tune the reading position here. Both blocks use one stable viewport.
+export const readingPosition=.56;
+
 // The arrow is measured at the first line's center. Reserve the tallest
 // composition once so adding the matrix cannot move the reading position.
 export function station(height:number,above:number,em:number){
-  const anchor=Math.max(height/2,above+em);
+  const anchor=Math.max(height*readingPosition,above+em);
   return height-anchor>=6*em?anchor:undefined;
 }
 
@@ -38,22 +41,27 @@ export function clock(top:number,starts:readonly number[],em:number,height:numbe
       !(em>0&&height>0&&first<explain&&explain<turn&&turn<last&&Number.isFinite(top+prior+last+em+height)))
     throw new LayoutGap("captions","Measure four ordered captions in the open block.");
   const softness=Math.min(em*1.4,explain*.6,(turn-explain)*.6);
-  const duration=Math.max(10*em,Math.min(18*em,.36*height));
+  const duration=Math.max(12*em,Math.min(32*em,.55*height));
   const origin=top+prior;
   const start=origin+turn+softness,end=start+duration;
-  const added=duration+softness;
+  // Let the completed stroke sit briefly under the pointer before the
+  // next scroll pixels return to the text. Reverse visits the same pose.
+  const landing=em;
+  const release=end+landing;
+  const added=duration+landing+softness;
   const catchStart=origin+explain-softness*.7;
   const at=(scroll:number)=>{
-    const held=Math.max(0,Math.min(duration,scroll-start));
+    const held=Math.max(0,Math.min(duration+landing,scroll-start));
     const slower=softness*smooth((scroll-catchStart)/(2.4*softness));
     const shift=slower+held;
     const travel=scroll-origin-shift;
     const pin=Math.max(0,Math.min(last,travel));
-    const index=travel>=last-em*.85?3:travel>=turn-em*.85?2:travel>=explain-em*.85?1:0;
+    const contact=em*.9;
+    const index=travel>=last-contact?3:travel>=turn-contact?2:travel>=explain-contact?1:0;
     const matrix=smooth(travel/explain);
-    const reveal=smooth(1-Math.max(0,start-scroll,scroll-end)/(1.25*em));
-    return {pin,shift,index,reveal,matrix,progress:held/duration,inside:scroll>=start&&scroll<=end};
+    const reveal=smooth(1-Math.max(0,start-scroll,scroll-release)/contact);
+    return {pin,shift,index,reveal,matrix,progress:Math.min(1,held/duration),inside:scroll>=start&&scroll<=release};
   };
-  return {at,origin,start,end,added,last,duration,stops:[origin,origin+explain+softness/2,start,origin+last+added],
+  return {at,origin,start,end,release,added,last,duration,stops:[origin,origin+explain+softness/2,start,origin+last+added],
     seek:(p:number)=>start+p*duration};
 }

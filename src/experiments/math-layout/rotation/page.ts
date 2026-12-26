@@ -1,4 +1,5 @@
 import {equationSvg,written,inlineMath} from "../passage/written.ts";
+import {circleGeometry,angleRadius} from "./ink.ts";
 import {lookup} from "../face/math-face.ts";
 import {LayoutGap} from "../layout-values.ts";
 import {action,complexTurn,coordinates,passages,quarter,turn} from "./model.ts";
@@ -15,15 +16,16 @@ function passage(id:keyof typeof prompts){
   return `<section id="${id}" data-kind="${p.kind}"><p>${prompts[id]}</p></section>`;
 }
 
-export function circlePlot(prefix=""){
-  return `<div class="plot">
-          <svg id="${prefix}circle" role="img" aria-label="Unit circle with the point at (1, 0)" viewBox="-120 -120 240 240">
+export function circlePlot(prefix="",degrees=0){
+  const state=turn(degrees),text=coordinates(state),g=circleGeometry(state,angleRadius);
+  return `<div class="plot rotation-plot">
+          <svg id="${prefix}circle" role="img" aria-label="Unit circle at ${text.degrees}, point (${text.x}, ${text.y})" viewBox="-120 -120 240 240">
             <path class="axis" d="M-115 0H115 M0 -115V115"/>
             <circle r="94" class="rim"/>
-            <path id="${prefix}guides" d="M94 0V0H0"/>
-            <path id="${prefix}arc" d="M94 0"/>
-            <path id="${prefix}radius" d="M0 0L94 0"/>
-            <circle id="${prefix}point" r="4.5" cx="94" cy="0"/>
+            <path id="${prefix}guides" d="${g.guides}"/>
+            <path id="${prefix}arc" d="${g.arc}"/>
+            <path id="${prefix}radius" d="${g.radius}"/>
+            <circle id="${prefix}point" r="4.5" cx="${g.x}" cy="${g.y}"/>
           </svg>
           <span class="north">${inlineMath("i")}</span><span class="east">1</span>
         </div>`;

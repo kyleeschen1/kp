@@ -1,3 +1,4 @@
+@import "../passage/value-graph.css";
 @import "../passage/manuscript-base.css";
 
 :root {color:var(--ink);background:var(--paper);overflow-anchor:none}
@@ -45,18 +46,40 @@ header .link svg {width:1em;height:1em;stroke:currentColor;stroke-width:1.4;fill
 .illustration::after {content:"";pointer-events:none;position:absolute;inset:100% 0 auto;
   height:.65em;background:linear-gradient(var(--paper),transparent)}
 figure {position:relative}
-.plot {position:relative;width:min(9.5em,100%);margin:auto}
-.plot > svg {display:block;width:100%;fill:none;stroke:currentColor}
-.plot :is(.axis,.rim) {stroke:var(--muted)}
-.plot .axis {stroke:var(--rule)}
-.plot [id$=guides] {display:none}
-.plot [id$=point] {fill:currentColor;stroke:currentColor}
-.north,.east {position:absolute;line-height:1}
-.north {left:55%;top:-.18em}
-.east {right:-.02em;bottom:53%}
-.degrees {position:absolute;top:0;right:0;color:var(--muted);letter-spacing:0}
-[data-live]:not(:is([data-cue="rotate"],[data-cue="follow"])) .degrees,
+.drawing {position:relative;width:min(12em,100%);margin:auto}
+.rotation-plot > svg {display:block;width:100%;fill:none;stroke:currentColor}
+.rotation-plot .rim {stroke:var(--ink)}
+.rotation-plot .axis {stroke:color-mix(in srgb,var(--axis) 80%,var(--paper))}
+.rotation-plot [id$=guides] {display:none}
+.rotation-plot [id$=radius] {stroke:var(--vector)}
+.rotation-plot [id$=point] {fill:var(--vector);stroke:var(--paper)}
+.rotation-plot [id$=arc] {stroke:var(--angle)}
+.north,.east {position:absolute;line-height:1;color:var(--ink)}
+.north {left:54%;top:-.02em}
+.east {right:.12em;bottom:53%}
+/* Keep the changing number just below the arc's fixed foot so a shallow
+   angle never forces the text through the moving radius. */
+.degrees {
+  position:absolute;top:calc(50% + .38em);left:66.667%;translate:-50% 0;
+  line-height:1;color:var(--angle);letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+[data-live]:is([data-cue="one"],[data-cue="height"],[data-cue="input"],[data-cue="select"]) .degrees,
 [data-cue="one"] .north {visibility:hidden}
+#graph-study:not(:target) {display:none}
+#graph-study {
+  min-height:100svh;width:min(36em,92vw);margin-left:50%;translate:-50% 0;
+  display:grid;align-content:center;gap:2em;text-align:center;
+}
+#graph-study .samples {display:grid;grid-template-columns:1fr 1fr;gap:2em}
+#graph-study .pair-graphs {display:block}
+#graph-study figure {display:grid;gap:1em;grid-template-rows:auto 12em;align-items:center}
+#graph-study figcaption {font:inherit}
+#graph-study p {color:var(--muted)}
+@media (max-width:42em) {
+  #graph-study {width:min(17em,100%);gap:1em}
+  #graph-study .samples {grid-template-columns:1fr;gap:1.35em}
+  #graph-study figure {grid-template-rows:auto auto;gap:.55em}
+}
 table {border-collapse:collapse;width:100%;letter-spacing:var(--table-track);line-height:inherit}
 th {font-weight:inherit;text-align:left}
 td {text-align:right}
@@ -69,21 +92,18 @@ figure .formula {
   opacity:clamp(0,3 * var(--matrix,1) - 2,1);
 }
 figure .formula span {min-width:0}
-[data-live] figure:has(.formula) .plot {translate:0 calc((1 - var(--matrix,1)) * var(--formula-size) * 3.2)}
+[data-live] figure:has(.formula) .drawing {translate:0 calc((1 - var(--matrix,1)) * var(--formula-size) * 3.2)}
 [data-cue="input"] .form {visibility:hidden}
 main > .formula {margin:1.65em 0}
-[data-focus] figure {color:var(--muted)}
-[data-focus~="point"] .plot {color:var(--ink)}
-[data-focus~="point"] .plot :is([id$=point],[id$=radius],[id$=arc]),
-[data-focus~="column"] :is([data-value="cosine"],[data-value="sine"]),
-[data-focus~="output"] :is([data-value="abscissa"],[data-value="ordinate"]) {color:var(--signal)}
-[data-focus~="column"][data-focus~="output"] :is([data-value="cosine"],[data-value="sine"]) {color:var(--ink)}
-[data-focus~="complex"] .north {color:var(--signal)}
+[data-focus] .formula {color:var(--muted)}
+[data-focus~="column"] :is([data-value="cosine"],[data-value="sine"]) {color:var(--ink)}
+[data-focus~="output"] :is([data-value="abscissa"],[data-value="ordinate"]) {color:var(--vector)}
+#reading [data-parameter="theta"],#graph-study figcaption .inline-math {color:var(--angle)}
 .captions {position:relative;display:flow-root;padding-left:var(--indent)}
 .captions::before {content:"";position:absolute;inset:.5lh auto .5lh .32em;width:1px;background:var(--line)}
 #reading .captions p + p {margin-top:var(--paragraph-gap)}
 [data-live] .captions p {color:var(--muted);cursor:pointer}
-[data-live] .captions [aria-current] {color:var(--ink)}
+[data-live] .captions [aria-current] {color:var(--reading-focus,var(--ink))}
 /* The bar lives in the text flow, even when dormant. The marker travels
    vertically with the stage until it meets the center of this bar. */
 .track {

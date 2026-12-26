@@ -1,28 +1,33 @@
-import {clock,station,lessons,type Lesson} from "./score.ts";
+import {clock,station,readingPosition,lessons,type Lesson} from "./score.ts";
 import {coordinates,turn} from "../rotation/model.ts";
-import {circleInk,numberInk} from "../rotation/ink.ts";
+import {angleRadius,circleInk,numberInk} from "../rotation/ink.ts";
 import {scrollMotion,hybridResponse} from "../passage/compact-scroll.ts";
-import {span} from "../passage/corridor.ts";
+import {smooth,span} from "../passage/corridor.ts";
 
 const article=document.querySelector("main")!;
 const viewport=article.querySelector<HTMLElement>(".viewport")!;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const print=matchMedia("print");
-const response=hybridResponse("55","adaptive");
+const response=hybridResponse("35","adaptive");
 let shift=0,frame=0,lead=0;
 function schedule(){
-  if(!frame)frame=requestAnimationFrame(project);
+  if(!frame)frame=requestAnimationFrame(()=>project(performance.now()));
 }
 
 function geometry(top:number,starts:number[],em:number,height:number,prior:number){
   const map=clock(top,starts,em,height,prior);
-  const {start,end}=map;
-  const bottom=start+starts[3]!-starts[2]!;
-  // The horizontal slider owns the entire interval, including its two ends.
-  const operation=span(start,end,Math.min(bottom,end-em),em,height/2,height,em,0,"lit",em,
-    {source:start,target:end},{top:start,bottom:Math.min(bottom,end-em),
+  // Give Hybrid room on both sides of the bar. Filtering only the angle
+  // let the document escape before the vector reached its endpoint.
+  const margin=Math.min(4*em,starts[2]!*.6,starts[3]!-starts[2]!);
+  const start=map.start-margin,end=map.release+margin;
+  const operation=span(start,end,map.release,em,height*readingPosition,height,em,0,"lit",em,
+    {source:start,target:end},{top:map.start,bottom:map.release,
       railStart:start-em,railEnd:end,steps:"continuous"});
-  return {...map,operation};
+  const position=(y:number)=>{
+    const progress=Math.max(0,Math.min(1,(y-start)/(end-start)));
+    return {move:0,travel:progress,progress};
+  };
+  return {...map,operation,position};
 }
 
 function mount(lesson:Lesson){
@@ -31,7 +36,7 @@ function mount(lesson:Lesson){
   const illustration=root.querySelector<HTMLElement>(".illustration")!;
   const captions=root.querySelector<HTMLElement>(".captions")!;
   const lines=Array.from(captions.querySelectorAll("p"));
-  const draw=circleInk(root.querySelector<SVGSVGElement>(".plot > svg")!,28);
+  const draw=circleInk(root.querySelector<SVGSVGElement>(".plot > svg")!,angleRadius);
   const degrees=root.querySelector<HTMLElement>(".degrees")!;
   const form=root.querySelector<HTMLButtonElement>(".form");
   const symbols=root.querySelector<HTMLElement>('[id$="-symbols"]');
@@ -144,21 +149,30 @@ function mount(lesson:Lesson){
       active=selected;
       paint(current,p);
     }
-    const at=map.at(y);
+    const {operation}=map;
+    const direct=y===exactPixel;
+    let shown=y;
+    if(!direct){
+      exactPixel=undefined;
+      const target=map.position(y);
+      if(y>operation.start&&y<operation.end){
+        const result=motion.sample("hybrid",[operation],target,y,now,()=>operation.length,response);
+        // Taper back to native scrolling outside the action. Near contact
+        // one playhead owns the paper, the pointer and all mathematical ink.
+        if(result.pose){
+          const edge=Math.min(y-operation.start,operation.end-y);
+          const blend=smooth(edge/(map.start-operation.start));
+          shown+=blend*(operation.start+result.pose.progress*operation.length-y);
+        }
+        if(result.pending)schedule();
+      }else motion.seed(y,now,target);
+    }
+    const at=map.at(shown);
     root.style.setProperty("--pin",at.pin+"px");
     if(form)root.style.setProperty("--matrix",String(at.matrix));
     reveal(at.reveal);
-    if(y===exactPixel)return at.shift;
-    exactPixel=undefined;
-    let value=at.progress;
-    const target={move:0,travel:value,progress:value};
-    if(at.inside){
-      const result=motion.sample("hybrid",[map.operation],target,y,now,()=>map!.duration,response);
-      value=result.pose?.progress??value;
-      if(result.pending)schedule();
-    }else motion.seed(y,now,target);
-    if(current!==at.index||value!==p)paint(at.index,value);
-    return at.shift;
+    if(!direct&&(current!==at.index||at.progress!==p))paint(at.index,at.progress);
+    return at.shift+(y-shown);
   }
   function seek(index:number,fraction:number,align=true){
     if(illustration.hidden){setFold(false);layout(false);}
@@ -166,7 +180,7 @@ function mount(lesson:Lesson){
       const pixel=index===2?map.seek(fraction):map.stops[index]!;
       window.scrollTo({top:pixel,behavior:"instant"});
       exactPixel=scrollY;
-      motion.seed(scrollY,performance.now(),{move:0,travel:fraction,progress:fraction});
+      motion.seed(scrollY,performance.now(),map.position(pixel));
       project(performance.now());
     }else if(align)head.scrollIntoView({block:"center"});
     paint(index,fraction);
@@ -229,7 +243,7 @@ function mount(lesson:Lesson){
     const distance=Math.max(0,map.origin-y,y-map.stops[3]!);
     return distance;
   },restore(){
-    if(!map||current!==2||scrollY<map.start-1||scrollY>map.end+1)return;
+    if(!map||current!==2||scrollY<map.start-1||scrollY>map.release+1)return;
     const value=p;
     return ()=>seek(2,value);
   }};
@@ -278,7 +292,10 @@ for(const link of article.querySelectorAll<HTMLAnchorElement>("a")){
     route();
   });
 }
-addEventListener("scroll",schedule,{passive:true});
+// Native scrolling already moved the paper. Compensate in the scroll
+// event so a queued frame cannot see new page geometry with old ink.
+// Only Hybrid's remaining catch-up needs the animation-frame clock.
+addEventListener("scroll",()=>project(performance.now()),{passive:true});
 addEventListener("resize",()=>layout());
 addEventListener("popstate",route);
 addEventListener("hashchange",route);
