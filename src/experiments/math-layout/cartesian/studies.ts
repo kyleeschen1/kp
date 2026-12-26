@@ -13,12 +13,12 @@ export type Treatment=keyof typeof treatments;
 export const views=Object.keys(treatments).filter((key):key is Treatment=>Object.hasOwn(treatments,key));
 
 export const studies=[
-  {id:"circle",title:"Unit circle",frame:square(1.5),note:"The blue vector turns through the amber angle."},
+  {id:"circle",title:"Unit circle",frame:square(1.5),note:"The vector turns through the angle marked by the arc."},
   {id:"line",title:"Straight line",frame:graph([-4.4,4.4],[-2.5,4.5]),note:"A run of two units gives a rise of one."},
   {id:"parabola",title:"Parabola",frame:graph([-3.3,3.3],[-1.6,5.5]),note:"The roots lie one unit either side of the origin."},
   {id:"sine",title:"Sine wave",frame:graph([-2.25*Math.PI,2.25*Math.PI],[-1.55,1.55],Math.PI,1),note:"Successive zeros are half a period apart."},
   {id:"intersection",title:"Intersections",frame:graph([-3,3.5],[-1,6],1,2),note:"Both graphs pass through (−1, 1) and (2, 4)."},
-  {id:"secant",title:"Secant to tangent",frame:graph([-2,3.5],[-1.5,10],1,2),note:"Bring the blue point toward the amber point at (1, 1)."},
+  {id:"secant",title:"Secant to tangent",frame:graph([-2,3.5],[-1.5,10],1,2),note:"Bring the moving point toward the fixed point at (1, 1)."},
   {id:"normal",title:"Normal distribution",frame:graph([-3.6,3.6],[-.05,.47],1,.1),note:"The central band covers one standard deviation on either side."},
   {id:"market",title:"Supply and demand",frame:graph([0,10],[0,10],2,2),note:"At equilibrium, quantity and price are both five."},
   {id:"transform",title:"Linear transformation",frame:square(2.5),note:"The unit square shears and stretches along with its basis."},
@@ -45,6 +45,9 @@ export function readout(id:Id,t:number){
 }
 
 export const controls={
+  weight:["Weight",100,60,150,5,"%"],
+  prose:["Text grade",.15,0,1,.05,"px"],
+  math:["Math grade",.1,0,1,.05,"px"],
   pen:["Pen width",1,.5,2,.05,"px"],
   axes:["Axis contrast",38,10,85,1,"%"],
   curve:["Curve contrast",94,40,100,1,"%"],
@@ -61,13 +64,13 @@ export const controls={
 export type Key=keyof typeof controls;
 export const keys=Object.keys(controls).filter((k):k is Key=>Object.hasOwn(controls,k));
 export type Settings=Record<Key,number>;
-export function settings(params:URLSearchParams):Settings{
+export function settings(params:URLSearchParams,defaults?:Settings):Settings{
   function read(k:Key){
     const [,base,min,max,step]=controls[k],raw=params.get(k),x=Number(raw);
     return raw?.trim()&&Number.isFinite(x)&&x>=min&&x<=max?
-      Number((min+Math.round((x-min)/step)*step).toFixed(3)):base;
+      Number((min+Math.round((x-min)/step)*step).toFixed(3)):(defaults?.[k]??base);
   }
-  return {pen:read("pen"),axes:read("axes"),curve:read("curve"),major:read("major"),minor:read("minor"),
+  return {weight:read("weight"),prose:read("prose"),math:read("math"),pen:read("pen"),axes:read("axes"),curve:read("curve"),major:read("major"),minor:read("minor"),
     interval:read("interval"),divisions:read("divisions"),point:read("point"),arrow:read("arrow"),
     spread:read("spread"),label:read("label"),padding:read("padding")};
 }

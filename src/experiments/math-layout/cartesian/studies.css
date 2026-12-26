@@ -1,15 +1,13 @@
 @import "../passage/manuscript-base.css";
 
 :root {
-  --paper:#fff;--ink:#25242a;--muted:#69655f;--accent:#924417;--vector:#205a8b;
+  --paper:#fff;--ink:#25242a;--muted:#69655f;--accent:#924417;--series:#205a8b;
   --rule:color-mix(in srgb,var(--ink) 16%,var(--paper));
   --body:"LM Roman",serif;--line-size:1.2rem;--pen:1px;--label-size:17px;
   --axis-ink:38%;--major:14%;--minor:6%;--curve:94%;--plate-width:100%;
   font-family:var(--body);color:var(--ink);background:var(--paper);
   --gutter:clamp(1rem,4vw,4rem);
 }
-:root[data-manuscript]:not([data-manuscript="Paper"]) {--ink-grade:.12px;--math-grade:0px}
-:root[data-manuscript="Paper"] {--ink-grade:.4px;--math-grade:.35px}
 :root[data-manuscript] #reading {
   --unit:.5em;--label:var(--label-size);
   font:400 clamp(1.1rem,1rem + .32vw,1.25rem)/1.65 var(--body);letter-spacing:.04em;
@@ -67,7 +65,7 @@ h2 span {color:var(--muted);font-size:.76em;margin-right:1em}
 .plates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5em;margin:1.05em 0 .55em}
 figure {text-align:center;min-width:0}
 figcaption {letter-spacing:.055em;color:var(--muted);margin-bottom:.55em}
-.plane {
+.plane,.drawing {
   width:min(100%,var(--plate-width));max-width:30rem;margin:auto;position:relative;
   --axis-color:color-mix(in srgb,var(--ink) var(--axis-ink),var(--paper));
   --curve-color:color-mix(in srgb,var(--ink) var(--curve),var(--paper));
@@ -79,12 +77,12 @@ figcaption {letter-spacing:.055em;color:var(--muted);margin-bottom:.55em}
 .axes {stroke:var(--axis-color)}
 .guide {stroke:var(--axis-color);stroke-dasharray:4 4}
 .ink {stroke:var(--curve-color);stroke-linecap:round}
-.transformed {stroke:color-mix(in srgb,var(--vector) 40%,var(--paper));stroke-width:var(--pen)}
-.blue {color:var(--vector);stroke:currentColor}
+.transformed {stroke:color-mix(in srgb,var(--series) 40%,var(--paper));stroke-width:var(--pen)}
+.blue {color:var(--series);stroke:currentColor}
 .amber {color:var(--angle);stroke:currentColor}
-.point {fill:currentColor;stroke:var(--paper)}
+.point {transform-box:fill-box;transform-origin:center;transform:scale(var(--point-scale,1));fill:currentColor;stroke:var(--paper)}
 .open {fill:var(--paper);stroke:var(--curve-color)}
-.wash {fill:color-mix(in srgb,var(--vector) 18%,transparent);stroke:none}
+.wash {fill:color-mix(in srgb,var(--series) 18%,transparent);stroke:none}
 .tick {
   position:absolute;translate:-50% -50%;white-space:nowrap;color:var(--muted);
   font:var(--label-size)/1 var(--body);letter-spacing:0;font-variant-numeric:lining-nums;
@@ -94,9 +92,9 @@ figcaption {letter-spacing:.055em;color:var(--muted);margin-bottom:.55em}
 #market .tag {color:var(--ink)}
 #reading section p {margin-top:.55em}
 :root[data-view]:not([data-view=all]) .plates {grid-template-columns:1fr}
-:root[data-view=axes] figure:not([data-mode=axes]),
-:root[data-view=major] figure:not([data-mode=major]),
-:root[data-view=minor] figure:not([data-mode=minor]) {display:none}
+:root[data-view=axes] .plates figure:not([data-mode=axes]),
+:root[data-view=major] .plates figure:not([data-mode=major]),
+:root[data-view=minor] .plates figure:not([data-mode=minor]) {display:none}
 @media(max-width:59rem){
   .plates {grid-template-columns:1fr}
   .settings {grid-template-columns:repeat(3,1fr)}
@@ -128,6 +126,46 @@ figcaption {letter-spacing:.055em;color:var(--muted);margin-bottom:.55em}
 @media print {
   nav,.motion {display:none}
   .plates {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .plane {--accent:#934414;--vector:#205a8b;--angle:#934414}
+  .plane,.drawing {--accent:#934414;--series:#205a8b;--angle:#934414}
   #reading section {font-size:12pt}
+}
+.bar .knob {display:flex;gap:.6em;flex:0 1 14em}
+.bar .knob input {order:1;min-width:4.5em}
+.bar .knob output {order:2;min-width:2.5em;text-align:right}
+.pairings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.6em auto .5em;max-width:52em}
+.drawing {aspect-ratio:1;max-width:26em}
+.drawing>:is(canvas,svg) {position:absolute;inset:0;width:100%;height:100%}
+.drawing>svg path {vector-effect:non-scaling-stroke;stroke-width:var(--pen)}
+.cut {stroke:var(--accent)}
+.boundary {stroke:color-mix(in srgb,var(--series) 50%,var(--paper))}
+.drawing .tick {color:var(--ink)}
+.slice-tools,.slice-tools label {display:flex;gap:.9em;align-items:center}
+.slice-tools {gap:1.8em;margin-top:.75em}
+.slice-tools label {flex:0 1 17em}
+.slice-tools output {color:var(--accent);min-width:3.9em;white-space:nowrap}
+.slice-tools button {min-width:4.5em;white-space:nowrap}
+@media(max-width:59rem){
+  .bar .knob {flex:1 1 10em}
+}
+@media(max-width:46rem){
+  .bar .knob {grid-row:3;grid-column:1/-1;padding:.1em .25em}
+  .slice-tools {display:grid;gap:.45em;grid-template-columns:minmax(0,1fr) auto}
+  .slice-tools label {grid-column:1}
+  .slice-tools button {grid-column:2;grid-row:2}
+  .slice-tools output {min-width:3.8em}
+  .slice-tools label:first-child {grid-column:span 2}
+  .pairings {grid-template-columns:1fr;gap:1.2em}
+  .pairings figcaption {margin-bottom:0}
+  .drawing {max-width:20em}
+}
+@media(forced-colors:active) {
+  .drawing path,.plane>svg path {stroke:CanvasText}
+  .drawing .cut,.plane .ink path {stroke:Highlight}
+  .plane .point {fill:Highlight}
+  .plane .open {fill:Canvas}
+}
+@media print {
+  .slice-tools,.drawing canvas {display:none}
+  .drawing>svg[hidden] {display:block!important}
+  .drawing {--axis-color:#555;--accent:#892d42;--series:#305677}
 }

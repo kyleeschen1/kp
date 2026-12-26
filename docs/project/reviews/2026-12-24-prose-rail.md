@@ -905,3 +905,43 @@ are suppressed and labels thin out independently of the lines.
 The shared host and isolated Chromium checks cover narrow viewports,
 restored positions and play controls. The built default drawings remain
 readable without scripting. The ink settings are provisional.
+
+## Loop 3.9 · Paper and direct WebGL
+
+Let readers judge a heavier Paper edition against warm dark palettes in
+the Cartesian sheet on the shared math-layout host. Keep Midnight available.
+Calibrate a common ink control against reading text, KP Equation, SVG and
+direct WebGL with no change to advances or plot dimensions. Pair the
+accepted product saddle section with a planar SVG reading of the same
+source. The section model owns its slice, clipping and camera. Keep the
+Graph3D projection, GPU lease and retained buffers. A saved address should
+open on the same view. Provide an explicit static alternative when WebGL
+is unavailable. Review legibility, color and the face-on match together.
+
+One reversible trial commit including a bounded backport from product
+e569f06a7. Preserve the ten studies, older readers and package dependencies.
+No catalogue changes, Three.js retirement or edits to the other checkout.
+Use scoped types, math-layout tests, shared Chromium, preview build and
+Theseus validation. Limit this interactive pass to an hour including a
+closeout reserve. Stop for visual review, pause or an external blocker.
+Try another caller only after review.
+
+### Review ink and a section
+
+Start with [Paper](http://127.0.0.1:8217/experiments/math-layout/cartesian.html)
+and vary Weight. Check whether the same setting works for prose, labels,
+equations, points and curves. Tune allows independent adjustments. Compare
+[Graphite](http://127.0.0.1:8217/experiments/math-layout/cartesian.html?theme=Graphite)
+and Plum for a darker edition, or Carbon for monochrome.
+
+Open [the saddle](http://127.0.0.1:8217/experiments/math-layout/cartesian.html#saddle).
+Move Slice, then use Face on and Return. The section should remain visible
+at crossings and agree with the SVG curve at the end of the turn. On a
+narrow screen the views stack. The surface requires WebGL 2. The section
+alone remains available in SVG, including after context loss.
+
+The local player files derive from the product checkout's animation-player
+at e569f06a7. This trial adds a paired pen, tunes the surface, draws the
+section last and groups the SVG paths by role. The other checkout and
+the shared Three.js consumers are unchanged. Phone checks use Chromium
+viewports. Physical display weight and the preferred palette need review.

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-manuscript="Midnight">
+<html lang="en" data-manuscript="Paper">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,7 +9,7 @@
     <style media="screen">/* kp:manuscripts */</style>
     <script>
       const params=new URLSearchParams(location.search),root=document.documentElement;
-      if(["Paper","Graphite"].includes(params.get("theme")))root.dataset.manuscript=params.get("theme");
+      if(["Graphite","Plum","Carbon","Midnight"].includes(params.get("theme")))root.dataset.manuscript=params.get("theme");
       for(const key of ["paper","ink"]){
         const hex=params.get(key);
         if(/^[a-f0-9]{6}$/i.test(hex))root.style.setProperty("--"+key,"#"+hex);

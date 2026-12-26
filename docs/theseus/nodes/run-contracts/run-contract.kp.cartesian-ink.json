@@ -1,0 +1,48 @@
+{
+  "id": "run-contract.kp.cartesian-ink",
+  "kind": "run-contract",
+  "title": "Loop 3.9 • Paper and direct WebGL",
+  "status": "resolved",
+  "summary": "Closed automatically after all stored run-contract slices were completed or skipped.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/theseus/nodes/tasks/task.kp.cartesian-ink.json",
+      "summary": "Run-contract target that explains why this generated contract exists."
+    },
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md",
+      "summary": "Approved Paper and direct WebGL trial"
+    }
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'cartesian layout studio'",
+    "theseus workspace validate"
+  ],
+  "allowedWork": [
+    "Cartesian studies, scoped player backport and checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "goal": "Calibrate ink on Paper and the linked saddle section",
+  "target": "task.kp.cartesian-ink",
+  "runMode": "run",
+  "maxSlices": 1,
+  "commitCadence": "One checked article trial",
+  "verificationLevel": "standard",
+  "stopConditions": [
+    "Human visual review or blocker or pause"
+  ],
+  "slices": [
+    {
+      "id": "ink",
+      "title": "Compare Cartesian ink across media",
+      "summary": "HUMAN_CHECKPOINT. Paper and the direct WebGL versus SVG comparison are on the shared host.",
+      "status": "complete"
+    }
+  ]
+}

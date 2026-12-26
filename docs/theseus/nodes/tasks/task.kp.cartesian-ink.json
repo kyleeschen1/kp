@@ -1,0 +1,88 @@
+{
+  "id": "task.kp.cartesian-ink",
+  "kind": "task",
+  "title": "Compare ink across SVG and direct WebGL",
+  "status": "resolved",
+  "domain": "kp",
+  "summary": "Checked the bounded gallery trial. Human judgment before wider reuse.",
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "path": "docs/project/reviews/2026-12-24-prose-rail.md"
+    }
+  ],
+  "dependsOn": {
+    "required": [
+      "task.kp.cartesian-studies"
+    ]
+  },
+  "affects": [
+    "workflow.kp.delivery"
+  ],
+  "verification": [
+    "npm run typecheck:math-layout",
+    "npm run test:math-layout",
+    "npm run visual:math-layout:shared -- --grep 'cartesian layout studio'",
+    "theseus workspace validate"
+  ],
+  "verificationRecords": [
+    {
+      "command": "npm run typecheck:math-layout",
+      "status": "passed",
+      "scope": "ink",
+      "checkedAt": "2026-12-26T08:07:39.765Z",
+      "notes": "Passed scoped typecheck including the direct player."
+    },
+    {
+      "command": "npm run test:math-layout",
+      "status": "passed",
+      "scope": "ink",
+      "checkedAt": "2026-12-26T08:07:40.568Z",
+      "notes": "275 passed including optical controls, projection of all 97 retained curve samples, section clipping and return."
+    },
+    {
+      "command": "npm run visual:math-layout:shared -- --grep 'cartesian layout studio'",
+      "status": "passed",
+      "scope": "ink",
+      "checkedAt": "2026-12-26T08:07:41.203Z",
+      "notes": "4 passed. Initial reload exposed late calls to a disposed player and inspection showed grid ink covering the curve. Guarded disposal, ordered the section last and checked the rendered endpoints, weight and missing-WebGL fallback."
+    },
+    {
+      "command": "npm run visual:math-layout -- tests/math-layout-cartesian.browser.spec.ts tests/math-layout-captions.browser.spec.ts",
+      "status": "passed",
+      "scope": "ink",
+      "checkedAt": "2026-12-26T08:07:41.751Z",
+      "notes": "Production build plus 14 passed. Built gallery renders without scripting and uses direct WebGL without Three.js requests, with live SVG fallback on context loss."
+    },
+    {
+      "command": "theseus workspace validate",
+      "status": "passed",
+      "scope": "ink",
+      "checkedAt": "2026-12-26T08:07:42.309Z",
+      "notes": "Valid task graph."
+    }
+  ],
+  "progress": {
+    "state": "complete",
+    "summary": "HUMAN_CHECKPOINT. Judge the new Paper grade, paired section and alternate editions."
+  },
+  "expectedLearning": [
+    "Does the saddle section agree across views and stay legible on Paper?"
+  ],
+  "allowedWork": [
+    "Cartesian studies, scoped player backport and checks"
+  ],
+  "disallowedWork": [
+    "No catalogue rollout or other lessons"
+  ],
+  "criteria": [
+    {
+      "id": "geometry",
+      "weight": "high"
+    },
+    {
+      "id": "legibility",
+      "weight": "high"
+    }
+  ]
+}

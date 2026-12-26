@@ -1,6 +1,8 @@
+import {initialSettings,opticalWeight,paletteName} from "./optics.ts";
+import {pairedSection} from "./section-client.ts";
 import {marks} from "./drawing.ts";
 import {plate} from "./plate.ts";
-import {keys,motion,readout,settings,studies,unit,views,type Key,type Plane,type Study,type Treatment} from "./studies.ts";
+import {keys,motion,readout,studies,unit,views,type Key,type Plane,type Study,type Treatment} from "./studies.ts";
 import {LayoutGap} from "../layout-values.ts";
 
 const html=document.documentElement,nav=document.querySelector("nav")!;
@@ -14,17 +16,20 @@ const status=nav.querySelector<HTMLElement>("[role=status]")!;
 const symbols=new Map(Array.from(document.querySelector<HTMLTemplateElement>("#glyphs")!.content.children,
   el=>[el.getAttribute("data-symbol"),el.innerHTML]));
 const notate=(value:string)=>symbols.get(value)??value;
-const controls=settings(params),defaults=settings(new URLSearchParams());
+const initial=paletteName(params.get("theme"));
+const controls=initialSettings(initial,params),defaults=initialSettings(initial);
+let section:ReturnType<typeof pairedSection>|undefined;
 
-function save(){
+function saveAt(hash:string){
   const query=params.toString();
-  history.replaceState(null,"",location.pathname+(query?"?"+query:"")+location.hash);
+  history.replaceState(null,"",location.pathname+(query?"?"+query:"")+hash);
 }
+function save(){saveAt(location.hash);}
 function select(el:HTMLSelectElement,fallback:string){
   const value=params.get(el.id);
   el.value=value&&Array.from(el.options).some(o=>o.value===value)?value:fallback;
 }
-select(theme,"Midnight");
+select(theme,initial);
 select(width,"auto");
 select(view,"all");
 function palette(){
@@ -39,10 +44,15 @@ function palette(){
 function presentation(){
   html.dataset["view"]=view.value;
   html.style.setProperty("--plate-width",width.value==="auto"?"100%":width.value+"px");
-  html.style.setProperty("--pen",controls.pen+"px");
+  const weight=opticalWeight(controls);
+  html.style.setProperty("--point-scale",String(weight.point/controls.point));
+  html.style.setProperty("--pen",weight.pen+"px");
+  html.style.setProperty("--ink-grade",weight.prose+"px");
+  html.style.setProperty("--math-grade",weight.math+"px");
   html.style.setProperty("--label-size",controls.label+"px");
   for(const key of ["axes","major","minor","curve"] as const)
     html.style.setProperty("--"+(key==="axes"?"axis-ink":key),controls[key]+"%");
+  section?.repaint();
 }
 nav.hidden=false;
 palette();
@@ -89,7 +99,9 @@ for(const row of rows)for(const drawing of row.drawings)observer.observe(drawing
 
 // During a scrub only the affected ink moves. Axes, text and SVG owners
 // survive every frame, including a direction change at the tangent.
-let stop=()=>{};
+let halt=()=>{};
+function stop(){halt();section?.pause();}
+section=pairedSection(params,()=>saveAt("#saddle"),()=>halt());
 for(const row of rows){
   const {id,title}=row.study,m=motion(id);
   if(!m)continue;
@@ -110,7 +122,7 @@ for(const row of rows){
   }
   function record(){
     params.set(id,String(row.value));
-    save();
+    saveAt("#"+id);
   }
   const value=Number(params.get(id));
   show(params.has(id)&&Number.isFinite(value)&&value>=0&&value<=1?value:m.initial);
@@ -125,15 +137,15 @@ for(const row of rows){
     const start=performance.now(),from=row.value===1?0:row.value;
     button.textContent="Pause";
     button.setAttribute("aria-label","Pause "+title);
-    stop=()=>{
+    halt=()=>{
       cancelAnimationFrame(frame);frame=0;
       button.textContent="Play";button.setAttribute("aria-label","Play "+title);
-      stop=()=>{};record();
+      halt=()=>{};record();
     };
     function play(now:number){
       const t=Math.min(1,from+Math.max(0,now-start)/3800);
       show(t);
-      if(t===1)stop();
+      if(t===1)halt();
       else frame=requestAnimationFrame(play);
     }
     frame=requestAnimationFrame(play);
@@ -147,7 +159,7 @@ function refresh(k:Key){
   input.value=String(controls[k]);
   const text=unit(k,controls[k]);
   input.setAttribute("aria-valuetext",text);
-  panel.querySelector<HTMLOutputElement>(`output[for="${k}"]`)!.value=text;
+  nav.querySelector<HTMLOutputElement>(`output[for="${k}"]`)!.value=text;
 }
 for(const input of inputs){
   const k=keys.find(key=>key===input.id);
@@ -157,7 +169,7 @@ for(const input of inputs){
     controls[k]=input.valueAsNumber;
     refresh(k);
     presentation();
-    if(!["axes","curve","pen","major","minor"].includes(k))redraw();
+    if(!["axes","curve","pen","major","minor","math","prose","weight"].includes(k))redraw();
     if(controls[k]===defaults[k])params.delete(k);
     else params.set(k,input.value);
   };
@@ -165,7 +177,13 @@ for(const input of inputs){
 }
 for(const el of [theme,view,width])el.onchange=()=>{
   params.set(el.id,el.value);
-  if(el===theme){params.delete("ink");params.delete("paper");palette();}
+  if(el===theme){
+    const chosen=paletteName(theme.value);
+    Object.assign(defaults,initialSettings(chosen));
+    Object.assign(controls,initialSettings(chosen,params));
+    keys.forEach(refresh);
+    params.delete("ink");params.delete("paper");palette();
+  }
   presentation();redraw();save();
 };
 for(const k of ["ink","paper"] as const){
@@ -173,6 +191,7 @@ for(const k of ["ink","paper"] as const){
   input.oninput=()=>{
     html.style.setProperty("--"+k,input.value);
     params.set(k,input.value.slice(1));
+    section?.repaint();
   };
   input.onchange=save;
 }
@@ -187,7 +206,7 @@ nav.addEventListener("keydown",e=>{
 document.getElementById("reset")!.onclick=()=>{
   for(const k of keys){controls[k]=defaults[k];params.delete(k);refresh(k);}
   params.delete("ink");params.delete("paper");
-  presentation();palette();redraw();save();
+  palette();presentation();redraw();save();
 };
 document.getElementById("copy")!.onclick=async()=>{
   stop();save();
@@ -196,10 +215,8 @@ document.getElementById("copy")!.onclick=async()=>{
   setTimeout(()=>{status.textContent="";},3000);
 };
 function locate(){
-  const section=rows.find(r=>"#"+r.study.id===location.hash);
-  if(section){
-    document.getElementById(section.study.id)!.scrollIntoView({block:"start"});
-  }
+  const id=location.hash.slice(1);
+  if(id==="saddle"||studies.some(s=>s.id===id))document.getElementById(id)!.scrollIntoView({block:"start"});
 }
 jump.onchange=()=>{
   stop();

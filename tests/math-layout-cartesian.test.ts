@@ -1,3 +1,9 @@
+import {initialSettings,names,opticalWeight,paletteName} from "../src/experiments/math-layout/cartesian/optics.ts";
+import {sectionSample,projectedSection} from "../src/experiments/math-layout/cartesian/section.ts";
+import {createSaddleProjection} from "../src/animation-player/geometry.ts";
+import {sectionGraph} from "../src/animation-player/section-projection.ts";
+import {sectionGeometry} from "../src/animation-player/section-source.ts";
+import {SECTION_ROLE} from "../src/animation-player/section-model.ts";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {LayoutGap} from "../src/experiments/math-layout/layout-values.ts";
@@ -65,4 +71,46 @@ test("Cartesian inputs reject unusable geometry and constrain shared URLs to the
   assert.deepEqual(c,{...defaults,pen:1.2});
   for(const width of [149,NaN,Infinity])assert.throws(()=>frame(circle,width,c),LayoutGap);
   for(const t of [-.1,NaN,1.1])assert.throws(()=>marks(circle,frame(circle,320,c),c,t),LayoutGap);
+});
+
+test("Paper carries a heavier pen and grade. Shared weight preserves plot geometry and explicit overrides",()=>{
+  assert.equal(paletteName(null),"Paper");
+  assert.equal(paletteName("unknown"),"Paper");
+  const light=initialSettings("Paper"),dark=initialSettings("Graphite");
+  for(const role of ["prose","math","pen","point","major","minor","axes"] as const)
+    assert.ok(light[role]>dark[role]);
+  for(const name of names){
+    const c=initialSettings(name),thin={...c,weight:60},heavy={...c,weight:150};
+    for(const k of ["prose","math","pen","point"] as const)
+      assert.ok(opticalWeight(thin)[k]<opticalWeight(heavy)[k]);
+    assert.deepEqual(frame(studies[0],320,thin).graph,frame(studies[0],320,heavy).graph);
+    const custom=initialSettings(name,new URLSearchParams("pen=.9&weight=NaN&prose=1&math=99"));
+    assert.deepEqual(custom,{...c,pen:.9,prose:1});
+  }
+});
+
+test("the clipped WebGL section and SVG use one parabola, including the planar endpoint",()=>{
+  const {lines}=sectionGeometry();
+  assert.equal(lines.at(-1),SECTION_ROLE.curve);
+  for(const y of [-3,-1.5,0,1.35,3]){
+    for(const inspection of [0,.3,.6,1,.6,0]){
+      const state=sectionSample(y,inspection);
+      const {paths}=projectedSection(state);
+      const numbers=paths.curve.match(/-?\d+\.\d+/g)!.map(Number);
+      const {matrix:m}=createSaddleProjection(sectionGraph(state,420,420));
+      const {surface}=state.frame;
+      if(inspection===1)assert.equal(surface.kind,"absent");
+      else assert.ok(surface.kind==="slab"&&surface.lower<=y&&surface.upper>=y);
+      assert.equal(numbers.length,97*2);
+      for(let j=0;j<97;j++){
+        const x=-3+j/16,z=(x*x-y*y)/4;
+        const clip=(axis:number)=>m[axis]!*x+m[axis+4]!*y+m[axis+8]!*z+m[axis+12]!;
+        assert.ok(Math.abs(numbers[j*2]!-210*(1+clip(0)))<.001);
+        assert.ok(Math.abs(numbers[j*2+1]!-210*(1-clip(1)))<.001);
+      }
+    }
+    assert.deepEqual(projectedSection(sectionSample(y,1)).paths,projectedSection(sectionSample(-y,1)).paths);
+  }
+  assert.throws(()=>sectionSample(4,0));
+  assert.throws(()=>sectionSample(1,NaN));
 });

@@ -8,6 +8,7 @@ import { compositionPage } from "./src/experiments/math-layout/passage/page.ts";
 import { manuscripts, settings } from "./src/experiments/math-layout/passage/tuning.ts";
 import { rotationPage } from "./src/experiments/math-layout/rotation/page.ts";
 import { captionPage } from "./src/experiments/math-layout/captions/page.ts";
+import { treatmentCss } from "./src/experiments/math-layout/cartesian/optics.ts";
 import { cartesianPage } from "./src/experiments/math-layout/cartesian/page.ts";
 import { signedExample } from "./src/experiments/math-layout/passage/source.ts";
 import { compileExchanges } from "./src/experiments/math-layout/studies/build-exchanges.ts";
@@ -73,7 +74,7 @@ export default defineConfig({
     name:"kp-composition-article",
     transformIndexHtml: { order:"pre",handler(html){
       if(html.includes("<!-- kp:cartesian -->"))return html
-        .replace("/* kp:manuscripts */",()=>manuscriptStyles)
+        .replace("/* kp:manuscripts */",treatmentCss)
         .replace("<!-- kp:cartesian -->",cartesianPage);
       if(html.includes("<!-- kp:captions -->"))return html
         .replace("/* kp:manuscripts */",articleStyles)
